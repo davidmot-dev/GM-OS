@@ -1,7 +1,7 @@
 # Traveller — fiche alignée partout (TRV-A3), initiative (TRV-A4), PSI et Rads (TRV-A5) — spécification, 27/11/2026
 
 > Demande de David (27/11) : « Commit - pousse, commence TRV-A3 à TRV-A5 ».
-> État : **livré le 27/11, à essayer par David (réimport du pilote 2.1.0)** — registre § 283.
+> État : **clos — livré et essayé par David le 27/11** — registre § 283.
 
 ## Le quoi
 

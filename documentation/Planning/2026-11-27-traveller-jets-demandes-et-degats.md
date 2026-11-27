@@ -2,7 +2,7 @@
 
 > Demande de David (27/11) : « Commit - pousse, commence TRV-A1 et TRR-A2 » (TRV-A2), après la revue
 > des améliorations de Traveller (synthèse des pilotes, section Traveller).
-> État : **livré le 27/11, à essayer par David** — registre § 282.
+> État : **clos — livré et essayé par David le 27/11** — registre § 282.
 
 ## Le quoi
 

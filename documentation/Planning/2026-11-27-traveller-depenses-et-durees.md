@@ -3,7 +3,7 @@
 > Demande de David (27/11) : « Commit - pousse, commence TRV-A6 ».
 > Ligne de la synthèse : « consommation de munitions, coût des pouvoirs PSI, récupération et durée
 > de neutralisation, avec confirmation et historique ».
-> État : livré le 27/11, à essayer par David — registre § 284.
+> État : clos — livré et essayé par David le 27/11 (« ok tout est bon ») — registre § 284.
 
 Règles relues dans le livre de règles v2.2 (page du PDF = imprimée + 1) :
 

@@ -15387,8 +15387,7 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
 - **Vérifié** : `tsc -b`, lint ; 254 fichiers d'essais du dé, de Combat-OS, du panneau, de la tablette
   et du manuel (2 574 essais) ; e2e des captures de Traveller (scène « Attaquer » neuve, capture
   `jeu-traveller-degats.jpg` relue : 8 − 3 = 5 appliqués à Kathya) ; manuel 54.
-- **Reste** : l'**essai de David** — demander un test préparé à une vraie tablette ; « Attaquer » un
-  PNJ ; un test d'attaque d'un Voyageur chez le meneur ; un animal du bestiaire.
+- **Essayé par David le 27/11** : « passe TRV-A1 à TRV-A5 en vert ». Clos.
 
 ### 283 · Traveller — fiche alignée partout (TRV-A3), initiative (TRV-A4), PSI et Rads (TRV-A5) — 27/11/2026
 
@@ -15410,10 +15409,8 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   de la Forge, des fiches, de la tablette et d'`electron/` (7 377 essais, manuel compris après sa
   ligne `radiationsTraveller`) ; `verifier_pilote.mjs` sur le 2.1.0 : zéro constat ; e2e des captures
   de Traveller (initiative et radiations neuves, santé refaite), relues.
-- **Reste** : l'**essai de David** — réimporter `corriges/Traveller-2.1.0` avec « Remplacer » ; DEX
-  8 → 9 depuis une tablette ; un jet d'initiative avec Tactique et embuscade, puis le round 2 ; une
-  Exposition. La campagne La Part des absents a été préparée sur le 2.0.0 : ses Voyageurs reçoivent
-  leur PSI sans dépense au premier enregistrement.
+- **Essayé par David le 27/11** : « passe TRV-A1 à TRV-A5 en vert ». Clos.
+
 ### 284 · Traveller — dépenses et durées assistées (TRV-A6) — 27/11/2026
 
 - **Demande de David** : « Commit - pousse, commence TRV-A6 ».
@@ -15437,18 +15434,28 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
 - **Vérifié** : `tsc -b`, lint ; 471 fichiers d'essais de Combat-OS, du dé, de la séance, du réseau,
   de la Forge, des purges et d'`electron/` (4 775 essais, manuel compris) ; `verifier_pilote.mjs` sur
   le 2.2.0 : zéro constat ; e2e des captures de Traveller (120 s désormais), captures relues.
-- **Reste** : l'**essai de David** — réimporter `corriges/Traveller-2.2.0` avec « Remplacer » ; une
-  rafale décomptée puis un rechargement ; une Suggestion télépathique payée ; un coup de bâton
-  incapacitant, puis l'heure de repos. Lecture à confirmer : la PSI revient à partir de la quatrième
+- **Essayé par David le 27/11** : « ok tout est bon » ; commité `f3a38d80`. Clos. Lecture retenue : la PSI revient à partir de la quatrième
   heure (« un point par heure, à partir de trois heures après », p. 224).
+
+### 285 · Traveller — module « Vaisseau et sauts » (TRV-M1) — 27/11/2026
+
+- **Demande de David** : « oui, passe TRV-A6 en vert et commence TRV-M1 ».
+- **Spécifié** : [spécification](2026-11-27-traveller-vaisseau-et-sauts.md) — 10 critères, 7 tâches ;
+  règles relues dans le livre, chapitre « Opérations des vaisseaux spatiaux » (p. 145-155) et vaisseaux
+  communs (p. 186-220).
+- **Décisions de David (27/11)** : « Saut + carburant + maintenance » ; « Module du jeu » ; « Effet
+  saisi » ; « Calcule et note » (pas de trésorerie, TRV-M2).
+- **Premier geste** : T1, les 21 vaisseaux communs relus en image ; le dessin Stitch (T4) avant les
+  vues.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 220 | **Traveller — TRV-A6 dépenses et durées** | § 284 ; 🟠 livré le 27/11 — munitions « 26/30 », pouvoirs PSI, récupération, neutralisation, réveil ; pilote 2.2.0 | Réimporter `corriges/Traveller-2.2.0` avec « Remplacer », puis une rafale, une Suggestion, un bâton incapacitant | Essai de David |
-| 219 | **Traveller — TRV-A3 fiche alignée, TRV-A4 initiative, TRV-A5 PSI et Rads** | § 283 ; 🟠 livré le 27/11 — alignement chez tous les écrivains ; initiative DEX/INT, Tactique, embuscade ; PSI sans dépense, dose de Rads et Exposition ; pilote 2.1.0 ; essais et e2e réussis | Réimporter `corriges/Traveller-2.1.0` (« Remplacer ») ; DEX 8 → 9 sur une tablette ; une initiative avec embuscade ; une Exposition | Essai de David |
-| 218 | **Traveller — TRV-A1 jets demandés préparés, TRV-A2 dégâts d'une attaque** | § 282 ; 🟠 livré le 27/11 — préparation transmise à la tablette ; dégâts calculés (arme, Effet, FOR, rafale, armure − AP, DD) pour PNJ, Voyageur et animal ; essais et e2e réussis | Demander un test préparé à une tablette ; « Attaquer » un PNJ ; un animal | Essai de David |
+| 221 | **Traveller — TRV-M1 module « Vaisseau et sauts »** | § 285 ; spécifié le 27/11, décisions prises | T1 : les 21 vaisseaux communs relus en image | — |
+| 220 | **Traveller — TRV-A6 dépenses et durées** | § 284 ; 🟢 livré le 27/11, **essayé par David le 27/11** — munitions « 26/30 », pouvoirs PSI, récupération, neutralisation, réveil ; pilote 2.2.0 | — | — |
+| 219 | **Traveller — TRV-A3 fiche alignée, TRV-A4 initiative, TRV-A5 PSI et Rads** | § 283 ; 🟢 livré le 27/11, **essayé par David le 27/11** — alignement chez tous les écrivains ; initiative DEX/INT, Tactique, embuscade ; PSI sans dépense, dose de Rads et Exposition ; pilote 2.1.0 ; essais et e2e réussis | — | — |
+| 218 | **Traveller — TRV-A1 jets demandés préparés, TRV-A2 dégâts d'une attaque** | § 282 ; 🟢 livré le 27/11, **essayé par David le 27/11** — préparation transmise à la tablette ; dégâts calculés (arme, Effet, FOR, rafale, armure − AP, DD) pour PNJ, Voyageur et animal ; essais et e2e réussis | — | — |
 | 217 | **Crimes, Dune, Star Trek — chiffres des fiches HTML lisibles** | § 281 ; 🟢 corrigé et essayé par David le 27/11 — flèches masquées, moteur 31, garde générale | — | — |
 | 216 | **Traveller — chiffres de la fiche HTML lisibles** | § 280 ; 🟢 corrigé et essayé par David le 27/11 — flèches masquées, moteur 30, capture refaite | — | — |
 | 215 | **Traveller — La Part des absents, campagne de recette** | § 279 ; 🟢 préparée et **testée par David le 27/11** — une campagne, douze séances, dix ateliers, 62 cas humains ; 121 contrôles ciblés réussis, médias et ZIP relus | — | — |
