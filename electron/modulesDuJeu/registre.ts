@@ -24,6 +24,8 @@ import * as administrationNoc from '../../outils/noc/administration/moteur.mjs';
 import manifesteAdministrationNoc from '../../outils/noc/administration/manifeste.json';
 import * as sourcesNoc from '../../outils/noc/sources/moteur.mjs';
 import manifesteSourcesNoc from '../../outils/noc/sources/manifeste.json';
+import * as archivesNoc from '../../outils/noc/archives/moteur.mjs';
+import manifesteArchivesNoc from '../../outils/noc/archives/manifeste.json';
 import { creerConflitDune, migrerConflitDune, commanderConflitDune, vueConflitDune } from '../../src/modules/dice/systemes/conflitsDeDune';
 
 export type LecteurDeModule = { role: 'mj' | 'joueur'; personnageId?: string; appareilId: string };
@@ -50,6 +52,11 @@ const contexte = (lecteur: LecteurDeModule): ContexteMuthur => {
     return lecteur as ContexteMuthur;
 };
 export const REGISTRE_DES_MOTEURS: ReadonlyMap<string, MoteurEnregistre> = new Map<string, MoteurEnregistre>([
+    [manifesteArchivesNoc.id, {
+        manifeste: manifesteArchivesNoc, creerEtat: archivesNoc.creerEtat, migrerEtat: archivesNoc.migrerEtat,
+        arreterEffets: archivesNoc.arreterEffets, appliquerCommande: archivesNoc.appliquerCommande,
+        vuePour: archivesNoc.vuePour, mediasPrives: true,
+    }],
     [manifesteSourcesNoc.id, {
         manifeste: manifesteSourcesNoc, creerEtat: sourcesNoc.creerEtat, migrerEtat: sourcesNoc.migrerEtat,
         arreterEffets: sourcesNoc.arreterEffets, appliquerCommande: sourcesNoc.appliquerCommande,

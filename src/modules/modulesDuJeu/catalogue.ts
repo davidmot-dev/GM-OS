@@ -10,6 +10,7 @@ import manifesteDune from '../../../outils/dune/conflits/manifeste.json';
 import manifesteVaisseauTraveller from '../../../outils/traveller/vaisseau/manifeste.json';
 import manifesteAdministrationNoc from '../../../outils/noc/administration/manifeste.json';
 import manifesteSourcesNoc from '../../../outils/noc/sources/manifeste.json';
+import manifesteArchivesNoc from '../../../outils/noc/archives/manifeste.json';
 import type { ModuleDuCatalogue, ModuleDuPilote, ReferenceDeModuleDuJeu } from './types';
 
 // Registre explicite : aucun chemin, script ou URL fourni par un pilote n'est exécuté.
@@ -22,7 +23,10 @@ if (validerLeManifeste(manifesteTmr).length) throw new Error('Manifeste TMR inva
 if (validerLeManifeste(manifesteDune).length) throw new Error('Manifeste Dune invalide.');
 if (validerLeManifeste(manifesteVaisseauTraveller).length) throw new Error('Manifeste du vaisseau de Traveller invalide.');
 if (validerLeManifeste(manifesteAdministrationNoc).length) throw new Error('Manifeste du Bureau NOC invalide.');
+if (validerLeManifeste(manifesteArchivesNoc).length) throw new Error('Manifeste des archives NOC invalide.');
 export const CATALOGUE_DES_MODULES: readonly ModuleDuCatalogue[] = [
+    { id: manifesteArchivesNoc.id, libelle: manifesteArchivesNoc.libelle, description: manifesteArchivesNoc.description,
+        corpusCompatibles: manifesteArchivesNoc.corpusCompatibles, adaptation: 'prete' },
     { id: manifesteSourcesNoc.id, libelle: manifesteSourcesNoc.libelle, description: manifesteSourcesNoc.description,
         corpusCompatibles: manifesteSourcesNoc.corpusCompatibles, adaptation: 'prete' },
     // NOC-M1, David le 28/11/2026 : les formulaires du Bureau, sans doublonner les réserves de Cabale.

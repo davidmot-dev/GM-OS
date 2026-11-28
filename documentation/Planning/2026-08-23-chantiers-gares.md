@@ -15581,10 +15581,32 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   Le catalogue complet et les règles des Lueurs non fournies restent hors champ.
   M1 et les changements antérieurs sont conservés ; commit M1/M2 demandé le 28/11, sans push.
 
+### 292 · NOC-M3 — Archives et cladogrammes — 28/11/2026
+
+- **David** : « commit et commence le module 3 ». M1/M2 commités dans `837710a5`, sans push ;
+  passages Traveller des documents partagés laissés hors index et conservés.
+- [Spécification : quatorze critères, huit tâches](2026-11-28-noc-archives-et-cladogrammes.md).
+  Dossiers privés, pièces versionnées et images, révélations ciblées figées, retrait par destinataire,
+  archivage conservant l’historique ; aucune mécanique d’exposition/conditionnement inventée.
+- Livre de base, p. imprimées 118/161/162/164/214 relues directement ; p. 162/164 inspectées en image.
+  Réutilisation du transport des médias privés de l’hôte, pas de médiathèque commune ni de nouveau port.
+- **Livré, essai David attendu.** David préfère un document large avec registre repliable,
+  puis retient la variante concrète : « Oui, retenir ce document large ». Le registre est fermé
+  par défaut, les commandes à droite, les ornements NOC conservés.
+- Moteur, service, médias privés et vrais composants ; **450 essais réussis** (15 Node + 435 Vitest),
+  types/lint/build ; seize captures hors ligne aux quatre largeurs, image de recette et parcours
+  version privée → révélation → correction privée → retrait, sans débordement ni erreur JS.
+- [Pilote NOC 2.3.0](../../Export%20Dirvers/corriges/NOC-2.3.0.gmos-driver), zéro constat,
+  fiche/identifiants inchangés et M1/M2 conservés ; [notice](../../output/modules-noc/archives/LIRE-MOI.md).
+- **Restant :** import Electron, vraie sauvegarde, redémarrage, export/import `.gmos`, vrai Hub
+  et appareils physiques, à essayer par David. Aucun effet chiffré de cladogramme annoncé.
+  Commit M3 demandé ensuite par David : « commit et commence le module 4 » (28/11).
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 228 | **NOC-M3 — Archives et cladogrammes** | § 292 ; 🟠 livré le 28/11, pilote 2.3.0 ; document large choisi, 450 essais, types/lint/build, seize captures hors ligne ; M1/M2 commités `837710a5` | Réimporter avec Remplacer ; tester versions, images et retraits ciblés sur le vrai Hub | Essai David, import Electron et vraie sauvegarde à faire |
 | 227 | **NOC-M2 — Sources et factions de la Cabale** | § 291 ; 🟠 livré le 28/11, pilote 2.2.0 ; 462 essais distincts, types/lint/build, douze captures hors ligne ; M1 conservé | Réimporter avec Remplacer ; éprouver gains, Exclusion, Faveurs, reprise et accès joueurs | Essai David, import Electron, persistance réelle et vrai Hub à faire |
 | 226 | **NOC — module Bureau de l’Administration** | § 290 ; 🟠 livré le 28/11 — vues Loi/joueurs, règles de formulaires, ornements NOC ; 109 essais, types/lint/build, huit captures hors ligne relues ; pilote 2.1.0 | Réimporter avec Remplacer ; déposer, avancer le temps et délivrer ; vérifier un bénéficiaire et un autre joueur | Essai de David, import Electron/Hub réseau non exécutés |
 | 225 | **Traveller — TRV-M5 « Garde Haute : armes lourdes, flottes et escadrons »** | § 289 ; 🟢 livré le 28/11 — armement de *Garde Haute* dans l'onglet Combat (baies, spinales, munitions, batteries, écrans, escadrons), onglet Flotte (bataille entre flottes, fiches calculées, moral), cinq fiches du corpus relues ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |

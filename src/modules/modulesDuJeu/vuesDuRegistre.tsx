@@ -80,6 +80,10 @@ const mjAdministrationNoc = lazy(async () => {
     return { default: (props: Props) => <PupitreAdministrationNoc vue={props.vue as import('../../../outils/noc/administration/moteur.mjs').VueAdministrationMJ} envoyerCommande={props.envoyerCommande} /> };
 });
 const REGISTRE_DES_VUES = new Map([
+    ['noc-archives-cladogrammes', {
+        joueur: lazy(async () => { const { VueJoueurArchivesNoc } = await import('./archivesNoc/VuesArchivesNoc'); return { default: (p: Props) => <VueJoueurArchivesNoc vue={p.vue as import('../../../outils/noc/archives/moteur.mjs').VueArchivesJoueur} /> }; }),
+        mj: lazy(async () => { const { PupitreArchivesNoc } = await import('./archivesNoc/VuesArchivesNoc'); return { default: (p: Props) => <PupitreArchivesNoc vue={p.vue as import('../../../outils/noc/archives/moteur.mjs').VueArchivesMJ} envoyerCommande={p.envoyerCommande} /> }; }),
+    }],
     ['noc-sources-factions', {
         joueur: lazy(async () => { const { VueJoueurSourcesNoc } = await import('./sourcesNoc/VuesSourcesNoc'); return { default: (p: Props) => <VueJoueurSourcesNoc vue={p.vue as import('../../../outils/noc/sources/moteur.mjs').VueSourcesJoueur} /> }; }),
         mj: lazy(async () => { const { PupitreSourcesNatif } = await import('./sourcesNoc/PupitreSourcesNatif'); return { default: (p: Props) => <PupitreSourcesNatif vue={p.vue as import('../../../outils/noc/sources/moteur.mjs').VueSourcesMJ} envoyerCommande={p.envoyerCommande} surLePoste={p.lieu !== 'tablette'} /> }; }),

@@ -1,6 +1,6 @@
 # 🌌 Jeu — NOC
 
-> **Pilote décrit :** « NOC » **2.2.0**, exporté le 2026-11-28, amélioré contre le livre de base et les règles de Cabale de *Diffractions obsidionales*. Deux modules : Bureau de l’Administration et Sources et factions de la Cabale ; fiche et identifiants conservés. [Pilote à réimporter avec « Remplacer »](../../Export%20Dirvers/corriges/NOC-2.2.0.gmos-driver). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+> **Pilote décrit :** « NOC » **2.3.0**, exporté le 2026-11-28, amélioré contre le livre de base et les règles de Cabale de *Diffractions obsidionales*. Trois modules : Bureau de l’Administration, Sources et factions de la Cabale, Archives et cladogrammes ; fiche et identifiants conservés. [Pilote à réimporter avec « Remplacer »](../../Export%20Dirvers/corriges/NOC-2.3.0.gmos-driver). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
 Les Héros résistent dans un monde enfermé dans l'Artefact. Trois choses rendent ce jeu différent
 dans GM-OS : les **dés de destin**, le **Fiel** qui déborde en **Menace**, et la **Cabale**, la
@@ -139,6 +139,71 @@ hors ligne à 1440/1180/768/360 px. **À essayer dans GM-OS :** remplacement du 
 persistée sur une campagne, redémarrage, export/import `.gmos` et vrai Hub sur les tablettes.
 Les règles complètes des *Lueurs obsidionales* et le catalogue complet de Sources ne sont pas
 inclus dans ce premier lot.
+
+## Archives et cladogrammes — module du jeu, 28/11/2026
+
+Le pilote **2.3.0** conserve les deux modules précédents et ajoute **Archives et cladogrammes**.
+La Loi prépare des dossiers et des pièces privées, puis choisit quelle version transmettre à
+chaque Héros. Le document occupe environ 70 % du pupitre sur grand écran ; le registre est
+fermé par défaut et se déplie avec **Ouvrir le registre**.
+
+![Le document large et ses commandes à droite ; vrais composants capturés hors ligne](captures/jeu-noc-archives-pupitre.png)
+
+### Préparer un dossier et ses pièces
+
+1. **Nouveau dossier** : renseigner titre, cote, classement et note de la Loi, puis enregistrer
+   en privé. Seuls le titre du dossier et les champs publics de la pièce pourront figurer dans
+   les documents révélés ; classement et note restent privés.
+2. **Nouvelle pièce** : choisir **Document** ou **Cladogramme**, titre, référence, texte et
+   légende publics. Joindre si besoin un **PNG/JPEG/WebP de 4 Mo maximum**, puis compléter la
+   note privée de la pièce. Enregistrer ne transmet rien aux joueurs.
+3. Relire le document enregistré. Choisir les personnages destinataires, puis **Révéler la
+   version enregistrée**. Pendant une saisie, la révélation est bloquée : enregistrer d’abord.
+
+Les images voyagent avec la préparation privée et l’archive de campagne. Elles n’ont pas
+besoin de rester au chemin Windows d’origine et ne sont pas publiées dans la médiathèque
+commune. Les mêmes octets sont conservés une seule fois même si plusieurs pièces les utilisent.
+La préparation du module est limitée à 24 Mio ; une écriture trop volumineuse est refusée en
+conservant les données précédentes. Une image ne s’affichant pas laisse le texte consultable.
+
+### Versions révélées, retrait et archivage
+
+**Modifier la pièce** ouvre la saisie privée dans l’espace du document. Une correction crée
+une nouvelle version ; les exemplaires déjà reçus restent figés. Révéler explicitement la
+nouvelle version aux destinataires voulus. Si deux versions sont encore actives, le joueur
+peut consulter chacune dans **Documents reçus**. Une saisie ou un aperçu devenu obsolète est
+refusé par le moteur ; **Recharger la pièce enregistrée** permet de repartir de l’état courant.
+
+Dans **Transmissions du dossier**, la Loi peut revoir une ancienne version et **Retirer** son
+accès à un personnage précis. Retirer v2 ne retire pas automatiquement v1. Les transmissions et
+leurs destinataires restent dans l’historique privé. **Archiver et retirer les accès** retire
+toutes les transmissions du dossier, sans supprimer ses pièces. **Rouvrir le dossier en privé**
+ne rétablit aucun accès : une nouvelle révélation est nécessaire.
+
+Le retrait retire la pièce des prochaines vues et interdit les nouvelles lectures de son image.
+Il ne peut effacer un document qu’un joueur a déjà vu ou conservé. Un même visuel reste lisible
+s’il figure encore dans une autre pièce autorisée à ce personnage.
+
+![Consultation joueur à 360 px, version reçue et ornements NOC ; capture hors ligne](captures/jeu-noc-archives-joueur.png)
+
+Sur le Hub, chaque joueur consulte seulement ses propres documents actifs. Les autres titres
+de pièces, notes privées, destinataires et journal ne sont pas transmis. Le joueur ne modifie
+pas les archives. Les accès du module se gèrent par les commandes habituelles des modules de
+jeu ; au redémarrage, ces accès restent fermés jusqu’à leur réouverture par la Loi.
+
+### Place des cladogrammes dans le jeu
+
+Le livre de base décrit des supports d’identification, de suggestion et de conditionnement
+(p. 118, 161–162, 164, 214). Ces passages ne fournissent pas de barème générique d’exposition à
+automatiser. Le module présente une **image statique et le texte choisi par la Loi** : il ne
+lance pas un jet de décodage, ne compte pas d’exposition et ne modifie aucune jauge ou fiche.
+Les conséquences fictionnelles restent à la Loi. L’image des captures est un ornement du thème
+marqué comme pièce fictive de recette ; elle n’est pas un cladogramme officiel extrait du livre.
+
+**Vérifications de livraison :** moteur, hôte et médias privés, composants, extraction native
+des données d’archive et restauration en mémoire ; seize captures hors ligne à quatre largeurs.
+**À essayer dans GM-OS :** import du pilote, vraie sauvegarde, redémarrage, export/import `.gmos`
+et accès depuis les appareils du vrai Hub. Les captures hors ligne ne valent pas cet essai.
 
 ## Le Fiel et la Menace — le bandeau des réserves
 

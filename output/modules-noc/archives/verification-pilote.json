@@ -1,0 +1,26 @@
+{
+  "source": "C:\\Projet_David\\GM-OS-v5\\Export Dirvers\\corriges\\NOC-2.2.0.gmos-driver",
+  "sourceSha256": "ab2bca72a27fa6111ffa3ab1d0cdef3a2efd5571d2b6766f423465fc8945c6bc",
+  "cible": "C:\\Projet_David\\GM-OS-v5\\Export Dirvers\\corriges\\NOC-2.3.0.gmos-driver",
+  "sha256": "02d1a7e82acca4744d9cf022b7b8af3d46c040d66d48d203e00a3316e4d4b716",
+  "id": "custom-1776715362245",
+  "ficheId": "tpl-1776715362665",
+  "version": "2.3.0",
+  "constats": [],
+  "ficheInchangee": true,
+  "seulesModificationsDuPilote": [
+    "version",
+    "modulesDuJeu"
+  ],
+  "modules": [
+    {
+      "id": "noc-administration"
+    },
+    {
+      "id": "noc-sources-factions"
+    },
+    {
+      "id": "noc-archives-cladogrammes"
+    }
+  ]
+}

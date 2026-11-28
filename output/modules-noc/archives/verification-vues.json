@@ -1,0 +1,74 @@
+{
+  "mode": "Composants et moteur réels, fichier local Edge hors ligne, sans GM-OS ni réseau",
+  "preuves": [
+    {
+      "largeur": 1440,
+      "registreFermeParDefaut": true,
+      "registreRepliable": true,
+      "ratioPapier": 0.692,
+      "versionRevelee": 2,
+      "correctionPrivee": 3,
+      "ancienneVersionApresRetrait": 1,
+      "imageLocaleLue": true,
+      "imageNaturelle": [
+        1800,
+        1000
+      ],
+      "secretsAbsents": true,
+      "sansDebordement": true,
+      "cibles44px": true
+    },
+    {
+      "largeur": 1180,
+      "registreFermeParDefaut": true,
+      "registreRepliable": true,
+      "ratioPapier": 0.696,
+      "versionRevelee": 2,
+      "correctionPrivee": 3,
+      "ancienneVersionApresRetrait": 1,
+      "imageLocaleLue": true,
+      "imageNaturelle": [
+        1800,
+        1000
+      ],
+      "secretsAbsents": true,
+      "sansDebordement": true,
+      "cibles44px": true
+    },
+    {
+      "largeur": 768,
+      "registreFermeParDefaut": true,
+      "registreRepliable": true,
+      "ratioPapier": 0.954,
+      "versionRevelee": 2,
+      "correctionPrivee": 3,
+      "ancienneVersionApresRetrait": 1,
+      "imageLocaleLue": true,
+      "imageNaturelle": [
+        1800,
+        1000
+      ],
+      "secretsAbsents": true,
+      "sansDebordement": true,
+      "cibles44px": true
+    },
+    {
+      "largeur": 360,
+      "registreFermeParDefaut": true,
+      "registreRepliable": true,
+      "ratioPapier": 0.899,
+      "versionRevelee": 2,
+      "correctionPrivee": 3,
+      "ancienneVersionApresRetrait": 1,
+      "imageLocaleLue": true,
+      "imageNaturelle": [
+        1800,
+        1000
+      ],
+      "secretsAbsents": true,
+      "sansDebordement": true,
+      "cibles44px": true
+    }
+  ],
+  "erreurs": []
+}

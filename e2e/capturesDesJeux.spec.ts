@@ -43,6 +43,9 @@ import { PORT_FICHES_PAR_DEFAUT } from '../electron/portsDeGmOs';
  * `node outils/noc/administration/capturer.mjs` et `node outils/noc/sources/capturer.mjs`.
  * Les PNG du manuel sont étiquetés hors ligne ; import Electron, persistance réelle et Hub
  * réseau restent à essayer selon `output/modules-noc/sources/LIRE-MOI.md`.
+ * NOC M3 (28/11) : `node outils/noc/archives/capturer.mjs`, document large et registre
+ * repliable, seize captures hors ligne avec une image de recette. Recette Electron/Hub
+ * séparée dans `output/modules-noc/archives/LIRE-MOI.md`.
  */
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));

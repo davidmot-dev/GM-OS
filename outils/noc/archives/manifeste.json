@@ -1,0 +1,16 @@
+{
+  "versionContrat": 1,
+  "id": "noc-archives-cladogrammes",
+  "libelle": "Archives et cladogrammes",
+  "description": "Dossiers privés et pièces versionnées, images de documents ou cladogrammes, révélations ciblées et retrait des accès. La Loi prépare et transmet ; chaque joueur consulte uniquement les pièces révélées à son Héros.",
+  "version": "1.0.0",
+  "versionDonnees": 1,
+  "corpusCompatibles": ["noc"],
+  "commandes": [
+    { "id": "enregistrer-dossier", "roles": ["mj"] },
+    { "id": "enregistrer-piece", "roles": ["mj"] },
+    { "id": "reveler", "roles": ["mj"] },
+    { "id": "retirer", "roles": ["mj"] },
+    { "id": "archiver", "roles": ["mj"] }
+  ]
+}
