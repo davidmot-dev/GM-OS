@@ -1,0 +1,182 @@
+[
+  {
+    "titre": "Conception de coque, blindage et temps de construction",
+    "mecanique": "Définit le tonnage minimal (cinq tonnes, ou cent tonnes pour sauter), sept configurations de coque, le calcul de coque des vaisseaux massifs (un point par deux tonnes dès vingt-cinq mille tonnes, ou par une virgule cinq tonne dès cent mille tonnes), les coques doubles et cages à hamster, le blindage, les frais d'architecte d'un pour cent et la réduction du temps de construction selon le Niveau Technologique.",
+    "sections": [
+      "CONCEPTION D'UN VAISSEAU SPATIAL",
+      "CHECKLIST DE CONCEPTION",
+      "ÉTAPE 1: CRÉER UNE COQUE",
+      "TEMPS DE CONSTRUCTION"
+    ]
+  },
+  {
+    "titre": "Propulseurs, générateurs et passerelles",
+    "mecanique": "Étend les propulseurs de manœuvre et à réaction jusqu'au niveau seize, fixe la demande en énergie à dix pour cent de la coque multipliée par la poussée ou le saut, et détaille passerelles, cockpits, passerelles de commandement et cœurs d'ordinateur.",
+    "sections": [
+      "ÉTAPE 2: INSTALLER LES PROPULSEURS",
+      "ÉTAPE 3: INSTALLER LE GÉNÉRATEUR",
+      "ÉTAPE 5: INSTALLER LA PASSERELLE",
+      "CŒURS D'ORDINATEUR"
+    ]
+  },
+  {
+    "titre": "Capteurs, cabines et équipage de conception",
+    "mecanique": "Propose cinq gammes de capteurs (Modificateur de Dés de moins quatre à plus deux), les aménagements de cabines, zones communes et cryocapsules d'urgence, ainsi que les besoins en équipage et salaires mensuels selon que le vaisseau est petit ou lourd.",
+    "sections": [
+      "ÉTAPE 7: INSTALLER DES CAPTEURS",
+      "ÉTAPE 10: DÉTERMINER L'ÉQUIPAGE"
+    ]
+  },
+  {
+    "titre": "Tourelles, barbettes et baies d'armes",
+    "mecanique": "Encadre les points d'emport, les tourelles jusqu'à quatre canons (la tourelle quadruple donnant un Modificateur de Dés de plus trois en Défense Bout portant), les barbettes (douze tirs ou trois torpilles) et les baies petites, moyennes ou grandes.",
+    "sections": [
+      "ARMES ET ÉCRANS",
+      "Tourelles et montures fixes"
+    ]
+  },
+  {
+    "titre": "Armes spinales",
+    "mecanique": "Introduit quatre armes spinales massives (canon cinétique, à mésons, à particules et électromagnétique), trois niveaux d'améliorations selon le Niveau Technologique et une table d'ajustement infligeant jusqu'à moins dix de Modificateur de Dés à courte portée.",
+    "sections": [
+      "Armes spinales"
+    ]
+  },
+  {
+    "titre": "Missiles, torpilles, défense à bout portant et écrans",
+    "mecanique": "Ajoute de nouveaux missiles et torpilles (salves réduites de moitié toutes les cinq phases de déplacement), des batteries automatisées de défense à bout portant (laser ou gauss sur douze rounds), les écrans à mésons, les amortisseurs nucléaires et les boucliers.",
+    "sections": [
+      "ARMES DE DÉFENSE À BOUT PORTANT",
+      "ÉCRANS"
+    ]
+  },
+  {
+    "titre": "Options de structure, d'énergie et de propulsion",
+    "mecanique": "Chiffre les structures blindées, les coques modulaires, les systèmes d'urgence (cinq rounds à quatre-vingt-dix pour cent d'énergie), les batteries haute efficacité, les propulseurs à combustion rapide, les réservoirs pliables ou largables et les collecteurs interstellaires.",
+    "sections": [
+      "OPTIONS DES VAISSEAUX SPATIAUX",
+      "Structure",
+      "Énergie",
+      "Propulseurs"
+    ]
+  },
+  {
+    "titre": "Options internes, externes et approvisionnement",
+    "mecanique": "Ajoute stations de capteurs, aéro-ailerons (Modificateur de Dés plus deux en atmosphère), laboratoires, ateliers (Modificateur de Dés plus deux en Mécanique), chambres fortes, compartiments de réservoirs, ponts de construction, espaces d'amarrage et Unités de Fourniture (une par cent tonnes par jour).",
+    "sections": [
+      "Systèmes externes",
+      "Systèmes internes",
+      "Aménagements"
+    ]
+  },
+  {
+    "titre": "Stations spatiales: construction et combat",
+    "mecanique": "Adapte la conception aux stations (hors coques aérodynamiques, taille illimitée sans gravité), avec six paliers de centre de contrôle, chantiers spatiaux et règles de combat accordant un Modificateur de Dés de plus quatre pour toucher une station immobile.",
+    "sections": [
+      "STATIONS SPATIALES",
+      "Construction",
+      "Stations spatiales en combat",
+      "Options des stations spatiales"
+    ]
+  },
+  {
+    "titre": "Personnalisation et rééquipement des vaisseaux",
+    "mecanique": "Propose six modificateurs de Niveau Technologique (de Prototype précoce à Haute technologie, conférant un à trois Avantages ou Désavantages) et les coûts et délais de rééquipement majeur ou mineur en port spatial de classe A ou B.",
+    "sections": [
+      "PERSONNALISATION DES VAISSEAUX",
+      "Modification des niveaux technologiques",
+      "Rééquipement des vaisseaux"
+    ]
+  },
+  {
+    "titre": "Ordinateur et logiciels de bord",
+    "mecanique": "Ajoute les options d'ordinateur spécialisé en saut (plus cinq de Processeur dédié) et blindé contre les ions, ainsi que de nouveaux logiciels (Contrôle de tir avancé, Anti-piratage, Réseau de combat, Système de combat, Guerre électronique, Optimiseur d'écrans, Équipage virtuel).",
+    "sections": [
+      "L'ORDINATEUR DU VAISSEAU",
+      "OPTIONS POUR LES ORDINATEURS"
+    ]
+  },
+  {
+    "titre": "Capteurs avancés et détection initiale",
+    "mecanique": "Modifie la détection spatiale du livre de base par une table de Modificateurs de Dés (écart de Niveau Technologique, capteurs actifs plus deux, poussée active) et ajoute deux portées de détection: Très éloignée (quatorze ou plus) et Extrême.",
+    "sections": [
+      "CAPTEURS",
+      "Détection initiale"
+    ]
+  },
+  {
+    "titre": "Technologie exotique et équipement psionique spatial",
+    "mecanique": "Introduit des règles optionnelles pour propulseurs avancés (distorsion, repli spatial sur neuf niveaux, propulseur temporel sur dix niveaux, Contrôle de Franchissement), armes au plasma, à neutrons ou à tachyons, écrans déflecteurs et trois équipements psioniques (condensateur, cabine et blindage).",
+    "sections": [
+      "TECHNOLOGIE EXOTIQUE",
+      "Nouveaux propulseurs",
+      "Nouveaux écrans",
+      "Technologie psionique"
+    ]
+  },
+  {
+    "titre": "Rôles d'équipage et tâches de bord",
+    "mecanique": "Détaille les tests de compétences et difficultés propres à chaque poste (Administrateur, Artilleur, Astrogateur, Capitaine, Ingénieur, Intendant, Maintenance, Médecin, Officier, Opérateur de capteurs, Pilote, Marines).",
+    "sections": [
+      "RÔLES DE L'ÉQUIPAGE",
+      "Administrateur",
+      "Artilleur",
+      "Opérateur de capteurs"
+    ]
+  },
+  {
+    "titre": "Création de plans de pont",
+    "mecanique": "Fixe la procédure de tracé des plans de pont à l'échelle d'un carré pour zéro virgule cinq tonne, la numérotation des ponts de bas en haut et la légende normalisée des symboles.",
+    "sections": [
+      "CRÉER DES PLANS DE PONT"
+    ]
+  },
+  {
+    "titre": "Chasseurs et escadrons en combat",
+    "mecanique": "Regroupe les chasseurs en escadrons agissant comme une unité (Modificateur de Dés plus un par chasseur supplémentaire), précise le combat rapproché, le tir extérieur sur un dé à six faces pair ou impair, la défense à bout portant et la récupération sur test de Pilote (six ou plus).",
+    "sections": [
+      "CHASSEURS",
+      "Escadrons",
+      "Combat rapproché",
+      "Défense à bout portant",
+      "Récupération"
+    ]
+  },
+  {
+    "titre": "Batailles entre flottes: évaluation et manœuvres",
+    "mecanique": "Crée une échelle de combat de flotte en rounds de six minutes avec fiches dédiées, conversion du blindage (divisé par trois virgule cinq) et des écrans, Initiative incluant Tactique navale, sept Zones de portée, schéma des manœuvres, terrain céleste, dispersion et ralliement.",
+    "sections": [
+      "BATAILLE ENTRE FLOTTES",
+      "ÉVALUATION DE FLOTTE",
+      "ÉTAPES DU COMBAT DE FLOTTE",
+      "ÉTAPE DE MANŒUVRE",
+      "Manœuvres de flotte",
+      "Terrain céleste"
+    ]
+  },
+  {
+    "titre": "Batailles entre flottes: attaques, dégâts critiques et moral",
+    "mecanique": "Résout les tirs par batteries sans jet de toucher hors armes spinales, chiffre les dégâts des armes, missiles, torpilles et ions, les cinq niveaux de radiations, les coups critiques des grands vaisseaux (cargaison, armes, équipage, Renfort Cryo), la réparation et le moral par round.",
+    "sections": [
+      "ÉTAPE D’ATTAQUE",
+      "Étape des actions",
+      "Table des Coups critiques sur les grands vaisseaux"
+    ]
+  },
+  {
+    "titre": "Actions d'abordage et combats à bord",
+    "mecanique": "Précise les inspections de routine, les conditions d'abordage forcé, la décompression, la table des Tirs Manqués sur deux dés à six faces, les seuils de dégâts aux systèmes et les risques d'explosion des réservoirs de carburant.",
+    "sections": [
+      "ACTIONS D'ABORDAGE",
+      "Inspections de routine",
+      "Abordage forcé"
+    ]
+  },
+  {
+    "titre": "Catalogue des vaisseaux du Troisième Imperium",
+    "mecanique": "Rassemble cinquante-huit fiches chiffrées de chasseurs, navires, vaisseaux stellaires et vaisseaux-maîtres avec caractéristiques de construction, armement, logiciels, équipage et plans de pont.",
+    "sections": [
+      "VAISSEAUX SPATIAUX DU TROISIÈME IMPERIUM"
+    ]
+  }
+]
