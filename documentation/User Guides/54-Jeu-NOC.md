@@ -1,6 +1,6 @@
 # 🌌 Jeu — NOC
 
-> **Pilote décrit :** « NOC » **2.4.0**, préparé le 2026-11-29, amélioré contre le livre de base et les règles de Cabale de *Diffractions obsidionales*. Quatre modules : Bureau de l’Administration, Sources et factions, Archives et cladogrammes, Éveil et Transcendance. Identifiants conservés ; champ Progression relié à la fiche existante. [Pilote à réimporter avec « Remplacer »](../../Export%20Dirvers/corriges/NOC-2.4.0.gmos-driver). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+> **Pilote décrit :** « NOC » **2.4.0**, exporté le 2026-11-29, amélioré contre le livre de base et les règles de Cabale de *Diffractions obsidionales*. Quatre modules : Bureau de l’Administration, Sources et factions, Archives et cladogrammes, Éveil et Transcendance. Identifiants conservés ; champ Progression relié à la fiche existante. [Pilote à réimporter avec « Remplacer »](../../Export%20Dirvers/corriges/NOC-2.4.0.gmos-driver). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
 Les Héros résistent dans un monde enfermé dans l'Artefact. Trois choses rendent ce jeu différent
 dans GM-OS : les **dés de destin**, le **Fiel** qui déborde en **Menace**, et la **Cabale**, la

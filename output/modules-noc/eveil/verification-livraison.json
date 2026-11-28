@@ -42,7 +42,7 @@
     },
     {
       "fichier": "documentation/User Guides/54-Jeu-NOC.md",
-      "sha256": "6ca22ac8c9527ed2cfeb065613e67958834bd1b2ed311a1e6b835ef26fc3e7d8"
+      "sha256": "d97a2b3c956a62a0d14635f9cc45547e571c906daab587c93f529d86c637a739"
     },
     {
       "fichier": "e2e/capturesDesJeux.spec.ts",
