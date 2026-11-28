@@ -1530,7 +1530,7 @@ async function scenesDeTraveller(c: ContexteDeScene): Promise<void> {
     // Franc-Marchand du livre (p. 190), un saut d'un parsec préparé, l'Astrogation réussie (p. 153).
     await vue(c.campagne, 'modules-du-jeu');
     await expect(f.locator('[data-hub-consultation="modules-du-jeu-mj"]')).toBeVisible({ timeout: 15_000 });
-    await f.locator('article').filter({ has: f.getByRole('heading', { name: 'Vaisseau, sauts et commerce', exact: true }) })
+    await f.locator('article').filter({ has: f.getByRole('heading', { name: 'Vaisseau, sauts, commerce, combat, atlas et flottes', exact: true }) })
         .getByRole('button', { name: 'Ouvrir le pupitre', exact: true }).click();
     const pupitre = f.locator('[data-pupitre-vaisseau-traveller]');
     await expect(pupitre).toBeVisible({ timeout: 15_000 });
@@ -1579,6 +1579,78 @@ async function scenesDeTraveller(c: ContexteDeScene): Promise<void> {
     await fenetreDuPupitre.evaluate(w => w.setContentSize(1440, 2700));
     await f.waitForTimeout(3_500);
     await photographier(pupitre, 'jeu-traveller-commerce');
+
+    // TRV-M3 (28/11/2026) : l'onglet « Combat » — une tourelle double (laser pulsé, rampe de missiles)
+    // montée sur le Beowulf, la Corvette de patrouille du livre à Longue portée, l'Initiative, un tir
+    // du laser (Effet 3 saisi), la riposte tirée du pirate (ses lasers à faisceau ne portent pas à
+    // Longue : une salve de missiles, p. 163, 167).
+    await pupitre.locator('[data-onglet-combat]').click();
+    await pupitre.getByLabel('Monture à ajouter').selectOption('tourelle-double');
+    await pupitre.getByRole('button', { name: 'Ajouter', exact: true }).click();
+    await pupitre.getByLabel('Tourelle double, place 1').selectOption('laser-pulse');
+    await pupitre.getByLabel('Tourelle double, place 2').selectOption('rampe-missiles');
+    // TRV-M5 : la réserve de la monture se lit « Missile standard … 12 » (menu de munition et stock).
+    await expect(pupitre.locator('[data-armement="voyageurs"]')).toContainText('Missile standard');
+    await pupitre.getByRole('button', { name: 'Commencer le combat' }).click();
+    await pupitre.getByLabel('Nom de l’adversaire').fill('Le Charognard');
+    await pupitre.getByRole('button', { name: 'Ajouter un adversaire' }).click();
+    await expect(pupitre.locator('[data-vaisseau-combat]').nth(1)).toContainText('Le Charognard');
+    await pupitre.getByLabel('Total de 2D + Pilote').fill('9');
+    await pupitre.getByRole('button', { name: 'Lancer l’Initiative' }).click();
+    await expect(pupitre.locator('[data-etat-du-combat]')).toContainText('Round 1');
+    await pupitre.getByRole('button', { name: 'Phase suivante' }).click();
+    await pupitre.getByLabel('Effet de l’attaque').fill('3');
+    await pupitre.getByRole('button', { name: 'Valider', exact: true }).click();
+    await expect(pupitre.locator('[data-journal-du-combat]')).toContainText('Beowulf tire (Laser pulsé)');
+    await pupitre.locator('[data-attaque-adversaire]').getByRole('button', { name: 'Tirer' }).click();
+    await expect(pupitre.locator('[data-salves]')).toContainText('Le Charognard → Beowulf');
+    await f.waitForTimeout(3_500);
+    await photographier(pupitre, 'jeu-traveller-combat');
+
+    // TRV-M4 (28/11/2026) : l'onglet « Atlas » — le sous-secteur nommé, généré selon le livre (p. 242-256),
+    // la proposition gardée, puis la fiche d'un monde ouverte sur la carte.
+    await pupitre.locator('[data-onglet-atlas]').click();
+    await pupitre.getByLabel('Nom du sous-secteur').fill('La Traverse de Sel');
+    await pupitre.getByRole('button', { name: 'Nommer', exact: true }).click();
+    await expect(pupitre.locator('[data-etat-de-l-atlas]')).toContainText('La Traverse de Sel');
+    await pupitre.getByRole('button', { name: 'Générer le sous-secteur' }).click();
+    await pupitre.getByRole('button', { name: 'Tout garder' }).click();
+    await expect(pupitre.locator('[data-hex].trv-hex-monde').first()).toBeVisible();
+    await pupitre.locator('[data-hex].trv-hex-monde').first().click();
+    await expect(pupitre.locator('[data-fiche-du-monde]')).toContainText('généré selon le livre');
+    // La case suit l'état du moteur : elle se coche au retour de la commande.
+    await pupitre.locator('[data-fiche-du-monde]').getByLabel('Connu des Voyageurs').click();
+    await expect(pupitre.locator('[data-fiche-du-monde]').getByLabel('Connu des Voyageurs')).toBeChecked();
+    await f.waitForTimeout(3_500);
+    await photographier(pupitre, 'jeu-traveller-atlas');
+
+    // TRV-M5 (28/11/2026) : l'onglet « Flotte » — le Beowulf et sa flotte contre deux vaisseaux du livre
+    // à Longue portée, le vaisseau amiral, la fiche de flotte dépliée (Garde Haute p. 108-111),
+    // l'Initiative de flotte, puis un tir sans jet pour toucher (p. 116).
+    await pupitre.locator('[data-onglet-flotte]').click();
+    await pupitre.getByLabel('Nom de la flotte adverse').fill('Escadre du Charognard');
+    await pupitre.getByLabel('Portée de départ de la bataille').selectOption('longue');
+    await pupitre.getByRole('button', { name: 'Commencer la bataille' }).click();
+    const flotteA = pupitre.locator('[data-flotte="a"]'), flotteB = pupitre.locator('[data-flotte="b"]');
+    await flotteA.getByLabel('Fiche de départ, camp a').selectOption('voyageurs');
+    await flotteA.getByRole('button', { name: 'Ajouter', exact: true }).click();
+    await expect(flotteA.locator('[data-unite-de-flotte]')).toContainText('Beowulf');
+    await flotteB.getByRole('button', { name: 'Ajouter', exact: true }).click();
+    await flotteB.getByLabel('Fiche de départ, camp b').selectOption('escorte-rapprochee');
+    await flotteB.getByRole('button', { name: 'Ajouter', exact: true }).click();
+    await expect(flotteB.locator('[data-unite-de-flotte]')).toHaveCount(2);
+    await flotteA.getByRole('button', { name: 'Faire de Beowulf le vaisseau amiral' }).click();
+    await flotteB.locator('[data-unite-de-flotte]').first().getByRole('button', { name: 'Fiche', exact: true }).click();
+    await expect(flotteB.locator('[data-fiche-de-flotte]')).toContainText('Coque ajustée');
+    await pupitre.getByRole('button', { name: 'Lancer l’Initiative' }).click();
+    await expect(pupitre.locator('[data-etat-de-la-bataille]')).toContainText('Round 1');
+    await pupitre.getByRole('button', { name: 'Étape suivante' }).click();
+    await expect(pupitre.locator('[data-tir-de-flotte]')).toBeVisible();
+    await pupitre.locator('[data-tir-de-flotte]').getByRole('button', { name: /Résoudre le tir/ }).click();
+    await expect(pupitre.locator('[data-journal-de-flotte]')).toContainText('Beowulf tire');
+    await fenetreDuPupitre.evaluate(w => w.setContentSize(1440, 2900));
+    await f.waitForTimeout(3_500);
+    await photographier(pupitre, 'jeu-traveller-flotte');
 }
 
 /**

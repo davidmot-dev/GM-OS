@@ -4,6 +4,9 @@ import type { Poste, Role, Vaisseau, VueVaisseau } from '../../../../outils/trav
 import { ROLES, SALAIRES, VAISSEAUX_DU_LIVRE, carburantDuSaut, energieDuSaut } from '../../../../outils/traveller/vaisseau/moteur.mjs';
 import '../../../../outils/traveller/vaisseau/style.css';
 import { CommerceEquipage, CommerceTraveller } from './CommerceTraveller';
+import { CombatEquipage, CombatSpatialTraveller } from './CombatSpatialTraveller';
+import { AtlasEquipage, AtlasTraveller } from './AtlasTraveller';
+import { FlotteEquipage, FlotteTraveller } from './FlotteTraveller';
 
 /**
  * **Vaisseau et sauts — Traveller** (TRV-M1, 27/11/2026 ; spécification
@@ -15,7 +18,10 @@ import { CommerceEquipage, CommerceTraveller } from './CommerceTraveller';
  * `outils/traveller/vaisseau/`.
  *
  * TRV-M2 (28/11/2026) : un second onglet, « Commerce » (`CommerceTraveller.tsx`), sur le même état ;
- * la tablette voit aussi la caisse et la soute.
+ * la tablette voit aussi la caisse et la soute. TRV-M3 (28/11/2026) : un troisième, « Combat »
+ * (`CombatSpatialTraveller.tsx`) ; la tablette voit le combat en cours. TRV-M4 (28/11/2026) : un quatrième,
+ * « Atlas » (`AtlasTraveller.tsx`) ; la tablette voit la carte des mondes connus. TRV-M5 (28/11/2026) : un
+ * cinquième, « Flotte » (`FlotteTraveller.tsx`), la bataille entre flottes de *Garde Haute* ; la tablette la voit.
  */
 type Envoyer = (commande: CommandeDeModule) => Promise<ResultatDeModule>;
 type Props = { vue: VueVaisseau; envoyerCommande: Envoyer };
@@ -232,7 +238,7 @@ function Periode({ vue, envoyer }: { vue: VueVaisseau; envoyer: (id: string, cha
 /** **Le pupitre du meneur.** */
 export function PupitreVaisseauTraveller({ vue, envoyerCommande }: Props) {
     const { erreur, envoyer } = useEnvoi(envoyerCommande);
-    const [onglet, setOnglet] = useState<'vaisseau' | 'commerce'>('vaisseau');
+    const [onglet, setOnglet] = useState<'vaisseau' | 'commerce' | 'combat' | 'atlas' | 'flotte'>(vue.flotte ? 'flotte' : vue.combat ? 'combat' : 'vaisseau');
     const v = vue.vaisseau;
     return (
         <section className="trv-vaisseau" data-pupitre-vaisseau-traveller>
@@ -241,10 +247,13 @@ export function PupitreVaisseauTraveller({ vue, envoyerCommande }: Props) {
                 <div className="trv-onglets" role="tablist" aria-label="Pupitre du vaisseau">
                     <button type="button" role="tab" aria-selected={onglet === 'vaisseau'} onClick={() => setOnglet('vaisseau')}>Le vaisseau</button>
                     <button type="button" role="tab" aria-selected={onglet === 'commerce'} data-onglet-commerce onClick={() => setOnglet('commerce')}>Commerce</button>
+                    <button type="button" role="tab" aria-selected={onglet === 'combat'} data-onglet-combat onClick={() => setOnglet('combat')}>Combat</button>
+                    <button type="button" role="tab" aria-selected={onglet === 'atlas'} data-onglet-atlas onClick={() => setOnglet('atlas')}>Atlas</button>
+                    <button type="button" role="tab" aria-selected={onglet === 'flotte'} data-onglet-flotte onClick={() => setOnglet('flotte')}>Flotte</button>
                 </div>
             </div>
             {erreur && <p role="alert" className="trv-erreur">{erreur}</p>}
-            {onglet === 'commerce' ? <CommerceTraveller vue={vue} envoyer={envoyer} /> : !v ? (
+            {onglet === 'flotte' ? <FlotteTraveller vue={vue} envoyer={envoyer} /> : onglet === 'atlas' ? <AtlasTraveller vue={vue} envoyer={envoyer} /> : onglet === 'combat' ? <CombatSpatialTraveller vue={vue} envoyer={envoyer} /> : onglet === 'commerce' ? <CommerceTraveller vue={vue} envoyer={envoyer} /> : !v ? (
                 <div className="trv-carte"><p>Aucun vaisseau. Choisis-en un du livre (p. 186-220) ou saisis le tien.</p><ChoixDuVaisseau envoyer={envoyer} /></div>
             ) : (
                 <div className="trv-colonnes">
@@ -308,6 +317,8 @@ export function VueEquipageVaisseauTraveller({ vue }: { vue: VueVaisseau }) {
                 <h2>{v.nom}</h2>
                 <div className="trv-sous-titre">{modeleDe(v)}</div>
             </div>
+            <CombatEquipage vue={vue} />
+            <FlotteEquipage vue={vue} />
             {s && <div className="trv-bandeau" data-saut-en-cours>{s.etape === 'en-saut' && s.issue ? s.issue : `Saut de ${s.parsecs} parsec${s.parsecs > 1 ? 's' : ''} en préparation`}</div>}
             <h3>Le vaisseau</h3>
             <Jauge libelle="Coque" valeur={v.coque} max={v.coqueMax} />
@@ -321,6 +332,7 @@ export function VueEquipageVaisseauTraveller({ vue }: { vue: VueVaisseau }) {
             </table>
             {derniere && <p className="trv-carte trv-mono" data-derniere-periode>Période {derniere.numero} {derniere.statut === 'payee' ? 'payée' : 'omise'} : {fmt(derniere.total)} Cr</p>}
             <CommerceEquipage vue={vue} />
+            <AtlasEquipage vue={vue} />
         </section>
     );
 }

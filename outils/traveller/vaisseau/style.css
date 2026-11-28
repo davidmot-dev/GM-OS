@@ -87,3 +87,60 @@
 .trv-vaisseau td.trv-ligne input[type="number"] { width: 60px; margin-right: 4px; }
 .trv-vaisseau .trv-defile { max-height: 220px; overflow-y: auto; padding-right: 4px; }
 .trv-vaisseau .trv-defile-haut { max-height: 420px; }
+.trv-vaisseau .trv-mono, .trv-vaisseau .trv-caisse, .trv-vaisseau input.trv-petit { font-family: "IBM Plex Mono", "Courier New", monospace; }
+/* TRV-M3 (28/11/2026) — l'onglet Combat, d'après le dessin Stitch choisi par David (« Oui, deux corrections »). */
+.trv-vaisseau input.trv-petit { width: 52px; }
+.trv-vaisseau .trv-phases { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--trv-encre); margin-bottom: 8px; }
+.trv-vaisseau .trv-phases > span { text-align: center; padding: 6px; font-family: "Rajdhani", "Arial Narrow", Arial, sans-serif; font-weight: 700; text-transform: uppercase; border-right: 1px solid var(--trv-encre); }
+.trv-vaisseau .trv-phases > span:last-child { border-right: 0; }
+.trv-vaisseau .trv-phases > span.trv-phase-courante { background: var(--trv-ambre); color: #fff8e9; }
+.trv-vaisseau button.trv-large { width: 100%; }
+.trv-vaisseau .trv-deux-camps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; }
+.trv-vaisseau .trv-carte h4 { margin-top: 0; }
+.trv-vaisseau .trv-carte.trv-faite { opacity: .55; }
+.trv-vaisseau details > summary { cursor: pointer; font-family: "Rajdhani", "Arial Narrow", Arial, sans-serif; font-weight: 700; text-transform: uppercase; margin: 6px 0; }
+.trv-vaisseau input.trv-petit { font-family: "IBM Plex Mono", "Courier New", monospace; }
+/* TRV-M4 (28/11/2026) — l'onglet Atlas, d'après le dessin Stitch B choisi par David (hexagones jointifs). */
+.trv-vaisseau .trv-atlas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0; margin-top: 12px; border-top: 2px solid var(--trv-encre); }
+.trv-vaisseau .trv-atlas > .trv-colonne:first-child { border-right: 1px solid var(--trv-encre); }
+@container (max-width: 900px) { .trv-vaisseau .trv-atlas { grid-template-columns: minmax(0, 1fr); } .trv-vaisseau .trv-atlas > .trv-colonne:first-child { border-right: 0; } }
+.trv-vaisseau .trv-carte-svg { width: 100%; height: auto; display: block; background: var(--trv-papier); border: 1px solid var(--trv-encre); }
+.trv-vaisseau .trv-hex polygon { fill: #fffdf7; stroke: rgba(8, 11, 38, 0.35); stroke-width: 1; }
+.trv-vaisseau .trv-hex[role="button"] { cursor: pointer; }
+.trv-vaisseau .trv-hex-ambre polygon { stroke: var(--trv-ambre); stroke-width: 3; }
+.trv-vaisseau .trv-hex-rouge polygon { stroke: var(--trv-danger); stroke-width: 3; }
+.trv-vaisseau .trv-hex-propose polygon { stroke-dasharray: 4 3; stroke: var(--trv-encre); }
+.trv-vaisseau .trv-hex-choisi polygon { fill: #f1e2c8; stroke: var(--trv-ambre); stroke-width: 3; }
+.trv-vaisseau .trv-hex text, .trv-vaisseau .trv-hex-contenu text { text-anchor: middle; fill: var(--trv-encre); pointer-events: none; paint-order: stroke; stroke: #fffdf7; stroke-width: 3px; }
+.trv-vaisseau .trv-hex-contenu, .trv-vaisseau .trv-traits { pointer-events: none; }
+.trv-vaisseau .trv-hex-contenu circle { stroke-width: 1px; }
+.trv-vaisseau .trv-hex-numero { font: 9px "IBM Plex Mono", monospace; fill: var(--trv-sourdine) !important; }
+.trv-vaisseau .trv-hex-nom { font: 700 9px "Rajdhani", "Arial Narrow", sans-serif; text-transform: uppercase; }
+.trv-vaisseau .trv-hex-inconnu { font-style: italic; opacity: .7; }
+.trv-vaisseau .trv-hex-profil { font: 8px "IBM Plex Mono", monospace; }
+.trv-vaisseau .trv-hex-bases { font: 700 8px "IBM Plex Mono", monospace; }
+.trv-vaisseau .trv-hex-point { fill: var(--trv-encre); }
+.trv-vaisseau .trv-hex-ceinture { fill: none; stroke: var(--trv-encre); stroke-dasharray: 2 2; }
+.trv-vaisseau .trv-hex-geante { fill: var(--trv-ambre); }
+.trv-vaisseau .trv-voie { stroke: var(--trv-encre); stroke-width: 1.5; pointer-events: none; }
+.trv-vaisseau .trv-route { stroke: var(--trv-ambre); stroke-width: 1.2; stroke-dasharray: 5 4; opacity: .7; pointer-events: none; }
+.trv-vaisseau .trv-etiquette { border: 1px solid var(--trv-ambre); color: var(--trv-ambre); font-style: italic; font-size: 12px; padding: 0 6px; }
+.trv-vaisseau h3.trv-sans-trait { border-bottom: 0; margin: 0; padding: 0; }
+.trv-vaisseau .trv-profil-long { font-size: 18px; font-weight: 700; letter-spacing: .08em; border-bottom: 1px solid var(--trv-ambre); padding-bottom: 6px; }
+.trv-vaisseau textarea.trv-notes { width: 100%; min-height: 64px; font: inherit; border: 1px solid var(--trv-cadre); background: #fffdf7; padding: 6px; }
+
+/* TRV-M5 (28/11/2026) — la bataille de flottes : piste des portées, deux flottes face à face, fiche dépliée (dessin Stitch « A + fiche dépliée de B »). */
+.trv-vaisseau .trv-piste-portees { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; margin: 0.5rem 0; }
+.trv-vaisseau .trv-piste-portees > span:not(.trv-mono) { border: 1px solid currentColor; padding: 0.2rem 0.6rem; opacity: 0.7; }
+.trv-vaisseau .trv-piste-portees > span.trv-phase-courante { opacity: 1; font-weight: 700; border-width: 2px; }
+.trv-vaisseau .trv-flotte-camps { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.trv-vaisseau .trv-seuils { background-image: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(0, 0, 0, 0.45) calc(10% - 1px) 10%); }
+/* Dans une demi-colonne, la saisie et le calculé s'empilent (capture du 28/11 : deux grilles côte à côte se chevauchaient). */
+.trv-vaisseau .trv-fiche-depliee { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; border-top: 1px dashed currentColor; margin-top: 0.5rem; padding-top: 0.5rem; }
+.trv-vaisseau .trv-fiche-depliee .trv-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.25rem 1rem; }
+.trv-vaisseau .trv-fiche-depliee label { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
+.trv-vaisseau .trv-fiche-depliee label > input:not([type="checkbox"]):not(.trv-petit) { width: 9rem; min-width: 0; }
+.trv-vaisseau .trv-fiche-depliee .trv-petit { width: 4.5rem; flex: none; }
+.trv-vaisseau .trv-fiche-depliee table { width: 100%; }
+.trv-vaisseau .trv-calcule td { padding: 0.1rem 0.4rem; }
+.trv-vaisseau .trv-unite h4 .trv-etiquette { margin-left: 0.4rem; }

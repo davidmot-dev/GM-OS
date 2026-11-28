@@ -84,9 +84,9 @@ describe('les tables du commerce', () => {
 });
 
 describe('le commerce dans le module du vaisseau', () => {
-    it('le manifeste passe en version de données 2 et déclare les gestes du commerce', () => {
+    it('le manifeste déclare les gestes du commerce (données en version 2 depuis TRV-M2, 3 depuis TRV-M3)', () => {
         expect(validerLeManifeste(manifeste)).toEqual([]);
-        expect(manifeste.versionDonnees).toBe(2);
+        expect(manifeste.versionDonnees).toBeGreaterThanOrEqual(2);
         expect(manifeste.commandes.map(c => c.id)).toEqual(expect.arrayContaining(['escale', 'embarquer', 'acheter', 'vendre', 'mouvement']));
     });
 

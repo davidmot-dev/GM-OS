@@ -140,3 +140,153 @@ describe('l’onglet Commerce', () => {
         expect(document.querySelectorAll('button')).toHaveLength(0);
     });
 });
+
+/** TRV-M3 (28/11/2026) — l'onglet « Combat » sur le vrai moteur : préparation, Initiative, attaque, tablette. */
+describe('l’onglet Combat', () => {
+    const arme = (e: EtatVaisseau) => {
+        let x = moteur.appliquerCommande(e, { id: 'monture', charge: { vaisseau: 'voyageurs', monture: 'tourelle-simple' } } as CommandeVaisseau, MJ);
+        x = moteur.appliquerCommande(x, { id: 'armer', charge: { vaisseau: 'voyageurs', montureId: x.vaisseau!.armes[0]!.id, place: 0, arme: 'laser-pulse' } } as CommandeVaisseau, MJ);
+        return x;
+    };
+    const ouvrir = () => fireEvent.click(document.querySelector('[data-onglet-combat]')!);
+
+    it('commencer, ajouter la Corvette du livre, lancer l’Initiative', async () => {
+        render(<Banc depart={avec(BEOWULF)} />);
+        ouvrir();
+        fireEvent.click(screen.getByText('Commencer le combat'));
+        await waitFor(() => expect(document.querySelector('[data-etat-du-combat]')!.textContent).toContain('Préparation'));
+        fireEvent.change(screen.getByLabelText('Nom de l’adversaire'), { target: { value: 'Le Charognard' } });
+        fireEvent.click(screen.getByText('Ajouter un adversaire'));
+        await waitFor(() => expect(document.body.textContent).toContain('Le Charognard — Corvette de patrouille, 400 t'));
+        expect(document.querySelector('[data-armement]:not([data-armement="voyageurs"])')!.textContent).toContain('Rampe de missiles');
+        expect(document.body.textContent).toContain('Armement (4 montures)');
+        fireEvent.change(screen.getByLabelText('Total de 2D + Pilote'), { target: { value: '9' } });
+        fireEvent.click(screen.getByText('Lancer l’Initiative'));
+        await waitFor(() => expect(document.querySelector('[data-etat-du-combat]')!.textContent).toMatch(/Round 1 — Phase de manœuvre — Ordre : .*Beowulf \(10\)/));
+    });
+
+    it('l’attaque des Voyageurs : les MD affichés, l’Effet saisi, le coup au journal', async () => {
+        const e = [{ id: 'combat-commencer', charge: {} }, { id: 'adversaire', charge: { modele: 'corvette-de-patrouille', nom: 'Le Charognard', zone: 'longue' } },
+            { id: 'initiative', charge: { total: 9 } }, { id: 'phase-suivante', charge: {} }].reduce((x, c) => moteur.appliquerCommande(x, c as CommandeVaisseau, MJ), arme(avec(BEOWULF)));
+        render(<Banc depart={e} />);
+        expect(document.querySelector('[data-md-attaque]')!.textContent).toContain('portée Longue −2, laser pulsé +2 = MD +0');
+        fireEvent.change(screen.getByLabelText('Effet de l’attaque'), { target: { value: '3' } });
+        fireEvent.click(screen.getByText('Valider'));
+        await waitFor(() => expect(document.querySelector('[data-journal-du-combat]')!.textContent).toContain('Beowulf tire (Laser pulsé) sur Le Charognard'));
+    });
+
+    it('la tablette voit le combat, sans bouton', () => {
+        const e = [{ id: 'combat-commencer', charge: {} }, { id: 'adversaire', charge: { modele: 'corvette-de-patrouille', nom: 'Le Charognard', zone: 'moyenne' } }]
+            .reduce((x, c) => moteur.appliquerCommande(x, c as CommandeVaisseau, MJ), avec(BEOWULF));
+        render(<VueEquipageVaisseauTraveller vue={moteur.vuePour(e, { role: 'joueur', personnageId: 'kathya' })} />);
+        expect(document.querySelector('[data-combat-equipage]')!.textContent).toContain('Combat — préparation');
+        expect(document.querySelector('[data-jauge="Le Charognard"]')!.textContent).toContain('Moyenne160 / 160');
+        expect(document.querySelectorAll('button')).toHaveLength(0);
+    });
+});
+
+/** TRV-M4 (28/11/2026) — l'onglet « Atlas » sur le vrai moteur : noter, proposer et garder, voyager, tablette. */
+describe('l’onglet Atlas', () => {
+    const DES = [4, 4, 3, 4, 3, 4, 3, 4, 4, 5, 4, 4, 2, 3, 3, 4, 4, 2, 4, 3, 4, 5, 5, 3, 4, 4, 3, 4, 5, 4, 3, 3];
+    const ouvrir = () => fireEvent.click(document.querySelector('[data-onglet-atlas]')!);
+    const hex = (h: string) => fireEvent.click(document.querySelector(`[data-hex="${h}"]`)!);
+    const c = (id: string, charge: Record<string, unknown>) => ({ id, charge }) as CommandeVaisseau;
+
+    it('noter un monde de la campagne dans un hexagone vide', async () => {
+        render(<Banc depart={avec(BEOWULF)} />);
+        ouvrir();
+        expect(document.querySelectorAll('[data-hex]')).toHaveLength(80);
+        hex('0305');
+        fireEvent.change(screen.getByLabelText('Nom du nouveau monde'), { target: { value: 'Jenghe' } });
+        fireEvent.change(screen.getByLabelText('Profil du nouveau monde'), { target: { value: 'B544548-9' } });
+        fireEvent.click(screen.getByText('Noter le monde'));
+        await waitFor(() => expect(document.querySelector('[data-fiche-du-monde="jenghe"]')!.textContent).toContain('choisi par le meneur'));
+        expect(document.querySelector('[data-monde-sur-la-carte="0305"]')!.textContent).toContain('Jenghe');
+    });
+
+    it('la proposition du livre : la garder et la nommer', async () => {
+        render(<Banc depart={avec(BEOWULF, c('generer-monde', { hex: '0305', des: DES }))} />);
+        ouvrir();
+        hex('0305');
+        expect(document.querySelector('[data-proposition="0305"]')!.textContent).toContain('B666788-7  M S  G Ag Ga Ri');
+        fireEvent.change(screen.getByLabelText('Nom du monde proposé'), { target: { value: 'Pixie' } });
+        fireEvent.click(screen.getByText('Garder'));
+        await waitFor(() => expect(document.querySelector('[data-fiche-du-monde="pixie"]')!.textContent).toContain('généré selon le livre'));
+        expect(document.querySelector('[data-fiche-du-monde="pixie"]')!.textContent).toContain('Culture : 24 Honorable');
+    });
+
+    it('la destination prise sur la carte donne ses parsecs au commerce', async () => {
+        render(<Banc depart={avec(BEOWULF, c('noter-monde', { monde: { nom: 'Regina', profil: 'A788899-C', hex: '0104' } }),
+            c('noter-monde', { monde: { nom: 'Jenghe', profil: 'B544548-9', hex: '0305' } }), c('escale', { mondeId: 'regina' }))} />);
+        ouvrir();
+        hex('0305');
+        fireEvent.click(screen.getByText('Destination (2 parsecs)'));
+        fireEvent.click(document.querySelector('[data-onglet-commerce]')!);
+        await waitFor(() => expect(document.querySelector('[data-destination]')!.textContent).toContain('Parsecs 2'));
+    });
+
+    it('la tablette voit la carte des mondes connus seulement', () => {
+        const e = avec(BEOWULF, c('noter-monde', { monde: { nom: 'Regina', profil: 'A788899-C', hex: '0104', connu: true } }),
+            c('noter-monde', { monde: { nom: 'Secret', profil: 'C544548-9', hex: '0707' } }));
+        render(<VueEquipageVaisseauTraveller vue={moteur.vuePour(e, { role: 'joueur', personnageId: 'kathya' })} />);
+        expect(document.querySelector('[data-atlas-equipage]')!.textContent).toContain('Regina');
+        expect(document.querySelector('[data-atlas-equipage]')!.textContent).not.toContain('Secret');
+        expect(document.querySelectorAll('button')).toHaveLength(0);
+    });
+});
+
+/** TRV-M5 (28/11/2026) — Garde Haute : l'armement dans l'onglet Combat, l'onglet « Flotte », la tablette. */
+describe('Garde Haute : armement et bataille de flottes', () => {
+    const f = (geste: string, charge: Record<string, unknown> = {}) => ({ id: 'flotte', charge: { ...charge, geste } }) as CommandeVaisseau;
+
+    it('une baie de torpilles se monte et se charge depuis l’armement ; les Points d’emport s’affichent', async () => {
+        render(<Banc depart={avec(BEOWULF)} />);
+        fireEvent.click(document.querySelector('[data-onglet-combat]')!);
+        fireEvent.change(screen.getByLabelText('Monture à ajouter'), { target: { value: 'baie-p' } });
+        fireEvent.change(screen.getByLabelText('Arme de la monture'), { target: { value: 'baie-p-torpilles' } });
+        fireEvent.click(screen.getByText('Ajouter'));
+        await waitFor(() => expect(document.querySelector('[data-points-d-emport]')!.textContent).toContain('Points d’emport : 1 / 2'));
+        fireEvent.change(screen.getByLabelText('Munition, petite baie'), { target: { value: 't-nucleaire' } });
+        await waitFor(() => expect(document.querySelector('[data-armement="voyageurs"]')!.textContent).toContain('36'));
+        expect((screen.getByLabelText('Munition, petite baie') as HTMLSelectElement).value).toBe('t-nucleaire');
+    });
+
+    it('l’onglet Flotte : commencer, ajouter le vaisseau des Voyageurs et la Corvette, déplier la fiche calculée', async () => {
+        render(<Banc depart={avec(BEOWULF)} />);
+        fireEvent.click(document.querySelector('[data-onglet-flotte]')!);
+        fireEvent.click(screen.getByText('Commencer la bataille'));
+        await waitFor(() => expect(document.querySelector('[data-etat-de-la-bataille]')!.textContent).toContain('Préparation'));
+        fireEvent.change(screen.getByLabelText('Fiche de départ, camp a'), { target: { value: 'voyageurs' } });
+        fireEvent.click(document.querySelector('[data-flotte="a"]')!.querySelector('.trv-ligne:last-child button')!);
+        await waitFor(() => expect(document.querySelector('[data-flotte="a"]')!.textContent).toContain('Beowulf'));
+        fireEvent.click(document.querySelector('[data-flotte="b"]')!.querySelector('.trv-ligne:last-child button')!);
+        await waitFor(() => expect(document.querySelector('[data-flotte="b"]')!.textContent).toContain('Corvette de patrouille'));
+        const carte = document.querySelector('[data-flotte="b"] [data-unite-de-flotte]')!;
+        fireEvent.click([...carte.querySelectorAll('button')].find(b => b.textContent === 'Fiche')!);
+        await waitFor(() => expect(carte.querySelector('[data-fiche-de-flotte]')!.textContent).toContain('Coque ajustée46'));
+        expect(carte.textContent).toContain('Tourelles — Laser à faisceau');
+    });
+
+    it('le tir de flotte affiche sa formule, puis part au journal', async () => {
+        const e = avec(BEOWULF, f('commencer', { zone: 'courte' }), f('unite', { camp: 'a', type: 'vaisseau', fiche: { nom: 'Panthère', tonnage: 500_000, coque: 366_666, blindage: 17, nt: 15, poussee: 6 } }),
+            f('unite', { camp: 'b', type: 'vaisseau', modele: 'corvette-de-patrouille' }));
+        const a = e.flotte!.unites[0]!.id;
+        const pret = [f('arme', { unite: a, systeme: 'baie-p', arme: 'faisceau-particules', nombre: 50 }), f('initiative', { des: [3, 3, 3, 3] }), f('phase')]
+            .reduce((x, cmd) => moteur.appliquerCommande(x, cmd, MJ), e);
+        render(<Banc depart={pret} />);
+        fireEvent.click(document.querySelector('[data-onglet-flotte]')!);
+        expect(document.querySelector('[data-formule-de-tir]')!.textContent).toContain('(6 − 2) × 10 × 50 = 2');
+        fireEvent.click(screen.getByText(/Résoudre le tir/));
+        await waitFor(() => expect(document.querySelector('[data-journal-de-flotte]')!.textContent).toContain('Panthère tire (50 × petites baies'));
+        expect(document.querySelector('[data-flotte="b"]')!.textContent).toContain('0 / 46');
+    });
+
+    it('la tablette voit la bataille, sans le vaisseau amiral adverse ni bouton', () => {
+        let e = avec(BEOWULF, f('commencer'), f('unite', { camp: 'a', type: 'vaisseau', voyageurs: true }), f('unite', { camp: 'b', type: 'vaisseau', modele: 'corvette-de-patrouille' }));
+        e = moteur.appliquerCommande(e, f('camp', { camp: 'b', amiral: e.flotte!.unites[1]!.id }), MJ);
+        render(<VueEquipageVaisseauTraveller vue={moteur.vuePour(e, { role: 'joueur', personnageId: 'kathya' })} />);
+        expect(document.querySelector('[data-flotte-equipage]')!.textContent).toContain('Bataille de flottes — préparation — Portée Très longue');
+        expect(document.querySelector('[data-flotte-equipage]')!.textContent).not.toContain('★');
+        expect(document.querySelectorAll('button')).toHaveLength(0);
+    });
+});

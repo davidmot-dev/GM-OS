@@ -171,8 +171,8 @@ Depuis le 2026-11-27 (TRV-A6) :
 
 ![Le pupitre « Vaisseau et sauts » : le Beowulf (Franc-Marchand), un saut d'un parsec préparé, l'Astrogation réussie, la période de maintenance](captures/jeu-traveller-vaisseau.jpg)
 
-Depuis la version 2.3.0 (TRV-M1, 2026-11-27), le pilote déclare le module **Vaisseau, sauts et
-commerce** (**Cockpit › Modules du jeu › Ouvrir le pupitre**), onglet **Le vaisseau**. Livre p. 145-155 et 186-220 :
+Depuis la version 2.3.0 (TRV-M1, 2026-11-27), le pilote déclare le module **Vaisseau, sauts,
+commerce, combat et atlas** (**Cockpit › Modules du jeu › Ouvrir le pupitre**), onglet **Le vaisseau**. Livre p. 145-155 et 186-220 :
 
 - **le vaisseau** : un des **21 vaisseaux communs** du livre (de la Chaloupe au Croiseur mercenaire,
   valeurs relevées au livre) ou un vaisseau libre ; coque, Poussée, Énergie, carburant (dont non
@@ -235,6 +235,113 @@ vaisseau : rien n'est saisi deux fois, rien n'est débité deux fois. Livre p. 2
 
 La tablette voit la caisse, la soute et ce qui est à bord, pas les mouvements ni les offres.
 
+## Le combat spatial
+
+![L'onglet « Combat » : le Beowulf armé d'une tourelle double contre une Corvette de patrouille du livre, à Longue portée](captures/jeu-traveller-combat.jpg)
+
+Depuis le 2026-11-28 (TRV-M3), le même pupitre a un onglet **Combat**, sur le même état : les coups
+que prend le vaisseau des Voyageurs (coque, blindage, Poussée, Énergie, carburant, Propulseur-S)
+restent sur lui après le combat. Livre p. 160-170 :
+
+- **les armes** : chaque monture se garnit à la main avec les armes de la table p. 163 (laser à
+  faisceau, laser pulsé, rampe de missiles, lance-sable, barbette à particules) ; une tourelle par
+  100 t de coque. Les vaisseaux du livre arrivent avec leurs armes et leur NT (la Corvette de
+  patrouille, l'Escorte rapprochée…) ; la plupart ont des tourelles vides ;
+- **les adversaires** : un des 21 vaisseaux du livre, renommé, placé à une Zone de Portée, avec les
+  niveaux de son équipage (Pilote, Artilleur, Tactique, Électronique, Ingénieur) ;
+- **l'Initiative** (p. 161) : le pilote lance 2D + Pilote, le meneur saisit le total et l'Effet de
+  Tactique ; GM-OS ajoute la Poussée et tire celle des adversaires. Un vaisseau **surpris** n'agit
+  pas au premier round ;
+- **le round** : manœuvre, attaque, actions, « Phase suivante ». En **manœuvre**, la Poussée se
+  dépense face à chaque adversaire (« Se rapprocher », « S'éloigner », « Il approche », « Il fuit ») ;
+  elle s'accumule jusqu'au seuil de la zone (1, 1, 2, 5, 10, 25, 50). À Proche ou Adjacente, le
+  **combat rapproché** à 6 s (p. 168) est rappelé et se règle à la main ;
+- **l'attaque des Voyageurs** : GM-OS affiche les MD (portée, arme, tonnage de la cible, tir ciblé
+  à Courte ou moins, cible verrouillée) ; le joueur lance, le meneur saisit l'Effet. L'**évitement**
+  d'un adversaire qui a gardé de la Poussée se déduit seul. Dégâts : dés + Effet − blindage (+1 par
+  dé et par arme identique de la tourelle ; barbette × 3) ;
+- **l'attaque d'un adversaire** est tirée (2D + Artilleur + MD) ; le meneur coche **Évitement**
+  (MD − Pilote des Voyageurs, un point de Poussée) et saisit l'Effet du **sable** contre un laser ;
+- **les coups critiques** (Effet 6+ qui fait des dégâts) et les **dégâts soutenus** (chaque 10 % de
+  la coque) : localisation 2D, Sévérité, cumul ; les effets chiffrés de la table p. 165 s'appliquent
+  au vaisseau, les autres (capteurs, équipage, passerelle, cargaison) sont écrits au journal — les
+  blessures des occupants s'appliquent dans Combat-OS ;
+- **les missiles** : une salve par vaisseau, cible et round ; impact immédiat à Moyenne ou moins,
+  après 1, 4 ou 10 rounds au-delà ; **Guerre électronique** (phase d'actions) et **Défense à bout
+  portant** (au moment de l'impact) retirent des missiles ; à l'**Impact**, 2D + 1 par missile +
+  Intelligente, dégâts (4D − blindage) × Effet, plafonné au nombre de missiles ;
+- **les actions** : réparation rapide (Ingénieur 8+, MD − Sévérité, +1 par round ; l'effet est
+  suspendu 1D heures, la coque et ce qui est détruit restent), surcharge du Propulseur-M ou du
+  générateur, Leadership (Initiative du round suivant), recharge des tourelles ;
+- **l'abordage** à Portée Adjacente : les avantages de chaque camp se cochent, GM-OS tire les deux
+  2D et lit la table p. 170 (reprise 1D rounds plus tard si le combat continue).
+
+**L'armement de *Garde Haute*** (depuis le 2026-11-28, TRV-M5 ; *Garde Haute* p. 26-41, 100-101) se
+choisit dans les mêmes menus :
+
+- **les montures** : tourelles, monture fixe (trois armes), barbette, petite, moyenne et grande baie,
+  monture spinale (avec son facteur), batterie de défense à bout portant, écran. Elles se comptent
+  en **Points d'emport** — un par 100 t de coque, cinq pour une grande baie, le tonnage ÷ 100 pour
+  une spinale, aucun pour un écran ; une spinale ne dépasse ni sa taille maximale ni la moitié du
+  vaisseau. Toutes les armes des tables du livre y sont : canons à fusion, à plasma,
+  électromagnétiques, faisceaux de particules, perceuse laser, canons à ions, baies de mésons, de
+  missiles, de torpilles, de frappe orbitale, de répulseurs ;
+- **les dégâts** : AP retirée du blindage, mésons sans blindage, multiplicateur de la monture
+  (barbette × 3, baies × 10, × 20, × 100, spinale × 1 000), spinales à particules et
+  électromagnétique en pourcentage du blindage. Les baies ont MD−2 contre 2 000 t ou moins et MD−4
+  contre 100 t ou moins, les spinales MD−4 et MD−8 et ne visent rien sous 2 000 t, avec leur
+  ajustement de portée ; Frappe orbitale MD−8, Bombardement MD−12. Une arme à **ions** retire de
+  l'Énergie, rendue à la fin du round suivant (D3 rounds sur un Effet de 6+). Au-delà de 2 000,
+  10 000 et 100 000 t, le vaisseau visé échappe aux critiques par l'Effet des armes trop petites
+  (les dégâts soutenus comptent toujours) ;
+- **les munitions** : le menu de la monture charge une des 13 sortes de missiles ou 13 de torpilles
+  (stock plein). La salve vole selon sa **Poussée** (table p. 37), perd la moitié de ses missiles
+  toutes les cinq rounds de vol (sauf longue portée et torpilles), se triple à l'impact pour les
+  ogives multiples ; les torpilles ont MD−2 contre moins de 2 000 t, la torpille anti-radiation ne
+  touche que si la cible a fait de la guerre électronique ce round ou le précédent ;
+- **les réactions** : une **batterie** de défense retire 2D, 4D ou 6D missiles (Gauss plus faible
+  contre les missiles rapides, moitié contre les torpilles) ; un **répulseur** retire 1D × Effet
+  (× 2, × 5) ; les **écrans à mésons** et **amortisseurs nucléaires** réduisent les dégâts de leurs dés
+  × Effet et retirent le Rayonnement — Effet saisi pour les Voyageurs, une fois par round ;
+- **les escadrons** : un adversaire peut être un escadron de 2 à 12 chasseurs (le Chasseur léger du
+  livre, par exemple) : coques additionnées, un seul jet avec MD+1 par chasseur après le premier,
+  dégâts × Effet, un chasseur perdu à chaque coque d'appareil et à chaque coup critique.
+
+**Terminer le combat** garde les dégâts ; après une révision au chantier, « Coups critiques réparés
+au chantier » les efface. La tablette voit le round, les adversaires, leur portée et leur coque,
+les critiques du vaisseau et les salves qui arrivent.
+
+## L'atlas des mondes
+
+![L'onglet « Atlas » : le sous-secteur généré selon le livre, et la fiche d'un monde](captures/jeu-traveller-atlas.jpg)
+
+Depuis le 2026-11-28 (TRV-M4), le pupitre a un onglet **Atlas** : la carte d'un sous-secteur et
+ses mondes, les mêmes que ceux du commerce. Livre p. 242-257 :
+
+- **la carte** : 8 × 10 hexagones jointifs, numérotés colonne-ligne (0101 à 0810), les colonnes
+  paires un demi-hexagone plus bas, comme sur la carte du livre (p. 256). Un clic ouvre la fiche du
+  monde, ou propose de remplir l'hexagone ;
+- **générer** : « Générer le sous-secteur » tire la présence des mondes (1D 4+, selon la densité)
+  puis chaque monde jet par jet — Dimension, Atmosphère, température, Hydrographie, Population,
+  Gouvernement, factions, culture, Loi, astroport, NT, bases, géante gazeuse. Ce n'est qu'une
+  **proposition** : « Garder » (avec un nom, sinon « Monde 0305 »), « Relancer », « Effacer », ou tout
+  garder d'un coup. GM-OS signale une zone Ambre à examiner et un NT sous le minimum vital de
+  l'atmosphère ; la zone Rouge reste au meneur ;
+- **noter un monde de la campagne** dans un hexagone vide : nom, profil, zone, bases, géante gazeuse ;
+- **la fiche** : le profil lu en clair, les bases, les factions et la culture, la **provenance**
+  (« généré selon le livre », « généré puis modifié », « choisi par le meneur »), la case **Connu des
+  Voyageurs**, les notes du meneur ; « Corriger » change le profil, l'hexagone, la zone, les bases ;
+- **voyager** : « Escale ici » et « Destination (2 parsecs) » — la distance se compte sur la carte et
+  va au commerce et au saut ;
+- **les traits** : les voies de communication se tracent d'un monde à l'autre ; les **routes
+  commerciales** se calculent (Industriel ou Haute technologie avec Astéroïdes, Désert, Gelé ou
+  Non-industriel ; Population élevée ou Riche avec Agricole, Jardin ou Monde aquatique ; moins de
+  quatre parsecs, route de Saut 1 ou 2, p. 244-245).
+
+Les mondes notés avant l'atlas, aux escales du commerce, restent « hors de la carte » jusqu'à ce
+que « Corriger » leur donne un hexagone. La tablette voit la carte et la table des mondes connus,
+sans factions, culture, notes ni provenance.
+
 ## L'initiative
 
 ![La préparation de l'initiative : Tactique +2 aux Voyageurs, embuscade](captures/jeu-traveller-initiative.jpg)
@@ -261,6 +368,44 @@ fiche : le portrait, et le nom et l'espèce de la page 2, qu'elle recopie seule.
 les niveaux sans blessure et le choix de l'excédent n'ont pas de case imprimée : ils restent dans
 GM-OS. Une saisie GM-OS ne part vers la fiche HTML qu'après « Sauvegarder ».
 
+## La bataille de flottes
+
+![L'onglet « Flotte » : la flotte des Voyageurs contre l'escadre du Charognard à Longue portée, la fiche de flotte dépliée et le tir au journal](captures/jeu-traveller-flotte.jpg)
+
+Depuis le 2026-11-28 (TRV-M5), l'onglet **Flotte** joue la bataille entre flottes de *Garde Haute*
+(p. 100-122), pour une douzaine de vaisseaux ou plus. Elle ne touche pas au vaisseau des Voyageurs :
+sa fiche de flotte en est une copie.
+
+- **les flottes** : deux camps face à face, chacun avec sa ligne, ses escadrons de chasseurs et sa
+  réserve, et un **vaisseau amiral** (l'étoile de la carte). Chaque unité vient du vaisseau des
+  Voyageurs, d'un des 21 vaisseaux du livre ou d'une fiche vierge ;
+- **la fiche de vaisseau de flotte**, dépliée sous la carte : la saisie (Compétence d'équipage,
+  logiciels, NT, coque, blindage, batteries, tourelles laser, répulseurs, opérateurs, écrans,
+  lance-sables, systèmes d'armes, missiles) et ce que GM-OS en calcule (p. 108-112) : MD offensif
+  et des missiles, MD défensif, coque et blindage divisés par 3,5, seuils de 10 %, Défense de salve,
+  réserves d'écrans. Chaque valeur se **corrige** à la main ; vide, elle revient au calcul ;
+- **l'Initiative**, une fois par flotte (moyennes, Poussée du vaisseau le plus lent, Effet de
+  Tactique) ; la **manœuvre** sur la piste des portées, la Poussée se cumulant ; les **escadrons** se
+  lancent (tubes × 10 chasseurs par round) puis manœuvrent seuls ; le **terrain céleste** donne son
+  MD défensif ;
+- **le tir**, sans jet pour toucher : (Dégâts − blindage) × multiplicateur × nombre, puis
+  l'Efficacité des attaques (0 à × 1,5) ; la formule s'affiche avant de résoudre. La **spinale** tire
+  au jet (Effet saisi pour les Voyageurs). Les **salves** volent, puis la Défense de salve retire un
+  missile par point, une torpille pour deux ; les écrans, amortisseurs et lance-sables réduisent ce
+  qui reste. Les **ions** coupent Poussée ou systèmes (au choix du défenseur) ;
+- **les coups critiques** : un à chaque 10 % de la coque ajustée, un de plus si l'attaquant domine
+  (MD offensif + Compétence − MD défensif ≥ 4), sauf contre un vaisseau trop grand pour l'arme ;
+  Sévérité 1 puis +1 à chaque nouveau coup au même endroit ; la table de flotte (p. 118) s'applique
+  à la fiche (MD offensif, Poussée, blindage, systèmes, Compétence). Les **radiations** s'accumulent
+  jusqu'à neutraliser l'équipage ;
+- **les actions** : points de réparation (2 × Compétence + Auto-réparation) sur ce qui est
+  désactivé ; **test de Moral** — GM-OS calcule le MD et lance 2D, le meneur fixe la Compétence de la
+  flotte pour le round suivant, le livre ne disant pas l'effet (décision de David) ; rompre le
+  combat ; disperser ou rallier (chaîne Leadership puis Tactique) ; récupérer un escadron (Pilote
+  Routine, un échec abîme chasseurs et porte-vaisseaux).
+
+La tablette voit la portée, chaque flotte et la coque de ses unités, sans le vaisseau amiral adverse.
+
 ## Ce qui n'est pas dans le pilote
 
 - Les **chargeurs de rechange** ne se comptent pas ; les **attaques** de l'auto complet, l'**Explosion**
@@ -271,7 +416,11 @@ GM-OS. Une saisie GM-OS ne part vers la fiche HTML qu'après « Sauvegarder ».
   pas prévue : chaque adversaire fait son test.
 - Les **portées** sont les Zones de Portée des rencontres (p. 80) ; le MD d'une portée d'arme
   (courte +1, longue −2, extrême −4, p. 74) se règle au jet, dans « Autres MD ».
-- La **création de mondes** et le **combat spatial** vivent dans le corpus et l'Oracle, pas dans
-  des écrans. Au commerce, l'illégalité **locale** d'une marchandise (Niveau de loi, p. 251), les
+- L'atlas ne couvre qu'un sous-secteur : le secteur entier, les autres planètes d'un système et les
+  étoiles restent au meneur. Au combat spatial,
+  le combat rapproché à 6 s, les capteurs en détail et l'échelle terrestre restent au meneur ; de
+  *Garde Haute*, la conception des vaisseaux, la technologie exotique (sphère noire, armes nouvelles),
+  les conteneurs de sable autres que le sable, les missiles anti-torpille et à fragmentation en
+  interception, les munitions des canons et le Schéma des manœuvres de flotte aussi. Au commerce, l'illégalité **locale** d'une marchandise (Niveau de loi, p. 251), les
   amendes et les peines, les « Exotiques » et les passagers mémorables (table D66, p. 236) restent
   au meneur.

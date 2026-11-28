@@ -87,12 +87,17 @@ Rêve de Dragon propose **Terres Médianes du Rêve**, à sélectionner dans son
 officielle en couleur et son carnet restent dans le module ; rêve et fatigue se dépensent sur
 la fiche après validation du MJ. Le pupitre tire le d7, la rencontre et sa force selon la case ;
 la maîtrise se résout dans la carte « Haut-Rêve » de la fiche. Voir le [guide Rêves de Dragons](54-Jeu-Reves-de-Dragons.md).
-Traveller propose **Vaisseau, sauts et commerce** (pilote 2.3.0, TRV-M1 et TRV-M2) : le vaisseau de
+Traveller propose **Vaisseau, sauts, commerce, combat, atlas et flottes** (pilote 2.3.0, TRV-M1 à TRV-M5) : le vaisseau de
 l'équipage — un des 21 vaisseaux communs du livre ou le sien —, ses postes, le saut (l'Effet de
 l'Astrogation puis de l'Ingénieur, saisi par le meneur ; carburant, durée, saut dysfonctionnel), le
 ravitaillement et la période de maintenance (coûts et maintenance omise) ; et, dans l'onglet
 Commerce, la caisse du bord, l'escale (profil du monde, amarrage), les passagers, le fret, le
-courrier et le commerce spéculatif, marché noir compris. La tablette le lit sans le modifier. Voir le
+courrier et le commerce spéculatif, marché noir compris ; et, dans l'onglet Combat, le combat
+spatial (Initiative, portées, tirs, coups critiques, missiles, réparations, abordages), avec
+l'armement de *Garde Haute* (baies, spinales, munitions, batteries, écrans, escadrons) ; et, dans
+l'onglet Atlas, la carte du sous-secteur, ses mondes saisis ou générés selon le livre, les distances
+et les routes ; et, dans l'onglet Flotte, la bataille entre flottes de *Garde Haute* (fiches
+calculées, tirs sans jet, salves, critiques, moral). La tablette le lit sans le modifier. Voir le
 [guide Traveller](54-Jeu-Traveller.md).
 Les autres jeux attendent leurs modules compatibles.
 

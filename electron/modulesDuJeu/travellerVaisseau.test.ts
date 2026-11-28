@@ -126,15 +126,16 @@ describe('le module du vaisseau de Traveller', () => {
         expect(v.vuePour(e, MJ, { personnages: [{ id: 'kathya', nom: 'Kathya' }] }).personnages).toEqual([{ id: 'kathya', nom: 'Kathya' }]);
     });
 
-    it('C8 · un état invalide est refusé ; la migration garde l’état (version 2 depuis TRV-M2, 28/11)', () => {
+    it('C8 · un état invalide est refusé ; la migration garde l’état (version 3 depuis TRV-M3, 28/11)', () => {
         const e = avec(beowulf());
-        expect(v.migrerEtat(e, 2)).toEqual(e);
-        expect(() => v.migrerEtat({ ...e, vaisseau: { ...e.vaisseau, carburant: 99 } }, 2)).toThrow();
-        expect(() => v.migrerEtat(e, 3)).toThrow();
-        // Un état de TRV-M1 (version 1) garde son vaisseau et reçoit une caisse vide.
-        const { commerce: _commerce, ...v1 } = { ...e, version: 1 };
+        expect(v.migrerEtat(e, 5)).toEqual(e);
+        expect(() => v.migrerEtat({ ...e, vaisseau: { ...e.vaisseau, carburant: 99 } }, 5)).toThrow();
+        expect(() => v.migrerEtat(e, 6)).toThrow();
+        // Un état de TRV-M1 (version 1) garde son vaisseau, reçoit une caisse vide (TRV-M2) et son armement du livre (TRV-M3).
+        const { nt: _nt, armes: _armes, critiques: _critiques, ...vaisseauV1 } = e.vaisseau!;
+        const { commerce: _commerce, combat: _combat, atlas: _atlas, flotte: _flotte, ...v1 } = { ...e, version: 1, vaisseau: vaisseauV1 };
         expect(v.migrerEtat(v1, 1)).toEqual({ ...e, commerce: v.creerCommerce() });
-        expect(() => v.migrerEtat({ ...v1, vaisseau: { ...e.vaisseau, carburant: 99 } }, 1)).toThrow();
+        expect(() => v.migrerEtat({ ...v1, vaisseau: { ...vaisseauV1, carburant: 99 } }, 1)).toThrow();
     });
 
     it('C9 · chaque geste a sa ligne au journal', () => {

@@ -15459,9 +15459,7 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   pupitre passe désormais en deux colonnes selon la largeur du panneau. Deux passages de l'e2e ont
   échoué à l'étape de la fiche HTML (bibliothèque du moteur de fiches pas encore lue), sans lien avec
   ce lot ; le troisième a réussi.
-- **Reste** : l'**essai de David** — réimporter `corriges/Traveller-2.3.0` avec « Remplacer » ; dans
-  Cockpit › Modules du jeu, choisir le Franc-Marchand, confier deux postes, faire un saut (Effets
-  saisis), ravitailler, payer une période ; ouvrir l'accès d'une tablette.
+- **Essayé par David le 28/11** : « ok tout est bon ». Clos.
 
 ### 286 · Traveller — module « Commerce et exploitation » (TRV-M2) — 28/11/2026
 
@@ -15482,17 +15480,74 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   capture a montré des dizaines de lots de fret en colonne : regroupés et défilants.
 - **Relevé en passant** : deux tables de salaires dans le livre (p. 150 et p. 178) ; TRV-M1 garde la
   p. 150, le corpus cite la p. 178.
-- **Reste** : l'**essai de David** — dans Cockpit › Modules du jeu › « Vaisseau, sauts et commerce »,
-  onglet Commerce : noter une escale et une destination par leur profil, une semaine d'amarrage,
-  embarquer des passagers, accepter un lot, acheter puis revendre ailleurs, payer une période et voir
-  la caisse ; ouvrir l'accès d'une tablette.
+- **Essayé par David le 28/11** : « ok tout est bon ». Clos.
+
+### 287 · Traveller — module « Combat spatial et abordages » (TRV-M3) — 28/11/2026
+
+- **Demande de David** : « commence TRV-M3 ».
+- **Spécifié** : [spécification](2026-11-28-traveller-combat-spatial.md) — 12 critères, 6 tâches ;
+  chapitre « Combat spatial » relu au livre (p. 160-170) ; armes et NT des 21 vaisseaux du livre relevés.
+- **Décisions de David (28/11)** : « Tout sauf le rapproché » ; « Même module, onglet Combat » ;
+  « Vaisseaux du livre, armés à la main » ; « Voyageurs : Effet saisi ; adversaires : tirés ».
+- **Dessin** (28/11) : écran Stitch « Pupitre du meneur — Combat » ; David : « Oui, deux corrections »
+  (cases d'abordage pour les deux camps, journal sans préfixe).
+- **Livré le 28/11** (GM-OS fermé, feu vert de David) : `outils/traveller/vaisseau/combat.mjs` (tables et
+  règles), `vaisseaux.mjs` (armes et NT du livre), moteur en version 3 (armes montées, critiques,
+  combat ; vingt et une commandes ; migrations), manifeste 3.0.0 « Vaisseau, sauts, commerce et
+  combat » ; onglet « Combat » (`CombatSpatialTraveller.tsx`) et combat sur la tablette. Pilote
+  **inchangé** (2.3.0).
+- **Vérifié** : `tsc -b`, lint ; 115 fichiers d'essais (1 953 essais) d'`electron/` et des modules ;
+  e2e des captures de Traveller, capture `jeu-traveller-combat.jpg` relue (titres et armement replié
+  corrigés après la première).
+- **Essayé par David le 28/11** : « ok tout est bon ». Clos.
+
+### 288 · Traveller — module « Atlas des mondes » (TRV-M4) — 28/11/2026
+
+- **Demande de David** : « ok tout est bon, fini TRV-M4, pour info j'ai rempli le corpus avec le livre
+  Garde Haute » (le « ok tout est bon » a fait passer TRV-M1 à M3 en vert, § 285-287).
+- **Spécifié** : [spécification](2026-11-28-traveller-atlas-des-mondes.md) — 9 critères, 5 tâches ;
+  chapitre « Création de mondes et d'univers » relu au livre (p. 242-257), tables lues en image.
+- **Décisions de David (28/11)** : « Carte + génération complète » ; « Même module, onglet Atlas » ;
+  « Proposition à valider » ; « Monde par monde » ; dessin Stitch « B, hexagones jointifs ».
+- **Livré le 28/11** (GM-OS fermé, feu vert de David) : `outils/traveller/vaisseau/mondes.mjs` (tables,
+  génération, distances, routes), moteur en version 4 (mondes enrichis, atlas, huit commandes,
+  migration), manifeste 4.0.0 ; onglet « Atlas » (`AtlasTraveller.tsx`) et carte des mondes connus sur
+  la tablette. Pilote **inchangé** (2.3.0).
+- **Vérifié** : `tsc -b`, lint ; 116 fichiers d'essais (1 968 essais) ; e2e des captures de Traveller,
+  capture `jeu-traveller-atlas.jpg` relue (routes passées sous les noms après la première).
+- **Essayé par David le 28/11** : « ok tout est bon, fais le lot de garde haute ». Clos.
+
+### 289 · Traveller — « Garde Haute : armes lourdes, flottes et escadrons » (TRV-M5) — 28/11/2026
+
+- **Demande de David** : « ok tout est bon, fais le lot de garde haute ensuite commit et pousse » (le
+  « ok tout est bon » a fait passer TRV-M4 en vert, § 288).
+- **Spécifié** : [spécification](2026-11-28-traveller-garde-haute.md) — 12 critères, 6 tâches ;
+  *Garde Haute* relu au livre (armes et écrans p. 26-42, chasseurs p. 100-102, bataille entre flottes
+  p. 103-122), tables contrôlées en image.
+- **Décisions de David (28/11)** : « Armes + flottes + escadrons » ; « Onglet Flotte en plus » ;
+  « Calculée depuis la saisie » ; « Relire les fiches du lot » ; moral : « MD calculé, tu tranches » ;
+  dessin Stitch « A + fiche dépliée de B » ; « Oui, tout le supplément » (corpus commité à part).
+- **Livré le 28/11** (GM-OS fermé, feu vert de David) : `combat.mjs` (armement de *Garde Haute*),
+  `flottes.mjs` (bataille de flottes, neuf), moteur en version 5 (migration), manifeste 5.0.0
+  « Vaisseau, sauts, commerce, combat, atlas et flottes » — les gestes de la bataille passent par une
+  seule commande `flotte` (le contrat borne un manifeste à 64 commandes) ; onglet Combat enrichi,
+  onglet **Flotte** (`FlotteTraveller.tsx`), bataille sur la tablette. Corpus : cinq fiches relues
+  (`relu: true`). Pilote **inchangé** (2.3.0).
+- **Vérifié** : `tsc -b`, lint ; 36 fichiers d'essais (348 essais) des modules ; `corpusDerivable` et
+  manuel des jeux ; e2e des captures de Traveller, capture `jeu-traveller-flotte.jpg`.
+- **Reste** : l'**essai de David** — onglet Combat : monter une baie de torpilles, charger des
+  torpilles nucléaires, tirer ; un escadron de chasseurs adverse ; onglet Flotte : deux flottes, un
+  vaisseau amiral, une fiche dépliée et corrigée, Initiative, manœuvre, tir, salve, Moral.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 222 | **Traveller — TRV-M2 module « Commerce et exploitation »** | § 286 ; 🟠 livré le 28/11 — onglet Commerce du module du vaisseau : caisse, escale et amarrage, passagers, fret, courrier, spéculatif et marché noir ; pilote 2.3.0 inchangé | Onglet Commerce : une escale, des passagers, un achat puis une vente, une période payée | Essai de David |
-| 221 | **Traveller — TRV-M1 module « Vaisseau et sauts »** | § 285 ; 🟠 livré le 27/11 — 21 vaisseaux du livre, postes, saut, ravitaillement, période de maintenance ; pupitre et vue de l'équipage ; pilote 2.3.0 | Réimporter `corriges/Traveller-2.3.0` (« Remplacer ») ; un saut, une période, une tablette | Essai de David |
+| 225 | **Traveller — TRV-M5 « Garde Haute : armes lourdes, flottes et escadrons »** | § 289 ; 🟠 livré le 28/11 — armement de *Garde Haute* dans l'onglet Combat (baies, spinales, munitions, batteries, écrans, escadrons), onglet Flotte (bataille entre flottes, fiches calculées, moral), cinq fiches du corpus relues ; pilote 2.3.0 inchangé | Onglet Flotte : deux flottes, un tir, une salve, le Moral | Essai de David |
+| 224 | **Traveller — TRV-M4 module « Atlas des mondes »** | § 288 ; 🟢 livré le 28/11 — onglet Atlas du module du vaisseau : carte du sous-secteur, génération selon le livre en proposition, provenance, routes, escale et destination sur la carte ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |
+| 223 | **Traveller — TRV-M3 module « Combat spatial et abordages »** | § 287 ; 🟢 livré le 28/11 — onglet Combat du module du vaisseau : armes montées, Initiative, phases, portées, tirs, critiques, missiles, réparations, abordages ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |
+| 222 | **Traveller — TRV-M2 module « Commerce et exploitation »** | § 286 ; 🟢 livré le 28/11 — onglet Commerce du module du vaisseau : caisse, escale et amarrage, passagers, fret, courrier, spéculatif et marché noir ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |
+| 221 | **Traveller — TRV-M1 module « Vaisseau et sauts »** | § 285 ; 🟢 livré le 27/11 — 21 vaisseaux du livre, postes, saut, ravitaillement, période de maintenance ; pupitre et vue de l'équipage ; pilote 2.3.0, **essayé par David le 28/11** | — | — |
 | 220 | **Traveller — TRV-A6 dépenses et durées** | § 284 ; 🟢 livré le 27/11, **essayé par David le 27/11** — munitions « 26/30 », pouvoirs PSI, récupération, neutralisation, réveil ; pilote 2.2.0 | — | — |
 | 219 | **Traveller — TRV-A3 fiche alignée, TRV-A4 initiative, TRV-A5 PSI et Rads** | § 283 ; 🟢 livré le 27/11, **essayé par David le 27/11** — alignement chez tous les écrivains ; initiative DEX/INT, Tactique, embuscade ; PSI sans dépense, dose de Rads et Exposition ; pilote 2.1.0 ; essais et e2e réussis | — | — |
 | 218 | **Traveller — TRV-A1 jets demandés préparés, TRV-A2 dégâts d'une attaque** | § 282 ; 🟢 livré le 27/11, **essayé par David le 27/11** — préparation transmise à la tablette ; dégâts calculés (arme, Effet, FOR, rafale, armure − AP, DD) pour PNJ, Voyageur et animal ; essais et e2e réussis | — | — |
