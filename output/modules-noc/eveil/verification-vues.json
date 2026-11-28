@@ -1,0 +1,38 @@
+{
+  "mode": "Composants/moteur/raccord réels sur fichier local Edge hors ligne ; fiche et persistance en mémoire",
+  "preuves": [
+    {
+      "largeur": 1440,
+      "sansDebordement": true,
+      "cibles44px": true,
+      "paiementPuisRealisation": true,
+      "revelationsCiblees": true,
+      "secretsAbsents": true
+    },
+    {
+      "largeur": 1180,
+      "sansDebordement": true,
+      "cibles44px": true,
+      "paiementPuisRealisation": true,
+      "revelationsCiblees": true,
+      "secretsAbsents": true
+    },
+    {
+      "largeur": 768,
+      "sansDebordement": true,
+      "cibles44px": true,
+      "paiementPuisRealisation": true,
+      "revelationsCiblees": true,
+      "secretsAbsents": true
+    },
+    {
+      "largeur": 360,
+      "sansDebordement": true,
+      "cibles44px": true,
+      "paiementPuisRealisation": true,
+      "revelationsCiblees": true,
+      "secretsAbsents": true
+    }
+  ],
+  "erreurs": []
+}

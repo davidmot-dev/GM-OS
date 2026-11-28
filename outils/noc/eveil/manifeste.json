@@ -1,0 +1,20 @@
+{
+  "versionContrat": 1,
+  "id": "noc-eveil-transcendance",
+  "libelle": "Éveil et Transcendance",
+  "description": "Parcours privés des Héros, révélations ciblées et projets de Merveilles et Prodiges ; dépense confirmée sur la fiche, réalisation lors d’un intermède.",
+  "version": "1.0.0",
+  "versionDonnees": 1,
+  "corpusCompatibles": ["noc"],
+  "commandes": [
+    { "id": "heros", "roles": ["mj"] },
+    { "id": "jalon", "roles": ["mj"] },
+    { "id": "attestation", "roles": ["mj"] },
+    { "id": "projet", "roles": ["mj"] },
+    { "id": "reflet", "roles": ["mj"] },
+    { "id": "preparer-depense", "roles": ["mj"] },
+    { "id": "realiser", "roles": ["mj"] },
+    { "id": "reveler", "roles": ["mj"] },
+    { "id": "retirer", "roles": ["mj"] }
+  ]
+}

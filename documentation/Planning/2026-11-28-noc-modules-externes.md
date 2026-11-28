@@ -2,7 +2,7 @@
 
 > Demande de David (28/11) : « commence les modules externes possibles pour NOC ».
 > Réponse du 28/11 : « Non, GM-OS est fermé ».
-> État : NOC-M1, M2 et M3 livrés le 28/11, à essayer dans GM-OS par David ; pilote 2.3.0 à réimporter avec Remplacer. M1/M2 commités `837710a5`, M3 distinct et non commité.
+> État : NOC-M1/M2/M3 livrés le 28/11, M4 le 29/11, à essayer dans GM-OS par David ; pilote 2.4.0 à réimporter avec Remplacer. M1/M2 commités `837710a5`, M3 `125421ef` ; commit M4 demandé ensuite le 29/11. Débit de Progression relié à la fiche et disposition choisis par David.
 > [Suite M2 : Sources et factions, règles, preuves et recette](2026-11-28-noc-sources-et-factions.md), registre § 291. Les détails et vérifications ci-dessous restent ceux de la livraison historique M1.
 > [Suite M3 : Archives et cladogrammes, document large et registre repliable](2026-11-28-noc-archives-et-cladogrammes.md), registre § 292.
 > Registre § 290 ; les changements antérieurs du registre et de la synthèse sont conservés.
@@ -16,7 +16,7 @@ La revue précédente proposait quatre modules, à prendre dans cet ordre :
 | NOC-M1 | Bureau de l’Administration | Documents, effets de Bureau, délais, validité, quota par aventure, consultation ciblée sur les tablettes |
 | NOC-M2 | Cabale : Sources et factions — livré le 28/11, essai David attendu | Sources et Atouts, Marqué/Exclusion, pistes de faction, Contacts et Faveurs natifs, raccord récupérable ; [livraison 2.2.0](2026-11-28-noc-sources-et-factions.md) |
 | NOC-M3 | Archives et cladogrammes — livré le 28/11, essai David attendu | Dossiers privés, images et versions révélées figées, retrait ciblé, document large et registre repliable ; [livraison 2.3.0](2026-11-28-noc-archives-et-cladogrammes.md) |
-| NOC-M4 | Éveil et Transcendance | Parcours et révélations individuels, Talents exceptionnels, Merveilles et Prodiges ; règles à relire avant toute automatisation |
+| NOC-M4 | Éveil et Transcendance — livré le 29/11, à essayer | [Livraison](2026-11-28-noc-eveil-et-transcendance.md), 14 critères/8 tâches ; livre relu p. 200–209/262–263, débit natif de 2 Progression, reçus/reprise et réalisation différée ; 709 essais distincts, seize captures, pilote 2.4.0 |
 
 Le premier lot est **NOC-M1**. Les réserves des Héros et de la Cabale, Fiel/Menace, les Contacts,
 Faveurs et le repos restent gérés par leurs outils existants. Chaque autre module fera l’objet

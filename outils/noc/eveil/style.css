@@ -1,0 +1,17 @@
+/* M4 : disposition choisie par David le 28/11, ornements du thème NOC existant. */
+.noc-eveil { max-width: 100%; min-width: 0; }
+.noc-eveil .noc-eveil-colonnes { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; margin-top: 16px; }
+.noc-eveil .noc-eveil-colonnes > *, .noc-eveil .noc-actions > * { min-width: 0; }
+.noc-eveil .noc-actions label { flex: 1 1 200px; }
+.noc-eveil .noc-papier { min-height: 0; padding: 30px; }
+.noc-eveil[data-noc-eveil-mj] .noc-papier { width: 100%; max-width: none; margin: 0 0 16px; }
+.noc-eveil .noc-papier input, .noc-eveil .noc-papier textarea, .noc-eveil .noc-papier select { color: var(--noc-encre); background: #e6e1dc; border-color: #96837b; }
+.noc-eveil .noc-papier label { color: var(--noc-encre); font-size: 16px; }
+.noc-eveil .noc-eveil-texte { white-space: pre-wrap; overflow-wrap: anywhere; }
+.noc-eveil article, .noc-eveil p, .noc-eveil h3, .noc-eveil button { overflow-wrap: anywhere; }
+.noc-eveil .noc-eveil-colonnes aside > button { width: 100%; margin: 6px 0; }
+.noc-eveil [role=tablist] { border-bottom: 1px solid var(--noc-bord); padding: 8px 0; }
+.noc-eveil [role=tab][aria-selected=true] { border-bottom: 3px solid var(--noc-accent); color: var(--noc-accent); }
+.noc-eveil details { margin-top: 16px; }
+.noc-eveil [role=alert] { border: 1px solid var(--noc-erreur); padding: 10px; color: var(--noc-erreur); }
+@container (max-width: 760px) { .noc-eveil .noc-eveil-colonnes { grid-template-columns: minmax(0, 1fr); } .noc-eveil .noc-papier { padding: 26px 16px; } }

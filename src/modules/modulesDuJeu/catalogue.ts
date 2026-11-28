@@ -11,6 +11,7 @@ import manifesteVaisseauTraveller from '../../../outils/traveller/vaisseau/manif
 import manifesteAdministrationNoc from '../../../outils/noc/administration/manifeste.json';
 import manifesteSourcesNoc from '../../../outils/noc/sources/manifeste.json';
 import manifesteArchivesNoc from '../../../outils/noc/archives/manifeste.json';
+import manifesteEveilNoc from '../../../outils/noc/eveil/manifeste.json';
 import type { ModuleDuCatalogue, ModuleDuPilote, ReferenceDeModuleDuJeu } from './types';
 
 // Registre explicite : aucun chemin, script ou URL fourni par un pilote n'est exécuté.
@@ -24,7 +25,10 @@ if (validerLeManifeste(manifesteDune).length) throw new Error('Manifeste Dune in
 if (validerLeManifeste(manifesteVaisseauTraveller).length) throw new Error('Manifeste du vaisseau de Traveller invalide.');
 if (validerLeManifeste(manifesteAdministrationNoc).length) throw new Error('Manifeste du Bureau NOC invalide.');
 if (validerLeManifeste(manifesteArchivesNoc).length) throw new Error('Manifeste des archives NOC invalide.');
+if (validerLeManifeste(manifesteEveilNoc).length) throw new Error('Manifeste Éveil et Transcendance NOC invalide.');
 export const CATALOGUE_DES_MODULES: readonly ModuleDuCatalogue[] = [
+    { id: manifesteEveilNoc.id, libelle: manifesteEveilNoc.libelle, description: manifesteEveilNoc.description,
+        corpusCompatibles: manifesteEveilNoc.corpusCompatibles, adaptation: 'prete' },
     { id: manifesteArchivesNoc.id, libelle: manifesteArchivesNoc.libelle, description: manifesteArchivesNoc.description,
         corpusCompatibles: manifesteArchivesNoc.corpusCompatibles, adaptation: 'prete' },
     { id: manifesteSourcesNoc.id, libelle: manifesteSourcesNoc.libelle, description: manifesteSourcesNoc.description,

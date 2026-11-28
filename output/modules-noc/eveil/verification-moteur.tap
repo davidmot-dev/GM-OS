@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: catalogue : 28 Talents en 7 Domaines et neuf créations sourcées
+ok 1 - catalogue : 28 Talents en 7 Domaines et neuf créations sourcées
+  ---
+  duration_ms: 0.768
+  type: 'test'
+  ...
+# Subtest: coût fixe 2, aucune réserve implicite ni coercition de chaîne/booleen
+ok 2 - coût fixe 2, aucune réserve implicite ni coercition de chaîne/booleen
+  ---
+  duration_ms: 1.5697
+  type: 'test'
+  ...
+# Subtest: illumination historique obligatoire mais solde non assimilé à cet historique
+ok 3 - illumination historique obligatoire mais solde non assimilé à cet historique
+  ---
+  duration_ms: 1.3865
+  type: 'test'
+  ...
+# Subtest: une illumination passée ne peut être effacée
+ok 4 - une illumination passée ne peut être effacée
+  ---
+  duration_ms: 0.3104
+  type: 'test'
+  ...
+# Subtest: niveau permanent 6 ou 7, pas 5 ; ne dépend pas d’un état Éveillé inventé
+ok 5 - niveau permanent 6 ou 7, pas 5 ; ne dépend pas d’un état Éveillé inventé
+  ---
+  duration_ms: 0.3237
+  type: 'test'
+  ...
+# Subtest: attestation de Destin immuable, Talent adapté et une opération seulement
+ok 6 - attestation de Destin immuable, Talent adapté et une opération seulement
+  ---
+  duration_ms: 0.7129
+  type: 'test'
+  ...
+# Subtest: une attestation d’Ingénierie ne finance pas une Merveille
+ok 7 - une attestation d’Ingénierie ne finance pas une Merveille
+  ---
+  duration_ms: 0.1958
+  type: 'test'
+  ...
+# Subtest: intention, paiement et réalisation séparés ; pas de mutation du paramètre
+ok 8 - intention, paiement et réalisation séparés ; pas de mutation du paramètre
+  ---
+  duration_ms: 0.5305
+  type: 'test'
+  ...
+# Subtest: annuler sans reçu garde le brouillon et aucune dépense
+ok 9 - annuler sans reçu garde le brouillon et aucune dépense
+  ---
+  duration_ms: 0.1719
+  type: 'test'
+  ...
+# Subtest: tous couper conserve l’intention interrompue et autorise l’acquittement d’un reçu existant
+ok 10 - tous couper conserve l’intention interrompue et autorise l’acquittement d’un reçu existant
+  ---
+  duration_ms: 0.2769
+  type: 'test'
+  ...
+# Subtest: mauvais acquittement et identifiant déjà payé refusés
+ok 11 - mauvais acquittement et identifiant déjà payé refusés
+  ---
+  duration_ms: 0.2806
+  type: 'test'
+  ...
+# Subtest: projet changé, données surnuméraires et édition d’une création payée refusés
+ok 12 - projet changé, données surnuméraires et édition d’une création payée refusés
+  ---
+  duration_ms: 0.3025
+  type: 'test'
+  ...
+# Subtest: doublon d’un effet fixe refusé même sous un autre nom
+ok 13 - doublon d’un effet fixe refusé même sous un autre nom
+  ---
+  duration_ms: 0.3254
+  type: 'test'
+  ...
+# Subtest: ajouter une fonction : même condition, coût 2 et réalisation distincte
+ok 14 - ajouter une fonction : même condition, coût 2 et réalisation distincte
+  ---
+  duration_ms: 0.9146
+  type: 'test'
+  ...
+# Subtest: révélation figée, privée par défaut, sans notes ni autres Héros
+ok 15 - révélation figée, privée par défaut, sans notes ni autres Héros
+  ---
+  duration_ms: 0.8332
+  type: 'test'
+  ...
+# Subtest: joueur, faux Héros et lecteur absent refusés
+ok 16 - joueur, faux Héros et lecteur absent refusés
+  ---
+  duration_ms: 0.1397
+  type: 'test'
+  ...
+# Subtest: relecture stricte et aller-retour JSON conservent le travail sans migration destructive
+ok 17 - relecture stricte et aller-retour JSON conservent le travail sans migration destructive
+  ---
+  duration_ms: 0.4538
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.9847

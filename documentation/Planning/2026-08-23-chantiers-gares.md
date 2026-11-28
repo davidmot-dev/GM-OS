@@ -15600,12 +15600,37 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   fiche/identifiants inchangés et M1/M2 conservés ; [notice](../../output/modules-noc/archives/LIRE-MOI.md).
 - **Restant :** import Electron, vraie sauvegarde, redémarrage, export/import `.gmos`, vrai Hub
   et appareils physiques, à essayer par David. Aucun effet chiffré de cladogramme annoncé.
-  Commit M3 demandé ensuite par David : « commit et commence le module 4 » (28/11).
+  M3 commité ensuite dans `125421ef`, à la demande « commit et commence le module 4 » (28/11).
+
+### 293 · NOC-M4 — Éveil et Transcendance — 28/11/2026
+
+- David : « commit et commence le module 4 ». M3 commité dans **`125421ef`**, 65 fichiers,
+  sans push ; modifications étrangères préservées, hook des deux guides terminé avec succès.
+- [Spécification](2026-11-28-noc-eveil-et-transcendance.md) : 14 critères, 8 tâches. Parcours
+  et révélations individuels, catalogue des 28 Talents 6–7, projets de Merveilles et Prodiges.
+- David choisit le **débit natif des 2 Progression**, avec confirmation et reprise sans
+  double débit ; ajout de fonction soumis à la même condition d’accès que la création.
+- Livre directement relu p. 200–209/262–263, tables et créations p. 205–207 inspectées en
+  image. Champ HTML `progression.points` présent, mais sans correspondance native : raccord
+  et reprise explicite des anciennes fiches nécessaires, aucune réserve parallèle.
+- **Livré le 29/11, essai David attendu.** David retient la disposition : « Oui, retenir cette
+  disposition ». Trois onglets, registre repliable, document large, mêmes SVG NOC et confirmation
+  à droite. Paiement et réalisation à l’intermède séparés, copies révélées figées.
+- **709 essais distincts réussis**, types/lint/build, seize captures hors ligne ; hôte en
+  mémoire, raccord du poste, pannes/reprises, vrai rapprochement des champs, extraction et
+  clonage des preuves éprouvés. Clé des reçus M2 manquante au schéma commun corrigée.
+- [Pilote NOC 2.4.0](../../Export%20Dirvers/corriges/NOC-2.4.0.gmos-driver), zéro constat,
+  identifiants/M1/M2/M3 conservés ; ajout Progression vide, reliée à la fiche. Ouvrir la fiche
+  existante pour reprendre son solde avant toute dépense. [Notice](../../output/modules-noc/eveil/LIRE-MOI.md).
+- **Restant :** import Electron, vraie persistance/redémarrage et export/import `.gmos`, vrai
+  Hub/tablettes et essai de David. Commit M4 demandé ensuite le 29/11 ; données et changements étrangers préservés.
+  [État et reprise](2026-11-29-etat-et-reprise-codex-noc-eveil.md).
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 229 | **NOC-M4 — Éveil et Transcendance** | § 293 ; 🟠 livré le 29/11, pilote 2.4.0 ; 709 essais, types/lint/build, seize captures ; dessin et débit natif choisis ; M3 commité `125421ef` ; commit M4 demandé le 29/11 | Réimporter avec Remplacer, reprendre la Progression depuis la fiche et éprouver créations/reprise/Hub | Essai David, vraie persistance, import Electron et Hub à faire |
 | 228 | **NOC-M3 — Archives et cladogrammes** | § 292 ; 🟠 livré le 28/11, pilote 2.3.0 ; document large choisi, 450 essais, types/lint/build, seize captures hors ligne ; M1/M2 commités `837710a5` | Réimporter avec Remplacer ; tester versions, images et retraits ciblés sur le vrai Hub | Essai David, import Electron et vraie sauvegarde à faire |
 | 227 | **NOC-M2 — Sources et factions de la Cabale** | § 291 ; 🟠 livré le 28/11, pilote 2.2.0 ; 462 essais distincts, types/lint/build, douze captures hors ligne ; M1 conservé | Réimporter avec Remplacer ; éprouver gains, Exclusion, Faveurs, reprise et accès joueurs | Essai David, import Electron, persistance réelle et vrai Hub à faire |
 | 226 | **NOC — module Bureau de l’Administration** | § 290 ; 🟠 livré le 28/11 — vues Loi/joueurs, règles de formulaires, ornements NOC ; 109 essais, types/lint/build, huit captures hors ligne relues ; pilote 2.1.0 | Réimporter avec Remplacer ; déposer, avancer le temps et délivrer ; vérifier un bénéficiaire et un autre joueur | Essai de David, import Electron/Hub réseau non exécutés |

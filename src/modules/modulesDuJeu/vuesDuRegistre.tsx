@@ -80,6 +80,10 @@ const mjAdministrationNoc = lazy(async () => {
     return { default: (props: Props) => <PupitreAdministrationNoc vue={props.vue as import('../../../outils/noc/administration/moteur.mjs').VueAdministrationMJ} envoyerCommande={props.envoyerCommande} /> };
 });
 const REGISTRE_DES_VUES = new Map([
+    ['noc-eveil-transcendance', {
+        joueur: lazy(async () => { const { VueJoueurEveilNoc } = await import('./eveilNoc/VuesEveilNoc'); return { default: (p: Props) => <VueJoueurEveilNoc vue={p.vue as import('../../../outils/noc/eveil/moteur.mjs').VueEveilJoueur} /> }; }),
+        mj: lazy(async () => { const { PupitreEveilNoc } = await import('./eveilNoc/VuesEveilNoc'); return { default: (p: Props) => <PupitreEveilNoc vue={p.vue as import('../../../outils/noc/eveil/moteur.mjs').VueEveilMJ} envoyerCommande={p.envoyerCommande} surLePoste={p.lieu !== 'tablette'} /> }; }),
+    }],
     ['noc-archives-cladogrammes', {
         joueur: lazy(async () => { const { VueJoueurArchivesNoc } = await import('./archivesNoc/VuesArchivesNoc'); return { default: (p: Props) => <VueJoueurArchivesNoc vue={p.vue as import('../../../outils/noc/archives/moteur.mjs').VueArchivesJoueur} /> }; }),
         mj: lazy(async () => { const { PupitreArchivesNoc } = await import('./archivesNoc/VuesArchivesNoc'); return { default: (p: Props) => <PupitreArchivesNoc vue={p.vue as import('../../../outils/noc/archives/moteur.mjs').VueArchivesMJ} envoyerCommande={p.envoyerCommande} /> }; }),

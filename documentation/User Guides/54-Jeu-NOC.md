@@ -1,6 +1,6 @@
 # 🌌 Jeu — NOC
 
-> **Pilote décrit :** « NOC » **2.3.0**, exporté le 2026-11-28, amélioré contre le livre de base et les règles de Cabale de *Diffractions obsidionales*. Trois modules : Bureau de l’Administration, Sources et factions de la Cabale, Archives et cladogrammes ; fiche et identifiants conservés. [Pilote à réimporter avec « Remplacer »](../../Export%20Dirvers/corriges/NOC-2.3.0.gmos-driver). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+> **Pilote décrit :** « NOC » **2.4.0**, préparé le 2026-11-29, amélioré contre le livre de base et les règles de Cabale de *Diffractions obsidionales*. Quatre modules : Bureau de l’Administration, Sources et factions, Archives et cladogrammes, Éveil et Transcendance. Identifiants conservés ; champ Progression relié à la fiche existante. [Pilote à réimporter avec « Remplacer »](../../Export%20Dirvers/corriges/NOC-2.4.0.gmos-driver). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
 Les Héros résistent dans un monde enfermé dans l'Artefact. Trois choses rendent ce jeu différent
 dans GM-OS : les **dés de destin**, le **Fiel** qui déborde en **Menace**, et la **Cabale**, la
@@ -416,6 +416,73 @@ offerts par les 10 s'y choisissent comme sur la fiche, avant l'attribution des g
 ![Le pupitre après le jet d'un agent de la PoliSec : deux 1 sur trois dés de destin, et la question « qui a lancé ? » — Un Héros, ou Un Rouage hostile](captures/jeu-noc-rouage.jpg)
 
 ---
+
+## Éveil et Transcendance — module du jeu, 29/11/2026
+
+Le pilote **2.4.0** ajoute le quatrième module et conserve les trois précédents. La Loi
+retrouve trois onglets : **Parcours d’Éveil**, **Talents 6–7**, **Merveilles et Prodiges**.
+Le registre des Héros est repliable ; chaque dossier et sa préparation restent privés.
+
+![L’atelier, son document large et la confirmation de Progression ; capture hors ligne des composants réels](captures/jeu-noc-eveil-pupitre.png)
+
+### Reprendre la Progression et préparer l’Éveil
+
+Après remplacement du pilote, ouvrir la **fiche du jeu du Héros** pour reprendre son solde
+existant de **Progression**. Le nouveau champ natif reste vide tant qu’il n’a pas été renseigné
+ou rapproché de cette fiche : aucun zéro n’est imposé à une ancienne réserve. Vérifier le solde
+dans le formulaire avant la première dépense. Les identifiants de pilote et de fiche sont conservés.
+
+Dans **Parcours d’Éveil**, consigner librement Appel, obsession, rencontre du Cri ou autres
+jalons. L’**illumination antérieure** atteste qu’au moins un point de Progression a été gagné
+pour ce motif au cours de la vie du Héros. Ce point peut déjà être dépensé ; le Héros n’a pas
+besoin d’être conscient de son Éveil (*livre de base*, p. 204). La Loi confirme cet événement.
+
+Enregistrer un jalon ne le révèle pas. **Transmettre** crée une copie figée pour ce seul Héros ;
+une correction privée n’altère pas cette copie. **Copies transmises et historique privé**
+permet de retirer une transmission sans effacer son historique. Ouvrir l’accès au module avec
+les commandes habituelles pendant la séance. Le joueur ne reçoit ni notes privées ni dossier
+d’un autre Héros. **Recharger le dossier enregistré** abandonne explicitement une saisie locale
+et reprend la version courante ; une ancienne version ne peut écraser le dossier.
+
+### Créer une Merveille ou un Prodige
+
+1. **Nouveau projet** : choisir Merveille/Artisanat ou Prodige/Ingénierie, titre, effet,
+   description, prochain intermède et condition d’accès. Pour un Objet légendaire ou Agrément,
+   préciser Talent ou Atout ; la Loi vérifie l’absence d’effet équivalent chez ce créateur.
+2. Retenir le Talent permanent **6 ou 7**, ou une **attestation de Destin** du Talent approprié.
+   La Loi consigne référence du jet et niveau ; une attestation ne finance qu’une opération.
+3. Au **poste MJ**, **Relire la fiche du Héros**, vérifier l’illumination et l’aperçu, puis
+   **Confirmer la dépense de 2 Progression**. La fiche et son reçu sont sauvegardés ensemble.
+   Une réserve insuffisante ou une fiche changée depuis l’aperçu bloque le débit.
+4. Le projet est **financé, à réaliser**. Pendant l’intermède prévu, **Marquer réalisé à
+   l’intermède**, puis transmettre explicitement la création au Héros. Aucun objet n’est équipé
+   automatiquement et aucun bonus n’est appliqué silencieusement au jet ou à la Cabale.
+
+Pour ajouter une fonction à un **Prodige réalisé**, choisir une autre fonction, ses précisions,
+l’intermède et la condition d’accès ; relire la fiche et financer **2 Progression**. David retient
+la même condition d’accès que pour la création. La nouvelle fonction reste à réaliser à
+l’intermède ; les anciennes copies transmises ne changent pas automatiquement.
+
+Après une panne, utiliser **Reprendre la confirmation**. Un reçu déjà écrit termine l’opération
+sans payer à nouveau. **Annuler si aucun reçu** ne rembourse pas une dépense prouvée : si le
+reçu existe, elle est confirmée. **Tout couper**, changement de campagne et restauration
+conservent les preuves ; une intention interrompue sans reçu doit être annulée avant une
+nouvelle préparation. Sur la tablette de la Loi, lecture et débit de la fiche restent au poste MJ.
+
+![La création transmise à son Héros, en lecture seule à 360 px ; capture hors ligne](captures/jeu-noc-eveil-joueur.png)
+
+### Consulter les effets de haut niveau
+
+**Talents 6–7** regroupe les 28 Talents du livre de base p. 206–209, avec recherche et pages.
+Ces rappels distinguent notamment les créations à **2 Progression**, les soins à **1 Espoir**,
+la Singularité et les effets narratifs. La Loi applique les conséquences dans leurs outils
+existants : ce module ne modifie ni Fiel/Menace, ni combat, ni auras, ni Atouts. Le Flux des
+Seuils, les Passages et le développement complet restent des règles distinctes.
+
+**Vérifié :** moteur, vrai service en mémoire, raccord et reçus sur panne, correspondance avec
+la fiche HTML, extraction native et clonage d’archive, composants et captures hors ligne à
+quatre largeurs. **À essayer par David :** import Electron, vraie persistance/redémarrage,
+export/import `.gmos` et Hub/tablettes. [Notice de réimport et recette](../../output/modules-noc/eveil/LIRE-MOI.md).
 
 ## Ce qui manque encore
 

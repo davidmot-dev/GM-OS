@@ -222,15 +222,15 @@
       "fiche": "skills.status.facade"
     },
     {
+      "gmos": "progression",
+      "fiche": "progression.points"
+    },
+    {
       "gmos": "faveur_max",
       "fiche": "favours.max"
     }
   ],
   "absents": [
-    {
-      "fiche": "progression.points",
-      "pourquoi": "La progression se tient sur la fiche ; GM-OS n'en a pas besoin pour le jeu."
-    },
     {
       "fiche": "progression.regressions",
       "pourquoi": "La progression se tient sur la fiche ; GM-OS n'en a pas besoin pour le jeu."
