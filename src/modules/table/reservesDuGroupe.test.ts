@@ -120,7 +120,7 @@ describe("l'Atout Capital — plusieurs points, sur le Talent Fortune seulement"
     };
     const etat = { [idDeReserveDuGroupe('assets.statut.capital')]: 3, [idDeReserveDuGroupe('assets.action.armory')]: 2 };
     const dispo = (talent: string, stock: string) =>
-        apportsDisponibles([ATOUTS], { talent }, { atout: stock }, { atout: 3 }, {}, etat)[0];
+        apportsDisponibles([ATOUTS], { talent }, { atout: stock }, { atout: 3 }, { 'assets.statut.capital': 3, 'assets.action.armory': 2 }, etat)[0];
 
     it('sur Fortune, tout le Capital qui reste peut servir', () => {
         expect(dispo('fortune', 'assets.statut.capital')).toMatchObject({ dispo: 3, points: 3 });

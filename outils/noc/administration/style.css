@@ -1,0 +1,83 @@
+/* NOC-M1, 28/11/2026 — dessin choisi par David, avec les rappels du thème NOC existant.
+   Les ornements viennent directement des trois SVG de docs/systems/noc/theme/ornements/. */
+.noc-administration {
+  --noc-fond: #2f2f2f; --noc-panneau: #070706; --noc-second: #171513; --noc-papier: #d5d0cd;
+  --noc-encre: #2a2421; --noc-texte: #f2efec; --noc-muted: #b9aaa4; --noc-accent: #e39da5;
+  --noc-cuivre: #9b5a3c; --noc-bord: #76615f; --noc-erreur: #f0aaa2;
+  background: var(--noc-fond); color: var(--noc-texte); border: 1px solid var(--noc-bord);
+  padding: 16px; font: 16px/1.5 Arial, sans-serif; container-type: inline-size;
+}
+.noc-administration *, .noc-administration *::before, .noc-administration *::after { box-sizing: border-box; }
+.noc-administration h2, .noc-administration h3, .noc-administration h4, .noc-administration summary, .noc-administration button {
+  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif; letter-spacing: .035em;
+}
+.noc-administration h2 { font-size: 25px; text-transform: uppercase; margin: 0 0 14px; }
+.noc-administration h3 { font-size: 19px; margin: 0 0 16px; text-transform: uppercase; }
+.noc-administration h4 { font-size: 16px; color: var(--noc-accent); margin: 16px 0 8px; }
+.noc-administration p { margin: 8px 0; }
+.noc-administration .noc-colonnes { display: grid; grid-template-columns: minmax(190px,.8fr) minmax(300px,1.4fr) minmax(280px,1fr); gap: 14px; }
+.noc-administration .noc-panneau { background: var(--noc-panneau); padding: 16px; border: 1px solid var(--noc-bord); min-width: 0; }
+.noc-administration fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.noc-administration label { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; font-size: 14px; }
+.noc-administration input, .noc-administration select, .noc-administration textarea {
+  width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--noc-bord); border-radius: 0;
+  background: var(--noc-second); color: var(--noc-texte); padding: 9px; font: 16px/1.4 Arial, sans-serif;
+}
+.noc-administration textarea { min-height: 78px; resize: vertical; }
+.noc-administration input[type=number] { font-family: ui-monospace, monospace; }
+.noc-administration input[type=checkbox] { width: 20px; height: 20px; min-height: 20px; flex: 0 0 20px; accent-color: var(--noc-accent); }
+.noc-administration button, .noc-administration summary {
+  min-height: 44px; border: 1px solid var(--noc-bord); border-radius: 0; padding: 9px 12px;
+  background: var(--noc-second); color: var(--noc-texte); font-size: 15px; cursor: pointer; overflow-wrap: anywhere;
+}
+.noc-administration button:disabled { opacity: .5; cursor: default; }
+.noc-administration button[aria-pressed=true] { border-color: var(--noc-accent); box-shadow: inset 3px 0 var(--noc-accent); }
+.noc-administration :focus-visible { outline: 2px solid var(--noc-accent); outline-offset: 2px; }
+.noc-administration .noc-principal { background: var(--noc-accent); color: var(--noc-panneau); font-weight: bold; }
+.noc-administration .noc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.noc-administration .noc-actions > button { flex: 1 1 160px; }
+.noc-administration .noc-registre { display: grid; gap: 10px; margin: 14px 0; }
+.noc-administration .noc-registre button { text-align: left; display: grid; gap: 5px; }
+.noc-administration .noc-discret { color: var(--noc-muted); font-size: 14px; }
+.noc-administration .noc-erreur { color: var(--noc-erreur); font-size: 14px; }
+.noc-administration .noc-case { flex-direction: row; align-items: center; min-height: 44px; gap: 10px; }
+.noc-administration .noc-deux { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.noc-administration details { margin: 12px 0; }
+.noc-administration details > :not(summary) { margin-top: 12px; }
+.noc-administration .noc-effet { display: grid; grid-template-columns: minmax(0,1fr) 64px; gap: 10px; align-items: center; }
+.noc-administration small { display: block; color: var(--noc-muted); font-size: 14px; }
+.noc-administration .noc-calcul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 16px 0; }
+.noc-administration .noc-calcul > div { padding: 10px; border: 1px solid var(--noc-bord); }
+.noc-administration dt { font-size: 14px; text-transform: uppercase; }
+.noc-administration dd { margin: 4px 0 12px; overflow-wrap: anywhere; }
+.noc-administration .noc-calcul dd { color: var(--noc-accent); font-family: ui-monospace,monospace; margin: 4px 0 0; }
+.noc-administration .noc-note { padding: 12px; border: 1px solid var(--noc-bord); margin-top: 16px; background: var(--noc-second); }
+.noc-administration .noc-note h4 { margin-top: 0; }
+.noc-administration .noc-papier { background: var(--noc-papier); color: var(--noc-encre); position: relative; padding: 26px 22px; border: 1px solid var(--noc-encre); max-width: 800px; margin: 16px auto; overflow-wrap: anywhere; font: 18px/1.5 'Crimson Pro',Georgia,serif; }
+.noc-administration .noc-papier h3 { color: var(--noc-encre); text-align: center; margin: 28px 0 8px; font-size: 24px; line-height: 1.3; }
+.noc-administration .noc-papier dt { font-family: 'Oswald','Arial Narrow',Arial,sans-serif; font-size: 14px; border-top: 1px solid; padding-top: 12px; }
+.noc-administration .noc-papier dl { position: relative; margin-top: 20px; }
+.noc-administration .noc-papier ul { padding-left: 20px; }
+.noc-administration .noc-entete-papier { position: relative; }
+.noc-administration .noc-ligne { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: start; position: relative; font-size: 14px; }
+.noc-administration .noc-tampon { border: 2px solid var(--noc-cuivre); color: var(--noc-cuivre); padding: 3px 7px; font-family: 'Oswald',Arial,sans-serif; transform: rotate(-4deg); }
+.noc-administration .noc-coin { position: absolute; width: 45px; height: 45px; pointer-events: none; }
+.noc-administration .noc-coin-0 { top: 5px; left: 5px; }
+.noc-administration .noc-coin-1 { top: 5px; right: 5px; transform: rotate(90deg); }
+.noc-administration .noc-coin-2 { bottom: 5px; right: 5px; transform: rotate(180deg); }
+.noc-administration .noc-coin-3 { bottom: 5px; left: 5px; transform: rotate(270deg); }
+.noc-administration .noc-separateur { display: block; width: 100%; max-width: 250px; margin: 14px auto; }
+.noc-administration .noc-fond { position: absolute; width: 115px; height: 115px; opacity: .045; top: 4px; left: calc(50% - 57px); pointer-events: none; }
+.noc-administration [data-noc-ornement] svg { display: block; width: 100%; height: 100%; }
+.noc-administration .noc-signature { margin-top: 38px; border-top: 1px solid; text-align: right; font-size: 14px; }
+.noc-administration ol { padding-left: 22px; overflow-wrap: anywhere; font-size: 14px; }
+@container (max-width: 1050px) {
+  .noc-administration .noc-colonnes { grid-template-columns: minmax(200px,.8fr) minmax(0,1.4fr); }
+  .noc-administration .noc-colonnes > :last-child { grid-column: 1 / -1; }
+}
+@container (max-width: 650px) {
+  .noc-administration .noc-colonnes { grid-template-columns: minmax(0,1fr); }
+  .noc-administration .noc-panneau { padding: 12px; }
+  .noc-administration .noc-papier { padding: 24px 16px; }
+  .noc-administration .noc-papier h3 { font-size: 22px; }
+}

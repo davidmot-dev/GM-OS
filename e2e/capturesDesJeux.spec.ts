@@ -39,6 +39,10 @@ import { PORT_FICHES_PAR_DEFAUT } from '../electron/portsDeGmOs';
  * Alien A8 (22/10) : `e2e/modulesDuJeuAlien.spec.ts`, scénario A8, capture les deux
  * accessoires réels dans `scratch/modules-du-jeu-e2e/jeu-alien-a8-*.jpg`, puis relecture
  * et copie dans le manuel. Le pilote 1.8.0 conserve les mécaniques et champs A0–A7.
+ * NOC M1/M2 (28/11) : les captures des vrais composants hors ligne se reproduisent avec
+ * `node outils/noc/administration/capturer.mjs` et `node outils/noc/sources/capturer.mjs`.
+ * Les PNG du manuel sont étiquetés hors ligne ; import Electron, persistance réelle et Hub
+ * réseau restent à essayer selon `output/modules-noc/sources/LIRE-MOI.md`.
  */
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));

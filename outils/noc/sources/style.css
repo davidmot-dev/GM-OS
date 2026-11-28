@@ -1,0 +1,21 @@
+/* M2 : trois colonnes retenues par David le 28/11, matières et SVG du thème NOC. */
+.noc-sources { overflow-wrap: anywhere; }
+.noc-sources .noc-entete-sources { position: relative; border-bottom: 1px solid var(--noc-bord); margin-bottom: 18px; }
+.noc-sources .noc-entete-sources h2 { margin-bottom: 4px; }
+.noc-sources .noc-colonnes-sources { grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; }
+.noc-sources .noc-colonnes-joueur { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.noc-sources .noc-source, .noc-sources .noc-faction { border: 1px solid var(--noc-bord); padding: 12px; margin: 12px 0; background: var(--noc-second); }
+.noc-sources .noc-source h4, .noc-sources .noc-faction h4 { margin-top: 0; }
+.noc-sources .noc-exclue { border-color: var(--noc-accent); }
+.noc-sources .noc-source > button { margin: 6px 4px 0 0; }
+.noc-sources .noc-papier .noc-source { background: transparent; border-color: var(--noc-encre); }
+.noc-sources .noc-papier h4, .noc-sources .noc-papier small { color: var(--noc-encre); }
+.noc-sources .noc-apercu { font-size: 17px; }
+.noc-sources .noc-apercu button { width: 100%; }
+@container (max-width: 1050px) {
+  .noc-sources .noc-colonnes-sources { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .noc-sources .noc-colonnes-sources > :last-child { grid-column: 1 / -1; }
+}
+@container (max-width: 650px) {
+  .noc-sources .noc-colonnes-sources, .noc-sources .noc-colonnes-joueur { grid-template-columns: minmax(0,1fr); }
+}

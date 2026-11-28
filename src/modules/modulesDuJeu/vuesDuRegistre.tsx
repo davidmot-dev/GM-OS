@@ -70,7 +70,21 @@ const mjVaisseauTraveller = lazy(async () => {
     const { PupitreVaisseauTraveller } = await import('./vaisseauTraveller/VuesVaisseauTraveller');
     return { default: (props: Props) => <PupitreVaisseauTraveller vue={props.vue as import('../../../outils/traveller/vaisseau/moteur.mjs').VueVaisseau} envoyerCommande={props.envoyerCommande} /> };
 });
+// NOC-M1, David le 28/11/2026 : maquettes retenues avec les rappels de l’identité du thème NOC.
+const joueurAdministrationNoc = lazy(async () => {
+    const { VueDocumentsAdministration } = await import('./administrationNoc/VuesAdministrationNoc');
+    return { default: (props: Props) => <VueDocumentsAdministration vue={props.vue as import('../../../outils/noc/administration/moteur.mjs').VueDocumentsJoueur} /> };
+});
+const mjAdministrationNoc = lazy(async () => {
+    const { PupitreAdministrationNoc } = await import('./administrationNoc/VuesAdministrationNoc');
+    return { default: (props: Props) => <PupitreAdministrationNoc vue={props.vue as import('../../../outils/noc/administration/moteur.mjs').VueAdministrationMJ} envoyerCommande={props.envoyerCommande} /> };
+});
 const REGISTRE_DES_VUES = new Map([
+    ['noc-sources-factions', {
+        joueur: lazy(async () => { const { VueJoueurSourcesNoc } = await import('./sourcesNoc/VuesSourcesNoc'); return { default: (p: Props) => <VueJoueurSourcesNoc vue={p.vue as import('../../../outils/noc/sources/moteur.mjs').VueSourcesJoueur} /> }; }),
+        mj: lazy(async () => { const { PupitreSourcesNatif } = await import('./sourcesNoc/PupitreSourcesNatif'); return { default: (p: Props) => <PupitreSourcesNatif vue={p.vue as import('../../../outils/noc/sources/moteur.mjs').VueSourcesMJ} envoyerCommande={p.envoyerCommande} surLePoste={p.lieu !== 'tablette'} /> }; }),
+    }],
+    ['noc-administration', { joueur: joueurAdministrationNoc, mj: mjAdministrationNoc }],
     ['traveller-vaisseau', { joueur: joueurVaisseauTraveller, mj: mjVaisseauTraveller }],
     ['dune-conflits', {
         joueur: lazy(async () => { const { PlateauDune } = await import('./dune/VuesDune'); return { default: (p: Props) => <PlateauDune vue={p.vue as import('../dice/systemes/conflitsDeDune').ConflitDune} /> }; }),

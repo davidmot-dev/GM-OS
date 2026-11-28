@@ -2,6 +2,7 @@ import type { Campaign, GroupeDeCampagne } from '../../../types/campaign.types';
 import type { CorrespondanceDeFiche } from '../../fiches/correspondanceDeFiche';
 import type { PersonnageDeLHote } from '../../fiches/FicheHote';
 import type { Rapprochement } from '../../fiches/rapprochementDeLaFiche';
+import { CLE_RECUS_SOURCES_NOC, conserverRecusSourcesNoc } from './recusDesSourcesNoc';
 
 /**
  * **Le groupe d'une campagne, vu par l'hôte des fiches** — la Cabale de NOC,
@@ -70,7 +71,8 @@ export function appliquerAuGroupe(
     const g = groupe ?? GROUPE_VIERGE;
     return {
         ...g,
-        sheetData: { ...g.sheetData, ...releve.aEcrire },
+        sheetData: conserverRecusSourcesNoc(g.sheetData, { ...g.sheetData,
+            ...Object.fromEntries(Object.entries(releve.aEcrire).filter(([k]) => k !== CLE_RECUS_SOURCES_NOC)) }),
         donneesModifieesLe: maintenant,
     };
 }
@@ -116,6 +118,7 @@ export function lireLEcritureDuGroupe(
 
     const valeurs: Record<string, ValeurDeFiche> = {};
     for (const [cle, valeur] of Object.entries(sheetData)) {
+        if (cle === CLE_RECUS_SOURCES_NOC) continue;
         if (valeur === null || typeof valeur === 'string' || typeof valeur === 'boolean'
             || (typeof valeur === 'number' && Number.isFinite(valeur))) {
             valeurs[cle] = valeur;

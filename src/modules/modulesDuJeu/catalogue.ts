@@ -8,6 +8,8 @@ import manifesteOperations from '../../../outils/star-trek/operations/manifeste.
 import manifesteTmr from '../../../outils/reve-de-dragon/tmr/manifeste.json';
 import manifesteDune from '../../../outils/dune/conflits/manifeste.json';
 import manifesteVaisseauTraveller from '../../../outils/traveller/vaisseau/manifeste.json';
+import manifesteAdministrationNoc from '../../../outils/noc/administration/manifeste.json';
+import manifesteSourcesNoc from '../../../outils/noc/sources/manifeste.json';
 import type { ModuleDuCatalogue, ModuleDuPilote, ReferenceDeModuleDuJeu } from './types';
 
 // Registre explicite : aucun chemin, script ou URL fourni par un pilote n'est exécuté.
@@ -19,7 +21,13 @@ if (validerLeManifeste(manifesteOperations).length) throw new Error('Manifeste d
 if (validerLeManifeste(manifesteTmr).length) throw new Error('Manifeste TMR invalide.');
 if (validerLeManifeste(manifesteDune).length) throw new Error('Manifeste Dune invalide.');
 if (validerLeManifeste(manifesteVaisseauTraveller).length) throw new Error('Manifeste du vaisseau de Traveller invalide.');
+if (validerLeManifeste(manifesteAdministrationNoc).length) throw new Error('Manifeste du Bureau NOC invalide.');
 export const CATALOGUE_DES_MODULES: readonly ModuleDuCatalogue[] = [
+    { id: manifesteSourcesNoc.id, libelle: manifesteSourcesNoc.libelle, description: manifesteSourcesNoc.description,
+        corpusCompatibles: manifesteSourcesNoc.corpusCompatibles, adaptation: 'prete' },
+    // NOC-M1, David le 28/11/2026 : les formulaires du Bureau, sans doublonner les réserves de Cabale.
+    { id: manifesteAdministrationNoc.id, libelle: manifesteAdministrationNoc.libelle, description: manifesteAdministrationNoc.description,
+        corpusCompatibles: manifesteAdministrationNoc.corpusCompatibles, adaptation: 'prete' },
     // TRV-M1 (27/11/2026) : le vaisseau de l'équipage, le saut, le carburant et la période de maintenance.
     { id: manifesteVaisseauTraveller.id, libelle: manifesteVaisseauTraveller.libelle, description: manifesteVaisseauTraveller.description,
         corpusCompatibles: manifesteVaisseauTraveller.corpusCompatibles, adaptation: 'prete' },

@@ -1,0 +1,16 @@
+{
+  "source": "C:\\Projet_David\\GM-OS-v5\\Export Dirvers\\NOC_driver_gmos_1794393381190.gmos-driver",
+  "sourceSha256": "124a18b175eaafaec70f8b6968ac4cf6e980a1c38ad652a8b11e447bc84b64f2",
+  "cible": "C:\\Projet_David\\GM-OS-v5\\Export Dirvers\\corriges\\NOC-2.1.0.gmos-driver",
+  "sha256": "99177b45bcff120accd75a9e2030ede725a4d5872be6c0bcdefc3688a2d0e6f9",
+  "id": "custom-1776715362245",
+  "ficheId": "tpl-1776715362665",
+  "version": "2.1.0",
+  "constats": [],
+  "ficheInchangee": true,
+  "seulesModificationsDuPilote": [
+    "version",
+    "modulesDuJeu"
+  ],
+  "module": "noc-administration"
+}

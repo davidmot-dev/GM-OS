@@ -1,0 +1,20 @@
+{
+  "versionContrat": 1,
+  "id": "noc-sources-factions",
+  "libelle": "Sources et factions de la Cabale",
+  "description": "NOC : Sources, Marqué, Exclusion, Traques par faction et Faveurs des Contacts de la fiche de Cabale. Aperçu et confirmation au poste MJ ; consultation ciblée pour les joueurs.",
+  "version": "1.0.0",
+  "versionDonnees": 1,
+  "corpusCompatibles": ["noc"],
+  "commandes": [
+    { "id": "reflet", "roles": ["mj"] },
+    { "id": "faction", "roles": ["mj"] },
+    { "id": "retirer-faction", "roles": ["mj"] },
+    { "id": "affecter", "roles": ["mj"] },
+    { "id": "source", "roles": ["mj"] },
+    { "id": "utiliser", "roles": ["mj"] },
+    { "id": "piste", "roles": ["mj"] },
+    { "id": "faveur", "roles": ["mj"] },
+    { "id": "remplacer-contact", "roles": ["mj"] }
+  ]
+}

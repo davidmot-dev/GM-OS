@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: huit factions et catalogue limité sourcé ; Marqué et Exclusion ne se confondent pas
+ok 1 - huit factions et catalogue limité sourcé ; Marqué et Exclusion ne se confondent pas
+  ---
+  duration_ms: 0.6007
+  type: 'test'
+  ...
+# Subtest: attacher ajoute seulement le gain ; répéter une modification identique ne le double pas
+ok 2 - attacher ajoute seulement le gain ; répéter une modification identique ne le double pas
+  ---
+  duration_ms: 2.6055
+  type: 'test'
+  ...
+# Subtest: gain déjà compris sans ajout, puis perte retire exactement son apport
+ok 3 - gain déjà compris sans ajout, puis perte retire exactement son apport
+  ---
+  duration_ms: 0.6111
+  type: 'test'
+  ...
+# Subtest: Marqué utilise 1 + Menace ; pas de Traque avant acquittement ; commande pendant intention refusée
+ok 4 - Marqué utilise 1 + Menace ; pas de Traque avant acquittement ; commande pendant intention refusée
+  ---
+  duration_ms: 0.9372
+  type: 'test'
+  ...
+# Subtest: Exclusion à 5 retire cette Source, préserve le reste, réouvre sous 5
+ok 5 - Exclusion à 5 retire cette Source, préserve le reste, réouvre sous 5
+  ---
+  duration_ms: 1.0939
+  type: 'test'
+  ...
+# Subtest: Marqué sans Exclusion ne ferme pas arbitrairement l’école Doga
+ok 6 - Marqué sans Exclusion ne ferme pas arbitrairement l’école Doga
+  ---
+  duration_ms: 1.0497
+  type: 'test'
+  ...
+# Subtest: deux Sources du même Atout se comptent séparément
+ok 7 - deux Sources du même Atout se comptent séparément
+  ---
+  duration_ms: 0.6038
+  type: 'test'
+  ...
+# Subtest: petite Faveur garde le plancher permanent ; grande réduit seulement les Séquelles
+ok 8 - petite Faveur garde le plancher permanent ; grande réduit seulement les Séquelles
+  ---
+  duration_ms: 0.1841
+  type: 'test'
+  ...
+# Subtest: grande Faveur cumulée, Contact perdu choisi parmi les payeurs effectifs
+ok 9 - grande Faveur cumulée, Contact perdu choisi parmi les payeurs effectifs
+  ---
+  duration_ms: 0.9249
+  type: 'test'
+  ...
+# Subtest: petite Faveur s’applique aussi aux membres
+ok 10 - petite Faveur s’applique aussi aux membres
+  ---
+  duration_ms: 0.9598
+  type: 'test'
+  ...
+# Subtest: refuse perte d’un non contributeur, mélange de factions, doublons, points insuffisants, perdu et Traque 5+
+ok 11 - refuse perte d’un non contributeur, mélange de factions, doublons, points insuffisants, perdu et Traque 5+
+  ---
+  duration_ms: 0.511
+  type: 'test'
+  ...
+# Subtest: annulation n’applique aucun changement ; acquittement mauvais groupe refusé
+ok 12 - annulation n’applique aucun changement ; acquittement mauvais groupe refusé
+  ---
+  duration_ms: 0.3647
+  type: 'test'
+  ...
+# Subtest: joueurs sans commandes, projection sans secrets ni autres membres ni intention ni Contacts
+ok 13 - joueurs sans commandes, projection sans secrets ni autres membres ni intention ni Contacts
+  ---
+  duration_ms: 0.4677
+  type: 'test'
+  ...
+# Subtest: migration conserve l’intention, refuse clés inconnues, pistes incohérentes et mauvaise version
+ok 14 - migration conserve l’intention, refuse clés inconnues, pistes incohérentes et mauvaise version
+  ---
+  duration_ms: 0.3787
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.7419

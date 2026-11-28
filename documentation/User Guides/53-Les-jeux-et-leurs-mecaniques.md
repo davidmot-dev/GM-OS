@@ -35,7 +35,7 @@ Le fonctionnement générique de `horsJeu` décrit ci-dessous reste celui des pi
 
 | Jeu | Ce qui le distingue dans GM-OS | Page |
 | :--- | :--- | :--- |
-| 🌌 **NOC** | Dés de destin sur un Domaine. **Fiel** qui déborde en **Menace**. La **Cabale**, fiche commune où l'on puise au jet | [NOC](./54-Jeu-NOC.md) |
+| 🌌 **NOC** | Dés de destin sur un Domaine. **Fiel** qui déborde en **Menace**. La **Cabale**, fiche commune où l'on puise au jet. Modules **Bureau de l’Administration** (formulaires et documents ciblés) et **Sources et factions de la Cabale** (Marqué, Exclusion, Traques et Faveurs natives ; confirmation au poste MJ) | [NOC](./54-Jeu-NOC.md) |
 | 🏜️ **Dune** | 2d20 sous un seuil. **Impulsion** et **Menace**. Dés achetés, ordre du tour **alterné**, **défaite** en tâche étendue | [Dune](./54-Jeu-Dune.md) |
 | 🖖 **Star Trek** | 2d20 sous un seuil. **Impulsion** et **Menace** (deux par personnage au départ). Dés achetés ; **marge de complication**, **opposition**, **assistants** et **aide du vaisseau**, **Détermination** ; Stress et blessures, Réputation de fin de mission ; camps qui alternent ; module **Bataille spatiale et tâches étendues**, à côté de LCARS | [Star Trek](./54-Jeu-Star-Trek.md) |
 | 👽 **Alien** | Réserve de d6 et **dés de Stress**, qui déclenchent la **Panique** | [Alien](./54-Jeu-Alien.md) |

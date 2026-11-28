@@ -20,6 +20,10 @@ import manifesteDune from '../../outils/dune/conflits/manifeste.json';
 import * as vaisseauTraveller from '../../outils/traveller/vaisseau/moteur.mjs';
 import manifesteVaisseauTraveller from '../../outils/traveller/vaisseau/manifeste.json';
 import type { CommandeVaisseau } from '../../outils/traveller/vaisseau/moteur.mjs';
+import * as administrationNoc from '../../outils/noc/administration/moteur.mjs';
+import manifesteAdministrationNoc from '../../outils/noc/administration/manifeste.json';
+import * as sourcesNoc from '../../outils/noc/sources/moteur.mjs';
+import manifesteSourcesNoc from '../../outils/noc/sources/manifeste.json';
 import { creerConflitDune, migrerConflitDune, commanderConflitDune, vueConflitDune } from '../../src/modules/dice/systemes/conflitsDeDune';
 
 export type LecteurDeModule = { role: 'mj' | 'joueur'; personnageId?: string; appareilId: string };
@@ -46,6 +50,17 @@ const contexte = (lecteur: LecteurDeModule): ContexteMuthur => {
     return lecteur as ContexteMuthur;
 };
 export const REGISTRE_DES_MOTEURS: ReadonlyMap<string, MoteurEnregistre> = new Map<string, MoteurEnregistre>([
+    [manifesteSourcesNoc.id, {
+        manifeste: manifesteSourcesNoc, creerEtat: sourcesNoc.creerEtat, migrerEtat: sourcesNoc.migrerEtat,
+        arreterEffets: sourcesNoc.arreterEffets, appliquerCommande: sourcesNoc.appliquerCommande,
+        vuePour: sourcesNoc.vuePour, terminerEcriture: sourcesNoc.terminerEcriture,
+    }],
+    // NOC-M1 (David, 28/11/2026) : la Loi tient les dossiers, le joueur reçoit ses seuls documents délivrés.
+    [manifesteAdministrationNoc.id, {
+        manifeste: manifesteAdministrationNoc, creerEtat: administrationNoc.creerEtat,
+        migrerEtat: administrationNoc.migrerEtat, arreterEffets: administrationNoc.arreterEffets,
+        appliquerCommande: administrationNoc.appliquerCommande, vuePour: administrationNoc.vuePour,
+    }],
     [manifesteDune.id, { manifeste: manifesteDune, creerEtat: creerConflitDune, migrerEtat: migrerConflitDune,
         arreterEffets: donnees => migrerConflitDune(donnees, 1), appliquerCommande: commanderConflitDune, vuePour: vueConflitDune }],
     [manifesteTmr.id, { manifeste: manifesteTmr, creerEtat: tmr.creerEtat, preparerLecteur: tmr.preparerLecteur,

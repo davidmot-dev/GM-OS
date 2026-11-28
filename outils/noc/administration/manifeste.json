@@ -1,0 +1,19 @@
+{
+  "versionContrat": 1,
+  "id": "noc-administration",
+  "libelle": "Bureau de l’Administration",
+  "description": "NOC : formulaires, effets de Bureau, démarches, quota par aventure et documents délivrés aux bénéficiaires. La Loi commande ; les joueurs consultent leurs documents. Les conséquences sur les fiches sont appliquées manuellement.",
+  "version": "1.0.0",
+  "versionDonnees": 1,
+  "corpusCompatibles": ["noc"],
+  "commandes": [
+    {"id": "brouillon", "roles": ["mj"]},
+    {"id": "deposer", "roles": ["mj"]},
+    {"id": "delivrer", "roles": ["mj"]},
+    {"id": "revoquer", "roles": ["mj"]},
+    {"id": "consommer", "roles": ["mj"]},
+    {"id": "avancer", "roles": ["mj"]},
+    {"id": "aventure", "roles": ["mj"]},
+    {"id": "confirmer-suite", "roles": ["mj"]}
+  ]
+}

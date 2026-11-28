@@ -153,7 +153,7 @@ export function apportsDisponibles(
         const stock = stockRetenu(apport, choixDuJet, choixDuJoueur[apport.id]);
         const reste = !stock ? 0 : Math.max(0, apport.epuisement === 'piste'
             ? niveauDuGroupe(sheetData, stock.champ)
-            : (etatDesReserves[idDeReserveDuGroupe(stock.champ)] ?? 0));
+            : Math.min(niveauDuGroupe(sheetData, stock.champ), etatDesReserves[idDeReserveDuGroupe(stock.champ)] ?? 0));
         // Un point de Vécu, un point d'Atout par test : le plafond du jet borne ce qu'on engage —
         // sauf le stock qui en est libéré par le champ retenu (Capital, sur le Talent Fortune).
         const libere = !!stock?.horsPlafondSi && choixDuJet[stock.horsPlafondSi.composante] === stock.horsPlafondSi.champ;

@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-28",
+  "module": "noc-administration",
+  "version": "1.0.0",
+  "pilote": "NOC 2.1.0",
+  "sha256Pilote": "99177b45bcff120accd75a9e2030ede725a4d5872be6c0bcdefc3688a2d0e6f9",
+  "reglesPures": 14,
+  "vitest": 90,
+  "archives": 5,
+  "totalTests": 109,
+  "erreurs": 0,
+  "ignores": 0,
+  "types": true,
+  "lint": true,
+  "build": true,
+  "captures": 8,
+  "largeurs": [
+    1440,
+    1180,
+    768,
+    360
+  ],
+  "imagesRelues": true,
+  "ornements": "Trois SVG du theme NOC importes directement",
+  "modeCaptures": "Fichier local Edge hors ligne, composants et moteur reels",
+  "importElectron": false,
+  "hubReseau": false,
+  "appareilsPhysiques": false,
+  "essaiDavid": false,
+  "donneesPersonnellesConsultees": false,
+  "commit": false,
+  "push": false,
+  "sources": [
+    {
+      "fichier": "src/modules/modulesDuJeu/catalogue.ts",
+      "sha256": "f6544837825c81c7f29f7b672676a2a9b64405344e46fc6ddacd43016ca9ff36"
+    },
+    {
+      "fichier": "src/modules/modulesDuJeu/vuesDuRegistre.tsx",
+      "sha256": "a07f9fd2208941dfef97e5aeed0b81d0a097700c85e6e77237ceb77ee089a2a1"
+    },
+    {
+      "fichier": "src/modules/modulesDuJeu/administrationNoc/VuesAdministrationNoc.tsx",
+      "sha256": "a64b5e626daa8126243322c45b955461605de2e25516cb691f0529f18399255b"
+    },
+    {
+      "fichier": "src/modules/modulesDuJeu/administrationNoc/VuesAdministrationNoc.test.tsx",
+      "sha256": "2a0d80532a7f4f368f6630127b1d0a1c9a40765c0aa00b636b99aa77c5f68ca2"
+    },
+    {
+      "fichier": "electron/modulesDuJeu/registre.ts",
+      "sha256": "e0a97175b486bb5f9079fa87ff844da5c42f8ab93cd7f88009b050d1b0901744"
+    },
+    {
+      "fichier": "electron/modulesDuJeu/nocAdministration.test.ts",
+      "sha256": "83a6099bbb3f33b44e1ec9d828d973672b13d8ca5bca6eb0d47fc5bffcbbdd9f"
+    },
+    {
+      "fichier": "outils/noc/administration/administration.test.mjs",
+      "sha256": "931127c38e9d5457a1a1ae0970a728455ea8d435313d5c6048f2f9b27b22a0dd"
+    },
+    {
+      "fichier": "outils/noc/administration/apercu.tsx",
+      "sha256": "940d989fd6484ce8cf87a6de34ade2fd843ca4379d50a60590c965ef27c4f9e6"
+    },
+    {
+      "fichier": "outils/noc/administration/capturer.mjs",
+      "sha256": "df881af41c0b50c190888e98cd389f47cd7585511a60df8a2afdcc42b05edfc1"
+    },
+    {
+      "fichier": "outils/noc/administration/livrer-pilote.mjs",
+      "sha256": "fc99725b1d4ec423dfbca01af5932a375d2c8397525b6861cf09ab6c438a450f"
+    },
+    {
+      "fichier": "outils/noc/administration/manifeste.json",
+      "sha256": "b2b11906bd65099dd1f1bf8ffec4a8013c01fe14d1c61ec083af2f586fc7683f"
+    },
+    {
+      "fichier": "outils/noc/administration/moteur.d.mts",
+      "sha256": "035cdac857ca2bfa9498f2c82836ce9fb95aa60e70563045fa67bf8109823762"
+    },
+    {
+      "fichier": "outils/noc/administration/moteur.mjs",
+      "sha256": "ffd5a26c392ed9949a3a3ed65aa5c731daefa506385a0dabc55ce5d9f2cbb116"
+    },
+    {
+      "fichier": "outils/noc/administration/README.md",
+      "sha256": "05297a1c3c9ff2691d524f9bdebfa62d5eb5d8694c9ec29bc1c0ab0083eb7ccc"
+    },
+    {
+      "fichier": "outils/noc/administration/regles.d.mts",
+      "sha256": "a99c4e5295c9cee55bdc1c61cb4a519898c07a6513a302adb5f10d6759e32776"
+    },
+    {
+      "fichier": "outils/noc/administration/regles.mjs",
+      "sha256": "469622ae8126fa9301603bce7a582905436daac5198294f0833d76a52e09d66a"
+    },
+    {
+      "fichier": "outils/noc/administration/style.css",
+      "sha256": "0b26e8d7bce14f7fcb8e8a986f851bd6a26e2868e0e75d27ec60e60383435c83"
+    }
+  ]
+}

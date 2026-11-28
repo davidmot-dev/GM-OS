@@ -1,6 +1,6 @@
 # 🌌 Jeu — NOC
 
-> **Pilote décrit :** « NOC » **2.0.0**, exporté le 2026-10-25, amélioré contre le livre de base et les règles de Cabale de *Diffractions obsidionales*. Export : `Export Dirvers/corriges/NOC_driver_gmos_2.0.0.gmos-driver`. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+> **Pilote décrit :** « NOC » **2.2.0**, exporté le 2026-11-28, amélioré contre le livre de base et les règles de Cabale de *Diffractions obsidionales*. Deux modules : Bureau de l’Administration et Sources et factions de la Cabale ; fiche et identifiants conservés. [Pilote à réimporter avec « Remplacer »](../../Export%20Dirvers/corriges/NOC-2.2.0.gmos-driver). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
 Les Héros résistent dans un monde enfermé dans l'Artefact. Trois choses rendent ce jeu différent
 dans GM-OS : les **dés de destin**, le **Fiel** qui déborde en **Menace**, et la **Cabale**, la
@@ -13,9 +13,132 @@ cellule commune à toute la table.
 [Voir le clip MP4 (3 min 18)](../../output/clips/noc-mecanismes-et-outils.mp4) : huit chapitres avec légendes françaises, sans voix.
 Talent/Domaine, destin, réserves du Héros et de la Cabale, Fiel/Menace, périls et Séquelles,
 Extase/Soupçon au repos, Réseau et Faveurs, Rouage hostile et recharge du scénario.
-NOC ne propose actuellement aucun module indépendant dans « Modules du jeu » : ce sont
-ses outils intégrés aux fiches, à Session-OS et à Dice-OS qui sont montrés.
+À la date du clip, NOC ne proposait aucun module indépendant dans « Modules du jeu » : ce sont
+ses outils intégrés aux fiches, à Session-OS et à Dice-OS qui sont montrés. Le Bureau de
+l’Administration les rejoint le 28/11, comme décrit ci-dessous.
 Personnages fictifs, profil jetable et dés préparés. [Repères](../../output/clips/noc/chapitres.md).
+
+## Le Bureau de l’Administration — module du jeu, 28/11/2026
+
+Le pilote 2.1.0 déclare **Bureau de l’Administration** dans les modules de NOC. Réimportez-le
+avec **Remplacer**, puis ouvrez le module depuis la campagne. La Loi compose les demandes au
+poste ou sur sa tablette ; les joueurs consultent les documents délivrés à leur personnage.
+Le registre, ses notes privées et son temps fictionnel sont conservés avec la campagne.
+
+![Le pupitre du Bureau : registre, formulaire et aperçu papier, composants réels photographiés hors ligne](captures/jeu-noc-administration-bureau.png)
+
+### Préparer et délivrer un formulaire
+
+1. **Nouveau formulaire** : choisir autorisation de port, accès ou sortie, réquisition de fonds/
+   objet, expert ou escorte, mandat d’investigation ou signalement. Préciser référence,
+   demandeur, objet/périmètre, motif et bénéficiaires.
+2. Saisir **Rang** et **Bureau** d’après la fiche. Ces valeurs sont propres au dossier : le
+   module ne les lit pas automatiquement et ne les dépense pas sur la fiche du Héros.
+3. Choisir les **effets de Bureau**. Le récapitulatif donne budget, délai, validité et quota de
+   l’aventure. Le budget dépassé bloque le dépôt ; dépasser le quota demande confirmation de
+   la séquelle de Traque à appliquer par la Loi. Les brouillons ne comptent pas dans ce quota.
+4. **Commencer les démarches** compte une demande et fige le dossier. La fin des démarches est
+   annoncée. Dans **Temps et aventure**, avancer l’heure fictionnelle jusqu’à cette échéance,
+   puis **Délivrer le formulaire**. Sa validité commence à la délivrance.
+5. Ouvrir l’accès du module aux bénéficiaires dans les commandes habituelles des modules du
+   jeu, pendant la séance. Chaque joueur retrouve uniquement ses documents délivrés.
+
+Les délais se fondent sur le livre de base, p. 58 et 289–290 : quart de 7 heures, cycle de
+49 heures, mois de 686 heures ; démarches de 3 heures plus 2 par effet utilisé, examens de
+sortie en plus si requis. Le nombre d’effets et leur coût en niveaux sont affichés séparément.
+Le temps du Bureau avance sur commande de la Loi ; l’heure réelle du PC n’expire aucun document.
+
+### Présenter, révoquer et suivre les conséquences
+
+![Le document reçu par le joueur, à 360 px ; les ornements sont ceux du thème NOC](captures/jeu-noc-administration-joueur.png)
+
+La feuille porte le motif, les bénéficiaires, les droits, les limites et l’échéance. Le statut
+devient **Expiré** à l’échéance. La Loi peut **Révoquer** un document ou marquer une réquisition
+**Consommée** ; l’exemplaire historique reste conservé. Les brouillons et **Notes de la Loi**
+n’entrent pas dans les données envoyées aux joueurs.
+
+Les Séquelles de Traque, restitutions de biens, comportements suspects et suites d’un signalement
+restent **à appliquer par la Loi**. Le module les rappelle et permet de confirmer leur traitement
+manuel ; il ne coche aucune Séquelle et ne crée ni objet ni PNJ dans les fiches.
+
+**Commencer cette aventure**, dans le Bureau, remet ses compteurs de demandes à zéro et conserve
+les anciens documents et échéances. Pour recharger les réserves habituelles de NOC, utilisez aussi
+le geste **Nouveau scénario** du bandeau : ce sont deux opérations explicites.
+
+**Vérifications de livraison :** moteur, hôte natif en mémoire et composants réels contrôlés ;
+captures hors ligne à 1440/1180/768/360 px, sans débordement horizontal. Ces captures ne sont
+pas un essai Electron ou réseau. L’import dans GM-OS, le vrai Hub et l’essai de David restent à faire.
+
+## Sources et factions de la Cabale — module du jeu, 28/11/2026
+
+Le pilote **2.2.0** conserve le Bureau et ajoute **Sources et factions de la Cabale**. Au poste
+MJ, ouvrir la fiche de Cabale existante, puis le module. Ses Atouts, Contacts et Faveurs sont lus
+sur cette fiche ; la Menace vient du bandeau. Aucune réserve parallèle n’est créée.
+
+![Sources, factions et aperçu de confirmation ; composants réels capturés hors ligne](captures/jeu-noc-sources-pupitre.png)
+
+### Rattacher et utiliser une Source
+
+Dans **Rattacher ou modifier une Source**, choisir un exemple ou une Source libre. Ce premier
+lot propose l’école Doga, le Cube, le laboratoire Stojan et l’Imprimerie Libušska, avec leurs
+références dans *Diffractions obsidionales*, p. 129–135. Renseigner Atout, gain, contrôle,
+Marqué/Exclusion, conditions et partage. Pour une Cabale dont les gains figurent déjà sur la
+fiche, cocher **Gain déjà compris dans la fiche** : aucun ajout à ce premier rattachement.
+
+**Préparer le rattachement** montre les changements. **Confirmer au poste MJ** les applique.
+La perte de contrôle se prépare en décochant **Source contrôlée** ; elle retire seulement son
+apport. Les autres gains du même Atout sont conservés. Une Source historique reste au registre.
+
+**Utiliser cette Source** annonce ses Revers. Marqué ajoute **1 + Menace** à la Traque de Cabale
+envers sa faction. Une utilisation n’ajoute pas de nouveau niveau d’Atout. Les jets du panneau
+habituel ne désignent pas la Source utilisée : ce geste se déclare explicitement dans le module.
+Les jets spéciaux, délais et conséquences des Revers restent à résoudre par la Loi.
+
+### Factions, pistes et Faveurs
+
+Les huit factions de Libuš sont proposées au départ. **Adapter les factions** permet d’en
+ajouter, renommer, masquer ou retirer une faction vide et détachée de ses Sources/Contacts.
+**Ajuster une piste de faction** vise la Cabale ou un Héros de la campagne. Ces pistes sont
+distinctes de la Traque globale des fiches. La Loi note les Séquelles et les conséquences de seuil.
+
+À **Traque 5 ou plus**, les Contacts de cette faction ne peuvent payer une Faveur dans ce
+module. Les Sources qui mentionnent **Exclusion** pour cette faction perdent leur apport ;
+repasser sous 5 le rétablit. Marqué seul n’ajoute pas une Exclusion absente de la Source.
+Les points de support déjà dépensés ne sont pas rechargés ; leur disponibilité reste bornée
+par le niveau courant de l’Atout.
+
+Associer les Contacts existants à leurs factions, puis sélectionner les contributeurs :
+
+- **Petite Faveur · 1 point** : −2 Traque de cette faction pour la Cabale et tous ses membres,
+  sans descendre sous les points permanents.
+- **Grande Faveur · 3 points** : cumul dans la **même faction**, selon l’arbitrage de David ;
+  choisir le Contact perdu parmi ceux qui paient réellement. La Cabale et tous ses membres
+  retirent une Séquelle de cette faction. La Traque courante ne baisse pas en plus.
+
+Le Contact perdu reste indisponible après **Nouveau scénario**. Son remplacement exige
+**Préparer le remplacement** puis confirmation de la Loi ; son nom se change sur la fiche et
+sa faction se réaffecte dans le module. Les autres Faveurs se rechargent par le geste habituel.
+
+### Confirmer, reprendre et partager
+
+Chaque opération prépare un aperçu. Si la fiche ou la Menace change entre-temps, la confirmation
+est refusée : **Annuler si aucun débit**, puis préparer de nouveau. Après une interruption,
+reprendre la confirmation : le reçu de Cabale est relu dans la sauvegarde avant de terminer,
+sans second débit. Si un reçu existe déjà, le bouton d’annulation termine aussi l’opération
+payée ; il ne rembourse pas les Faveurs.
+
+La tablette de la Loi peut préparer ; l’écriture dans la fiche se confirme au **poste MJ**.
+Ouvrir ensuite l’accès aux joueurs avec les commandes habituelles des modules : seules les
+Sources/factions partagées et les pistes personnelles du lecteur leur sont transmises.
+Notes de la Loi, journal, intentions et pistes des autres Héros restent privés.
+
+![Consultation joueur : Sources partagées, pistes de Cabale et de son Héros ; capture hors ligne](captures/jeu-noc-sources-joueur.png)
+
+**Vérifié automatiquement :** règles, service, reprise sur panne et composants réels ; captures
+hors ligne à 1440/1180/768/360 px. **À essayer dans GM-OS :** remplacement du pilote, écriture
+persistée sur une campagne, redémarrage, export/import `.gmos` et vrai Hub sur les tablettes.
+Les règles complètes des *Lueurs obsidionales* et le catalogue complet de Sources ne sont pas
+inclus dans ce premier lot.
 
 ## Le Fiel et la Menace — le bandeau des réserves
 

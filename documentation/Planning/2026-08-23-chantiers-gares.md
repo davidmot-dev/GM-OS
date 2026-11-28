@@ -15539,10 +15539,55 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   torpilles nucléaires, tirer ; un escadron de chasseurs adverse ; onglet Flotte : deux flottes, un
   vaisseau amiral, une fiche dépliée et corrigée, Initiative, manœuvre, tir, salve, Moral.
 
+### 290 · NOC — modules externes, premier lot « Bureau de l’Administration » — 28/11/2026
+
+- **Demande de David** : « commence les modules externes possibles pour NOC ». Premier lot
+  NOC-M1, puis candidats NOC-M2 (Sources/factions de Cabale), NOC-M3 (Archives/cladogrammes),
+  NOC-M4 (Éveil/Transcendance).
+- **Spécification** : [parcours, quinze critères et dix tâches](2026-11-28-noc-modules-externes.md).
+  Loi aux commandes, documents délivrés ciblés aux bénéficiaires sur les tablettes ; Rang/Bureau
+  saisis explicitement, conséquences de fiche proposées à la Loi, sans écriture mécanique implicite.
+- **Sources lues** : livre de base français, p. 58 et 289–290 (PDF + 2), directement et en image :
+  temps du Bloc, types de formulaires, effets, quota, démarches et validité. Corpus général non déclaré relu.
+- **Dessin** : propositions Stitch ; David demande « peux-tu mettre des rappels de l'identité
+  visuel de NOC ? » → ornements et typographies du thème NOC existant, structure épurée.
+- **Autorisation** : GM-OS fermé, confirmé par David le 28/11. Il autorise les compléments du
+  registre et de la synthèse en conservant leurs changements précédents.
+- **Livré le 28/11**, essai de David attendu : moteur, raccord natif, vues de la Loi et du joueur,
+  ornements NOC réutilisés ; maquettes retenues par David (« ok c'est très bien »).
+  **109 essais réussis** (14 purs, 90 Vitest, 5 d’archives), types, lint et build ; huit captures
+  des vrais composants hors ligne, quatre largeurs et parcours complets, images relues.
+  [Pilote NOC 2.1.0 à réimporter avec Remplacer](../../Export%20Dirvers/corriges/NOC-2.1.0.gmos-driver),
+  zéro constat, identifiants et fiche conservés ; manuel et synthèse actualisés.
+  **Non exécutés** : import Electron, Hub réseau et matériel ; les essais de service/restauration
+  sont en mémoire. [Notice de recette](../../output/modules-noc/administration/LIRE-MOI.md).
+  Commit demandé le 28/11 : « commit et commence le module 3 » ; aucun push demandé.
+
+### 291 · NOC-M2 — Sources et factions de la Cabale — 28/11/2026
+
+- David : « ok commence le module 2 » ; GM-OS fermé confirmé. Périmètre : Sources, Atouts,
+  Marqué/Exclusion, Traques par faction et Faveurs des Contacts existants.
+- [Spécification, quinze critères et dix tâches](2026-11-28-noc-sources-et-factions.md) ;
+  *Diffractions obsidionales* p. 128–135 relues directement, p. 129/130/134 inspectées en image.
+- Arbitrage de David : « Oui, cumul dans la même faction et Contact perdu choisi » pour la
+  grande Faveur (coût 3, deux points par Contact). Pas de deuxième réserve de Faveurs.
+- **Livré, essai David attendu.** Dessin à trois colonnes choisi par David, identité NOC conservée.
+  Sources, Marqué/Exclusion, pistes de faction, Faveurs natives et Contacts perdus raccordés.
+  Intention persistée → fiche/reçu → relecture durable → acquittement ; reprise sans double débit.
+- **462 essais distincts réussis** (14 Node + 448 Vitest), types, lint sans erreur et build ;
+  douze captures hors ligne à 1440/1180/768/360, secrets absents et aucun débordement.
+  [Pilote NOC 2.2.0](../../Export%20Dirvers/corriges/NOC-2.2.0.gmos-driver), zéro constat, fiche/identifiants
+  inchangés et M1 conservé ; [notice de recette](../../output/modules-noc/sources/LIRE-MOI.md).
+- **Restant :** import Electron, vraie persistance IndexedDB, vrai Hub/tablettes et essai David.
+  Le catalogue complet et les règles des Lueurs non fournies restent hors champ.
+  M1 et les changements antérieurs sont conservés ; commit M1/M2 demandé le 28/11, sans push.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 227 | **NOC-M2 — Sources et factions de la Cabale** | § 291 ; 🟠 livré le 28/11, pilote 2.2.0 ; 462 essais distincts, types/lint/build, douze captures hors ligne ; M1 conservé | Réimporter avec Remplacer ; éprouver gains, Exclusion, Faveurs, reprise et accès joueurs | Essai David, import Electron, persistance réelle et vrai Hub à faire |
+| 226 | **NOC — module Bureau de l’Administration** | § 290 ; 🟠 livré le 28/11 — vues Loi/joueurs, règles de formulaires, ornements NOC ; 109 essais, types/lint/build, huit captures hors ligne relues ; pilote 2.1.0 | Réimporter avec Remplacer ; déposer, avancer le temps et délivrer ; vérifier un bénéficiaire et un autre joueur | Essai de David, import Electron/Hub réseau non exécutés |
 | 225 | **Traveller — TRV-M5 « Garde Haute : armes lourdes, flottes et escadrons »** | § 289 ; 🟠 livré le 28/11 — armement de *Garde Haute* dans l'onglet Combat (baies, spinales, munitions, batteries, écrans, escadrons), onglet Flotte (bataille entre flottes, fiches calculées, moral), cinq fiches du corpus relues ; pilote 2.3.0 inchangé | Onglet Flotte : deux flottes, un tir, une salve, le Moral | Essai de David |
 | 224 | **Traveller — TRV-M4 module « Atlas des mondes »** | § 288 ; 🟢 livré le 28/11 — onglet Atlas du module du vaisseau : carte du sous-secteur, génération selon le livre en proposition, provenance, routes, escale et destination sur la carte ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |
 | 223 | **Traveller — TRV-M3 module « Combat spatial et abordages »** | § 287 ; 🟢 livré le 28/11 — onglet Combat du module du vaisseau : armes montées, Initiative, phases, portées, tirs, critiques, missiles, réparations, abordages ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |

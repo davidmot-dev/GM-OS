@@ -18,6 +18,7 @@ import { useObsidianStore } from '../useObsidianStore';
 import type { StyleDeLienDeTrame, OrganisationDeTrame, PointDeTrame } from '../../../types/campaign.types';
 import { normaliserLeStyleDeLien } from '../logic/stylesDesLiensDeTrame';
 import { appliquerAuGroupe } from '../logic/groupeDeLaCampagne';
+import { conserverRecusSourcesNoc } from '../logic/recusDesSourcesNoc';
 
 // ─────────────────────────────────────────────
 // State
@@ -114,7 +115,10 @@ export const createCampaignSlice: CreateurDeSlice<CampaignSlice> = (set, get) =>
         }
 
         set((state) => ({
-            campaigns: state.campaigns.map((c) => (c.id === id ? { ...c, ...updates } : c)),
+            campaigns: state.campaigns.map((c) => (c.id === id ? { ...c, ...updates,
+                ...(c.groupe && Object.hasOwn(updates, 'groupe') ? { groupe: { ...(updates.groupe ?? c.groupe),
+                    sheetData: conserverRecusSourcesNoc(c.groupe.sheetData, updates.groupe?.sheetData ?? c.groupe.sheetData) } } : {}),
+            } : c)),
         }));
     },
 
