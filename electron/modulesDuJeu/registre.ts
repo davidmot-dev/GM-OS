@@ -17,6 +17,9 @@ import type { CommandeOperations } from '../../outils/star-trek/operations/moteu
 import * as tmr from '../../outils/reve-de-dragon/tmr/moteur.mjs';
 import manifesteTmr from '../../outils/reve-de-dragon/tmr/manifeste.json';
 import manifesteDune from '../../outils/dune/conflits/manifeste.json';
+import * as vaisseauTraveller from '../../outils/traveller/vaisseau/moteur.mjs';
+import manifesteVaisseauTraveller from '../../outils/traveller/vaisseau/manifeste.json';
+import type { CommandeVaisseau } from '../../outils/traveller/vaisseau/moteur.mjs';
 import { creerConflitDune, migrerConflitDune, commanderConflitDune, vueConflitDune } from '../../src/modules/dice/systemes/conflitsDeDune';
 
 export type LecteurDeModule = { role: 'mj' | 'joueur'; personnageId?: string; appareilId: string };
@@ -56,6 +59,17 @@ export const REGISTRE_DES_MOTEURS: ReadonlyMap<string, MoteurEnregistre> = new M
         migrerEtat: lcars.migrerEtat,
         arreterEffets(donnees) { validerLcars(donnees); return lcars.arreterEffets(donnees); },
         appliquerCommande: lcars.appliquerCommande, vuePour: lcars.vuePour,
+    }],
+    // Traveller, TRV-M1 (27/11/2026) : le vaisseau de l'équipage, le saut, le carburant et la période de
+    // maintenance — le meneur seul commande, l'équipage lit ; les Voyageurs viennent du contexte de l'hôte.
+    [manifesteVaisseauTraveller.id, {
+        manifeste: manifesteVaisseauTraveller, creerEtat: vaisseauTraveller.creerEtat, migrerEtat: vaisseauTraveller.migrerEtat,
+        arreterEffets(donnees) { vaisseauTraveller.validerEtat(donnees); return vaisseauTraveller.arreterEffets(donnees); },
+        appliquerCommande(donnees, commande, lecteur) {
+            vaisseauTraveller.validerEtat(donnees);
+            return vaisseauTraveller.appliquerCommande(donnees, commande as CommandeVaisseau, lecteur);
+        },
+        vuePour(donnees, lecteur, contexte) { vaisseauTraveller.validerEtat(donnees); return vaisseauTraveller.vuePour(donnees, lecteur, contexte); },
     }],
     // Star Trek, 2026-10-23 : vaisseaux, bataille spatiale, tâches étendues et défis — le meneur seul commande.
     [manifesteOperations.id, {

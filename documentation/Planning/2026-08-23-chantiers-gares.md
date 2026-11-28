@@ -15445,14 +15445,54 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   communs (p. 186-220).
 - **Décisions de David (27/11)** : « Saut + carburant + maintenance » ; « Module du jeu » ; « Effet
   saisi » ; « Calcule et note » (pas de trésorerie, TRV-M2).
-- **Premier geste** : T1, les 21 vaisseaux communs relus en image ; le dessin Stitch (T4) avant les
-  vues.
+- **Dessin** (27/11) : deux écrans Stitch (pupitre, vue de l'équipage) ; David : « Les deux, sans les
+  ajouts ».
+- **Livré le 27/11** (GM-OS fermé, feu vert de David) : moteur `outils/traveller/vaisseau/` (manifeste,
+  `moteur.mjs`, `vaisseaux.mjs` — 21 vaisseaux relevés au livre, six contrôlés en image —, `style.css`),
+  enregistré dans `electron/modulesDuJeu/registre.ts`, `catalogue.ts` et `vuesDuRegistre.tsx` ; vues
+  `src/modules/modulesDuJeu/vaisseauTraveller/` ; pilote **2.3.0** (`modulesDuJeu`),
+  `Export Dirvers/corriges/Traveller-2.3.0.gmos-driver` ; manuel 53 et 54, capture
+  `jeu-traveller-vaisseau.jpg`.
+- **Vérifié** : `tsc -b`, lint ; essais des modules du jeu et du manuel (32 fichiers, 305 essais) ;
+  `verifier_pilote.mjs` sur le 2.3.0 : zéro constat ; e2e des captures de Traveller. La première
+  capture dans l'application a montré des valeurs qui débordaient dans le hub (~1 040 px) : le
+  pupitre passe désormais en deux colonnes selon la largeur du panneau. Deux passages de l'e2e ont
+  échoué à l'étape de la fiche HTML (bibliothèque du moteur de fiches pas encore lue), sans lien avec
+  ce lot ; le troisième a réussi.
+- **Reste** : l'**essai de David** — réimporter `corriges/Traveller-2.3.0` avec « Remplacer » ; dans
+  Cockpit › Modules du jeu, choisir le Franc-Marchand, confier deux postes, faire un saut (Effets
+  saisis), ravitailler, payer une période ; ouvrir l'accès d'une tablette.
+
+### 286 · Traveller — module « Commerce et exploitation » (TRV-M2) — 28/11/2026
+
+- **Demande de David** : « commence TRV-M2 ».
+- **Spécifié** : [spécification](2026-11-28-traveller-commerce-et-exploitation.md) — 12 critères,
+  6 tâches ; chapitre « Commerce » relu au livre (p. 234-241), amarrage (p. 150, 253), codes
+  commerciaux (p. 256-257) ; marchandises et codes relus en image.
+- **Décisions de David (28/11)** : « Tout le chapitre » (marché noir compris, peines du Niveau de loi
+  hors champ) ; « Même module » (le commerce dans `traveller-vaisseau`, état version 2) ; « Débit
+  automatique » ; « Profil UWP décodé ».
+- **Dessin** (28/11) : écran Stitch « Pupitre du meneur — Commerce » ; David : « Oui, style TRV-M1 ».
+- **Livré le 28/11** (GM-OS fermé, feu vert de David) : `outils/traveller/vaisseau/commerce.mjs`
+  (tables et règles), moteur en version 2 (caisse, mondes, escale, offres, à bord ; seize commandes ;
+  migration de la version 1), manifeste 2.0.0 « Vaisseau, sauts et commerce » ; onglet « Commerce »
+  du pupitre (`CommerceTraveller.tsx`) et caisse et soute sur la tablette. Pilote **inchangé** (2.3.0).
+- **Vérifié** : `tsc -b`, lint ; 123 fichiers d'essais (2 056 essais) d'`electron/`, des modules et des
+  services ; e2e des captures de Traveller, capture `jeu-traveller-commerce.jpg` relue. La première
+  capture a montré des dizaines de lots de fret en colonne : regroupés et défilants.
+- **Relevé en passant** : deux tables de salaires dans le livre (p. 150 et p. 178) ; TRV-M1 garde la
+  p. 150, le corpus cite la p. 178.
+- **Reste** : l'**essai de David** — dans Cockpit › Modules du jeu › « Vaisseau, sauts et commerce »,
+  onglet Commerce : noter une escale et une destination par leur profil, une semaine d'amarrage,
+  embarquer des passagers, accepter un lot, acheter puis revendre ailleurs, payer une période et voir
+  la caisse ; ouvrir l'accès d'une tablette.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 221 | **Traveller — TRV-M1 module « Vaisseau et sauts »** | § 285 ; spécifié le 27/11, décisions prises | T1 : les 21 vaisseaux communs relus en image | — |
+| 222 | **Traveller — TRV-M2 module « Commerce et exploitation »** | § 286 ; 🟠 livré le 28/11 — onglet Commerce du module du vaisseau : caisse, escale et amarrage, passagers, fret, courrier, spéculatif et marché noir ; pilote 2.3.0 inchangé | Onglet Commerce : une escale, des passagers, un achat puis une vente, une période payée | Essai de David |
+| 221 | **Traveller — TRV-M1 module « Vaisseau et sauts »** | § 285 ; 🟠 livré le 27/11 — 21 vaisseaux du livre, postes, saut, ravitaillement, période de maintenance ; pupitre et vue de l'équipage ; pilote 2.3.0 | Réimporter `corriges/Traveller-2.3.0` (« Remplacer ») ; un saut, une période, une tablette | Essai de David |
 | 220 | **Traveller — TRV-A6 dépenses et durées** | § 284 ; 🟢 livré le 27/11, **essayé par David le 27/11** — munitions « 26/30 », pouvoirs PSI, récupération, neutralisation, réveil ; pilote 2.2.0 | — | — |
 | 219 | **Traveller — TRV-A3 fiche alignée, TRV-A4 initiative, TRV-A5 PSI et Rads** | § 283 ; 🟢 livré le 27/11, **essayé par David le 27/11** — alignement chez tous les écrivains ; initiative DEX/INT, Tactique, embuscade ; PSI sans dépense, dose de Rads et Exposition ; pilote 2.1.0 ; essais et e2e réussis | — | — |
 | 218 | **Traveller — TRV-A1 jets demandés préparés, TRV-A2 dégâts d'une attaque** | § 282 ; 🟢 livré le 27/11, **essayé par David le 27/11** — préparation transmise à la tablette ; dégâts calculés (arme, Effet, FOR, rafale, armure − AP, DD) pour PNJ, Voyageur et animal ; essais et e2e réussis | — | — |

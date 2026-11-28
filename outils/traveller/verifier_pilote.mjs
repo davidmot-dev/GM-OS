@@ -3,7 +3,7 @@
 // (preparerLeJet) sur les exemples du livre de règles français v2.2 (pages imprimées ; PDF = imprimée + 1),
 // et fait passer un coup et un soin par la porte des dégâts.
 // Usage : node outils/traveller/verifier_pilote.mjs [chemin.gmos-driver]
-//   sans argument : Export Dirvers/corriges/Traveller-2.2.0.gmos-driver
+//   sans argument : Export Dirvers/corriges/Traveller-2.3.0.gmos-driver
 import '../campagnes-de-recette/charger-typescript.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -19,7 +19,7 @@ const { champsProposes } = await import('../../src/modules/dice/demandeDeJet.ts'
 const { resoudreTraveller, modificateursDeTraveller, CHOIX_DE_TRAVELLER } = await import('../../src/modules/dice/systemes/traveller.ts');
 const { physiqueDeTravellerSelonLeJeu, alignerLaFicheDeTraveller } = await import('../../src/modules/combat/logic/physiqueDeTraveller.ts');
 
-const fichier = process.argv[2] ?? 'Export Dirvers/corriges/Traveller-2.2.0.gmos-driver';
+const fichier = process.argv[2] ?? 'Export Dirvers/corriges/Traveller-2.3.0.gmos-driver';
 const { gameDriver: pilote, sheetTemplate: fiche } = JSON.parse(new AdmZip(fichier).readAsText('state.json'));
 const constats = controlerLePilote(pilote, fiche);
 console.log(JSON.stringify({ fichier, version: pilote.version, constats }, null, 2));
@@ -78,6 +78,8 @@ assert.ok(!pilote.combat.statsToTrack.find(s => s.fieldId === 'rads').max, 'une 
 assert.equal(pilote.combat.physiqueTraveller.incapacitants, 'degats_incapacitants');
 const assomme = physiqueDeTravellerSelonLeJeu(pilote.combat.physiqueTraveller, { ...voyageur, degats_incapacitants: 1 }, { value: 9, type: 'Incapacitante' }, pilote.combat.statsToTrack);
 assert.deepEqual([assomme.fiche.endurance, assomme.fiche.force, assomme.fiche.degats_incapacitants], [0, 6, 8]);
+// 2.3.0 (TRV-M1, 27/11) : le module « Vaisseau et sauts » est déclaré.
+assert.deepEqual(pilote.modulesDuJeu, [{ id: 'traveller-vaisseau' }]);
 // Une créature du bestiaire entre avec ses PdV (p. 81) : la colonne remplit la santé principale.
 assert.equal(pilote.bestiaire.colonnes.find(c => c.id === 'pdv').champ, 'sante_physique');
-console.log('OK : zéro constat ; PSI et Rads (2.1.0), incapacitants (2.2.0) ; Kathya, Erik, Morn (p. 59), Effet 2 (p. 61), Polyvalent et spécialités (p. 58, 69), menu, dégâts (p. 74), bestiaire.');
+console.log('OK : zéro constat ; PSI et Rads (2.1.0), incapacitants (2.2.0), module du vaisseau (2.3.0) ; Kathya, Erik, Morn (p. 59), Effet 2 (p. 61), Polyvalent et spécialités (p. 58, 69), menu, dégâts (p. 74), bestiaire.');

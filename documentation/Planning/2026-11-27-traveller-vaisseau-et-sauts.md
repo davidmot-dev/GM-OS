@@ -3,7 +3,7 @@
 > Demande de David (27/11) : « oui, passe TRV-A6 en vert et commence TRV-M1 ».
 > Ligne de la synthèse : « fiche du bâtiment, postes d'équipage, carburant, maintenance, chaîne
 > Astrogation → Ingénieur, durée et incidents de saut ».
-> État : spécifié, décisions prises le 27/11 ; premier geste T1 — registre § 285.
+> État : livré le 27/11, à essayer par David (pilote 2.3.0 à réimporter) — registre § 285.
 
 Règles relues dans le livre de règles v2.2, chapitre « Opérations des vaisseaux spatiaux » (page du
 PDF = imprimée + 1) :
@@ -97,6 +97,10 @@ Chaque saut, ravitaillement, période et incident a sa ligne au journal de séan
   panneau ou sur sa tablette ; le meneur saisit l'Effet.
 - 27/11 — David : « Calcule et note » → coûts et total de la période, payée ou omise ; pas de
   trésorerie (TRV-M2).
+- 27/11 — David, sur les dessins Stitch (projet « GM-OS — Traveller, Vaisseau et sauts ») : « Les
+  deux, sans les ajouts » → pupitre à trois colonnes et vue de l'équipage en lecture seule, sans les
+  étiquettes « SEC-01 // … », les dates impériales du journal, le « Registre impérial », la pastille
+  « Acquitté » ni le pied de page qu'avait ajoutés Stitch.
 
 ## Le comment
 
@@ -169,19 +173,19 @@ de composants ; e2e des captures.
 
 ## Tâches
 
-- [ ] T1 · Les 21 vaisseaux communs relus en image (p. 186-220) → `vaisseaux.json` — couvre C1 ·
+- [x] T1 · Les 21 vaisseaux communs relus en image (p. 186-220) → `vaisseaux.json` — couvre C1 ·
       essai : `travellerVaisseau.test.ts` (Franc-Marchand, Croiseur mercenaire) · données hors src/, essai dans electron/ ⛔
-- [ ] T2 · Règles pures du vaisseau : carburant du saut, MD des deux tests, durée, saut
+- [x] T2 · Règles pures du vaisseau : carburant du saut, MD des deux tests, durée, saut
       dysfonctionnel, coûts de la période, Maintenance défaillante, ravitaillement — couvre C3 à C6 ·
       essai : `travellerVaisseau.test.ts` · règles hors src/, essai dans electron/ ⛔
-- [ ] T3 · Moteur du module (manifeste, état, migration, commandes du meneur, vues meneur et
+- [x] T3 · Moteur du module (manifeste, état, migration, commandes du meneur, vues meneur et
       équipage) — couvre C1, C2, C7, C8, C9 · essai : `travellerVaisseau.test.ts` · essai dans electron/ ⛔
-- [ ] T4 · Prompt Stitch et choix du dessin par David — couvre C10 · à l'écran par David
-- [ ] T5 · Enregistrement dans l'hôte, le catalogue et le registre des vues — couvre C7, C8 · essai :
+- [x] T4 · Prompt Stitch et choix du dessin par David — couvre C10 · à l'écran par David
+- [x] T5 · Enregistrement dans l'hôte, le catalogue et le registre des vues — couvre C7, C8 · essai :
       `travellerVaisseau.test.ts` (par l'hôte), `catalogue.test.ts` · touche src/ et electron/ ⛔
-- [ ] T6 · Vues : pupitre du meneur et vue de l'équipage, selon le dessin choisi — couvre C1 à C7, C10 ·
+- [x] T6 · Vues : pupitre du meneur et vue de l'équipage, selon le dessin choisi — couvre C1 à C7, C10 ·
       essai : `VuesVaisseauTraveller.test.tsx` · touche src/ ⛔
-- [ ] T7 · Pilote 2.3.0 (`modulesDuJeu`), manuel 53/54, captures, synthèse, registre — couvre C10 ·
+- [x] T7 · Pilote 2.3.0 (`modulesDuJeu`), manuel 53/54, captures, synthèse, registre — couvre C10 ·
       à essayer par David
 
 ## Analyse
@@ -192,3 +196,18 @@ de composants ; e2e des captures.
   `src/` et `electron/` n'arrivent qu'à T5, après « GM-OS tourne-t-il ? ». `git status` : aucun
   fichier du plan n'est en cours chez un autre agent. Vérifié : le projet `electron` de vitest ne lit que
   `electron/**` — les essais du moteur y vont, donc « GM-OS tourne-t-il ? » dès T1.
+
+## Réalisation — 27/11/2026
+
+- Moteur et données (hors `src/`) : `outils/traveller/vaisseau/manifeste.json`, `moteur.mjs`,
+  `moteur.d.mts`, `vaisseaux.mjs` (+ `.d.mts`), `style.css`. Le moteur reprend la table des Chaînes
+  de tâches (p. 63) au lieu d'importer `traveller.ts` : il reste un `.mjs` pur, comme les autres.
+- Hôte et catalogue : `electron/modulesDuJeu/registre.ts`, `src/modules/modulesDuJeu/catalogue.ts`,
+  `vuesDuRegistre.tsx` ; vues `src/modules/modulesDuJeu/vaisseauTraveller/VuesVaisseauTraveller.tsx`.
+- Pilote 2.3.0 : `outils/traveller/finir_traveller.py`, `verifier_pilote.mjs`.
+- Vérifié : `npx tsc -b` ; lint ; `npx vitest run electron/manuelDesJeux.test.ts electron/modulesDuJeu
+  src/modules/modulesDuJeu --maxWorkers=4` (32 fichiers, 305 essais) ; `node
+  outils/traveller/verifier_pilote.mjs` (zéro constat) ; e2e des captures de Traveller (scène du
+  pupitre neuve, capture relue).
+- Corrigé après la première capture dans l'application : valeurs qui débordaient dans le hub ; la
+  disposition suit maintenant la largeur du panneau (deux colonnes sous 1 180 px, une sous 720 px).

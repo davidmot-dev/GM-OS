@@ -1,0 +1,89 @@
+/*
+ * Vaisseau et sauts — Traveller (TRV-M1, 27/11/2026). Dessin Stitch choisi par David le 27/11
+ * (« Les deux, sans les ajouts ») : papier ivoire, encre bleu nuit, accent ambre, cadres fins, angles
+ * droits, aucun halo ; Rajdhani, Barlow, IBM Plex Mono — les jetons du thème `traveller`.
+ */
+.trv-vaisseau {
+  --trv-fond: #e9e4d7; --trv-papier: #f5f1e8; --trv-encre: #101528; --trv-sourdine: #50586a; --trv-ambre: #7a4918;
+  --trv-cadre: rgba(8, 11, 38, 0.46); --trv-cadre-doux: rgba(8, 11, 38, 0.19); --trv-succes: #286443; --trv-danger: #a32b3c;
+  background: var(--trv-fond); color: var(--trv-encre); font-family: "Barlow", Arial, sans-serif; font-size: 14px;
+  border: 1px solid var(--trv-encre); padding: 16px; container-type: inline-size;
+}
+.trv-vaisseau *, .trv-vaisseau *::before, .trv-vaisseau *::after { box-sizing: border-box; }
+.trv-vaisseau h2, .trv-vaisseau h3, .trv-vaisseau h4 { font-family: "Rajdhani", "Arial Narrow", Arial, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin: 0; color: var(--trv-encre); }
+.trv-vaisseau h2 { font-size: 26px; }
+.trv-vaisseau h3 { font-size: 18px; border-bottom: 1px solid var(--trv-encre); padding-bottom: 4px; margin-bottom: 10px; }
+.trv-vaisseau h4 { font-size: 14px; margin: 12px 0 6px; }
+.trv-vaisseau .trv-valeur, .trv-vaisseau input[type="number"], .trv-vaisseau .trv-mono { font-family: "IBM Plex Mono", "Courier New", monospace; }
+.trv-vaisseau .trv-colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 12px; border-top: 2px solid var(--trv-encre); }
+.trv-vaisseau .trv-colonne { padding: 12px 14px; border-right: 1px solid var(--trv-encre); min-width: 0; }
+.trv-vaisseau .trv-colonne:last-child { border-right: 0; }
+/* La largeur du panneau, pas celle de la fenêtre : le pupitre vit dans le hub du meneur (27/11). */
+@container (max-width: 1180px) {
+  .trv-vaisseau .trv-colonnes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trv-vaisseau .trv-colonne:nth-child(2) { border-right: 0; }
+  .trv-vaisseau .trv-colonne:nth-child(3) { grid-column: 1 / -1; border-top: 1px solid var(--trv-encre); }
+}
+@container (max-width: 720px) {
+  .trv-vaisseau .trv-colonnes { grid-template-columns: minmax(0, 1fr); }
+  .trv-vaisseau .trv-colonne { border-right: 0; border-bottom: 1px solid var(--trv-encre); }
+}
+.trv-vaisseau .trv-carte { background: var(--trv-papier); border: 1px solid var(--trv-encre); padding: 10px; margin-bottom: 10px; }
+.trv-vaisseau .trv-sous-titre { color: var(--trv-ambre); font-style: italic; font-size: 13px; }
+.trv-vaisseau .trv-grille { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--trv-encre); background: var(--trv-papier); }
+.trv-vaisseau .trv-grille > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 6px; padding: 6px 8px; min-width: 0;
+  border-bottom: 1px solid var(--trv-cadre-doux); border-right: 1px solid var(--trv-cadre-doux); }
+.trv-vaisseau .trv-grille .trv-valeur { font-weight: 700; white-space: nowrap; }
+.trv-vaisseau .trv-grille input[type="number"] { width: 52px; }
+.trv-vaisseau .trv-discret { color: var(--trv-sourdine); font-size: 12px; }
+.trv-vaisseau table { width: 100%; border-collapse: collapse; background: var(--trv-papier); border: 1px solid var(--trv-encre); }
+.trv-vaisseau th { text-align: left; color: var(--trv-ambre); font-weight: 600; font-size: 12px; padding: 4px 6px; border-bottom: 1px solid var(--trv-encre); }
+.trv-vaisseau td { padding: 4px 6px; border-bottom: 1px solid var(--trv-cadre-doux); }
+.trv-vaisseau td.trv-valeur, .trv-vaisseau th.trv-valeur { text-align: right; }
+.trv-vaisseau tr.trv-total td { font-weight: 700; border-top: 1px solid var(--trv-encre); }
+.trv-vaisseau button { font-family: "Rajdhani", "Arial Narrow", Arial, sans-serif; text-transform: uppercase; font-weight: 700; letter-spacing: .04em;
+  background: var(--trv-papier); color: var(--trv-encre); border: 1px solid var(--trv-encre); padding: 4px 12px; cursor: pointer; border-radius: 0; }
+.trv-vaisseau button.trv-principal { background: var(--trv-ambre); color: #fff8e9; border-color: var(--trv-ambre); }
+.trv-vaisseau button:disabled { opacity: .45; cursor: default; }
+.trv-vaisseau input, .trv-vaisseau select { border: 1px solid var(--trv-cadre); background: #fffdf7; color: var(--trv-encre); padding: 3px 6px; border-radius: 0; font: inherit; max-width: 100%; }
+.trv-vaisseau input[type="radio"], .trv-vaisseau input[type="checkbox"] { appearance: auto; width: auto; padding: 0; accent-color: var(--trv-ambre); }
+.trv-vaisseau select { min-width: 0; }
+.trv-vaisseau input[type="number"] { width: 72px; }
+.trv-vaisseau .trv-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
+.trv-vaisseau .trv-etape { background: var(--trv-papier); border: 1px solid var(--trv-encre); padding: 8px 10px; margin-bottom: 8px; }
+.trv-vaisseau .trv-etape.trv-faite { opacity: .6; }
+.trv-vaisseau .trv-rappel { border: 1px dashed var(--trv-encre); padding: 6px 10px; font-size: 13px; }
+.trv-vaisseau .trv-statut { border: 2px solid var(--trv-ambre); background: var(--trv-papier); padding: 8px 10px; margin: 8px 0; }
+.trv-vaisseau .trv-bandeau { background: var(--trv-ambre); color: #fff8e9; font-family: "Rajdhani", "Arial Narrow", Arial, sans-serif; font-weight: 700; text-transform: uppercase; padding: 10px 14px; margin: 12px 0; }
+.trv-vaisseau .trv-jauge { margin: 8px 0; }
+.trv-vaisseau .trv-jauge-tete { display: flex; justify-content: space-between; font-family: "Rajdhani", "Arial Narrow", Arial, sans-serif; font-weight: 700; text-transform: uppercase; }
+.trv-vaisseau .trv-jauge-barre { height: 12px; border: 1px solid var(--trv-encre); background: #fffdf7; }
+.trv-vaisseau .trv-jauge-barre > span { display: block; height: 100%; background: var(--trv-encre); }
+.trv-vaisseau .trv-jauge-barre.trv-ambre > span { background: var(--trv-ambre); }
+.trv-vaisseau .trv-journal { background: var(--trv-encre); color: #e9e4d7; font-family: "IBM Plex Mono", "Courier New", monospace; font-size: 12px; padding: 8px 10px; max-height: 220px; overflow: auto; }
+.trv-vaisseau .trv-journal p { margin: 0 0 6px; }
+.trv-vaisseau .trv-erreur { color: var(--trv-danger); font-weight: 600; }
+.trv-vaisseau .trv-alerte { color: var(--trv-danger); }
+.trv-vaisseau.trv-equipage { max-width: 760px; }
+.trv-vaisseau .trv-mono, .trv-vaisseau .trv-caisse { font-family: "IBM Plex Mono", "Courier New", monospace; }
+/* TRV-M2 (28/11/2026) — onglets et commerce, d'après le dessin Stitch choisi par David (« Oui, style TRV-M1 »). */
+.trv-vaisseau .trv-tete { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid var(--trv-encre); padding-bottom: 6px; }
+.trv-vaisseau .trv-onglets { display: flex; gap: 4px; }
+.trv-vaisseau .trv-onglets button { border: 0; background: none; border-bottom: 3px solid transparent; padding: 4px 10px; }
+.trv-vaisseau .trv-onglets button[aria-selected="true"] { color: var(--trv-ambre); border-bottom-color: var(--trv-ambre); }
+.trv-vaisseau .trv-barre-etat { border: 1px solid var(--trv-encre); background: var(--trv-papier); padding: 8px 12px; margin: 12px 0 0; }
+.trv-vaisseau .trv-entre { justify-content: space-between; }
+.trv-vaisseau .trv-codes { display: inline-flex; gap: 4px; }
+.trv-vaisseau .trv-code { font-family: "IBM Plex Mono", "Courier New", monospace; font-weight: 700; border: 1px solid var(--trv-encre); padding: 0 6px; }
+.trv-vaisseau .trv-nom-du-monde { font-family: "Rajdhani", "Arial Narrow", Arial, sans-serif; font-size: 20px; }
+.trv-vaisseau .trv-decode { border: 1px solid var(--trv-cadre); background: #fffdf7; padding: 4px 8px; margin: 6px 0 0; }
+.trv-vaisseau button.trv-choisi { background: var(--trv-encre); color: var(--trv-papier); }
+.trv-vaisseau .trv-caisse { font-size: 26px; font-weight: 700; text-align: right; border: 1px solid var(--trv-encre); background: #fffdf7; padding: 6px 10px; margin: 6px 0; }
+.trv-vaisseau.trv-equipage .trv-caisse { font-size: 20px; border: 0; background: none; padding: 0; margin: 0; }
+.trv-vaisseau .trv-mouvement { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--trv-cadre-doux); padding: 3px 0; }
+.trv-vaisseau .trv-credit { color: var(--trv-succes); white-space: nowrap; }
+.trv-vaisseau .trv-debit { color: var(--trv-danger); white-space: nowrap; }
+.trv-vaisseau td.trv-ligne { display: table-cell; white-space: nowrap; }
+.trv-vaisseau td.trv-ligne input[type="number"] { width: 60px; margin-right: 4px; }
+.trv-vaisseau .trv-defile { max-height: 220px; overflow-y: auto; padding-right: 4px; }
+.trv-vaisseau .trv-defile-haut { max-height: 420px; }

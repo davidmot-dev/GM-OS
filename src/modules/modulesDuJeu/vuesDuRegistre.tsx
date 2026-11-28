@@ -61,7 +61,17 @@ const mjOperations = lazy(async () => {
     const { PupitreOperations } = await import('./operationsStarTrek/VuesOperations');
     return { default: (props: Props) => <PupitreOperations vue={props.vue as import('../../../outils/star-trek/operations/moteur.mjs').VueOperations} envoyerCommande={props.envoyerCommande} /> };
 });
+// TRV-M1 (27/11/2026) : le vaisseau de Traveller — pupitre à trois colonnes, vue de l'équipage en lecture seule.
+const joueurVaisseauTraveller = lazy(async () => {
+    const { VueEquipageVaisseauTraveller } = await import('./vaisseauTraveller/VuesVaisseauTraveller');
+    return { default: (props: Props) => <VueEquipageVaisseauTraveller vue={props.vue as import('../../../outils/traveller/vaisseau/moteur.mjs').VueVaisseau} /> };
+});
+const mjVaisseauTraveller = lazy(async () => {
+    const { PupitreVaisseauTraveller } = await import('./vaisseauTraveller/VuesVaisseauTraveller');
+    return { default: (props: Props) => <PupitreVaisseauTraveller vue={props.vue as import('../../../outils/traveller/vaisseau/moteur.mjs').VueVaisseau} envoyerCommande={props.envoyerCommande} /> };
+});
 const REGISTRE_DES_VUES = new Map([
+    ['traveller-vaisseau', { joueur: joueurVaisseauTraveller, mj: mjVaisseauTraveller }],
     ['dune-conflits', {
         joueur: lazy(async () => { const { PlateauDune } = await import('./dune/VuesDune'); return { default: (p: Props) => <PlateauDune vue={p.vue as import('../dice/systemes/conflitsDeDune').ConflitDune} /> }; }),
         mj: lazy(async () => { const { PupitreDune } = await import('./dune/VuesDune'); return { default: (p: Props) => <PupitreDune surLePoste={p.lieu !== 'tablette'} vue={p.vue as import('../dice/systemes/conflitsDeDune').ConflitDune} envoyerCommande={p.envoyerCommande} /> }; }),

@@ -7,6 +7,7 @@ import manifesteLcars from '../../../outils/star-trek/lcars/manifeste.json';
 import manifesteOperations from '../../../outils/star-trek/operations/manifeste.json';
 import manifesteTmr from '../../../outils/reve-de-dragon/tmr/manifeste.json';
 import manifesteDune from '../../../outils/dune/conflits/manifeste.json';
+import manifesteVaisseauTraveller from '../../../outils/traveller/vaisseau/manifeste.json';
 import type { ModuleDuCatalogue, ModuleDuPilote, ReferenceDeModuleDuJeu } from './types';
 
 // Registre explicite : aucun chemin, script ou URL fourni par un pilote n'est exécuté.
@@ -17,7 +18,11 @@ if (validerLeManifeste(manifesteLcars).length) throw new Error('Manifeste LCARS 
 if (validerLeManifeste(manifesteOperations).length) throw new Error('Manifeste des opérations Star Trek invalide.');
 if (validerLeManifeste(manifesteTmr).length) throw new Error('Manifeste TMR invalide.');
 if (validerLeManifeste(manifesteDune).length) throw new Error('Manifeste Dune invalide.');
+if (validerLeManifeste(manifesteVaisseauTraveller).length) throw new Error('Manifeste du vaisseau de Traveller invalide.');
 export const CATALOGUE_DES_MODULES: readonly ModuleDuCatalogue[] = [
+    // TRV-M1 (27/11/2026) : le vaisseau de l'équipage, le saut, le carburant et la période de maintenance.
+    { id: manifesteVaisseauTraveller.id, libelle: manifesteVaisseauTraveller.libelle, description: manifesteVaisseauTraveller.description,
+        corpusCompatibles: manifesteVaisseauTraveller.corpusCompatibles, adaptation: 'prete' },
     { id: manifesteDune.id, libelle: manifesteDune.libelle, description: manifesteDune.description, corpusCompatibles: manifesteDune.corpusCompatibles, adaptation: 'prete' },
     { id: manifesteTmr.id, libelle: manifesteTmr.libelle, description: manifesteTmr.description,
         corpusCompatibles: manifesteTmr.corpusCompatibles, adaptation: 'prete' },

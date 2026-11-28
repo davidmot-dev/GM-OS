@@ -1525,6 +1525,60 @@ async function scenesDeTraveller(c: ContexteDeScene): Promise<void> {
     await expect(ressources.locator('[data-recharger]')).toContainText('Recharger Fusil (29/30)', { timeout: 10_000 });
     await ressources.scrollIntoViewIfNeeded();
     await photographier(pirate, 'jeu-traveller-ressources');
+
+    // TRV-M1 (27/11/2026) : le module « Vaisseau et sauts », déclaré par le pilote 2.3.0 — le
+    // Franc-Marchand du livre (p. 190), un saut d'un parsec préparé, l'Astrogation réussie (p. 153).
+    await vue(c.campagne, 'modules-du-jeu');
+    await expect(f.locator('[data-hub-consultation="modules-du-jeu-mj"]')).toBeVisible({ timeout: 15_000 });
+    await f.locator('article').filter({ has: f.getByRole('heading', { name: 'Vaisseau, sauts et commerce', exact: true }) })
+        .getByRole('button', { name: 'Ouvrir le pupitre', exact: true }).click();
+    const pupitre = f.locator('[data-pupitre-vaisseau-traveller]');
+    await expect(pupitre).toBeVisible({ timeout: 15_000 });
+    await pupitre.getByLabel('Nom du vaisseau').fill('Beowulf');
+    await pupitre.getByRole('button', { name: 'Vaisseau du livre' }).click();
+    await expect(pupitre.locator('[data-nom-du-vaisseau]')).toHaveText('Beowulf');
+    await pupitre.getByRole('button', { name: 'Préparer le saut' }).click();
+    await pupitre.getByLabel('Effet de l’Astrogation').fill('2');
+    await pupitre.getByRole('button', { name: 'Valider' }).first().click();
+    await expect(pupitre.locator('[data-etape-ingenieur]')).toContainText('MD +2');
+    const fenetreDuPupitre = await gmos.application.browserWindow(f);
+    await fenetreDuPupitre.evaluate(w => w.setContentSize(1440, 1900));
+    // Les toasts des coups précédents s'effacent seuls au bout de 3 s (`useToastStore`) : on les laisse partir.
+    await f.waitForTimeout(3_500);
+    await photographier(pupitre, 'jeu-traveller-vaisseau');
+
+    // TRV-M2 (28/11/2026) : l'onglet « Commerce » — l'escale à Regina (A788899-C), Jenghe à 2 parsecs,
+    // une semaine d'amarrage, les passagers et le fret cherchés (Effet saisi), deux intermédiaires
+    // embarqués (Population 8, astroport A : 2D + 8 donne toujours trois passagers au moins, p. 235),
+    // un fournisseur et 10 t d'Électroniques communes (toujours disponibles, 2D × 10 t, p. 240).
+    await pupitre.locator('[data-onglet-commerce]').click();
+    await pupitre.getByLabel('Nom du monde (escale)').fill('Regina');
+    await pupitre.getByLabel('Profil (escale)').fill('A788899-C');
+    await pupitre.getByRole('button', { name: 'Noter', exact: true }).first().click();
+    await expect(pupitre.locator('[data-monde-actuel]')).toContainText('Astroport A');
+    await pupitre.getByLabel('Parsecs jusqu’à la destination').fill('2');
+    await pupitre.getByLabel('Nom du monde (destination)').fill('Jenghe');
+    await pupitre.getByLabel('Profil (destination)').fill('B544548-9');
+    await pupitre.getByRole('button', { name: 'Noter', exact: true }).nth(1).click();
+    await expect(pupitre.locator('[data-destination]')).toContainText('Jenghe');
+    await pupitre.getByRole('button', { name: 'Semaine d’amarrage' }).click();
+    await pupitre.getByLabel('Effet du test de commerce').fill('2');
+    await pupitre.getByLabel('Intendant le plus élevé').fill('1');
+    await pupitre.getByRole('button', { name: 'Chercher des passagers' }).click();
+    await pupitre.getByLabel('Passagers intermédiaire à embarquer').fill('2');
+    await pupitre.getByRole('button', { name: 'Embarquer' }).click();
+    await expect(pupitre.locator('[data-a-bord]')).toContainText('2 × intermédiaire → Jenghe');
+    await pupitre.getByRole('button', { name: 'Chercher du fret' }).click();
+    await pupitre.getByLabel('Effet de la recherche').fill('1');
+    await pupitre.getByLabel('Courtier du Voyageur').fill('1');
+    await pupitre.getByRole('button', { name: 'Trouver un fournisseur' }).click();
+    await pupitre.getByLabel('Tonnes de Électroniques communes à acheter').fill('10');
+    await pupitre.locator('[data-fournisseur] tr').filter({ hasText: 'Électroniques communes' }).getByRole('button', { name: 'Acheter' }).click();
+    await expect(pupitre.locator('[data-en-soute]')).toContainText('Électroniques communes');
+    // L'onglet est plus haut que celui du vaisseau : la fenêtre s'allonge pour que la capture le prenne entier.
+    await fenetreDuPupitre.evaluate(w => w.setContentSize(1440, 2700));
+    await f.waitForTimeout(3_500);
+    await photographier(pupitre, 'jeu-traveller-commerce');
 }
 
 /**

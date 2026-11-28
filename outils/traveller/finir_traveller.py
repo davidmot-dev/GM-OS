@@ -41,6 +41,9 @@
 #   case sur la fiche HTML, que la porte des dégâts additionne et que « Une heure de repos » rend
 #   (`physiqueTraveller.incapacitants`). Les munitions s'écrivent « 26/30 » dans le champ existant.
 #
+# 2.3.0 — 2026-11-27, TRV-M1 (David : « Module du jeu ») : le pilote déclare le module « Vaisseau et
+#   sauts » (`modulesDuJeu: [{ id: 'traveller-vaisseau' }]`, moteur `outils/traveller/vaisseau/`).
+#
 # Usage : python -I -X utf8 outils/traveller/finir_traveller.py <export forgé> <sortie .gmos-driver> [correspondance.json]
 import json, os, re, sys, unicodedata, zipfile
 
@@ -278,7 +281,10 @@ for objet in (pilote.get('catalogue') or {}).get('objets', []):
     en_nombre(objet, 'protection', r'^\+?(\d+)\s*\(')
     en_nombre(objet, 'processeur-bande-passante', r'^Ordinateur/(\d+)$', False)
 
-pilote['version'] = '2.2.0'
+pilote['version'] = '2.3.0'
+modules = pilote.setdefault('modulesDuJeu', [])
+if not any(m.get('id') == 'traveller-vaisseau' for m in modules):
+    modules.append({'id': 'traveller-vaisseau'})
 
 # ─── Ce que le pilote lit doit exister ───────────────────────────────────────
 champs = {f['id'] for s in sections for f in s['fields']}
@@ -312,7 +318,7 @@ if sortie_correspondance:
         json.dump({
             'version': 1,
             'gabaritDeLaFiche': 'traveller-fr',
-            'commentaire': ("Correspondance entre la fiche GM-OS de Traveller (pilote 2.2.0, outils/traveller/finir_traveller.py) "
+            'commentaire': ("Correspondance entre la fiche GM-OS de Traveller (pilote 2.3.0, outils/traveller/finir_traveller.py) "
                             "et le gabarit traveller-fr livré par GM-OS Studio le 2026-11-26. Les champs du pilote reprennent un à un "
                             "328 des 331 clés de la fiche : le portrait reste celui de GM-OS, et la page 2 recopie seule le nom et "
                             "l'espèce. Le total physique, les niveaux sans blessure, la PSI sans dépense, les dégâts incapacitants à guérir et le choix de l'excédent des dégâts n'ont pas "
@@ -326,5 +332,5 @@ if sortie_correspondance:
         }, f, ensure_ascii=False, indent=2)
         f.write('\n')
 
-print(f"Pilote {pilote['name']} 2.2.0 : {len(champs)} champs, {len(correspondance)} clés de la fiche, "
+print(f"Pilote {pilote['name']} 2.3.0 : {len(champs)} champs, {len(correspondance)} clés de la fiche, "
       f"{len(lignes)} lignes de compétence → {sortie}")

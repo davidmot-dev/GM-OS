@@ -87,6 +87,13 @@ Rêve de Dragon propose **Terres Médianes du Rêve**, à sélectionner dans son
 officielle en couleur et son carnet restent dans le module ; rêve et fatigue se dépensent sur
 la fiche après validation du MJ. Le pupitre tire le d7, la rencontre et sa force selon la case ;
 la maîtrise se résout dans la carte « Haut-Rêve » de la fiche. Voir le [guide Rêves de Dragons](54-Jeu-Reves-de-Dragons.md).
+Traveller propose **Vaisseau, sauts et commerce** (pilote 2.3.0, TRV-M1 et TRV-M2) : le vaisseau de
+l'équipage — un des 21 vaisseaux communs du livre ou le sien —, ses postes, le saut (l'Effet de
+l'Astrogation puis de l'Ingénieur, saisi par le meneur ; carburant, durée, saut dysfonctionnel), le
+ravitaillement et la période de maintenance (coûts et maintenance omise) ; et, dans l'onglet
+Commerce, la caisse du bord, l'escale (profil du monde, amarrage), les passagers, le fret, le
+courrier et le commerce spéculatif, marché noir compris. La tablette le lit sans le modifier. Voir le
+[guide Traveller](54-Jeu-Traveller.md).
 Les autres jeux attendent leurs modules compatibles.
 
 Dans **Cockpit › Modules du jeu**, **Ouvrir le pupitre** prépare l’outil. Pendant une séance,

@@ -1,8 +1,8 @@
 # 🚀 Jeu — Traveller
 
 > **Pilote décrit :** « Traveller », forgé par David, exporté le 2026-11-26, **fini le
-> 2026-11-26**, essayé par David le 2026-11-27 ; **version 2.2.0 du 2026-11-27** (PSI sans dépense,
-> radiations, dégâts incapacitants à guérir — à réimporter avec « Remplacer ») (`Export Dirvers/corriges/Traveller-2.2.0.gmos-driver`, construit par
+> 2026-11-26**, essayé par David le 2026-11-27 ; **version 2.3.0 du 2026-11-27** (PSI sans dépense,
+> radiations, dégâts incapacitants à guérir, module « Vaisseau et sauts » — à réimporter avec « Remplacer ») (`Export Dirvers/corriges/Traveller-2.3.0.gmos-driver`, construit par
 > `outils/traveller/finir_traveller.py`, contrôlé par `outils/traveller/verifier_pilote.mjs`).
 > Thème `traveller`, fiche de personnage HTML, bannière et identité visuelle livrés le même jour par
 > GM-OS Studio. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -167,6 +167,74 @@ Depuis le 2026-11-27 (TRV-A6) :
   rend les dégâts incapacitants (p. 76) ; **Test de réveil** d'un inconscient : 2D + MD END contre 8,
   MD+1 par échec, une minute par test (p. 80).
 
+## Le vaisseau et les sauts
+
+![Le pupitre « Vaisseau et sauts » : le Beowulf (Franc-Marchand), un saut d'un parsec préparé, l'Astrogation réussie, la période de maintenance](captures/jeu-traveller-vaisseau.jpg)
+
+Depuis la version 2.3.0 (TRV-M1, 2026-11-27), le pilote déclare le module **Vaisseau, sauts et
+commerce** (**Cockpit › Modules du jeu › Ouvrir le pupitre**), onglet **Le vaisseau**. Livre p. 145-155 et 186-220 :
+
+- **le vaisseau** : un des **21 vaisseaux communs** du livre (de la Chaloupe au Croiseur mercenaire,
+  valeurs relevées au livre) ou un vaisseau libre ; coque, Poussée, Énergie, carburant (dont non
+  raffiné), cabines, cryocapsules occupées, passagers, soute. Les **postes** se confient à un
+  Voyageur de la campagne ou à un PNJ engagé, salarié au tarif du livre (p. 150) ;
+- **le saut** : « Préparer le saut » refuse ce que le livre refuse — un petit vaisseau, un saut plus
+  long que le Propulseur-S, un réservoir trop bas (10 % du tonnage par parsec), une Énergie
+  insuffisante même sous l'obscuration-S. Puis la chaîne de tâches : l'**Astrogation** Facile (4+),
+  MD − parsecs — ratée, elle se replanifie ; l'**Ingénieur (Propulseur-S)**, avec le MD de la chaîne,
+  −1 par période de maintenance omise, −2 au carburant non raffiné, −4 dans les 100 diamètres. Les
+  tests se lancent au panneau ou sur la tablette ; le meneur **saisit l'Effet**. Le saut brûle son
+  carburant et dure 148 + 6D heures ; raté, il devient **dysfonctionnel** selon l'Effet (p. 153-154) ;
+- **le ravitaillement** : astroport raffiné (500 Cr/t) ou non (100 Cr/t), écopage (non raffiné) ;
+- **la période de maintenance** : prêt (prix ÷ 240), support de vie, carburant acheté, maintenance,
+  salaires, et leur total. **Payée** ou **omise** : une maintenance omise fait lancer, aux périodes
+  suivantes, 2D + périodes omises, et sur 8+ la table de **Maintenance défaillante** (fuite de
+  carburant, propulseur, armes, générateur). Depuis le 2026-11-28, la période se **débite de la
+  caisse du bord** (voir « Le commerce ») : « Payée » débite le total, « Omise » le total sans la
+  maintenance ; le carburant acheté entre dans la période et n'est débité qu'une fois.
+
+La tablette de l'équipage montre le vaisseau, ses jauges, ses postes, le saut en cours et la
+dernière période, sans rien pouvoir changer. Chaque geste a sa ligne au journal du module.
+
+## Le commerce
+
+![L'onglet « Commerce » : l'escale à Regina, la destination, la caisse, les passagers et le fret, le commerce spéculatif](captures/jeu-traveller-commerce.jpg)
+
+Depuis le 2026-11-28 (TRV-M2), le même pupitre a un onglet **Commerce**, sur le même état que le
+vaisseau : rien n'est saisi deux fois, rien n'est débité deux fois. Livre p. 234-241, 150 et 253 :
+
+- **l'escale** : le monde se note par son **profil** (« Regina, A788899-C ») ; GM-OS en lit
+  l'astroport, la Population, le NT, le niveau de loi et les **codes commerciaux** (table p. 257) ; la
+  zone (verte, Ambre, Rouge) se choisit, chaque valeur se corrige. Les mondes notés se rechoisissent.
+  **Semaine d'amarrage** : 1D × le tarif de l'astroport (A 1 000 Cr … E et X gratuit), débité ;
+- **la caisse du bord** : le solde et ses mouvements. Débitent : amarrage, achats, période de
+  maintenance ; encaissent : passages (à l'embarquement), fret et courrier (à la livraison), ventes.
+  **Mouvement manuel** pour le reste (une prime, un équipement). Un solde négatif s'affiche ;
+- **les passagers** (p. 235) : le meneur saisit l'**Effet** du test de Mondanités, Courtier ou Sens de
+  la rue (8+) et l'**Intendant** le plus élevé à bord ; GM-OS applique les MD des deux mondes, de la
+  zone et de la distance, tire le trafic de chaque classe et dit combien attendent. **Embarquer** :
+  une cabine par passager supérieur ou intermédiaire (une par poste d'équipage), deux passagers éco
+  par cabine sinon 2 t de soute, une cryocapsule par passager inférieur ; les bagages en soute. Le
+  passage, tarif de la table Passage et Cargaison, est encaissé ;
+- **le fret** (p. 236-237) : les lots majeurs, mineurs et accessoires, chacun entier ; payé à la
+  livraison, réduit de (1D + 4) × 10 % s'il arrive **en retard** ; **le courrier** : 2D + MD (trafic de
+  cargaison, vaisseau armé, grade, SOC), 12+ : 1D conteneurs de 5 t à 25 000 Cr, tous ou aucun ;
+- **Livrer à…** : à l'escale qui est leur destination, le fret et le courrier sont payés, les
+  passagers débarquent — les passagers inférieurs avec le rappel du test de réanimation (Médecine
+  Routine (6+), p. 154) ;
+- **le commerce spéculatif** (p. 237-241) : chercher un fournisseur — **Courtier**, **Marché noir**
+  ou **En ligne** (NT 8+) —, avec le MD de l'astroport et −1 par recherche déjà faite dans le mois
+  (le mois est la période de maintenance) ; l'Effet saisi, GM-OS dresse les marchandises
+  disponibles (communes, celles des codes du monde, et autant de tirages que la Population), leurs
+  tonnes et leur prix d'achat (3D + Courtier + meilleur MD d'achat − meilleur MD de vente − 2, table
+  des Prix modifiés). **Acheter** remplit la soute ; à un autre monde, **Trouver un acheteur** propose
+  un prix par marchandise et **Vendre ici** dit le bénéfice. Le **courtier local** (2D/3, MD+2) prend
+  10 % ; au marché noir, 20 %, et sur un 2 naturel l'intermédiaire est un informateur, un agent ou un
+  traître — l'alerte ne paraît qu'au pupitre. Le marché noir ne propose que les marchandises
+  illégales (61 à 65), qui ne se revendent qu'au marché noir.
+
+La tablette voit la caisse, la soute et ce qui est à bord, pas les mouvements ni les offres.
+
 ## L'initiative
 
 ![La préparation de l'initiative : Tactique +2 aux Voyageurs, embuscade](captures/jeu-traveller-initiative.jpg)
@@ -203,5 +271,7 @@ GM-OS. Une saisie GM-OS ne part vers la fiche HTML qu'après « Sauvegarder ».
   pas prévue : chaque adversaire fait son test.
 - Les **portées** sont les Zones de Portée des rencontres (p. 80) ; le MD d'une portée d'arme
   (courte +1, longue −2, extrême −4, p. 74) se règle au jet, dans « Autres MD ».
-- Le **commerce**, le **saut**, la **création de mondes** et le **combat
-  spatial** vivent dans le corpus et l'Oracle, pas dans des écrans.
+- La **création de mondes** et le **combat spatial** vivent dans le corpus et l'Oracle, pas dans
+  des écrans. Au commerce, l'illégalité **locale** d'une marchandise (Niveau de loi, p. 251), les
+  amendes et les peines, les « Exotiques » et les passagers mémorables (table D66, p. 236) restent
+  au meneur.
