@@ -3,7 +3,7 @@
 > Demande de David (28/11) : « ok tout est bon, fais le lot de garde haute ensuite commit et pousse ».
 > Le lot est celui que la livraison de TRV-M4 proposait : « une suite au combat spatial : baies
 > d'armes, variantes de missiles, batailles de flottes ».
-> État : livré le 28/11, à essayer par David — registre § 289. Pilote inchangé (2.3.0) : rien à réimporter.
+> État : livré le 28/11, **essayé par David le 28/11** (« ok tout est bon ») — registre § 289. Pilote inchangé (2.3.0) : rien à réimporter.
 
 Sources relues dans le livre *Garde Haute* (v2, PDF = imprimée + 1, registre `livres.json`) :
 chapitre « Armes et écrans » (p. 26-42), « Chasseurs » (p. 100-102), « Bataille entre flottes »

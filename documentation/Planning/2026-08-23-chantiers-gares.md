@@ -15535,9 +15535,8 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   (`relu: true`). Pilote **inchangé** (2.3.0).
 - **Vérifié** : `tsc -b`, lint ; 36 fichiers d'essais (348 essais) des modules ; `corpusDerivable` et
   manuel des jeux ; e2e des captures de Traveller, capture `jeu-traveller-flotte.jpg`.
-- **Reste** : l'**essai de David** — onglet Combat : monter une baie de torpilles, charger des
-  torpilles nucléaires, tirer ; un escadron de chasseurs adverse ; onglet Flotte : deux flottes, un
-  vaisseau amiral, une fiche dépliée et corrigée, Initiative, manœuvre, tir, salve, Moral.
+- **Commité et poussé** le 28/11 (`eb8f6509` corpus, `7ab202d7` lot).
+- **Essayé par David le 28/11** : « ok tout est bon, passe TRV-M5 en vert ». Clos.
 
 ### 290 · NOC — modules externes, premier lot « Bureau de l’Administration » — 28/11/2026
 
@@ -15588,7 +15587,7 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
 | --- | --- | --- | --- | --- |
 | 227 | **NOC-M2 — Sources et factions de la Cabale** | § 291 ; 🟠 livré le 28/11, pilote 2.2.0 ; 462 essais distincts, types/lint/build, douze captures hors ligne ; M1 conservé | Réimporter avec Remplacer ; éprouver gains, Exclusion, Faveurs, reprise et accès joueurs | Essai David, import Electron, persistance réelle et vrai Hub à faire |
 | 226 | **NOC — module Bureau de l’Administration** | § 290 ; 🟠 livré le 28/11 — vues Loi/joueurs, règles de formulaires, ornements NOC ; 109 essais, types/lint/build, huit captures hors ligne relues ; pilote 2.1.0 | Réimporter avec Remplacer ; déposer, avancer le temps et délivrer ; vérifier un bénéficiaire et un autre joueur | Essai de David, import Electron/Hub réseau non exécutés |
-| 225 | **Traveller — TRV-M5 « Garde Haute : armes lourdes, flottes et escadrons »** | § 289 ; 🟠 livré le 28/11 — armement de *Garde Haute* dans l'onglet Combat (baies, spinales, munitions, batteries, écrans, escadrons), onglet Flotte (bataille entre flottes, fiches calculées, moral), cinq fiches du corpus relues ; pilote 2.3.0 inchangé | Onglet Flotte : deux flottes, un tir, une salve, le Moral | Essai de David |
+| 225 | **Traveller — TRV-M5 « Garde Haute : armes lourdes, flottes et escadrons »** | § 289 ; 🟢 livré le 28/11 — armement de *Garde Haute* dans l'onglet Combat (baies, spinales, munitions, batteries, écrans, escadrons), onglet Flotte (bataille entre flottes, fiches calculées, moral), cinq fiches du corpus relues ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |
 | 224 | **Traveller — TRV-M4 module « Atlas des mondes »** | § 288 ; 🟢 livré le 28/11 — onglet Atlas du module du vaisseau : carte du sous-secteur, génération selon le livre en proposition, provenance, routes, escale et destination sur la carte ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |
 | 223 | **Traveller — TRV-M3 module « Combat spatial et abordages »** | § 287 ; 🟢 livré le 28/11 — onglet Combat du module du vaisseau : armes montées, Initiative, phases, portées, tirs, critiques, missiles, réparations, abordages ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |
 | 222 | **Traveller — TRV-M2 module « Commerce et exploitation »** | § 286 ; 🟢 livré le 28/11 — onglet Commerce du module du vaisseau : caisse, escale et amarrage, passagers, fret, courrier, spéculatif et marché noir ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |
