@@ -45,6 +45,8 @@ la fiche HTML. Seule l'image du blason reste dans la fiche HTML.
   - **un adversaire** : le meneur donne sa valeur modifiée, et son d20 se lance avec celui du
     personnage. La règle optionnelle qui réduit deux bonus de critique opposés se coche (p. 31).
 
+![Le panneau de jet de Sire Évrain : Épée 17, succès sur 1 à 16, critique sur 17, échec critique sur 20](captures/jeu-pendragon-jet.jpg)
+
 ## Le résultat
 
 | Le dé | Ce que dit GM-OS (p. 28-31) |
@@ -63,6 +65,8 @@ la fiche HTML. Seule l'image du blason reste dans la fiche HTML.
   succès normal ; deux critiques font égalité, même 21 contre 30.
 - **Sur la tablette**, le joueur ouvre « Lancer un test » : le même panneau, la même opposition. Le
   pilote forgé était lu comme une Sauvegarde, avec un critique sur chaque 1.
+
+![Un 17 sur Épée 17 : succès critique, et la case d'expérience d'Épée cochée d'office](captures/jeu-pendragon-jet-lance.jpg)
 
 ## La case d'expérience et le test de Gloire
 
@@ -176,6 +180,8 @@ le nombre de sa ligne « Bouclier », sinon 4 pour une rondache ou une targe et 
 (table 9.4) ; sans bouclier, la parade de l'épée (+3). Tout se corrige avant d'appliquer.
 **« Appliquer N à … »** porte le coup au perdant, par la porte des blessures ci-dessous.
 
+![Sire Évrain à cheval contre un guerrier saxon à pied : un 20 sur 20 bat son 18 ; le Saxon subit les dégâts +4D6, armure seule](captures/jeu-pendragon-tour.jpg)
+
 ### Les actions de combat
 
 Contre un adversaire, « Préparer » offre deux menus, **Action** et **Action adverse** (p. 137-143). Les
@@ -248,6 +254,8 @@ jet à l'autre :
   sous contrôle pour le combat ; échec, aucune autre action ; **échec critique, désarçonné** — la carte
   Chute contrôlée s'ouvre (p. 139, 181).
 
+![« À cheval » sur le destrier, contre un adversaire à pied : Épée 17 plafonnée par l'Équitation 15, +5 de hauteur, −5 pour le piéton](captures/jeu-pendragon-preparation.jpg)
+
 **Piétiner** s'ajoute aux menus d'action : il se lance avec l'Équitation, l'adversaire prend −5, et le
 cavalier n'a pas son bonus de hauteur (p. 141). Gagné, le coup porte les **dégâts normaux du cheval**
 (table 10.2), armure comprise. La fiche n'a qu'un champ « Destrier — Dommages », lu comme les dégâts de
@@ -297,6 +305,8 @@ Deux tests **sans opposition** de plus à « Préparer » (p. 143, 151-153) :
 Les dégâts « Personnage –1D6, Maximum 5D6 » de la table des armes de jet (p. 166) se lisent désormais :
 jusqu'au 02/12, le « –1D6 » et le « Maximum » étaient ignorés, et un arc faisait les dégâts pleins.
 
+![Les réglages du tir : portée moyenne et grand bouclier de la cible, −15 à la compétence](captures/jeu-pendragon-tir.jpg)
+
 ### L'écurie et le cheval blessé
 
 La carte d'un combattant de Pendragon, dans Combat-OS, porte un bloc **Écurie** (p. 180-189) : les cinq
@@ -325,6 +335,8 @@ petit destrier a **FOR 10** dans la table 10.2 : la valeur du livre est gardée,
 
 Tout tient en champs simples de la fiche du cavalier, hors de la fiche HTML : `destrier_*` pour le
 destrier, `ecurie_<cheval>_*` pour les autres, `ecurie_monture` pour la monture du jour.
+
+![La carte de Sire Évrain dans Combat-OS : une blessure de 9, puis l'écurie — le destrier, monture du jour, a perdu 6 points ; Brunet, roncin, et le sommier de l'écuyer](captures/jeu-pendragon-combattant.jpg)
 
 ## La fiche et la santé
 
@@ -357,6 +369,8 @@ destrier, `ecurie_<cheval>_*` pour les autres, `ecurie_monture` pour la monture 
 - **Portées** : mêlée, Courte (jusqu'à 30 m), Moyenne (31 à 100 m, −5), Longue (101 à 200 m, −10)
   (p. 137, 152).
 
+![La fiche HTML de Sire Évrain, reliée : nom, Gloire, caractéristiques et points de vie repris de GM-OS](captures/jeu-pendragon-fiche.jpg)
+
 ## Ce qui n'est pas encore fait
 
 - Le test de Survie de Monture (Phase d'hiver), l'élevage, la personnalité des chevaux (table 10.5),
@@ -365,4 +379,6 @@ destrier, `ecurie_<cheval>_*` pour les autres, `ecurie_monture` pour la monture 
 - Une Obsession née d'un rejet public par l'être aimé, ou que le meneur décide : à inscrire à la main
   sur une ligne « Trait dirigé ». La crise de passion après un échec spectaculaire en étant Inspiré
   (p. 77) : un geste du meneur, au test de passion.
-- Les **captures** de cette page.
+
+*Captures prises le 03/12/2026 sur le pilote 2.2.0, par `e2e/capturesDesJeux.spec.ts` (Sire Évrain,
+personnage fictif).*

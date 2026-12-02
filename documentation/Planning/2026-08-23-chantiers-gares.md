@@ -15977,11 +15977,20 @@ blessure pour les premiers soins. **Vérifié :** 15 essais neufs ou réécrits,
 et les actions de combat (§ 301) passent à 🟢 ; tout le pilote Pendragon est essayé. Reste : les
 captures de la page 54 et les modules proposés (PDR-M1, M2, M3, M5, M6).
 
+**Suite du 03/12 :** David : « fait les capture ». Une mise en scène Pendragon ajoutée à
+`e2e/capturesDesJeux.spec.ts` (Sire Évrain, personnage fictif : Épée 17, Équitation 15, un destrier,
+un roncin, un sommier ; un guerrier saxon) ; `npm run build`, puis l'e2e sur le seul pilote 2.2.0
+(`GMOS_PILOTES_DES_JEUX`), vers un dossier de sortie à part (`GMOS_SORTIE_CAPTURES_JEUX`) : **sept
+captures**, relues, copiées dans `documentation/User Guides/captures/` et insérées dans la page 54 —
+le jet, le critique et sa case, « Préparer » à cheval, le tour de combat, le tir, la carte de Combat-OS
+avec l'écurie, la fiche HTML. Le moteur des fiches (53 Mo) demande 60 s d'attente, pas 15. Aucune image
+suivie réécrite. Reste : les modules proposés (PDR-M1, M2, M3, M5, M6). Non commité.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 245 | **Pendragon — l'écurie (PDR-M4)** | § 309 ; 🟢 spécifiée et livrée le 02/12, essayée par David le 03/12 ; pilote inchangé | — | Reste : captures, modules proposés |
+| 245 | **Pendragon — l'écurie (PDR-M4)** | § 309 ; 🟢 spécifiée et livrée le 02/12, essayée par David le 03/12 ; pilote inchangé ; captures de la page 54 prises le 03/12 | — | Reste : modules proposés |
 | 244 | **Pendragon — tir à distance et destrier blessé** | § 308 ; 🟢 essayé par David le 03/12 ; pilote inchangé ; défaut des dégâts « –1D6, Maximum » corrigé | — | — |
 | 243 | **Pendragon — Planter sa lance et Harponner** | § 307 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 242 | **Pendragon — les chevaux** | § 306 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |

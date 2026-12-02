@@ -230,6 +230,25 @@ const MISES_EN_SCENE: MiseEnScene[] = [
         scenes: c => scenesDePenombre(c),
     },
     {
+        // Pendragon (2026-12-03) : Sire Évrain, l'exemple du livre — Épée 17, Équitation 15 : à cheval, 15 (p. 149).
+        corpusId: 'pendragon', slug: 'pendragon', personnage: 'Sire Évrain',
+        sheetData: {
+            identity_name: 'Sire Évrain', identity_glory: 2400, identity_honour: 14, identity_lord: 'Comte Roderick',
+            attributes_size: 14, attributes_dexterity: 12, attributes_strength: 13, attributes_constitution: 14, attributes_appearance: 11,
+            combat_fall: 14, combat_weapon_damage: 5, combat_brawl_damage: 5, combat_movement: 13, combat_major_wound: 14,
+            combat_healing_rate: 2, combat_max_hp: 28, combat_unconscious: 7, combat_current_hp: 28,
+            armour_mail_plate: 10, armour_total: 10, armour_shield: 'Écu',
+            attacks_0_weapon: 'Épée', attacks_0_value: 17, attacks_0_damage: 'Personnage',
+            skills_sword_value: 17, skills_horsemanship_value: 15, skills_spear_value: 12, skills_brawling_value: 10, skills_first_aid_value: 11,
+            traits_valorous: 15, traits_cowardly: 5,
+            horses_war_size: 40, horses_war_dexterity: 13, horses_war_strength: 32, horses_war_constitution: 15, horses_war_armour: 5,
+            horses_war_movement: 16, horses_war_damage: 6, horses_war_hp: 55,
+            horses_best_name: 'Brunet', horses_best_type: 'Roncin', horses_squire_type: 'Sommier',
+        },
+        composantes: ['skills_sword_value'],
+        scenes: c => scenesDePendragon(c),
+    },
+    {
         // Traveller (2026-11-26) : Kathya, l'exemple du livre — DEX 10, Furtivité 0 : 2D + 1 contre 8 (p. 59).
         corpusId: 'traveller', slug: 'traveller', personnage: 'Kathya',
         sheetData: {
@@ -544,6 +563,8 @@ for (const { mise, pilote } of JEUX) {
         if (mise.corpusId === 'vampire') test.setTimeout(120_000);
         // Traveller joue la santé, l'initiative, les radiations, les dégâts et les munitions (TRV-A6, 27/11).
         if (mise.corpusId === 'traveller') test.setTimeout(120_000);
+        // Pendragon (03/12) : le tour de combat, le tir, la fiche HTML (un moteur de 53 Mo) et l'écurie.
+        if (mise.corpusId === 'pendragon') test.setTimeout(240_000);
         // RuneQuest joue aussi la magie, l'inspiration et les cartes de la fiche depuis RQ-A6 (03/11).
         if (['dune', 'noc', 'runequest', 'degenesis'].includes(mise.corpusId)) test.setTimeout(180_000);
         // Alien et Crimes (C1 à C6) jouent beaucoup de scènes : plus de temps.
@@ -1429,6 +1450,74 @@ async function scenesDeBarbarians(c: ContexteDeScene): Promise<void> {
     await expect(ficheHtml.locator('[data-key="weapons.0.damage"]')).toHaveValue('d6+3');
     await f.waitForTimeout(1_000);
     await photographier(f.locator('body'), 'jeu-barbarians-fiche');
+}
+
+/**
+ * **Pendragon** (2026-12-03, « fait les captures ») : Sire Évrain à cheval, Épée 17 plafonnée par son
+ * Équitation 15, +5 de hauteur contre un piéton (p. 147, 149) ; le tour de combat contre un Saxon ; les
+ * réglages du tir (p. 152) ; la fiche HTML ; sa carte de Combat-OS, blessé, avec l'écurie.
+ */
+async function scenesDePendragon(c: ContexteDeScene): Promise<void> {
+    const f = gmos.fenetre;
+    await f.evaluate(({ id, nom }) => {
+        const combat = (window as unknown as Fenetre).useCombatStore.getState();
+        combat.clearCombatants();
+        combat.addCombatant({ name: nom, init: 0, isPlayer: true, faction: 'player', statuses: [], sourcePlayerId: id });
+        combat.addCombatant({ name: 'Guerrier saxon', init: 0, isPlayer: false, faction: 'enemy', statuses: [], hp: 26, hpMax: 26,
+            sheetData: { attributes_size: 15, attributes_dexterity: 10, combat_weapon_damage: 5, armour_total: 6, armour_shield: 'Bouclier rond',
+                attacks_0_weapon: 'Hache', attacks_0_value: 13, attacks_0_damage: 'Personnage', combat_max_hp: 26, combat_current_hp: 26, combat_major_wound: 13 } } as never);
+    }, { id: c.personnage, nom: c.nom });
+
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
+    const panneau = f.locator('[data-panneau-de-jet]').first();
+    await expect(panneau).toBeVisible({ timeout: 15_000 });
+    await panneau.locator('select').nth(0).selectOption('skills_sword_value');
+    const preparation = panneau.locator('[data-preparation-pendragon]');
+    await preparation.getByLabel('À cheval', { exact: true }).check();
+    await preparation.getByLabel('Opposition', { exact: true }).selectOption('adversaire');
+    await preparation.getByLabel('Valeur adverse', { exact: true }).fill('13');
+    await expect(preparation).toContainText('hauteur +5');
+    await photographier(preparation, 'jeu-pendragon-preparation');
+
+    // Le tour de combat contre le Saxon (table 7.1) : le Saxon est choisi sous le résultat.
+    await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+    const tour = panneau.locator('[data-tour-de-pendragon]');
+    await expect(tour).toBeVisible({ timeout: 10_000 });
+    await tour.getByLabel('Adversaire du tour').selectOption({ label: 'Guerrier saxon' });
+    await photographierLePanneau(panneau, 'jeu-pendragon-tour');
+
+    // Les réglages du tir (p. 151-153) : portée moyenne, grand bouclier.
+    await preparation.getByLabel('À cheval', { exact: true }).uncheck();
+    await preparation.getByLabel('Tir à distance', { exact: true }).check();
+    await preparation.getByLabel('Portée', { exact: true }).selectOption('moyenne');
+    await preparation.getByLabel('Bouclier de la cible', { exact: true }).selectOption('-10');
+    await expect(preparation.locator('[data-options-du-tir]')).toContainText('-15 à la compétence');
+    await photographier(preparation, 'jeu-pendragon-tir');
+    await preparation.getByLabel('Tir à distance', { exact: true }).uncheck();
+
+    // La fiche HTML reliée.
+    await ongletDeLaFiche(f, 'Fiche du jeu');
+    // Le moteur des fiches pèse 53 Mo : « Ouverture de la fiche… » dure plus de 15 s.
+    const creerLaFiche = f.getByRole('button', { name: /Créer une fiche pour/ });
+    await expect(creerLaFiche).toBeEnabled({ timeout: 60_000 });
+    await creerLaFiche.click();
+    const ficheHtml = f.frameLocator('iframe').first();
+    await expect(ficheHtml.locator('[data-key="identity.name"]')).toHaveValue('Sire Évrain', { timeout: 60_000 });
+    await expect(ficheHtml.locator('[data-key="skills.sword.value"]')).toHaveValue('17');
+    await f.waitForTimeout(1_000);
+    await photographier(f.locator('body'), 'jeu-pendragon-fiche');
+
+    // Sa carte de Combat-OS : un coup de 9 (une blessure), puis son destrier perd 6 points (p. 181).
+    await f.evaluate(id => (window as unknown as Fenetre).useSessionOSStore.getState().handleApplyImpact(id, 'pc', { value: 9 }), c.personnage);
+    await ouvrirLeModule(gmos, 'Combat-OS');
+    const carte = f.locator('[data-combattant]').filter({ hasText: c.nom }).first();
+    await expect(carte).toBeVisible({ timeout: 15_000 });
+    const ecurie = carte.locator('[data-ecurie-pendragon]');
+    await expect(ecurie).toBeVisible();
+    await ecurie.getByLabel('Points perdus par le cheval choisi').fill('6');
+    await ecurie.getByRole('button', { name: 'Blesser', exact: true }).click();
+    await expect(ecurie.locator('[data-destrier-dernier]')).toContainText('49 restants sur 55');
+    await photographier(carte, 'jeu-pendragon-combattant');
 }
 
 /**
