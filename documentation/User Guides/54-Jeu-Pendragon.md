@@ -1,0 +1,194 @@
+# 🛡️ Jeu — Pendragon
+
+> **Pilote décrit :** « Pendragon », forgé par David, exporté le 2026-12-02, **version 2.2.0 du
+> 2026-12-02** — à réimporter avec « Remplacer » (`Export Dirvers/corriges/Pendragon-2.2.0.gmos-driver`,
+> construit par `outils/pendragon/finir_pendragon.py`, contrôlé par `outils/pendragon/verifier_pilote.mjs`).
+> La 2.0.0 (le jet, la fiche) et la 2.1.0 (le combat et la santé) ont été réimportées et essayées par
+> David le 02/12, comme la 2.2.0 (case d'expérience, test de Gloire) et les traits face aux passions.
+> Les actions de combat (02/12) n'ont rien changé au pilote ; **essai de David attendu**. Thème
+> `pendragon`, fiche de personnage HTML, bannière et identité visuelle livrés le même jour par GM-OS
+> Studio. Retour à
+> [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+
+Un geste de base : le **test**. On lance **un d20** contre la valeur d'un **Attribut** — une
+caractéristique, un trait, une passion ou une compétence — en visant le plus haut sans la dépasser,
+« comme au Blackjack ». Le dé qui **égale** la valeur est un succès critique.
+
+> Règles lues dans le Livre du joueur (édition française) le 2026-12-02 — page du PDF = page
+> imprimée + 4 : 28-34 (le système de jeu), 130-137 (le tour de combat), 152 (portées), 162 (armes,
+> table 8.1), 176 (boucliers, table 9.4), 189-199 (santé et soins). Les vingt fiches du corpus
+> `docs/systems/pendragon/rules/`, que lisent l'Oracle et la Forge, sont **relues contre le livre
+> depuis le 02/12** : quatorze corrigées ou complétées, six conformes.
+
+**Réimporter le pilote avec « Remplacer ».** Le modèle de fiche forgé n'avait **aucune section** :
+il faisait tomber le tableau de bord au démarrage (« Module failure: Dashboard »), et le jet ne
+proposait rien. Le pilote garde son identifiant ; sa fiche reprend une à une **452 des 453 clés** de
+la fiche HTML. Seule l'image du blason reste dans la fiche HTML.
+
+---
+
+## Le test
+
+- **Composer** : un **Attribut** dans un seul menu, qui propose les cinq caractéristiques (TAI, DEX,
+  FOR, CON, ATT), les vingt-six traits, l'Honneur et les passions, les compétences et les compétences
+  de combat. Une passion s'y lit avec sa cible (« Allégeance — Arthur »), une passion ou un trait
+  dirigé libres n'y paraissent qu'une fois nommés. Les **cases d'expérience** ne se lancent pas.
+- **Le modificateur** (de −20 à +20) s'applique **à l'Attribut, jamais au dé** (p. 30) : ordinaire
+  ±5, élevée ±10, extrême ±15, épique ±20 (table 2.1, p. 31).
+- **Préparer** : la carte dit ce que vaut la valeur modifiée avant de lancer — « Succès sur 1–16,
+  critique sur 17, échec critique sur 20 ». Puis l'**opposition** :
+  - **aucune** : succès, critique, échec, échec critique ;
+  - **valeur fixe** — une porte de 15, un poison : il faut réussir **et** dépasser la valeur ; FOR 15
+    ne l'enfonce que sur un critique (p. 29) ;
+  - **un adversaire** : le meneur donne sa valeur modifiée, et son d20 se lance avec celui du
+    personnage. La règle optionnelle qui réduit deux bonus de critique opposés se coche (p. 31).
+
+## Le résultat
+
+| Le dé | Ce que dit GM-OS (p. 28-31) |
+| :--- | :--- |
+| égal à la valeur | **Succès critique** — la case d'expérience se coche d'office (voir plus bas) |
+| sous la valeur | **Succès** — un 1 n'a rien de particulier |
+| au-dessus | **Échec** |
+| 20, valeur sous 20 | **Échec critique** |
+| valeur au-delà de 20 | **Bonus de critique** : Épée 20 (+4), un 16 fait 20, critique ; plus d'échec critique |
+| valeur à 0 ou moins | **Échec automatique** ; Danse 8 à −10, échec critique sur 18–20 |
+
+- **Une caractéristique** n'a ni effet critique ni croix (p. 28) : GM-OS le dit sous le résultat.
+  Son critique compte encore en opposition.
+- **En opposition**, cinq issues : **victoire**, **succès partiel** (le perdant qui a réussi : son
+  bouclier ou sa parade en combat), **égalité**, **défaite**, **échec mutuel**. Tout critique bat un
+  succès normal ; deux critiques font égalité, même 21 contre 30.
+- **Sur la tablette**, le joueur ouvre « Lancer un test » : le même panneau, la même opposition. Le
+  pilote forgé était lu comme une Sauvegarde, avec un critique sur chaque 1.
+
+## La case d'expérience et le test de Gloire
+
+Chaque Attribut de la fiche a sa case (73 en tout). Après le test, une ligne sous le résultat dit
+ce qu'il en fait :
+
+| Le test | La case (p. 28, 32, 63, 76) |
+| :--- | :--- |
+| critique sur une compétence, un trait, une passion, l'Honneur | **cochée d'office** |
+| succès sur une passion ou l'Honneur | **cochée d'office** (table 4.2) |
+| échec critique sur un trait | **le trait opposé** coché d'office (Valeureux raté sur 20 : Couard) |
+| succès sur une compétence ou un trait | **« Cocher »**, au gré du meneur, « si l'action importe » |
+| échec critique sur une compétence | **« Cocher »**, au gré du meneur |
+| une caractéristique, le test de Gloire | rien |
+
+Une case déjà cochée le reste, et la ligne le dit. Le test d'expérience lui-même se fait à la Phase
+d'hiver, hors de GM-OS (p. 227).
+
+**Le test de Gloire** : la case « Test de Gloire » de « Préparer » lance le d20 contre la Gloire
+divisée par 1000, arrondie — 3 755 points, 4 ou moins (p. 34). Aucun Attribut n'est à choisir ;
+l'opposition reste possible, quand deux chevaliers se départagent dans un conflit social mineur.
+
+## Les traits face aux passions
+
+- **Le second test** (p. 63-64). Un test de trait **raté** fait tester aussitôt le trait opposé : le
+  panneau le lance de lui-même, le dit au journal (« Second test : Fier ») et en tire la conduite —
+  critique, le chevalier agit fortement selon le trait opposé ; succès, il agit selon lui ; échec, le
+  joueur décide ; échec critique, il agit fortement selon le trait de départ. La case du trait suivi
+  se coche (Dame Lynelle, Modeste 13 sur un 17, puis Fier 7 sur un 5 : elle fait étalage et coche Fier).
+  Un échec critique sur le premier trait n'en demande pas : il coche déjà le trait opposé.
+- **Le conflit intérieur** (p. 77). Quand l'Attribut du test est un trait ou une passion, « Préparer »
+  offre l'opposition **« Conflit intérieur »** et un menu de l'autre Attribut du personnage : ses
+  passions pour un trait, ses traits pour une passion. Les deux d20 partent ensemble ; celui qui
+  l'emporte décide de la conduite. La passion qui l'emporte se coche ; si c'est le trait qui perd, son
+  opposé se teste aussitôt (Sire Clydno, Haine (Saxons) 18 contre Miséricordieux 12 : la Haine gagne,
+  on teste Cruel).
+- **Contre un autre personnage** (p. 65) : un trait qui perd une opposition — retenir la Haine d'une
+  amie, influencer un pair — fait tester aussitôt son opposé, et le coche sur un succès (Sire Asterius,
+  Prudent battu, teste Téméraire). Le personnage d'en face coche de son côté, à la main.
+- Une passion qui réussit mais perd une opposition ne se coche pas : seule celle qui l'emporte gagne sa
+  croix (p. 77).
+- Quand le trait opposé est **Célèbre** (16 ou plus) et non celui du test, « Préparer » le signale :
+  c'est lui que le livre fait tester en premier (p. 63).
+
+## Le tour de combat
+
+Dans Combat-OS, **« Attaquer »** sur la carte d'un adversaire ouvre son test d'arme : sa meilleure
+compétence d'arme, contre la **valeur d'arme de la cible** — sa première ligne « Attaques », sinon sa
+meilleure compétence de combat —, posée d'emblée en opposition « un adversaire » et modifiable à
+« Préparer » (p. 132). Le jet opposé d'un PJ, lancé chez le meneur, ouvre la même carte, l'adversaire
+à choisir parmi les combattants.
+
+Après le jet, la carte **« Tour de combat (table 7.1) »** dit qui frappe qui :
+
+| Résultat | Ce qui se passe (p. 133-134) |
+| :--- | :--- |
+| l'un gagne | il frappe ; le perdant retire son **armure**, plus son **bouclier ou sa parade** s'il a obtenu un succès partiel |
+| le défenseur gagne | c'est **lui** qui frappe l'attaquant |
+| égalité (deux succès égaux, deux critiques) | **chacun frappe l'autre**, armure et bouclier des deux côtés ; la table ne donne pas les +4D6 à deux critiques égaux |
+| deux échecs | personne n'est touché |
+| un échec critique | il lâche son épée ou brise son arme |
+
+Pour chaque coup : l'**arme** du frappeur (ses lignes « Attaques », lues comme la table 8.1 :
+« Personnage » = ses Dégâts en d6, « Personnage +2D6 », « Rixe + 1D6 » = les dégâts de rixe plus un
+d6, « Charge du cheval »), **+4D6 sur un critique** ; « Lancer », puis la **Chute** : des dégâts de
+base au-delà de la TAI du perdant demandent un test de DEX, au-delà du double il est à terre d'office
+(désarçonné : 1D6 et son arme lâchée). L'armure est la protection totale de sa fiche ; le bouclier,
+le nombre de sa ligne « Bouclier », sinon 4 pour une rondache ou une targe et 6 pour tout autre
+(table 9.4) ; sans bouclier, la parade de l'épée (+3). Tout se corrige avant d'appliquer.
+**« Appliquer N à … »** porte le coup au perdant, par la porte des blessures ci-dessous.
+
+### Les actions de combat
+
+Contre un adversaire, « Préparer » offre deux menus, **Action** et **Action adverse** (p. 137-143). Les
+modificateurs s'appliquent seuls, et la carte du tour en tire les conséquences :
+
+| Action | Au jet | Au tour de combat |
+| :--- | :--- | :--- |
+| **Attaquer** | — | la table 7.1 |
+| **Attaquer à outrance** | l'adversaire armé gagne +5 | le vainqueur à outrance ajoute +2D6, ou +6D6 sur un critique ; personne n'a droit au bouclier ni à la parade ; il coche Téméraire |
+| **Se défendre** | +10 | gagnant ou à égalité, ni dégât subi ni infligé |
+| **Esquiver** (à pied) | contre le **Mouvement** de la fiche | gagné : aucun dégât, au sol arme en main (debout sur un critique) ; perdu : tous les dégâts, sans bouclier, au sol (arme lâchée sur un échec critique) |
+| **Se désengager** | contre le Mouvement (celui de la monture à cheval) | gagné : désengagé, sans dégâts ; échec critique : au sol, 1D6 à cheval |
+| **Désarmer** | — | gagné : l'arme adverse tombe, sans dégâts ; loin sur un critique |
+| **Retenir ses coups** | — | le coup se règle : plat de la lame (moitié des dégâts) ou des dés en moins |
+| **Charge montée** | rappel : plafonnée par l'arme (hors lance) et l'Équitation, +5 à la lance couchée — au modificateur | les dégâts de charge du destrier sont proposés, ou l'arme +1D6 ; lance brisée sur un succès partiel ou une égalité ; deux critiques : les chevaux se percutent ; échec critique : table 7.2 |
+
+Une Attaque à outrance contre « Se défendre » : les deux s'annulent, le tour se résout normalement
+(p. 138). Esquiver ou se désengager se lancent sans Attribut à choisir, et ne cochent aucune case ; la
+valeur adverse d'un adversaire qui esquive est son Mouvement. Une égalité ne donne ni les +4D6 ni les
+dés d'outrance.
+
+## La fiche et la santé
+
+- **Fiche GM-OS** : quinze sections dans l'ordre de la fiche imprimée — chevalier, caractéristiques,
+  caractéristiques dérivées et santé, blessures, armure, attaques, traits, passions, compétences et
+  compétences de combat, chevaux et joutes, écuyer, Gloire passive, famille et domaine, historique.
+  Les valeurs dérivées restent **saisies**, comme sur la fiche imprimée : Chute = TAI, points de vie =
+  CON + TAI, Inconscience = points de vie / 4, Blessure majeure = CON, guérison = CON / 5, Mouvement =
+  (FOR + DEX) / 2 + 5, dégâts = (FOR + TAI) / 6 (p. 33).
+- **Suivi** : les **points de vie actuels** (maximum : le total), l'**Honneur** et la **Gloire**.
+- **Chaque coup est une blessure** (p. 134, 189-197) : il s'inscrit dans la première des sept cases
+  « Blessure » libres, et le journal dit la suite :
+  - **Blessure mineure** : moins que la Blessure majeure ;
+  - **Blessure majeure** (un coup au moins égal à la CON) : inconscient, **Affaibli** coché, un 1D6 sur
+    la table 11.1 dit quelle caractéristique perd un point — « 2 : DEX −1 » — à reporter à la main ;
+  - **Blessure mortelle** (au moins le total des points de vie) : Premiers soins dans l'heure ;
+  - sous l'**Inconscience** : inconscient, Affaibli ; à **zéro** : mort imminente, à minuit.
+  Un adversaire posé sur le plateau, sans fiche de campagne, encaisse de la même façon.
+- **Sur la carte d'un combattant blessé ou Affaibli** :
+  - **Premiers soins** sur la blessure choisie : le test du soigneur (−10 sur soi-même) ; la Vitesse
+    de guérison, le double sur un critique, bornée à la blessure ; 1D3 perdus et Affaibli sur un
+    échec critique ; la case s'efface quel que soit le résultat — une seule tentative (p. 199) ;
+  - **Aggravation**, 1 à 3 points sans blessure, ajoutés à leur ligne (p. 192) ;
+  - **Dimanche midi** : la Chirurgie d'un Affaibli (échec : 1D6 de détérioration ; échec critique :
+    1D6 de plus ; critique : la Vitesse de guérison en plus), puis la guérison naturelle ; Affaibli se
+    décoche après une Chirurgie réussie, la moitié des points de vie retrouvée (p. 190, 194, 198-199).
+    Une Chirurgie réussie une semaine plus tôt n'est pas retenue : décocher Affaibli à la main.
+- **Fiche HTML** `pendragon-fr`, intégrée au moteur de fiches (version 32 des gabarits) : une saisie
+  dans GM-OS y passe après « Sauvegarder ». L'Héritier, deux cases « oui »/« non », devient un choix.
+- **Portées** : mêlée, Courte (jusqu'à 30 m), Moyenne (31 à 100 m, −5), Longue (101 à 200 m, −10)
+  (p. 137, 152).
+
+## Ce qui n'est pas encore fait
+
+- La **Rixe avancée** (Saisir et la table 7.3, Percuter, Se libérer), **Piétiner**, **Planter sa
+  lance**, **Harponner**, les actions à distance (volée, zigzag), **Contrôler sa monture** et les
+  **chevaux** : au modificateur et à la main.
+- **Modifier un trait grâce à une passion** (le bonus d'Inspiration appliqué au trait, p. 78) et les
+  **Obsessions** (p. 70-72) : à régler au modificateur et à la main.
+- Les **captures** de cette page.

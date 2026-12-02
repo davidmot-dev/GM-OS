@@ -1,0 +1,183 @@
+import React, { useState } from 'react';
+import { Swords } from 'lucide-react';
+import { useCombatStore } from '../useCombatStore';
+import { DiceEngine } from '../../dice/DiceEngine';
+import { valeursDuCombattant } from '../ficheDesCombattants';
+import type { JetDePendragon } from '../../dice/systemes/pendragon';
+import {
+    attaquesDePendragon, calculerLeCoup, desALancer, direLaChute, lireLesDegats, protectionDArmure, protectionDuBouclier, resoudreLeTour,
+    type Camp, type CoupDuTour, type DegatsDePendragon,
+} from '../logic/tourDePendragon';
+
+/**
+ * **Le tour de combat de Pendragon** — C2, 02/12/2026, à la demande de David (« fais C1 puis C2 puis
+ * C3 »). Sous un test opposé à un adversaire : la table 7.1 dit qui frappe qui (p. 132-133) — le
+ * défenseur aussi peut gagner —, puis chaque coup se lance (Dégâts en d6, +4D6 sur un critique),
+ * la Chute du perdant se vérifie sur sa TAI, son armure se retire, son bouclier ou sa parade sur un
+ * succès partiel (p. 134). « Appliquer » passe par `applyDamage`, donc par la porte des blessures de
+ * C1 (`blessuresDePendragon.ts`) : la blessure dans sa case, majeure, Inconscience, Affaibli.
+ *
+ * Les deux camps sont des combattants de Combat-OS : celui qui lance (`personnageId`) et son
+ * adversaire (`adversaireId`, ou choisi ici). Un camp absent du plateau garde son coup à reporter.
+ */
+export const TourDeCombatDePendragon: React.FC<{
+    jet: JetDePendragon;
+    /** Le combattant qui a lancé ; absent, on le cherche par le personnage de la fiche. */
+    personnageId?: string;
+    personnagePersonnageId?: string;
+    nomDuPersonnage?: string;
+    valeursDuPersonnage: Record<string, unknown>;
+    adversaireId?: string;
+}> = ({ jet, personnageId, personnagePersonnageId, nomDuPersonnage, valeursDuPersonnage, adversaireId }) => {
+    const combattants = useCombatStore(s => s.combatants);
+    const lanceur = combattants.find(c => c.id === personnageId)
+        ?? (personnagePersonnageId ? combattants.find(c => c.sourcePlayerId === personnagePersonnageId) : undefined);
+    const [choisi, setChoisi] = useState(adversaireId ?? '');
+    const adverse = combattants.find(c => c.id === (adversaireId ?? choisi));
+    const opp = jet.pendragon.opposition;
+    if (!opp?.adverse) return null;
+    const noms: Record<Camp, string> = { personnage: lanceur?.name ?? nomDuPersonnage ?? 'Le personnage', adversaire: adverse?.name ?? 'L’adversaire' };
+    // Actions de combat (02/12/2026, p. 137-143) : déclarées à « Préparer », retenues par le jet.
+    const tour = resoudreLeTour(jet.pendragon, opp.adverse, noms, opp.actions ?? { personnage: 'attaquer', adversaire: 'attaquer' });
+    const valeurs: Record<Camp, Record<string, unknown>> = {
+        personnage: lanceur ? { ...valeursDuCombattant(lanceur), ...valeursDuPersonnage } : valeursDuPersonnage,
+        adversaire: adverse ? valeursDuCombattant(adverse) : {},
+    };
+    const ids: Record<Camp, string | undefined> = { personnage: lanceur?.id, adversaire: adverse?.id };
+    const candidats = combattants.filter(c => c.id !== lanceur?.id && (!personnagePersonnageId || c.sourcePlayerId !== personnagePersonnageId));
+
+    return (
+        <section data-tour-de-pendragon={tour.issue} className="mt-3 space-y-2 rounded-lg border border-accent/40 p-2 text-ui-11">
+            <p className="font-black uppercase tracking-widest text-app-text">Tour de combat (table 7.1)</p>
+            {!adversaireId && (
+                <label className="flex items-center gap-1">Adversaire
+                    <select aria-label="Adversaire du tour" className="rounded border border-app-border bg-app-bg px-1 py-0.5" value={choisi}
+                        onChange={e => setChoisi(e.target.value)}>
+                        <option value="">— choisir dans Combat-OS —</option>
+                        {candidats.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                    </select>
+                </label>
+            )}
+            <p data-issue-du-tour className="text-app-text">{tour.texte}</p>
+            {tour.suites.map(suite => <p key={suite} data-suite-du-tour className="text-app-muted">{suite}</p>)}
+            {tour.coups.map(coup => (
+                <CoupDePendragon key={`${coup.frappeur}-${ids.adversaire ?? ''}`} coup={coup} noms={noms} valeurs={valeurs} ids={ids} />
+            ))}
+        </section>
+    );
+};
+
+const CoupDePendragon: React.FC<{
+    coup: CoupDuTour;
+    noms: Record<Camp, string>;
+    valeurs: Record<Camp, Record<string, unknown>>;
+    ids: Record<Camp, string | undefined>;
+}> = ({ coup, noms, valeurs, ids }) => {
+    const deLui = valeurs[coup.frappeur];
+    const deLaCible = valeurs[coup.cible];
+    const attaques = attaquesDePendragon(deLui);
+    /*
+      Charge montée (p. 140) : à la lance couchée, les dégâts de charge du destrier ; avec une autre arme,
+      ses dégâts +1D6. Le premier choix proposé est la lance couchée.
+    */
+    const chargeDuDestrier = lireLesDegats('Charge du cheval', deLui);
+    const avecLaCharge = (d: DegatsDePendragon): DegatsDePendragon => (coup.charge ? { ...d, des: d.des + 1 } : d);
+    const parDefaut: DegatsDePendragon = coup.charge ? chargeDuDestrier : attaques[0]?.degats ?? lireLesDegats('', deLui);
+    const [degats, setDegats] = useState<DegatsDePendragon>(parDefaut);
+    const [armeChoisie, setArmeChoisie] = useState(coup.charge ? -2 : attaques[0] ? 0 : -1);
+    // Retenir ses coups (p. 142) : le plat de la lame (moitié des dégâts), ou des dés en moins.
+    const [retenue, setRetenue] = useState<'moitie' | number>('moitie');
+    const paradeDeLaCible = attaquesDePendragon(deLaCible)[0]?.parade ?? 0;
+    const [armure, setArmure] = useState(protectionDArmure(deLaCible));
+    const [bouclier, setBouclier] = useState(coup.bouclierOuParade ? (protectionDuBouclier(deLaCible.armour_shield) || paradeDeLaCible) : 0);
+    const [lances, setLances] = useState<number[] | null>(null);
+    const [fait, setFait] = useState<string | null>(null);
+    const tai = Number(deLaCible.attributes_size);
+    const detail = lances ? calculerLeCoup({
+        degats, critique: coup.critique, lances, tai: Number.isFinite(tai) ? tai : null, armure, bouclier,
+        moitie: !!coup.retenu && retenue === 'moitie',
+    }) : null;
+    const n = Math.max(0, desALancer(degats, coup) - (coup.retenu && typeof retenue === 'number' ? retenue : 0));
+    const cibleId = ids[coup.cible];
+
+    const choisirLArme = (i: number) => {
+        setArmeChoisie(i);
+        const a = attaques[i];
+        setDegats(i === -2 ? chargeDuDestrier : avecLaCharge(a ? a.degats : lireLesDegats('', deLui)));
+        setLances(null); setFait(null);
+    };
+    const appliquer = () => {
+        if (!detail || !cibleId || fait) return;
+        if (detail.net > 0) useCombatStore.getState().applyDamage(detail.net, 'Dégâts', [cibleId]);
+        setFait(detail.net > 0 ? `${detail.net} à ${noms[coup.cible]} : la blessure est sur sa fiche.` : `${noms[coup.cible]} n’a rien : la protection a tout arrêté.`);
+    };
+    const champ = 'w-14 rounded border border-app-border bg-app-bg px-1 py-0.5 text-center';
+    const bouton = 'flex items-center gap-1 rounded border border-app-border/60 px-2 py-0.5 hover:border-accent/50 hover:text-accent disabled:opacity-40';
+    const entier = (v: string) => Math.max(0, Math.trunc(Number(v)) || 0);
+
+    return (
+        <div data-coup-de-pendragon={coup.frappeur} className="space-y-1.5 rounded border border-app-border/40 p-2">
+            <p className="font-black text-app-text">{noms[coup.frappeur]} frappe {noms[coup.cible]}
+                {coup.desEnPlus ? ` — +${coup.desEnPlus}D6${coup.critique ? ' (critique)' : ''}${coup.desEnPlus === 2 || coup.desEnPlus === 6 ? ', à outrance' : ''}` : ''}</p>
+            <div className="flex flex-wrap items-center gap-3">
+                {coup.retenu && (
+                    <label className="flex items-center gap-1" title="Déclaré avec l’action : le plat de la lame (moitié des dégâts ; l’adversaire perd 1 point d’Honneur si tous les coups l’étaient) ou des dés en moins (p. 142).">Retenir
+                        <select aria-label="Coup retenu" className="rounded border border-app-border bg-app-bg px-1 py-0.5" value={String(retenue)}
+                            onChange={e => { setRetenue(e.target.value === 'moitie' ? 'moitie' : Number(e.target.value)); setLances(null); }}>
+                            <option value="moitie">Plat de la lame (moitié)</option>
+                            {[1, 2, 3, 4, 5, 6].map(k => <option key={k} value={k}>{k} dé{k > 1 ? 's' : ''} en moins</option>)}
+                        </select>
+                    </label>
+                )}
+                {(attaques.length > 0 || coup.charge) && (
+                    <label className="flex items-center gap-1">Arme
+                        <select aria-label={`Arme de ${noms[coup.frappeur]}`} className="rounded border border-app-border bg-app-bg px-1 py-0.5" value={armeChoisie}
+                            onChange={e => choisirLArme(Number(e.target.value))}>
+                            {coup.charge && <option value={-2}>Charge du destrier (lance couchée)</option>}
+                            {attaques.map((a, i) => <option key={a.index} value={i}>{a.arme}{a.degats.libelle ? ` (${a.degats.libelle})` : ''}{coup.charge ? ' +1D6' : ''}</option>)}
+                            <option value={-1}>Dégâts du personnage</option>
+                        </select>
+                    </label>
+                )}
+                <label className="flex items-center gap-1" title="Les Dégâts du personnage en d6 ; « Rixe » : un nombre fixe (p. 33, table 8.1).">D6
+                    <input aria-label="Dés de dégâts" type="number" min={0} className={champ} value={degats.des}
+                        onChange={e => { setDegats(d => ({ ...d, des: entier(e.target.value) })); setLances(null); }} />
+                </label>
+                <label className="flex items-center gap-1">+
+                    <input aria-label="Dégâts fixes" type="number" min={0} className={champ} value={degats.fixe}
+                        onChange={e => { setDegats(d => ({ ...d, fixe: entier(e.target.value) })); setLances(null); }} />
+                </label>
+                <label className="flex items-center gap-1" title="La protection totale d’armure de la cible (p. 134).">Armure de {noms[coup.cible]}
+                    <input aria-label="Armure de la cible" type="number" min={0} className={champ} value={armure}
+                        onChange={e => setArmure(entier(e.target.value))} />
+                </label>
+                {coup.bouclierOuParade && (
+                    <label className="flex items-center gap-1" title="Succès partiel : bouclier (petit 4, moyen ou grand 6) ou parade de l’arme (épée +3), jamais les deux (p. 134, 162, 176).">Bouclier ou parade
+                        <input aria-label="Bouclier ou parade de la cible" type="number" min={0} className={champ} value={bouclier}
+                            onChange={e => setBouclier(entier(e.target.value))} />
+                    </label>
+                )}
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+                <button type="button" className={bouton} data-lancer-les-degats-pendragon
+                    onClick={() => { setLances(Array.from({ length: n }, () => DiceEngine.roll(6))); setFait(null); }}>
+                    <Swords size={11} /> Lancer {n}D6{degats.fixe ? ` + ${degats.fixe}` : ''}
+                </button>
+                {lances && <span className="text-app-muted">Dés : {lances.join(', ') || '—'}</span>}
+            </div>
+            {detail && (
+                <p data-calcul-pendragon className="text-app-muted">
+                    {detail.base} de base − {detail.armure} d’armure{coup.bouclierOuParade ? ` − ${detail.bouclier} de bouclier ou parade` : ''} = <span className="font-black text-app-text">{detail.net}</span>.
+                    {detail.chute !== 'rien' ? ` ${direLaChute(detail.chute, noms[coup.cible])}` : ''}
+                </p>
+            )}
+            {fait ? <p data-coup-applique className="font-black text-etat-succes">{fait}</p>
+                : detail && (cibleId
+                    ? <button type="button" onClick={appliquer} data-appliquer-pendragon
+                        className="flex items-center gap-1.5 rounded-lg border border-accent/60 px-3 py-1 font-black uppercase tracking-wider text-accent">
+                        <Swords size={12} /> Appliquer {detail.net} à {noms[coup.cible]}
+                    </button>
+                    : <p className="text-app-muted">{noms[coup.cible]} n’est pas dans Combat-OS : {detail.net} à reporter sur sa fiche.</p>)}
+        </div>
+    );
+};

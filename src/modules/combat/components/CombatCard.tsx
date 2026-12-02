@@ -8,6 +8,7 @@ import { useSessionOSStore, type Entity } from '../../session/useSessionOSStore'
 import { HealthManager } from '../../session/components/health/HealthManager';
 import { DoseDeRadiations } from './DoseDeRadiations';
 import { RessourcesDeTraveller } from './RessourcesDeTraveller';
+import { SanteDePendragon } from './SanteDePendragon';
 import { estHorsDeCombat, santeAffichee, maximumDeLaJauge, champDeSantePrincipale, santeDesAtteintes } from '../logic/SanteDuCombattant';
 import type { HealthSystem } from '../../session/useSessionOSStore';
 import { Bouton, Icone } from '../../../components/socle';
@@ -632,6 +633,10 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
             {activeDriver?.jet?.traveller && activeDriver.combat?.physiqueTraveller && (
                 <RessourcesDeTraveller combattant={combatant} regle={activeDriver.combat.physiqueTraveller} valeurs={ficheLue.valeurs}
                     {...(activeDriver.catalogue ? { catalogue: activeDriver.catalogue } : {})} />
+            )}
+            {/* C3 (02/12/2026) : Pendragon — Premiers soins, aggravation, la semaine (p. 192-199). */}
+            {activeDriver?.combat?.blessuresPendragon && (
+                <SanteDePendragon combattant={combatant} regle={activeDriver.combat.blessuresPendragon} valeurs={ficheLue.valeurs} />
             )}
             {activeDriver?.jet?.deltaGreen && <div className="mx-3 my-2"><DommagesDeltaGreen attaquant={combatant} regle={activeDriver.jet.deltaGreen} /></div>}
             {/* Blade Runner : la protection se lance à chaque coup subi. */}

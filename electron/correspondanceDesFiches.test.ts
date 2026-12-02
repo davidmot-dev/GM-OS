@@ -144,9 +144,10 @@ describe('les gabarits intégrés du moteur', () => {
             // 24 : celle de Torg Eternity (2026-11-07) ; 25 : celle d'Argyropée (2026-11-08) ;
             // 26 : la fiche d'Agent de Delta Green (2026-11-12) ; 27 : celle de Vampire : la Mascarade V5 (2026-11-17) ;
             // 28 : la fiche standard de Pénombre (2026-11-22) ; 29 : celle de Traveller (2026-11-26) ;
-            // 30 : Traveller, les chiffres lisibles (2026-11-27) ; 31 : Crimes, Dune et Star Trek, les flèches masquées.
-            version: 31,
-            ids: ['alien-v2-normalise', 'argyropee-fr', 'barbarian-of-lemuria-fr', 'blade-runner-fr', 'coc2-fr', 'crimes-fr', 'cthulhu-hack', 'degenesis-fr', 'delta-green-agent-fr', 'dune-maison-fr', 'dune-pj-fr', 'nephilim-legende-fr', 'noc-cabale', 'noc-reference', 'penombre-standard-fr', 'reve-de-dragon-voyageur-fr', 'runequest-fr', 'shadowrun-anarchy2-fr', 'star-trek-adventures-2e-dossier-personnel-fr', 'symbaroum-fr', 'torg-eternity-fr', 'traveller-fr', 'vampire-v5-fr'],
+            // 30 : Traveller, les chiffres lisibles (2026-11-27) ; 31 : Crimes, Dune et Star Trek, les flèches masquées ;
+            // 32 : la fiche de Pendragon (2026-12-02).
+            version: 32,
+            ids: ['alien-v2-normalise', 'argyropee-fr', 'barbarian-of-lemuria-fr', 'blade-runner-fr', 'coc2-fr', 'crimes-fr', 'cthulhu-hack', 'degenesis-fr', 'delta-green-agent-fr', 'dune-maison-fr', 'dune-pj-fr', 'nephilim-legende-fr', 'noc-cabale', 'noc-reference', 'pendragon-fr', 'penombre-standard-fr', 'reve-de-dragon-voyageur-fr', 'runequest-fr', 'shadowrun-anarchy2-fr', 'star-trek-adventures-2e-dossier-personnel-fr', 'symbaroum-fr', 'torg-eternity-fr', 'traveller-fr', 'vampire-v5-fr'],
         });
     });
 });

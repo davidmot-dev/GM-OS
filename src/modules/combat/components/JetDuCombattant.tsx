@@ -7,6 +7,7 @@ import { DommagesDuVoyageur } from './DommagesDuVoyageur';
 import { DegatsDeTraveller } from './DegatsDeTraveller';
 import { armesDeTraveller, attaqueDeTraveller, mdDeForceDe } from '../logic/attaqueDeTraveller';
 import { attaqueDuVoyageur } from '../logic/dommagesDuVoyageur';
+import { competenceDAttaque, valeurDArmeDe } from '../logic/tourDePendragon';
 import type { RollResult } from '../../dice/DiceEngine';
 import { armesDeBarbarians, armesDArgyropee, armesDeNoc, armesDeShadowrun, attaqueDeCrimes, attaqueDeNoc, attaqueDeDegenesis, attaqueDeDeltaGreen, attaqueDeShadowrun, attaqueDeStarTrek, attaqueDeTorg, ndDeTorg, type ArmeProposee } from '../logic/attaqueDeLAdversaire';
 import DommagesDeltaGreen from './DommagesDeltaGreen';
@@ -81,7 +82,12 @@ export const JetDuCombattant: React.FC<{
     const reveDeDragon = driver.jet?.cible?.mecanique === 'reves-de-dragons';
     // TRV-A2 (27/11/2026) : les armes de la fiche, et le test de la première (FOR + Mêlée, ou DEX + Combat Arme).
     const armesTraveller = driver.jet?.traveller ? armesDeTraveller(valeurs, driver.catalogue) : [];
-    const attaqueDeDepart = attaqueProposee ?? (reveDeDragon && auPremierPlan ? attaqueDuVoyageur(valeurs, gabarit)
+    // C2 (02/12/2026) : Pendragon — sa meilleure compétence d'arme ; la valeur d'arme de la cible, en opposition (p. 132).
+    const pendragon = !!driver.jet?.pendragon;
+    const competencePendragon = pendragon && auPremierPlan ? competenceDAttaque(valeurs) : null;
+    const porteurPendragon = pendragon && auPremierPlan && cible ? useCombatStore.getState().combatants.find(c => c.id === cible.id) : undefined;
+    const armeDeLaCiblePendragon = porteurPendragon ? valeurDArmeDe(valeursDuCombattant(porteurPendragon)) : null;
+    const attaqueDeDepart = attaqueProposee ?? (competencePendragon ? { attribut: competencePendragon } : null) ?? (reveDeDragon && auPremierPlan ? attaqueDuVoyageur(valeurs, gabarit)
         : driver.jet?.traveller && auPremierPlan ? attaqueDeTraveller(valeurs, armesTraveller[0]) : null);
     const parDefaut = auPremierPlan && !retenue && attaqueDeDepart
         ? compositionValable({ champs: completer(attaqueDeDepart) }, driver.jet, gabarit.sections, valeurs) : null;
@@ -147,6 +153,13 @@ export const JetDuCombattant: React.FC<{
                         : <>La dernière attaque ({retenue.libelle}) ne se lit plus sur cette fiche : à recomposer.</>}
                 </p>
             )}
+            {pendragon && cible && auPremierPlan && (
+                <p data-arme-de-la-cible-pendragon className="pt-1 text-ui-11 text-app-muted">
+                    {armeDeLaCiblePendragon
+                        ? <>En opposition : <span className="font-black text-app-text">{armeDeLaCiblePendragon.libelle} {armeDeLaCiblePendragon.valeur}</span> de {cible.name}, modifiable à « Préparer » (p. 132).</>
+                        : <>La fiche de {cible.name} ne porte aucune valeur d’arme : la régler à « Préparer ».</>}
+                </p>
+            )}
             {ndTorg && cible && (
                 <p data-nd-de-torg className="pt-1 text-ui-11 text-app-muted">
                     ND : <span className="font-black text-app-text">{ndTorg.libelle} de {cible.name}, {ndTorg.nd}</span> (p. 115).
@@ -184,6 +197,10 @@ export const JetDuCombattant: React.FC<{
                     } } : {})}
                     // § 267, T14 : NOC — le camp du Rouage décide du Fiel ; la réserve de table lui est donc transmise.
                     {...(attaqueNoc ? { nocDuCombattant: { camp: combattant.faction === 'enemy' ? 'hostile' : 'allie' } } : {})}
+                    // C2 (02/12/2026) : Pendragon — le test opposé à la cible de la carte, puis le tour de combat (table 7.1).
+                    {...(pendragon && auPremierPlan && cible ? { pendragonDuCombattant: {
+                        combattant: combattant.id, adversaire: cible.id, valeurAdverse: armeDeLaCiblePendragon?.valeur ?? 10,
+                    } } : {})}
                     {...(attaqueNoc && driver.ressourcesDeTable?.length ? { ressourcesDeTable: driver.ressourcesDeTable } : {})}
                     // La réserve de table, pour Star Trek : ailleurs, le surplus d'un adversaire irait à l'Impulsion des joueurs.
                     {...(attaqueST && cible && driver.ressourcesDeTable?.length ? { ressourcesDeTable: driver.ressourcesDeTable } : {})}

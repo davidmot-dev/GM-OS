@@ -1,0 +1,119 @@
+// @vitest-environment jsdom
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+
+vi.mock('../../journal/consignerLeJet', () => ({ consignerLeJet: () => {} }));
+
+import { JetDuCombattant } from './JetDuCombattant';
+import { useCombatStore } from '../useCombatStore';
+import { DiceEngine } from '../../dice/DiceEngine';
+import { jeuDuCombat, jetDuCombattantPossible } from '../logic/jetDuCombattant';
+import type { Combatant } from '../types';
+import type { GameDriver } from '../../../types/drivers';
+import type { SheetTemplate } from '../../../data/defaultSheetTemplates';
+
+/**
+ * **« Attaquer » un adversaire de Pendragon** — C2, 02/12/2026 : la compétence d'arme contre celle de la
+ * cible (p. 132), la table 7.1, les dégâts +4D6 sur un critique, la Chute, l'armure et le bouclier du
+ * perdant sur un succès partiel (p. 133-134). Même forme de jet que le pilote 2.1.0.
+ */
+const PILOTE = {
+    id: 'pendragon', templateId: 'tpl', name: 'Pendragon',
+    dice: { defaultDice: '1d20', logic: 'highest', engine: 'standard' },
+    jet: {
+        sens: 'sous-ou-egal',
+        seuil: [{ id: 'attribut', label: 'Attribut', sectionId: 'competences_combat' }],
+        reserve: { base: 1, max: 1, faces: 20 },
+        modificateurDuSeuil: { min: -20, max: 20, defaut: 0 },
+        pendragon: { caracteristiques: [] },
+    },
+    combat: { statsToTrack: [{ fieldId: 'combat_current_hp', label: 'Points de vie', isMainHP: true, max: 'combat_max_hp' }] },
+} as unknown as GameDriver;
+const nombre = (id: string, label: string) => ({ id, label, type: 'number', defaultValue: 0 });
+const FICHE = {
+    id: 'tpl', name: 'Chevalier', sections: [
+        { id: 'competences_combat', label: 'Compétences de combat', fields: [nombre('skills_sword_value', 'Épée'), nombre('skills_spear_value', 'Lance')] },
+    ],
+} as unknown as SheetTemplate;
+// Hunwulf le Rouge (p. 190) : FOR 18 ; Épée 17, Dégâts 6D6.
+const HUNWULF = { skills_sword_value: 17, skills_spear_value: 10, combat_weapon_damage: 6, attacks_0_weapon: 'Épée', attacks_0_value: 17, attacks_0_damage: 'Personnage' };
+const CLARION = { skills_sword_value: 15, combat_weapon_damage: 5, attacks_0_weapon: 'Épée', attacks_0_value: 15, armour_total: 10, armour_shield: 'Écu', attributes_size: 12 };
+
+let de: ReturnType<typeof vi.spyOn>;
+const applique = vi.fn();
+beforeEach(() => {
+    useCombatStore.getState().reset();
+    useCombatStore.getState().addCombatant({ name: 'Sire Clarion', init: 8, hp: 25, hpMax: 25, isPlayer: false, faction: 'player', statuses: [], sheetData: CLARION } as never);
+    useCombatStore.getState().addCombatant({ name: 'Hunwulf', init: 9, hp: 27, hpMax: 27, isPlayer: false, faction: 'enemy', statuses: [], sheetData: HUNWULF } as never);
+    applique.mockReset();
+    useCombatStore.setState({ applyDamage: applique } as never);
+    de = vi.spyOn(DiceEngine, 'roll');
+});
+afterEach(() => { cleanup(); de.mockRestore(); });
+const plateau = () => {
+    const [clarion, hunwulf] = useCombatStore.getState().combatants;
+    return { clarion: clarion as Combatant, hunwulf: hunwulf as Combatant };
+};
+const suite = (...des: number[]) => { let n = 0; de.mockImplementation(() => des[n++] ?? 1); };
+
+describe('Pendragon dans Combat-OS (C2)', () => {
+    it('la table : Pendragon attaque, ses dégâts passent par sa carte', () => {
+        expect(jeuDuCombat(PILOTE)).toMatchObject({ jeu: 'Pendragon', geste: 'attaquer', degats: 'porte-du-jeu' });
+        expect(jetDuCombattantPossible({ isPlayer: false }, PILOTE, FICHE, HUNWULF)).toBe(true);
+    });
+
+    it('Épée 17 contre Épée 15 : un 17 critique contre un 12 — Clarion encaisse 10D6, à terre, armure et écu retirés', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        expect((screen.getAllByRole('combobox')[0] as HTMLSelectElement).value).toBe('skills_sword_value');
+        expect(document.querySelector('[data-arme-de-la-cible-pendragon]')!.textContent).toContain('Épée 15');
+        suite(17, 12, ...Array(10).fill(3));
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        expect(document.querySelector('[data-issue-du-tour]')!.textContent).toMatch(/Hunwulf gagne : Sire Clarion subit les dégâts \+4D6 \(critique\), armure et bouclier ou parade/);
+        expect((screen.getByLabelText('Armure de la cible') as HTMLInputElement).value).toBe('10');
+        expect((screen.getByLabelText('Bouclier ou parade de la cible') as HTMLInputElement).value).toBe('6');
+        fireEvent.click(screen.getByText(/Lancer 10D6/));
+        const calcul = document.querySelector('[data-calcul-pendragon]')!.textContent!;
+        expect(calcul).toContain('30 de base − 10 d’armure − 6 de bouclier ou parade = 14');
+        expect(calcul).toContain('Sire Clarion est mis à terre d’office');
+        fireEvent.click(screen.getByText('Appliquer 14 à Sire Clarion'));
+        expect(applique).toHaveBeenCalledWith(14, 'Dégâts', [clarion.id]);
+    });
+
+    it('le défenseur gagne : Hunwulf rate (19), Clarion réussit (8) — c’est Hunwulf qui encaisse, sans bouclier', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        suite(19, 8);
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        expect(document.querySelector('[data-coup-de-pendragon]')!.getAttribute('data-coup-de-pendragon')).toBe('adversaire');
+        expect(screen.queryByLabelText('Bouclier ou parade de la cible')).toBeNull();
+        suite(2, 2, 2, 2, 2);
+        fireEvent.click(screen.getByText(/Lancer \d+D6/));
+        fireEvent.click(screen.getByText(/^Appliquer \d+ à Hunwulf$/));
+        expect(applique).toHaveBeenCalledWith(10, 'Dégâts', [hunwulf.id]);
+    });
+
+    it('p. 141 : Clarion esquive (Mouvement 14) — un 13 bat le 12 de Hunwulf : aucun dégât, Clarion au sol', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        fireEvent.change(screen.getByLabelText('Action adverse'), { target: { value: 'esquiver' } });
+        fireEvent.change(screen.getByLabelText('Valeur adverse'), { target: { value: '14' } });
+        suite(12, 13);
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        expect(document.querySelector('[data-coup-de-pendragon]')).toBeNull();
+        expect(document.querySelector('[data-issue-du-tour]')!.textContent).toMatch(/Sire Clarion l’emporte : personne n’est blessé/);
+        expect([...document.querySelectorAll('[data-suite-du-tour]')].map(e => e.textContent).join(' ')).toMatch(/Sire Clarion esquive tout dégât, mais commence le tour suivant au sol/);
+    });
+
+    it('p. 138 : Hunwulf attaque à outrance — Clarion gagne +5 et l’emporte ; Hunwulf encaisse sans bouclier', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'outrance' } });
+        suite(16, 18, ...Array(8).fill(3));
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        // Clarion, Épée 15 + 5 = 20 : son 18 bat le 16 de Hunwulf ; c'est lui qui frappe, et l'outrance ôte le bouclier.
+        expect(document.querySelector('[data-issue-du-tour]')!.textContent).toMatch(/Sire Clarion l’emporte/);
+        expect(screen.queryByLabelText('Bouclier ou parade de la cible')).toBeNull();
+    });
+});
+

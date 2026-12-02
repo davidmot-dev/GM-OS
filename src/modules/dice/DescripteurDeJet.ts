@@ -532,6 +532,13 @@ export interface DescripteurDeJet {
      */
     barbarians?: import('./systemes/barbarians').RegleDeBarbarians;
     /**
+     * **Pendragon** — 2026-12-02 (`systemes/pendragon.ts`) : un d20 contre la valeur modifiée
+     * de l'Attribut ; critique quand le dé l'ÉGALE, échec critique sur 20, bonus de critique
+     * au-delà de 20, opposition à cinq issues (p. 28-31). Le panneau ne lit alors ni le 1 ni
+     * le 20 du moteur : c'est `lancerPendragon` qui juge.
+     */
+    pendragon?: import('./systemes/pendragon').RegleDePendragon;
+    /**
      * **Pénombre** — 22/11/2026 (`systemes/penombre.ts`) : le dé de l'harmonique retenue (D4 à
      * D12, lu sur la fiche) ou le D20 merveilleux, plus autant de D6 que le niveau d'un atout ;
      * chaque dé donne un succès par tranche de 4, comparés à la difficulté (p. 31). Les
@@ -1789,7 +1796,8 @@ export function preparerLeJet(
         // Argyropée lit une somme sur des paliers fixes (p. 44) : de même.
         // Pénombre : la difficulté est un nombre de succès, éléments avantageux et effet magique compris (p. 30).
         // Traveller compare une somme au nombre cible (p. 61) : une réussite ou aucune.
-        reussitesRequises: penombre ? penombre.difficulte : oppositionSR ? succesAdversesShadowrun(oppositionSR) : matriceSR?.seuil ?? (descripteur.cible || descripteur.tableDeBonus || descripteur.destin || descripteur.barbarians || descripteur.traveller || descripteur.argyropee || descripteur.coc ? 1 : bornes ? difficulte : 1),
+        // Pendragon juge un seul d20 contre l'Attribut (p. 28) : de même.
+        reussitesRequises: penombre ? penombre.difficulte : oppositionSR ? succesAdversesShadowrun(oppositionSR) : matriceSR?.seuil ?? (descripteur.cible || descripteur.tableDeBonus || descripteur.destin || descripteur.barbarians || descripteur.pendragon || descripteur.traveller || descripteur.argyropee || descripteur.coc ? 1 : bornes ? difficulte : 1),
         /*
           Une poignée échelonnée n'a pas UNE taille. On rend celle du plus gros
           dé, pour que les écrans qui écrivent « 2d10 » disent quelque chose de

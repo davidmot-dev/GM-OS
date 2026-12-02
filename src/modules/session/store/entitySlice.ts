@@ -22,6 +22,7 @@ import { dommagesDeTorg, ajouterLeChoc, direLesDommages } from '../../combat/log
 import { coupLocaliseSelonLeJeu } from '../../combat/logic/coupsDeRuneQuest';
 import { pistesDeSanteSelonLeJeu } from '../../combat/logic/pistesDeDegenesis';
 import { physiqueDeTravellerSelonLeJeu } from '../../combat/logic/physiqueDeTraveller';
+import { blessuresDePendragonSelonLeJeu } from '../../combat/logic/blessuresDePendragon';
 import { degatsDeVampireSelonLeJeu } from '../../combat/logic/pistesDeVampire';
 import { encaissementSelonLeJeu } from '../../combat/logic/encaissementDeCoc';
 import { moniteurSelonLeJeu } from '../../combat/logic/moniteurDeShadowrun';
@@ -1031,6 +1032,9 @@ export const createEntitySlice: CreateurDeSlice<EntitySlice> = (set, get) => ({
             // Traveller (26/11/2026) : l'END, puis la FOR ou la DEX au choix, puis la dernière ; MD recalculés (p. 74).
             const physique = physiqueDeTravellerSelonLeJeu(pilote?.combat?.physiqueTraveller, fiche, impactSaisi, pilote?.combat?.statsToTrack);
             if (physique) return physique;
+            // Pendragon (02/12/2026) : chaque coup est une blessure notée à part ; majeure, mortelle, Inconscience, Affaibli (p. 189-197).
+            const pendragon = blessuresDePendragonSelonLeJeu(pilote?.combat?.blessuresPendragon, fiche, impactSaisi);
+            if (pendragon) return pendragon;
             // Vampire (2026-11-17) : « / » et « X » sur la Santé ou la Volonté, Affaiblissement et torpeur (p. 126-127).
             const vampire = degatsDeVampireSelonLeJeu(pilote, fiche, impactSaisi, pilote?.combat?.statsToTrack);
             if (vampire) return vampire;

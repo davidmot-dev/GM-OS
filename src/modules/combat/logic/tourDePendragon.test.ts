@@ -1,0 +1,143 @@
+import { describe, it, expect } from 'vitest';
+import {
+    attaquesDePendragon, calculerLeCoup, competenceDAttaque, desALancer, lireLesDegats, protectionDuBouclier, resoudreLeTour, valeurDArmeDe,
+} from './tourDePendragon';
+import type { ActionDePendragon, IssueDePendragon } from '../../dice/systemes/pendragon';
+import { lancerPendragon } from '../../dice/systemes/pendragon';
+
+/** Le tour de combat de Pendragon (C2, 02/12/2026) : table 7.1, p. 132-134 ; tables 8.1 et 9.4. */
+const t = (issue: IssueDePendragon, resultat = 10) => ({ issue, resultat });
+
+describe('la table 7.1', () => {
+    it('critique contre succès : le personnage gagne, +4D6, la cible garde bouclier ou parade (succès partiel)', () => {
+        const r = resoudreLeTour(t('critique', 15), t('succes', 12));
+        expect(r.issue).toBe('personnage');
+        expect(r.coups).toEqual([{ frappeur: 'personnage', cible: 'adversaire', critique: true, bouclierOuParade: true, desEnPlus: 4 }]);
+    });
+
+    it('succès contre échec : dégâts normaux, armure seule', () => {
+        const r = resoudreLeTour(t('succes', 8), t('echec', 18));
+        expect(r.coups).toEqual([{ frappeur: 'personnage', cible: 'adversaire', critique: false, bouclierOuParade: false, desEnPlus: 0 }]);
+    });
+
+    it('succès contre succès plus haut : le défenseur gagne et frappe le personnage, qui garde son bouclier', () => {
+        const r = resoudreLeTour(t('succes', 8), t('succes', 14));
+        expect(r.issue).toBe('adversaire');
+        expect(r.coups).toEqual([{ frappeur: 'adversaire', cible: 'personnage', critique: false, bouclierOuParade: true, desEnPlus: 0 }]);
+    });
+
+    it('échec critique contre succès : le personnage encaisse sans bouclier, et lâche ou brise son arme', () => {
+        const r = resoudreLeTour(t('echec-critique', 20), t('succes', 5));
+        expect(r.coups).toEqual([{ frappeur: 'adversaire', cible: 'personnage', critique: false, bouclierOuParade: false, desEnPlus: 0 }]);
+        expect(r.armesPerdues).toEqual(['personnage']);
+    });
+
+    it('égalité — deux critiques, ou deux succès égaux : chacun frappe l’autre, bouclier des deux côtés, sans +4D6', () => {
+        for (const r of [resoudreLeTour(t('critique', 16), t('critique', 12)), resoudreLeTour(t('succes', 9), t('succes', 9))]) {
+            expect(r.issue).toBe('egalite');
+            expect(r.coups.map(c => [c.frappeur, c.critique, c.bouclierOuParade])).toEqual([['personnage', false, true], ['adversaire', false, true]]);
+        }
+    });
+
+    it('échec contre échec critique : personne ne subit de dégât, l’adversaire lâche son arme', () => {
+        const r = resoudreLeTour(t('echec', 15), t('echec-critique', 20));
+        expect(r).toMatchObject({ issue: 'personne', coups: [], armesPerdues: ['adversaire'] });
+    });
+});
+
+describe('les dégâts, la Chute et la protection (p. 133-134)', () => {
+    const fiche = { combat_weapon_damage: 5, combat_brawl_damage: 3, horses_war_damage: 6 };
+
+    it('table 8.1 : « Personnage », « Personnage +2D6 », « Rixe + 1D6 », « Charge du cheval », « 4D6+2 »', () => {
+        expect(lireLesDegats('Personnage', fiche)).toMatchObject({ des: 5, fixe: 0 });
+        expect(lireLesDegats('Personnage +2D6', fiche)).toMatchObject({ des: 7, fixe: 0 });
+        expect(lireLesDegats('Rixe + 1D6', fiche)).toMatchObject({ des: 1, fixe: 3 });
+        expect(lireLesDegats('Charge du cheval', fiche)).toMatchObject({ des: 6, fixe: 0 });
+        expect(lireLesDegats('4D6+2', fiche)).toMatchObject({ des: 4, fixe: 2 });
+        expect(lireLesDegats('', fiche)).toMatchObject({ des: 5, fixe: 0 });
+    });
+
+    it('un critique ajoute 4D6', () => {
+        expect(desALancer({ des: 5, fixe: 0, libelle: '' }, { desEnPlus: 4 })).toBe(9);
+    });
+
+    it('dégâts de base contre la TAI : au-delà, un test de DEX ; au-delà du double, à terre ; puis l’armure et le bouclier', () => {
+        const coup = (lances: number[]) => calculerLeCoup({ degats: { des: lances.length, fixe: 0, libelle: '' }, critique: false, lances, tai: 12, armure: 10, bouclier: 6 });
+        expect(coup([6, 6])).toMatchObject({ base: 12, chute: 'rien', net: 0 });
+        expect(coup([6, 6, 1])).toMatchObject({ base: 13, chute: 'test-dex', net: 0 });
+        expect(coup([6, 6, 6, 6, 1])).toMatchObject({ base: 25, chute: 'a-terre', net: 9 });
+    });
+
+    it('table 9.4 : un nombre écrit fait foi ; rondache ou targe 4 ; tout autre bouclier 6 ; rien, 0', () => {
+        expect(protectionDuBouclier('Écu 6')).toBe(6);
+        expect(protectionDuBouclier('Rondache')).toBe(4);
+        expect(protectionDuBouclier('Bouclier normand')).toBe(6);
+        expect(protectionDuBouclier('')).toBe(0);
+    });
+
+    it('les lignes « Attaques » : l’épée pare de 3 ; la valeur d’arme opposée, la compétence d’attaque', () => {
+        const chevalier = { ...fiche, attacks_0_weapon: 'Épée', attacks_0_value: 15, attacks_0_damage: 'Personnage', skills_sword_value: 15, skills_spear_value: 12 };
+        expect(attaquesDePendragon(chevalier)).toEqual([expect.objectContaining({ arme: 'Épée', valeur: 15, parade: 3 })]);
+        expect(valeurDArmeDe(chevalier)).toEqual({ valeur: 15, libelle: 'Épée' });
+        expect(valeurDArmeDe({ skills_spear_value: 12, skills_sword_value: 4 })).toEqual({ valeur: 12, libelle: 'Lance' });
+        expect(competenceDAttaque(chevalier)).toBe('skills_sword_value');
+        expect(valeurDArmeDe({})).toBeNull();
+    });
+});
+
+/** Les actions de combat (02/12/2026, « passe aux actions de combat ») : p. 137-143. */
+describe('les actions de combat', () => {
+    const avec = (p: ActionDePendragon, a: ActionDePendragon) => ({ personnage: p, adversaire: a });
+
+    it('p. 143 : se défendre — gagnant ou égalité, ni dégât subi ni infligé ; perdant, il encaisse', () => {
+        expect(resoudreLeTour(t('succes', 14), t('succes', 9), undefined, avec('defendre', 'attaquer')).coups).toEqual([]);
+        expect(resoudreLeTour(t('succes', 9), t('succes', 9), undefined, avec('defendre', 'attaquer')).coups).toEqual([]);
+        const perdu = resoudreLeTour(t('echec', 18), t('succes', 9), undefined, avec('defendre', 'attaquer'));
+        expect(perdu.coups).toMatchObject([{ frappeur: 'adversaire', cible: 'personnage' }]);
+    });
+
+    it('p. 138 : à outrance — +2D6, +6D6 sur un critique, jamais de bouclier ; l’adversaire armé gagne +5 ; contre Se défendre, tout s’annule', () => {
+        expect(resoudreLeTour(t('succes', 12), t('succes', 8), undefined, avec('outrance', 'attaquer')).coups)
+            .toEqual([{ frappeur: 'personnage', cible: 'adversaire', critique: false, bouclierOuParade: false, desEnPlus: 2 }]);
+        expect(resoudreLeTour(t('critique', 15), t('succes', 8), undefined, avec('outrance', 'attaquer')).coups[0].desEnPlus).toBe(6);
+        const r = lancerPendragon(12, (() => { const d = [10, 10]; return () => d.shift()!; })(), {
+            choix: { opposition: 'adversaire', valeurAdverse: 12, reduireLesBonus: false, testDeGloire: false, action: 'outrance', actionAdverse: 'attaquer' } });
+        expect(r.pendragon.opposition!.valeur).toBe(17);
+        const annule = lancerPendragon(12, (() => { const d = [10, 10]; return () => d.shift()!; })(), {
+            choix: { opposition: 'adversaire', valeurAdverse: 12, reduireLesBonus: false, testDeGloire: false, action: 'outrance', actionAdverse: 'defendre' } });
+        expect([annule.pendragon.valeur, annule.pendragon.opposition!.valeur]).toEqual([12, 12]);
+    });
+
+    it('p. 141 : esquiver — gagné, aucun dégât, au sol ; critique, debout ; perdu, tous les dégâts sans bouclier, au sol', () => {
+        const gagne = resoudreLeTour(t('succes', 12), t('succes', 8), undefined, avec('esquiver', 'attaquer'));
+        expect(gagne.coups).toEqual([]);
+        expect(gagne.suites.join(' ')).toMatch(/au sol, arme en main/);
+        expect(resoudreLeTour(t('critique', 14), t('succes', 8), undefined, avec('esquiver', 'attaquer')).suites.join(' ')).toMatch(/retombe sur ses pieds/);
+        const perdu = resoudreLeTour(t('succes', 6), t('succes', 9), undefined, avec('esquiver', 'attaquer'));
+        expect(perdu.coups).toMatchObject([{ cible: 'personnage', bouclierOuParade: false }]);
+    });
+
+    it('p. 143 : se désengager — gagné, désengagé sans dégâts ; échec critique, il tombe sans lâcher d’arme', () => {
+        expect(resoudreLeTour(t('succes', 12), t('succes', 8), undefined, avec('desengager', 'attaquer')).suites.join(' ')).toMatch(/se désengage/);
+        const chute = resoudreLeTour(t('echec-critique', 20), t('succes', 8), undefined, avec('desengager', 'attaquer'));
+        expect(chute.armesPerdues).toEqual([]);
+        expect(chute.suites.join(' ')).toMatch(/tombe en se désengageant/);
+    });
+
+    it('p. 139 : désarmer — l’arme adverse tombe, sans dégâts ; loin sur un critique', () => {
+        const r = resoudreLeTour(t('succes', 12), t('succes', 8), { personnage: 'Gauvain', adversaire: 'le Saxon' }, avec('desarmer', 'attaquer'));
+        expect(r.coups).toEqual([]);
+        expect(r.suites.join(' ')).toMatch(/le Saxon lâche son arme près de lui/);
+    });
+
+    it('p. 140, 142 : la charge et les coups retenus marquent le coup ; une charge en succès partiel brise la lance', () => {
+        expect(resoudreLeTour(t('succes', 12), t('succes', 8), undefined, avec('charge', 'attaquer')).coups[0]).toMatchObject({ charge: true });
+        expect(resoudreLeTour(t('succes', 12), t('succes', 8), undefined, avec('retenir', 'attaquer')).coups[0]).toMatchObject({ retenu: true });
+        expect(resoudreLeTour(t('succes', 8), t('succes', 12), undefined, avec('charge', 'attaquer')).suites.join(' ')).toMatch(/lance ou son arme à manche se brise/);
+    });
+
+    it('p. 142 : du plat de la lame, la moitié des dégâts, arrondie', () => {
+        expect(calculerLeCoup({ degats: { des: 3, fixe: 0, libelle: '' }, critique: false, lances: [6, 6, 5], tai: 12, armure: 0, bouclier: 0, moitie: true }))
+            .toMatchObject({ base: 9, net: 9 });
+    });
+});

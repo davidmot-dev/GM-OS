@@ -24,6 +24,13 @@ export interface DescriptionDuJet {
     nombre?: number;
     /** Des dés échelonnés déclarés : ce n'est jamais une sauvegarde. */
     echelonne?: boolean;
+    /**
+     * **Le jeu juge son d20 lui-même** — Pendragon, 2026-12-02 (`systemes/pendragon.ts`).
+     * Un d20 « sous ou égal » dont le critique est le dé qui ÉGALE la valeur, pas le 1 :
+     * lu comme une Sauvegarde, il marquait chaque 1 « réussite critique » et la tablette
+     * n'offrait ni l'opposition ni le modificateur. Ce n'est jamais une sauvegarde.
+     */
+    reglePropre?: boolean;
 }
 
 /** Les moteurs qui disent déjà leur jet : on ne les réinterprète pas. */
@@ -41,7 +48,7 @@ const MOTEURS_EXPLICITES = new Set([
  */
 export function estUneSauvegarde(jet: DescriptionDuJet): boolean {
     if (jet.engine === 'sauvegarde') return true;
-    if (jet.echelonne) return false;
+    if (jet.echelonne || jet.reglePropre) return false;
     if (jet.engine && MOTEURS_EXPLICITES.has(jet.engine)) return false;
     return jet.sens === 'sous-ou-egal' && jet.faces === 20 && jet.nombre === 1;
 }
@@ -56,7 +63,7 @@ export function lireLaNotation(notation: string | undefined): { nombre?: number;
 /** La description du jet d'un pilote — sa réserve fait foi, sa notation en repli. */
 export function decrireLeJetDuPilote(pilote: {
     dice?: { engine?: string; defaultDice?: string };
-    jet?: { sens?: string; reserve?: { max?: number; faces?: number }; desEchelonnes?: unknown };
+    jet?: { sens?: string; reserve?: { max?: number; faces?: number }; desEchelonnes?: unknown; pendragon?: unknown };
 }): DescriptionDuJet {
     const notation = lireLaNotation(pilote.dice?.defaultDice);
     return {
@@ -65,5 +72,6 @@ export function decrireLeJetDuPilote(pilote: {
         faces: pilote.jet?.reserve?.faces ?? notation.faces,
         nombre: pilote.jet?.reserve?.max ?? notation.nombre,
         echelonne: !!pilote.jet?.desEchelonnes,
+        ...(pilote.jet?.pendragon ? { reglePropre: true } : {}),
     };
 }

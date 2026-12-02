@@ -15626,10 +15626,185 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   Hub/tablettes et essai de David. Commit M4 demandé ensuite le 29/11 ; données et changements étrangers préservés.
   [État et reprise](2026-11-29-etat-et-reprise-codex-noc-eveil.md).
 
+### 296 · Pendragon — le tableau de bord qui tombait, puis le pilote fini — 02/12/2026
+
+David : « /finir-un-pilote Pendragon, j'ai des erreurs quand je démarre » (capture : « Module failure:
+Dashboard — Cannot read properties of undefined (reading 'reduce') », `TemplateDashboard.tsx:427`).
+**Cause :** le modèle de fiche forgé n'avait **aucune section** — la Forge garde exprès un modèle sans
+sections quand l'IA n'en rend pas — et la carte de l'atelier comptait `sections.reduce` sans garde ;
+une soixantaine d'autres lecteurs faisaient de même. **Corrigé à l'entrée du magasin**
+(`src/modules/session/store/gabaritsComplets.ts`, 7 essais) : au chargement de la base (répare le
+modèle déjà écrit), à l'ajout et à la mise à jour (`forgeSlice`), à l'import d'un pilote
+(`NexusService`). David a confirmé que le tableau de bord s'ouvre.
+
+Puis, « fais le point 2 », « GM-OS est fermé » : **pilote 2.0.0** (`Export Dirvers/corriges/Pendragon-2.0.0.gmos-driver`,
+`outils/pendragon/finir_pendragon.py`, contrôlé par `outils/pendragon/verifier_pilote.mjs` : zéro constat,
+cinq exemples du livre). L'export forgé avait 9 erreurs et 1 avertissement au contrôle.
+- **Jet** `jet.pendragon` (`src/modules/dice/systemes/pendragon.ts`, 24 essais ; carte `PendragonAuJet.tsx`) :
+  d20 contre la valeur modifiée, critique quand le dé l'égale, échec critique sur 20, bonus de critique
+  au-delà de 20, échec automatique à zéro ou moins, caractéristiques sans effet critique ni croix ;
+  opposition fixe ou contre un adversaire, cinq issues, règle optionnelle des bonus (Livre du joueur
+  p. 28-31, PDF = + 4). Jamais lu comme une Sauvegarde (`lectureDuPilote.reglePropre`) : la tablette
+  ouvre le panneau. Contrôle `jet.pendragon` dans `controlesDuPilote` (3 essais).
+- **Fiche GM-OS** : 452 des 453 clés de la fiche HTML `pendragon-fr` (identifiant = clé, points en « _ ») ;
+  correspondance `docs/systems/pendragon/fiche/correspondance.json` ; moteur de fiches **32**
+  (`outils/pendragon/integrer_au_moteur.mjs`) ; `fiche:valider` 0 erreur, 3 avertissements sans objet.
+- Santé : points de vie (CON + TAI, p. 33), Honneur, Gloire ; jauges « Richesses » et « Faveurs »
+  sans champ retirées ; portées p. 137 et 152.
+- Manuel : `54-Jeu-Pendragon.md` (sans captures), lignes au 53.
+
+**Vérifié :** essais ciblés (pendragon, contrôles, lecture du pilote, persistance, magasin, archive,
+fiches, manuel), `tsc -b` et lint muets. ⚠️ `demandeDeJetDesPilotes.test.ts` (C10) échoue sur
+l'export **forgé** resté dans `Export Dirvers/` : il passera quand l'export frais sera le 2.0.0.
+**Reste :** essai de David ; combat et santé (Blessure majeure et mortelle, Affaibli, aggravation) ;
+test de Gloire ; traits face aux passions ; corpus relu (0/20) ; captures. Non commité.
+
+**Suite du 02/12 :** David a réimporté la 2.0.0 et l'a essayée (« c'est réimporté et testé ») : le jet,
+l'opposition et la fiche passent 🟢. La suite est au § 297.
+
+### 297 · Pendragon — le combat et la santé, pilote 2.1.0 — 02/12/2026
+
+David : « passe au combat et à la santé », puis, après le découpage proposé, « fermé, fais C1 puis C2
+puis C3 ». Livre du joueur, pages imprimées (PDF = + 4) : 132-134 (tour de combat, table 7.1), 162
+(table 8.1), 176 (table 9.4), 189-199 (santé et soins). **Pilote 2.1.0**
+(`Export Dirvers/corriges/Pendragon-2.1.0.gmos-driver`, même script, même contrôle : zéro constat, plus
+le cas de Hunwulf) ; la 2.0.0 de `corriges/` est retirée.
+- **C1 — chaque coup est une blessure** : `combat.blessuresPendragon` (`drivers.ts`), logique
+  `src/modules/combat/logic/blessuresDePendragon.ts`, branchée dans la porte de `handleApplyImpact`
+  (`entitySlice`, après Traveller) et pour l'adversaire autonome d'`applyDamage` (`useCombatStore`, qui
+  écrit aussi ses points de vie sur sa fiche, et les remonte sur un soin). La blessure dans la première
+  case libre ; majeure (≥ Blessure majeure, sinon CON) : inconscient, Affaibli, 1D6 de la table 11.1
+  **dit, pas appliqué** ; mortelle (≥ total) ; sous l'Inconscience ; mort imminente. « Aggravation »,
+  « Détérioration », « Sans blessure » ne prennent pas de case. Contrôle du pilote (champs présents,
+  jauge principale = `pointsDeVie`).
+- **C2 — le tour de combat** : Pendragon dans `JEUX_DU_COMBAT` (« Attaquer », porte du jeu) ;
+  `logic/tourDePendragon.ts` (table 7.1, dégâts de la table 8.1, boucliers de la 9.4, parade de l'épée,
+  Chute sur la TAI) ; carte `components/TourDeCombatDePendragon.tsx` sous un test opposé à un
+  adversaire, au panneau de jet (prop `pendragonDuCombattant`) : depuis « Attaquer » (meilleure
+  compétence d'arme proposée, valeur d'arme de la cible en opposition) ou sous le jet d'un PJ chez le
+  meneur (adversaire à choisir). Le défenseur peut gagner et frapper l'attaquant.
+- **C3 — les soins** : `logic/soinsDePendragon.ts` et `components/SanteDePendragon.tsx` sur la carte de
+  combat d'un combattant blessé ou Affaibli : Premiers soins (case effacée quel que soit le résultat,
+  gain borné à la blessure), Aggravation 1 à 3, Dimanche midi (Chirurgie, détérioration, guérison ;
+  Affaibli décoché après Chirurgie réussie et moitié des PV).
+- Lectures retenues et dites à David : pas de +4D6 sur deux critiques égaux (table 7.1) ; la perte de
+  la table 11.1 se reporte à la main.
+- **Corrigé au passage** : ma livraison du § 296 avait collé sa ligne de vue d'ensemble au **titre** du
+  registre et de la synthèse des pilotes (`# Chantiers garés — le registre| 232 |…`) ; titres rétablis,
+  lignes remises dans leurs tableaux. La page 54 disait que GM-OS coche la case d'expérience sur un
+  critique : faux, corrigé.
+
+**Vérifié :** 39 essais neufs (`blessuresDePendragon`, `.plateau`, `tourDePendragon`, `soinsDePendragon`,
+`JetDuCombattant.pendragon`, `SanteDePendragon`) ; `tsc -b` et lint muets. **Reste :** essai de David ;
+actions de combat (outrance, défense, esquive, Charge montée, table 7.2) et chevaux ; croix
+d'expérience ; test de Gloire ; corpus (0/20) ; captures. Non commité.
+
+**Suite du 02/12 :** David a réimporté la 2.1.0 et l'a essayée (« c'est réimporté et testé, passe au
+corpus ») : le combat et la santé passent 🟢. La suite est au § 298.
+
+### 298 · Pendragon — le corpus relu contre le livre, 20 sur 20 — 02/12/2026
+
+David : « passe au corpus ». Skill `relire-un-corpus`, contre le Livre du joueur (copie de travail du
+NAS dans le scratchpad, texte extrait avec un marqueur par page, PDF = imprimée + 4 ; les mots en gras
+y sont doublés). **Vingt fiches relues, quatorze modifiées, six conformes** (jets opposés, traits,
+dégâts, initiative, environnement, faveurs). Chaque fiche porte `relu: true` et sa note datée ;
+`empreinte` intacte. Ce que le carnet avait faux :
+- **inventé** : « Enflammé, +20 si Exaltée » (deux fiches), la compétence « Fléau » parmi les onze de
+  combat ;
+- **règles faussées** : un test de passion raté « donne Mélancolie ou Folie » (il déclenche la crise,
+  dont ce sont les issues) ; la réduction des bonus de critique présentée comme obligatoire (elle est
+  optionnelle) ; « inférieur ou égal réussit » sans le critique sur l'égalité ; Blessure mortelle
+  confondue avec la mort imminente ; Premiers soins effaçant la ligne seulement en cas de réussite ;
+  l'échec critique à Se Désengager qui blesserait la monture ; les PJ qui débuteraient écuyers ; dix-neuf
+  compétences non martiales au lieu de vingt et une ; barème d'Honneur limité à 3-4 points ;
+- **dit absent alors qu'il est au livre** : tables 7.2 et 7.4, chute du cheval, Piétiner, cavalier trop
+  lourd (combat monté) ; tables 8.1, 10.7 et A.2, Bouclier rond, Gambison, Heaume ouvert, Roncin, Sommier
+  (équipement), désormais recopiés.
+- **Pour le pilote** (porté à la synthèse) : sur un test de passion, le **succès** coche aussi la case
+  (table 4.2) — à retenir quand la croix d'expérience sera cochée par le jet.
+
+**Vérifié :** `corpusDerivable`, `marqueDeRelecture`, `empreinteDeLaFiche`, `inventaire`, `ficheQuiRepond`
+(250 essais) et les règles de la Forge (739). Non commité.
+
+### 299 · Pendragon — la case d'expérience et le test de Gloire, pilote 2.2.0 — 02/12/2026
+
+David : « passe à la case d'expérience et au test de Gloire », puis « fermé, vas-y ». **Pilote 2.2.0**
+(`Export Dirvers/corriges/Pendragon-2.2.0.gmos-driver`, même script, même contrôle : zéro constat ; la
+2.1.0 de `corriges/` est retirée).
+- **La case** : `jet.pendragon.experience` relie les 73 Attributs (compétences, traits, passions, Honneur)
+  à leur case ; `passions` et `opposes` (les treize paires de traits). `caseDExperience`
+  (`src/modules/dice/systemes/pendragon.ts`) : d'office sur un critique (p. 28, 32), sur un succès de
+  passion ou d'Honneur (table 4.2, p. 76), et sur le **trait opposé** après un échec critique de trait
+  (p. 63) ; proposée au meneur (« Cocher ») sur un succès de compétence ou de trait et l'échec critique
+  d'une compétence (p. 32, 63) ; jamais sur une caractéristique. Le panneau l'écrit après le lancer
+  (`ecrireSurLaFiche`) et la dit sous le résultat (`CroixDePendragon.tsx`).
+- **Le test de Gloire** (`gloire`) : case de « Préparer » (`PendragonAuJet.tsx`), Gloire / 1000 arrondie
+  (3 755 → 4, p. 34), sans Attribut à choisir ni case d'expérience, opposition possible ; titré
+  « Test de Gloire (4) » au journal.
+- Contrôle du pilote : chaque champ des cases, passions, paires et Gloire doit exister.
+
+**Vérifié :** 14 essais neufs (`pendragon.test.ts`, `PanneauDeJet.pendragon.test.tsx`) ; `tsc -b` et
+lint muets. **Reste :** essai de David ; traits face aux passions ; second test du trait opposé ;
+actions de combat et chevaux ; captures. Non commité.
+
+**Suite du 02/12 :** David a réimporté la 2.2.0 et l'a essayée (« c'est réimporté et testé, passe aux
+traits face aux passions ») : 🟢. La suite est au § 300.
+
+### 300 · Pendragon — les traits face aux passions — 02/12/2026
+
+David : « passe aux traits face aux passions », puis « fermé, vas-y ». **Aucun changement de pilote** :
+la 2.2.0 porte déjà `opposes` et `passions`.
+- **Le second test** (p. 63-65) : `traitOpposeATester` (`src/modules/dice/systemes/pendragon.ts`) — un
+  trait raté sans opposition, ou qui perd une opposition (adversaire, ou conflit intérieur, l'un ou l'autre
+  côté), fait tester son opposé ; pas après son propre échec critique, qui coche déjà l'opposé.
+  `issueDuSecondTest` : critique ou succès, le chevalier suit l'opposé, qui se coche ; échec, le joueur
+  décide ; échec critique, il suit le trait de départ, qui se coche. Le panneau lance ce second d20, le
+  consigne (« Second test : Fier ») et le dit (`SecondTestDePendragon`, `CroixDePendragon.tsx`).
+- **Le conflit intérieur** (p. 77) : opposition `interieur` (`ChoixDePendragon.champInterieur`), menu des
+  passions pour un trait, des traits pour une passion (`PendragonAuJet.tsx`) ; « Lancer » attend l'autre
+  Attribut. La passion du conflit qui l'emporte se coche ; `caseDExperience` ne coche plus en opposition
+  la passion qui réussit mais perd.
+- Rappel du trait opposé Célèbre à « Préparer » (p. 63).
+
+**Vérifié :** 9 essais neufs (Dame Lynelle, Sire Asterius, Sire Clydno) ; `tsc -b` et lint muets.
+**Reste :** essai de David ; actions de combat et chevaux ; modifier un trait par une passion (p. 78) ;
+Obsessions ; captures. Non commité.
+
+**Suite du 02/12 :** David a essayé (« c'est testé, passe aux actions de combat ») : 🟢. Suite au § 301.
+
+### 301 · Pendragon — les actions de combat — 02/12/2026
+
+David : « passe aux actions de combat », puis « c'est fermé ». Livre du joueur p. 137-143. **Aucun
+changement de pilote.**
+- **Au jet** (`src/modules/dice/systemes/pendragon.ts`) : `ActionDePendragon` (Attaquer, à outrance, Se
+  défendre, Esquiver, Se désengager, Désarmer, Retenir ses coups, Charge montée) ; `actionsEffectives` —
+  l'outrance face à la défense, les deux s'annulent (p. 138) ; `modificateursDesActions` — +10 à qui se
+  défend, +5 à qui affronte l'outrance avec une arme. Les actions retenues voyagent dans l'opposition.
+- **À « Préparer »** (`PendragonAuJet.tsx`) : menus « Action » et « Action adverse » et leurs rappels
+  (charge plafonnée par l'arme et l'Équitation, lance couchée +5 — au modificateur). Esquiver et Se
+  désengager se lancent contre le Mouvement (`combat_movement`) sans Attribut à choisir ni case
+  (`PanneauDeJet.tsx`), titrés « Esquiver (Mouvement 16) ».
+- **Au tour de combat** (`tourDePendragon.ts`, `TourDeCombatDePendragon.tsx`) : seules Attaquer, outrance,
+  retenir et charge frappent ; défense, esquive et désengagement épargnent leur auteur tant qu'il ne perd
+  pas ; l'esquive perdue prend tout sans bouclier ; `desEnPlus` remplace le +4D6 (outrance +2, ou +6 sur un
+  critique ; rien sur une égalité) ; l'outrance ôte bouclier et parade à tous ; suites dites (au sol,
+  désengagé, désarmé, lance brisée, chevaux qui se percutent, table 7.2). Coup retenu : plat de la lame
+  (moitié, arrondie) ou dés en moins ; charge : dégâts du destrier proposés, ou arme +1D6.
+- Laissés à la main : Rixe avancée (table 7.3), Piétiner, Planter sa lance, Harponner, actions à distance,
+  Contrôler sa monture.
+
+**Vérifié :** 12 essais neufs (tour, panneau, Combat-OS) ; `tsc -b` et lint muets. Non commité.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 237 | **Pendragon — actions de combat** | § 301 ; 🟠 livré le 02/12 : outrance, défense, esquive, désengagement, désarmement, coups retenus, charge ; pilote inchangé | « Attaquer » un adversaire avec « Se défendre », puis « Esquiver », puis à outrance | Essai de David |
+| 236 | **Pendragon — traits face aux passions** | § 300 ; 🟢 essayé par David le 02/12 | — | — |
+| 235 | **Pendragon — case d'expérience et test de Gloire, pilote 2.2.0** | § 299 ; 🟢 essayé par David le 02/12 | — | — |
+| 234 | **Pendragon — corpus relu** | § 298 ; 🟢 relu 20/20 le 02/12, quatorze modifiées ; rien à essayer | — | — |
+| 233 | **Pendragon — combat et santé, pilote 2.1.0** | § 297 ; 🟢 essayé par David le 02/12 : blessures (majeure, mortelle, Inconscience, Affaibli), tour de combat (table 7.1), Premiers soins, aggravation, la semaine | — | Reste : croix d'expérience, test de Gloire, actions de combat, captures |
+| 232 | **Pendragon — tableau de bord et pilote 2.0.0** | § 296 ; 🟢 essayé par David le 02/12 : modèles sans sections réparés à l'entrée du magasin ; `jet.pendragon`, fiche sur 452 clés, moteur de fiches 32 | — | — |
 | 229 | **NOC-M4 — Éveil et Transcendance** | § 293 ; 🟠 livré le 29/11, pilote 2.4.0 ; 709 essais, types/lint/build, seize captures ; dessin et débit natif choisis ; M3 commité `125421ef` ; commit M4 demandé le 29/11 | Réimporter avec Remplacer, reprendre la Progression depuis la fiche et éprouver créations/reprise/Hub | Essai David, vraie persistance, import Electron et Hub à faire |
 | 228 | **NOC-M3 — Archives et cladogrammes** | § 292 ; 🟠 livré le 28/11, pilote 2.3.0 ; document large choisi, 450 essais, types/lint/build, seize captures hors ligne ; M1/M2 commités `837710a5` | Réimporter avec Remplacer ; tester versions, images et retraits ciblés sur le vrai Hub | Essai David, import Electron et vraie sauvegarde à faire |
 | 227 | **NOC-M2 — Sources et factions de la Cabale** | § 291 ; 🟠 livré le 28/11, pilote 2.2.0 ; 462 essais distincts, types/lint/build, douze captures hors ligne ; M1 conservé | Réimporter avec Remplacer ; éprouver gains, Exclusion, Faveurs, reprise et accès joueurs | Essai David, import Electron, persistance réelle et vrai Hub à faire |

@@ -36,6 +36,7 @@ import { armureDeLAdversaire } from './logic/attaqueDeLAdversaire';
 import { coupSurLAdversaire, estUnAdversaireAutonome } from './logic/adversairesDeDegenesis';
 import { degatsDeVampireSelonLeJeu } from './logic/pistesDeVampire';
 import { physiqueDeTravellerSelonLeJeu } from './logic/physiqueDeTraveller';
+import { blessuresDePendragonSelonLeJeu, lireLaSanteDePendragon } from './logic/blessuresDePendragon';
 import { neutralisation } from '../dice/systemes/depensesDeTraveller';
 import { moniteurSelonLeJeu, positionDuMoniteur } from './logic/moniteurDeShadowrun';
 import { capacitesShadowrun } from '../dice/systemes/suiviDeShadowrun';
@@ -98,6 +99,7 @@ function santeSelonLeSysteme(sheetData?: Record<string, unknown>): HealthSystem 
 function piloteActif(): { combat?: { santeDeDepart?: string; initiativeSort?: 'asc' | 'desc'; alien?: import('../dice/systemes/combatAlien').RegleDeCombatAlien;
     initiativeEnReserve?: GameDriver['combat']['initiativeEnReserve']; pistesDeSante?: GameDriver['combat']['pistesDeSante'];
     physiqueTraveller?: GameDriver['combat']['physiqueTraveller'];
+    blessuresPendragon?: GameDriver['combat']['blessuresPendragon'];
     statsToTrack?: GameDriver['combat']['statsToTrack'];
     encaissement?: GameDriver['combat']['encaissement']; moniteurDEtat?: GameDriver['combat']['moniteurDEtat'] }; jet?: { coc?: { des?: 'd20' | '3d6'; heroisme?: boolean }; argyropee?: { sante?: string }; deltaGreen?: { sante?: string };
         vampire?: import('../dice/systemes/vampire').RegleDeVampire; traveller?: unknown } } | undefined {
@@ -1741,7 +1743,7 @@ export const useCombatStore = create<CombatState>()(
                 }
 
                 const regleDesPistes = piloteActif()?.combat?.pistesDeSante;
-                const pistesPour: Record<string, { montant: number; fiche: Record<string, number>; texte: string }> = {};
+                const pistesPour: Record<string, { montant: number; fiche: Record<string, unknown>; texte: string; titre?: string }> = {};
                 if (regleDesPistes) for (const c of get().combatants.filter(x => targetIds.includes(x.id) && estUnAdversaireAutonome(x))) {
                     const r = coupSurLAdversaire(regleDesPistes, piloteActif()?.combat?.statsToTrack, c.sheetData, amount, type);
                     if (r === 'a-preparer') { gmToast(`${c.name} n’est pas préparé pour Degenesis : le coup reste en PV (panneau du round).`, 'warning'); continue; }
@@ -1756,6 +1758,26 @@ export const useCombatStore = create<CombatState>()(
                 if (regleTraveller) for (const c of get().combatants.filter(x => targetIds.includes(x.id) && estUnAdversaireAutonome(x))) {
                     const r = physiqueDeTravellerSelonLeJeu(regleTraveller, c.sheetData, { value: Math.abs(amount), isRecovery: amount < 0, type }, piloteActif()?.combat?.statsToTrack);
                     if (r) pistesPour[c.id] = { montant: r.impact.isRecovery ? -r.impact.value : r.impact.value, fiche: r.fiche, texte: r.texte };
+                }
+                /*
+                  **Pendragon : un adversaire autonome qui porte ses points de vie** (02/12/2026, C1) : la même
+                  règle que la porte d'un PJ — la blessure dans sa case, majeure, mortelle, Inconscience,
+                  Affaibli (p. 189-197). Ses points de vie s'écrivent aussi sur sa fiche : la porte d'un PJ les
+                  laisse à `updateCharacterHealth`, ici personne d'autre ne les écrirait.
+                */
+                const reglePendragon = piloteActif()?.combat?.blessuresPendragon;
+                if (reglePendragon) for (const c of get().combatants.filter(x => targetIds.includes(x.id) && estUnAdversaireAutonome(x))) {
+                    // Un soin (C3 : Premiers soins, la semaine) remonte aussi les points de vie de sa fiche, sans dépasser le total.
+                    const sante = amount < 0 ? lireLaSanteDePendragon(reglePendragon, c.sheetData) : null;
+                    if (sante?.pv !== undefined && sante.pv !== null) {
+                        const apres = Math.min(sante.total ?? Infinity, Math.trunc(sante.pv) - amount);
+                        pistesPour[c.id] = { montant: amount, fiche: { [reglePendragon.pointsDeVie]: apres }, texte: `${-amount} points de vie rendus : ${Math.trunc(sante.pv)} → ${apres}.`, titre: 'soins' };
+                        continue;
+                    }
+                    const r = blessuresDePendragonSelonLeJeu(reglePendragon, c.sheetData, { value: Math.abs(amount), isRecovery: amount < 0, type });
+                    if (r) pistesPour[c.id] = {
+                        montant: r.impact.value, fiche: { ...r.fiche, [reglePendragon.pointsDeVie]: r.bilan.pvApres }, texte: r.texte, titre: 'blessure',
+                    };
                 }
 
                 const coupsPortes: [string, number][] = [];
@@ -1852,7 +1874,7 @@ export const useCombatStore = create<CombatState>()(
                 // DEG-A6 : ce que les pistes ont retenu se dit au journal, comme pour un PJ.
                 Object.entries(pistesPour).forEach(([id, p]) => {
                     const c = get().combatants.find(x => x.id === id);
-                    if (c) useJournalStore.getState().addEvent({ type: 'COMBAT', title: `${c.name} — pistes`, content: p.texte, sceneId: get().sceneId ?? undefined });
+                    if (c) useJournalStore.getState().addEvent({ type: 'COMBAT', title: `${c.name} — ${p.titre ?? 'pistes'}`, content: p.texte, sceneId: get().sceneId ?? undefined });
                 });
 
                 /*

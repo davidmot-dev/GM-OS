@@ -82,6 +82,10 @@ import {
 } from './SymbaroumAuJet';
 import { lireSymbaroum, sansCritiqueDeBase, type NatureDuTest } from '../../../dice/systemes/symbaroumRegles';
 import { PreparationBarbarians, SuitesBarbarians } from './BarbariansAuJet';
+import { PreparationPendragon } from './PendragonAuJet';
+import { ACTIONS_AU_MOUVEMENT, actionsEffectives, CHOIX_DE_PENDRAGON, LIBELLES_DES_ACTIONS, caseDExperience, issueDuSecondTest, lancerPendragon, traitOpposeATester, valeurDuTestDeGloire, type CaseDExperience, type ChoixDePendragon, type JetDePendragon } from '../../../dice/systemes/pendragon';
+import { CroixDePendragon, SecondTestDePendragon, type SecondTestAffiche } from './CroixDePendragon';
+import { TourDeCombatDePendragon } from '../../../combat/components/TourDeCombatDePendragon';
 import { PreparationTraveller, SuitesTraveller } from './TravellerAuJet';
 import { PsioniqueTraveller } from './PsioniqueTraveller';
 import { talentDeLaCompetence } from '../../../dice/systemes/pouvoirsPsioniques';
@@ -292,12 +296,19 @@ interface PanneauDeJetProps {
      * appartient aux Héros : ses apports ne se proposent pas.
      */
     nocDuCombattant?: { camp: 'hostile' | 'allie' };
+    /**
+     * **L'attaque d'un adversaire de Pendragon** (C2, 02/12/2026), ouverte par « Attaquer » : `combattant`,
+     * celui qui lance ; `adversaire`, la cible de la carte ; `valeurAdverse`, sa valeur d'arme, qui pose
+     * d'emblée l'opposition « un adversaire » (p. 132). Lu au montage.
+     */
+    pendragonDuCombattant?: { combattant: string; adversaire?: string; valeurAdverse?: number };
 }
 
 const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     descripteur, dice, template, valeurs, campaignId, ressourcesDeTable, pourLesJoueurs = false, personnageId,
     ecrireSurLaFiche, objetsPortes, compositionInitiale, demandeId, nomDuPersonnage, surLeLancer, surLeResultat, equipementAlienInitial,
     duneDuCombattant, cocDuCombattant, starTrekDuCombattant, degenesisDuCombattant, runequestDuCombattant, shadowrunDuCombattant, crimesDuCombattant, nocDuCombattant,
+    pendragonDuCombattant,
 }) => {
     const avecLaDemande = joindreLaDemande(demandeId);
     /**
@@ -565,6 +576,33 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
      */
     const regleBarbarians = descripteur.barbarians;
     const [choixBarbarians, setChoixBarbarians] = useState<ChoixDeBarbarians>(CHOIX_DE_BARBARIANS);
+    /**
+     * **Pendragon** (2026-12-02) : un d20 contre la valeur modifiée ; le critique est le dé
+     * qui l'ÉGALE, et l'opposition se lance ici, contre une valeur fixe ou un adversaire.
+     */
+    const reglePendragon = descripteur.sens === 'sous-ou-egal' && !descripteur.cible ? descripteur.pendragon : undefined;
+    const [choixPendragon, setChoixPendragon] = useState<ChoixDePendragon>(() => pendragonDuCombattant?.valeurAdverse !== undefined
+        ? { ...CHOIX_DE_PENDRAGON, opposition: 'adversaire', valeurAdverse: pendragonDuCombattant.valeurAdverse } : CHOIX_DE_PENDRAGON);
+    // C2 : chaque lancer remonte la carte du tour de combat (ses dés de dégâts repartent de zéro).
+    const [comptePendragon, setComptePendragon] = useState(0);
+    /*
+      2.2.0 (02/12/2026, « passe à la case d'expérience et au test de Gloire ») : la case d'expérience que
+      le dernier test a cochée d'office, ou que le meneur peut cocher (p. 28, 32, 63, 76) ; et le test de
+      Gloire, contre Gloire / 1000, sans Attribut à choisir (p. 34).
+    */
+    const [croixPendragon, setCroixPendragon] = useState<(CaseDExperience & { dejaCochee: boolean }) | null>(null);
+    const valeurDeGloire = reglePendragon?.gloire ? valeurDuTestDeGloire(valeurs[reglePendragon.gloire]) : undefined;
+    const gloirePendragon = !!reglePendragon && choixPendragon.testDeGloire && typeof valeurDeGloire === 'number';
+    /*
+      Actions de combat (02/12/2026, « passe aux actions de combat ») : Esquiver et Se désengager se lancent
+      contre le Mouvement de la fiche, sans Attribut ni case d'expérience (p. 140, 143).
+    */
+    const actionPendragon = choixPendragon.opposition === 'adversaire'
+        ? actionsEffectives(choixPendragon.action, choixPendragon.actionAdverse).personnage : 'attaquer';
+    const mouvementLu = Number(valeurs.combat_movement);
+    const mouvementPendragon = reglePendragon && String(valeurs.combat_movement ?? '').trim() !== '' && Number.isFinite(mouvementLu) ? Math.trunc(mouvementLu) : null;
+    const auMouvementPendragon = !!reglePendragon && !gloirePendragon && ACTIONS_AU_MOUVEMENT.includes(actionPendragon) && mouvementPendragon !== null;
+    const titreAuMouvementPendragon = auMouvementPendragon ? `${LIBELLES_DES_ACTIONS[actionPendragon]} (Mouvement ${mouvementPendragon})` : '';
     const [barbariansDuLancer, setBarbariansDuLancer] = useState<{ solde: number; modificateurs: number; reaction: boolean; titre: string; compte: number; pointAccorde: boolean } | null>(null);
     const [ecritsBarbarians, setEcritsBarbarians] = useState({ base: valeurs, personnageId, maj: {} as Record<string, unknown> });
     const valeursBarbarians = useMemo(() => ({ ...valeurs,
@@ -1128,6 +1166,36 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         },
         [stimulationDuJet, desDuPotentiel, desDAideDegenesis, aideVersDegenesis, maniabiliteDegenesis, etatDegenesis, bonusDegenesis, descripteur, valeurs, valeursCH, suitesAlien, valeursAlien, choix, desAchetes, difficulte, ajustementDeDifficulte, modificateurDuSeuil, valeurAdverse, avantageTactique, specialisationDeLaGarde, depassementAnnonce, modificateurDeLaGarde, seuilDeBaseImpose, actionHermetique, degresPuises, modificateur, specialisation, template.sections, regleJetAlien, reglagesAlien, equipementAlien, combatAlien, bonusDEquipement, objetsDuBonus, regleNephilim, valeursNephilim, choixNephilim, lieuN, conjonctionN, intensiteN, seuilRKN, regleRuneQuest, choixRuneQuest, valeursRuneQuest, regleDegenesis, choixDegenesis, egoDegenesis, regleVampire, choixVampire, valeursVampire, reglePenombre, choixPenombre, valeursPenombre, regleShadowrun, choixShadowrunDuJet, anarchyShadowrun, soutienDuJet, souvenirRetenu, regleDune, choixDune.opposition, choixDune.ennemi, difficulteDeRepriseDune, valeursDune, regleStarTrek, starTrekDuCombattant?.ennemi],
     );
+    // Pendragon : un test de caractéristique n'a ni effet critique ni croix (p. 28).
+    const caracteristiquePendragon = !!reglePendragon?.caracteristiques?.length
+        && jet.composantes.some(c => reglePendragon.caracteristiques!.includes(c.champ));
+    /*
+      Traits face aux passions (02/12/2026, « passe aux traits face aux passions ») : le conflit intérieur
+      oppose le trait retenu à une passion du personnage, ou la passion à un trait (p. 65, 77) ; le trait
+      opposé Célèbre se teste en premier (p. 63).
+    */
+    const champPendragon = jet.composantes[0]?.champ;
+    const traitsPendragon = Object.keys(reglePendragon?.opposes ?? {});
+    const estUnTraitPendragon = !!champPendragon && traitsPendragon.includes(champPendragon);
+    const estUnePassionPendragon = !!champPendragon && !!reglePendragon?.passions?.includes(champPendragon);
+    const voulusPendragon = new Set(estUnTraitPendragon ? reglePendragon?.passions ?? [] : estUnePassionPendragon ? traitsPendragon : []);
+    const interieursPendragon = reglePendragon && descripteur.seuil?.[0] && voulusPendragon.size > 0
+        ? champsProposes(descripteur.seuil[0], template.sections, valeurs)
+            .filter(c => voulusPendragon.has(c.id))
+            .map(c => ({ id: c.id, label: c.label, valeur: Math.trunc(Number(valeurs[c.id]) || 0) }))
+        : [];
+    const interieurPendragon = choixPendragon.opposition === 'interieur'
+        ? interieursPendragon.find(i => i.id === choixPendragon.champInterieur) : undefined;
+    const choixPendragonDuJet: ChoixDePendragon = interieurPendragon
+        ? { ...choixPendragon, valeurAdverse: interieurPendragon.valeur, libelleInterieur: interieurPendragon.label } : choixPendragon;
+    const nomPendragon = (id: string) => {
+        const f = template.sections.flatMap(sec => sec.fields).find(x => x.id === id);
+        return f ? libelleDuChampPropose(f, valeurs) : id;
+    };
+    const opposePendragon = estUnTraitPendragon ? reglePendragon!.opposes![champPendragon!] : undefined;
+    const traitCelebrePendragon = opposePendragon && Number(valeurs[opposePendragon]) >= 16 && jet.seuil < 16
+        ? `${nomPendragon(opposePendragon)} ${Math.trunc(Number(valeurs[opposePendragon]))}` : undefined;
+    const [secondTestPendragon, setSecondTestPendragon] = useState<SecondTestAffiche | null>(null);
 
     /*
       **Provoquer le destin** (NOC). Le plafond des dés est le Domaine, moins les
@@ -1308,7 +1376,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     // Un jeu qui ne compose rien depuis la fiche est prêt d'emblée. Les
     // composantes de la réserve comptent autant que celles du seuil : lancer
     // sans attribut ni compétence donnerait une poignée de dés arbitraire.
-    const pret = composantesARetenir.every(c => c.facultative || choix[c.id]) && jet.avertissements.length === 0
+    const pret = gloirePendragon || auMouvementPendragon || composantesARetenir.every(c => c.facultative || choix[c.id]) && jet.avertissements.length === 0
+        && !(reglePendragon && choixPendragon.opposition === 'interieur' && !interieurPendragon)
         && !(suitesAlien && resultat?.rolls.some(d => d.source === 'gear' && d.val === 1) && !paniqueJouee)
         && !(suitesAlien && jet.nombreDeDes + jet.desSecondaires === 0);
     /** Pénombre : la réserve collégiale choisie ne couvre pas les jetons du lancer. */
@@ -1429,7 +1498,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
           ce que le joueur doit retrouver en relisant sa séance.
         */
         const poigneeDite = jet.desEchelonnes.map(d => `D${d.faces}`).join(' + ');
-        const enTete = (jet.composantes.length > 0
+        const enTete = (gloirePendragon ? `Test de Gloire (${valeurDeGloire})` : auMouvementPendragon ? titreAuMouvementPendragon : jet.composantes.length > 0
             ? `Jet : ${jet.composantes.map(c => c.label).join(' + ')} (seuil ${jet.seuil})`
             : jet.desEchelonnes.length > 0
                 ? `Jet : ${poigneeDite}`
@@ -1685,6 +1754,12 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             ? lancerPenombre(jet.penombre, faces => DiceEngine.roll(faces))
             : regleBarbarians
             ? lancerBarbarians(soldeBarbarians, modificateursBarbarians, () => DiceEngine.roll(6), regleBarbarians.cible ?? 9)
+            // Pendragon : un d20 contre la valeur modifiée, critique s'il l'égale (p. 28-31).
+            : reglePendragon
+            ? lancerPendragon(gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : jet.seuil, () => DiceEngine.roll(20), {
+                caracteristique: !gloirePendragon && !auMouvementPendragon && caracteristiquePendragon, choix: choixPendragonDuJet,
+                sansCroix: gloirePendragon || auMouvementPendragon,
+            })
             // Traveller : 2D (3D sous un Coup de pouce ou du sort) + MD contre le nombre cible (p. 59-61).
             : regleTraveller
             ? lancerTraveller(choixTraveller.pouceOuSort, modificateursDeTraveller(jet.seuil, choixTraveller), () => DiceEngine.roll(6), cibleDeTraveller(choixTraveller))
@@ -1789,6 +1864,42 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         setSeuilDuLancer(jet.seuil);
         setBonusDuLancer(bonusDuGroupe + bonusPerso);
         setResultat(res);
+        if (reglePendragon) {
+            setComptePendragon(n => n + 1);
+            // 2.2.0 : la case d'expérience — cochée d'office où le livre le veut, proposée au meneur sinon.
+            const pd = (res as JetDePendragon).pendragon;
+            const issue = pd?.issue;
+            const opposee = pd?.opposition && pd.opposition.genre !== 'fixe' ? pd.opposition.issue : undefined;
+            const croix = issue && !gloirePendragon && !auMouvementPendragon ? caseDExperience(issue, jet.composantes[0]?.champ, reglePendragon, opposee) : null;
+            const dejaCochee = !!croix?.auto && valeurs[croix.auto.champ] === true;
+            if (croix?.auto && !dejaCochee) ecrireSurLaFiche?.({ [croix.auto.champ]: true });
+            setCroixPendragon(croix && (croix.auto || croix.proposee) ? { ...croix, dejaCochee } : null);
+            /*
+              Traits face aux passions : la passion du conflit intérieur qui l'emporte se coche (Sire Clydno,
+              p. 77) ; le trait qui a perdu, ou qui a raté sans opposition, fait tester aussitôt son opposé
+              (p. 63, 65), et ce second test décide de la conduite et de la case.
+            */
+            const interieur = pd?.opposition?.genre === 'interieur' ? choixPendragonDuJet.champInterieur : undefined;
+            if (interieur && pd?.opposition && (pd.opposition.issue === 'defaite' || pd.opposition.issue === 'succes-partiel')
+                && reglePendragon.passions?.includes(interieur)) {
+                const caseInterieure = reglePendragon.experience?.[interieur];
+                if (caseInterieure && valeurs[caseInterieure] !== true) ecrireSurLaFiche?.({ [caseInterieure]: true });
+            }
+            const aTester = pd && !gloirePendragon && !auMouvementPendragon ? traitOpposeATester(pd, jet.composantes[0]?.champ, reglePendragon, interieur) : null;
+            if (aTester) {
+                const second = lancerPendragon(Math.trunc(Number(valeurs[aTester.oppose]) || 0), () => DiceEngine.roll(20));
+                const suite = issueDuSecondTest(second.pendragon.issue, aTester.perdant, aTester.oppose);
+                const caseDuSecond = suite.coche ? reglePendragon.experience?.[suite.coche] : undefined;
+                const dejaLa = !!caseDuSecond && valeurs[caseDuSecond] === true;
+                if (caseDuSecond && !dejaLa) ecrireSurLaFiche?.({ [caseDuSecond]: true });
+                setSecondTestPendragon({
+                    cause: aTester.cause, perdant: nomPendragon(aTester.perdant), oppose: nomPendragon(aTester.oppose),
+                    jet: second, suite, ...(suite.coche ? { coche: nomPendragon(suite.coche) } : {}),
+                    caseEcrite: !!caseDuSecond && !!ecrireSurLaFiche, dejaCochee: dejaLa,
+                });
+                redire(`Second test : ${nomPendragon(aTester.oppose)}`, second);
+            } else setSecondTestPendragon(null);
+        }
         if (regleDune && desDuTestDune) {
             setDuneDuLancer(d => ({ des: desDuTestDune, choix: choixDuneValide, difficulte: jet.reussitesRequises,
                 bilan: bilanDune(res.successes ?? 0, jet.reussitesRequises, choixDune.bonus), principe: principeDune, compte: (d?.compte ?? 0) + 1 }));
@@ -2015,6 +2126,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             // Pénombre : « Âme D8 + Je connais mon métier 2 · effet magique 3 ».
             : jet.penombre
             ? jet.penombre.titre
+            // Pendragon 2.2.0 : le test de Gloire n'a pas d'Attribut (p. 34).
+            : gloirePendragon
+            ? `Test de Gloire (${valeurDeGloire})`
+            : auMouvementPendragon
+            ? titreAuMouvementPendragon
             : jet.composantes.length > 0
             ? jet.composantes.map(c => c.label).join(' + ')
             // Shadowrun : « Armes à distance + Agilité (11 dés, 7 de risque) », la compétence par son libellé.
@@ -2983,7 +3099,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
       si le jeu y a quelque chose : une difficulté, des réserves où puiser, la
       préparation d'Alien… — une étape vide numérotée mentirait sur l'ordre.
     */
-    const aPreparer = !!descripteur.cible || torg || !!destin || !!regleBarbarians || !!regleTraveller || !!reglePenombre || !!regleArgyropee || !!regleCoc || !!regleRuneQuest || !!regleDegenesis || !!regleVampire || !!regleShadowrun || disponiblesPerso.length > 0
+    const aPreparer = !!descripteur.cible || torg || !!destin || !!regleBarbarians || !!reglePendragon || !!regleTraveller || !!reglePenombre || !!regleArgyropee || !!regleCoc || !!regleRuneQuest || !!regleDegenesis || !!regleVampire || !!regleShadowrun || disponiblesPerso.length > 0
         || (apports.length > 0 && !!ficheDeGroupe) || !!regleJetAlien
         || !!(combatAlien && equipementAlien?.proprietes?.munitions)
         || !!descripteur.specialisation || !!(descripteur.difficulte && !descripteur.cible) || !!seuilDeplacable
@@ -3517,6 +3633,13 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     {regleBarbarians && (
                         <PreparationBarbarians choix={choixBarbarians} setChoix={setChoixBarbarians} seuil={jet.seuil} />
                     )}
+                    {reglePendragon && (
+                        <PreparationPendragon choix={choixPendragon} setChoix={setChoixPendragon} mouvement={mouvementPendragon}
+                            valeur={gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : jet.seuil}
+                            interieurs={interieursPendragon} {...(traitCelebrePendragon ? { traitCelebre: traitCelebrePendragon } : {})}
+                            caracteristique={!gloirePendragon && caracteristiquePendragon}
+                            {...(reglePendragon.gloire ? { valeurDeGloire: valeurDeGloire ?? null } : {})} />
+                    )}
                     {reglePenombre && (
                         <PreparationPenombre choix={choixPenombre} setChoix={setChoixPenombre} reserve={jet.penombre}
                             atouts={atoutsPenombre} conscience={consciencePenombre} collegiale={collegialePenombre}
@@ -3779,7 +3902,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     {/* Réserve : les dés supplémentaires s'achètent, jusqu'au plafond du système.
                         Pas chez Crimes : le Potentiel dit le nombre de dés, rien ne s'y ajoute ;
                         ni chez Barbarians, dont les dés de bonus et de malus se règlent à l'étape 2. */}
-                    <div className={`flex items-center gap-2 ${destin || torg || regleJetAlien || descripteur.garde || regleBarbarians || regleTraveller || reglePenombre || regleArgyropee || regleCoc || regleRuneQuest || regleDegenesis || regleVampire || regleShadowrun ? 'hidden' : ''}`}>
+                    <div className={`flex items-center gap-2 ${destin || torg || regleJetAlien || descripteur.garde || regleBarbarians || reglePendragon || regleTraveller || reglePenombre || regleArgyropee || regleCoc || regleRuneQuest || regleDegenesis || regleVampire || regleShadowrun ? 'hidden' : ''}`}>
                         <span className="text-ui-9 font-black uppercase tracking-widest text-app-text/40">Dés</span>
                         <button
                             onClick={() => setDesAchetes(d => Math.max(0, d - 1))}
@@ -4262,6 +4385,20 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                                 effet={travellerDuResultat.effet} reussie={travellerDuResultat.effet >= 0} mdDeForce={mdDeForceDe(valeurs)}
                                 {...(ecrireTraveller ? { ecrireLAttaquant: ecrireTraveller } : {})} {...(nomDuPersonnage ? { nomDeLAttaquant: nomDuPersonnage } : {})}
                                 {...(personnageId ? { attaquantPersonnageId: personnageId } : {})} />
+                        )}
+                        {/* 2.2.0 (02/12/2026) : Pendragon — la case d'expérience du test (p. 28, 32, 63, 76). */}
+                        {reglePendragon && croixPendragon && (
+                            <CroixDePendragon key={`croix-${comptePendragon}`} croix={croixPendragon} sections={template.sections} valeurs={valeurs}
+                                {...(ecrireSurLaFiche ? { cocher: (champ: string) => ecrireSurLaFiche({ [champ]: true }) } : {})} />
+                        )}
+                        {reglePendragon && secondTestPendragon && <SecondTestDePendragon key={`second-${comptePendragon}`} second={secondTestPendragon} />}
+                        {/* C2 (02/12/2026) : Pendragon — le tour de combat d'un test opposé à un adversaire, chez le meneur (table 7.1, p. 132-134). */}
+                        {reglePendragon && !pourLesJoueurs && (resultat as JetDePendragon | null)?.pendragon?.opposition?.genre === 'adversaire' && (
+                            <TourDeCombatDePendragon key={`tour-${comptePendragon}`} jet={resultat as JetDePendragon} valeursDuPersonnage={valeurs}
+                                {...(pendragonDuCombattant ? { personnageId: pendragonDuCombattant.combattant } : {})}
+                                {...(pendragonDuCombattant?.adversaire ? { adversaireId: pendragonDuCombattant.adversaire } : {})}
+                                {...(personnageId ? { personnagePersonnageId: personnageId } : {})}
+                                {...(nomDuPersonnage ? { nomDuPersonnage } : {})} />
                         )}
                         {regleBarbarians && barbariansDuLancer && barbariansDuResultat && (
                             <SuitesBarbarians key={barbariansDuLancer.compte} jet={resultat as JetDeBarbarians} reaction={barbariansDuLancer.reaction}

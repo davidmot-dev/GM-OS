@@ -1076,6 +1076,49 @@ export function controlerLePilote(
         if (bol.heroisme && !tousLesChamps.has(bol.heroisme)) erreur('jet.barbarians.heroisme', `Barbarians lit les points d'héroïsme dans « ${bol.heroisme} », absent de la fiche.`);
     }
     /*
+      Pendragon (02/12/2026) : un seul d20 contre la valeur modifiée, critique s'il l'égale
+      (p. 28-31). Le pilote forgé lançait un d20 générique, lu comme une Sauvegarde : critique
+      sur 1, jamais sur la valeur exacte.
+    */
+    const pen = driver.jet?.pendragon;
+    if (pen) {
+        if (driver.jet?.sens !== 'sous-ou-egal' || driver.jet?.cible || facesLancees(driver) !== 20 || !(driver.jet?.seuil ?? []).length) {
+            avertir('jet.pendragon', 'Le test de Pendragon est un d20 sous la valeur d’un Attribut (p. 28) : déclarer « seuil », une réserve d’un d20 et « sens: sous-ou-egal ».');
+        }
+        if (driver.jet?.difficulte) avertir('jet.difficulte', 'Pendragon ne compte pas de réussites : la difficulté se règle au modificateur, sur l’Attribut (p. 31).');
+        for (const champ of pen.caracteristiques ?? []) {
+            if (!tousLesChamps.has(champ)) erreur('jet.pendragon.caracteristiques', `Pendragon lit la caractéristique « ${champ} », absente de la fiche.`);
+        }
+        // 2.2.0 (02/12/2026) : les cases d'expérience, les passions, les traits opposés et la Gloire.
+        for (const [attribut, caseDe] of Object.entries(pen.experience ?? {})) {
+            if (!tousLesChamps.has(attribut)) erreur('jet.pendragon.experience', `La case d'expérience est reliée à « ${attribut} », absent de la fiche.`);
+            if (!tousLesChamps.has(caseDe)) erreur('jet.pendragon.experience', `La case d'expérience de « ${attribut} » est « ${caseDe} », absente de la fiche.`);
+        }
+        for (const champ of pen.passions ?? []) {
+            if (!tousLesChamps.has(champ)) erreur('jet.pendragon.passions', `Pendragon lit la passion « ${champ} », absente de la fiche.`);
+        }
+        for (const [trait, oppose] of Object.entries(pen.opposes ?? {})) {
+            if (!tousLesChamps.has(trait) || !tousLesChamps.has(oppose)) erreur('jet.pendragon.opposes', `La paire de traits « ${trait} » / « ${oppose} » vise un champ absent de la fiche.`);
+        }
+        if (pen.gloire && !tousLesChamps.has(pen.gloire)) erreur('jet.pendragon.gloire', `Le test de Gloire lit « ${pen.gloire} », absent de la fiche.`);
+    }
+    // Pendragon (02/12/2026, C1) : les blessures s'inscrivent dans les cases de la fiche (p. 190).
+    const bp = driver.combat?.blessuresPendragon;
+    if (bp) {
+        if (bp.mecanique !== 'pendragon') erreur('combat.blessuresPendragon.mecanique', `« ${String(bp.mecanique)} » n'est pas une règle connue. La seule admise est : pendragon.`);
+        if (!bp.cases?.length) erreur('combat.blessuresPendragon.cases', 'Les blessures de Pendragon s’inscrivent dans des cases : en déclarer au moins une (p. 190).');
+        for (const champ of bp.cases ?? []) {
+            if (!tousLesChamps.has(champ)) erreur('combat.blessuresPendragon.cases', `Une blessure s’inscrirait dans « ${champ} », absent de la fiche.`);
+        }
+        for (const cle of ['pointsDeVie', 'total', 'affaibli', 'blessureMajeure', 'constitution', 'inconscience', 'aggravation', 'guerison'] as const) {
+            const champ = bp[cle];
+            if (champ !== undefined && !tousLesChamps.has(champ)) erreur(`combat.blessuresPendragon.${cle}`, `Les blessures de Pendragon lisent « ${champ} », absent de la fiche.`);
+        }
+        if (!bp.blessureMajeure && !bp.constitution) avertir('combat.blessuresPendragon.blessureMajeure', 'Sans Blessure majeure ni CON, aucun coup ne sera jamais une Blessure majeure (p. 190).');
+        const principale = driver.combat?.statsToTrack?.find(s => s.isMainHP)?.fieldId;
+        if (principale && principale !== bp.pointsDeVie) avertir('combat.blessuresPendragon.pointsDeVie', `La jauge principale est « ${principale} », les blessures lisent « ${bp.pointsDeVie} » : les deux doivent être le même champ.`);
+    }
+    /*
       Traveller (26/11/2026) : 2D + MD de la caractéristique + niveau de compétence contre le nombre
       cible (p. 59-61). Le pilote forgé exigeait huit réussites de deux dés : tout échouait.
     */

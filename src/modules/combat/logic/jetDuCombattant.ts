@@ -142,6 +142,12 @@ export const JEUX_DU_COMBAT: readonly JeuDuCombat[] = [
       par `AttaqueDAnimalTraveller` (p. 81).
     */
     { jeu: 'Traveller', reconnaitre: d => !!d.jet?.traveller, geste: 'attaquer', degats: 'porte-du-jeu' },
+    /*
+      C2 (02/12/2026) : Pendragon — la compétence d'arme contre celle de la cible (p. 132) ; la table 7.1
+      dit qui frappe qui, la carte `TourDeCombatDePendragon` lance les dégâts, la Chute, la protection, et
+      applique le coup au perdant par la porte des blessures (C1).
+    */
+    { jeu: 'Pendragon', reconnaitre: d => !!d.jet?.pendragon, geste: 'attaquer', degats: 'porte-du-jeu' },
 ];
 
 /** Le jeu du pilote dans la table, ou `null` : un jeu qui n'est pas ouvert au combat des adversaires. */

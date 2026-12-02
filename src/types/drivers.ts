@@ -856,6 +856,30 @@ export interface GameDriver {
             incapacitants?: string;
         };
         /**
+         * **Les blessures de Pendragon** — 2026-12-02, à la demande de David (« fais C1 »)
+         * (`combat/logic/blessuresDePendragon.ts`). Chaque coup s'inscrit dans la première des
+         * `cases` libres (Premiers soins se donnent blessure par blessure, p. 134, 190) ; un coup ≥
+         * `blessureMajeure` (la CON) est une Blessure majeure, ≥ `total` une Blessure mortelle ; sous
+         * `inconscience`, inconscient ; à zéro, mort imminente. `affaibli` se coche (p. 189-197). Les
+         * points de vie restent ceux de la jauge principale (`statsToTrack[].isMainHP`).
+         */
+        blessuresPendragon?: {
+            mecanique: 'pendragon';
+            cases: string[];
+            pointsDeVie: string;
+            total: string;
+            affaibli: string;
+            /** La Blessure majeure saisie ; absente ou vide, la `constitution`. */
+            blessureMajeure?: string;
+            constitution?: string;
+            /** L'Inconscience saisie ; absente ou vide, le total / 4 (p. 33). */
+            inconscience?: string;
+            /** Le champ où s'additionnent les points d'aggravation (p. 192). */
+            aggravation?: string;
+            /** La Vitesse de guérison (CON / 5, p. 33), pour les Premiers soins et la semaine (p. 198-199). */
+            guerison?: string;
+        };
+        /**
          * **Les radiations de Traveller** (TRV-A5, 27/11/2026) : `champ` porte la dose cumulée de rads,
          * sans maximum ; la carte de combat l'affiche en dose, avec la conséquence cumulée et le
          * prochain seuil, et offre « Exposition » (table p. 78). Un seuil franchi retire l'END
