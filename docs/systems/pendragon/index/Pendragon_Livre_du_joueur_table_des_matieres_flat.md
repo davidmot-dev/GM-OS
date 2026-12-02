@@ -1,0 +1,176 @@
+# Table des matières — Pendragon — Livre du joueur
+
+- Bienvenue à Camelot — 2
+- Un autre monde. — 3
+- Le temps passe. Le monde change. — 6
+- Rang et titre — 12
+- Le système de jeu — 24
+- Concepts — 25
+- Expérience — 32
+- Caractéristiques — 33
+- Le test de Gloire — 34
+- Mouvement — 34
+- Créer votre personnage‑joueur — 38
+- Maître de jeu, joueurs et personnages — 39
+- Devenir chevalier — 39
+- Gloire des parents — 40
+- Votre personnage — 41
+- Traits et passions — 60
+- Pourquoi Traits & passions ? — 61
+- Traits — 62
+- Passions — 73
+- Compétences — 94
+- Usage des compétences — 95
+- Groupes de compétences — 97
+- Définition des compétences — 98
+- Améliorer les compétences — 113
+- Aspirations — 115
+- Progression du personnage — 115
+- Honneur — 116
+- Gloire — 123
+- Idéaux — 126
+- Les chevaliers de la Table Ronde — 128
+- Combat — 130
+- Combat et jeu de rôle — 131
+- Combat et Gloire — 131
+- Le tour de combat — 132
+- Distances de mêlée — 135
+- Distances d’armes de jet — 137
+- Actions de combat — 137
+- Modificateurs de combat — 147
+- Adversaires multiples — 148
+- Combat monté — 148
+- Armes de jet — 151
+- Exemple d’un combat entier — 153
+- Armes — 158
+- Description des compétences d’armes — 159
+- Types d’armes — 161
+- Armure — 168
+- Valeur de protection d’armure — 169
+- Revêtir une armure — 169
+- Pénalités d’armure — 170
+- Types d’armures — 170
+- Protection textile extérieure — 172
+- La forge de l’armurier — 172
+- La Parade des heaumes — 173
+- Bouclier — 176
+- Chevaux — 178
+- Types de chevaux — 179
+- Vitesses des chevaux — 181
+- Tables des types de chevaux — 182
+- Harnachement — 183
+- Dressage des chevaux — 184
+- Couleurs des chevaux — 185
+- Personnalité des chevaux — 187
+- Pansage — 187
+- Armures pour chevaux — 187
+- Santé & blessures — 188
+- États de santé — 189
+- Guérison & convalescence — 198
+- Richesses, trésors & commerce — 200
+- Monnaie et valeur — 201
+- Sources de trésors — 201
+- Faveurs — 204
+- Comment utiliser ses richesses — 207
+- Foire aux chevaux — 208
+- Forgeron — 208
+- Équipement de chevalier — 208
+- Armurier — 208
+- Autres biens & services — 208
+- Personnages de soutien — 210
+- Scénarios en solos — 212
+- Activités en solos standards — 213
+- Autres scénarios en solos — 215
+- La Phase d’hiver — 220
+- Procédure — 221
+- Notes sur la nouvelle édition — 237
+- Conversions pour la 6e édition — 237
+- Générateur d’armoiries — 241
+- Armoiries aléatoires — 241
+- Références & exemples — 247
+- Personnages pré‑tirés — 248
+- Le chevalier aventurier — 248
+- Le chevalier champion — 248
+- Le chevalier chasseur — 248
+- Le chevalier courtisan — 248
+- Le chevalier farouche — 248
+- Le chevalier religieux — 248
+- Feuille de personnage — 252
+- Index — 254
+- 1.1 : Rangs des chevaliers — 12
+- 1.2 : Solde des mercenaires — 13
+- 2.1 : Modificateurs de compétences — 31
+- 2.2 : Multiplicateurs de vitesse — 35
+- 2.3 : Modificateurs de mouvement — 35
+- 2.4 : Distances de déplacement terrestre par jour — 37
+- 3.1 : Évènements héroïques — 41
+- 3.2 : Religion de départ — 45
+- 3.3 : Valeurs de caractéristiques cymriques aléatoires — 46
+- 3.4 : Signes distinctifs — 47
+- 3.5 : Valeurs de compétences de départ — 51
+- 3.6 : Particularités familiales — 52
+- 3.7 : Équipement de départ d’écuyer — 55
+- 3.8 : Chevaux de départ — 57
+- 3.9 : Chance du débutant — 59
+- 4.1 : Résultats de résolution d’opposition — 72
+- 4.2 : Effets des tests de passions sans opposition — 76
+- 5.1 : Oiseaux de proie — 103
+- 5.2 : Industrie de la Phase d’hiver — 105
+- 5.3 : Bonus d’Engouement pour la mode — 110
+- 6.1 : Répartition de la Gloire — 123
+- 7.1 : Résultats de la Résolution des actions de combat — 133
+- 7.2 : Échec critique de Charge montée à la lance — 140
+- 7.3 : Actions de Saisie — 146
+- 7.4 : Chute contrôlée — 151
+- 7.5 : Réduire la Distance — 153
+- 8.1 : Armes de Mêlée et de Rixe — 162
+- 8.2 : Armes de let et de lancer — 166
+- 9.1 : Ensembles d’armure — 171
+- 9.2 : Armures — 173
+- 9.3 : Heaumes — 175
+- 9.4 : Boucliers — 176
+- 10.1 : Test d’épuisement de monture — 182
+- 10.2 : Chevaux de combat — 183
+- 10.3 : Chevaux de monte — 183
+- 10.4 : Chevaux de travail — 183
+- 10.5 : Personnalité des chevaux — 186
+- 10.6 : Pansage du cheval — 187
+- 10.7 : Armures pour chevaux — 187
+- 11.1 : Diminution de caractéristique — 191
+- 11.2 : Activité et aggravation — 193
+- 11.3 : Résultats d’empoisonnement — 196
+- 12.1 : Rançons de chevaliers — 203
+- 12.2 : Rançons de nobles — 203
+- 12.3 : Rançons de soldats — 203
+- 12.4 : Rançons des ecclésiastiques — 203
+- 12.5 : Rançons tribales — 203
+- 12.6 : Aperçu de valeurs de faveurs — 206
+- 12.7 : Modificateurs d’historique d’écuyer — 211
+- 13.1 : Missions de chevalier de maisonnée — 214
+- 13.2 : Événements inhabituels — 214
+- 13.3 : Perdu dans les bois — 215
+- 13.4 : Activité pendant la folie — 217
+- 13.5 : Visite d’une ville royale — 218
+- 13.6 : Visite chez un grand seigneur — 218
+- 13.7 : Sites de pèlerinage chrétiens — 219
+- 13.8 : Sites de pèlerinage païens — 219
+- 14.1 : Évènements personnels — 222
+- 14.2 : Entretien annuel — 229
+- 14.3 : Vieillissement — 229
+- 14.4 : Diminution naturelle de caractéristique — 229
+- 14.5 : Mariage d’une demoiselle de compagnie — 231
+- 14.6 : Départ de personnages de soutien — 231
+- 14.7 : Survie de monture — 232
+- 14.8 : Tragédie — 234
+- 14.9 : Survie des enfants — 235
+- 14.10 : Causes du décès — 235
+- 14.11 : Naissance multiple — 235
+- 14.12 : Naissance bénie — 235
+- A.1 : Futures armes de mêlée — 239
+- A.2 : Futures armes de jet et de lancer — 239
+- A.3 : Futurs harnois — 240
+- A.4 : Futurs boucliers — 240
+- A.5 : Futurs chevaux de combat — 240
+- B.1 : Composition de l’écu — 242
+- B.2 : Teintes — 242
+- B.3 : Figures — 244

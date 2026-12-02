@@ -1,0 +1,43 @@
+## Vocabulaire de la table
+- **Meneur de jeu**: le livre le nomme exclusivement **maître de jeu**, décrit comme le co-scénariste, le producteur et le réalisateur qui prête sa voix au monde et fait avancer la partie (section « Maître de jeu, joueurs, et personnages »).
+- **Joueurs et personnages**: les participants sont les **joueurs** (et joueuses) et leurs personnages sont les **PJ** (ou **personnages-joueurs**), par défaut des **chevaliers** ou **dames** que l'on appelle **Sire** ou **Dame** (sections « Maître de jeu, joueurs, et personnages », « Sexe », « Appendice C: Personnage Pré-tirés »). Les personnages incarnés par le meneur sont les **personnages du maître de jeu**, tandis que les figures mineures dirigées par les joueurs se répartissent en **soutiens**, **personnages d’arrière-plan** et **personnages secondaires** (sections « Passions des personnages du maître de jeu », « Personnages de soutien »).
+- **Termes propres au jeu employés à voix haute**:
+  - **Attribut**: toute qualité mesurable d'un personnage, englobant caractéristiques, traits, passions, compétences, Gloire et protections (section « Attributs »).
+  - **Trait**: paire d'émotions et de penchants moraux opposés (vertu contre vice) qui oriente ou dicte les actes du personnage (sections « Traits et passions », « Définition des traits »).
+  - **Passion**: croyance profonde répartie en quatre cours (Fidelitas, Fervor, Adoratio et Civilitas) qui inspire des exploits ou déclenche des crises (sections « Votre personnage », « Les passions »).
+  - **Croix d’expérience**: marque cochée à côté d'un Attribut sur la feuille de personnage pour signaler un acquis à tester durant l'hiver (sections « Cocher », « Croix d’expérience »).
+  - **Phase d’hiver**: période de répit annuel entre deux aventures où les chevaliers vieillissent, s'entraînent et font le bilan de leur lignée (sections « Chapitre 14: La Phase d’hiver », « Quel genre de chevalier serez-vous? »).
+  - **Gloire**: renommée tirée des hauts faits et du rang, essence du jeu et héritage transmis aux descendants (sections « La Gloire est primordiale », « Chapitre 6: Aspirations »).
+  - **Honneur**: mesure publique de l'intégrité, de la conduite et de la fidélité d'un noble aux valeurs féodales (sections « Chapitre 6: Aspirations », « Honneur public et privé »).
+  - **Faveur**: dette personnelle de réciprocité entre nobles pour un service extraordinaire, réclamée poliment comme un « cadeau » (sections « Faveurs et étiquette », « Lever des fonds en urgence »).
+  - **Affliction**: état débilitant (Malheur, Mélancolie ou Folie) qui frappe un personnage après un test de passion raté ou une crise (sections « Traits et passions », « Afflictions »).
+  - **Obsession**: émotion déraisonnable qui prend le pas sur la raison et nuit au personnage (sections « Traits et passions », « Définition des traits »).
+  - **Hors-jeu**: situation où un personnage blessé, fou, prisonnier ou perdu en féerie est temporairement écarté du groupe (section « Hors-jeu »).
+  - **Écuyer**: principal personnage de soutien d'un chevalier, chargé d'entretenir son équipement et de servir à ses côtés avant l'adoubement (sections « Soutiens », « Devenir chevalier »).
+  - **Chevalier de maisonnée**: chevalier entretenu sous le toit d'un seigneur pour le servir et accomplir ses missions de confiance (sections « Votre personnage », « Informations personnelles »).
+  - **Signes distinctifs**: marques physiques remarquables, positives ou négatives, utilisées pour décrire ou interpeller un personnage (section « Signes distinctifs »).
+  - **Terres gastes**: fléau environnemental qui ronge la Bretagne et s'oppose au renouveau arthurien (sections « La chronologie de Pendragon », « Apporter la lumière »).
+  - **Table Ronde**: ordre de chevalerie consacré par le roi Arthur lors de son mariage, horizon ultime de prestige et de fraternité (sections « La Table Ronde est un but », « Les chevaliers de la Table Ronde »).
+- **Termes génériques remplacés**: le jeu remplace « MJ » par **maître de jeu** (section « Maître de jeu, joueurs, et personnages »), « PNJ » par **personnages du maître de jeu** et **personnages de soutien** (sections « Passions des personnages du maître de jeu », « Personnages de soutien »), « Intelligence » et « Sagesse » par les **compétences**, **traits** et **passions** (section « Où est le score d’intelligence? »), « Charisme » par l’**Attrait** et les **signes distinctifs** (sections « Caractéristiques », « Signes distinctifs »), « Alignement » par les **traits** et **passions** (sections « Pourquoi traits & passions? », « Paires de traits »), et « points d’expérience » par les **croix d’expérience** et la **Gloire** (sections « Croix d’expérience », « Étape 9: Décompte de Gloire »).
+
+## Registre
+Le livre adopte un ton à la fois solennel et complice, direct et pédagogique: il s'adresse aux joueurs et au maître de jeu dans une langue moderne claire, ponctuée d'exergues littéraires archaïsants tirés de Malory, de Chrétien de Troyes, du *Mabinogion*, de *Perceforest* ou de Ramon Llull (sections « Chapitre 4: Traits et passions », « Chapitre 5: Compétences », « Chapitre 6: Aspirations »). Il montre sans fard la brutalité féodale, la fragilité des corps, les larmes des guerriers, la folie et les préjugés médiévaux, tout en revendiquant une ouverture contemporaine envers les femmes chevaliers et les croyances païennes, sans transformer le royaume en démocratie moderne (sections « Un jeu moderne dans un cadre ancien », « Pourquoi traits & passions? »). Il tait en revanche les règles détaillées de bataille, de festins et de génération complète de lignée, renvoyées à d'autres ouvrages de la gamme (sections « Soutiens », « Le test de Gloire »).
+
+Formulations caractéristiques du texte:
+- « L’histoire est une tragédie. Tous les personnages finissent par mourir. Les plus insensés périssent rapidement. » (section « L’histoire est une tragédie »)
+- « Les personnages ne sont pas « immunisés par le scénario ». » (section « Les personnages ne sont pas « immunisés par le scénario » »)
+- « Pendragon se joue comme une pièce dans le théâtre de l’imagination. » (section « Créer votre personnage-joueur »)
+- « À chacun son Pendragon. » (section « Signes distinctifs »)
+
+## Ce que le jeu veut faire ressentir
+Le jeu vise à faire éprouver le suspense tragique et la fragilité émotionnelle d'une existence chevaleresque où le triomphe, la blessure, la folie et la mort soudaine se côtoient sans filet (sections « Lancers visibles et lancers cachés », « Pourquoi traits & passions? »). Il y parvient en imposant des lancers de dés visibles sans immunité scénaristique, des jets d'investigation secrets qui entretiennent le doute, et des traits et passions qui tiraillent les chevaliers entre leurs devoirs et leurs désirs (sections « La personnalité compte », « Lancers visibles et lancers cachés », « Obtenir une nouvelle passion »). Par-dessus tout, il cherche à susciter la fierté poignante de lutter pour un idéal lumineux dans un monde impitoyable afin de laisser une légende vivante à sa descendance (sections « L’histoire est une tragédie », « Apporter la lumière », « Les chevaliers »).
+
+## Interdits
+- Ne jamais protéger les personnages par le scénario ni dissimuler ou truquer les jets de dés, hormis les tests d'investigation qui maintiennent le doute sur la fiabilité d'un renseignement (sections « Les personnages ne sont pas « immunisés par le scénario » », « Lancers visibles et lancers cachés »).
+- Ne jamais transformer chaque échec critique en catastrophe majeure pour tourmenter les joueurs, au risque de gâcher la partie (section « Résolution sans opposition »).
+- Ne jamais mener deux trames narratives en parallèle lorsqu'un personnage est Hors-jeu, ni traiter cette mise à l'écart comme un échec ou une punition (section « Hors-jeu »).
+- Ne jamais rendre les combats routiniers ou triviaux, ni garantir le succès d'un acte héroïque ou laisser des alliés fuir sans tension lors d'un sacrifice (sections « La lutte au centre de tout », « États de santé », « Se Sacrifier »).
+- Ne jamais laisser un joueur démuni par manque de connaissances historiques: le maître de jeu doit lui expliquer ce que son personnage sait naturellement de son époque et de sa culture (section « Où est le score d’intelligence? »).
+
+## Non couvert
+Le *Livre du Joueur* renvoie au *Livre du Maître* (non sélectionné dans ce carnet) pour les conseils de maîtrise dédiés et le détail des batailles et des festins, et ne comporte ni glossaire formel exhaustif ni charte explicite de sécurité émotionnelle à la table (sections « Chant », « Le test de Gloire »).

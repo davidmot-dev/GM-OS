@@ -1,0 +1,42 @@
+/* Pendragon — parchemin, encre et enluminures. Contrat GM-OS v1.7. */
+:root[data-theme="pendragon"] {
+  color-scheme: light;
+  --rpg-bg: #e8dcc5;
+  --rpg-surface: #f7efdc;
+  --rpg-surface-2: #e0d0b1;
+  --rpg-text: #30271d;
+  --rpg-muted: #655540;
+  --rpg-accent: #2e547b;
+  --rpg-accent-contrast: #fff8e9;
+  --rpg-border: #927747;
+  --rpg-border-soft: rgba(99, 76, 43, 0.30);
+  --rpg-success: #3d603c;
+  --rpg-danger: #9b2b32;
+  --rpg-warning: #815600;
+  --rpg-info: #6f3a79;
+  --rpg-font-display: Georgia, "Times New Roman", serif;
+  --rpg-font-body: Georgia, "Times New Roman", serif;
+  --rpg-font-mono: "Courier New", monospace;
+  --rpg-title-tracking: 0.025em;
+  --rpg-kicker-tracking: 0.06em;
+  --rpg-title-transform: small-caps;
+  --rpg-radius-sm: 1px;
+  --rpg-radius-md: 2px;
+  --rpg-radius-lg: 2px;
+  --rpg-border-width: 1px;
+  --rpg-border-style: solid;
+  --rpg-elevation-1: 0 1px 2px rgba(48, 39, 29, 0.12);
+  --rpg-elevation-2: 0 5px 16px rgba(48, 39, 29, 0.18);
+  --rpg-elevation-3: 0 10px 28px rgba(48, 39, 29, 0.23);
+  --rpg-glow: none;
+  --rpg-glow-strength: 0;
+  --rpg-glass-bg: rgba(247, 239, 220, 0.95);
+  --rpg-glass-border: rgba(99, 76, 43, 0.4);
+  --rpg-glass-blur: 0px;
+  --rpg-frame-bg: #2a2e3b;
+  --rpg-frame-text: #f0e2c6;
+  --rpg-frame-accent: #e2bb72;
+  --rpg-texture-bg: url('matieres/parchemin.svg');
+  --rpg-texture-panel: url('matieres/parchemin.svg');
+  --rpg-texture-opacity: 0.045;
+}

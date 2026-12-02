@@ -1,0 +1,214 @@
+# Index — Pendragon — Livre du joueur
+
+- Adoubement — 56
+- Aggravation — 192
+- Arbalète — 167, 208
+- Arc de guerre — 167
+- Arc long — 167
+- Arc simple — 166, 208
+- Armes — Voir Arbalète; Arc long; Arc simple; Armes de jet; Armes improvisées; Armes lâchées ou cassées; Bâton; Dague; Épée; Francisque; Gourdin; Grande hache; Grande masse; Hache d’armes; Javelot; Lance; Lance de joute; Masse; Maillet; Scramasaxe
+- Armes de jet — 151‑153
+- Armes de jet, modificateurs de — 151‑152
+- Armes de jet, portée — 152
+- Armes improvisées — 164
+- Armes lâchées ou cassées — 134
+- Armure — 134,172, 208. Voir aussi Auqueton; Bouclier rond; Bouclier simple; Cotte de plate; Gambison; Haubert; Haubert avancé; Haubergeon; Heaumes; Heaume à nasal; Heaume à nasal avancé; Heaume fermé; Heaume ouvert; Rondache; Scutum; Targe
+- Armure pour chevaux — 187
+- Arrondir — 26
+- Articles de luxe — 209
+- Asphyxie — 193
+- Attrait (ATT) — 33, 46
+- Auqueton — 173,208
+- Avarice, effets de la — 72
+- Bâton — 163, 208
+- Biens & services — 208
+- Blessures — 190
+- Blessures et santé — Voir Aggravation; Asphyxie; Blessures Majeures; Blessures Mortelles; Chute d’objets; Décrépitude; Dégâts de Chute; Détérioration; Feu et chaleur; Froid; Inconscience; Infirmité; Maladie; Mort imminente; Poison; Sénescence
+- Blessures Majeures — 190‑191
+- Blessures Mortelles — 191‑192
+- Bonus de critique — 31
+- Bouclier — 176‑177
+- Bouclier normand — 177, 208
+- Bouclier rond — 177, 208
+- Bouclier simple — 177, 208
+- Butin — 203
+- Caractéristiques — Voir Attrait (ATT); Constitution (CON); Caractéristiques dérivées; Dextérité (DEX); Mouvement; Équivalent de TAI; Force (FOR); Taille (TAI); Utiliser des caractéristiques
+- Caractéristiques dérivées — 48
+- Caractéristiques, utiliser les — 33
+- Chance du débutant — 58
+- Chant, modificateurs de — 98
+- Charge, distance de — 135
+- Charge, possibilités de — 140
+- Chasse, modificateurs de — 99
+- Cheval, pansage du — 187
+- Cheval, personnalité du — 187
+- Chevalerie, code de la — 90
+- Chevalier, entretien du — 228
+- Chevalier Courtois — 126
+- Chevalier Religieux — 127
+- Chevalier Romantique — 127
+- Chevaliers de la Table Ronde — 128‑129
+- Chevaliers féminins — 44
+- Chevaux — Voir Chevaux entraînés au combat; Contrôler un cheval au combat; Chute contrôlée; Chevaux non entraînés; Étalons et montures; Dressage des chevaux
+- Chevaux, couleurs — 185
+- Chevaux entraînés au combat — 180
+- Chevaux, foire aux — 208
+- Chevaux non entraînés au combat — 181
+- Chevaux, survie des — 232
+- Chute contrôlée — 150
+- Chute, déterminer la — 134
+- Chute d’objets — 194
+- Cibles montés — 152
+- Classe ecclésiastique — 112
+- Classe noble — 101
+- Classe populaire — 109
+- Combat — Voir Armes longues; Cibles montés; Combat monté; Combattre en étant Affaibli; Distance de mêlée; Portée d’ armes de jet; Réarmer; Réduire la distance; Résolution des actions de combat; Rixe Saisie; Tir rapide
+- Combat, action de — 137
+- Combat, modificateurs de — 147‑148
+- Combat monté — 140‑141, 148‑151. Voir aussi Distance de Charge; Possibilités de Charge
+- Combattre en étant Affaibli — 197
+- Compétence de meneur, utiliser — 96
+- Conflit intérieur — 77
+- Constitution (CON) — 46
+- Contrôler un cheval au combat — 181
+- Cotte de plate — 173, 208
+- Courtoisie, modificateurs de — 100
+- Dague — 164, 167, 208
+- Danse de cour — 100
+- Décrépitude — 230
+- Défendre son Honneur
+- Défaite — 29
+- Dégâts de Chute — 194
+- Dégâts, modificateurs de — 30
+- Denarii — 201
+- Déplacement terrestre — 35
+- Dés — 25‑26
+- Dés, modificateurs aux — 30
+- Détérioration — 194
+- Dextérité (DEX) — 45
+- Distance de Charge — 135
+- Distance de mêlée — 135‑136
+- Distance, réduire la — 152
+- Dressage des chevaux — 184
+- Échec mutuel — 29
+- Écuyers — 211
+- Égalité — 29
+- Éloquence, modificateurs de — 102
+- Engouement — 108
+- Épée — 168, 208
+- Étalons comme montures — 180
+- Équipement de chevalier — 208
+- Équipement de départ de chevalier — 58
+- Événements personnels — 221
+- Faveurs — 205‑206
+- Feu et chaleur — 194
+- Folie — 79
+- Force (FOR) — 45‑46
+- Formation et entraînement — 232
+- Francisque — 163, 167, 208
+- Froid — 195
+- Gambison — 173, 208
+- Génération de compétences — 51‑53
+- Génération des passions — 50‑51
+- Génération des traits — 49‑50
+- Gloire des parents — 40
+- Gloire, estimation des récompenses de — 124, 131
+- Gloire, test de — 34
+- Gourdin — 163,208
+- Grande hache — 164, 208
+- Grande masse — 164, 208
+- Hache d’armes — 163, 208
+- Haubergeon — 173, 208
+- Haubert — 173, 208
+- Haubert avancé — 173, 208
+- Heaumes — 173‑175
+- Heaume à nasal — 175, 208
+- Heaume à nasal avancé — 175, 208
+- Heaume fermé — 175
+- Heaume ouvert — 176, 208
+- Historique familial rapide — 40
+- Honneur, gagner — 117
+- Honneur, perdre — 119‑121
+- Identification, modificateurs de — 104
+- Inconscience — 196‑197
+- Infirmité — 230
+- Instruments de musique — 105‑106
+- Intrigue, modificateurs à — 106‑107
+- Jalousie, effets de — 73
+- Javelot — 163, 167, 208
+- Jeu — 107‑108
+- Justice, rendre la basse — 103
+- Lance — 163, 167, 208
+- Lance de cavalerie — 161, 208
+- Lance de joute — 161, 208
+- Lancers visibles et cachés — 26
+- Librum — 201
+- Maillet — 164, 208
+- Maladie — 195
+- Malheur — 80
+- Marche forcée — 37
+- Masse — 163, 208
+- Massue — 164, 208
+- Mélancolie — 81
+- Modificateurs — Voir Modificateurs de Chant; Courtoisie; Éloquence; Identification; Intrigue; Vigilance. Voir aussi Bonus du critique; Dégâts; Dés; Modificateurs réfléchis; Passions; Traits
+- Modificateurs réfléchis — 32
+- Mort imminente — 197
+- Mouvement — 34
+- Naissances — 234‑235
+- Niveau de vie — 227‑228
+- Noms — 44‑45
+- Obsessions — 71. Voir aussi Avarice; Jalousie; Peur
+- Obtenir une nouvelle passion — 74
+- Opposition fixe — 29
+- Passion — Voir Augmenter et diminuer les passions; Conflit intérieur; Folie; Génération de passions; Mélancolie; Obtenir une nouvelle passion; Passions dirigées; Passions des personnages du maître de jeu
+- Passion, crise de — 77
+- Passions, cours de — 75
+- Passions des personnages du maître de jeu — 78
+- Passions, augmenter et diminuer — 78
+- Passions dirigées — 76
+- Passion lors des batailles — 78
+- Personnages aléatoires — 43
+- Personnages construits — 42
+- Personnages pré‑tirés — 42, 248
+- Peur, effet de la — 73
+- Poison — 196
+- Prestige, récompenses de — 233
+- Prix, liste des — 208
+- Rançon
+- Réarmer, se — 135
+- Résolution avec opposition — 28
+- Résolution avec opposition entre alliés — 29
+- Résolution des actions de combat — 132
+- Résolution sans opposition — 27
+- Rixe — 144
+- Rondache — 177, 208
+- Saisie — 146‑147
+- Salisbury — 43
+- Scramasaxe — 164, 208
+- Scutum — 177, 208
+- Sénescence — 229
+- Sexe — 44. Voir aussi Chevaliers Féminins
+- Signes distinctifs — 47‑48
+- Succès partiels — 29
+- Suffocation — 196
+- Taille (TAI) — 45
+- Taille, équivalents de TAI — 46
+- Targe — 177, 208
+- Tests d’épreuve — 64
+- Tests d’expériences — 227
+- Tests de décision — 64
+- Tests de discours — 96
+- Tests d’indices de jeu — 64‑65
+- Tests de passion — 76
+- Tests de renseignements — 95
+- Tests de trait opposés — 64
+- Tir rapide — 151
+- Traits — Voir Traits dirigés; Générations des traits; Obsessions
+- Traits dirigés — 71
+- Traits face aux passions — 65
+- Valeurs négatives — 30
+- Vertus religieuses — 49, 71
+- Victoire — 29
+- Vigilance, modificateurs de — 112
+- Voeux — 118‑119
+- Vulnérabilité aux armes — 172
