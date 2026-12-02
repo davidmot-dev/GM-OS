@@ -141,3 +141,46 @@ describe('les actions de combat', () => {
             .toMatchObject({ base: 9, net: 9 });
     });
 });
+
+/** La rixe avancée (02/12/2026, « passe à la rixe avancée ») : p. 144-147. */
+describe('la rixe avancée', () => {
+    const avec = (p: ActionDePendragon, a: ActionDePendragon) => ({ personnage: p, adversaire: a });
+
+    it('p. 145 : à mains nues, le coup est de rixe, +2D6 sur un critique ; son échec critique fait trébucher, sans épée lâchée', () => {
+        expect(resoudreLeTour(t('succes', 12), t('succes', 8), undefined, avec('mainsNues', 'attaquer')).coups[0]).toMatchObject({ rixe: 'mainsNues', desEnPlus: 0 });
+        expect(resoudreLeTour(t('critique', 14), t('succes', 8), undefined, avec('mainsNues', 'attaquer')).coups[0]).toMatchObject({ rixe: 'mainsNues', desEnPlus: 2 });
+        const rate = resoudreLeTour(t('echec-critique', 20), t('succes', 8), undefined, avec('mainsNues', 'attaquer'));
+        expect(rate.armesPerdues).toEqual([]);
+        expect(rate.suites.join(' ')).toMatch(/trébuche : −5/);
+    });
+
+    it('p. 145-146 : percuter frappe en rixe, +4D6 sur un critique, à pied seulement', () => {
+        const r = resoudreLeTour(t('critique', 14), t('succes', 8), undefined, avec('percuter', 'attaquer'));
+        expect(r.coups[0]).toMatchObject({ rixe: 'percuter', desEnPlus: 4 });
+        expect(r.suites.join(' ')).toMatch(/à pied/);
+    });
+
+    it('p. 146 : saisir gagné — aucun coup, une saisie à jouer ; perdu, l’adversaire frappe', () => {
+        const gagne = resoudreLeTour(t('critique', 13), t('succes', 8), { personnage: 'Dame Tamura', adversaire: 'le brigand' }, avec('saisir', 'attaquer'));
+        expect(gagne.coups).toEqual([]);
+        expect(gagne.saisies).toEqual([{ genre: 'saisir', auteur: 'personnage', cible: 'adversaire', critique: true }]);
+        expect(gagne.suites.join(' ')).toMatch(/Dame Tamura saisit le brigand/);
+        const perdu = resoudreLeTour(t('succes', 6), t('succes', 9), undefined, avec('saisir', 'attaquer'));
+        expect(perdu.saisies).toEqual([]);
+        expect(perdu.coups).toMatchObject([{ frappeur: 'adversaire', cible: 'personnage' }]);
+    });
+
+    it('une saisie à égalité ne prend pas : la table 7.1 fait frapper l’attaquant', () => {
+        const r = resoudreLeTour(t('succes', 9), t('succes', 9), undefined, avec('saisir', 'attaquer'));
+        expect(r.saisies).toEqual([]);
+        expect(r.coups).toMatchObject([{ frappeur: 'adversaire', cible: 'personnage' }]);
+    });
+
+    it('p. 147 : se libérer gagné — une saisie « liberer » ; perdu — celui qui tient enchaîne, sans doublon s’il saisit', () => {
+        expect(resoudreLeTour(t('succes', 6), t('echec', 15), undefined, avec('liberer', 'attaquer')).saisies)
+            .toEqual([{ genre: 'liberer', auteur: 'personnage', cible: 'adversaire', critique: false }]);
+        const perdu = resoudreLeTour(t('echec', 15), t('succes', 12), undefined, avec('liberer', 'defendre'));
+        expect(perdu.saisies).toEqual([{ genre: 'saisir', auteur: 'adversaire', cible: 'personnage', critique: false }]);
+        expect(resoudreLeTour(t('echec', 15), t('succes', 12), undefined, avec('liberer', 'saisir')).saisies).toHaveLength(1);
+    });
+});

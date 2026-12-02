@@ -202,6 +202,8 @@ export interface ChoixDePendragon {
     /** Les actions de combat déclarées, contre un adversaire (p. 137-143). */
     action?: ActionDePendragon;
     actionAdverse?: ActionDePendragon;
+    /** Percuter de loin ou au bouclier, saisir à une main (p. 145-146). */
+    rixe?: OptionsDeRixe;
     /** Le trait dirigé ou l'Obsession dont la cible est en jeu : le rang de sa ligne sur la fiche (p. 71). */
     faceA?: number;
     /** Le conflit intérieur : l'autre Attribut du personnage, et son nom pour le journal (p. 77). */
@@ -221,7 +223,9 @@ export const CHOIX_DE_PENDRAGON: ChoixDePendragon = { opposition: 'aucune', vale
  * **Les actions de combat** — 02/12/2026, à la demande de David (« passe aux actions de combat »).
  * Livre du joueur, p. 137-143. Chaque combattant en déclare une au début du tour.
  */
-export type ActionDePendragon = 'attaquer' | 'outrance' | 'defendre' | 'esquiver' | 'desengager' | 'desarmer' | 'retenir' | 'charge';
+export type ActionDePendragon = 'attaquer' | 'outrance' | 'defendre' | 'esquiver' | 'desengager' | 'desarmer' | 'retenir' | 'charge'
+    // La rixe avancée (02/12/2026, « passe à la rixe avancée » ; p. 144-147).
+    | 'mainsNues' | 'percuter' | 'saisir' | 'liberer';
 
 export const LIBELLES_DES_ACTIONS: Record<ActionDePendragon, string> = {
     attaquer: 'Attaquer',
@@ -232,10 +236,41 @@ export const LIBELLES_DES_ACTIONS: Record<ActionDePendragon, string> = {
     desarmer: 'Désarmer',
     retenir: 'Retenir ses coups',
     charge: 'Charge montée',
+    mainsNues: 'Attaquer à mains nues (Rixe)',
+    percuter: 'Percuter (Rixe)',
+    saisir: 'Saisir (Rixe)',
+    liberer: 'Se libérer (Rixe)',
 };
 
 /** Les actions qui se lancent contre le Mouvement, et non une compétence d'arme (p. 140, 143). */
 export const ACTIONS_AU_MOUVEMENT: readonly ActionDePendragon[] = ['esquiver', 'desengager'];
+
+/**
+ * **Les actions de rixe** (p. 144-147) : elles se lancent avec la compétence Rixe, même si le jet a été
+ * ouvert depuis une arme — comme Esquiver passe au Mouvement. La case cochée est celle de Rixe.
+ */
+export const ACTIONS_A_LA_RIXE: readonly ActionDePendragon[] = ['mainsNues', 'percuter', 'saisir', 'liberer'];
+
+/** Le champ de la compétence Rixe sur la fiche. */
+export const CHAMP_DE_RIXE = 'skills_brawling_value';
+
+/**
+ * Ce que le personnage règle pour sa propre action de rixe (p. 145-146) : la distance d'où il percute
+ * (−5 au combat rapproché, +5 de loin), le bouclier qui percute (+5), la saisie à une main (−5).
+ */
+export interface OptionsDeRixe {
+    distance?: 'rapproche' | 'normale' | 'longue';
+    bouclier?: boolean;
+    uneMain?: boolean;
+}
+
+/** Le modificateur des options de rixe pour l'action déclarée (p. 145-146). */
+export function modificateurDeRixe(action: ActionDePendragon, options: OptionsDeRixe | undefined): number {
+    if (!options) return 0;
+    if (action === 'percuter') return (options.distance === 'rapproche' ? -5 : options.distance === 'longue' ? 5 : 0) + (options.bouclier ? 5 : 0);
+    if (action === 'saisir') return options.uneMain ? -5 : 0;
+    return 0;
+}
 
 /**
  * **Les actions retenues** : une Attaque à outrance face à « Se défendre » s'annulent, et le combat se
@@ -249,12 +284,14 @@ export function actionsEffectives(personnage: ActionDePendragon = 'attaquer', ad
 
 /**
  * **Ce que les actions ajoutent aux valeurs** (p. 138, 143) : +10 à qui se défend ; +5 à qui affronte une
- * Attaque à outrance avec une compétence d'arme (pas en esquivant ni en se désengageant).
+ * Attaque à outrance avec une compétence d'arme (pas en esquivant ni en se désengageant). Se libérer :
+ * −10 à qui se libère, +10 à qui le tient (p. 147). `options` : celles de la rixe du personnage (p. 145-146).
  */
-export function modificateursDesActions(personnage: ActionDePendragon, adversaire: ActionDePendragon): { personnage: number; adversaire: number } {
+export function modificateursDesActions(personnage: ActionDePendragon, adversaire: ActionDePendragon, options?: OptionsDeRixe): { personnage: number; adversaire: number } {
     const de = (soi: ActionDePendragon, autre: ActionDePendragon) =>
-        (soi === 'defendre' ? 10 : 0) + (autre === 'outrance' && !ACTIONS_AU_MOUVEMENT.includes(soi) ? 5 : 0);
-    return { personnage: de(personnage, adversaire), adversaire: de(adversaire, personnage) };
+        (soi === 'defendre' ? 10 : 0) + (autre === 'outrance' && !ACTIONS_AU_MOUVEMENT.includes(soi) ? 5 : 0)
+        + (soi === 'liberer' ? -10 : 0) + (autre === 'liberer' ? 10 : 0);
+    return { personnage: de(personnage, adversaire) + modificateurDeRixe(personnage, options), adversaire: de(adversaire, personnage) };
 }
 
 /**
@@ -331,7 +368,7 @@ export function lancerPendragon(
     // Actions de combat (p. 137-143) : leurs modificateurs s'appliquent aux valeurs, avant la règle optionnelle.
     const actions = choix.opposition === 'adversaire' ? actionsEffectives(choix.action, choix.actionAdverse) : null;
     if (actions) {
-        const m = modificateursDesActions(actions.personnage, actions.adversaire);
+        const m = modificateursDesActions(actions.personnage, actions.adversaire, choix.rixe);
         propre += m.personnage;
         adverseValeur += m.adversaire;
     }

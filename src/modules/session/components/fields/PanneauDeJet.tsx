@@ -83,7 +83,7 @@ import {
 import { lireSymbaroum, sansCritiqueDeBase, type NatureDuTest } from '../../../dice/systemes/symbaroumRegles';
 import { PreparationBarbarians, SuitesBarbarians } from './BarbariansAuJet';
 import { PreparationPendragon } from './PendragonAuJet';
-import { ACTIONS_AU_MOUVEMENT, actionsEffectives, CHOIX_DE_PENDRAGON, LIBELLES_DES_ACTIONS, caseDExperience, issueDuSecondTest, lancerPendragon, traitOpposeATester, valeurDuTestDeGloire, type CaseDExperience, type ChoixDePendragon, type JetDePendragon } from '../../../dice/systemes/pendragon';
+import { ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, CHAMP_DE_RIXE, actionsEffectives, CHOIX_DE_PENDRAGON, LIBELLES_DES_ACTIONS, caseDExperience, issueDuSecondTest, lancerPendragon, traitOpposeATester, valeurDuTestDeGloire, type CaseDExperience, type ChoixDePendragon, type JetDePendragon } from '../../../dice/systemes/pendragon';
 import { CroixDePendragon, IssueDObsession, SecondTestDePendragon, type ObsessionAffichee, type SecondTestAffiche } from './CroixDePendragon';
 import { avariceParLeBonus, EFFETS_DES_OBSESSIONS, issueDeLaTable41, ligneLibre, modificateurDirige, naissancePossible, nouvelleValeurDObsession, traitsDiriges, type NaissancePossible } from '../../../dice/systemes/traitsDirigesDePendragon';
 import { NaissanceDObsession } from './ObsessionAuJet';
@@ -1177,7 +1177,18 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
       oppose le trait retenu à une passion du personnage, ou la passion à un trait (p. 65, 77) ; le trait
       opposé Célèbre se teste en premier (p. 63).
     */
-    const champPendragon = jet.composantes[0]?.champ;
+    /*
+      La rixe avancée (02/12/2026, « passe à la rixe avancée ») : Attaquer à mains nues, Percuter, Saisir et
+      Se libérer se lancent avec la Rixe, même ouvert depuis Épée (p. 144-147) ; la case cochée est la sienne.
+      Les modificateurs du meneur restent : on remplace la valeur de l'arme par celle de la Rixe.
+    */
+    const rixeLuePendragon = Number(valeurs[CHAMP_DE_RIXE]);
+    const rixePendragon = reglePendragon && String(valeurs[CHAMP_DE_RIXE] ?? '').trim() !== '' && Number.isFinite(rixeLuePendragon) ? Math.trunc(rixeLuePendragon) : null;
+    const aLaRixePendragon = !!reglePendragon && !gloirePendragon && ACTIONS_A_LA_RIXE.includes(actionPendragon) && rixePendragon !== null
+        && jet.composantes[0]?.champ !== CHAMP_DE_RIXE;
+    const valeurALaRixePendragon = aLaRixePendragon ? jet.seuil - (jet.composantes[0]?.valeur ?? 0) + rixePendragon! : 0;
+    const titreALaRixePendragon = aLaRixePendragon ? `${LIBELLES_DES_ACTIONS[actionPendragon]} (Rixe ${valeurALaRixePendragon})` : '';
+    const champPendragon = aLaRixePendragon ? CHAMP_DE_RIXE : jet.composantes[0]?.champ;
     const traitsPendragon = Object.keys(reglePendragon?.opposes ?? {});
     const estUnTraitPendragon = !!champPendragon && traitsPendragon.includes(champPendragon);
     const estUnePassionPendragon = !!champPendragon && !!reglePendragon?.passions?.includes(champPendragon);
@@ -1537,7 +1548,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
           ce que le joueur doit retrouver en relisant sa séance.
         */
         const poigneeDite = jet.desEchelonnes.map(d => `D${d.faces}`).join(' + ');
-        const enTete = (gloirePendragon ? `Test de Gloire (${valeurDeGloire})` : auMouvementPendragon ? titreAuMouvementPendragon : jet.composantes.length > 0
+        const enTete = (gloirePendragon ? `Test de Gloire (${valeurDeGloire})` : auMouvementPendragon ? titreAuMouvementPendragon
+            : aLaRixePendragon ? titreALaRixePendragon : jet.composantes.length > 0
             ? `Jet : ${jet.composantes.map(c => c.label).join(' + ')} (seuil ${jet.seuil})`
             : jet.desEchelonnes.length > 0
                 ? `Jet : ${poigneeDite}`
@@ -1795,8 +1807,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             ? lancerBarbarians(soldeBarbarians, modificateursBarbarians, () => DiceEngine.roll(6), regleBarbarians.cible ?? 9)
             // Pendragon : un d20 contre la valeur modifiée, critique s'il l'égale (p. 28-31).
             : reglePendragon
-            ? lancerPendragon(gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : jet.seuil + modDirigePendragon, () => DiceEngine.roll(20), {
-                caracteristique: !gloirePendragon && !auMouvementPendragon && caracteristiquePendragon, choix: choixPendragonDuJet,
+            ? lancerPendragon(gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon!
+                : (aLaRixePendragon ? valeurALaRixePendragon : jet.seuil) + modDirigePendragon, () => DiceEngine.roll(20), {
+                caracteristique: !gloirePendragon && !auMouvementPendragon && !aLaRixePendragon && caracteristiquePendragon, choix: choixPendragonDuJet,
                 sansCroix: gloirePendragon || auMouvementPendragon,
             })
             // Traveller : 2D (3D sous un Coup de pouce ou du sort) + MD contre le nombre cible (p. 59-61).
@@ -1909,7 +1922,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             const pd = (res as JetDePendragon).pendragon;
             const issue = pd?.issue;
             const opposee = pd?.opposition && pd.opposition.genre !== 'fixe' ? pd.opposition.issue : undefined;
-            const croix = issue && !gloirePendragon && !auMouvementPendragon ? caseDExperience(issue, jet.composantes[0]?.champ, reglePendragon, opposee) : null;
+            // Une action de rixe coche la case de Rixe, pas celle de l'arme du panneau (p. 144).
+            const croix = issue && !gloirePendragon && !auMouvementPendragon ? caseDExperience(issue, champPendragon, reglePendragon, opposee) : null;
             const dejaCochee = !!croix?.auto && valeurs[croix.auto.champ] === true;
             if (croix?.auto && !dejaCochee) ecrireSurLaFiche?.({ [croix.auto.champ]: true });
             setCroixPendragon(croix && (croix.auto || croix.proposee) ? { ...croix, dejaCochee } : null);
@@ -2198,6 +2212,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             ? `Test de Gloire (${valeurDeGloire})`
             : auMouvementPendragon
             ? titreAuMouvementPendragon
+            : aLaRixePendragon
+            ? titreALaRixePendragon
             : jet.composantes.length > 0
             ? jet.composantes.map(c => c.label).join(' + ')
             // Shadowrun : « Armes à distance + Agilité (11 dés, 7 de risque) », la compétence par son libellé.
@@ -3702,7 +3718,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     )}
                     {reglePendragon && (
                         <PreparationPendragon choix={choixPendragon} setChoix={setChoixPendragon} mouvement={mouvementPendragon}
-                            valeur={gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : jet.seuil + modDirigePendragon}
+                            valeur={gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : (aLaRixePendragon ? valeurALaRixePendragon : jet.seuil) + modDirigePendragon}
+                            rixe={rixePendragon}
                             diriges={dirigesPreparesPendragon}
                             {...(inspirationPendragon ? { inspiration: {
                                 texte: `${LIBELLES_D_INSPIRATION[inspirationPendragon.etat]} par ${inspirationPendragon.libelle}, +${inspirationPendragon.bonus}`,

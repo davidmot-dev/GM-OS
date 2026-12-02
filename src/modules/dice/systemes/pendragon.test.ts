@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
     jugerPendragon, opposerPendragon, contreUneValeurFixe, reduireLesBonusOpposes, lancerPendragon,
-    notationDeLaValeur, zonesDuTest, CHOIX_DE_PENDRAGON, caseDExperience, valeurDuTestDeGloire, traitOpposeATester, issueDuSecondTest, type RegleDePendragon,
+    notationDeLaValeur, zonesDuTest, CHOIX_DE_PENDRAGON, caseDExperience, modificateursDesActions, valeurDuTestDeGloire, traitOpposeATester, issueDuSecondTest, type RegleDePendragon,
 } from './pendragon';
 
 /**
@@ -251,5 +251,27 @@ describe('traits face aux passions', () => {
         const r = lancerPendragon(18, des(12, 15), { choix: { ...CHOIX_DE_PENDRAGON, opposition: 'interieur', valeurAdverse: 12, libelleInterieur: 'Miséricordieux' } });
         expect(r.pendragon.opposition).toMatchObject({ genre: 'interieur', issue: 'victoire', libelle: 'Miséricordieux' });
         expect(r.totalDisplay).toMatch(/contre Miséricordieux \(conflit intérieur : échec, 15 sur 12\)/);
+    });
+});
+
+/** La rixe avancée (02/12/2026, « passe à la rixe avancée ») : p. 145-147. */
+describe('les modificateurs de la rixe', () => {
+    it('p. 147 : se libérer, −10 à qui se libère, +10 à qui le tient', () => {
+        expect(modificateursDesActions('liberer', 'attaquer')).toEqual({ personnage: -10, adversaire: 10 });
+        expect(modificateursDesActions('saisir', 'liberer')).toEqual({ personnage: 10, adversaire: -10 });
+    });
+
+    it('p. 145-146 : percuter de loin +5, au corps à corps −5, au bouclier +5 ; saisir à une main −5', () => {
+        expect(modificateursDesActions('percuter', 'attaquer', { distance: 'longue', bouclier: true }).personnage).toBe(10);
+        expect(modificateursDesActions('percuter', 'attaquer', { distance: 'rapproche' }).personnage).toBe(-5);
+        expect(modificateursDesActions('saisir', 'attaquer', { uneMain: true }).personnage).toBe(-5);
+        // Les options d'une autre action ne comptent pas.
+        expect(modificateursDesActions('attaquer', 'attaquer', { distance: 'longue', uneMain: true }).personnage).toBe(0);
+    });
+
+    it('le jet les applique : Saisir à une main, Rixe 13 → 8', () => {
+        const r = lancerPendragon(13, des(5, 10), { choix: { ...CHOIX_DE_PENDRAGON, opposition: 'adversaire', valeurAdverse: 12, action: 'saisir', rixe: { uneMain: true } } });
+        expect(r.pendragon.valeur).toBe(8);
+        expect(r.totalDisplay).toMatch(/Saisir \(Rixe\) contre Attaquer/);
     });
 });

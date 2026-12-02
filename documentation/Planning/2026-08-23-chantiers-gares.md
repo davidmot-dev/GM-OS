@@ -15855,11 +15855,42 @@ David : « passe à modifier un trait par une passion », puis « fermé, vas-y 
 **Vérifié :** 8 essais neufs (Hommage d'Yvain, Haine (Saxons)) ; `tsc -b` et lint muets. **Reste :**
 essai de David ; Rixe avancée, chevaux ; captures. Non commité.
 
+**Suite du 02/12 :** essayé par David ; commité dans `84788155`. Le premier push a été refusé :
+`__inspirationPendragon` manquait à `CLES_RESERVEES_DE_LA_FICHE` (une session complète portant un
+chevalier inspiré aurait été refusée au chargement, comme le 15/11) ; corrigé dans `f0e295f9`, poussé.
+
+### 305 · Pendragon — la rixe : mains nues, Percuter, Saisir et la table 7.3, Se libérer — 02/12/2026
+
+David : « passe à la rixe avancée », puis « fermé, vas-y » après le plan et trois choix annoncés (prise
+non mémorisée, saisie à égalité sans effet, rappels sans calcul). Livre du joueur p. 144-147, table 7.3
+**lue en image** (PDF 150), chute p. 194. **Aucun changement de pilote.**
+
+- `systemes/pendragon.ts` : quatre actions (`mainsNues`, `percuter`, `saisir`, `liberer`),
+  `ACTIONS_A_LA_RIXE`, `CHAMP_DE_RIXE`, `OptionsDeRixe` et `modificateurDeRixe` (Percuter −5 au corps à
+  corps, +5 de loin, +5 au bouclier ; Saisir à une main −5) ; Se libérer −10/+10 dans
+  `modificateursDesActions`.
+- `PanneauDeJet.tsx` : une action de rixe se lance avec la Rixe de la fiche, même ouverte depuis une arme
+  (la valeur de l'arme remplacée, les modificateurs gardés) ; `champPendragon` devient la Rixe, la case
+  cochée aussi. « Préparer » (`PendragonAuJet.tsx`) : les options et leurs rappels.
+- `tourDePendragon.ts` : coups `rixe` (mains nues +2D6 sur un critique, trébuche sur un échec critique
+  sans épée lâchée ; percuter +4D6), `saisies` (Saisir gagné ; Se libérer gagné, ou perdu — qui tient
+  enchaîne, sans doublon s'il saisissait).
+- `rixeDePendragon.ts` : `TABLE_7_3`, `valeurVisee`, `jugerLaSaisie`, `desDeChute`, `calculerLaPercussion`.
+  Carte `SaisieDePendragon.tsx` ; la carte du coup propose « Mains nues » et « Gifle (moitié) », et le
+  calcul de Percuter (chute sur les dés lancés, blessure = Rixe − armure).
+
+**Vérifié :** 30 essais neufs (Dame Tamura, 28 contre FOR 13 ; Hunwulf percute Clarion) ; `tsc -b` et
+lint muets. **Reste :** essai de David ; Piétiner, Planter sa lance, Harponner, distance, chevaux ;
+captures. Non commité.
+
+**Suite du 02/12 :** David : « c'est testé, commit tout » : 🟢, commité.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 240 | **Pendragon — l'Inspiration** | § 304 ; 🟢 essayé par David le 02/12 | — | Reste : Rixe avancée, chevaux, captures |
+| 241 | **Pendragon — la rixe** | § 305 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | Reste : Piétiner, Planter sa lance, Harponner, distance, chevaux, captures |
+| 240 | **Pendragon — l'Inspiration** | § 304 ; 🟢 essayé par David le 02/12 | — | — |
 | 239 | **Pendragon — naissance d'une Obsession** | § 303 ; 🟢 essayé par David le 02/12 | — | — |
 | 238 | **Pendragon — traits dirigés et Obsessions** | § 302 ; 🟢 essayé par David le 02/12 | — | — |
 | 237 | **Pendragon — actions de combat** | § 301 ; 🟠 livré le 02/12 : outrance, défense, esquive, désengagement, désarmement, coups retenus, charge ; pilote inchangé | « Attaquer » un adversaire avec « Se défendre », puis « Esquiver », puis à outrance | Essai de David |

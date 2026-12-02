@@ -34,11 +34,30 @@ export interface CoupDuTour {
     retenu?: boolean;
     /** Le frappeur charge : l'arme +1D6, ou les dégâts de charge du cheval à la lance couchée (p. 140). */
     charge?: boolean;
+    /**
+     * Un coup de rixe (p. 145-146) : à mains nues, les dégâts de Rixe (+2D6 sur un critique) ; en
+     * percutant, les dégâts normaux jugent la chute, la blessure ne vaut que les dégâts de Rixe.
+     */
+    rixe?: 'mainsNues' | 'percuter';
+}
+
+/**
+ * **Une saisie à jouer** (p. 146-147) : Saisir l'a emporté — choisir l'action de la table 7.3 —, ou Se
+ * libérer l'a emporté — dépasser la FOR de qui tient —, ou Se libérer a perdu — qui tient peut enchaîner
+ * une action de Saisie. `critique` : +2D6 aux dés de la saisie.
+ */
+export interface SaisieDuTour {
+    genre: 'saisir' | 'liberer';
+    auteur: Camp;
+    cible: Camp;
+    critique: boolean;
 }
 
 export interface TourDePendragon {
     issue: 'personnage' | 'adversaire' | 'egalite' | 'personne';
     coups: CoupDuTour[];
+    /** Les saisies à jouer (table 7.3, p. 146). */
+    saisies: SaisieDuTour[];
     /** Les combattants qui lâchent leur épée ou brisent leur arme (échec critique, p. 134). */
     armesPerdues: Camp[];
     texte: string;
@@ -50,7 +69,9 @@ const reussi = (i: IssueDePendragon) => i === 'critique' || i === 'succes';
 const autre = (c: Camp): Camp => (c === 'personnage' ? 'adversaire' : 'personnage');
 
 /** Les actions qui portent des coups ; les autres n'infligent jamais de dégâts (p. 139-143). */
-const FRAPPENT: readonly ActionDePendragon[] = ['attaquer', 'outrance', 'retenir', 'charge'];
+const FRAPPENT: readonly ActionDePendragon[] = ['attaquer', 'outrance', 'retenir', 'charge', 'mainsNues', 'percuter'];
+/** Les actions de rixe : sans arme en main, leur échec critique ne fait pas lâcher d'épée (p. 145). */
+const SANS_ARME: readonly ActionDePendragon[] = ['desengager', 'mainsNues', 'percuter', 'saisir', 'liberer'];
 /** Les actions qui épargnent leur auteur tant qu'il ne perd pas (p. 141, 143). */
 const PROTEGENT: readonly ActionDePendragon[] = ['defendre', 'esquiver', 'desengager'];
 
@@ -71,7 +92,7 @@ export function resoudreLeTour(
 ): TourDePendragon {
     const issues: Record<Camp, IssueDePendragon> = { personnage: personnage.issue, adversaire: adversaire.issue };
     // Se désengager ou esquiver n'est pas un test d'arme : son échec critique ne la fait pas lâcher (p. 141, 143).
-    const armesPerdues = (['personnage', 'adversaire'] as const).filter(c => issues[c] === 'echec-critique' && actions[c] !== 'desengager');
+    const armesPerdues = (['personnage', 'adversaire'] as const).filter(c => issues[c] === 'echec-critique' && !SANS_ARME.includes(actions[c]));
     const perdues = armesPerdues.length
         ? ` ${armesPerdues.map(c => noms[c]).join(' et ')} ${armesPerdues.length > 1 ? 'lâchent leur épée ou brisent leur arme' : 'lâche son épée ou brise son arme'} (p. 134).`
         : '';
@@ -91,16 +112,20 @@ export function resoudreLeTour(
             // Sur une égalité, ni +4D6 (table 7.1) ni dés d'outrance (« Gagnant : », p. 138).
             const critique = o !== 'egalite' && issues[c.frappeur] === 'critique';
             const aOutrance = o !== 'egalite' && actions[c.frappeur] === 'outrance';
+            const a = actions[c.frappeur];
             return {
                 ...c, critique,
                 bouclierOuParade: !outrance && actions[c.cible] !== 'esquiver' && (o === 'egalite' || reussi(issues[c.cible])),
-                desEnPlus: critique ? (aOutrance ? 6 : 4) : (aOutrance ? 2 : 0),
-                ...(actions[c.frappeur] === 'retenir' ? { retenu: true } : {}),
-                ...(actions[c.frappeur] === 'charge' ? { charge: true } : {}),
+                // À mains nues, le critique ajoute +2D6 ; avec une dague, la carte le remonte à +4D6 (p. 145).
+                desEnPlus: critique ? (aOutrance ? 6 : a === 'mainsNues' ? 2 : 4) : (aOutrance ? 2 : 0),
+                ...(a === 'retenir' ? { retenu: true } : {}),
+                ...(a === 'charge' ? { charge: true } : {}),
+                ...(a === 'mainsNues' || a === 'percuter' ? { rixe: a } : {}),
             };
         });
 
     const suites: string[] = [];
+    const saisies: SaisieDuTour[] = [];
     for (const c of ['personnage', 'adversaire'] as const) {
         const a = actions[c], n = noms[c], lui = noms[autre(c)];
         if (a === 'defendre' && !perd(c)) suites.push(`${n} se défend : ni dégât subi ni infligé (p. 143).`);
@@ -129,6 +154,25 @@ export function resoudreLeTour(
         if (a === 'outrance') {
             suites.push(`${n} attaque à outrance : il coche Téméraire, et personne n'a droit au bouclier ni à la parade (p. 138).`);
         }
+        // La rixe avancée (02/12/2026, p. 144-147).
+        if (a === 'mainsNues' && issues[c] === 'echec-critique') {
+            suites.push(`${n} trébuche : −5 à toute action au tour suivant ; une arme de bois improvisée se casse, une dague ou un couteau tombe (p. 145).`);
+        }
+        if (a === 'percuter') suites.push(`${n} percute : seulement si les deux combattants sont à pied (p. 145).`);
+        if (a === 'saisir' && gagne(c)) {
+            saisies.push({ genre: 'saisir', auteur: c, cible: autre(c), critique: issues[c] === 'critique' });
+            suites.push(`${n} saisit ${lui} : choisir une action de Saisie sur la table 7.3 (p. 146).`);
+        }
+        if (a === 'liberer') {
+            if (gagne(c)) {
+                saisies.push({ genre: 'liberer', auteur: c, cible: autre(c), critique: issues[c] === 'critique' });
+                suites.push(`${n} l’emporte : ses dés de dégâts doivent dépasser la FOR de ${lui} pour se libérer (p. 147).`);
+            } else if (perd(c)) {
+                // Qui tient et a déclaré Saisir a déjà sa saisie : pas de doublon.
+                if (actions[autre(c)] !== 'saisir') saisies.push({ genre: 'saisir', auteur: autre(c), cible: c, critique: issues[autre(c)] === 'critique' });
+                suites.push(`${n} ne se libère pas : ${lui} peut tenter une action de Saisie normalement (p. 147).`);
+            } else suites.push(`${n} ne se libère pas (p. 147).`);
+        }
     }
 
     const dits = coups.map(c => `${noms[c.frappeur]} frappe ${noms[c.cible]} : ${c.desEnPlus ? `les dégâts +${c.desEnPlus}D6${c.critique ? ' (critique)' : ''}` : 'les dégâts'}, ${
@@ -146,7 +190,7 @@ export function resoudreLeTour(
         const tete = o === 'echec-mutuel' ? 'Les deux échouent' : o === 'egalite' ? 'Égalité' : `${noms[issue as Camp]} l’emporte`;
         texte = `${tete} : ${dits.length ? dits.join(' ; ') : 'personne n’est blessé'}.${perdues}`;
     }
-    return { issue, coups, armesPerdues, texte, suites };
+    return { issue, coups, saisies, armesPerdues, texte, suites };
 }
 
 /** Des dégâts de Pendragon : des d6 lancés, plus une part fixe (les dégâts de Rixe, p. 33, 162). */

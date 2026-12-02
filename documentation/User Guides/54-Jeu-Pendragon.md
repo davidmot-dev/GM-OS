@@ -5,8 +5,8 @@
 > construit par `outils/pendragon/finir_pendragon.py`, contrôlé par `outils/pendragon/verifier_pilote.mjs`).
 > La 2.0.0 (le jet, la fiche) et la 2.1.0 (le combat et la santé) ont été réimportées et essayées par
 > David le 02/12, comme la 2.2.0 (case d'expérience, test de Gloire) et les traits face aux passions.
-> Les traits dirigés, les Obsessions et leur naissance, l'Inspiration, essayés par David le 02/12, et
-> les actions de combat n'ont rien changé au pilote. Thème
+> Les traits dirigés, les Obsessions et leur naissance, l'Inspiration et la rixe, essayés par David le
+> 02/12, et les actions de combat n'ont rien changé au pilote. Thème
 > `pendragon`, fiche de personnage HTML, bannière et identité visuelle livrés le même jour par GM-OS
 > Studio. Retour à
 > [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -196,6 +196,39 @@ Une Attaque à outrance contre « Se défendre » : les deux s'annulent, le tour
 valeur adverse d'un adversaire qui esquive est son Mouvement. Une égalité ne donne ni les +4D6 ni les
 dés d'outrance.
 
+### La rixe
+
+Quatre actions de plus dans les mêmes menus (p. 144-147). Elles se lancent **avec la Rixe** de la
+fiche, même si le jet a été ouvert depuis Épée — comme Esquiver passe au Mouvement — et cochent la case
+de Rixe ; les modificateurs du meneur restent. La valeur adverse d'un adversaire en rixe est sa Rixe.
+
+| Action | Au jet | Au tour de combat |
+| :--- | :--- | :--- |
+| **Attaquer à mains nues** | — | les dégâts de Rixe (un nombre fixe) ; « Gifle » en divise par deux ; +2D6 sur un critique, +4D6 avec une dague ou une arme de rixe choisie ; échec critique : il trébuche, −5 au tour suivant, sans épée lâchée |
+| **Percuter** (à pied) | « Depuis » : combat rapproché −5, distance longue +5 ; « Au bouclier » +5 | les Dégâts du personnage (+4D6 sur un critique) jugent la chute — au-delà de la TAI, les deux tombent ; au-delà du double, la cible seule —, mais la blessure ne vaut que les dégâts de Rixe, armure retirée |
+| **Saisir** | « À une main » −5 | gagné, une carte **Saisie** : choisir l'action de la table 7.3 |
+| **Se libérer** | −10 à soi, +10 à qui tient | gagné, la carte lance contre la FOR de qui tient ; perdu, qui tient peut enchaîner une action de Saisie |
+
+**La carte Saisie** (table 7.3, p. 146) lit sur la fiche de la cible la valeur que les dés doivent
+**dépasser** — égale, il ne se passe rien — et lance les dés de dégâts du saisisseur (+2D6 sur un
+critique), qui ne blessent pas :
+
+| Action de Saisie | À dépasser | Prise maintenue |
+| :--- | :--- | :--- |
+| Désarmer | la compétence d'arme (son arme projetée au loin sur un critique) | oui |
+| Maintenir au sol | la FOR | oui |
+| Soulever | la TAI | oui |
+| Saisir l'arme | la compétence d'arme + ½ FOR | non |
+| Plaquer au sol | la DEX — 1D6 de chute pour un cavalier | oui |
+| Jeter à terre | rien, sans jet — il faut l'avoir soulevé ; 1D6 de chute, 2D6 s'il était monté | non |
+
+Au **double** de la valeur ou plus, « Appliquer N de Rixe, sans armure ». Les dégâts de chute se lancent
+et s'appliquent **sans armure** (p. 194). La carte rappelle ce que la prise maintenue permet (une autre
+action de Saisie sans test aux tours suivants) et le −10/+10 de la cible immobilisée ; **la prise n'est
+pas retenue d'un tour à l'autre** : la cible déclare « Se libérer » au tour suivant. Une saisie à
+égalité ne prend pas. Le test d'Équitation du cavalier qui en plaque un autre, les TAI « cinq fois »
+pour maintenir et « 1,5 fois » pour soulever depuis la selle restent des rappels.
+
 ## La fiche et la santé
 
 - **Fiche GM-OS** : quinze sections dans l'ordre de la fiche imprimée — chevalier, caractéristiques,
@@ -229,9 +262,8 @@ dés d'outrance.
 
 ## Ce qui n'est pas encore fait
 
-- La **Rixe avancée** (Saisir et la table 7.3, Percuter, Se libérer), **Piétiner**, **Planter sa
-  lance**, **Harponner**, les actions à distance (volée, zigzag), **Contrôler sa monture** et les
-  **chevaux** : au modificateur et à la main.
+- **Piétiner**, **Planter sa lance**, **Harponner**, les actions à distance (volée, zigzag),
+  **Contrôler sa monture** et les **chevaux** : au modificateur et à la main.
 - Une Obsession née d'un rejet public par l'être aimé, ou que le meneur décide : à inscrire à la main
   sur une ligne « Trait dirigé ». La crise de passion après un échec spectaculaire en étant Inspiré
   (p. 77) : un geste du meneur, au test de passion.

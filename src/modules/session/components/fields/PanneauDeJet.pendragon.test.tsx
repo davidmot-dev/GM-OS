@@ -21,7 +21,7 @@ const JET: DescripteurDeJet = {
     pendragon: {
         caracteristiques: [],
         experience: {
-            skills_sword_value: 'experience_skills_sword', traits_valorous: 'experience_traits_valorous', traits_cowardly: 'experience_traits_cowardly',
+            skills_sword_value: 'experience_skills_sword', skills_brawling_value: 'experience_skills_brawling', traits_valorous: 'experience_traits_valorous', traits_cowardly: 'experience_traits_cowardly',
             traits_modest: 'experience_traits_modest', traits_proud: 'experience_traits_proud',
             traits_merciful: 'experience_traits_merciful', traits_cruel: 'experience_traits_cruel', passions_fervor_1_value: 'experience_passions_fervor_1',
             identity_honour: 'experience_honour',
@@ -41,6 +41,8 @@ const FICHE = {
         { id: 'competences', label: 'Compétences', fields: [
             { id: 'skills_sword_value', label: 'Épée', type: 'number', defaultValue: 0 },
             { id: 'experience_skills_sword', label: 'Expérience — Épée', type: 'checkbox', defaultValue: false },
+            { id: 'skills_brawling_value', label: 'Rixe', type: 'number', defaultValue: 0 },
+            { id: 'experience_skills_brawling', label: 'Expérience — Rixe', type: 'checkbox', defaultValue: false },
         ] },
         { id: 'traits', label: 'Traits', fields: [
             { id: 'traits_valorous', label: 'Valeureux', type: 'number', defaultValue: 10 },
@@ -71,7 +73,7 @@ const FICHE = {
     ],
 } as unknown as SheetTemplate;
 const VALEURS = {
-    skills_sword_value: 15, traits_valorous: 15, traits_cowardly: 5, identity_glory: 3755,
+    skills_sword_value: 15, skills_brawling_value: 12, traits_valorous: 15, traits_cowardly: 5, identity_glory: 3755,
     traits_modest: 13, traits_proud: 7, combat_movement: 16, traits_merciful: 12, traits_cruel: 8, passions_fervor_1_name: 'Haine (Saxons)', passions_fervor_1_value: 18,
     traits_directed_0_name: 'Peur (dragon)', traits_directed_0_value: 9, identity_honour: 15,
 };
@@ -166,6 +168,39 @@ describe('Pendragon 2.2.0 au panneau', () => {
         lancer();
         expect((consigner.mock.calls[0][0] as { titre: string }).titre).toMatch(/Esquiver \(Mouvement 16\)/);
         expect(ecrire).not.toHaveBeenCalled();
+    });
+
+    // La rixe avancée (02/12/2026, « passe à la rixe avancée ») : p. 144-147.
+    it('p. 146 : Saisir, ouvert depuis Épée 15, se lance avec la Rixe 12 — un 12 est un critique, la case de Rixe se coche', () => {
+        const { ecrire } = monter('skills_sword_value');
+        fireEvent.change(screen.getByLabelText('Opposition'), { target: { value: 'adversaire' } });
+        fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'saisir' } });
+        expect(screen.getByText(/Saisir \(Rixe\) se lance avec la Rixe \(12\), et coche sa case/)).toBeTruthy();
+        faces(12, 5);
+        lancer();
+        expect((consigner.mock.calls[0][0] as { titre: string }).titre).toMatch(/Saisir \(Rixe\) \(Rixe 12\)/);
+        expect(ecrire).toHaveBeenCalledWith({ experience_skills_brawling: true });
+        expect(ecrire).not.toHaveBeenCalledWith({ experience_skills_sword: true });
+    });
+
+    it('p. 146 : Saisir à une main, −5 — la Rixe 12 vaut 7, dit avant de lancer', () => {
+        monter('skills_sword_value');
+        fireEvent.change(screen.getByLabelText('Opposition'), { target: { value: 'adversaire' } });
+        fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'saisir' } });
+        fireEvent.click(screen.getByLabelText('Saisir à une main'));
+        expect(screen.getByText(/Votre valeur : -5 \(Saisir \(Rixe\) -5\)/)).toBeTruthy();
+        faces(7, 15);
+        lancer();
+        // Un 7 sur 7 : le critique de la Rixe à une main.
+        expect(screen.getAllByText(/critique/i).length).toBeGreaterThan(0);
+    });
+
+    it('p. 147 : se libérer — −10 à soi, +10 à qui tient, dits avant de lancer', () => {
+        monter('skills_sword_value');
+        fireEvent.change(screen.getByLabelText('Opposition'), { target: { value: 'adversaire' } });
+        fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'liberer' } });
+        expect(screen.getByText(/Votre valeur : -10 \(se libérer −10\)/)).toBeTruthy();
+        expect(screen.getByText(/Valeur adverse : \+10 \(vous vous libérez : \+10\)/)).toBeTruthy();
     });
 
     it('p. 73 : Peur (dragon) +9 — face au dragon, Couard 5 vaut 14 et la Peur se rappelle ; un 14 est un critique', () => {

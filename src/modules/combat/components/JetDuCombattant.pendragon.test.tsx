@@ -36,7 +36,8 @@ const FICHE = {
     ],
 } as unknown as SheetTemplate;
 // Hunwulf le Rouge (p. 190) : FOR 18 ; Épée 17, Dégâts 6D6.
-const HUNWULF = { skills_sword_value: 17, skills_spear_value: 10, combat_weapon_damage: 6, attacks_0_weapon: 'Épée', attacks_0_value: 17, attacks_0_damage: 'Personnage' };
+const HUNWULF = { skills_sword_value: 17, skills_spear_value: 10, combat_weapon_damage: 6, attacks_0_weapon: 'Épée', attacks_0_value: 17, attacks_0_damage: 'Personnage',
+    skills_brawling_value: 12, combat_brawl_damage: 6 };
 const CLARION = { skills_sword_value: 15, combat_weapon_damage: 5, attacks_0_weapon: 'Épée', attacks_0_value: 15, armour_total: 10, armour_shield: 'Écu', attributes_size: 12 };
 
 let de: ReturnType<typeof vi.spyOn>;
@@ -114,6 +115,31 @@ describe('Pendragon dans Combat-OS (C2)', () => {
         // Clarion, Épée 15 + 5 = 20 : son 18 bat le 16 de Hunwulf ; c'est lui qui frappe, et l'outrance ôte le bouclier.
         expect(document.querySelector('[data-issue-du-tour]')!.textContent).toMatch(/Sire Clarion l’emporte/);
         expect(screen.queryByLabelText('Bouclier ou parade de la cible')).toBeNull();
+    });
+
+    // La rixe avancée (02/12/2026, « passe à la rixe avancée ») : p. 145-146.
+    it('p. 146 : Hunwulf percute (Rixe 12, critique) — 30 lancés renversent Clarion seul (TAI 12), mais 6 de Rixe contre 10 d’armure ne blessent pas', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'percuter' } });
+        suite(12, 19, ...Array(10).fill(3));
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        expect(document.querySelector('[data-coup-de-pendragon]')!.textContent).toMatch(/Hunwulf frappe Sire Clarion en le percutant — \+4D6 \(critique\)/);
+        fireEvent.click(screen.getByText(/Lancer 10D6/));
+        const calcul = document.querySelector('[data-calcul-pendragon]')!.textContent!;
+        expect(calcul).toMatch(/30 lancés : Au-delà du double de sa TAI : Sire Clarion seul est mis à terre/);
+        expect(calcul).toContain('Blessure : 6 de Rixe − 10 d’armure = 0');
+    });
+
+    it('p. 145 : Hunwulf gifle Clarion — la moitié de ses 6 de Rixe', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'mainsNues' } });
+        suite(10, 19);
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        fireEvent.change(screen.getByLabelText('Coup à mains nues'), { target: { value: 'gifle' } });
+        fireEvent.click(screen.getByText(/Lancer 0D6 \+ 6/));
+        expect(document.querySelector('[data-calcul-pendragon]')!.textContent).toContain('3 de base − 10 d’armure');
     });
 });
 

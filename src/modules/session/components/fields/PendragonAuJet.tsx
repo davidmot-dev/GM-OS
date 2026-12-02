@@ -1,5 +1,8 @@
 import React from 'react';
-import { actionsEffectives, LIBELLES_DES_ACTIONS, modificateursDesActions, zonesDuTest, type ActionDePendragon, type ChoixDePendragon } from '../../../dice/systemes/pendragon';
+import {
+    ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, actionsEffectives, LIBELLES_DES_ACTIONS, modificateurDeRixe, modificateursDesActions, zonesDuTest,
+    type ActionDePendragon, type ChoixDePendragon, type OptionsDeRixe,
+} from '../../../dice/systemes/pendragon';
 
 /**
  * **Le test de Pendragon** — 02/12/2026, à la demande de David (« finir le pilote »).
@@ -44,6 +47,8 @@ export const PreparationPendragon: React.FC<{
     traitCelebre?: string;
     /** Le Mouvement de la fiche, contre lequel se lancent Esquiver et Se désengager (p. 140, 143). */
     mouvement?: number | null;
+    /** La Rixe de la fiche, avec laquelle se lancent les actions de rixe (p. 144-147). */
+    rixe?: number | null;
     /** Les traits dirigés qui touchent le trait du test : leur ligne, ce qu'ils lui font, l'effet d'une Obsession. */
     diriges?: readonly { ligne: number; cible: string; effet: string; rappel?: string }[];
     /** Un rappel du livre sur l'Attribut retenu (Égoïste au-delà de 20 : l'Avarice, p. 72). */
@@ -53,7 +58,7 @@ export const PreparationPendragon: React.FC<{
         texte: string; liee?: string; effet?: number; peutLier: boolean; lier: boolean;
         setLier: (v: boolean) => void; finir?: () => void;
     };
-}> = ({ choix, setChoix, valeur, caracteristique, valeurDeGloire, interieurs = [], traitCelebre, mouvement, diriges = [], rappel, inspiration }) => (
+}> = ({ choix, setChoix, valeur, caracteristique, valeurDeGloire, interieurs = [], traitCelebre, mouvement, rixe, diriges = [], rappel, inspiration }) => (
     <div data-preparation-pendragon className="flex flex-col gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-3">
             {valeurDeGloire !== undefined && (
@@ -102,7 +107,7 @@ export const PreparationPendragon: React.FC<{
                 </label>
             )}
         </div>
-        {choix.opposition === 'adversaire' && <ActionsDePendragon choix={choix} setChoix={setChoix} mouvement={mouvement} />}
+        {choix.opposition === 'adversaire' && <ActionsDePendragon choix={choix} setChoix={setChoix} mouvement={mouvement} rixe={rixe} />}
         {inspiration && !choix.testDeGloire && (
             <div data-inspiration-en-cours className="flex flex-wrap items-center gap-2"
                 title="Le bonus va à une seule compétence ou un seul trait, au choix, tant que dure la situation ; sur un trait, l’opposé baisse d’autant (p. 76-78).">
@@ -144,16 +149,22 @@ export const PreparationPendragon: React.FC<{
     </div>
 );
 
-const ACTIONS: ActionDePendragon[] = ['attaquer', 'outrance', 'defendre', 'esquiver', 'desengager', 'desarmer', 'retenir', 'charge'];
+const ACTIONS: ActionDePendragon[] = ['attaquer', 'outrance', 'defendre', 'esquiver', 'desengager', 'desarmer', 'retenir', 'charge',
+    'mainsNues', 'percuter', 'saisir', 'liberer'];
 
-/** Les deux menus d'action et ce qu'ils changent (p. 137-143). */
+/** Les deux menus d'action et ce qu'ils changent (p. 137-147). */
 const ActionsDePendragon: React.FC<{
     choix: ChoixDePendragon;
     setChoix: (maj: (c: ChoixDePendragon) => ChoixDePendragon) => void;
     mouvement?: number | null;
-}> = ({ choix, setChoix, mouvement }) => {
+    rixe?: number | null;
+}> = ({ choix, setChoix, mouvement, rixe }) => {
     const effectives = actionsEffectives(choix.action, choix.actionAdverse);
-    const m = modificateursDesActions(effectives.personnage, effectives.adversaire);
+    // Les options de rixe ne comptent que pour l'action qui les porte (p. 145-146).
+    const m = modificateursDesActions(effectives.personnage, effectives.adversaire, choix.rixe);
+    const deRixe = modificateurDeRixe(effectives.personnage, choix.rixe);
+    const options = (maj: Partial<OptionsDeRixe>) => setChoix(c => ({ ...c, rixe: { ...c.rixe, ...maj } }));
+    const rixeDite = `${typeof rixe === 'number' ? ` (${rixe})` : ' (non saisie sur la fiche)'}`;
     const menu = (cote: 'action' | 'actionAdverse', libelle: string) => (
         <label className="flex items-center gap-1"><span className={etiquette}>{libelle}</span>
             <select aria-label={libelle} value={choix[cote] ?? 'attaquer'} className={champ}
@@ -164,8 +175,25 @@ const ActionsDePendragon: React.FC<{
     );
     const rappels = [
         effectives.annulees ? 'Attaque à outrance contre Se défendre : les deux s’annulent, le tour se résout normalement (p. 138).' : '',
-        m.personnage ? `Votre valeur : ${m.personnage > 0 ? '+' : ''}${m.personnage} (${effectives.personnage === 'defendre' ? 'se défendre +10' : ''}${effectives.personnage === 'defendre' && effectives.adversaire === 'outrance' ? ', ' : ''}${effectives.adversaire === 'outrance' ? 'contre l’outrance +5' : ''}).` : '',
-        m.adversaire ? `Valeur adverse : ${m.adversaire > 0 ? '+' : ''}${m.adversaire} (${effectives.adversaire === 'defendre' ? 'se défendre +10' : ''}${effectives.adversaire === 'defendre' && effectives.personnage === 'outrance' ? ', ' : ''}${effectives.personnage === 'outrance' ? 'contre l’outrance +5' : ''}).` : '',
+        m.personnage ? `Votre valeur : ${m.personnage > 0 ? '+' : ''}${m.personnage} (${[
+            effectives.personnage === 'defendre' ? 'se défendre +10' : '',
+            effectives.adversaire === 'outrance' && !ACTIONS_AU_MOUVEMENT.includes(effectives.personnage) ? 'contre l’outrance +5' : '',
+            effectives.personnage === 'liberer' ? 'se libérer −10' : '',
+            effectives.adversaire === 'liberer' ? 'il se libère : +10' : '',
+            deRixe ? `${LIBELLES_DES_ACTIONS[effectives.personnage]} ${deRixe > 0 ? '+' : ''}${deRixe}` : '',
+        ].filter(Boolean).join(', ')}).` : '',
+        m.adversaire ? `Valeur adverse : ${m.adversaire > 0 ? '+' : ''}${m.adversaire} (${[
+            effectives.adversaire === 'defendre' ? 'se défendre +10' : '',
+            effectives.personnage === 'outrance' && !ACTIONS_AU_MOUVEMENT.includes(effectives.adversaire) ? 'contre l’outrance +5' : '',
+            effectives.adversaire === 'liberer' ? 'se libérer −10' : '',
+            effectives.personnage === 'liberer' ? 'vous vous libérez : +10' : '',
+        ].filter(Boolean).join(', ')}).` : '',
+        ACTIONS_A_LA_RIXE.includes(effectives.personnage) ? `${LIBELLES_DES_ACTIONS[effectives.personnage]} se lance avec la Rixe${rixeDite}, et coche sa case (p. 144).` : '',
+        ACTIONS_A_LA_RIXE.includes(effectives.adversaire) ? 'Valeur adverse : sa Rixe (p. 144).' : '',
+        effectives.personnage === 'percuter' || effectives.adversaire === 'percuter' ? 'Percuter : à pied seulement ; de loin, attention à « Planter sa lance » (p. 145).' : '',
+        effectives.adversaire === 'percuter' ? 'S’il percute de loin (+5), au corps à corps (−5) ou au bouclier (+5) : à régler à la valeur adverse (p. 145).' : '',
+        effectives.adversaire === 'saisir' ? 'S’il saisit à une main : −5, à régler à la valeur adverse (p. 146).' : '',
+        effectives.personnage === 'saisir' || effectives.adversaire === 'saisir' ? 'Saisir : gagnant, une action de la table 7.3 se choisit dans le tour de combat (p. 146).' : '',
         effectives.personnage === 'esquiver' || effectives.personnage === 'desengager'
             ? `${LIBELLES_DES_ACTIONS[effectives.personnage]} se lance contre le Mouvement${typeof mouvement === 'number' ? ` (${mouvement})` : ' (non saisi sur la fiche)'}${effectives.personnage === 'esquiver' ? ', à pied seulement' : ', celui de la monture si l’on est à cheval'} (p. ${effectives.personnage === 'esquiver' ? 140 : 143}).` : '',
         effectives.adversaire === 'esquiver' || effectives.adversaire === 'desengager' ? 'Valeur adverse : son Mouvement (p. 140, 143).' : '',
@@ -178,6 +206,28 @@ const ActionsDePendragon: React.FC<{
             <div className="flex flex-wrap items-center gap-3">
                 {menu('action', 'Action')}
                 {menu('actionAdverse', 'Action adverse')}
+                {effectives.personnage === 'percuter' && (
+                    <>
+                        <label className="flex items-center gap-1"><span className={etiquette}>Depuis</span>
+                            <select aria-label="Distance de la percussion" value={choix.rixe?.distance ?? 'normale'} className={champ}
+                                onChange={e => options({ distance: e.target.value as OptionsDeRixe['distance'] })}>
+                                <option value="rapproche">Combat rapproché (−5)</option>
+                                <option value="normale">Distance normale</option>
+                                <option value="longue">Distance longue (+5)</option>
+                            </select>
+                        </label>
+                        <label className="flex items-center gap-1">
+                            <input type="checkbox" aria-label="Percuter au bouclier" checked={!!choix.rixe?.bouclier} onChange={e => options({ bouclier: e.target.checked })} />
+                            Au bouclier (+5)
+                        </label>
+                    </>
+                )}
+                {effectives.personnage === 'saisir' && (
+                    <label className="flex items-center gap-1">
+                        <input type="checkbox" aria-label="Saisir à une main" checked={!!choix.rixe?.uneMain} onChange={e => options({ uneMain: e.target.checked })} />
+                        À une main (−5)
+                    </label>
+                )}
             </div>
             {rappels.map(r => <span key={r} className="text-app-text/60">{r}</span>)}
         </div>

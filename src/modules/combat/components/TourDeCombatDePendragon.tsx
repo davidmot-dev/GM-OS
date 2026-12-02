@@ -8,6 +8,8 @@ import {
     attaquesDePendragon, calculerLeCoup, desALancer, direLaChute, lireLesDegats, protectionDArmure, protectionDuBouclier, resoudreLeTour,
     type Camp, type CoupDuTour, type DegatsDePendragon,
 } from '../logic/tourDePendragon';
+import { calculerLaPercussion, degatsDeRixe, direLaPercussion } from '../logic/rixeDePendragon';
+import { SaisieDePendragon } from './SaisieDePendragon';
 
 /**
  * **Le tour de combat de Pendragon** — C2, 02/12/2026, à la demande de David (« fais C1 puis C2 puis
@@ -63,6 +65,9 @@ export const TourDeCombatDePendragon: React.FC<{
             {tour.coups.map(coup => (
                 <CoupDePendragon key={`${coup.frappeur}-${ids.adversaire ?? ''}`} coup={coup} noms={noms} valeurs={valeurs} ids={ids} />
             ))}
+            {tour.saisies.map(saisie => (
+                <SaisieDePendragon key={`${saisie.genre}-${saisie.auteur}-${ids.adversaire ?? ''}`} saisie={saisie} noms={noms} valeurs={valeurs} ids={ids} />
+            ))}
         </section>
     );
 };
@@ -82,34 +87,48 @@ const CoupDePendragon: React.FC<{
     */
     const chargeDuDestrier = lireLesDegats('Charge du cheval', deLui);
     const avecLaCharge = (d: DegatsDePendragon): DegatsDePendragon => (coup.charge ? { ...d, des: d.des + 1 } : d);
-    const parDefaut: DegatsDePendragon = coup.charge ? chargeDuDestrier : attaques[0]?.degats ?? lireLesDegats('', deLui);
+    /*
+      La rixe (02/12/2026, p. 145-146) : à mains nues, les dégâts de Rixe (choix -3) ; en percutant, les
+      Dégâts du personnage, qui jugent la chute.
+    */
+    const mainsNues = lireLesDegats('Rixe', deLui);
+    const parDefaut: DegatsDePendragon = coup.charge ? chargeDuDestrier : coup.rixe === 'mainsNues' ? mainsNues
+        : coup.rixe === 'percuter' ? lireLesDegats('', deLui) : attaques[0]?.degats ?? lireLesDegats('', deLui);
     const [degats, setDegats] = useState<DegatsDePendragon>(parDefaut);
-    const [armeChoisie, setArmeChoisie] = useState(coup.charge ? -2 : attaques[0] ? 0 : -1);
+    const [armeChoisie, setArmeChoisie] = useState(coup.charge ? -2 : coup.rixe === 'mainsNues' ? -3 : coup.rixe === 'percuter' ? -1 : attaques[0] ? 0 : -1);
     // Retenir ses coups (p. 142) : le plat de la lame (moitié des dégâts), ou des dés en moins.
     const [retenue, setRetenue] = useState<'moitie' | number>('moitie');
+    // La gifle : la moitié des dégâts de Rixe (p. 145).
+    const [gifle, setGifle] = useState(false);
+    // À mains nues, le critique fait +2D6 ; avec une dague ou une arme de rixe, +4D6 comme une attaque (p. 145).
+    const desEnPlus = coup.rixe === 'mainsNues' && coup.critique && armeChoisie >= 0 ? 4 : coup.desEnPlus;
     const paradeDeLaCible = attaquesDePendragon(deLaCible)[0]?.parade ?? 0;
     const [armure, setArmure] = useState(protectionDArmure(deLaCible));
     const [bouclier, setBouclier] = useState(coup.bouclierOuParade ? (protectionDuBouclier(deLaCible.armour_shield) || paradeDeLaCible) : 0);
     const [lances, setLances] = useState<number[] | null>(null);
     const [fait, setFait] = useState<string | null>(null);
     const tai = Number(deLaCible.attributes_size);
+    const taiLue = Number.isFinite(tai) && String(deLaCible.attributes_size ?? '').trim() !== '' ? tai : null;
+    const percussion = lances && coup.rixe === 'percuter'
+        ? calculerLaPercussion({ lances, fixe: degats.fixe, tai: taiLue, rixe: degatsDeRixe(deLui), armure, bouclier }) : null;
     const detail = lances ? calculerLeCoup({
-        degats, critique: coup.critique, lances, tai: Number.isFinite(tai) ? tai : null, armure, bouclier,
-        moitie: !!coup.retenu && retenue === 'moitie',
+        degats, critique: coup.critique, lances, tai: taiLue, armure, bouclier,
+        moitie: (!!coup.retenu && retenue === 'moitie') || (coup.rixe === 'mainsNues' && armeChoisie === -3 && gifle),
     }) : null;
-    const n = Math.max(0, desALancer(degats, coup) - (coup.retenu && typeof retenue === 'number' ? retenue : 0));
+    const net = percussion ? percussion.net : detail?.net ?? 0;
+    const n = Math.max(0, desALancer(degats, { desEnPlus }) - (coup.retenu && typeof retenue === 'number' ? retenue : 0));
     const cibleId = ids[coup.cible];
 
     const choisirLArme = (i: number) => {
         setArmeChoisie(i);
         const a = attaques[i];
-        setDegats(i === -2 ? chargeDuDestrier : avecLaCharge(a ? a.degats : lireLesDegats('', deLui)));
+        setDegats(i === -2 ? chargeDuDestrier : i === -3 ? mainsNues : avecLaCharge(a ? a.degats : lireLesDegats('', deLui)));
         setLances(null); setFait(null);
     };
     const appliquer = () => {
         if (!detail || !cibleId || fait) return;
-        if (detail.net > 0) useCombatStore.getState().applyDamage(detail.net, 'Dégâts', [cibleId]);
-        setFait(detail.net > 0 ? `${detail.net} à ${noms[coup.cible]} : la blessure est sur sa fiche.` : `${noms[coup.cible]} n’a rien : la protection a tout arrêté.`);
+        if (net > 0) useCombatStore.getState().applyDamage(net, 'Dégâts', [cibleId]);
+        setFait(net > 0 ? `${net} à ${noms[coup.cible]} : la blessure est sur sa fiche.` : `${noms[coup.cible]} n’a rien : la protection a tout arrêté.`);
     };
     const champ = 'w-14 rounded border border-app-border bg-app-bg px-1 py-0.5 text-center';
     const bouton = 'flex items-center gap-1 rounded border border-app-border/60 px-2 py-0.5 hover:border-accent/50 hover:text-accent disabled:opacity-40';
@@ -118,8 +137,21 @@ const CoupDePendragon: React.FC<{
     return (
         <div data-coup-de-pendragon={coup.frappeur} className="space-y-1.5 rounded border border-app-border/40 p-2">
             <p className="font-black text-app-text">{noms[coup.frappeur]} frappe {noms[coup.cible]}
-                {coup.desEnPlus ? ` — +${coup.desEnPlus}D6${coup.critique ? ' (critique)' : ''}${coup.desEnPlus === 2 || coup.desEnPlus === 6 ? ', à outrance' : ''}` : ''}</p>
+                {coup.rixe === 'mainsNues' ? ' à mains nues' : coup.rixe === 'percuter' ? ' en le percutant' : ''}
+                {desEnPlus ? ` — +${desEnPlus}D6${coup.critique ? ' (critique)' : ''}${!coup.rixe && (desEnPlus === 2 || desEnPlus === 6) ? ', à outrance' : ''}` : ''}</p>
+            {coup.rixe === 'percuter' && (
+                <p className="text-app-muted">Les dégâts lancés jugent la chute sur la TAI ; la blessure ne vaut que les dégâts de Rixe ({degatsDeRixe(deLui)}), armure retirée (p. 146).</p>
+            )}
             <div className="flex flex-wrap items-center gap-3">
+                {coup.rixe === 'mainsNues' && armeChoisie === -3 && (
+                    <label className="flex items-center gap-1" title="Un coup de poing inflige les dégâts de Rixe, une gifle leur moitié (p. 145).">Coup
+                        <select aria-label="Coup à mains nues" className="rounded border border-app-border bg-app-bg px-1 py-0.5" value={gifle ? 'gifle' : 'poing'}
+                            onChange={e => { setGifle(e.target.value === 'gifle'); setLances(null); }}>
+                            <option value="poing">Coup de poing</option>
+                            <option value="gifle">Gifle (moitié)</option>
+                        </select>
+                    </label>
+                )}
                 {coup.retenu && (
                     <label className="flex items-center gap-1" title="Déclaré avec l’action : le plat de la lame (moitié des dégâts ; l’adversaire perd 1 point d’Honneur si tous les coups l’étaient) ou des dés en moins (p. 142).">Retenir
                         <select aria-label="Coup retenu" className="rounded border border-app-border bg-app-bg px-1 py-0.5" value={String(retenue)}
@@ -129,11 +161,12 @@ const CoupDePendragon: React.FC<{
                         </select>
                     </label>
                 )}
-                {(attaques.length > 0 || coup.charge) && (
+                {(attaques.length > 0 || coup.charge || coup.rixe === 'mainsNues') && coup.rixe !== 'percuter' && (
                     <label className="flex items-center gap-1">Arme
                         <select aria-label={`Arme de ${noms[coup.frappeur]}`} className="rounded border border-app-border bg-app-bg px-1 py-0.5" value={armeChoisie}
                             onChange={e => choisirLArme(Number(e.target.value))}>
                             {coup.charge && <option value={-2}>Charge du destrier (lance couchée)</option>}
+                            {coup.rixe === 'mainsNues' && <option value={-3}>Mains nues (dégâts de Rixe)</option>}
                             {attaques.map((a, i) => <option key={a.index} value={i}>{a.arme}{a.degats.libelle ? ` (${a.degats.libelle})` : ''}{coup.charge ? ' +1D6' : ''}</option>)}
                             <option value={-1}>Dégâts du personnage</option>
                         </select>
@@ -165,7 +198,11 @@ const CoupDePendragon: React.FC<{
                 </button>
                 {lances && <span className="text-app-muted">Dés : {lances.join(', ') || '—'}</span>}
             </div>
-            {detail && (
+            {percussion ? (
+                <p data-calcul-pendragon className="text-app-muted">
+                    {percussion.total} lancés : {direLaPercussion(percussion.chute, noms[coup.frappeur], noms[coup.cible])} Blessure : {percussion.rixe} de Rixe − {percussion.armure} d’armure{coup.bouclierOuParade ? ` − ${percussion.bouclier} de bouclier ou parade` : ''} = <span className="font-black text-app-text">{percussion.net}</span>.
+                </p>
+            ) : detail && (
                 <p data-calcul-pendragon className="text-app-muted">
                     {detail.base} de base − {detail.armure} d’armure{coup.bouclierOuParade ? ` − ${detail.bouclier} de bouclier ou parade` : ''} = <span className="font-black text-app-text">{detail.net}</span>.
                     {detail.chute !== 'rien' ? ` ${direLaChute(detail.chute, noms[coup.cible])}` : ''}
@@ -175,9 +212,9 @@ const CoupDePendragon: React.FC<{
                 : detail && (cibleId
                     ? <button type="button" onClick={appliquer} data-appliquer-pendragon
                         className="flex items-center gap-1.5 rounded-lg border border-accent/60 px-3 py-1 font-black uppercase tracking-wider text-accent">
-                        <Swords size={12} /> Appliquer {detail.net} à {noms[coup.cible]}
+                        <Swords size={12} /> Appliquer {net} à {noms[coup.cible]}
                     </button>
-                    : <p className="text-app-muted">{noms[coup.cible]} n’est pas dans Combat-OS : {detail.net} à reporter sur sa fiche.</p>)}
+                    : <p className="text-app-muted">{noms[coup.cible]} n’est pas dans Combat-OS : {net} à reporter sur sa fiche.</p>)}
         </div>
     );
 };
