@@ -146,6 +146,7 @@ Avant toute modification du code applicatif, vérifier avec David que GM-OS est 
 
 | Pilote | Avancement | État de la connaissance | Première amélioration ou prochaine étape proposée |
 | --- | --- | --- | --- |
+| [Pendragon](#pendragon) | 🔴 6 modules proposés | **02/12/2026 : PDR-M1 à M6 consignés**, non réalisés ; Phase d'hiver, Passions et afflictions, Honneur et faveurs, Écurie et combat monté, Famille et succession, Tournois et vie de cour | Ordre conseillé : M1 → M2 → M3 ; choix du premier chantier et sources complémentaires à confirmer |
 | [Traveller](#traveller) | 🟢 17 · 🟠 0 · 🔴 0 | **Nouveau pilote, fini le 26/11, essayé par David le 27/11** (jet, santé, fiche HTML, initiative et portées), 2.0.0 (registre § 278) : **corpus relu 21/21** contre le livre v2.2 (cinq fiches corrigées) ; `jet.traveller` — 2D + MD de la caractéristique + niveau de compétence ou MD−3 (Polyvalent, spécialités), contre le nombre cible, Effet sur six résultats, Coup de pouce ou du sort, durée, actions simultanées, chaîne de tâches ; santé `combat.physiqueTraveller` — END, puis FOR ou DEX, MD recalculés, inconscience et mort, soins répartis ; fiche GM-OS sur 328 des 331 clés, fiche HTML reliée (moteur 30 depuis le 27/11, § 280 : chiffres des caractéristiques et compétences rendus lisibles) ; thème et fiche acceptés 0/0. **27/11, § 279 : La Part des absents**, campagne de douze séances et dix ateliers, 62 cas humains, **testée par David le 27/11** ; 121 contrôles ciblés passent. **Revue du 27/11 :** six améliorations du socle (TRV-A1–A6) et quatre modules candidats (TRV-M1–M4), aucun réalisé | Pilote et campagne essayés par David le 27/11 ; **TRV-A1 et TRV-A2 (§ 282), TRV-A3 à A5 (§ 283), TRV-A6 (§ 284, pilote 2.2.0) livrés et **essayés par David le 27/11** ; **TRV-M1 « Vaisseau et sauts » (§ 285, pilote 2.3.0), TRV-M2 « Commerce » (§ 286) et TRV-M3 « Combat spatial » (§ 287), dans le même module, essayés par David le 28/11** ; **TRV-M4 « Atlas des mondes » (§ 288), dans le même module, essayé par David le 28/11**. Les quatre modules de la revue du 27/11 sont livrés ; **TRV-M5 « Garde Haute : armes lourdes, flottes et escadrons » livré le 28/11 (§ 289) — armement de *Garde Haute* au combat, onglet Flotte, cinq fiches du corpus *Garde Haute* relues ; essayé par David le 28/11** |
 | [Pénombre](#pénombre) | 🟢 9 · 🟠 0 · 🔴 0 | **Nouveau pilote, fini le 22/11**, 2.0.0 (registre § 270) : **corpus relu 19/19** contre le livre (dix-sept fiches corrigées) ; `jet.penombre` — dé harmonique D4 à D12 ou D20 merveilleux, D6 des atouts, un succès par tranche de 4 ; jetons conscience à trois états et réserve collégiale ; relance, réussite mitigée, prolongation, échec ; fausse note, envolée, incident, merveille (partition et timbre) ; effet magique et action collégiale ; fiche HTML au moteur 28 reliée (69 clés), thème et fiche acceptés 0/0. **Validé par David le 22/11** (« tout est testé c'est bon ») **Pilote 2.1.0 le 22/11 (§ 271)** : recompte de la réserve collégiale, **validé par David le 22/11**. **Pilote 2.2.0 le 22/11 (§ 267, T17)** : affrontements dans Combat-OS, bestiaire relié, **validé par David le 23/11** | Rien |
 | [Vampire La Mascarade V5](#vampire-la-mascarade-v5) | 🟢 17 · 🟠 0 · 🔴 0 | **Pilote 2.0.0 le 17/11 (§ 259)** : `jet.vampire`, Soif, Compulsion, Volonté, Exaltation ; fiche du livre reliée au moteur 27, maxima calculés, initiative ; **corpus relu 24/24**. **Pilote 2.1.0 le 17/11 (§ 261)** : dégâts « / » et « X » case par case, Affaiblissement −2 dés, torpeur, régénération, relance qui coche un « / », cases de la fiche HTML reliées (137 champs) ; santé en points, ce qui corrige VAM-A01. **Pilote 2.2.0 le 17/11 (§ 262)** : bestiaire forgé conforme au livre (23 créatures) rendu jouable — Santé du livre au combat, groupements nommés des antagonistes simplifiés, « Lancer un test » depuis la fiche d'un adversaire ; catalogue complété (30 objets, p. 304, 378-381) ; corpus rectifié (« Antagonistes simplifiés » p. 370). Sommaire/index et quatre ateliers visuels (§ 257–258). **Campagne préparée (§ 260)** : 12 séances, 6 ateliers, 53 cas NON TESTÉ ; 104 contrôles réussis, un échec VAM-A01 (cinq cases natives au lieu de six) | **Essayé par David le 18/11** (« j'ai fait les tests de vampire marque comme fait ») : rien d'ouvert dans le périmètre livré ; armure p. 304, blessures incapacitantes p. 303 et assertion VAM-A01 de la recette aux sujets à auditer ; **« Attaquer » dans Combat-OS livré le 23/11** (§ 267, T1 : marge + bonus de l'arme, p. 126, 303-304, armes du catalogue, attaque proposée d'après les groupements) — essai de David attendu |
@@ -1031,6 +1032,48 @@ tablette réussie aux trois largeurs 360/768/1180, 17 captures actualisées. Typ
 **Validation de David le 25/10 : « ok tout fonctionne ».** Les neuf points sont terminés et
 validés ; réalisation commitée dans `bf83cbf6`. Les conséquences narratives des Séquelles,
 les soins lourds et les portées restent à la Loi.
+
+## Pendragon
+
+### Pendragon — modules proposés
+
+**Consigné le 02/12/2026 à la demande de David :** « peux-tu me proposer des modules de jeu pour
+Pendragon ? », puis « note cela dans les améliorations des modules ». Les six propositions
+ci-dessous sont **non réalisées** : leur consignation ne vaut pas choix du premier chantier,
+spécification approuvée ou demande de développement. Les repères PDR-M1 à M6 sont proposés pour
+le suivi ; aucun module compatible Pendragon n'est présent dans le catalogue examiné à cette date.
+
+| Priorité proposée | Repère | Module | Apport à la table et raccord envisagé |
+| --- | --- | --- | --- |
+| P1 | **PDR-M1** | **Phase d'hiver** | Parcours annuel guidé : événements personnels, tests d'expérience, entraînement, situation économique, vieillissement, Gloire passive et récompenses de prestige. Chaque joueur prépare ses choix ; le MJ examine le bilan avant application à la fiche. Conserver un bilan daté et distinguer les étapes déjà appliquées de celles encore proposées. |
+| P1 | **PDR-M2** | **Passions et afflictions** | Suivi des passions invoquées dans la journée, application puis retrait d'Inspiration/Enflammé, accompagnement de la Crise et suivi des durées de Mélancolie, Folie ou Malheur. Réutiliser les tests et conflits intérieurs existants ; ne pas confondre invocation ratée et résultat du test de Crise. |
+| P2 | **PDR-M3** | **Honneur et faveurs** | Registre des services, dettes personnelles, remboursements et refus ; suivi des serments, accusations et réparations. Distinguer Honneur public et fautes secrètes réservées au MJ. Les engagements et réparations des Trois Gués fournissent un premier cas d'usage. |
+| P2 | **PDR-M4** | **Écurie et combat monté** | Plusieurs chevaux par chevalier, monture active, santé, équipement et fatigue ; raccord au Mouvement et aux dégâts de charge dans le combat existant, rappels de contrôle et plafond d'Équitation. Les joutes peuvent ensuite réutiliser ce raccord ; ne pas créer un second moteur de combat. |
+| P3 | **PDR-M5** | **Famille et succession** | Arbre familial lié aux personnages : parents, conjoints, enfants, héritiers, alliances et inimitiés. Préparer la nouvelle fiche au changement de génération, conserver la chronique du précédent chevalier ; préciser les règles de transmission avant toute automatisation. |
+| P3 | **PDR-M6** | **Tournois et vie de cour** | Préparer participants, rencontres, défis, joutes et récompenses ; suivre résultats et incidents entre épreuves. Extension possible pour les festins et l'Engouement, après consultation des règles complètes correspondantes. |
+
+**Ordre conseillé :** M1, le plus structurant pour une campagne longue ; M2, le plus utile pendant
+les séances ; M3, particulièrement adapté aux Trois Gués ; puis M4 à M6 selon les usages de David.
+Le choix et le périmètre du premier lot restent à décider. Les jets, traits, conflits intérieurs,
+combat et soins déjà livrés restent des acquis à réutiliser.
+
+**Références disponibles :** Livre du joueur français, Phase d'hiver p. 220 et suivantes ; corpus
+relu de [l'invocation et des crises de passion](../../docs/systems/pendragon/rules/invocation-et-crise-de-passion.md),
+de [l'Honneur](../../docs/systems/pendragon/rules/honneur-public-et-disgrace.md),
+des [faveurs](../../docs/systems/pendragon/rules/systeme-de-faveurs.md),
+du [combat monté](../../docs/systems/pendragon/rules/combat-monte-et-plafond-d-equitation.md)
+et des [ressources individuelles](../../docs/systems/pendragon/rules/jauges-et-ressources-individuelles.md) ;
+[manuel du pilote](../User%20Guides/54-Jeu-Pendragon.md) et
+[campagne de recette des Trois Gués](2026-12-02-campagne-recette-pendragon.md).
+Le Livre du joueur reste la référence de cette édition ; les présentations officielles de la
+[Phase d'hiver](https://www.kingarthurpendragonrpg.com/the-winter-phase/) et du
+[Noble's Handbook](https://www.chaosium.com/pendragon-noble-s-handbook-hardcover/)
+éclairent les extensions, sans remplacer la lecture des règles.
+
+**Sources complémentaires à consulter avant de chiffrer ou automatiser :** gestion détaillée des
+domaines et niveaux de vie, festins/Engouement et extensions familiales. Le corpus actuel renvoie
+au Livre du Maître et au Livre des Nobles ; les règles et l'édition de chaque supplément devront
+être vérifiées. Une présentation commerciale ne suffit pas à construire ces procédures.
 
 ## Pénombre
 
