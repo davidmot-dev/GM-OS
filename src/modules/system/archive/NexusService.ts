@@ -69,6 +69,7 @@ import { exigerReferencesDeModules } from '../../modulesDuJeu/catalogue';
 import { useModulesDuJeuMJ, importerLesModules } from '../../modulesDuJeu/magasins';
 import { validerSauvegardeDesModules } from '../../modulesDuJeu/protocole';
 import type { SheetTemplate } from '../../../data/defaultSheetTemplates';
+import { gabaritComplet } from '../../session/store/gabaritsComplets';
 import type {
     Campaign,
     Entity,
@@ -1593,7 +1594,9 @@ export class NexusService {
                 if (state.sheetTemplate) {
                     updatedTemplates = [
                         ...sheetTemplates.filter((t: SheetTemplate) => t.id !== state.sheetTemplate!.id),
-                        state.sheetTemplate,
+                        // Un pilote exporté avec un modèle sans sections ne
+                        // doit pas faire tomber l'atelier (2026-12-02).
+                        gabaritComplet(state.sheetTemplate),
                     ];
                 }
 

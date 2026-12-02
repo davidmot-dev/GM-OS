@@ -3,6 +3,7 @@ import type { SessionOSStore } from '../store/index';
 import { idbStateStorage, onPersistedStateChanged } from './idbStorage';
 import { isMainWindow } from '../../../utils/windowRole';
 import { reparerLiensDeGabarit } from '../store/liensDeGabarit';
+import { gabaritsComplets } from '../store/gabaritsComplets';
 import { inscrireLesSystemes } from './systemeDeclare';
 import { redimensionnerLesHorloges } from './horlogesADimensionner';
 import { rattacherLaSanteDesAdversaires } from './santeDesAdversaires';
@@ -220,6 +221,15 @@ export const PersistenceService: PersistOptions<SessionOSStore> = {
               certain : `reparerLiensDeGabarit` s'abstient dès qu'il y a deux
               candidats. Un lien cassé se voit ; une mauvaise fiche se joue.
             */
+            /*
+              **Les modèles de fiche sans sections**, signalés par David le
+              2026-12-02 (Pendragon) : l'atelier tombait au démarrage sur
+              `sections.reduce`. La Forge garde exprès un modèle sans sections
+              quand l'IA n'en rend pas ; la base déjà écrite en porte un. On
+              lui donne une liste vide ici, une fois, pour tous les lecteurs.
+            */
+            state.customSheetTemplates = gabaritsComplets(state.customSheetTemplates);
+
             const { drivers, reparations } = reparerLiensDeGabarit(
                 state.customGameDrivers ?? [],
                 state.customSheetTemplates ?? [],

@@ -13,6 +13,7 @@ import { DEFAULT_SHEET_TEMPLATES, type SheetTemplate } from '../../../data/defau
 import { DEFAULT_GAME_DRIVERS } from '../../../data/defaultGameDrivers';
 import type { GameDriver } from '../../../types/drivers';
 import { exigerReferencesDeModules } from '../../modulesDuJeu/catalogue';
+import { gabaritComplet } from './gabaritsComplets';
 
 // ─────────────────────────────────────────────
 // State
@@ -75,7 +76,9 @@ export const createForgeSlice: CreateurDeSlice<ForgeSlice> = (set, get) => ({
     // Sheet Template Actions
     addSheetTemplate: (template) => {
         const id = `tpl-${Date.now()}`;
-        const newTemplate: SheetTemplate = { ...template, id, isBuiltin: false };
+        // Un modèle forgé sans sections en reçoit une liste vide (2026-12-02) :
+        // sans elle, l'atelier tombait au démarrage — voir `gabaritsComplets.ts`.
+        const newTemplate: SheetTemplate = gabaritComplet({ ...template, id, isBuiltin: false });
         set((state) => ({ customSheetTemplates: [...state.customSheetTemplates, newTemplate] }));
         return id;
     },
@@ -83,7 +86,7 @@ export const createForgeSlice: CreateurDeSlice<ForgeSlice> = (set, get) => ({
     updateSheetTemplate: (id, updates) =>
         set((state) => ({
             customSheetTemplates: state.customSheetTemplates.map((t) =>
-                t.id === id ? { ...t, ...updates } : t
+                t.id === id ? gabaritComplet({ ...t, ...updates }) : t
             ),
         })),
 
