@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, actionsEffectives, LIBELLES_DES_ACTIONS, modificateurDeRixe, modificateursDeHauteur, modificateursDesActions, zonesDuTest,
-    type ActionDePendragon, type ChoixDePendragon, type OptionsDeRixe,
+    modificateurDuTir, type ActionDePendragon, type ChoixDePendragon, type OptionsDeRixe, type OptionsDeTir,
 } from '../../../dice/systemes/pendragon';
 
 /**
@@ -51,6 +51,8 @@ export const PreparationPendragon: React.FC<{
     rixe?: number | null;
     /** L'Équitation de la fiche : Piétiner, Contrôler sa monture, la limite des armes à cheval (p. 139-149). */
     equitation?: number | null;
+    /** Les points que le destrier a perdus pendant ce combat, d'après sa fiche (p. 181). */
+    perdusDuDestrier?: number;
     /** Les traits dirigés qui touchent le trait du test : leur ligne, ce qu'ils lui font, l'effet d'une Obsession. */
     diriges?: readonly { ligne: number; cible: string; effet: string; rappel?: string }[];
     /** Un rappel du livre sur l'Attribut retenu (Égoïste au-delà de 20 : l'Avarice, p. 72). */
@@ -60,7 +62,7 @@ export const PreparationPendragon: React.FC<{
         texte: string; liee?: string; effet?: number; peutLier: boolean; lier: boolean;
         setLier: (v: boolean) => void; finir?: () => void;
     };
-}> = ({ choix, setChoix, valeur, caracteristique, valeurDeGloire, interieurs = [], traitCelebre, mouvement, rixe, equitation, diriges = [], rappel, inspiration }) => (
+}> = ({ choix, setChoix, valeur, caracteristique, valeurDeGloire, interieurs = [], traitCelebre, mouvement, rixe, equitation, perdusDuDestrier = 0, diriges = [], rappel, inspiration }) => (
     <div data-preparation-pendragon className="flex flex-col gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-3">
             {valeurDeGloire !== undefined && (
@@ -81,7 +83,7 @@ export const PreparationPendragon: React.FC<{
             {!choix.testDeGloire && choix.montures?.personnage && (
                 <label className="flex items-center gap-1" title="Un test d’Équitation sans opposition au début du tour : obligatoire sur une monture non entraînée, ou blessée de 5 points ou plus (p. 139, 181).">
                     <input type="checkbox" aria-label="Contrôler sa monture" checked={!!choix.controlerSaMonture}
-                        onChange={e => setChoix(c => ({ ...c, controlerSaMonture: e.target.checked }))} />
+                        onChange={e => setChoix(c => ({ ...c, controlerSaMonture: e.target.checked, ...(e.target.checked ? { tirADistance: false, zigzag: false } : {}) }))} />
                     Contrôler sa monture
                 </label>
             )}
@@ -93,12 +95,32 @@ export const PreparationPendragon: React.FC<{
                         Monture non entraînée (−5)
                     </label>
                     <label className="flex items-center gap-1" title="Les points de vie que le cheval a perdus pendant ce combat, en pénalité (p. 139, 181).">Points perdus par le cheval
-                        <input aria-label="Points perdus par le cheval" type="number" min={0} value={choix.pointsPerdusDuCheval ?? 0}
+                        <input aria-label="Points perdus par le cheval" type="number" min={0} value={choix.pointsPerdusDuCheval ?? perdusDuDestrier}
                             className={`w-14 ${champ}`} onChange={e => setChoix(c => ({ ...c, pointsPerdusDuCheval: Math.max(0, entier(e.target.value)) }))} />
                     </label>
                 </>
             )}
-            {!choix.controlerSaMonture && <label className="flex items-center gap-1"><span className={etiquette}>Opposition</span>
+            {/* Le tir à distance et le zigzag (02/12/2026, « passe aux actions à distance » ; p. 143, 151-153). */}
+            {!choix.testDeGloire && !choix.controlerSaMonture && (
+                <label className="flex items-center gap-1" title="Un test d’arme de jet sans opposition : réussi, les dégâts de l’arme, ni bouclier ni parade contre lui (p. 151-152).">
+                    <input type="checkbox" aria-label="Tir à distance" checked={!!choix.tirADistance}
+                        onChange={e => setChoix(c => ({ ...c, tirADistance: e.target.checked, ...(e.target.checked ? { zigzag: false } : {}) }))} />
+                    Tir à distance
+                </label>
+            )}
+            {!choix.testDeGloire && !choix.controlerSaMonture && !choix.tirADistance && (
+                <label className="flex items-center gap-1" title="Un test de Mouvement sans opposition avant le tir adverse ; au pas, contre les projectiles seulement (p. 143).">
+                    <input type="checkbox" aria-label="Se mouvoir en zigzag" checked={!!choix.zigzag} onChange={e => setChoix(c => ({ ...c, zigzag: e.target.checked }))} />
+                    Se mouvoir en zigzag
+                </label>
+            )}
+            {choix.zigzag && !choix.tirADistance && !choix.controlerSaMonture && (
+                <label className="flex items-center gap-1">
+                    <input type="checkbox" aria-label="Sans armure" checked={!!choix.sansArmure} onChange={e => setChoix(c => ({ ...c, sansArmure: e.target.checked }))} />
+                    Sans armure (+5)
+                </label>
+            )}
+            {!seul(choix) && <label className="flex items-center gap-1"><span className={etiquette}>Opposition</span>
                 <select aria-label="Opposition" value={choix.opposition} className={champ}
                     onChange={e => setChoix(c => ({ ...c, opposition: e.target.value as ChoixDePendragon['opposition'] }))}>
                     <option value="aucune">Aucune</option>
@@ -107,7 +129,7 @@ export const PreparationPendragon: React.FC<{
                     {(interieurs.length > 0 || choix.opposition === 'interieur') && <option value="interieur">Conflit intérieur</option>}
                 </select>
             </label>}
-            {!choix.controlerSaMonture && choix.opposition === 'interieur' && (
+            {!seul(choix) && choix.opposition === 'interieur' && (
                 <label className="flex items-center gap-1" title="Le trait ou la passion du même personnage qui s’y oppose : les deux se lancent, celui qui l’emporte décide (p. 65, 77).">
                     Contre
                     <select aria-label="Attribut du conflit intérieur" value={choix.champInterieur ?? ''} className={champ}
@@ -120,7 +142,7 @@ export const PreparationPendragon: React.FC<{
                     </select>
                 </label>
             )}
-            {!choix.controlerSaMonture && (choix.opposition === 'fixe' || choix.opposition === 'adversaire') && (
+            {!seul(choix) && (choix.opposition === 'fixe' || choix.opposition === 'adversaire') && (
                 <label className="flex items-center gap-1"
                     title={choix.opposition === 'fixe'
                         ? 'Il faut réussir ET dépasser cette valeur ; à valeur égale ou inférieure, seul un critique l’emporte (p. 29).'
@@ -130,17 +152,18 @@ export const PreparationPendragon: React.FC<{
                         className={`w-14 ${champ}`} onChange={e => setChoix(c => ({ ...c, valeurAdverse: entier(e.target.value) }))} />
                 </label>
             )}
-            {!choix.controlerSaMonture && choix.opposition === 'adversaire' && (
+            {!seul(choix) && choix.opposition === 'adversaire' && (
                 <label className="flex items-center gap-1" title="Règle optionnelle : deux bonus de critique opposés se réduisent du plus petit (p. 31).">
                     <input type="checkbox" checked={choix.reduireLesBonus} onChange={e => setChoix(c => ({ ...c, reduireLesBonus: e.target.checked }))} />
                     Réduire les bonus de critique
                 </label>
             )}
         </div>
+        {choix.tirADistance && !choix.controlerSaMonture && <OptionsDuTir choix={choix} setChoix={setChoix} />}
         {choix.controlerSaMonture && (
             <span data-controle-pendragon className="text-app-text/60">Contrôler sa monture : un test d’Équitation sans opposition{typeof equitation === 'number' ? ` (${equitation})` : ' (non saisie sur la fiche)'} ; succès, une autre action ce tour ; échec, aucune (p. 139).</span>
         )}
-        {!choix.controlerSaMonture && choix.opposition === 'adversaire' && <ActionsDePendragon choix={choix} setChoix={setChoix} mouvement={mouvement} rixe={rixe} equitation={equitation} />}
+        {!seul(choix) && choix.opposition === 'adversaire' && <ActionsDePendragon choix={choix} setChoix={setChoix} mouvement={mouvement} rixe={rixe} equitation={equitation} />}
         {inspiration && !choix.testDeGloire && (
             <div data-inspiration-en-cours className="flex flex-wrap items-center gap-2"
                 title="Le bonus va à une seule compétence ou un seul trait, au choix, tant que dure la situation ; sur un trait, l’opposé baisse d’autant (p. 76-78).">
@@ -181,6 +204,46 @@ export const PreparationPendragon: React.FC<{
         </span>
     </div>
 );
+
+/** Un test sans opposition : Contrôler sa monture, le tir à distance, le zigzag (p. 139, 143, 151). */
+const seul = (c: ChoixDePendragon) => !!(c.controlerSaMonture || c.tirADistance || c.zigzag);
+
+/** Les modificateurs du tir (p. 151-153, table 9.4) et ce qu'ils font à la compétence. */
+const OptionsDuTir: React.FC<{ choix: ChoixDePendragon; setChoix: (maj: (c: ChoixDePendragon) => ChoixDePendragon) => void }> = ({ choix, setChoix }) => {
+    const t = choix.tir ?? {};
+    const maj = (m: Partial<OptionsDeTir>) => setChoix(c => ({ ...c, tir: { ...c.tir, ...m } }));
+    const menu = <K extends keyof OptionsDeTir>(cle: K, libelle: string, options: [string, string][], lire: (v: string) => OptionsDeTir[K]) => (
+        <label className="flex items-center gap-1"><span className={etiquette}>{libelle}</span>
+            <select aria-label={libelle} value={String(t[cle] ?? options[0]![0])} className={champ} onChange={e => maj({ [cle]: lire(e.target.value) } as Partial<OptionsDeTir>)}>
+                {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
+        </label>
+    );
+    const case_ = (cle: 'immobile' | 'surprise' | 'volee' | 'armeLancee', libelle: string, titre: string) => (
+        <label className="flex items-center gap-1" title={titre}>
+            <input type="checkbox" aria-label={libelle} checked={!!t[cle]} onChange={e => maj({ [cle]: e.target.checked })} />{libelle}
+        </label>
+    );
+    const total = modificateurDuTir(t);
+    return (
+        <div data-options-du-tir className="flex flex-col gap-1">
+            <div className="flex flex-wrap items-center gap-3">
+                {menu('portee', 'Portée', [['courte', 'Courte (< 30 m)'], ['moyenne', 'Moyenne (31-100 m, −5)'], ['longue', 'Longue (101-200 m, −10)']], v => v as OptionsDeTir['portee'])}
+                {menu('bouclier', 'Bouclier de la cible', [['0', 'Aucun ou petit'], ['-5', 'Moyen (−5)'], ['-10', 'Grand (−10)']], v => Number(v) as OptionsDeTir['bouclier'])}
+                {menu('couvert', 'Couvert', [['0', 'Aucun'], ['-5', 'Léger (−5)'], ['-10', 'Moyen (−10)'], ['-15', 'Important (−15)']], v => Number(v) as OptionsDeTir['couvert'])}
+                {menu('vent', 'Vent', [['0', 'Brise légère'], ['-5', 'Intermittent (−5)'], ['-10', 'Fort et constant (−10)']], v => Number(v) as OptionsDeTir['vent'])}
+                {menu('zigzag', 'La cible zigzague', [['0', 'Non'], ['-5', 'Succès (−5)'], ['-10', 'Critique (−10)']], v => Number(v) as OptionsDeTir['zigzag'])}
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+                {case_('armeLancee', 'Arme lancée', 'Le vent n’affecte pas une arme lancée à la main (p. 153).')}
+                {case_('immobile', 'Cible immobile', 'Réduit de 5 les pénalités de distance (p. 152).')}
+                {case_('surprise', 'Surprise (+5)', 'La cible n’est pas prête au combat (p. 152).')}
+                {case_('volee', 'Volée', 'Deux tirs dans le tour, chacun à la moitié de la compétence ; le second se lance sous le résultat (p. 151).')}
+            </div>
+            <span className="text-app-text/60">Tir à distance : {total ? `${total > 0 ? '+' : ''}${total} à la compétence` : 'aucun modificateur'}{t.volee ? ', après l’avoir divisée par deux' : ''} ; réussi, les dégâts de l’arme, l’armure seule les arrête (p. 152).</span>
+        </div>
+    );
+};
 
 const ACTIONS: ActionDePendragon[] = ['attaquer', 'outrance', 'defendre', 'esquiver', 'desengager', 'desarmer', 'retenir', 'charge',
     'mainsNues', 'percuter', 'saisir', 'liberer', 'pietiner', 'planter', 'harponner'];

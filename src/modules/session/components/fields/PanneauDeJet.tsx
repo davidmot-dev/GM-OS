@@ -90,6 +90,8 @@ import { NaissanceDObsession } from './ObsessionAuJet';
 import { CLE_INSPIRATION, inspirationNee, LIBELLES_D_INSPIRATION, lireInspiration, modificateurDInspiration, peutRecevoirLInspiration, type InspirationDePendragon } from '../../../dice/systemes/inspirationDePendragon';
 import { TourDeCombatDePendragon } from '../../../combat/components/TourDeCombatDePendragon';
 import { ControleDeMonture } from '../../../combat/components/MontureDePendragon';
+import { TirDePendragon, ZigzagDePendragon } from '../../../combat/components/TirDePendragon';
+import { DESTRIER_CALME, lireLeDestrier } from '../../../combat/logic/destrierDePendragon';
 import { plafondDEquitation } from '../../../combat/logic/montureDePendragon';
 import { PreparationTraveller, SuitesTraveller } from './TravellerAuJet';
 import { PsioniqueTraveller } from './PsioniqueTraveller';
@@ -603,12 +605,16 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
       contre le Mouvement de la fiche, sans Attribut ni case d'expérience (p. 140, 143).
     */
     // Contrôler sa monture est un test sans opposition : aucune action ne s'y joue (p. 139).
-    const actionPendragon = choixPendragon.opposition === 'adversaire' && !choixPendragon.controlerSaMonture
+    const actionPendragon = choixPendragon.opposition === 'adversaire' && !choixPendragon.controlerSaMonture && !choixPendragon.tirADistance && !choixPendragon.zigzag
         ? actionsEffectives(choixPendragon.action, choixPendragon.actionAdverse).personnage : 'attaquer';
     const mouvementLu = Number(valeurs.combat_movement);
     const mouvementPendragon = reglePendragon && String(valeurs.combat_movement ?? '').trim() !== '' && Number.isFinite(mouvementLu) ? Math.trunc(mouvementLu) : null;
-    const auMouvementPendragon = !!reglePendragon && !gloirePendragon && ACTIONS_AU_MOUVEMENT.includes(actionPendragon) && mouvementPendragon !== null;
-    const titreAuMouvementPendragon = auMouvementPendragon ? `${LIBELLES_DES_ACTIONS[actionPendragon]} (Mouvement ${mouvementPendragon})` : '';
+    // Se mouvoir en zigzag (02/12/2026, p. 143) : un test de Mouvement sans opposition, +5 sans armure.
+    const zigzagPendragon = !!reglePendragon && !gloirePendragon && !choixPendragon.controlerSaMonture && !choixPendragon.tirADistance && !!choixPendragon.zigzag;
+    const auMouvementPendragon = !!reglePendragon && !gloirePendragon && (ACTIONS_AU_MOUVEMENT.includes(actionPendragon) || zigzagPendragon) && mouvementPendragon !== null;
+    const titreAuMouvementPendragon = !auMouvementPendragon ? ''
+        : zigzagPendragon ? `Se mouvoir en zigzag (Mouvement ${mouvementPendragon}${choixPendragon.sansArmure ? ', +5 sans armure' : ''})`
+        : `${LIBELLES_DES_ACTIONS[actionPendragon]} (Mouvement ${mouvementPendragon})`;
     const [barbariansDuLancer, setBarbariansDuLancer] = useState<{ solde: number; modificateurs: number; reaction: boolean; titre: string; compte: number; pointAccorde: boolean } | null>(null);
     const [ecritsBarbarians, setEcritsBarbarians] = useState({ base: valeurs, personnageId, maj: {} as Record<string, unknown> });
     const valeursBarbarians = useMemo(() => ({ ...valeurs,
@@ -1214,8 +1220,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const plafonneePendragon = basePlafonneePendragon < baseDeLArmePendragon;
     // La valeur du jet : celle du descripteur, l'Attribut remplacé (Rixe, Équitation) ou plafonné (p. 149).
     const valeurDuJetPendragon = basculePendragon || plafonneePendragon ? jet.seuil - (jet.composantes[0]?.valeur ?? 0) + basePlafonneePendragon : jet.seuil;
+    const libelleDuChampPendragon = template.sections.flatMap(sec => sec.fields).find(f => f.id === champPendragon)?.label ?? 'l’arme';
     const titreDuJetPendragon = !reglePendragon || gloirePendragon ? ''
         : choixPendragon.controlerSaMonture && champPendragon === CHAMP_D_EQUITATION ? `Contrôler sa monture (Équitation ${valeurDuJetPendragon})`
+        // Le tir à distance (02/12/2026, p. 151) : la volée se lance à la moitié de la compétence.
+        : choixPendragon.tirADistance ? `${choixPendragon.tir?.volee ? 'Volée' : 'Tir à distance'} : ${libelleDuChampPendragon} (${valeurDuJetPendragon}${choixPendragon.tir?.volee ? ', la moitié par tir' : ''})`
         : basculePendragon ? `${LIBELLES_DES_ACTIONS[actionPendragon]} (${champBasculePendragon === CHAMP_DE_RIXE ? 'Rixe' : champBasculePendragon === CHAMP_DE_LANCE ? 'Lance' : 'Équitation'} ${valeurDuJetPendragon})`
         : plafonneePendragon ? `${template.sections.flatMap(sec => sec.fields).find(f => f.id === champPendragon)?.label ?? 'L’arme'} à cheval, plafonnée par l’Équitation (${valeurDuJetPendragon})` : '';
     const traitsPendragon = Object.keys(reglePendragon?.opposes ?? {});
@@ -1257,8 +1266,12 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const [naissancePendragon, setNaissancePendragon] = useState<{ possible: NaissancePossible; nom?: string; valeur?: number } | null>(null);
     const interieurPendragon = choixPendragon.opposition === 'interieur'
         ? interieursPendragon.find(i => i.id === choixPendragon.champInterieur) : undefined;
+    // Les points perdus par le destrier se lisent sur la fiche, que le meneur peut corriger (p. 181).
+    const perdusDuDestrierPendragon = reglePendragon ? lireLeDestrier(valeurs).perdus : 0;
+    const choixAvecLeDestrier: ChoixDePendragon = choixPendragon.controlerSaMonture && choixPendragon.pointsPerdusDuCheval === undefined
+        ? { ...choixPendragon, pointsPerdusDuCheval: perdusDuDestrierPendragon } : choixPendragon;
     const choixPendragonDuJet: ChoixDePendragon = interieurPendragon
-        ? { ...choixPendragon, valeurAdverse: interieurPendragon.valeur, libelleInterieur: interieurPendragon.label } : choixPendragon;
+        ? { ...choixAvecLeDestrier, valeurAdverse: interieurPendragon.valeur, libelleInterieur: interieurPendragon.label } : choixAvecLeDestrier;
     const nomPendragon = (id: string) => {
         const f = template.sections.flatMap(sec => sec.fields).find(x => x.id === id);
         return f ? libelleDuChampPropose(f, valeurs) : id;
@@ -1947,6 +1960,10 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         setResultat(res);
         if (reglePendragon) {
             setComptePendragon(n => n + 1);
+            // Un cheval de guerre se calme sur un succès de Contrôler sa monture (p. 181).
+            const controle = (res as JetDePendragon).pendragon;
+            if (controle?.controleDeMonture && !choixPendragon.montureNonEntrainee && (controle.issue === 'critique' || controle.issue === 'succes')
+                && perdusDuDestrierPendragon > 0) ecrireSurLaFiche?.({ [DESTRIER_CALME]: true });
             // 2.2.0 : la case d'expérience — cochée d'office où le livre le veut, proposée au meneur sinon.
             const pd = (res as JetDePendragon).pendragon;
             const issue = pd?.issue;
@@ -3748,7 +3765,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     {reglePendragon && (
                         <PreparationPendragon choix={choixPendragon} setChoix={setChoixPendragon} mouvement={mouvementPendragon}
                             valeur={gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : valeurDuJetPendragon + modDirigePendragon}
-                            rixe={rixePendragon} equitation={equitationPendragon}
+                            rixe={rixePendragon} equitation={equitationPendragon} perdusDuDestrier={perdusDuDestrierPendragon}
                             diriges={dirigesPreparesPendragon}
                             {...(inspirationPendragon ? { inspiration: {
                                 texte: `${LIBELLES_D_INSPIRATION[inspirationPendragon.etat]} par ${inspirationPendragon.libelle}, +${inspirationPendragon.bonus}`,
@@ -4533,6 +4550,16 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                                 consigner={(titre, r) => redire(titre, r)} />
                         )}
                         {/* Les chevaux (02/12/2026) : ce que permet un test de Contrôler sa monture, et la Chute contrôlée d'un échec critique (p. 139, 150). */}
+                        {/* Le tir à distance et le zigzag (02/12/2026, p. 143, 151-153). */}
+                        {reglePendragon && !pourLesJoueurs && (resultat as JetDePendragon | null)?.pendragon?.tir && (
+                            <TirDePendragon key={`tir-${comptePendragon}`} jet={resultat as JetDePendragon} valeursDuPersonnage={valeurs}
+                                {...(pendragonDuCombattant ? { personnageId: pendragonDuCombattant.combattant } : {})}
+                                {...(personnageId ? { personnagePersonnageId: personnageId } : {})}
+                                {...(nomDuPersonnage ? { nomDuPersonnage } : {})} />
+                        )}
+                        {reglePendragon && (resultat as JetDePendragon | null)?.pendragon?.zigzag && (
+                            <ZigzagDePendragon key={`zigzag-${comptePendragon}`} jet={resultat as JetDePendragon} />
+                        )}
                         {reglePendragon && !pourLesJoueurs && (resultat as JetDePendragon | null)?.pendragon?.controleDeMonture && (
                             <ControleDeMonture key={`controle-${comptePendragon}`} jet={resultat as JetDePendragon} equitation={equitationPendragon}
                                 {...(pendragonDuCombattant ? { personnageId: pendragonDuCombattant.combattant } : {})}

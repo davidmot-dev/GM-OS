@@ -12,6 +12,8 @@ import { calculerLaPercussion, degatsDeRixe, direLaPercussion } from '../logic/r
 import { SaisieDePendragon } from './SaisieDePendragon';
 import { ChuteControleeDePendragon, HarponnageDePendragon } from './MontureDePendragon';
 import { coupALaMonture, degatsNormauxDuCheval, rappelDuChevalQuiTombe } from '../logic/montureDePendragon';
+import { lireLeDestrier } from '../logic/destrierDePendragon';
+import { blesserLeDestrierDu } from '../destrierDuCombattant';
 
 /** Un entier lu sur la fiche, `null` quand le champ est vide. */
 const entierLu = (v: unknown): number | null => {
@@ -131,7 +133,9 @@ const CoupDePendragon: React.FC<{
     // La lance plantée touche le cavalier ou sa monture ; le cheval tué, le reste passe au cavalier (p. 142).
     const [viseMonture, setViseMonture] = useState(false);
     const [armureDuCheval, setArmureDuCheval] = useState(entierLu(deLaCible.horses_war_armour) ?? 0);
-    const [pvDuCheval, setPvDuCheval] = useState(entierLu(deLaCible.horses_war_hp) ?? 0);
+    // Ses points de vie restants, d'après le suivi du destrier (02/12/2026, p. 181).
+    const [pvDuCheval, setPvDuCheval] = useState(() => { const e = lireLeDestrier(deLaCible); return e.pv !== null ? Math.max(0, e.pv - e.perdus) : 0; });
+    const [chevalBlesse, setChevalBlesse] = useState<string | null>(null);
     // Retenir ses coups (p. 142) : le plat de la lame (moitié des dégâts), ou des dés en moins.
     const [retenue, setRetenue] = useState<'moitie' | number>('moitie');
     // La gifle : la moitié des dégâts de Rixe (p. 145).
@@ -274,10 +278,19 @@ const CoupDePendragon: React.FC<{
                     {detail!.base} de base − {armureDuCheval} d’armure du cheval = {aLaMonture.netCheval} au cheval
                     {aLaMonture.tue
                         ? ` : tué (${pvDuCheval} points de vie) ; ${aLaMonture.surplus} passent à ${noms[coup.cible]} − ${armure} d’armure = `
-                        : ` (${pvDuCheval} points de vie) : à reporter sur sa fiche ; rien ne passe à ${noms[coup.cible]} = `}
+                        : ` (${pvDuCheval} points de vie) ; rien ne passe à ${noms[coup.cible]} = `}
                     <span className="font-black text-app-text">{aLaMonture.netCavalier}</span>.
                 </p>
-            ) : percussion ? (
+            ) : null}
+            {aLaMonture && aLaMonture.netCheval > 0 && (chevalBlesse
+                ? <p data-destrier-blesse className="text-app-text">{chevalBlesse}</p>
+                : cibleId && (
+                    <button type="button" className={bouton} data-blesser-le-destrier-plante
+                        onClick={() => { const c = useCombatStore.getState().combatants.find(x => x.id === cibleId); if (c) setChevalBlesse(blesserLeDestrierDu(c, Math.min(aLaMonture.netCheval, pvDuCheval || aLaMonture.netCheval))); }}>
+                        Noter {Math.min(aLaMonture.netCheval, pvDuCheval || aLaMonture.netCheval)} au destrier de {noms[coup.cible]}
+                    </button>
+                ))}
+            {aLaMonture ? null : percussion ? (
                 <p data-calcul-pendragon className="text-app-muted">
                     {percussion.total} lancés : {direLaPercussion(percussion.chute, noms[coup.frappeur], noms[coup.cible])} Blessure : {percussion.rixe} de Rixe − {percussion.armure} d’armure{coup.bouclierOuParade ? ` − ${percussion.bouclier} de bouclier ou parade` : ''} = <span className="font-black text-app-text">{percussion.net}</span>.
                 </p>

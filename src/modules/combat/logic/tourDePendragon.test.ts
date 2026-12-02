@@ -225,3 +225,15 @@ describe('Planter sa lance et Harponner', () => {
         expect(r.harponnages).toEqual([{ auteur: 'personnage', cible: 'adversaire' }]);
     });
 });
+
+/** Les armes de jet (02/12/2026, « passe aux actions à distance ») : table p. 166. */
+describe('les dégâts des armes de jet', () => {
+    it('« Personnage –1D6, Maximum 5D6 » : Dégâts 6 → 5D6 ; Dégâts 4 → 3D6', () => {
+        expect(lireLesDegats('Personnage –1D6 Maximum 5D6', { combat_weapon_damage: 6 }).des).toBe(5);
+        expect(lireLesDegats('Personnage –1D6 Maximum 5D6', { combat_weapon_damage: 4 }).des).toBe(3);
+    });
+    it('le maximum borne : arc simple, Dégâts 6 → 3D6 ; un trait d’union vaut le tiret', () => {
+        expect(lireLesDegats('Personnage -1D6 Maximum 3D6', { combat_weapon_damage: 6 }).des).toBe(3);
+        expect(lireLesDegats('Personnage', { combat_weapon_damage: 6 }).des).toBe(6);
+    });
+});

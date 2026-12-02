@@ -197,7 +197,7 @@ export interface OppositionDePendragon {
 }
 
 export interface JetDePendragon extends RollResult {
-    pendragon: TestDePendragon & { opposition?: OppositionDePendragon; controleDeMonture?: boolean };
+    pendragon: TestDePendragon & { opposition?: OppositionDePendragon; controleDeMonture?: boolean; tir?: { volee: boolean }; zigzag?: boolean };
 }
 
 /** Ce que le panneau règle avant de lancer. */
@@ -219,6 +219,12 @@ export interface ChoixDePendragon {
     controlerSaMonture?: boolean;
     montureNonEntrainee?: boolean;
     pointsPerdusDuCheval?: number;
+    /** **Attaquer à distance** (p. 151-152) : un test d'arme de jet sans opposition, et ses modificateurs. */
+    tirADistance?: boolean;
+    tir?: OptionsDeTir;
+    /** **Se mouvoir en zigzag** (p. 143) : un test de Mouvement sans opposition, +5 sans armure. */
+    zigzag?: boolean;
+    sansArmure?: boolean;
     /** Le trait dirigé ou l'Obsession dont la cible est en jeu : le rang de sa ligne sur la fiche (p. 71). */
     faceA?: number;
     /** Le conflit intérieur : l'autre Attribut du personnage, et son nom pour le journal (p. 77). */
@@ -269,6 +275,37 @@ export const CHAMP_DE_LANCE = 'skills_spear_value';
 
 /** Les actions qui se lancent avec la Lance : Planter sa lance (p. 142). */
 export const ACTIONS_A_LA_LANCE: readonly ActionDePendragon[] = ['planter'];
+
+/**
+ * **Le tir à distance** — 02/12/2026, à la demande de David (« passe aux actions à distance »). Livre du
+ * joueur p. 151-153 et table 9.4 (p. 176).
+ */
+export interface OptionsDeTir {
+    /** Courte 0, moyenne −5, longue −10 (p. 152). */
+    portee?: 'courte' | 'moyenne' | 'longue';
+    /** Le bouclier d'une cible qui se sait visée : petit 0, moyen −5, grand −10 (p. 152, table 9.4). */
+    bouclier?: 0 | -5 | -10;
+    /** Couvert léger −5, moyen −10, important −15 (p. 152). */
+    couvert?: 0 | -5 | -10 | -15;
+    /** Brise 0, vent intermittent −5, vent fort −10 ; sans effet sur une arme lancée (p. 152). */
+    vent?: 0 | -5 | -10;
+    armeLancee?: boolean;
+    /** Une cible immobile réduit de 5 les pénalités de distance (p. 152). */
+    immobile?: boolean;
+    surprise?: boolean;
+    /** La cible zigzague : −5 sur son succès, −10 sur son critique (p. 143). */
+    zigzag?: 0 | -5 | -10;
+    /** Tirer une volée : deux tirs, chacun à la moitié de la compétence (p. 151). */
+    volee?: boolean;
+}
+
+/** Ce que le tir ajoute à la compétence (p. 152-153). */
+export function modificateurDuTir(o: OptionsDeTir | undefined): number {
+    if (!o) return 0;
+    const distance = o.portee === 'longue' ? -10 : o.portee === 'moyenne' ? -5 : 0;
+    const portee = o.immobile ? Math.min(0, distance + 5) : distance;
+    return portee + (o.bouclier ?? 0) + (o.couvert ?? 0) + (o.armeLancee ? 0 : o.vent ?? 0) + (o.zigzag ?? 0) + (o.surprise ? 5 : 0);
+}
 
 /** Le champ de la compétence Équitation sur la fiche. */
 export const CHAMP_D_EQUITATION = 'skills_horsemanship_value';
@@ -421,9 +458,14 @@ export function lancerPendragon(
 ): JetDePendragon {
     const demande = options.choix ?? CHOIX_DE_PENDRAGON;
     // Contrôler sa monture est un test sans opposition (p. 139).
-    const choix: ChoixDePendragon = demande.controlerSaMonture ? { ...demande, opposition: 'aucune' } : demande;
+    // Le tir à distance et le zigzag aussi (p. 143, 151).
+    const seul = demande.controlerSaMonture || demande.tirADistance || demande.zigzag;
+    const choix: ChoixDePendragon = seul ? { ...demande, opposition: 'aucune' } : demande;
     let propre = valeur;
     if (choix.controlerSaMonture) propre -= (choix.montureNonEntrainee ? 5 : 0) + Math.max(0, Math.trunc(choix.pointsPerdusDuCheval ?? 0));
+    // Une volée : chaque tir à la moitié de la compétence, puis les modificateurs du tir (p. 151).
+    else if (choix.tirADistance) propre = (choix.tir?.volee ? arrondi(valeur / 2) : valeur) + modificateurDuTir(choix.tir);
+    else if (choix.zigzag && choix.sansArmure) propre += 5;
     let adverseValeur = choix.valeurAdverse;
     // Actions de combat (p. 137-143) : leurs modificateurs s'appliquent aux valeurs, avant la règle optionnelle.
     const actions = choix.opposition === 'adversaire' ? actionsEffectives(choix.action, choix.actionAdverse) : null;
@@ -472,7 +514,11 @@ export function lancerPendragon(
         libelleDuDegre: LIBELLES_DE_PENDRAGON[test.issue],
         totalDisplay: `${dire(test)}${suite}${opposition?.actions
             ? ` · ${LIBELLES_DES_ACTIONS[opposition.actions.personnage]} contre ${LIBELLES_DES_ACTIONS[opposition.actions.adversaire]}` : ''}`,
-        pendragon: { ...test, ...(opposition ? { opposition } : {}), ...(choix.controlerSaMonture ? { controleDeMonture: true } : {}) },
+        pendragon: {
+            ...test, ...(opposition ? { opposition } : {}), ...(choix.controlerSaMonture ? { controleDeMonture: true } : {}),
+            ...(choix.tirADistance && !choix.controlerSaMonture ? { tir: { volee: !!choix.tir?.volee } } : {}),
+            ...(choix.zigzag && !choix.controlerSaMonture && !choix.tirADistance ? { zigzag: true } : {}),
+        },
     };
 }
 

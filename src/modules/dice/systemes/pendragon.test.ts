@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
     jugerPendragon, opposerPendragon, contreUneValeurFixe, reduireLesBonusOpposes, lancerPendragon,
-    notationDeLaValeur, zonesDuTest, CHOIX_DE_PENDRAGON, caseDExperience, modificateursDesActions, modificateursDeHauteur, valeurDuTestDeGloire, traitOpposeATester, issueDuSecondTest, type RegleDePendragon,
+    notationDeLaValeur, zonesDuTest, CHOIX_DE_PENDRAGON, caseDExperience, modificateursDesActions, modificateursDeHauteur, modificateurDuTir, valeurDuTestDeGloire, traitOpposeATester, issueDuSecondTest, type RegleDePendragon,
 } from './pendragon';
 
 /**
@@ -314,5 +314,29 @@ describe('Planter sa lance au jet', () => {
         } }).pendragon.opposition!;
         expect(avec('planter').lanceADeuxMains).toBe(true);
         expect(avec('attaquer').lanceADeuxMains).toBeUndefined();
+    });
+});
+
+/** Le tir à distance et le zigzag (02/12/2026, « passe aux actions à distance ») : p. 143, 151-153. */
+describe('le tir à distance au jet', () => {
+    it('p. 152 : portée, bouclier, couvert, vent, zigzag, surprise ; une cible immobile ôte 5 à la pénalité de distance', () => {
+        expect(modificateurDuTir({ portee: 'longue', bouclier: -10, couvert: -5 })).toBe(-25);
+        expect(modificateurDuTir({ portee: 'moyenne', immobile: true })).toBe(0);
+        expect(modificateurDuTir({ portee: 'longue', immobile: true, surprise: true })).toBe(0);
+        expect(modificateurDuTir({ vent: -10, armeLancee: true, zigzag: -5 })).toBe(-5);
+    });
+
+    it('p. 151 : une volée, chaque tir à la moitié — Arc 15 → 8, à portée moyenne 3 ; sans opposition', () => {
+        const r = lancerPendragon(15, des(3, 1), { choix: { ...CHOIX_DE_PENDRAGON, opposition: 'adversaire', valeurAdverse: 12, tirADistance: true, tir: { volee: true, portee: 'moyenne' } } });
+        expect(r.pendragon.valeur).toBe(3);
+        expect(r.pendragon.issue).toBe('critique');
+        expect(r.pendragon.opposition).toBeUndefined();
+        expect(r.pendragon.tir).toEqual({ volee: true });
+    });
+
+    it('p. 143 : se mouvoir en zigzag — +5 sans armure, sans opposition', () => {
+        const r = lancerPendragon(16, des(10), { choix: { ...CHOIX_DE_PENDRAGON, zigzag: true, sansArmure: true } });
+        expect(r.pendragon.valeur).toBe(21);
+        expect(r.pendragon.zigzag).toBe(true);
     });
 });

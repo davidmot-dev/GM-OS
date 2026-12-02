@@ -15933,11 +15933,36 @@ captures. Non commité.
 
 **Suite du 02/12 :** David : « c'est testé, commit tout » : 🟢, commité.
 
+### 308 · Pendragon — le tir à distance et les points de vie du destrier — 02/12/2026
+
+David : « passe aux actions à distance et les points de vie du destrier », puis « fermé, tout d'un coup,
+vas-y » après le plan et trois choix (quatre champs simples sur la fiche du cavalier ; remise à zéro à la
+main ; calmé sur un succès de Contrôler, effacé à la blessure suivante). Livre du joueur p. 143, 151-153,
+166, 176, 181. **Aucun changement de pilote.**
+
+- `systemes/pendragon.ts` : `tirADistance`, `OptionsDeTir`, `modificateurDuTir`, `zigzag`/`sansArmure`
+  (tests sans opposition, marqués `tir` et `zigzag` sur le jet). « Préparer » : « Tir à distance » et ses
+  réglages (`OptionsDuTir`), « Se mouvoir en zigzag », « Sans armure ».
+- **Défaut corrigé** : `lireLesDegats` (`tourDePendragon.ts`) ignorait « –1D6 » et « Maximum ND6 » ; un
+  arc de guerre faisait les dégâts pleins du personnage.
+- `TirDePendragon.tsx` : cartes `TirDePendragon` (cible, arme de jet par défaut, armure seule,
+  localisation 1D6, second tir de la volée) et `ZigzagDePendragon`.
+- `destrierDePendragon.ts` (`lireLeDestrier`, `blesserLeDestrier`, `localiserLeProjectile`),
+  `destrierDuCombattant.ts` (`blesserLeDestrierDu`, par `ecrireLaFicheDuCombattant`), bloc
+  `DestrierDePendragon.tsx` sur `CombatCard` ; la lance plantée note les points au destrier ; le panneau
+  pré-remplit Contrôler sa monture et note le cheval calmé.
+
+**Vérifié :** 15 essais neufs (Hunwulf tire à l'arc de guerre dans le destrier de Clarion) ; `tsc -b` et
+lint muets. **Reste :** essai de David ; l'écurie (PDR-M4) ; captures. Non commité.
+
+**Suite du 02/12 :** David : « commit et fait l'écurie » : commité avant son essai, qui reste attendu (🟠).
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 243 | **Pendragon — Planter sa lance et Harponner** | § 307 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | Reste : distance, santé du destrier, écurie, captures |
+| 244 | **Pendragon — tir à distance et destrier blessé** | § 308 ; 🟠 livré le 02/12 ; pilote inchangé ; défaut des dégâts « –1D6, Maximum » corrigé | « Tir à distance » sur une cible montée ; le bloc Destrier ; « Contrôler sa monture » pré-rempli | Essai de David ; reste : écurie, captures |
+| 243 | **Pendragon — Planter sa lance et Harponner** | § 307 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 242 | **Pendragon — les chevaux** | § 306 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 241 | **Pendragon — la rixe** | § 305 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 240 | **Pendragon — l'Inspiration** | § 304 ; 🟢 essayé par David le 02/12 | — | — |

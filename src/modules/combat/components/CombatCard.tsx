@@ -9,6 +9,7 @@ import { HealthManager } from '../../session/components/health/HealthManager';
 import { DoseDeRadiations } from './DoseDeRadiations';
 import { RessourcesDeTraveller } from './RessourcesDeTraveller';
 import { SanteDePendragon } from './SanteDePendragon';
+import { DestrierDePendragon } from './DestrierDePendragon';
 import { estHorsDeCombat, santeAffichee, maximumDeLaJauge, champDeSantePrincipale, santeDesAtteintes } from '../logic/SanteDuCombattant';
 import type { HealthSystem } from '../../session/useSessionOSStore';
 import { Bouton, Icone } from '../../../components/socle';
@@ -638,6 +639,8 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
             {activeDriver?.combat?.blessuresPendragon && (
                 <SanteDePendragon combattant={combatant} regle={activeDriver.combat.blessuresPendragon} valeurs={ficheLue.valeurs} />
             )}
+            {/* 02/12/2026 : Pendragon — les points de vie du destrier, d'un tour à l'autre (p. 181). */}
+            {activeDriver?.combat?.blessuresPendragon && <DestrierDePendragon combattant={combatant} valeurs={ficheLue.valeurs} />}
             {activeDriver?.jet?.deltaGreen && <div className="mx-3 my-2"><DommagesDeltaGreen attaquant={combatant} regle={activeDriver.jet.deltaGreen} /></div>}
             {/* Blade Runner : la protection se lance à chaque coup subi. */}
             <ProtectionDuCombattant combatant={combatant} valeurs={ficheLue.valeurs} />

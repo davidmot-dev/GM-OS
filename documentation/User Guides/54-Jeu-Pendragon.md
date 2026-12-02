@@ -6,7 +6,8 @@
 > La 2.0.0 (le jet, la fiche) et la 2.1.0 (le combat et la santé) ont été réimportées et essayées par
 > David le 02/12, comme la 2.2.0 (case d'expérience, test de Gloire) et les traits face aux passions.
 > Les traits dirigés, les Obsessions et leur naissance, l'Inspiration, la rixe, les chevaux, Planter sa
-> lance et Harponner, essayés par David le 02/12, et les actions de combat n'ont rien changé au pilote. Thème
+> lance et Harponner, essayés par David le 02/12, les actions de combat, le tir et le destrier blessé
+> n'ont rien changé au pilote. Thème
 > `pendragon`, fiche de personnage HTML, bannière et identité visuelle livrés le même jour par GM-OS
 > Studio. Retour à
 > [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -277,6 +278,38 @@ Deux actions de plus dans les menus, à pied (p. 141-142) :
   finit le tour au sol, avec **1D6 de chute sans armure** si elle était à cheval (« Adversaire à
   cheval ») — le 1D6 d'Harponner, pas la table 7.4.
 
+### Le tir à distance et le zigzag
+
+Deux tests **sans opposition** de plus à « Préparer » (p. 143, 151-153) :
+
+- **Tir à distance**, avec la compétence du jet (Arc, Arbalète, Arme lancée…) et ses modificateurs :
+  portée (moyenne −5, longue −10), bouclier d'une cible qui se sait visée (moyen −5, grand −10 : table
+  9.4), couvert (−5, −10, −15), vent (−5, −10 ; sans effet sur une « Arme lancée »), « La cible zigzague »
+  (−5 ou −10), « Cible immobile » (5 de moins à la pénalité de distance), « Surprise » (+5). **Volée** :
+  deux tirs, chacun à la moitié de la compétence ; le second se lance sous le résultat. Réussi, la carte
+  **Tir** : la cible choisie dans Combat-OS, l'arme de jet de la fiche, ses dégâts (+4D6 sur un
+  critique) ; **ni bouclier ni parade**, l'armure seule (p. 152). « À cheval » sur la cible : « Qui est
+  touché ? » lance 1D6 — de 1 à 4 le cheval (son armure naturelle, puis le bloc Destrier), sur 5 ou 6 le
+  cavalier.
+- **Se mouvoir en zigzag** : le Mouvement, « Sans armure » +5 ; la carte dit le malus du tireur (−10 sur
+  un critique, −5 sur un succès) et le déplacement permis.
+
+Les dégâts « Personnage –1D6, Maximum 5D6 » de la table des armes de jet (p. 166) se lisent désormais :
+jusqu'au 02/12, le « –1D6 » et le « Maximum » étaient ignorés, et un arc faisait les dégâts pleins.
+
+### Le destrier blessé
+
+La carte d'un combattant de Pendragon, dans Combat-OS, porte un bloc **Destrier** dès que sa fiche a
+des « Destrier — Points de vie » (p. 181) : points de vie restants, points perdus pendant ce combat,
+« Blesser le destrier » (des points qui ont passé son armure) et « Remettre à zéro » (cheval soigné ou
+combat fini — à la main). Le tir qui touche le cheval et la lance plantée dans la monture y écrivent
+d'eux-mêmes. À **5 points ou plus dans un même round**, le bloc et le journal rappellent ses blessures
+(majeure au moins sa CON, mort à zéro) et le test d'Équitation du tour suivant à −(points perdus) ;
+« Points perdus par le cheval » de « Contrôler sa monture » se remplit depuis la fiche, et un succès
+note le cheval **calmé** jusqu'à sa prochaine blessure. Le suivi tient en quatre champs simples de la
+fiche du cavalier (`destrier_pv_perdus`, `destrier_perdus_round`, `destrier_round`, `destrier_calme`),
+hors de la fiche HTML.
+
 ## La fiche et la santé
 
 - **Fiche GM-OS** : quinze sections dans l'ordre de la fiche imprimée — chevalier, caractéristiques,
@@ -310,10 +343,9 @@ Deux actions de plus dans les menus, à pied (p. 141-142) :
 
 ## Ce qui n'est pas encore fait
 
-- Les actions à distance (volée, zigzag) : au modificateur et à la main.
-- Les **points de vie du destrier** d'un tour à l'autre (5 points ou plus dans un tour : ses blessures,
-  puis le test d'Équitation au tour suivant, p. 181) et l'**écurie** — plusieurs chevaux, épuisement
-  (table 10.1), chevaux des tables 10.2 à 10.4 : à suivre à la main (module PDR-M4 proposé).
+- L'**écurie** — plusieurs chevaux, épuisement (table 10.1), chevaux des tables 10.2 à 10.4, guérison
+  du destrier : à suivre à la main (module PDR-M4 proposé). Tirer dans une mêlée (cible au hasard) et
+  la cadence de tir (table 7.5) : au meneur.
 - Une Obsession née d'un rejet public par l'être aimé, ou que le meneur décide : à inscrire à la main
   sur une ligne « Trait dirigé ». La crise de passion après un échec spectaculaire en étant Inspiré
   (p. 77) : un geste du meneur, au test de passion.

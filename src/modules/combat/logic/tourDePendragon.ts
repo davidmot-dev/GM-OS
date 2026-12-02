@@ -257,13 +257,21 @@ export function lireLesDegats(texte: unknown, valeurs: Record<string, unknown>):
     const dmg = Math.max(0, Math.trunc(nombre(valeurs.combat_weapon_damage) ?? 0));
     const rixe = Math.max(0, Math.trunc(nombre(valeurs.combat_brawl_damage) ?? 0));
     const destrier = Math.max(0, Math.trunc(nombre(valeurs.horses_war_damage) ?? 0));
-    const plus = [...t.matchAll(/\+\s*(\d+)\s*d\s*6/gi)].reduce((s, m) => s + Number(m[1]), 0);
+    /*
+      Les armes de jet (02/12/2026, « passe aux actions à distance » ; p. 166) : « Personnage –1D6,
+      Maximum 5D6 ». Jusqu'ici, le « –1D6 » et le « Maximum » étaient ignorés : un arc faisait les dégâts
+      pleins du personnage.
+    */
+    const plus = [...t.matchAll(/\+\s*(\d+)\s*d\s*6/gi)].reduce((s, m) => s + Number(m[1]), 0)
+        - [...t.matchAll(/[-–−]\s*(\d+)\s*d\s*6/gi)].reduce((s, m) => s + Number(m[1]), 0);
+    const maximum = t.match(/maximum\s*(\d+)\s*d\s*6/i);
+    const borne = (des: number) => Math.max(0, maximum ? Math.min(des, Number(maximum[1])) : des);
     const fixePlus = [...t.matchAll(/\+\s*(\d+)(?!\s*d)\b/gi)].reduce((s, m) => s + Number(m[1]), 0);
-    if (/rixe/i.test(t)) return { des: plus, fixe: rixe + fixePlus, libelle: t };
-    if (/charge|cheval/i.test(t)) return { des: destrier + plus, fixe: fixePlus, libelle: t };
+    if (/rixe/i.test(t)) return { des: borne(plus), fixe: rixe + fixePlus, libelle: t };
+    if (/charge|cheval/i.test(t)) return { des: borne(destrier + plus), fixe: fixePlus, libelle: t };
     const direct = t.match(/^(\d+)\s*d\s*6/i);
-    if (direct && !/personnage/i.test(t)) return { des: Number(direct[1]) + plus, fixe: fixePlus, libelle: t };
-    return { des: dmg + plus, fixe: fixePlus, libelle: t || 'Personnage' };
+    if (direct && !/personnage/i.test(t)) return { des: borne(Number(direct[1]) + plus), fixe: fixePlus, libelle: t };
+    return { des: borne(dmg + plus), fixe: fixePlus, libelle: t || 'Personnage' };
 }
 
 /** La parade d'une arme sans bouclier (table 8.1) : épée +3, scramasaxe +1. */

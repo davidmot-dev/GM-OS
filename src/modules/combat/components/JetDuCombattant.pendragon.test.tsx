@@ -5,6 +5,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 vi.mock('../../journal/consignerLeJet', () => ({ consignerLeJet: () => {} }));
 
 import { JetDuCombattant } from './JetDuCombattant';
+import { DestrierDePendragon } from './DestrierDePendragon';
 import { useCombatStore } from '../useCombatStore';
 import { DiceEngine } from '../../dice/DiceEngine';
 import { jeuDuCombat, jetDuCombattantPossible } from '../logic/jetDuCombattant';
@@ -37,7 +38,8 @@ const FICHE = {
 } as unknown as SheetTemplate;
 // Hunwulf le Rouge (p. 190) : FOR 18 ; Épée 17, Dégâts 6D6.
 const HUNWULF = { skills_sword_value: 17, skills_spear_value: 10, combat_weapon_damage: 6, attacks_0_weapon: 'Épée', attacks_0_value: 17, attacks_0_damage: 'Personnage',
-    skills_brawling_value: 12, combat_brawl_damage: 6, skills_horsemanship_value: 14, horses_war_damage: 6, attributes_strength: 18 };
+    skills_brawling_value: 12, combat_brawl_damage: 6, skills_horsemanship_value: 14, horses_war_damage: 6, attributes_strength: 18,
+    attacks_1_weapon: 'Arc de guerre', attacks_1_value: 15, attacks_1_damage: 'Personnage –1D6 Maximum 5D6' };
 const CLARION = { skills_sword_value: 15, combat_weapon_damage: 5, attacks_0_weapon: 'Épée', attacks_0_value: 15, armour_total: 10, armour_shield: 'Écu', attributes_size: 12,
     skills_horsemanship_value: 14, horses_war_size: 40, horses_war_dexterity: 13, horses_war_damage: 6, horses_war_armour: 5, horses_war_hp: 55 };
 
@@ -198,6 +200,40 @@ describe('Pendragon dans Combat-OS (C2)', () => {
         fireEvent.click(screen.getByText('Lancer 1D6 de chute'));
         fireEvent.click(screen.getByText('Appliquer 4 de chute, sans armure'));
         expect(applique).toHaveBeenCalledWith(4, 'Dégâts', [clarion.id]);
+    });
+
+    // Le tir à distance et le destrier (02/12/2026, « passe aux actions à distance et les points de vie du destrier ») : p. 151-152, 181.
+    it('p. 152 : Hunwulf tire sur Clarion à cheval (portée moyenne, 17 − 5) — un 12 critique ; un 4 touche le cheval : 9D6 de son arc de guerre, armure 5, au destrier', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        fireEvent.click(screen.getByLabelText('Tir à distance'));
+        expect(screen.queryByLabelText('Opposition')).toBeNull();
+        fireEvent.change(screen.getByLabelText('Portée'), { target: { value: 'moyenne' } });
+        suite(12);
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        fireEvent.change(screen.getByLabelText('Cible du tir'), { target: { value: clarion.id } });
+        expect((screen.getByLabelText('Arme du tir') as HTMLSelectElement).value).toBe('1');
+        fireEvent.click(screen.getByLabelText('Cible montée'));
+        suite(4, ...Array(9).fill(5));
+        fireEvent.click(screen.getByText('Qui est touché ? (1D6)'));
+        expect(document.querySelector('[data-localisation-du-tir]')!.textContent).toMatch(/le cheval/);
+        fireEvent.click(screen.getByText(/Lancer 9D6/));
+        expect(document.querySelector('[data-calcul-du-tir]')!.textContent).toMatch(/45 − 5 d’armure naturelle du cheval = 40/);
+        fireEvent.click(screen.getByText('Appliquer 40 au destrier de Sire Clarion'));
+        expect(applique).not.toHaveBeenCalled();
+        const apres = useCombatStore.getState().combatants.find(c => c.id === clarion.id)!;
+        expect(apres.sheetData).toMatchObject({ destrier_pv_perdus: 40, destrier_perdus_round: 40 });
+        expect(document.querySelector('[data-tir-applique]')!.textContent).toMatch(/15 restants sur 55.*teste l’Équitation à −40/);
+    });
+
+    it('p. 181 : le bloc « Destrier » — blesser, puis remettre à zéro', () => {
+        const { clarion } = plateau();
+        render(<DestrierDePendragon combattant={clarion} valeurs={CLARION} />);
+        expect(document.querySelector('[data-destrier-pendragon]')!.textContent).toMatch(/Destrier — 55 \/ 55 points de vie/);
+        fireEvent.change(screen.getByLabelText('Points perdus par le destrier'), { target: { value: '6' } });
+        fireEvent.click(screen.getByText('Blesser le destrier'));
+        expect(useCombatStore.getState().combatants.find(c => c.id === clarion.id)!.sheetData).toMatchObject({ destrier_pv_perdus: 6 });
+        expect(document.querySelector('[data-destrier-dernier]')!.textContent).toMatch(/49 restants sur 55/);
     });
 
     it('p. 145 : Hunwulf gifle Clarion — la moitié de ses 6 de Rixe', () => {

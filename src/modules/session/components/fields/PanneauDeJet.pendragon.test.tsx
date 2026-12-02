@@ -233,6 +233,41 @@ describe('Pendragon 2.2.0 au panneau', () => {
         expect(panneau.querySelector('[data-chute-controlee]')).toBeTruthy();
     });
 
+    // Le tir, le zigzag et le destrier (02/12/2026) : p. 143, 151, 181.
+    it('p. 151 : une volée à l’Épée 15 — chaque tir à 8 (la moitié), sans opposition ; un 8 est un critique', () => {
+        const { panneau } = monter('skills_sword_value');
+        fireEvent.click(screen.getByLabelText('Tir à distance'));
+        fireEvent.click(screen.getByLabelText('Volée'));
+        faces(8);
+        lancer();
+        expect((consigner.mock.calls[0][0] as { titre: string }).titre).toMatch(/Volée : Épée \(15, la moitié par tir\)/);
+        expect(panneau.querySelector('[data-tir-de-pendragon]')).toBeTruthy();
+        expect(screen.getByText(/Second tir de la volée \(8\)/)).toBeTruthy();
+    });
+
+    it('p. 143 : se mouvoir en zigzag sans armure — Mouvement 16 + 5 ; un 10 : le tireur prendra −5', () => {
+        const { panneau, ecrire } = monter();
+        fireEvent.click(screen.getByLabelText('Se mouvoir en zigzag'));
+        fireEvent.click(screen.getByLabelText('Sans armure'));
+        faces(10);
+        lancer();
+        expect((consigner.mock.calls[0][0] as { titre: string }).titre).toMatch(/Se mouvoir en zigzag \(Mouvement 16, \+5 sans armure\)/);
+        expect(panneau.querySelector('[data-zigzag-de-pendragon="succes"]')!.textContent).toMatch(/−5/);
+        expect(ecrire).not.toHaveBeenCalled();
+    });
+
+    it('p. 181 : contrôler sa monture — les 3 points perdus par le destrier se lisent sur la fiche ; réussi, le cheval se calme', () => {
+        const ecrire = vi.fn();
+        render(<PanneauDeJet descripteur={JET} dice={DICE} template={FICHE} valeurs={{ ...VALEURS, destrier_pv_perdus: 3 }} ecrireSurLaFiche={ecrire} />);
+        fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'skills_sword_value' } });
+        fireEvent.click(screen.getByLabelText('À cheval'));
+        fireEvent.click(screen.getByLabelText('Contrôler sa monture'));
+        expect((screen.getByLabelText('Points perdus par le cheval') as HTMLInputElement).value).toBe('3');
+        faces(6);
+        lancer();
+        expect(ecrire).toHaveBeenCalledWith({ destrier_calme: true });
+    });
+
     it('p. 141 : piétiner se lance avec l’Équitation 12, sans bonus de hauteur ; l’adversaire au sol prend −5 et −5', () => {
         monter('skills_sword_value');
         fireEvent.click(screen.getByLabelText('À cheval'));
