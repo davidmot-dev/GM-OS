@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
     jugerPendragon, opposerPendragon, contreUneValeurFixe, reduireLesBonusOpposes, lancerPendragon,
-    notationDeLaValeur, zonesDuTest, CHOIX_DE_PENDRAGON, caseDExperience, modificateursDesActions, valeurDuTestDeGloire, traitOpposeATester, issueDuSecondTest, type RegleDePendragon,
+    notationDeLaValeur, zonesDuTest, CHOIX_DE_PENDRAGON, caseDExperience, modificateursDesActions, modificateursDeHauteur, valeurDuTestDeGloire, traitOpposeATester, issueDuSecondTest, type RegleDePendragon,
 } from './pendragon';
 
 /**
@@ -273,5 +273,35 @@ describe('les modificateurs de la rixe', () => {
         const r = lancerPendragon(13, des(5, 10), { choix: { ...CHOIX_DE_PENDRAGON, opposition: 'adversaire', valeurAdverse: 12, action: 'saisir', rixe: { uneMain: true } } });
         expect(r.pendragon.valeur).toBe(8);
         expect(r.totalDisplay).toMatch(/Saisir \(Rixe\) contre Attaquer/);
+    });
+});
+
+/** Les chevaux (02/12/2026, « passe aux chevaux ») : p. 139, 141, 147. */
+describe('les chevaux au jet', () => {
+    it('p. 147 : un cavalier contre un adversaire à pied, +5/−5 ; deux cavaliers, rien', () => {
+        expect(modificateursDeHauteur({ personnage: true, adversaire: false }, 'attaquer', 'attaquer')).toEqual({ personnage: 5, adversaire: -5 });
+        expect(modificateursDeHauteur({ personnage: false, adversaire: true }, 'attaquer', 'attaquer')).toEqual({ personnage: -5, adversaire: 5 });
+        expect(modificateursDeHauteur({ personnage: true, adversaire: true }, 'attaquer', 'attaquer')).toEqual({ personnage: 0, adversaire: 0 });
+    });
+
+    it('p. 141 : piétiner — l’adversaire −5, et le cavalier sans son bonus de hauteur', () => {
+        expect(modificateursDesActions('pietiner', 'attaquer', undefined, { personnage: true, adversaire: false })).toEqual({ personnage: 0, adversaire: -10 });
+    });
+
+    it('p. 139 : contrôler sa monture — sans opposition, −5 non entraînée, moins les points perdus par le cheval', () => {
+        const r = lancerPendragon(15, des(7, 1), { choix: {
+            ...CHOIX_DE_PENDRAGON, opposition: 'adversaire', valeurAdverse: 12, controlerSaMonture: true, montureNonEntrainee: true, pointsPerdusDuCheval: 3,
+        } });
+        expect(r.pendragon.valeur).toBe(7);
+        expect(r.pendragon.issue).toBe('critique');
+        expect(r.pendragon.opposition).toBeUndefined();
+        expect(r.pendragon.controleDeMonture).toBe(true);
+    });
+
+    it('le jet garde qui était à cheval, pour le tour de combat', () => {
+        const r = lancerPendragon(15, des(5, 10), { choix: { ...CHOIX_DE_PENDRAGON, opposition: 'adversaire', valeurAdverse: 12, montures: { personnage: false, adversaire: true } } });
+        expect(r.pendragon.opposition!.montures).toEqual({ personnage: false, adversaire: true });
+        expect(r.pendragon.valeur).toBe(10);
+        expect(r.pendragon.opposition!.valeur).toBe(17);
     });
 });

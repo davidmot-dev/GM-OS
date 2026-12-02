@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-    attaquesDePendragon, calculerLeCoup, competenceDAttaque, desALancer, lireLesDegats, protectionDuBouclier, resoudreLeTour, valeurDArmeDe,
+    attaquesDePendragon, calculerLeCoup, competenceDAttaque, desALancer, direLaChute, lireLesDegats, protectionDuBouclier, resoudreLeTour, valeurDArmeDe,
 } from './tourDePendragon';
 import type { ActionDePendragon, IssueDePendragon } from '../../dice/systemes/pendragon';
 import { lancerPendragon } from '../../dice/systemes/pendragon';
@@ -182,5 +182,18 @@ describe('la rixe avancée', () => {
         const perdu = resoudreLeTour(t('echec', 15), t('succes', 12), undefined, avec('liberer', 'defendre'));
         expect(perdu.saisies).toEqual([{ genre: 'saisir', auteur: 'adversaire', cible: 'personnage', critique: false }]);
         expect(resoudreLeTour(t('echec', 15), t('succes', 12), undefined, avec('liberer', 'saisir')).saisies).toHaveLength(1);
+    });
+});
+
+/** Les chevaux (02/12/2026, « passe aux chevaux ») : p. 141, 150. */
+describe('les chevaux au tour de combat', () => {
+    it('p. 141 : piétiner gagné porte un coup du cheval ; son échec critique ne fait lâcher aucune arme', () => {
+        expect(resoudreLeTour(t('succes', 12), t('succes', 8), undefined, { personnage: 'pietiner', adversaire: 'attaquer' }).coups[0]).toMatchObject({ cheval: true });
+        expect(resoudreLeTour(t('echec-critique', 20), t('succes', 8), undefined, { personnage: 'pietiner', adversaire: 'attaquer' }).armesPerdues).toEqual([]);
+    });
+
+    it('p. 150 : un cavalier qui tombe tente une Chute contrôlée ; à pied, le texte d’avant', () => {
+        expect(direLaChute('a-terre', 'Clarion', true)).toMatch(/Chute contrôlée \(table 7\.4/);
+        expect(direLaChute('a-terre', 'Clarion')).toMatch(/1D6 et son arme lâchée/);
     });
 });

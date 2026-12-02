@@ -83,12 +83,14 @@ import {
 import { lireSymbaroum, sansCritiqueDeBase, type NatureDuTest } from '../../../dice/systemes/symbaroumRegles';
 import { PreparationBarbarians, SuitesBarbarians } from './BarbariansAuJet';
 import { PreparationPendragon } from './PendragonAuJet';
-import { ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, CHAMP_DE_RIXE, actionsEffectives, CHOIX_DE_PENDRAGON, LIBELLES_DES_ACTIONS, caseDExperience, issueDuSecondTest, lancerPendragon, traitOpposeATester, valeurDuTestDeGloire, type CaseDExperience, type ChoixDePendragon, type JetDePendragon } from '../../../dice/systemes/pendragon';
+import { ACTIONS_A_L_EQUITATION, ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, CHAMP_D_EQUITATION, CHAMP_DE_RIXE, actionsEffectives, CHOIX_DE_PENDRAGON, LIBELLES_DES_ACTIONS, caseDExperience, issueDuSecondTest, lancerPendragon, traitOpposeATester, valeurDuTestDeGloire, type CaseDExperience, type ChoixDePendragon, type JetDePendragon } from '../../../dice/systemes/pendragon';
 import { CroixDePendragon, IssueDObsession, SecondTestDePendragon, type ObsessionAffichee, type SecondTestAffiche } from './CroixDePendragon';
 import { avariceParLeBonus, EFFETS_DES_OBSESSIONS, issueDeLaTable41, ligneLibre, modificateurDirige, naissancePossible, nouvelleValeurDObsession, traitsDiriges, type NaissancePossible } from '../../../dice/systemes/traitsDirigesDePendragon';
 import { NaissanceDObsession } from './ObsessionAuJet';
 import { CLE_INSPIRATION, inspirationNee, LIBELLES_D_INSPIRATION, lireInspiration, modificateurDInspiration, peutRecevoirLInspiration, type InspirationDePendragon } from '../../../dice/systemes/inspirationDePendragon';
 import { TourDeCombatDePendragon } from '../../../combat/components/TourDeCombatDePendragon';
+import { ControleDeMonture } from '../../../combat/components/MontureDePendragon';
+import { plafondDEquitation } from '../../../combat/logic/montureDePendragon';
 import { PreparationTraveller, SuitesTraveller } from './TravellerAuJet';
 import { PsioniqueTraveller } from './PsioniqueTraveller';
 import { talentDeLaCompetence } from '../../../dice/systemes/pouvoirsPsioniques';
@@ -600,7 +602,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
       Actions de combat (02/12/2026, « passe aux actions de combat ») : Esquiver et Se désengager se lancent
       contre le Mouvement de la fiche, sans Attribut ni case d'expérience (p. 140, 143).
     */
-    const actionPendragon = choixPendragon.opposition === 'adversaire'
+    // Contrôler sa monture est un test sans opposition : aucune action ne s'y joue (p. 139).
+    const actionPendragon = choixPendragon.opposition === 'adversaire' && !choixPendragon.controlerSaMonture
         ? actionsEffectives(choixPendragon.action, choixPendragon.actionAdverse).personnage : 'attaquer';
     const mouvementLu = Number(valeurs.combat_movement);
     const mouvementPendragon = reglePendragon && String(valeurs.combat_movement ?? '').trim() !== '' && Number.isFinite(mouvementLu) ? Math.trunc(mouvementLu) : null;
@@ -1182,13 +1185,35 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
       Se libérer se lancent avec la Rixe, même ouvert depuis Épée (p. 144-147) ; la case cochée est la sienne.
       Les modificateurs du meneur restent : on remplace la valeur de l'arme par celle de la Rixe.
     */
-    const rixeLuePendragon = Number(valeurs[CHAMP_DE_RIXE]);
-    const rixePendragon = reglePendragon && String(valeurs[CHAMP_DE_RIXE] ?? '').trim() !== '' && Number.isFinite(rixeLuePendragon) ? Math.trunc(rixeLuePendragon) : null;
-    const aLaRixePendragon = !!reglePendragon && !gloirePendragon && ACTIONS_A_LA_RIXE.includes(actionPendragon) && rixePendragon !== null
-        && jet.composantes[0]?.champ !== CHAMP_DE_RIXE;
-    const valeurALaRixePendragon = aLaRixePendragon ? jet.seuil - (jet.composantes[0]?.valeur ?? 0) + rixePendragon! : 0;
-    const titreALaRixePendragon = aLaRixePendragon ? `${LIBELLES_DES_ACTIONS[actionPendragon]} (Rixe ${valeurALaRixePendragon})` : '';
-    const champPendragon = aLaRixePendragon ? CHAMP_DE_RIXE : jet.composantes[0]?.champ;
+    /*
+      Les chevaux (02/12/2026, « passe aux chevaux ») : Piétiner et Contrôler sa monture se lancent de même
+      avec l'Équitation (p. 139, 141) ; « À cheval », la valeur de base d'une arme ne dépasse pas
+      l'Équitation, les modificateurs s'ajoutant ensuite (p. 149).
+    */
+    const entierPendragon = (v: unknown): number | null => {
+        if (!reglePendragon || v === undefined || v === null || String(v).trim() === '') return null;
+        const n = Number(v);
+        return Number.isFinite(n) ? Math.trunc(n) : null;
+    };
+    const rixePendragon = entierPendragon(valeurs[CHAMP_DE_RIXE]);
+    const equitationPendragon = entierPendragon(valeurs[CHAMP_D_EQUITATION]);
+    const champBasculePendragon = !reglePendragon || gloirePendragon ? null
+        : choixPendragon.controlerSaMonture ? CHAMP_D_EQUITATION
+        : ACTIONS_A_LA_RIXE.includes(actionPendragon) ? CHAMP_DE_RIXE
+        : ACTIONS_A_L_EQUITATION.includes(actionPendragon) ? CHAMP_D_EQUITATION : null;
+    const valeurBasculePendragon = champBasculePendragon === CHAMP_DE_RIXE ? rixePendragon : champBasculePendragon === CHAMP_D_EQUITATION ? equitationPendragon : null;
+    const basculePendragon = champBasculePendragon !== null && valeurBasculePendragon !== null && jet.composantes[0]?.champ !== champBasculePendragon;
+    const champPendragon = basculePendragon ? champBasculePendragon! : jet.composantes[0]?.champ;
+    const baseDeLArmePendragon = basculePendragon ? valeurBasculePendragon! : (jet.composantes[0]?.valeur ?? 0);
+    const basePlafonneePendragon = choixPendragon.montures?.personnage && !choixPendragon.controlerSaMonture
+        ? plafondDEquitation(champPendragon, baseDeLArmePendragon, equitationPendragon) : baseDeLArmePendragon;
+    const plafonneePendragon = basePlafonneePendragon < baseDeLArmePendragon;
+    // La valeur du jet : celle du descripteur, l'Attribut remplacé (Rixe, Équitation) ou plafonné (p. 149).
+    const valeurDuJetPendragon = basculePendragon || plafonneePendragon ? jet.seuil - (jet.composantes[0]?.valeur ?? 0) + basePlafonneePendragon : jet.seuil;
+    const titreDuJetPendragon = !reglePendragon || gloirePendragon ? ''
+        : choixPendragon.controlerSaMonture && champPendragon === CHAMP_D_EQUITATION ? `Contrôler sa monture (Équitation ${valeurDuJetPendragon})`
+        : basculePendragon ? `${LIBELLES_DES_ACTIONS[actionPendragon]} (${champBasculePendragon === CHAMP_DE_RIXE ? 'Rixe' : 'Équitation'} ${valeurDuJetPendragon})`
+        : plafonneePendragon ? `${template.sections.flatMap(sec => sec.fields).find(f => f.id === champPendragon)?.label ?? 'L’arme'} à cheval, plafonnée par l’Équitation (${valeurDuJetPendragon})` : '';
     const traitsPendragon = Object.keys(reglePendragon?.opposes ?? {});
     const estUnTraitPendragon = !!champPendragon && traitsPendragon.includes(champPendragon);
     const estUnePassionPendragon = !!champPendragon && !!reglePendragon?.passions?.includes(champPendragon);
@@ -1426,7 +1451,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     // Un jeu qui ne compose rien depuis la fiche est prêt d'emblée. Les
     // composantes de la réserve comptent autant que celles du seuil : lancer
     // sans attribut ni compétence donnerait une poignée de dés arbitraire.
-    const pret = gloirePendragon || auMouvementPendragon || composantesARetenir.every(c => c.facultative || choix[c.id]) && jet.avertissements.length === 0
+    const pret = gloirePendragon || auMouvementPendragon || basculePendragon || composantesARetenir.every(c => c.facultative || choix[c.id]) && jet.avertissements.length === 0
         && !(reglePendragon && choixPendragon.opposition === 'interieur' && !interieurPendragon)
         && !(suitesAlien && resultat?.rolls.some(d => d.source === 'gear' && d.val === 1) && !paniqueJouee)
         && !(suitesAlien && jet.nombreDeDes + jet.desSecondaires === 0);
@@ -1549,7 +1574,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         */
         const poigneeDite = jet.desEchelonnes.map(d => `D${d.faces}`).join(' + ');
         const enTete = (gloirePendragon ? `Test de Gloire (${valeurDeGloire})` : auMouvementPendragon ? titreAuMouvementPendragon
-            : aLaRixePendragon ? titreALaRixePendragon : jet.composantes.length > 0
+            : titreDuJetPendragon ? titreDuJetPendragon : jet.composantes.length > 0
             ? `Jet : ${jet.composantes.map(c => c.label).join(' + ')} (seuil ${jet.seuil})`
             : jet.desEchelonnes.length > 0
                 ? `Jet : ${poigneeDite}`
@@ -1808,8 +1833,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             // Pendragon : un d20 contre la valeur modifiée, critique s'il l'égale (p. 28-31).
             : reglePendragon
             ? lancerPendragon(gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon!
-                : (aLaRixePendragon ? valeurALaRixePendragon : jet.seuil) + modDirigePendragon, () => DiceEngine.roll(20), {
-                caracteristique: !gloirePendragon && !auMouvementPendragon && !aLaRixePendragon && caracteristiquePendragon, choix: choixPendragonDuJet,
+                : valeurDuJetPendragon + modDirigePendragon, () => DiceEngine.roll(20), {
+                caracteristique: !gloirePendragon && !auMouvementPendragon && !basculePendragon && caracteristiquePendragon, choix: choixPendragonDuJet,
                 sansCroix: gloirePendragon || auMouvementPendragon,
             })
             // Traveller : 2D (3D sous un Coup de pouce ou du sort) + MD contre le nombre cible (p. 59-61).
@@ -2212,8 +2237,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             ? `Test de Gloire (${valeurDeGloire})`
             : auMouvementPendragon
             ? titreAuMouvementPendragon
-            : aLaRixePendragon
-            ? titreALaRixePendragon
+            : titreDuJetPendragon
+            ? titreDuJetPendragon
             : jet.composantes.length > 0
             ? jet.composantes.map(c => c.label).join(' + ')
             // Shadowrun : « Armes à distance + Agilité (11 dés, 7 de risque) », la compétence par son libellé.
@@ -3718,8 +3743,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     )}
                     {reglePendragon && (
                         <PreparationPendragon choix={choixPendragon} setChoix={setChoixPendragon} mouvement={mouvementPendragon}
-                            valeur={gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : (aLaRixePendragon ? valeurALaRixePendragon : jet.seuil) + modDirigePendragon}
-                            rixe={rixePendragon}
+                            valeur={gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : valeurDuJetPendragon + modDirigePendragon}
+                            rixe={rixePendragon} equitation={equitationPendragon}
                             diriges={dirigesPreparesPendragon}
                             {...(inspirationPendragon ? { inspiration: {
                                 texte: `${LIBELLES_D_INSPIRATION[inspirationPendragon.etat]} par ${inspirationPendragon.libelle}, +${inspirationPendragon.bonus}`,
@@ -4502,6 +4527,13 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                                 ligne={ligneLibre(valeurs, template.sections)}
                                 {...(ecrireSurLaFiche ? { ecrire: ecrireSurLaFiche } : {})}
                                 consigner={(titre, r) => redire(titre, r)} />
+                        )}
+                        {/* Les chevaux (02/12/2026) : ce que permet un test de Contrôler sa monture, et la Chute contrôlée d'un échec critique (p. 139, 150). */}
+                        {reglePendragon && !pourLesJoueurs && (resultat as JetDePendragon | null)?.pendragon?.controleDeMonture && (
+                            <ControleDeMonture key={`controle-${comptePendragon}`} jet={resultat as JetDePendragon} equitation={equitationPendragon}
+                                {...(pendragonDuCombattant ? { personnageId: pendragonDuCombattant.combattant } : {})}
+                                {...(personnageId ? { personnagePersonnageId: personnageId } : {})}
+                                {...(nomDuPersonnage ? { nomDuPersonnage } : {})} />
                         )}
                         {/* C2 (02/12/2026) : Pendragon — le tour de combat d'un test opposé à un adversaire, chez le meneur (table 7.1, p. 132-134). */}
                         {reglePendragon && !pourLesJoueurs && (resultat as JetDePendragon | null)?.pendragon?.opposition?.genre === 'adversaire' && (

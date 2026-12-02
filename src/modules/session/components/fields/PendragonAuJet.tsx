@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-    ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, actionsEffectives, LIBELLES_DES_ACTIONS, modificateurDeRixe, modificateursDesActions, zonesDuTest,
+    ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, actionsEffectives, LIBELLES_DES_ACTIONS, modificateurDeRixe, modificateursDeHauteur, modificateursDesActions, zonesDuTest,
     type ActionDePendragon, type ChoixDePendragon, type OptionsDeRixe,
 } from '../../../dice/systemes/pendragon';
 
@@ -49,6 +49,8 @@ export const PreparationPendragon: React.FC<{
     mouvement?: number | null;
     /** La Rixe de la fiche, avec laquelle se lancent les actions de rixe (p. 144-147). */
     rixe?: number | null;
+    /** L'Équitation de la fiche : Piétiner, Contrôler sa monture, la limite des armes à cheval (p. 139-149). */
+    equitation?: number | null;
     /** Les traits dirigés qui touchent le trait du test : leur ligne, ce qu'ils lui font, l'effet d'une Obsession. */
     diriges?: readonly { ligne: number; cible: string; effet: string; rappel?: string }[];
     /** Un rappel du livre sur l'Attribut retenu (Égoïste au-delà de 20 : l'Avarice, p. 72). */
@@ -58,7 +60,7 @@ export const PreparationPendragon: React.FC<{
         texte: string; liee?: string; effet?: number; peutLier: boolean; lier: boolean;
         setLier: (v: boolean) => void; finir?: () => void;
     };
-}> = ({ choix, setChoix, valeur, caracteristique, valeurDeGloire, interieurs = [], traitCelebre, mouvement, rixe, diriges = [], rappel, inspiration }) => (
+}> = ({ choix, setChoix, valeur, caracteristique, valeurDeGloire, interieurs = [], traitCelebre, mouvement, rixe, equitation, diriges = [], rappel, inspiration }) => (
     <div data-preparation-pendragon className="flex flex-col gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-3">
             {valeurDeGloire !== undefined && (
@@ -68,7 +70,35 @@ export const PreparationPendragon: React.FC<{
                     Test de Gloire{valeurDeGloire !== null ? ` (${valeurDeGloire})` : ' (Gloire non saisie)'}
                 </label>
             )}
-            <label className="flex items-center gap-1"><span className={etiquette}>Opposition</span>
+            {/* Les chevaux (02/12/2026, « passe aux chevaux ») : p. 139-150. */}
+            {!choix.testDeGloire && (
+                <label className="flex items-center gap-1" title="À cheval, la valeur de base d’une arme ne dépasse pas l’Équitation ; les modificateurs s’ajoutent ensuite (p. 149). Contre un adversaire à pied : +5/−5 (p. 147).">
+                    <input type="checkbox" aria-label="À cheval" checked={!!choix.montures?.personnage}
+                        onChange={e => setChoix(c => ({ ...c, montures: { personnage: e.target.checked, adversaire: !!c.montures?.adversaire }, ...(e.target.checked ? {} : { controlerSaMonture: false }) }))} />
+                    À cheval{typeof equitation === 'number' ? ` (Équitation ${equitation})` : ''}
+                </label>
+            )}
+            {!choix.testDeGloire && choix.montures?.personnage && (
+                <label className="flex items-center gap-1" title="Un test d’Équitation sans opposition au début du tour : obligatoire sur une monture non entraînée, ou blessée de 5 points ou plus (p. 139, 181).">
+                    <input type="checkbox" aria-label="Contrôler sa monture" checked={!!choix.controlerSaMonture}
+                        onChange={e => setChoix(c => ({ ...c, controlerSaMonture: e.target.checked }))} />
+                    Contrôler sa monture
+                </label>
+            )}
+            {choix.controlerSaMonture && (
+                <>
+                    <label className="flex items-center gap-1">
+                        <input type="checkbox" aria-label="Monture non entraînée" checked={!!choix.montureNonEntrainee}
+                            onChange={e => setChoix(c => ({ ...c, montureNonEntrainee: e.target.checked }))} />
+                        Monture non entraînée (−5)
+                    </label>
+                    <label className="flex items-center gap-1" title="Les points de vie que le cheval a perdus pendant ce combat, en pénalité (p. 139, 181).">Points perdus par le cheval
+                        <input aria-label="Points perdus par le cheval" type="number" min={0} value={choix.pointsPerdusDuCheval ?? 0}
+                            className={`w-14 ${champ}`} onChange={e => setChoix(c => ({ ...c, pointsPerdusDuCheval: Math.max(0, entier(e.target.value)) }))} />
+                    </label>
+                </>
+            )}
+            {!choix.controlerSaMonture && <label className="flex items-center gap-1"><span className={etiquette}>Opposition</span>
                 <select aria-label="Opposition" value={choix.opposition} className={champ}
                     onChange={e => setChoix(c => ({ ...c, opposition: e.target.value as ChoixDePendragon['opposition'] }))}>
                     <option value="aucune">Aucune</option>
@@ -76,8 +106,8 @@ export const PreparationPendragon: React.FC<{
                     <option value="adversaire">Un adversaire</option>
                     {(interieurs.length > 0 || choix.opposition === 'interieur') && <option value="interieur">Conflit intérieur</option>}
                 </select>
-            </label>
-            {choix.opposition === 'interieur' && (
+            </label>}
+            {!choix.controlerSaMonture && choix.opposition === 'interieur' && (
                 <label className="flex items-center gap-1" title="Le trait ou la passion du même personnage qui s’y oppose : les deux se lancent, celui qui l’emporte décide (p. 65, 77).">
                     Contre
                     <select aria-label="Attribut du conflit intérieur" value={choix.champInterieur ?? ''} className={champ}
@@ -90,7 +120,7 @@ export const PreparationPendragon: React.FC<{
                     </select>
                 </label>
             )}
-            {(choix.opposition === 'fixe' || choix.opposition === 'adversaire') && (
+            {!choix.controlerSaMonture && (choix.opposition === 'fixe' || choix.opposition === 'adversaire') && (
                 <label className="flex items-center gap-1"
                     title={choix.opposition === 'fixe'
                         ? 'Il faut réussir ET dépasser cette valeur ; à valeur égale ou inférieure, seul un critique l’emporte (p. 29).'
@@ -100,14 +130,17 @@ export const PreparationPendragon: React.FC<{
                         className={`w-14 ${champ}`} onChange={e => setChoix(c => ({ ...c, valeurAdverse: entier(e.target.value) }))} />
                 </label>
             )}
-            {choix.opposition === 'adversaire' && (
+            {!choix.controlerSaMonture && choix.opposition === 'adversaire' && (
                 <label className="flex items-center gap-1" title="Règle optionnelle : deux bonus de critique opposés se réduisent du plus petit (p. 31).">
                     <input type="checkbox" checked={choix.reduireLesBonus} onChange={e => setChoix(c => ({ ...c, reduireLesBonus: e.target.checked }))} />
                     Réduire les bonus de critique
                 </label>
             )}
         </div>
-        {choix.opposition === 'adversaire' && <ActionsDePendragon choix={choix} setChoix={setChoix} mouvement={mouvement} rixe={rixe} />}
+        {choix.controlerSaMonture && (
+            <span data-controle-pendragon className="text-app-text/60">Contrôler sa monture : un test d’Équitation sans opposition{typeof equitation === 'number' ? ` (${equitation})` : ' (non saisie sur la fiche)'} ; succès, une autre action ce tour ; échec, aucune (p. 139).</span>
+        )}
+        {!choix.controlerSaMonture && choix.opposition === 'adversaire' && <ActionsDePendragon choix={choix} setChoix={setChoix} mouvement={mouvement} rixe={rixe} equitation={equitation} />}
         {inspiration && !choix.testDeGloire && (
             <div data-inspiration-en-cours className="flex flex-wrap items-center gap-2"
                 title="Le bonus va à une seule compétence ou un seul trait, au choix, tant que dure la situation ; sur un trait, l’opposé baisse d’autant (p. 76-78).">
@@ -150,7 +183,7 @@ export const PreparationPendragon: React.FC<{
 );
 
 const ACTIONS: ActionDePendragon[] = ['attaquer', 'outrance', 'defendre', 'esquiver', 'desengager', 'desarmer', 'retenir', 'charge',
-    'mainsNues', 'percuter', 'saisir', 'liberer'];
+    'mainsNues', 'percuter', 'saisir', 'liberer', 'pietiner'];
 
 /** Les deux menus d'action et ce qu'ils changent (p. 137-147). */
 const ActionsDePendragon: React.FC<{
@@ -158,10 +191,12 @@ const ActionsDePendragon: React.FC<{
     setChoix: (maj: (c: ChoixDePendragon) => ChoixDePendragon) => void;
     mouvement?: number | null;
     rixe?: number | null;
-}> = ({ choix, setChoix, mouvement, rixe }) => {
+    equitation?: number | null;
+}> = ({ choix, setChoix, mouvement, rixe, equitation }) => {
     const effectives = actionsEffectives(choix.action, choix.actionAdverse);
     // Les options de rixe ne comptent que pour l'action qui les porte (p. 145-146).
-    const m = modificateursDesActions(effectives.personnage, effectives.adversaire, choix.rixe);
+    const m = modificateursDesActions(effectives.personnage, effectives.adversaire, choix.rixe, choix.montures);
+    const h = modificateursDeHauteur(choix.montures, effectives.personnage, effectives.adversaire);
     const deRixe = modificateurDeRixe(effectives.personnage, choix.rixe);
     const options = (maj: Partial<OptionsDeRixe>) => setChoix(c => ({ ...c, rixe: { ...c.rixe, ...maj } }));
     const rixeDite = `${typeof rixe === 'number' ? ` (${rixe})` : ' (non saisie sur la fiche)'}`;
@@ -181,12 +216,16 @@ const ActionsDePendragon: React.FC<{
             effectives.personnage === 'liberer' ? 'se libérer −10' : '',
             effectives.adversaire === 'liberer' ? 'il se libère : +10' : '',
             deRixe ? `${LIBELLES_DES_ACTIONS[effectives.personnage]} ${deRixe > 0 ? '+' : ''}${deRixe}` : '',
+            effectives.adversaire === 'pietiner' ? 'piétiné −5' : '',
+            h.personnage ? `hauteur ${h.personnage > 0 ? '+' : ''}${h.personnage}` : '',
         ].filter(Boolean).join(', ')}).` : '',
         m.adversaire ? `Valeur adverse : ${m.adversaire > 0 ? '+' : ''}${m.adversaire} (${[
             effectives.adversaire === 'defendre' ? 'se défendre +10' : '',
             effectives.personnage === 'outrance' && !ACTIONS_AU_MOUVEMENT.includes(effectives.adversaire) ? 'contre l’outrance +5' : '',
             effectives.adversaire === 'liberer' ? 'se libérer −10' : '',
             effectives.personnage === 'liberer' ? 'vous vous libérez : +10' : '',
+            effectives.personnage === 'pietiner' ? 'piétiné −5' : '',
+            h.adversaire ? `hauteur ${h.adversaire > 0 ? '+' : ''}${h.adversaire}` : '',
         ].filter(Boolean).join(', ')}).` : '',
         ACTIONS_A_LA_RIXE.includes(effectives.personnage) ? `${LIBELLES_DES_ACTIONS[effectives.personnage]} se lance avec la Rixe${rixeDite}, et coche sa case (p. 144).` : '',
         ACTIONS_A_LA_RIXE.includes(effectives.adversaire) ? 'Valeur adverse : sa Rixe (p. 144).' : '',
@@ -194,6 +233,13 @@ const ActionsDePendragon: React.FC<{
         effectives.adversaire === 'percuter' ? 'S’il percute de loin (+5), au corps à corps (−5) ou au bouclier (+5) : à régler à la valeur adverse (p. 145).' : '',
         effectives.adversaire === 'saisir' ? 'S’il saisit à une main : −5, à régler à la valeur adverse (p. 146).' : '',
         effectives.personnage === 'saisir' || effectives.adversaire === 'saisir' ? 'Saisir : gagnant, une action de la table 7.3 se choisit dans le tour de combat (p. 146).' : '',
+        // Les chevaux (02/12/2026, « passe aux chevaux »).
+        effectives.personnage === 'pietiner' ? `Piétiner se lance avec l’Équitation${typeof equitation === 'number' ? ` (${equitation})` : ' (non saisie sur la fiche)'}, sur un cheval entraîné au combat, contre un adversaire au sol ; sans bonus de hauteur (p. 141).` : '',
+        effectives.adversaire === 'pietiner' ? 'Valeur adverse : son Équitation (p. 141).' : '',
+        effectives.personnage === 'pietiner' && !choix.montures?.personnage ? '⚠ Piétiner suppose d’être à cheval : cochez « À cheval ».' : '',
+        choix.montures?.personnage && (effectives.personnage === 'esquiver' || effectives.personnage === 'percuter') ? `⚠ ${LIBELLES_DES_ACTIONS[effectives.personnage]} ne se fait qu’à pied (p. 140, 145).` : '',
+        choix.montures?.personnage && !choix.montures.adversaire ? 'À cheval, une arme autre qu’une lance ne frappe pas un adversaire au sol (p. 147).' : '',
+        choix.montures?.adversaire && !choix.montures.personnage ? 'Contre un cavalier, une lance ou une hallebarde tenue à deux mains ignore la pénalité de hauteur : à rendre au modificateur (p. 147).' : '',
         effectives.personnage === 'esquiver' || effectives.personnage === 'desengager'
             ? `${LIBELLES_DES_ACTIONS[effectives.personnage]} se lance contre le Mouvement${typeof mouvement === 'number' ? ` (${mouvement})` : ' (non saisi sur la fiche)'}${effectives.personnage === 'esquiver' ? ', à pied seulement' : ', celui de la monture si l’on est à cheval'} (p. ${effectives.personnage === 'esquiver' ? 140 : 143}).` : '',
         effectives.adversaire === 'esquiver' || effectives.adversaire === 'desengager' ? 'Valeur adverse : son Mouvement (p. 140, 143).' : '',
@@ -206,6 +252,11 @@ const ActionsDePendragon: React.FC<{
             <div className="flex flex-wrap items-center gap-3">
                 {menu('action', 'Action')}
                 {menu('actionAdverse', 'Action adverse')}
+                <label className="flex items-center gap-1">
+                    <input type="checkbox" aria-label="Adversaire à cheval" checked={!!choix.montures?.adversaire}
+                        onChange={e => setChoix(c => ({ ...c, montures: { personnage: !!c.montures?.personnage, adversaire: e.target.checked } }))} />
+                    Adversaire à cheval
+                </label>
                 {effectives.personnage === 'percuter' && (
                     <>
                         <label className="flex items-center gap-1"><span className={etiquette}>Depuis</span>

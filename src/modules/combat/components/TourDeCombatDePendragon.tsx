@@ -10,6 +10,15 @@ import {
 } from '../logic/tourDePendragon';
 import { calculerLaPercussion, degatsDeRixe, direLaPercussion } from '../logic/rixeDePendragon';
 import { SaisieDePendragon } from './SaisieDePendragon';
+import { ChuteControleeDePendragon } from './MontureDePendragon';
+import { degatsNormauxDuCheval, rappelDuChevalQuiTombe } from '../logic/montureDePendragon';
+
+/** Un entier lu sur la fiche, `null` quand le champ est vide. */
+const entierLu = (v: unknown): number | null => {
+    if (v === undefined || v === null || String(v).trim() === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.trunc(n) : null;
+};
 
 /**
  * **Le tour de combat de Pendragon** — C2, 02/12/2026, à la demande de David (« fais C1 puis C2 puis
@@ -63,7 +72,8 @@ export const TourDeCombatDePendragon: React.FC<{
             <p data-issue-du-tour className="text-app-text">{tour.texte}</p>
             {tour.suites.map(suite => <p key={suite} data-suite-du-tour className="text-app-muted">{suite}</p>)}
             {tour.coups.map(coup => (
-                <CoupDePendragon key={`${coup.frappeur}-${ids.adversaire ?? ''}`} coup={coup} noms={noms} valeurs={valeurs} ids={ids} />
+                <CoupDePendragon key={`${coup.frappeur}-${ids.adversaire ?? ''}`} coup={coup} noms={noms} valeurs={valeurs} ids={ids}
+                    cibleMontee={!!opp.montures?.[coup.cible]} />
             ))}
             {tour.saisies.map(saisie => (
                 <SaisieDePendragon key={`${saisie.genre}-${saisie.auteur}-${ids.adversaire ?? ''}`} saisie={saisie} noms={noms} valeurs={valeurs} ids={ids} />
@@ -77,7 +87,9 @@ const CoupDePendragon: React.FC<{
     noms: Record<Camp, string>;
     valeurs: Record<Camp, Record<string, unknown>>;
     ids: Record<Camp, string | undefined>;
-}> = ({ coup, noms, valeurs, ids }) => {
+    /** La cible était déclarée à cheval : sa chute est une Chute contrôlée (table 7.4, p. 150). */
+    cibleMontee?: boolean;
+}> = ({ coup, noms, valeurs, ids, cibleMontee = false }) => {
     const deLui = valeurs[coup.frappeur];
     const deLaCible = valeurs[coup.cible];
     const attaques = attaquesDePendragon(deLui);
@@ -92,10 +104,12 @@ const CoupDePendragon: React.FC<{
       Dégâts du personnage, qui jugent la chute.
     */
     const mainsNues = lireLesDegats('Rixe', deLui);
-    const parDefaut: DegatsDePendragon = coup.charge ? chargeDuDestrier : coup.rixe === 'mainsNues' ? mainsNues
+    // Piétiner (02/12/2026, « passe aux chevaux » ; p. 141) : les dégâts normaux du cheval (choix -4).
+    const sabots = degatsNormauxDuCheval(deLui);
+    const parDefaut: DegatsDePendragon = coup.charge ? chargeDuDestrier : coup.rixe === 'mainsNues' ? mainsNues : coup.cheval ? sabots
         : coup.rixe === 'percuter' ? lireLesDegats('', deLui) : attaques[0]?.degats ?? lireLesDegats('', deLui);
     const [degats, setDegats] = useState<DegatsDePendragon>(parDefaut);
-    const [armeChoisie, setArmeChoisie] = useState(coup.charge ? -2 : coup.rixe === 'mainsNues' ? -3 : coup.rixe === 'percuter' ? -1 : attaques[0] ? 0 : -1);
+    const [armeChoisie, setArmeChoisie] = useState(coup.charge ? -2 : coup.rixe === 'mainsNues' ? -3 : coup.cheval ? -4 : coup.rixe === 'percuter' ? -1 : attaques[0] ? 0 : -1);
     // Retenir ses coups (p. 142) : le plat de la lame (moitié des dégâts), ou des dés en moins.
     const [retenue, setRetenue] = useState<'moitie' | number>('moitie');
     // La gifle : la moitié des dégâts de Rixe (p. 145).
@@ -122,7 +136,7 @@ const CoupDePendragon: React.FC<{
     const choisirLArme = (i: number) => {
         setArmeChoisie(i);
         const a = attaques[i];
-        setDegats(i === -2 ? chargeDuDestrier : i === -3 ? mainsNues : avecLaCharge(a ? a.degats : lireLesDegats('', deLui)));
+        setDegats(i === -2 ? chargeDuDestrier : i === -3 ? mainsNues : i === -4 ? sabots : avecLaCharge(a ? a.degats : lireLesDegats('', deLui)));
         setLances(null); setFait(null);
     };
     const appliquer = () => {
@@ -137,7 +151,7 @@ const CoupDePendragon: React.FC<{
     return (
         <div data-coup-de-pendragon={coup.frappeur} className="space-y-1.5 rounded border border-app-border/40 p-2">
             <p className="font-black text-app-text">{noms[coup.frappeur]} frappe {noms[coup.cible]}
-                {coup.rixe === 'mainsNues' ? ' à mains nues' : coup.rixe === 'percuter' ? ' en le percutant' : ''}
+                {coup.rixe === 'mainsNues' ? ' à mains nues' : coup.rixe === 'percuter' ? ' en le percutant' : coup.cheval ? ' sous les sabots de son cheval' : ''}
                 {desEnPlus ? ` — +${desEnPlus}D6${coup.critique ? ' (critique)' : ''}${!coup.rixe && (desEnPlus === 2 || desEnPlus === 6) ? ', à outrance' : ''}` : ''}</p>
             {coup.rixe === 'percuter' && (
                 <p className="text-app-muted">Les dégâts lancés jugent la chute sur la TAI ; la blessure ne vaut que les dégâts de Rixe ({degatsDeRixe(deLui)}), armure retirée (p. 146).</p>
@@ -161,12 +175,13 @@ const CoupDePendragon: React.FC<{
                         </select>
                     </label>
                 )}
-                {(attaques.length > 0 || coup.charge || coup.rixe === 'mainsNues') && coup.rixe !== 'percuter' && (
+                {(attaques.length > 0 || coup.charge || coup.rixe === 'mainsNues' || coup.cheval) && coup.rixe !== 'percuter' && (
                     <label className="flex items-center gap-1">Arme
                         <select aria-label={`Arme de ${noms[coup.frappeur]}`} className="rounded border border-app-border bg-app-bg px-1 py-0.5" value={armeChoisie}
                             onChange={e => choisirLArme(Number(e.target.value))}>
                             {coup.charge && <option value={-2}>Charge du destrier (lance couchée)</option>}
                             {coup.rixe === 'mainsNues' && <option value={-3}>Mains nues (dégâts de Rixe)</option>}
+                            {coup.cheval && <option value={-4}>Dégâts normaux du cheval (table 10.2)</option>}
                             {attaques.map((a, i) => <option key={a.index} value={i}>{a.arme}{a.degats.libelle ? ` (${a.degats.libelle})` : ''}{coup.charge ? ' +1D6' : ''}</option>)}
                             <option value={-1}>Dégâts du personnage</option>
                         </select>
@@ -205,8 +220,17 @@ const CoupDePendragon: React.FC<{
             ) : detail && (
                 <p data-calcul-pendragon className="text-app-muted">
                     {detail.base} de base − {detail.armure} d’armure{coup.bouclierOuParade ? ` − ${detail.bouclier} de bouclier ou parade` : ''} = <span className="font-black text-app-text">{detail.net}</span>.
-                    {detail.chute !== 'rien' ? ` ${direLaChute(detail.chute, noms[coup.cible])}` : ''}
+                    {detail.chute !== 'rien' ? ` ${direLaChute(detail.chute, noms[coup.cible], cibleMontee)}` : ''}
+                    {cibleMontee && rappelDuChevalQuiTombe(detail.base, deLaCible) ? ` ${rappelDuChevalQuiTombe(detail.base, deLaCible)}` : ''}
                 </p>
+            )}
+            {coup.cheval && (
+                <p className="text-app-muted">Les dégâts normaux du cheval se déduisent de ses dégâts de charge par la table 10.2 (destrier 3D6) ; à corriger au besoin (p. 141, 183).</p>
+            )}
+            {detail && !percussion && cibleMontee && detail.chute !== 'rien' && (
+                <ChuteControleeDePendragon key={lances?.join('-')} nom={noms[coup.cible]} cibleId={cibleId}
+                    equitation={entierLu(deLaCible.skills_horsemanship_value)}
+                    {...(detail.chute === 'test-dex' ? { condition: `si sa DEX${entierLu(deLaCible.attributes_dexterity) !== null ? ` (${entierLu(deLaCible.attributes_dexterity)})` : ''} échoue` } : {})} />
             )}
             {fait ? <p data-coup-applique className="font-black text-etat-succes">{fait}</p>
                 : detail && (cibleId

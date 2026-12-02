@@ -186,6 +186,8 @@ export interface OppositionDePendragon {
     libelle?: string;
     /** Les actions de combat retenues, après annulation de l'outrance par la défense (p. 138). */
     actions?: { personnage: ActionDePendragon; adversaire: ActionDePendragon };
+    /** Qui était à cheval à ce jet (p. 147-150) : le tour en tire la Chute contrôlée et Piétiner. */
+    montures?: MonturesDuTour;
     valeur: number;
     /** Le test de l'adversaire, quand il a lancé. */
     adverse?: TestDePendragon;
@@ -193,7 +195,7 @@ export interface OppositionDePendragon {
 }
 
 export interface JetDePendragon extends RollResult {
-    pendragon: TestDePendragon & { opposition?: OppositionDePendragon };
+    pendragon: TestDePendragon & { opposition?: OppositionDePendragon; controleDeMonture?: boolean };
 }
 
 /** Ce que le panneau règle avant de lancer. */
@@ -204,6 +206,15 @@ export interface ChoixDePendragon {
     actionAdverse?: ActionDePendragon;
     /** Percuter de loin ou au bouclier, saisir à une main (p. 145-146). */
     rixe?: OptionsDeRixe;
+    /** Qui est à cheval : la limite d'Équitation et l'avantage de hauteur (p. 147, 149). */
+    montures?: MonturesDuTour;
+    /**
+     * **Contrôler sa monture** (p. 139, 181) : un test d'Équitation sans opposition, −5 pour une monture
+     * non entraînée au combat, moins les points de vie que le cheval a perdus.
+     */
+    controlerSaMonture?: boolean;
+    montureNonEntrainee?: boolean;
+    pointsPerdusDuCheval?: number;
     /** Le trait dirigé ou l'Obsession dont la cible est en jeu : le rang de sa ligne sur la fiche (p. 71). */
     faceA?: number;
     /** Le conflit intérieur : l'autre Attribut du personnage, et son nom pour le journal (p. 77). */
@@ -225,7 +236,9 @@ export const CHOIX_DE_PENDRAGON: ChoixDePendragon = { opposition: 'aucune', vale
  */
 export type ActionDePendragon = 'attaquer' | 'outrance' | 'defendre' | 'esquiver' | 'desengager' | 'desarmer' | 'retenir' | 'charge'
     // La rixe avancée (02/12/2026, « passe à la rixe avancée » ; p. 144-147).
-    | 'mainsNues' | 'percuter' | 'saisir' | 'liberer';
+    | 'mainsNues' | 'percuter' | 'saisir' | 'liberer'
+    // Les chevaux (02/12/2026, « passe aux chevaux » ; p. 141).
+    | 'pietiner';
 
 export const LIBELLES_DES_ACTIONS: Record<ActionDePendragon, string> = {
     attaquer: 'Attaquer',
@@ -240,7 +253,33 @@ export const LIBELLES_DES_ACTIONS: Record<ActionDePendragon, string> = {
     percuter: 'Percuter (Rixe)',
     saisir: 'Saisir (Rixe)',
     liberer: 'Se libérer (Rixe)',
+    pietiner: 'Piétiner (Équitation)',
 };
+
+/** Le champ de la compétence Équitation sur la fiche. */
+export const CHAMP_D_EQUITATION = 'skills_horsemanship_value';
+
+/** Les actions qui se lancent avec l'Équitation : Piétiner (p. 141). */
+export const ACTIONS_A_L_EQUITATION: readonly ActionDePendragon[] = ['pietiner'];
+
+/** Qui est à cheval, déclaré à « Préparer » pour ce jet (p. 147-150). */
+export interface MonturesDuTour {
+    personnage: boolean;
+    adversaire: boolean;
+}
+
+/**
+ * **L'avantage de hauteur** (p. 147) : un cavalier contre un adversaire à pied, +5/−5. En piétinant, le
+ * cavalier n'a pas son bonus, mais l'adversaire garde sa pénalité (p. 141).
+ */
+export function modificateursDeHauteur(montures: MonturesDuTour | undefined, personnage: ActionDePendragon, adversaire: ActionDePendragon): { personnage: number; adversaire: number } {
+    if (!montures || montures.personnage === montures.adversaire) return { personnage: 0, adversaire: 0 };
+    const haut: Camp = montures.personnage ? 'personnage' : 'adversaire';
+    const action = haut === 'personnage' ? personnage : adversaire;
+    const bonus = action === 'pietiner' ? 0 : 5;
+    return haut === 'personnage' ? { personnage: bonus, adversaire: -5 } : { personnage: -5, adversaire: bonus };
+}
+type Camp = 'personnage' | 'adversaire';
 
 /** Les actions qui se lancent contre le Mouvement, et non une compétence d'arme (p. 140, 143). */
 export const ACTIONS_AU_MOUVEMENT: readonly ActionDePendragon[] = ['esquiver', 'desengager'];
@@ -286,12 +325,16 @@ export function actionsEffectives(personnage: ActionDePendragon = 'attaquer', ad
  * **Ce que les actions ajoutent aux valeurs** (p. 138, 143) : +10 à qui se défend ; +5 à qui affronte une
  * Attaque à outrance avec une compétence d'arme (pas en esquivant ni en se désengageant). Se libérer :
  * −10 à qui se libère, +10 à qui le tient (p. 147). `options` : celles de la rixe du personnage (p. 145-146).
+ * Piétiner : l'adversaire −5 (p. 141). `montures` : l'avantage de hauteur (p. 147).
  */
-export function modificateursDesActions(personnage: ActionDePendragon, adversaire: ActionDePendragon, options?: OptionsDeRixe): { personnage: number; adversaire: number } {
+export function modificateursDesActions(personnage: ActionDePendragon, adversaire: ActionDePendragon, options?: OptionsDeRixe, montures?: MonturesDuTour): { personnage: number; adversaire: number } {
     const de = (soi: ActionDePendragon, autre: ActionDePendragon) =>
         (soi === 'defendre' ? 10 : 0) + (autre === 'outrance' && !ACTIONS_AU_MOUVEMENT.includes(soi) ? 5 : 0)
-        + (soi === 'liberer' ? -10 : 0) + (autre === 'liberer' ? 10 : 0);
-    return { personnage: de(personnage, adversaire) + modificateurDeRixe(personnage, options), adversaire: de(adversaire, personnage) };
+        + (soi === 'liberer' ? -10 : 0) + (autre === 'liberer' ? 10 : 0)
+        // Piétiner : l'adversaire −5 (p. 141).
+        + (autre === 'pietiner' ? -5 : 0);
+    const h = modificateursDeHauteur(montures, personnage, adversaire);
+    return { personnage: de(personnage, adversaire) + modificateurDeRixe(personnage, options) + h.personnage, adversaire: de(adversaire, personnage) + h.adversaire };
 }
 
 /**
@@ -362,13 +405,16 @@ export function lancerPendragon(
     de: () => number,
     options: { caracteristique?: boolean; choix?: ChoixDePendragon; sansCroix?: boolean } = {},
 ): JetDePendragon {
-    const choix = options.choix ?? CHOIX_DE_PENDRAGON;
+    const demande = options.choix ?? CHOIX_DE_PENDRAGON;
+    // Contrôler sa monture est un test sans opposition (p. 139).
+    const choix: ChoixDePendragon = demande.controlerSaMonture ? { ...demande, opposition: 'aucune' } : demande;
     let propre = valeur;
+    if (choix.controlerSaMonture) propre -= (choix.montureNonEntrainee ? 5 : 0) + Math.max(0, Math.trunc(choix.pointsPerdusDuCheval ?? 0));
     let adverseValeur = choix.valeurAdverse;
     // Actions de combat (p. 137-143) : leurs modificateurs s'appliquent aux valeurs, avant la règle optionnelle.
     const actions = choix.opposition === 'adversaire' ? actionsEffectives(choix.action, choix.actionAdverse) : null;
     if (actions) {
-        const m = modificateursDesActions(actions.personnage, actions.adversaire, choix.rixe);
+        const m = modificateursDesActions(actions.personnage, actions.adversaire, choix.rixe, choix.montures);
         propre += m.personnage;
         adverseValeur += m.adversaire;
     }
@@ -386,6 +432,7 @@ export function lancerPendragon(
             ...(choix.opposition === 'interieur' && choix.libelleInterieur ? { libelle: choix.libelleInterieur } : {}),
             ...(actions && (actions.personnage !== 'attaquer' || actions.adversaire !== 'attaquer' || actions.annulees)
                 ? { actions: { personnage: actions.personnage, adversaire: actions.adversaire } } : {}),
+            ...(choix.opposition === 'adversaire' && (choix.montures?.personnage || choix.montures?.adversaire) ? { montures: choix.montures } : {}),
         };
     }
     const reussite = opposition ? opposition.issue === 'victoire' : reussi(test);
@@ -410,7 +457,7 @@ export function lancerPendragon(
         libelleDuDegre: LIBELLES_DE_PENDRAGON[test.issue],
         totalDisplay: `${dire(test)}${suite}${opposition?.actions
             ? ` · ${LIBELLES_DES_ACTIONS[opposition.actions.personnage]} contre ${LIBELLES_DES_ACTIONS[opposition.actions.adversaire]}` : ''}`,
-        pendragon: { ...test, ...(opposition ? { opposition } : {}) },
+        pendragon: { ...test, ...(opposition ? { opposition } : {}), ...(choix.controlerSaMonture ? { controleDeMonture: true } : {}) },
     };
 }
 

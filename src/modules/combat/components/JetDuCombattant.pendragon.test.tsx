@@ -37,8 +37,9 @@ const FICHE = {
 } as unknown as SheetTemplate;
 // Hunwulf le Rouge (p. 190) : FOR 18 ; Épée 17, Dégâts 6D6.
 const HUNWULF = { skills_sword_value: 17, skills_spear_value: 10, combat_weapon_damage: 6, attacks_0_weapon: 'Épée', attacks_0_value: 17, attacks_0_damage: 'Personnage',
-    skills_brawling_value: 12, combat_brawl_damage: 6 };
-const CLARION = { skills_sword_value: 15, combat_weapon_damage: 5, attacks_0_weapon: 'Épée', attacks_0_value: 15, armour_total: 10, armour_shield: 'Écu', attributes_size: 12 };
+    skills_brawling_value: 12, combat_brawl_damage: 6, skills_horsemanship_value: 14, horses_war_damage: 6 };
+const CLARION = { skills_sword_value: 15, combat_weapon_damage: 5, attacks_0_weapon: 'Épée', attacks_0_value: 15, armour_total: 10, armour_shield: 'Écu', attributes_size: 12,
+    skills_horsemanship_value: 14, horses_war_size: 40, horses_war_dexterity: 13 };
 
 let de: ReturnType<typeof vi.spyOn>;
 const applique = vi.fn();
@@ -129,6 +130,38 @@ describe('Pendragon dans Combat-OS (C2)', () => {
         const calcul = document.querySelector('[data-calcul-pendragon]')!.textContent!;
         expect(calcul).toMatch(/30 lancés : Au-delà du double de sa TAI : Sire Clarion seul est mis à terre/);
         expect(calcul).toContain('Blessure : 6 de Rixe − 10 d’armure = 0');
+    });
+
+    // Les chevaux (02/12/2026, « passe aux chevaux ») : p. 141, 150.
+    it('p. 150 : Clarion à cheval, renversé par un critique — la Chute contrôlée sur son Équitation 14 ; un 16 : 1D6 de chute, sans armure', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        fireEvent.click(screen.getByLabelText('Adversaire à cheval'));
+        // Hunwulf à pied contre un cavalier : −5 (17 → 12), Clarion +5 (15 → 20). Un 12 est un critique de Hunwulf.
+        suite(12, 19, ...Array(10).fill(5));
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        fireEvent.click(screen.getByText(/Lancer 10D6/));
+        // 50 lancés : au-delà du double de sa TAI (12) et de la TAI de son cheval (40).
+        expect(document.querySelector('[data-calcul-pendragon]')!.textContent).toMatch(/Sire Clarion est mis à terre d’office.*Chute contrôlée/);
+        expect(document.querySelector('[data-calcul-pendragon]')!.textContent).toMatch(/TAI du cheval \(40\)/);
+        expect((screen.getByLabelText('Équitation du cavalier') as HTMLInputElement).value).toBe('14');
+        suite(16, 4);
+        fireEvent.click(screen.getByText('Lancer le d20'));
+        expect(document.querySelector('[data-issue-de-la-chute]')!.textContent).toMatch(/1D6 dégâts de chute/);
+        fireEvent.click(screen.getByText('Lancer 1D6 de chute'));
+        fireEvent.click(screen.getByText('Appliquer 4 de chute, sans armure'));
+        expect(applique).toHaveBeenCalledWith(4, 'Dégâts', [clarion.id]);
+    });
+
+    it('p. 141 : Hunwulf fait piétiner Clarion — les dégâts normaux de son destrier, 3D6', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        fireEvent.click(screen.getByLabelText('À cheval'));
+        fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'pietiner' } });
+        suite(10, 19);
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        expect(document.querySelector('[data-coup-de-pendragon]')!.textContent).toMatch(/Hunwulf frappe Sire Clarion sous les sabots de son cheval/);
+        expect(screen.getByText(/Lancer 3D6/)).toBeTruthy();
     });
 
     it('p. 145 : Hunwulf gifle Clarion — la moitié de ses 6 de Rixe', () => {

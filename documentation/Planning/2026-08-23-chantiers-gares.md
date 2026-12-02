@@ -15885,11 +15885,40 @@ captures. Non commité.
 
 **Suite du 02/12 :** David : « c'est testé, commit tout » : 🟢, commité.
 
+### 306 · Pendragon — les chevaux : à cheval, Contrôler sa monture, Piétiner, Chute contrôlée — 02/12/2026
+
+David : « passe aux chevaux », puis « fermé, vas-y » après le plan en quatre lots (lots 1 et 2 retenus)
+et trois choix annoncés (dégâts normaux déduits de la charge, cases non retenues, FOR 10 du petit
+destrier notée). Livre du joueur p. 139-151, 180-183 ; tables 7.4 et 10.2 à 10.4 **lues en image**
+(PDF 155, 187). **Aucun changement de pilote.**
+
+- `systemes/pendragon.ts` : `MonturesDuTour`, `modificateursDeHauteur` (+5/−5, sans bonus en
+  piétinant), `CHAMP_D_EQUITATION`, action `pietiner` (adversaire −5), `controlerSaMonture` (test sans
+  opposition, −5 monture non entraînée, moins les points perdus par le cheval ; `controleDeMonture`
+  marqué sur le jet) ; le jet garde `montures` pour le tour.
+- `PanneauDeJet.tsx` : la bascule de compétence généralisée (Rixe ; Équitation pour Piétiner et
+  Contrôler) et la **limite d'Équitation** à cheval (p. 149), titre du jet compris.
+  `PendragonAuJet.tsx` : « À cheval », « Adversaire à cheval », « Contrôler sa monture » et ses deux
+  réglages, rappels.
+- `montureDePendragon.ts` : `plafondDEquitation`, `degatsNormauxDuCheval`, `direLeControle`,
+  `chuteControlee`, `rappelDuChevalQuiTombe`. `MontureDePendragon.tsx` : cartes `ControleDeMonture` et
+  `ChuteControleeDePendragon` ; la carte du coup propose les dégâts normaux du cheval et ouvre la Chute
+  contrôlée d'un cavalier renversé (dégâts de chute sans armure, p. 194).
+- La table 10.2 donne FOR 10 au petit destrier (TAI 32) : vraisemblable coquille du livre, sans effet
+  ici ; à revoir si l'écurie (PDR-M4) pré-remplit les chevaux.
+
+**Vérifié :** 17 essais neufs (Sire Évrain, Épée 17 et Équitation 15 ; Clarion désarçonné) ; `tsc -b`
+et lint muets. **Reste :** essai de David ; Planter sa lance, Harponner, distance ; points de vie du
+destrier et écurie ; captures. Non commité.
+
+**Suite du 02/12 :** David : « c'est testé, commit tout » : 🟢, commité.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 241 | **Pendragon — la rixe** | § 305 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | Reste : Piétiner, Planter sa lance, Harponner, distance, chevaux, captures |
+| 242 | **Pendragon — les chevaux** | § 306 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | Reste : Planter sa lance, Harponner, distance, santé du destrier, écurie, captures |
+| 241 | **Pendragon — la rixe** | § 305 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 240 | **Pendragon — l'Inspiration** | § 304 ; 🟢 essayé par David le 02/12 | — | — |
 | 239 | **Pendragon — naissance d'une Obsession** | § 303 ; 🟢 essayé par David le 02/12 | — | — |
 | 238 | **Pendragon — traits dirigés et Obsessions** | § 302 ; 🟢 essayé par David le 02/12 | — | — |

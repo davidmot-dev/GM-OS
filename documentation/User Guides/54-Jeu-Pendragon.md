@@ -5,8 +5,8 @@
 > construit par `outils/pendragon/finir_pendragon.py`, contrôlé par `outils/pendragon/verifier_pilote.mjs`).
 > La 2.0.0 (le jet, la fiche) et la 2.1.0 (le combat et la santé) ont été réimportées et essayées par
 > David le 02/12, comme la 2.2.0 (case d'expérience, test de Gloire) et les traits face aux passions.
-> Les traits dirigés, les Obsessions et leur naissance, l'Inspiration et la rixe, essayés par David le
-> 02/12, et les actions de combat n'ont rien changé au pilote. Thème
+> Les traits dirigés, les Obsessions et leur naissance, l'Inspiration, la rixe et les chevaux, essayés
+> par David le 02/12, et les actions de combat n'ont rien changé au pilote. Thème
 > `pendragon`, fiche de personnage HTML, bannière et identité visuelle livrés le même jour par GM-OS
 > Studio. Retour à
 > [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -229,6 +229,37 @@ pas retenue d'un tour à l'autre** : la cible déclare « Se libérer » au tour
 égalité ne prend pas. Le test d'Équitation du cavalier qui en plaque un autre, les TAI « cinq fois »
 pour maintenir et « 1,5 fois » pour soulever depuis la selle restent des rappels.
 
+### Les chevaux
+
+Trois cases de « Préparer » (p. 139-150) ; elles se cochent à chaque jet et ne sont pas retenues d'un
+jet à l'autre :
+
+- **À cheval** : la valeur de base d'une compétence d'arme ne dépasse pas l'**Équitation** — Épée 17
+  avec Équitation 15 se lance à 15 —, les modificateurs s'ajoutant ensuite (p. 149) ; le titre du jet le
+  dit (« Épée à cheval, plafonnée par l'Équitation »).
+- **Adversaire à cheval** (avec un adversaire) : avec « À cheval », l'**avantage de hauteur** s'applique
+  seul — un cavalier contre un piéton, +5 pour lui, −5 pour l'autre (p. 147). Rappels : on n'esquive ni
+  ne percute à cheval ; une arme autre qu'une lance ne frappe pas un adversaire au sol ; à pied, une
+  lance ou une hallebarde tenue à deux mains ignore la pénalité (au modificateur).
+- **Contrôler sa monture** (une fois « À cheval » coché) : un test d'Équitation **sans opposition**,
+  même ouvert depuis Épée, avec « Monture non entraînée » (−5) et « Points perdus par le cheval » (en
+  pénalité). Le résultat dit ce que le tour permet : succès, une autre action ; critique, le cheval reste
+  sous contrôle pour le combat ; échec, aucune autre action ; **échec critique, désarçonné** — la carte
+  Chute contrôlée s'ouvre (p. 139, 181).
+
+**Piétiner** s'ajoute aux menus d'action : il se lance avec l'Équitation, l'adversaire prend −5, et le
+cavalier n'a pas son bonus de hauteur (p. 141). Gagné, le coup porte les **dégâts normaux du cheval**
+(table 10.2), armure comprise. La fiche n'a qu'un champ « Destrier — Dommages », lu comme les dégâts de
+charge : les dégâts normaux s'en déduisent — hobby 4D6 → 2D6, destriers 5D6 ou 6D6 → 3D6, cheval
+féerique 7D6 → 4D6 — et se corrigent dans la carte.
+
+**La Chute contrôlée** (table 7.4, p. 150-151) : quand un cavalier déclaré à cheval tombe — un coup
+au-delà de sa TAI (après une DEX ratée) ou du double, ou l'échec critique de Contrôler —, la carte lance
+son Équitation : critique, rien et il garde ses armes ; succès, rien mais ses armes tombent ; échec,
+1D6 ; échec critique, 2D6. Les dégâts de chute s'appliquent **sans armure** (p. 194). Quand un coup
+dépasse la TAI du cheval, la carte rappelle son test de DEX, et qu'un cheval tombé écrase son cavalier
+d'une Chute contrôlée ratée (p. 150).
+
 ## La fiche et la santé
 
 - **Fiche GM-OS** : quinze sections dans l'ordre de la fiche imprimée — chevalier, caractéristiques,
@@ -262,8 +293,11 @@ pour maintenir et « 1,5 fois » pour soulever depuis la selle restent des rappe
 
 ## Ce qui n'est pas encore fait
 
-- **Piétiner**, **Planter sa lance**, **Harponner**, les actions à distance (volée, zigzag),
-  **Contrôler sa monture** et les **chevaux** : au modificateur et à la main.
+- **Planter sa lance**, **Harponner**, les actions à distance (volée, zigzag) : au modificateur et à
+  la main.
+- Les **points de vie du destrier** d'un tour à l'autre (5 points ou plus dans un tour : ses blessures,
+  puis le test d'Équitation au tour suivant, p. 181) et l'**écurie** — plusieurs chevaux, épuisement
+  (table 10.1), chevaux des tables 10.2 à 10.4 : à suivre à la main (module PDR-M4 proposé).
 - Une Obsession née d'un rejet public par l'être aimé, ou que le meneur décide : à inscrire à la main
   sur une ligne « Trait dirigé ». La crise de passion après un échec spectaculaire en étant Inspiré
   (p. 77) : un geste du meneur, au test de passion.

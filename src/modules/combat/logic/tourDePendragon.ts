@@ -39,6 +39,8 @@ export interface CoupDuTour {
      * percutant, les dégâts normaux jugent la chute, la blessure ne vaut que les dégâts de Rixe.
      */
     rixe?: 'mainsNues' | 'percuter';
+    /** Piétiner : les dégâts normaux du cheval (table 10.2, p. 141). */
+    cheval?: boolean;
 }
 
 /**
@@ -69,9 +71,9 @@ const reussi = (i: IssueDePendragon) => i === 'critique' || i === 'succes';
 const autre = (c: Camp): Camp => (c === 'personnage' ? 'adversaire' : 'personnage');
 
 /** Les actions qui portent des coups ; les autres n'infligent jamais de dégâts (p. 139-143). */
-const FRAPPENT: readonly ActionDePendragon[] = ['attaquer', 'outrance', 'retenir', 'charge', 'mainsNues', 'percuter'];
+const FRAPPENT: readonly ActionDePendragon[] = ['attaquer', 'outrance', 'retenir', 'charge', 'mainsNues', 'percuter', 'pietiner'];
 /** Les actions de rixe : sans arme en main, leur échec critique ne fait pas lâcher d'épée (p. 145). */
-const SANS_ARME: readonly ActionDePendragon[] = ['desengager', 'mainsNues', 'percuter', 'saisir', 'liberer'];
+const SANS_ARME: readonly ActionDePendragon[] = ['desengager', 'mainsNues', 'percuter', 'saisir', 'liberer', 'pietiner'];
 /** Les actions qui épargnent leur auteur tant qu'il ne perd pas (p. 141, 143). */
 const PROTEGENT: readonly ActionDePendragon[] = ['defendre', 'esquiver', 'desengager'];
 
@@ -121,6 +123,7 @@ export function resoudreLeTour(
                 ...(a === 'retenir' ? { retenu: true } : {}),
                 ...(a === 'charge' ? { charge: true } : {}),
                 ...(a === 'mainsNues' || a === 'percuter' ? { rixe: a } : {}),
+                ...(a === 'pietiner' ? { cheval: true } : {}),
             };
         });
 
@@ -159,6 +162,8 @@ export function resoudreLeTour(
             suites.push(`${n} trébuche : −5 à toute action au tour suivant ; une arme de bois improvisée se casse, une dague ou un couteau tombe (p. 145).`);
         }
         if (a === 'percuter') suites.push(`${n} percute : seulement si les deux combattants sont à pied (p. 145).`);
+        // Les chevaux (02/12/2026, « passe aux chevaux »).
+        if (a === 'pietiner') suites.push(`${n} fait piétiner ${lui} : un cheval entraîné au combat, contre un adversaire au sol à portée de son Mouvement (p. 141).`);
         if (a === 'saisir' && gagne(c)) {
             saisies.push({ genre: 'saisir', auteur: c, cible: autre(c), critique: issues[c] === 'critique' });
             suites.push(`${n} saisit ${lui} : choisir une action de Saisie sur la table 7.3 (p. 146).`);
@@ -324,8 +329,13 @@ export function desALancer(degats: DegatsDePendragon, coup: Pick<CoupDuTour, 'de
     return Math.max(0, degats.des) + coup.desEnPlus;
 }
 
-export function direLaChute(chute: CalculDuCoup['chute'], nom: string): string {
-    if (chute === 'a-terre') return `${nom} est mis à terre d’office (dégâts au-delà du double de sa TAI) ; désarçonné, 1D6 et son arme lâchée (p. 134).`;
-    if (chute === 'test-dex') return `${nom} teste sa DEX : sur un échec, à terre ; désarçonné, 1D6 et son arme lâchée (p. 134).`;
+/**
+ * `monte` : la cible est déclarée à cheval — elle tente alors une Chute contrôlée (table 7.4, p. 150),
+ * que la carte du coup propose (02/12/2026, « passe aux chevaux »).
+ */
+export function direLaChute(chute: CalculDuCoup['chute'], nom: string, monte = false): string {
+    const suite = monte ? 'désarçonné, il tente une Chute contrôlée (table 7.4, p. 150)' : 'désarçonné, 1D6 et son arme lâchée (p. 134)';
+    if (chute === 'a-terre') return `${nom} est mis à terre d’office (dégâts au-delà du double de sa TAI) ; ${suite}.`;
+    if (chute === 'test-dex') return `${nom} teste sa DEX : sur un échec, à terre ; ${suite}.`;
     return '';
 }

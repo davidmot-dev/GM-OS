@@ -21,7 +21,8 @@ const JET: DescripteurDeJet = {
     pendragon: {
         caracteristiques: [],
         experience: {
-            skills_sword_value: 'experience_skills_sword', skills_brawling_value: 'experience_skills_brawling', traits_valorous: 'experience_traits_valorous', traits_cowardly: 'experience_traits_cowardly',
+            skills_sword_value: 'experience_skills_sword', skills_brawling_value: 'experience_skills_brawling',
+            skills_horsemanship_value: 'experience_skills_horsemanship', traits_valorous: 'experience_traits_valorous', traits_cowardly: 'experience_traits_cowardly',
             traits_modest: 'experience_traits_modest', traits_proud: 'experience_traits_proud',
             traits_merciful: 'experience_traits_merciful', traits_cruel: 'experience_traits_cruel', passions_fervor_1_value: 'experience_passions_fervor_1',
             identity_honour: 'experience_honour',
@@ -42,6 +43,8 @@ const FICHE = {
             { id: 'skills_sword_value', label: 'Épée', type: 'number', defaultValue: 0 },
             { id: 'experience_skills_sword', label: 'Expérience — Épée', type: 'checkbox', defaultValue: false },
             { id: 'skills_brawling_value', label: 'Rixe', type: 'number', defaultValue: 0 },
+            { id: 'skills_horsemanship_value', label: 'Équitation', type: 'number', defaultValue: 0 },
+            { id: 'experience_skills_horsemanship', label: 'Expérience — Équitation', type: 'checkbox', defaultValue: false },
             { id: 'experience_skills_brawling', label: 'Expérience — Rixe', type: 'checkbox', defaultValue: false },
         ] },
         { id: 'traits', label: 'Traits', fields: [
@@ -73,7 +76,7 @@ const FICHE = {
     ],
 } as unknown as SheetTemplate;
 const VALEURS = {
-    skills_sword_value: 15, skills_brawling_value: 12, traits_valorous: 15, traits_cowardly: 5, identity_glory: 3755,
+    skills_sword_value: 15, skills_brawling_value: 12, skills_horsemanship_value: 12, traits_valorous: 15, traits_cowardly: 5, identity_glory: 3755,
     traits_modest: 13, traits_proud: 7, combat_movement: 16, traits_merciful: 12, traits_cruel: 8, passions_fervor_1_name: 'Haine (Saxons)', passions_fervor_1_value: 18,
     traits_directed_0_name: 'Peur (dragon)', traits_directed_0_value: 9, identity_honour: 15,
 };
@@ -201,6 +204,44 @@ describe('Pendragon 2.2.0 au panneau', () => {
         fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'liberer' } });
         expect(screen.getByText(/Votre valeur : -10 \(se libérer −10\)/)).toBeTruthy();
         expect(screen.getByText(/Valeur adverse : \+10 \(vous vous libérez : \+10\)/)).toBeTruthy();
+    });
+
+    // Les chevaux (02/12/2026, « passe aux chevaux ») : p. 139, 141, 147, 149.
+    it('p. 149 : à cheval, Épée 15 plafonnée par l’Équitation 12 ; contre un piéton, +5 — un 17 est un critique, la case d’Épée se coche', () => {
+        const { ecrire } = monter('skills_sword_value');
+        fireEvent.click(screen.getByLabelText('À cheval'));
+        fireEvent.change(screen.getByLabelText('Opposition'), { target: { value: 'adversaire' } });
+        expect(screen.getByText(/Votre valeur : \+5 \(hauteur \+5\)/)).toBeTruthy();
+        expect(screen.getByText(/Valeur adverse : -5 \(hauteur -5\)/)).toBeTruthy();
+        faces(17, 5);
+        lancer();
+        expect((consigner.mock.calls[0][0] as { titre: string }).titre).toMatch(/Épée à cheval, plafonnée par l’Équitation \(12\)/);
+        expect(ecrire).toHaveBeenCalledWith({ experience_skills_sword: true });
+    });
+
+    it('p. 139 : contrôler sa monture — Équitation 12, non entraînée −5, cheval blessé de 2 : 5 ; un 20 désarçonne, la Chute contrôlée s’ouvre', () => {
+        const { panneau } = monter('skills_sword_value');
+        fireEvent.click(screen.getByLabelText('À cheval'));
+        fireEvent.click(screen.getByLabelText('Contrôler sa monture'));
+        fireEvent.click(screen.getByLabelText('Monture non entraînée'));
+        fireEvent.change(screen.getByLabelText('Points perdus par le cheval'), { target: { value: '2' } });
+        expect(screen.queryByLabelText('Opposition')).toBeNull();
+        faces(20);
+        lancer();
+        expect((consigner.mock.calls[0][0] as { titre: string }).titre).toMatch(/Contrôler sa monture \(Équitation 12\)/);
+        expect(panneau.querySelector('[data-controle-de-monture="echec-critique"]')).toBeTruthy();
+        expect(panneau.querySelector('[data-chute-controlee]')).toBeTruthy();
+    });
+
+    it('p. 141 : piétiner se lance avec l’Équitation 12, sans bonus de hauteur ; l’adversaire au sol prend −5 et −5', () => {
+        monter('skills_sword_value');
+        fireEvent.click(screen.getByLabelText('À cheval'));
+        fireEvent.change(screen.getByLabelText('Opposition'), { target: { value: 'adversaire' } });
+        fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'pietiner' } });
+        expect(screen.getByText(/Valeur adverse : -10 \(piétiné −5, hauteur -5\)/)).toBeTruthy();
+        faces(9, 5);
+        lancer();
+        expect((consigner.mock.calls[0][0] as { titre: string }).titre).toMatch(/Piétiner \(Équitation\) \(Équitation 12\)/);
     });
 
     it('p. 73 : Peur (dragon) +9 — face au dragon, Couard 5 vaut 14 et la Peur se rappelle ; un 14 est un critique', () => {
