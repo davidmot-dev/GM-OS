@@ -85,3 +85,57 @@ export const ControleDeMonture: React.FC<{
         </section>
     );
 };
+
+/**
+ * **Harponner** (p. 141) — 02/12/2026, « passe à Planter sa lance et Harponner ». Gagné, aucun dégât,
+ * mais un test simple de FOR du harponneur : réussi, la cible tombe et finit le tour au sol ; à cheval,
+ * 1D6 de chute en plus, sans armure — le 1D6 fixe d'Harponner, pas la table 7.4 (choix annoncé à David).
+ */
+export const HarponnageDePendragon: React.FC<{
+    auteur: string;
+    cible: string;
+    forDuHarponneur: number | null;
+    cibleId?: string | undefined;
+    cibleMontee: boolean;
+}> = ({ auteur, cible, forDuHarponneur, cibleId, cibleMontee }) => {
+    const [force, setForce] = useState<number | null>(forDuHarponneur);
+    const [test, setTest] = useState<TestDePendragon | null>(null);
+    const [chute, setChute] = useState<number | null>(null);
+    const [fait, setFait] = useState<string | null>(null);
+    const tombe = test ? test.issue === 'critique' || test.issue === 'succes' : null;
+    const bouton = 'flex items-center gap-1 rounded border border-app-border/60 px-2 py-0.5 hover:border-accent/50 hover:text-accent disabled:opacity-40';
+    return (
+        <div data-harponnage className="space-y-1.5 rounded border border-app-border/40 p-2">
+            <p className="font-black text-app-text">{auteur} harponne {cible}</p>
+            <div className="flex flex-wrap items-center gap-3">
+                <label className="flex items-center gap-1">FOR de {auteur}
+                    <input aria-label="FOR du harponneur" type="number" className="w-14 rounded border border-app-border bg-app-bg px-1 py-0.5 text-center"
+                        value={force ?? ''} onChange={e => { setForce(e.target.value === '' ? null : Math.trunc(Number(e.target.value)) || 0); setTest(null); }} />
+                </label>
+                <button type="button" className={bouton} disabled={force === null} data-lancer-la-force
+                    onClick={() => { setTest(jugerPendragon(DiceEngine.roll(20), force!, { caracteristique: true })); setChute(null); setFait(null); }}>
+                    Test de FOR
+                </button>
+                {test && <span className="text-app-muted">{test.de} sur {test.valeur} : {LIBELLES_DE_PENDRAGON[test.issue].toLowerCase()}</span>}
+            </div>
+            {tombe !== null && (
+                <p data-issue-du-harponnage className="text-app-text">{tombe
+                    ? `${cible} tombe et finit le tour au sol${cibleMontee ? ', avec 1D6 de chute, sans armure' : ''} (p. 141).`
+                    : `${cible} reste ${cibleMontee ? 'en selle' : 'debout'}.`}</p>
+            )}
+            {tombe && cibleMontee && (
+                <div className="flex flex-wrap items-center gap-3">
+                    <button type="button" className={bouton} data-lancer-la-chute-harponnee onClick={() => { setChute(DiceEngine.roll(6)); setFait(null); }}>Lancer 1D6 de chute</button>
+                    {chute !== null && (cibleId
+                        ? <button type="button" disabled={!!fait} data-appliquer-la-chute-harponnee
+                            className="rounded-lg border border-accent/60 px-3 py-1 font-black uppercase tracking-wider text-accent disabled:opacity-40"
+                            onClick={() => { useCombatStore.getState().applyDamage(chute, 'Dégâts', [cibleId]); setFait(`${chute} de chute à ${cible}, sans armure : la blessure est sur sa fiche.`); }}>
+                            Appliquer {chute} de chute, sans armure
+                        </button>
+                        : <span className="text-app-muted">{chute} de chute, sans armure, à reporter sur la fiche de {cible}.</span>)}
+                </div>
+            )}
+            {fait && <p className="font-black text-etat-succes">{fait}</p>}
+        </div>
+    );
+};

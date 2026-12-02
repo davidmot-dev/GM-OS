@@ -41,6 +41,12 @@ export interface CoupDuTour {
     rixe?: 'mainsNues' | 'percuter';
     /** Piétiner : les dégâts normaux du cheval (table 10.2, p. 141). */
     cheval?: boolean;
+    /**
+     * Planter sa lance contre une charge (p. 142) : on lance les dégâts du chargeur ou de sa monture, pas
+     * les siens ; `deuxMains` : +2D6.
+     */
+    plantee?: boolean;
+    deuxMains?: boolean;
 }
 
 /**
@@ -60,6 +66,8 @@ export interface TourDePendragon {
     coups: CoupDuTour[];
     /** Les saisies à jouer (table 7.3, p. 146). */
     saisies: SaisieDuTour[];
+    /** Harponner gagné : le test de FOR qui fait tomber la cible (p. 141). */
+    harponnages: { auteur: Camp; cible: Camp }[];
     /** Les combattants qui lâchent leur épée ou brisent leur arme (échec critique, p. 134). */
     armesPerdues: Camp[];
     texte: string;
@@ -71,7 +79,7 @@ const reussi = (i: IssueDePendragon) => i === 'critique' || i === 'succes';
 const autre = (c: Camp): Camp => (c === 'personnage' ? 'adversaire' : 'personnage');
 
 /** Les actions qui portent des coups ; les autres n'infligent jamais de dégâts (p. 139-143). */
-const FRAPPENT: readonly ActionDePendragon[] = ['attaquer', 'outrance', 'retenir', 'charge', 'mainsNues', 'percuter', 'pietiner'];
+const FRAPPENT: readonly ActionDePendragon[] = ['attaquer', 'outrance', 'retenir', 'charge', 'mainsNues', 'percuter', 'pietiner', 'planter'];
 /** Les actions de rixe : sans arme en main, leur échec critique ne fait pas lâcher d'épée (p. 145). */
 const SANS_ARME: readonly ActionDePendragon[] = ['desengager', 'mainsNues', 'percuter', 'saisir', 'liberer', 'pietiner'];
 /** Les actions qui épargnent leur auteur tant qu'il ne perd pas (p. 141, 143). */
@@ -90,8 +98,15 @@ export function resoudreLeTour(
     personnage: Pick<TestDePendragon, 'issue' | 'resultat'>,
     adversaire: Pick<TestDePendragon, 'issue' | 'resultat'>,
     noms: Record<Camp, string> = { personnage: 'Le personnage', adversaire: 'L’adversaire' },
-    actions: Record<Camp, ActionDePendragon> = { personnage: 'attaquer', adversaire: 'attaquer' },
+    declarees: Record<Camp, ActionDePendragon> = { personnage: 'attaquer', adversaire: 'attaquer' },
+    deuxMains: Partial<Record<Camp, boolean>> = {},
 ): TourDePendragon {
+    // Planter sa lance ne vaut que contre une charge ; sinon, une attaque ordinaire (p. 142).
+    const sansCharge = (c: Camp) => declarees[c] === 'planter' && declarees[autre(c)] !== 'charge';
+    const actions: Record<Camp, ActionDePendragon> = {
+        personnage: sansCharge('personnage') ? 'attaquer' : declarees.personnage,
+        adversaire: sansCharge('adversaire') ? 'attaquer' : declarees.adversaire,
+    };
     const issues: Record<Camp, IssueDePendragon> = { personnage: personnage.issue, adversaire: adversaire.issue };
     // Se désengager ou esquiver n'est pas un test d'arme : son échec critique ne la fait pas lâcher (p. 141, 143).
     const armesPerdues = (['personnage', 'adversaire'] as const).filter(c => issues[c] === 'echec-critique' && !SANS_ARME.includes(actions[c]));
@@ -117,20 +132,31 @@ export function resoudreLeTour(
             const a = actions[c.frappeur];
             return {
                 ...c, critique,
-                bouclierOuParade: !outrance && actions[c.cible] !== 'esquiver' && (o === 'egalite' || reussi(issues[c.cible])),
+                // La lance plantée à deux mains laisse le bouclier (p. 142).
+                bouclierOuParade: !outrance && actions[c.cible] !== 'esquiver' && !(actions[c.cible] === 'planter' && deuxMains[c.cible])
+                    && (o === 'egalite' || reussi(issues[c.cible])),
                 // À mains nues, le critique ajoute +2D6 ; avec une dague, la carte le remonte à +4D6 (p. 145).
                 desEnPlus: critique ? (aOutrance ? 6 : a === 'mainsNues' ? 2 : 4) : (aOutrance ? 2 : 0),
                 ...(a === 'retenir' ? { retenu: true } : {}),
                 ...(a === 'charge' ? { charge: true } : {}),
                 ...(a === 'mainsNues' || a === 'percuter' ? { rixe: a } : {}),
                 ...(a === 'pietiner' ? { cheval: true } : {}),
+                ...(a === 'planter' ? { plantee: true, ...(deuxMains[c.frappeur] ? { deuxMains: true } : {}) } : {}),
             };
         });
 
     const suites: string[] = [];
     const saisies: SaisieDuTour[] = [];
+    const harponnages: TourDePendragon['harponnages'] = [];
     for (const c of ['personnage', 'adversaire'] as const) {
         const a = actions[c], n = noms[c], lui = noms[autre(c)];
+        // Planter sa lance et Harponner (02/12/2026, p. 141-142).
+        if (sansCharge(c)) suites.push(`${n} plante sa lance, mais ${lui} ne charge pas : une attaque ordinaire (p. 142).`);
+        if (a === 'planter' && gagne(c)) suites.push(`${n} reçoit la charge sur sa lance : on lance les dégâts de ${lui} ou de sa monture, pas les siens (p. 142).`);
+        if (a === 'harponner' && gagne(c)) {
+            harponnages.push({ auteur: c, cible: autre(c) });
+            suites.push(`${n} harponne ${lui} : aucun dégât, mais un test de FOR qui, réussi, le fait tomber (p. 141).`);
+        }
         if (a === 'defendre' && !perd(c)) suites.push(`${n} se défend : ni dégât subi ni infligé (p. 143).`);
         if (a === 'esquiver') {
             if (!perd(c)) suites.push(issues[c] === 'critique' ? `${n} esquive et retombe sur ses pieds, prêt au combat (p. 141).`
@@ -195,7 +221,7 @@ export function resoudreLeTour(
         const tete = o === 'echec-mutuel' ? 'Les deux échouent' : o === 'egalite' ? 'Égalité' : `${noms[issue as Camp]} l’emporte`;
         texte = `${tete} : ${dits.length ? dits.join(' ; ') : 'personne n’est blessé'}.${perdues}`;
     }
-    return { issue, coups, saisies, armesPerdues, texte, suites };
+    return { issue, coups, saisies, harponnages, armesPerdues, texte, suites };
 }
 
 /** Des dégâts de Pendragon : des d6 lancés, plus une part fixe (les dégâts de Rixe, p. 33, 162). */

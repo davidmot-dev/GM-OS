@@ -183,7 +183,7 @@ export const PreparationPendragon: React.FC<{
 );
 
 const ACTIONS: ActionDePendragon[] = ['attaquer', 'outrance', 'defendre', 'esquiver', 'desengager', 'desarmer', 'retenir', 'charge',
-    'mainsNues', 'percuter', 'saisir', 'liberer', 'pietiner'];
+    'mainsNues', 'percuter', 'saisir', 'liberer', 'pietiner', 'planter', 'harponner'];
 
 /** Les deux menus d'action et ce qu'ils changent (p. 137-147). */
 const ActionsDePendragon: React.FC<{
@@ -240,6 +240,12 @@ const ActionsDePendragon: React.FC<{
         choix.montures?.personnage && (effectives.personnage === 'esquiver' || effectives.personnage === 'percuter') ? `⚠ ${LIBELLES_DES_ACTIONS[effectives.personnage]} ne se fait qu’à pied (p. 140, 145).` : '',
         choix.montures?.personnage && !choix.montures.adversaire ? 'À cheval, une arme autre qu’une lance ne frappe pas un adversaire au sol (p. 147).' : '',
         choix.montures?.adversaire && !choix.montures.personnage ? 'Contre un cavalier, une lance ou une hallebarde tenue à deux mains ignore la pénalité de hauteur : à rendre au modificateur (p. 147).' : '',
+        // Planter sa lance et Harponner (02/12/2026, p. 141-142).
+        effectives.personnage === 'planter' ? `Planter sa lance se lance avec la Lance, à pied, à distance longue ; contre une charge seulement — sinon, une attaque ordinaire (p. 142).` : '',
+        effectives.adversaire === 'planter' ? 'Valeur adverse : sa Lance (p. 142).' : '',
+        effectives.personnage === 'planter' && effectives.adversaire !== 'charge' ? '⚠ L’adversaire ne charge pas : la lance plantée comptera comme une attaque ordinaire.' : '',
+        effectives.personnage === 'harponner' ? 'Harponner : à pied, avec une arme à croc (vouge, épée longue tenue à l’envers, faux…), hors du contact ; gagné, aucun dégât, mais un test de FOR qui fait tomber (p. 141).' : '',
+        choix.montures?.personnage && (effectives.personnage === 'planter' || effectives.personnage === 'harponner') ? `⚠ ${LIBELLES_DES_ACTIONS[effectives.personnage]} ne se fait qu’à pied (p. 141-142).` : '',
         effectives.personnage === 'esquiver' || effectives.personnage === 'desengager'
             ? `${LIBELLES_DES_ACTIONS[effectives.personnage]} se lance contre le Mouvement${typeof mouvement === 'number' ? ` (${mouvement})` : ' (non saisi sur la fiche)'}${effectives.personnage === 'esquiver' ? ', à pied seulement' : ', celui de la monture si l’on est à cheval'} (p. ${effectives.personnage === 'esquiver' ? 140 : 143}).` : '',
         effectives.adversaire === 'esquiver' || effectives.adversaire === 'desengager' ? 'Valeur adverse : son Mouvement (p. 140, 143).' : '',
@@ -272,6 +278,12 @@ const ActionsDePendragon: React.FC<{
                             Au bouclier (+5)
                         </label>
                     </>
+                )}
+                {effectives.personnage === 'planter' && (
+                    <label className="flex items-center gap-1" title="À une main, le bouclier protège encore ; à deux mains, +2D6 aux dégâts, sans bouclier (p. 142).">
+                        <input type="checkbox" aria-label="Lance à deux mains" checked={!!choix.lanceADeuxMains} onChange={e => setChoix(c => ({ ...c, lanceADeuxMains: e.target.checked }))} />
+                        À deux mains (+2D6)
+                    </label>
                 )}
                 {effectives.personnage === 'saisir' && (
                     <label className="flex items-center gap-1">

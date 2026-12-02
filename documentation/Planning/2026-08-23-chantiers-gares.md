@@ -15913,11 +15913,32 @@ destrier et écurie ; captures. Non commité.
 
 **Suite du 02/12 :** David : « c'est testé, commit tout » : 🟢, commité.
 
+### 307 · Pendragon — Planter sa lance et Harponner — 02/12/2026
+
+David : « passe à Planter sa lance et Harponner », puis « fermé, vas-y » après le plan et trois choix
+(surplus mortel au cavalier = blessure ordinaire ; points de vie du cheval lus sur la fiche ; 1D6 fixe
+d'Harponner, pas la table 7.4). Livre du joueur p. 141-142. **Aucun changement de pilote.**
+
+- `systemes/pendragon.ts` : actions `planter` et `harponner`, `CHAMP_DE_LANCE`, `ACTIONS_A_LA_LANCE`,
+  `lanceADeuxMains` (gardé sur le jet pour la seule lance plantée). Le panneau bascule Planter sur la
+  Lance ; « Préparer » : « À deux mains (+2D6) » et les rappels (à pied, contre une charge, arme à croc).
+- `tourDePendragon.ts` : la lance plantée sans charge adverse redevient « Attaquer » ; coup `plantee`
+  (`deuxMains`), bouclier ôté au planteur à deux mains ; `harponnages`.
+- `montureDePendragon.ts` : `coupALaMonture`. Carte du coup : les dégâts du chargeur et « Vise » (cavalier
+  ou monture) ; `HarponnageDePendragon` (`MontureDePendragon.tsx`).
+
+**Vérifié :** 9 essais neufs (Hunwulf plante sa lance dans le destrier de Clarion, puis le harponne) ;
+`tsc -b` et lint muets. **Reste :** essai de David ; actions à distance ; santé du destrier et écurie ;
+captures. Non commité.
+
+**Suite du 02/12 :** David : « c'est testé, commit tout » : 🟢, commité.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 242 | **Pendragon — les chevaux** | § 306 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | Reste : Planter sa lance, Harponner, distance, santé du destrier, écurie, captures |
+| 243 | **Pendragon — Planter sa lance et Harponner** | § 307 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | Reste : distance, santé du destrier, écurie, captures |
+| 242 | **Pendragon — les chevaux** | § 306 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 241 | **Pendragon — la rixe** | § 305 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 240 | **Pendragon — l'Inspiration** | § 304 ; 🟢 essayé par David le 02/12 | — | — |
 | 239 | **Pendragon — naissance d'une Obsession** | § 303 ; 🟢 essayé par David le 02/12 | — | — |

@@ -83,7 +83,7 @@ import {
 import { lireSymbaroum, sansCritiqueDeBase, type NatureDuTest } from '../../../dice/systemes/symbaroumRegles';
 import { PreparationBarbarians, SuitesBarbarians } from './BarbariansAuJet';
 import { PreparationPendragon } from './PendragonAuJet';
-import { ACTIONS_A_L_EQUITATION, ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, CHAMP_D_EQUITATION, CHAMP_DE_RIXE, actionsEffectives, CHOIX_DE_PENDRAGON, LIBELLES_DES_ACTIONS, caseDExperience, issueDuSecondTest, lancerPendragon, traitOpposeATester, valeurDuTestDeGloire, type CaseDExperience, type ChoixDePendragon, type JetDePendragon } from '../../../dice/systemes/pendragon';
+import { ACTIONS_A_L_EQUITATION, ACTIONS_A_LA_LANCE, ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, CHAMP_D_EQUITATION, CHAMP_DE_LANCE, CHAMP_DE_RIXE, actionsEffectives, CHOIX_DE_PENDRAGON, LIBELLES_DES_ACTIONS, caseDExperience, issueDuSecondTest, lancerPendragon, traitOpposeATester, valeurDuTestDeGloire, type CaseDExperience, type ChoixDePendragon, type JetDePendragon } from '../../../dice/systemes/pendragon';
 import { CroixDePendragon, IssueDObsession, SecondTestDePendragon, type ObsessionAffichee, type SecondTestAffiche } from './CroixDePendragon';
 import { avariceParLeBonus, EFFETS_DES_OBSESSIONS, issueDeLaTable41, ligneLibre, modificateurDirige, naissancePossible, nouvelleValeurDObsession, traitsDiriges, type NaissancePossible } from '../../../dice/systemes/traitsDirigesDePendragon';
 import { NaissanceDObsession } from './ObsessionAuJet';
@@ -1197,11 +1197,15 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     };
     const rixePendragon = entierPendragon(valeurs[CHAMP_DE_RIXE]);
     const equitationPendragon = entierPendragon(valeurs[CHAMP_D_EQUITATION]);
+    // Planter sa lance se lance avec la Lance (02/12/2026, p. 142).
+    const lancePendragon = entierPendragon(valeurs[CHAMP_DE_LANCE]);
     const champBasculePendragon = !reglePendragon || gloirePendragon ? null
         : choixPendragon.controlerSaMonture ? CHAMP_D_EQUITATION
         : ACTIONS_A_LA_RIXE.includes(actionPendragon) ? CHAMP_DE_RIXE
-        : ACTIONS_A_L_EQUITATION.includes(actionPendragon) ? CHAMP_D_EQUITATION : null;
-    const valeurBasculePendragon = champBasculePendragon === CHAMP_DE_RIXE ? rixePendragon : champBasculePendragon === CHAMP_D_EQUITATION ? equitationPendragon : null;
+        : ACTIONS_A_L_EQUITATION.includes(actionPendragon) ? CHAMP_D_EQUITATION
+        : ACTIONS_A_LA_LANCE.includes(actionPendragon) ? CHAMP_DE_LANCE : null;
+    const valeurBasculePendragon = champBasculePendragon === CHAMP_DE_RIXE ? rixePendragon : champBasculePendragon === CHAMP_D_EQUITATION ? equitationPendragon
+        : champBasculePendragon === CHAMP_DE_LANCE ? lancePendragon : null;
     const basculePendragon = champBasculePendragon !== null && valeurBasculePendragon !== null && jet.composantes[0]?.champ !== champBasculePendragon;
     const champPendragon = basculePendragon ? champBasculePendragon! : jet.composantes[0]?.champ;
     const baseDeLArmePendragon = basculePendragon ? valeurBasculePendragon! : (jet.composantes[0]?.valeur ?? 0);
@@ -1212,7 +1216,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const valeurDuJetPendragon = basculePendragon || plafonneePendragon ? jet.seuil - (jet.composantes[0]?.valeur ?? 0) + basePlafonneePendragon : jet.seuil;
     const titreDuJetPendragon = !reglePendragon || gloirePendragon ? ''
         : choixPendragon.controlerSaMonture && champPendragon === CHAMP_D_EQUITATION ? `Contrôler sa monture (Équitation ${valeurDuJetPendragon})`
-        : basculePendragon ? `${LIBELLES_DES_ACTIONS[actionPendragon]} (${champBasculePendragon === CHAMP_DE_RIXE ? 'Rixe' : 'Équitation'} ${valeurDuJetPendragon})`
+        : basculePendragon ? `${LIBELLES_DES_ACTIONS[actionPendragon]} (${champBasculePendragon === CHAMP_DE_RIXE ? 'Rixe' : champBasculePendragon === CHAMP_DE_LANCE ? 'Lance' : 'Équitation'} ${valeurDuJetPendragon})`
         : plafonneePendragon ? `${template.sections.flatMap(sec => sec.fields).find(f => f.id === champPendragon)?.label ?? 'L’arme'} à cheval, plafonnée par l’Équitation (${valeurDuJetPendragon})` : '';
     const traitsPendragon = Object.keys(reglePendragon?.opposes ?? {});
     const estUnTraitPendragon = !!champPendragon && traitsPendragon.includes(champPendragon);

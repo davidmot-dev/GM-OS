@@ -305,3 +305,14 @@ describe('les chevaux au jet', () => {
         expect(r.pendragon.opposition!.valeur).toBe(17);
     });
 });
+
+/** Planter sa lance (02/12/2026) : p. 142. */
+describe('Planter sa lance au jet', () => {
+    it('la lance à deux mains se garde sur le jet, pour la seule lance plantée', () => {
+        const avec = (action: 'planter' | 'attaquer') => lancerPendragon(10, des(5, 10), { choix: {
+            ...CHOIX_DE_PENDRAGON, opposition: 'adversaire', valeurAdverse: 12, action, actionAdverse: 'charge', lanceADeuxMains: true,
+        } }).pendragon.opposition!;
+        expect(avec('planter').lanceADeuxMains).toBe(true);
+        expect(avec('attaquer').lanceADeuxMains).toBeUndefined();
+    });
+});

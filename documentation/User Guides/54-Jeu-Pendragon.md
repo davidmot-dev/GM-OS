@@ -5,8 +5,8 @@
 > construit par `outils/pendragon/finir_pendragon.py`, contrôlé par `outils/pendragon/verifier_pilote.mjs`).
 > La 2.0.0 (le jet, la fiche) et la 2.1.0 (le combat et la santé) ont été réimportées et essayées par
 > David le 02/12, comme la 2.2.0 (case d'expérience, test de Gloire) et les traits face aux passions.
-> Les traits dirigés, les Obsessions et leur naissance, l'Inspiration, la rixe et les chevaux, essayés
-> par David le 02/12, et les actions de combat n'ont rien changé au pilote. Thème
+> Les traits dirigés, les Obsessions et leur naissance, l'Inspiration, la rixe, les chevaux, Planter sa
+> lance et Harponner, essayés par David le 02/12, et les actions de combat n'ont rien changé au pilote. Thème
 > `pendragon`, fiche de personnage HTML, bannière et identité visuelle livrés le même jour par GM-OS
 > Studio. Retour à
 > [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -260,6 +260,23 @@ son Équitation : critique, rien et il garde ses armes ; succès, rien mais ses 
 dépasse la TAI du cheval, la carte rappelle son test de DEX, et qu'un cheval tombé écrase son cavalier
 d'une Chute contrôlée ratée (p. 150).
 
+### Planter sa lance et Harponner
+
+Deux actions de plus dans les menus, à pied (p. 141-142) :
+
+- **Planter sa lance** se lance avec la **Lance** de la fiche, même ouvert depuis Épée ; « À deux mains »
+  ajoute +2D6 aux dégâts mais ôte le bouclier si le planteur est touché. Elle ne vaut **que contre une
+  Charge montée** : contre toute autre action, le tour la traite en attaque ordinaire et le dit. Gagnée,
+  la carte du coup lance **les dégâts du chargeur, pas les siens** — la charge de sa monture par défaut,
+  ou ses dégâts +1D6, ou ses dégâts —, +2D6 à deux mains, +4D6 sur un critique. « Vise » choisit le
+  cavalier ou **sa monture** : l'armure du cheval se retire, ses points de vie (de la fiche, à corriger)
+  disent s'il meurt, et le surplus passe au cavalier comme une blessure ordinaire, son armure retirée ;
+  les pertes du cheval se reportent à la main.
+- **Harponner** garde l'arme du jet (une arme à croc : vouge, épée longue tenue à l'envers, faux…).
+  Gagné, aucun dégât : une carte **Harponnage** lance la FOR du harponneur ; réussie, la cible tombe et
+  finit le tour au sol, avec **1D6 de chute sans armure** si elle était à cheval (« Adversaire à
+  cheval ») — le 1D6 d'Harponner, pas la table 7.4.
+
 ## La fiche et la santé
 
 - **Fiche GM-OS** : quinze sections dans l'ordre de la fiche imprimée — chevalier, caractéristiques,
@@ -293,8 +310,7 @@ d'une Chute contrôlée ratée (p. 150).
 
 ## Ce qui n'est pas encore fait
 
-- **Planter sa lance**, **Harponner**, les actions à distance (volée, zigzag) : au modificateur et à
-  la main.
+- Les actions à distance (volée, zigzag) : au modificateur et à la main.
 - Les **points de vie du destrier** d'un tour à l'autre (5 points ou plus dans un tour : ses blessures,
   puis le test d'Équitation au tour suivant, p. 181) et l'**écurie** — plusieurs chevaux, épuisement
   (table 10.1), chevaux des tables 10.2 à 10.4 : à suivre à la main (module PDR-M4 proposé).

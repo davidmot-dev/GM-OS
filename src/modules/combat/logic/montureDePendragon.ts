@@ -80,3 +80,24 @@ export function rappelDuChevalQuiTombe(degats: number, valeursDuCavalier: Record
     const dex = nombre(valeursDuCavalier.horses_war_dexterity);
     return `Au-delà de la TAI du cheval (${tai}) : il teste sa DEX${dex !== null ? ` (${dex})` : ''} pour rester debout ; s’il tombe et que la Chute contrôlée échoue, il écrase son cavalier — ses dégâts normaux, armure comprise (p. 150).`;
 }
+
+export interface CoupALaMonture {
+    /** Les dégâts qui passent l'armure du cheval. */
+    netCheval: number;
+    tue: boolean;
+    /** Ce qui reste une fois le cheval tué, avant l'armure du cavalier. */
+    surplus: number;
+    /** La blessure du cavalier : le surplus moins son armure — une blessure ordinaire (choix annoncé à David le 02/12). */
+    netCavalier: number;
+}
+
+/**
+ * **La lance plantée dans la monture** (p. 142) : l'armure du cheval se retire ; si les dégâts le tuent
+ * — ses points de vie de la fiche, que la carte laisse corriger —, le reste passe au cavalier.
+ */
+export function coupALaMonture(entree: { base: number; armureCheval: number; pvCheval: number; armureCavalier: number }): CoupALaMonture {
+    const netCheval = Math.max(0, entree.base - entree.armureCheval);
+    const tue = entree.pvCheval > 0 && netCheval >= entree.pvCheval;
+    const surplus = tue ? netCheval - entree.pvCheval : 0;
+    return { netCheval, tue, surplus, netCavalier: Math.max(0, surplus - entree.armureCavalier) };
+}

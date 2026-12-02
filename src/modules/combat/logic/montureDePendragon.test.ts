@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chuteControlee, degatsNormauxDuCheval, direLeControle, plafondDEquitation, rappelDuChevalQuiTombe } from './montureDePendragon';
+import { chuteControlee, coupALaMonture, degatsNormauxDuCheval, direLeControle, plafondDEquitation, rappelDuChevalQuiTombe } from './montureDePendragon';
 
 // Les chevaux de Pendragon (02/12/2026, « passe aux chevaux ») — Livre du joueur, p. 139-151, 180-183.
 
@@ -50,5 +50,14 @@ describe('le cheval qui tombe (p. 150)', () => {
         expect(rappelDuChevalQuiTombe(41, cavalier)).toMatch(/TAI du cheval \(40\).*DEX \(13\)/);
         expect(rappelDuChevalQuiTombe(40, cavalier)).toBe('');
         expect(rappelDuChevalQuiTombe(60, {})).toBe('');
+    });
+});
+
+describe('la lance plantée dans la monture (p. 142)', () => {
+    it('l’armure du cheval se retire ; le cheval tué, le reste passe au cavalier, moins son armure', () => {
+        expect(coupALaMonture({ base: 72, armureCheval: 5, pvCheval: 55, armureCavalier: 10 })).toEqual({ netCheval: 67, tue: true, surplus: 12, netCavalier: 2 });
+    });
+    it('le cheval survit : rien ne passe au cavalier', () => {
+        expect(coupALaMonture({ base: 40, armureCheval: 5, pvCheval: 55, armureCavalier: 10 })).toEqual({ netCheval: 35, tue: false, surplus: 0, netCavalier: 0 });
     });
 });

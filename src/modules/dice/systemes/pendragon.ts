@@ -188,6 +188,8 @@ export interface OppositionDePendragon {
     actions?: { personnage: ActionDePendragon; adversaire: ActionDePendragon };
     /** Qui était à cheval à ce jet (p. 147-150) : le tour en tire la Chute contrôlée et Piétiner. */
     montures?: MonturesDuTour;
+    /** Le personnage plante sa lance à deux mains (p. 142). */
+    lanceADeuxMains?: boolean;
     valeur: number;
     /** Le test de l'adversaire, quand il a lancé. */
     adverse?: TestDePendragon;
@@ -208,6 +210,8 @@ export interface ChoixDePendragon {
     rixe?: OptionsDeRixe;
     /** Qui est à cheval : la limite d'Équitation et l'avantage de hauteur (p. 147, 149). */
     montures?: MonturesDuTour;
+    /** Planter sa lance tenue à deux mains : +2D6 aux dégâts, sans bouclier (p. 142). */
+    lanceADeuxMains?: boolean;
     /**
      * **Contrôler sa monture** (p. 139, 181) : un test d'Équitation sans opposition, −5 pour une monture
      * non entraînée au combat, moins les points de vie que le cheval a perdus.
@@ -238,7 +242,9 @@ export type ActionDePendragon = 'attaquer' | 'outrance' | 'defendre' | 'esquiver
     // La rixe avancée (02/12/2026, « passe à la rixe avancée » ; p. 144-147).
     | 'mainsNues' | 'percuter' | 'saisir' | 'liberer'
     // Les chevaux (02/12/2026, « passe aux chevaux » ; p. 141).
-    | 'pietiner';
+    | 'pietiner'
+    // 02/12/2026, « passe à Planter sa lance et Harponner » (p. 141-142).
+    | 'planter' | 'harponner';
 
 export const LIBELLES_DES_ACTIONS: Record<ActionDePendragon, string> = {
     attaquer: 'Attaquer',
@@ -254,7 +260,15 @@ export const LIBELLES_DES_ACTIONS: Record<ActionDePendragon, string> = {
     saisir: 'Saisir (Rixe)',
     liberer: 'Se libérer (Rixe)',
     pietiner: 'Piétiner (Équitation)',
+    planter: 'Planter sa lance (Lance)',
+    harponner: 'Harponner',
 };
+
+/** Le champ de la compétence Lance sur la fiche. */
+export const CHAMP_DE_LANCE = 'skills_spear_value';
+
+/** Les actions qui se lancent avec la Lance : Planter sa lance (p. 142). */
+export const ACTIONS_A_LA_LANCE: readonly ActionDePendragon[] = ['planter'];
 
 /** Le champ de la compétence Équitation sur la fiche. */
 export const CHAMP_D_EQUITATION = 'skills_horsemanship_value';
@@ -433,6 +447,7 @@ export function lancerPendragon(
             ...(actions && (actions.personnage !== 'attaquer' || actions.adversaire !== 'attaquer' || actions.annulees)
                 ? { actions: { personnage: actions.personnage, adversaire: actions.adversaire } } : {}),
             ...(choix.opposition === 'adversaire' && (choix.montures?.personnage || choix.montures?.adversaire) ? { montures: choix.montures } : {}),
+            ...(actions?.personnage === 'planter' && choix.lanceADeuxMains ? { lanceADeuxMains: true } : {}),
         };
     }
     const reussite = opposition ? opposition.issue === 'victoire' : reussi(test);

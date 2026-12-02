@@ -37,9 +37,9 @@ const FICHE = {
 } as unknown as SheetTemplate;
 // Hunwulf le Rouge (p. 190) : FOR 18 ; Épée 17, Dégâts 6D6.
 const HUNWULF = { skills_sword_value: 17, skills_spear_value: 10, combat_weapon_damage: 6, attacks_0_weapon: 'Épée', attacks_0_value: 17, attacks_0_damage: 'Personnage',
-    skills_brawling_value: 12, combat_brawl_damage: 6, skills_horsemanship_value: 14, horses_war_damage: 6 };
+    skills_brawling_value: 12, combat_brawl_damage: 6, skills_horsemanship_value: 14, horses_war_damage: 6, attributes_strength: 18 };
 const CLARION = { skills_sword_value: 15, combat_weapon_damage: 5, attacks_0_weapon: 'Épée', attacks_0_value: 15, armour_total: 10, armour_shield: 'Écu', attributes_size: 12,
-    skills_horsemanship_value: 14, horses_war_size: 40, horses_war_dexterity: 13 };
+    skills_horsemanship_value: 14, horses_war_size: 40, horses_war_dexterity: 13, horses_war_damage: 6, horses_war_armour: 5, horses_war_hp: 55 };
 
 let de: ReturnType<typeof vi.spyOn>;
 const applique = vi.fn();
@@ -162,6 +162,42 @@ describe('Pendragon dans Combat-OS (C2)', () => {
         fireEvent.click(screen.getByText('Lancer', { exact: true }));
         expect(document.querySelector('[data-coup-de-pendragon]')!.textContent).toMatch(/Hunwulf frappe Sire Clarion sous les sabots de son cheval/);
         expect(screen.getByText(/Lancer 3D6/)).toBeTruthy();
+    });
+
+    // Planter sa lance et Harponner (02/12/2026, « passe à Planter sa lance et Harponner ») : p. 141-142.
+    it('p. 142 : Hunwulf plante sa lance à deux mains (Lance 10, un 10 critique) contre la charge de Clarion — 6D6 de sa monture +2D6 +4D6 ; dans le cheval, le reste au cavalier', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'planter' } });
+        fireEvent.change(screen.getByLabelText('Action adverse'), { target: { value: 'charge' } });
+        fireEvent.click(screen.getByLabelText('Lance à deux mains'));
+        suite(10, 19, ...Array(12).fill(6));
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        expect(document.querySelector('[data-coup-de-pendragon]')!.textContent).toMatch(/Hunwulf frappe Sire Clarion de sa lance plantée, à deux mains \(\+2D6\) — \+4D6 \(critique\)/);
+        fireEvent.change(screen.getByLabelText('Cible de la lance'), { target: { value: 'monture' } });
+        fireEvent.click(screen.getByText(/Lancer 12D6/));
+        // 72 − 5 d'armure = 67 au cheval (55 points de vie) : tué ; 12 passent à Clarion, − 10 d'armure = 2.
+        expect(document.querySelector('[data-calcul-pendragon]')!.textContent).toMatch(/72 de base − 5 d’armure du cheval = 67 au cheval : tué \(55 points de vie\) ; 12 passent à Sire Clarion − 10 d’armure = 2/);
+        fireEvent.click(screen.getByText('Appliquer 2 à Sire Clarion'));
+        expect(applique).toHaveBeenCalledWith(2, 'Dégâts', [clarion.id]);
+    });
+
+    it('p. 141 : Hunwulf harponne Clarion à cheval — FOR 18, un 5 : Clarion tombe, 1D6 de chute sans armure', () => {
+        const { clarion, hunwulf } = plateau();
+        render(<JetDuCombattant combattant={hunwulf} driver={PILOTE} gabarit={FICHE} valeurs={HUNWULF} cible={clarion} auPremierPlan />);
+        fireEvent.change(screen.getByLabelText('Action'), { target: { value: 'harponner' } });
+        fireEvent.click(screen.getByLabelText('Adversaire à cheval'));
+        // Hunwulf à pied contre un cavalier : Épée 17 − 5 = 12, un 12 est un critique ; Clarion, 15 + 5 = 20, un 5.
+        suite(12, 5);
+        fireEvent.click(screen.getByText('Lancer', { exact: true }));
+        expect(document.querySelector('[data-coup-de-pendragon]')).toBeNull();
+        expect((screen.getByLabelText('FOR du harponneur') as HTMLInputElement).value).toBe('18');
+        suite(5, 4);
+        fireEvent.click(screen.getByText('Test de FOR'));
+        expect(document.querySelector('[data-issue-du-harponnage]')!.textContent).toMatch(/Sire Clarion tombe et finit le tour au sol, avec 1D6 de chute/);
+        fireEvent.click(screen.getByText('Lancer 1D6 de chute'));
+        fireEvent.click(screen.getByText('Appliquer 4 de chute, sans armure'));
+        expect(applique).toHaveBeenCalledWith(4, 'Dégâts', [clarion.id]);
     });
 
     it('p. 145 : Hunwulf gifle Clarion — la moitié de ses 6 de Rixe', () => {

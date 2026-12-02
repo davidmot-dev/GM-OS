@@ -197,3 +197,31 @@ describe('les chevaux au tour de combat', () => {
         expect(direLaChute('a-terre', 'Clarion')).toMatch(/1D6 et son arme lâchée/);
     });
 });
+
+/** Planter sa lance et Harponner (02/12/2026, « passe à Planter sa lance et Harponner ») : p. 141-142. */
+describe('Planter sa lance et Harponner', () => {
+    it('p. 142 : la lance plantée contre une charge — le coup « planté », +2D6 à deux mains', () => {
+        const r = resoudreLeTour(t('succes', 12), t('succes', 8), undefined, { personnage: 'planter', adversaire: 'charge' }, { personnage: true });
+        expect(r.coups).toMatchObject([{ frappeur: 'personnage', plantee: true, deuxMains: true }]);
+        expect(r.suites.join(' ')).toMatch(/les dégâts de .* ou de sa monture, pas les siens/);
+    });
+
+    it('sans charge adverse, une attaque ordinaire', () => {
+        const r = resoudreLeTour(t('succes', 12), t('succes', 8), undefined, { personnage: 'planter', adversaire: 'attaquer' });
+        expect(r.coups[0]!.plantee).toBeUndefined();
+        expect(r.suites.join(' ')).toMatch(/ne charge pas : une attaque ordinaire/);
+    });
+
+    it('le chargeur l’emporte : à deux mains, pas de bouclier pour le planteur ; à une main, si', () => {
+        expect(resoudreLeTour(t('succes', 8), t('succes', 12), undefined, { personnage: 'planter', adversaire: 'charge' }, { personnage: true }).coups[0])
+            .toMatchObject({ frappeur: 'adversaire', charge: true, bouclierOuParade: false });
+        expect(resoudreLeTour(t('succes', 8), t('succes', 12), undefined, { personnage: 'planter', adversaire: 'charge' }).coups[0])
+            .toMatchObject({ bouclierOuParade: true });
+    });
+
+    it('p. 141 : harponner gagné — aucun coup, un harponnage à jouer', () => {
+        const r = resoudreLeTour(t('succes', 12), t('succes', 8), undefined, { personnage: 'harponner', adversaire: 'attaquer' });
+        expect(r.coups).toEqual([]);
+        expect(r.harponnages).toEqual([{ auteur: 'personnage', cible: 'adversaire' }]);
+    });
+});
