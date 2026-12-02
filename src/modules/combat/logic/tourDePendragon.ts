@@ -1,5 +1,6 @@
 import type { ActionDePendragon, IssueDePendragon, TestDePendragon } from '../../dice/systemes/pendragon';
 import { opposerPendragon } from '../../dice/systemes/pendragon';
+import { lireLeCheval, montureDuJour } from './ecurieDePendragon';
 
 /**
  * **Le tour de combat de Pendragon** — C2, 2026-12-02, à la demande de David (« fais C1 puis C2 puis
@@ -256,7 +257,8 @@ export function lireLesDegats(texte: unknown, valeurs: Record<string, unknown>):
     const t = String(texte ?? '').trim();
     const dmg = Math.max(0, Math.trunc(nombre(valeurs.combat_weapon_damage) ?? 0));
     const rixe = Math.max(0, Math.trunc(nombre(valeurs.combat_brawl_damage) ?? 0));
-    const destrier = Math.max(0, Math.trunc(nombre(valeurs.horses_war_damage) ?? 0));
+    // La charge de la monture du jour ; un cheval qui n'est pas de combat n'en a pas (l'écurie, 02/12/2026).
+    const destrier = Math.max(0, lireLeCheval(valeurs, montureDuJour(valeurs)).degatsCharge ?? 0);
     /*
       Les armes de jet (02/12/2026, « passe aux actions à distance » ; p. 166) : « Personnage –1D6,
       Maximum 5D6 ». Jusqu'ici, le « –1D6 » et le « Maximum » étaient ignorés : un arc faisait les dégâts

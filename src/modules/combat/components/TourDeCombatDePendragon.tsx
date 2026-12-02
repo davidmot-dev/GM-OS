@@ -13,6 +13,7 @@ import { SaisieDePendragon } from './SaisieDePendragon';
 import { ChuteControleeDePendragon, HarponnageDePendragon } from './MontureDePendragon';
 import { coupALaMonture, degatsNormauxDuCheval, rappelDuChevalQuiTombe } from '../logic/montureDePendragon';
 import { lireLeDestrier } from '../logic/destrierDePendragon';
+import { lireLeCheval, montureDuJour } from '../logic/ecurieDePendragon';
 import { blesserLeDestrierDu } from '../destrierDuCombattant';
 
 /** Un entier lu sur la fiche, `null` quand le champ est vide. */
@@ -123,7 +124,8 @@ const CoupDePendragon: React.FC<{
         [-6]: aDeuxMains({ ...lireLesDegats('', deLaCible), des: lireLesDegats('', deLaCible).des + 1 }),
         [-7]: aDeuxMains(lireLesDegats('', deLaCible)),
     };
-    const chargeurMonte = (entierLu(deLaCible.horses_war_damage) ?? 0) > 0;
+    const montureDuChargeur = lireLeCheval(deLaCible, montureDuJour(deLaCible));
+    const chargeurMonte = (montureDuChargeur.degatsCharge ?? 0) > 0;
     const parDefaut: DegatsDePendragon = coup.plantee ? degatsPlantes[chargeurMonte ? -5 : -6]!
         : coup.charge ? chargeDuDestrier : coup.rixe === 'mainsNues' ? mainsNues : coup.cheval ? sabots
         : coup.rixe === 'percuter' ? lireLesDegats('', deLui) : attaques[0]?.degats ?? lireLesDegats('', deLui);
@@ -132,7 +134,7 @@ const CoupDePendragon: React.FC<{
         : coup.charge ? -2 : coup.rixe === 'mainsNues' ? -3 : coup.cheval ? -4 : coup.rixe === 'percuter' ? -1 : attaques[0] ? 0 : -1);
     // La lance plantée touche le cavalier ou sa monture ; le cheval tué, le reste passe au cavalier (p. 142).
     const [viseMonture, setViseMonture] = useState(false);
-    const [armureDuCheval, setArmureDuCheval] = useState(entierLu(deLaCible.horses_war_armour) ?? 0);
+    const [armureDuCheval, setArmureDuCheval] = useState(montureDuChargeur.armure);
     // Ses points de vie restants, d'après le suivi du destrier (02/12/2026, p. 181).
     const [pvDuCheval, setPvDuCheval] = useState(() => { const e = lireLeDestrier(deLaCible); return e.pv !== null ? Math.max(0, e.pv - e.perdus) : 0; });
     const [chevalBlesse, setChevalBlesse] = useState<string | null>(null);

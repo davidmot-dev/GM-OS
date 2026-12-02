@@ -268,6 +268,21 @@ describe('Pendragon 2.2.0 au panneau', () => {
         expect(ecrire).toHaveBeenCalledWith({ destrier_calme: true });
     });
 
+    // L'écurie (02/12/2026, § 309) : C1, C2, C5.
+    it('l’écurie : sur son roncin (non entraîné, pansage −5), Contrôler sa monture se lance à 12 − 5 − 5 = 2, proposé d’office', () => {
+        render(<PanneauDeJet descripteur={JET} dice={DICE} template={FICHE} ecrireSurLaFiche={vi.fn()}
+            valeurs={{ ...VALEURS, horses_best_type: 'Roncin', ecurie_monture: 'best', ecurie_best_pansage: -5 }} />);
+        fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'skills_sword_value' } });
+        fireEvent.click(screen.getByLabelText('À cheval'));
+        expect(screen.getByText(/À cheval \(Équitation 12\) — Roncin, non entraîné au combat, pansage -5/)).toBeTruthy();
+        fireEvent.click(screen.getByLabelText('Contrôler sa monture'));
+        expect((screen.getByLabelText('Monture non entraînée') as HTMLInputElement).checked).toBe(true);
+        faces(2);
+        lancer();
+        expect((consigner.mock.calls[0][0] as { titre: string }).titre).toMatch(/Contrôler sa monture \(Équitation 7\)/);
+        expect(screen.getAllByText(/critique/i).length).toBeGreaterThan(0);
+    });
+
     it('p. 141 : piétiner se lance avec l’Équitation 12, sans bonus de hauteur ; l’adversaire au sol prend −5 et −5', () => {
         monter('skills_sword_value');
         fireEvent.click(screen.getByLabelText('À cheval'));

@@ -6,8 +6,8 @@
 > La 2.0.0 (le jet, la fiche) et la 2.1.0 (le combat et la santé) ont été réimportées et essayées par
 > David le 02/12, comme la 2.2.0 (case d'expérience, test de Gloire) et les traits face aux passions.
 > Les traits dirigés, les Obsessions et leur naissance, l'Inspiration, la rixe, les chevaux, Planter sa
-> lance et Harponner, essayés par David le 02/12, les actions de combat, le tir et le destrier blessé
-> n'ont rien changé au pilote. Thème
+> lance et Harponner (essayés par David le 02/12), les actions de combat, le tir, le destrier blessé et
+> l'écurie (essayés le 03/12) n'ont rien changé au pilote. Thème
 > `pendragon`, fiche de personnage HTML, bannière et identité visuelle livrés le même jour par GM-OS
 > Studio. Retour à
 > [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -297,18 +297,34 @@ Deux tests **sans opposition** de plus à « Préparer » (p. 143, 151-153) :
 Les dégâts « Personnage –1D6, Maximum 5D6 » de la table des armes de jet (p. 166) se lisent désormais :
 jusqu'au 02/12, le « –1D6 » et le « Maximum » étaient ignorés, et un arc faisait les dégâts pleins.
 
-### Le destrier blessé
+### L'écurie et le cheval blessé
 
-La carte d'un combattant de Pendragon, dans Combat-OS, porte un bloc **Destrier** dès que sa fiche a
-des « Destrier — Points de vie » (p. 181) : points de vie restants, points perdus pendant ce combat,
-« Blesser le destrier » (des points qui ont passé son armure) et « Remettre à zéro » (cheval soigné ou
-combat fini — à la main). Le tir qui touche le cheval et la lance plantée dans la monture y écrivent
-d'eux-mêmes. À **5 points ou plus dans un même round**, le bloc et le journal rappellent ses blessures
-(majeure au moins sa CON, mort à zéro) et le test d'Équitation du tour suivant à −(points perdus) ;
-« Points perdus par le cheval » de « Contrôler sa monture » se remplit depuis la fiche, et un succès
-note le cheval **calmé** jusqu'à sa prochaine blessure. Le suivi tient en quatre champs simples de la
-fiche du cavalier (`destrier_pv_perdus`, `destrier_perdus_round`, `destrier_round`, `destrier_calme`),
-hors de la fiche HTML.
+La carte d'un combattant de Pendragon, dans Combat-OS, porte un bloc **Écurie** (p. 180-189) : les cinq
+chevaux de la fiche — le **destrier**, la **meilleure monture**, le **cheval de l'écuyer** et les **deux
+autres chevaux** —, chacun avec son type (tables 10.2 à 10.4), entraîné au combat ou non, ses points de
+vie restants, son état (fatigué, épuisé, mort) et son malus de pansage. Le destrier garde les
+caractéristiques de sa ligne ; les autres se **déduisent de leur type** — « Roncin » vaut un roncin
+normal, « Destrier » un destrier normal —, la meilleure monture gardant la CON et les PV saisis. Le
+petit destrier a **FOR 10** dans la table 10.2 : la valeur du livre est gardée, et l'écurie la signale.
+
+- **Monture du jour** : le bouton devant chaque cheval. Elle reste sur la fiche, et le combat monté la
+  lit : son nom paraît à « À cheval » ; un cheval qui n'est pas de combat coche d'office « Monture non
+  entraînée » (−5) à Contrôler sa monture, et Piétiner ou la charge le rappellent ; ses dégâts normaux et
+  de charge, sa TAI et sa DEX servent au tour de combat ; le tir et la lance plantée la blessent.
+- Pour le cheval choisi : **Type** (les tables 10.2 à 10.4 : la ligne du destrier se remplit ; un autre
+  cheval reçoit son type et son mouvement), **Blesser**, **Premiers soins** (le soigneur ; Équitation 15
+  ou plus, p. 187 ; guérison CON/5, le double sur un critique, 1D3 perdus sur un échec critique ; les
+  points perdus comptent pour une seule blessure), **Pansage** (un test d'Équitation, table 10.6 : −5 ou
+  −10 à **tous les tests d'Équitation** jusqu'au **Maréchal-ferrant**), **Épuisement** (le test de CON du
+  cheval, table 10.1 : fatigué, épuisé à jamais, ou mort), **Semaine** (CON/5 rendus ; le repos efface
+  la fatigue) et **Remettre à zéro**.
+- À **5 points ou plus perdus dans un même round**, le journal rappelle ses blessures (majeure au moins
+  sa CON, mort à zéro) et le test d'Équitation du tour suivant à −(points perdus) (p. 181) ;
+  « Points perdus par le cheval » de Contrôler sa monture se remplit depuis la fiche, et un succès note
+  le cheval **calmé** jusqu'à sa prochaine blessure.
+
+Tout tient en champs simples de la fiche du cavalier, hors de la fiche HTML : `destrier_*` pour le
+destrier, `ecurie_<cheval>_*` pour les autres, `ecurie_monture` pour la monture du jour.
 
 ## La fiche et la santé
 
@@ -343,9 +359,9 @@ hors de la fiche HTML.
 
 ## Ce qui n'est pas encore fait
 
-- L'**écurie** — plusieurs chevaux, épuisement (table 10.1), chevaux des tables 10.2 à 10.4, guérison
-  du destrier : à suivre à la main (module PDR-M4 proposé). Tirer dans une mêlée (cible au hasard) et
-  la cadence de tir (table 7.5) : au meneur.
+- Le test de Survie de Monture (Phase d'hiver), l'élevage, la personnalité des chevaux (table 10.5),
+  les armures pour chevaux (table 10.7) : à la main. Tirer dans une mêlée (cible au hasard) et la
+  cadence de tir (table 7.5) : au meneur.
 - Une Obsession née d'un rejet public par l'être aimé, ou que le meneur décide : à inscrire à la main
   sur une ligne « Trait dirigé ». La crise de passion après un échec spectaculaire en étant Inspiré
   (p. 77) : un geste du meneur, au test de passion.

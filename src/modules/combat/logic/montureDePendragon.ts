@@ -1,5 +1,6 @@
 import type { IssueDePendragon } from '../../dice/systemes/pendragon';
 import type { DegatsDePendragon } from './tourDePendragon';
+import { lireLeCheval, montureDuJour } from './ecurieDePendragon';
 
 /**
  * **Les chevaux de Pendragon au combat** — 02/12/2026, à la demande de David (« passe aux chevaux »).
@@ -27,20 +28,14 @@ export function plafondDEquitation(champ: string | undefined, base: number, equi
     return Math.min(base, equitation);
 }
 
-const nombre = (v: unknown): number | null => {
-    if (v === undefined || v === null || String(v).trim() === '') return null;
-    const n = Number(v);
-    return Number.isFinite(n) ? n : null;
-};
 
 /**
- * Les dégâts normaux d'un cheval de combat, d'après ses dégâts de charge (table 10.2, p. 183) : hobby
- * 4D6 → 2D6 ; destriers 5D6 ou 6D6 → 3D6 ; cheval féerique 7D6 → 4D6. Sans charge lisible, 0.
+ * Les dégâts normaux de la **monture du jour** (table 10.2 à 10.4, p. 183) : le destrier, d'après ses
+ * dégâts de charge — hobby 4D6 → 2D6 ; destriers 5D6 ou 6D6 → 3D6 ; cheval féerique 7D6 → 4D6 — ; un autre
+ * cheval, d'après son type (l'écurie, 02/12/2026). Sans rien de lisible, 0.
  */
 export function degatsNormauxDuCheval(valeurs: Record<string, unknown>): DegatsDePendragon {
-    const charge = Math.trunc(nombre(valeurs.horses_war_damage) ?? 0);
-    const des = charge <= 0 ? 0 : charge <= 4 ? 2 : charge <= 6 ? 3 : 4;
-    return { des, fixe: 0, libelle: 'Dégâts normaux du cheval' };
+    return { des: lireLeCheval(valeurs, montureDuJour(valeurs)).degatsNormaux, fixe: 0, libelle: 'Dégâts normaux du cheval' };
 }
 
 /** Ce que dit un test de Contrôler sa monture (p. 139, 181). */
@@ -75,9 +70,11 @@ export function chuteControlee(issue: IssueDePendragon): ChuteControlee {
  * cheval teste sa DEX pour rester debout. Un rappel chiffré, `''` quand il n'y a pas lieu.
  */
 export function rappelDuChevalQuiTombe(degats: number, valeursDuCavalier: Record<string, unknown>): string {
-    const tai = nombre(valeursDuCavalier.horses_war_size);
+    // La monture du jour (l'écurie, 02/12/2026).
+    const cheval = lireLeCheval(valeursDuCavalier, montureDuJour(valeursDuCavalier));
+    const tai = cheval.tai;
     if (tai === null || degats <= tai) return '';
-    const dex = nombre(valeursDuCavalier.horses_war_dexterity);
+    const dex = cheval.dex;
     return `Au-delà de la TAI du cheval (${tai}) : il teste sa DEX${dex !== null ? ` (${dex})` : ''} pour rester debout ; s’il tombe et que la Chute contrôlée échoue, il écrase son cavalier — ses dégâts normaux, armure comprise (p. 150).`;
 }
 

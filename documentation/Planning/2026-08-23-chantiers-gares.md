@@ -15957,18 +15957,39 @@ lint muets. **Reste :** essai de David ; l'écurie (PDR-M4) ; captures. Non comm
 
 **Suite du 02/12 :** David : « commit et fait l'écurie » : commité avant son essai, qui reste attendu (🟠).
 
+### 309 · Pendragon — l'écurie (PDR-M4) — 02/12/2026
+
+David : « commit et fait l'écurie ». Spécifiée selon le skill `specifier-un-chantier` :
+[2026-12-02-ecurie-pendragon.md](2026-12-02-ecurie-pendragon.md). Quatre décisions de David le même jour :
+un bloc dans l'existant (pas d'écran neuf, pas de Stitch) ; les cinq chevaux de la fiche ;
+caractéristiques déduites du type (tables 10.2 à 10.4), pilote inchangé ; FOR 10 du petit destrier
+gardée et signalée. Sept critères (C1 à C7), six tâches (T1 à T6), aucun écart à l'analyse.
+
+**Réalisé le même jour** (« il est fermé ») : T1 à T6, sans changer le pilote — `ecurieDePendragon.ts`
+(table des chevaux, type, monture du jour, épuisement, pansage, guérison), `destrierDePendragon.ts`
+étendu aux cinq chevaux, le combat qui lit la monture du jour, le bloc **Écurie** à la place du bloc
+Destrier. Un défaut trouvé par un essai et corrigé : le bloc écrivait avec le combattant reçu, et deux
+gestes à la suite s'effaçaient. Choix de réalisation : les points perdus d'un cheval forment une seule
+blessure pour les premiers soins. **Vérifié :** 15 essais neufs ou réécrits, `tsc -b` et lint muets.
+**Reste :** essai de David (C7 à l'écran : survie au redémarrage et à l'export). Non commité.
+
+**Suite du 03/12 :** David : « tout est essayé » — l'écurie (C7 compris), le tir et le destrier (§ 308)
+et les actions de combat (§ 301) passent à 🟢 ; tout le pilote Pendragon est essayé. Reste : les
+captures de la page 54 et les modules proposés (PDR-M1, M2, M3, M5, M6).
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 244 | **Pendragon — tir à distance et destrier blessé** | § 308 ; 🟠 livré le 02/12 ; pilote inchangé ; défaut des dégâts « –1D6, Maximum » corrigé | « Tir à distance » sur une cible montée ; le bloc Destrier ; « Contrôler sa monture » pré-rempli | Essai de David ; reste : écurie, captures |
+| 245 | **Pendragon — l'écurie (PDR-M4)** | § 309 ; 🟢 spécifiée et livrée le 02/12, essayée par David le 03/12 ; pilote inchangé | — | Reste : captures, modules proposés |
+| 244 | **Pendragon — tir à distance et destrier blessé** | § 308 ; 🟢 essayé par David le 03/12 ; pilote inchangé ; défaut des dégâts « –1D6, Maximum » corrigé | — | — |
 | 243 | **Pendragon — Planter sa lance et Harponner** | § 307 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 242 | **Pendragon — les chevaux** | § 306 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 241 | **Pendragon — la rixe** | § 305 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 240 | **Pendragon — l'Inspiration** | § 304 ; 🟢 essayé par David le 02/12 | — | — |
 | 239 | **Pendragon — naissance d'une Obsession** | § 303 ; 🟢 essayé par David le 02/12 | — | — |
 | 238 | **Pendragon — traits dirigés et Obsessions** | § 302 ; 🟢 essayé par David le 02/12 | — | — |
-| 237 | **Pendragon — actions de combat** | § 301 ; 🟠 livré le 02/12 : outrance, défense, esquive, désengagement, désarmement, coups retenus, charge ; pilote inchangé | « Attaquer » un adversaire avec « Se défendre », puis « Esquiver », puis à outrance | Essai de David |
+| 237 | **Pendragon — actions de combat** | § 301 ; 🟢 essayé par David le 03/12 : outrance, défense, esquive, désengagement, désarmement, coups retenus, charge ; pilote inchangé | — | — |
 | 236 | **Pendragon — traits face aux passions** | § 300 ; 🟢 essayé par David le 02/12 | — | — |
 | 235 | **Pendragon — case d'expérience et test de Gloire, pilote 2.2.0** | § 299 ; 🟢 essayé par David le 02/12 | — | — |
 | 234 | **Pendragon — corpus relu** | § 298 ; 🟢 relu 20/20 le 02/12, quatorze modifiées ; rien à essayer | — | — |

@@ -6,6 +6,7 @@ import { valeursDuCombattant } from '../ficheDesCombattants';
 import { jugerPendragon, LIBELLES_DE_PENDRAGON, type JetDePendragon, type TestDePendragon } from '../../dice/systemes/pendragon';
 import { attaquesDePendragon, direLaChute, lireLesDegats, protectionDArmure, type DegatsDePendragon } from '../logic/tourDePendragon';
 import { localiserLeProjectile } from '../logic/destrierDePendragon';
+import { lireLeCheval, montureDuJour } from '../logic/ecurieDePendragon';
 import { blesserLeDestrierDu } from '../destrierDuCombattant';
 import type { Combatant } from '../types';
 
@@ -82,7 +83,7 @@ const ImpactDuTir: React.FC<{
     const [lances, setLances] = useState<number[] | null>(null);
     const [fait, setFait] = useState<string | null>(null);
     const auCheval = montee && touche?.ou === 'cheval';
-    const armure = auCheval ? Math.max(0, Math.trunc(Number(deLaCible.horses_war_armour)) || 0) : protectionDArmure(deLaCible);
+    const armure = auCheval ? lireLeCheval(deLaCible, montureDuJour(deLaCible)).armure : protectionDArmure(deLaCible);
     const n = Math.max(0, degats.des) + (critique ? 4 : 0);
     const base = lances ? lances.reduce((s, d) => s + d, 0) + degats.fixe : null;
     const net = base !== null ? Math.max(0, base - armure) : null;

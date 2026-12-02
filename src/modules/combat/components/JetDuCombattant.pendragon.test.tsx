@@ -226,14 +226,68 @@ describe('Pendragon dans Combat-OS (C2)', () => {
         expect(document.querySelector('[data-tir-applique]')!.textContent).toMatch(/15 restants sur 55.*teste l’Équitation à −40/);
     });
 
-    it('p. 181 : le bloc « Destrier » — blesser, puis remettre à zéro', () => {
+    // L'écurie (02/12/2026, « commit et fait l'écurie » ; § 309) : le bloc remplace celui du destrier.
+    const ficheDe = (id: string) => useCombatStore.getState().combatants.find(c => c.id === id)!.sheetData as Record<string, unknown>;
+    const ECURIE = { ...CLARION, skills_first_aid_value: 14, horses_best_name: 'Brunet', horses_best_type: 'Roncin', horses_squire_type: 'Sommier' };
+
+    it('p. 181 : l’écurie — les chevaux de la fiche ; blesser le destrier', () => {
         const { clarion } = plateau();
         render(<DestrierDePendragon combattant={clarion} valeurs={CLARION} />);
-        expect(document.querySelector('[data-destrier-pendragon]')!.textContent).toMatch(/Destrier — 55 \/ 55 points de vie/);
-        fireEvent.change(screen.getByLabelText('Points perdus par le destrier'), { target: { value: '6' } });
-        fireEvent.click(screen.getByText('Blesser le destrier'));
-        expect(useCombatStore.getState().combatants.find(c => c.id === clarion.id)!.sheetData).toMatchObject({ destrier_pv_perdus: 6 });
+        expect(document.querySelector('[data-cheval="war"]')!.textContent).toMatch(/Destrier.*entraîné au combat · 55 \/ 55 PV/);
+        fireEvent.change(screen.getByLabelText('Points perdus par le cheval choisi'), { target: { value: '6' } });
+        fireEvent.click(screen.getByText('Blesser'));
+        expect(ficheDe(clarion.id)).toMatchObject({ destrier_pv_perdus: 6 });
         expect(document.querySelector('[data-destrier-dernier]')!.textContent).toMatch(/49 restants sur 55/);
+    });
+
+    it('C1, C6 : la monture du jour se choisit et se retient ; « Brunet » est un roncin normal, non entraîné, 54 PV', () => {
+        const { clarion } = plateau();
+        render(<DestrierDePendragon combattant={clarion} valeurs={ECURIE} />);
+        expect(document.querySelector('[data-cheval="best"]')!.textContent).toMatch(/Brunet.*Roncin, normal · non entraîné · 54 \/ 54 PV/);
+        expect(document.querySelector('[data-cheval="squire"]')!.textContent).toMatch(/Sommier/);
+        fireEvent.click(screen.getByLabelText('Monture du jour : Brunet'));
+        expect(ficheDe(clarion.id)).toMatchObject({ ecurie_monture: 'best' });
+    });
+
+    it('C4 : blesser Brunet de 8, premiers soins (14, un 5) : CON 18, 3 rendus ; la semaine : 3 de plus', () => {
+        const { clarion } = plateau();
+        const { rerender } = render(<DestrierDePendragon combattant={clarion} valeurs={ECURIE} />);
+        fireEvent.change(screen.getByLabelText('Cheval de l’écurie'), { target: { value: 'best' } });
+        fireEvent.change(screen.getByLabelText('Points perdus par le cheval choisi'), { target: { value: '8' } });
+        fireEvent.click(screen.getByText('Blesser'));
+        expect(ficheDe(clarion.id)).toMatchObject({ ecurie_best_perdus: 8 });
+        rerender(<DestrierDePendragon combattant={clarion} valeurs={{ ...ECURIE, ...ficheDe(clarion.id) }} />);
+        suite(5);
+        fireEvent.click(screen.getByText('Premiers soins', { selector: 'button' }));
+        expect(ficheDe(clarion.id)).toMatchObject({ ecurie_best_perdus: 5 });
+        rerender(<DestrierDePendragon combattant={clarion} valeurs={{ ...ECURIE, ...ficheDe(clarion.id) }} />);
+        fireEvent.click(screen.getByText('Semaine'));
+        expect(ficheDe(clarion.id)).toMatchObject({ ecurie_best_perdus: 2 });
+    });
+
+    it('C3, C5 : épuisement (CON 18, un 20) : mort ; pansage (Équitation 14, un 20) : −10, effacé par le maréchal-ferrant', () => {
+        const { clarion } = plateau();
+        const { rerender } = render(<DestrierDePendragon combattant={clarion} valeurs={ECURIE} />);
+        fireEvent.change(screen.getByLabelText('Cheval de l’écurie'), { target: { value: 'best' } });
+        suite(20);
+        fireEvent.click(screen.getByText('Épuisement'));
+        expect(ficheDe(clarion.id)).toMatchObject({ ecurie_best_etat: 'mort' });
+        suite(20);
+        fireEvent.click(screen.getByText('Pansage'));
+        expect(ficheDe(clarion.id)).toMatchObject({ ecurie_best_pansage: -10 });
+        rerender(<DestrierDePendragon combattant={clarion} valeurs={{ ...ECURIE, ...ficheDe(clarion.id) }} />);
+        expect(document.querySelector('[data-cheval="best"]')!.textContent).toMatch(/mort · pansage -10/);
+        fireEvent.click(screen.getByText('Maréchal-ferrant'));
+        expect(ficheDe(clarion.id)).toMatchObject({ ecurie_best_pansage: 0 });
+    });
+
+    it('C6 : « Destrier, petit » remplit la ligne du destrier ; sa FOR 10 est signalée', () => {
+        const { clarion } = plateau();
+        const { rerender } = render(<DestrierDePendragon combattant={clarion} valeurs={CLARION} />);
+        fireEvent.change(screen.getByLabelText('Type du cheval'), { target: { value: 'Destrier, petit' } });
+        expect(ficheDe(clarion.id)).toMatchObject({ horses_war_size: 32, horses_war_strength: 10, horses_war_hp: 44, horses_war_damage: 5 });
+        rerender(<DestrierDePendragon combattant={clarion} valeurs={{ ...CLARION, ...ficheDe(clarion.id) }} />);
+        expect(document.querySelector('[data-cheval-douteux]')).toBeTruthy();
     });
 
     it('p. 145 : Hunwulf gifle Clarion — la moitié de ses 6 de Rixe', () => {

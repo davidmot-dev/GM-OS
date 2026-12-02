@@ -91,7 +91,8 @@ import { CLE_INSPIRATION, inspirationNee, LIBELLES_D_INSPIRATION, lireInspiratio
 import { TourDeCombatDePendragon } from '../../../combat/components/TourDeCombatDePendragon';
 import { ControleDeMonture } from '../../../combat/components/MontureDePendragon';
 import { TirDePendragon, ZigzagDePendragon } from '../../../combat/components/TirDePendragon';
-import { DESTRIER_CALME, lireLeDestrier } from '../../../combat/logic/destrierDePendragon';
+import { lireLeDestrier } from '../../../combat/logic/destrierDePendragon';
+import { champsDEtat, lireLeCheval, montureDuJour } from '../../../combat/logic/ecurieDePendragon';
 import { plafondDEquitation } from '../../../combat/logic/montureDePendragon';
 import { PreparationTraveller, SuitesTraveller } from './TravellerAuJet';
 import { PsioniqueTraveller } from './PsioniqueTraveller';
@@ -1219,7 +1220,15 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         ? plafondDEquitation(champPendragon, baseDeLArmePendragon, equitationPendragon) : baseDeLArmePendragon;
     const plafonneePendragon = basePlafonneePendragon < baseDeLArmePendragon;
     // La valeur du jet : celle du descripteur, l'Attribut remplacé (Rixe, Équitation) ou plafonné (p. 149).
-    const valeurDuJetPendragon = basculePendragon || plafonneePendragon ? jet.seuil - (jet.composantes[0]?.valeur ?? 0) + basePlafonneePendragon : jet.seuil;
+    /*
+      L'écurie (02/12/2026, § 309) : la monture du jour, retenue sur la fiche ; son malus de pansage (table
+      10.6) pèse sur tous les tests d'Équitation jusqu'au maréchal-ferrant (p. 187).
+    */
+    const montureDuJourPendragon = reglePendragon ? lireLeCheval(valeurs, montureDuJour(valeurs)) : null;
+    const etatDeLaMonturePendragon = reglePendragon ? lireLeDestrier(valeurs) : null;
+    const pansagePendragon = champPendragon === CHAMP_D_EQUITATION ? etatDeLaMonturePendragon?.pansage ?? 0 : 0;
+    const valeurDuJetPendragon = (basculePendragon || plafonneePendragon ? jet.seuil - (jet.composantes[0]?.valeur ?? 0) + basePlafonneePendragon : jet.seuil)
+        + pansagePendragon;
     const libelleDuChampPendragon = template.sections.flatMap(sec => sec.fields).find(f => f.id === champPendragon)?.label ?? 'l’arme';
     const titreDuJetPendragon = !reglePendragon || gloirePendragon ? ''
         : choixPendragon.controlerSaMonture && champPendragon === CHAMP_D_EQUITATION ? `Contrôler sa monture (Équitation ${valeurDuJetPendragon})`
@@ -1267,9 +1276,14 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const interieurPendragon = choixPendragon.opposition === 'interieur'
         ? interieursPendragon.find(i => i.id === choixPendragon.champInterieur) : undefined;
     // Les points perdus par le destrier se lisent sur la fiche, que le meneur peut corriger (p. 181).
-    const perdusDuDestrierPendragon = reglePendragon ? lireLeDestrier(valeurs).perdus : 0;
-    const choixAvecLeDestrier: ChoixDePendragon = choixPendragon.controlerSaMonture && choixPendragon.pointsPerdusDuCheval === undefined
-        ? { ...choixPendragon, pointsPerdusDuCheval: perdusDuDestrierPendragon } : choixPendragon;
+    const perdusDuDestrierPendragon = etatDeLaMonturePendragon?.perdus ?? 0;
+    // Un cheval qui n'est pas de combat : Contrôler sa monture à −5, proposé d'office (p. 139, 181).
+    const montureEntraineePendragon = montureDuJourPendragon?.entraine ?? true;
+    const choixAvecLeDestrier: ChoixDePendragon = !choixPendragon.controlerSaMonture ? choixPendragon : {
+        ...choixPendragon,
+        ...(choixPendragon.pointsPerdusDuCheval === undefined ? { pointsPerdusDuCheval: perdusDuDestrierPendragon } : {}),
+        ...(choixPendragon.montureNonEntrainee === undefined ? { montureNonEntrainee: !montureEntraineePendragon } : {}),
+    };
     const choixPendragonDuJet: ChoixDePendragon = interieurPendragon
         ? { ...choixAvecLeDestrier, valeurAdverse: interieurPendragon.valeur, libelleInterieur: interieurPendragon.label } : choixAvecLeDestrier;
     const nomPendragon = (id: string) => {
@@ -1962,8 +1976,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             setComptePendragon(n => n + 1);
             // Un cheval de guerre se calme sur un succès de Contrôler sa monture (p. 181).
             const controle = (res as JetDePendragon).pendragon;
-            if (controle?.controleDeMonture && !choixPendragon.montureNonEntrainee && (controle.issue === 'critique' || controle.issue === 'succes')
-                && perdusDuDestrierPendragon > 0) ecrireSurLaFiche?.({ [DESTRIER_CALME]: true });
+            if (controle?.controleDeMonture && !choixPendragonDuJet.montureNonEntrainee && (controle.issue === 'critique' || controle.issue === 'succes')
+                && perdusDuDestrierPendragon > 0 && etatDeLaMonturePendragon) ecrireSurLaFiche?.({ [champsDEtat(etatDeLaMonturePendragon.emplacement).calme]: true });
             // 2.2.0 : la case d'expérience — cochée d'office où le livre le veut, proposée au meneur sinon.
             const pd = (res as JetDePendragon).pendragon;
             const issue = pd?.issue;
@@ -3766,6 +3780,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         <PreparationPendragon choix={choixPendragon} setChoix={setChoixPendragon} mouvement={mouvementPendragon}
                             valeur={gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : valeurDuJetPendragon + modDirigePendragon}
                             rixe={rixePendragon} equitation={equitationPendragon} perdusDuDestrier={perdusDuDestrierPendragon}
+                            {...(montureDuJourPendragon ? { monture: { nom: montureDuJourPendragon.libelle, entrainee: montureDuJourPendragon.entraine, pansage: etatDeLaMonturePendragon?.pansage ?? 0 } } : {})}
                             diriges={dirigesPreparesPendragon}
                             {...(inspirationPendragon ? { inspiration: {
                                 texte: `${LIBELLES_D_INSPIRATION[inspirationPendragon.etat]} par ${inspirationPendragon.libelle}, +${inspirationPendragon.bonus}`,

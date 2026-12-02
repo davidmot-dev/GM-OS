@@ -53,6 +53,8 @@ export const PreparationPendragon: React.FC<{
     equitation?: number | null;
     /** Les points que le destrier a perdus pendant ce combat, d'après sa fiche (p. 181). */
     perdusDuDestrier?: number;
+    /** La monture du jour de l'écurie (02/12/2026, § 309) : son nom, entraînée ou non, son malus de pansage. */
+    monture?: { nom: string; entrainee: boolean; pansage: number };
     /** Les traits dirigés qui touchent le trait du test : leur ligne, ce qu'ils lui font, l'effet d'une Obsession. */
     diriges?: readonly { ligne: number; cible: string; effet: string; rappel?: string }[];
     /** Un rappel du livre sur l'Attribut retenu (Égoïste au-delà de 20 : l'Avarice, p. 72). */
@@ -62,7 +64,7 @@ export const PreparationPendragon: React.FC<{
         texte: string; liee?: string; effet?: number; peutLier: boolean; lier: boolean;
         setLier: (v: boolean) => void; finir?: () => void;
     };
-}> = ({ choix, setChoix, valeur, caracteristique, valeurDeGloire, interieurs = [], traitCelebre, mouvement, rixe, equitation, perdusDuDestrier = 0, diriges = [], rappel, inspiration }) => (
+}> = ({ choix, setChoix, valeur, caracteristique, valeurDeGloire, interieurs = [], traitCelebre, mouvement, rixe, equitation, perdusDuDestrier = 0, monture, diriges = [], rappel, inspiration }) => (
     <div data-preparation-pendragon className="flex flex-col gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-3">
             {valeurDeGloire !== undefined && (
@@ -77,7 +79,7 @@ export const PreparationPendragon: React.FC<{
                 <label className="flex items-center gap-1" title="À cheval, la valeur de base d’une arme ne dépasse pas l’Équitation ; les modificateurs s’ajoutent ensuite (p. 149). Contre un adversaire à pied : +5/−5 (p. 147).">
                     <input type="checkbox" aria-label="À cheval" checked={!!choix.montures?.personnage}
                         onChange={e => setChoix(c => ({ ...c, montures: { personnage: e.target.checked, adversaire: !!c.montures?.adversaire }, ...(e.target.checked ? {} : { controlerSaMonture: false }) }))} />
-                    À cheval{typeof equitation === 'number' ? ` (Équitation ${equitation})` : ''}
+                    À cheval{typeof equitation === 'number' ? ` (Équitation ${equitation})` : ''}{monture && choix.montures?.personnage ? ` — ${monture.nom}${monture.entrainee ? '' : ', non entraîné au combat'}${monture.pansage ? `, pansage ${monture.pansage}` : ''}` : ''}
                 </label>
             )}
             {!choix.testDeGloire && choix.montures?.personnage && (
@@ -90,7 +92,7 @@ export const PreparationPendragon: React.FC<{
             {choix.controlerSaMonture && (
                 <>
                     <label className="flex items-center gap-1">
-                        <input type="checkbox" aria-label="Monture non entraînée" checked={!!choix.montureNonEntrainee}
+                        <input type="checkbox" aria-label="Monture non entraînée" checked={choix.montureNonEntrainee ?? (monture ? !monture.entrainee : false)}
                             onChange={e => setChoix(c => ({ ...c, montureNonEntrainee: e.target.checked }))} />
                         Monture non entraînée (−5)
                     </label>
@@ -163,7 +165,8 @@ export const PreparationPendragon: React.FC<{
         {choix.controlerSaMonture && (
             <span data-controle-pendragon className="text-app-text/60">Contrôler sa monture : un test d’Équitation sans opposition{typeof equitation === 'number' ? ` (${equitation})` : ' (non saisie sur la fiche)'} ; succès, une autre action ce tour ; échec, aucune (p. 139).</span>
         )}
-        {!seul(choix) && choix.opposition === 'adversaire' && <ActionsDePendragon choix={choix} setChoix={setChoix} mouvement={mouvement} rixe={rixe} equitation={equitation} />}
+        {!seul(choix) && choix.opposition === 'adversaire' && <ActionsDePendragon choix={choix} setChoix={setChoix} mouvement={mouvement} rixe={rixe} equitation={equitation}
+            montureEntrainee={monture?.entrainee ?? true} />}
         {inspiration && !choix.testDeGloire && (
             <div data-inspiration-en-cours className="flex flex-wrap items-center gap-2"
                 title="Le bonus va à une seule compétence ou un seul trait, au choix, tant que dure la situation ; sur un trait, l’opposé baisse d’autant (p. 76-78).">
@@ -255,7 +258,8 @@ const ActionsDePendragon: React.FC<{
     mouvement?: number | null;
     rixe?: number | null;
     equitation?: number | null;
-}> = ({ choix, setChoix, mouvement, rixe, equitation }) => {
+    montureEntrainee?: boolean;
+}> = ({ choix, setChoix, mouvement, rixe, equitation, montureEntrainee = true }) => {
     const effectives = actionsEffectives(choix.action, choix.actionAdverse);
     // Les options de rixe ne comptent que pour l'action qui les porte (p. 145-146).
     const m = modificateursDesActions(effectives.personnage, effectives.adversaire, choix.rixe, choix.montures);
@@ -299,6 +303,9 @@ const ActionsDePendragon: React.FC<{
         // Les chevaux (02/12/2026, « passe aux chevaux »).
         effectives.personnage === 'pietiner' ? `Piétiner se lance avec l’Équitation${typeof equitation === 'number' ? ` (${equitation})` : ' (non saisie sur la fiche)'}, sur un cheval entraîné au combat, contre un adversaire au sol ; sans bonus de hauteur (p. 141).` : '',
         effectives.adversaire === 'pietiner' ? 'Valeur adverse : son Équitation (p. 141).' : '',
+        // L'écurie (02/12/2026) : la monture du jour n'est pas un cheval de guerre.
+        !montureEntrainee && (effectives.personnage === 'pietiner' || effectives.personnage === 'charge')
+            ? `⚠ ${LIBELLES_DES_ACTIONS[effectives.personnage]} demande un cheval entraîné au combat : la monture du jour ne l’est pas (p. 139, 141, 180).` : '',
         effectives.personnage === 'pietiner' && !choix.montures?.personnage ? '⚠ Piétiner suppose d’être à cheval : cochez « À cheval ».' : '',
         choix.montures?.personnage && (effectives.personnage === 'esquiver' || effectives.personnage === 'percuter') ? `⚠ ${LIBELLES_DES_ACTIONS[effectives.personnage]} ne se fait qu’à pied (p. 140, 145).` : '',
         choix.montures?.personnage && !choix.montures.adversaire ? 'À cheval, une arme autre qu’une lance ne frappe pas un adversaire au sol (p. 147).' : '',
