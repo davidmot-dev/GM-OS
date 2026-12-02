@@ -41,6 +41,9 @@ export const CLES_RESERVEES_DE_LA_FICHE: ReadonlySet<string> = new Set([
     '__nocRecusEveil1', '__nocRecusSources1',
     // Pénombre (§ 267, T17, 22/11/2026) : la dissonance et l'opéra d'un adversaire en affrontement.
     '_gmos_affrontement_penombre',
+    // Pendragon (§ 304, 02/12/2026) : l'Inspiration née d'une passion, gardée jusqu'à « Fin de
+    // l'Inspiration » (objet, puis `null`). Oubliée à la livraison : le push l'a refusée.
+    '__inspirationPendragon',
 ]);
 
 /** Une clé réservée : celles de la liste, et toute la famille `__rdd…` de Rêve de Dragon. */
