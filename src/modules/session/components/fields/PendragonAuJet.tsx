@@ -20,6 +20,10 @@ import { actionsEffectives, LIBELLES_DES_ACTIONS, modificateursDesActions, zones
  * Actions de combat (02/12/2026, « passe aux actions de combat ») : contre un adversaire, l'action de
  * chacun (p. 137-143) ; leurs modificateurs s'appliquent au jet, Esquiver et Se désengager se lancent
  * contre le Mouvement.
+ *
+ * Traits dirigés et Obsessions (02/12/2026, « fais le 1 ») : quand le trait du test, ou son opposé, a
+ * une ligne « Trait dirigé », une case « Face à … » applique son modificateur (p. 71) et rappelle les
+ * effets d'une Obsession (p. 72-73).
  */
 const etiquette = 'font-black uppercase tracking-widest text-ui-9 text-app-text/60';
 const champ = 'rounded-md border border-app-border/40 bg-app-bg px-2 py-0.5 font-mono text-xs';
@@ -40,7 +44,16 @@ export const PreparationPendragon: React.FC<{
     traitCelebre?: string;
     /** Le Mouvement de la fiche, contre lequel se lancent Esquiver et Se désengager (p. 140, 143). */
     mouvement?: number | null;
-}> = ({ choix, setChoix, valeur, caracteristique, valeurDeGloire, interieurs = [], traitCelebre, mouvement }) => (
+    /** Les traits dirigés qui touchent le trait du test : leur ligne, ce qu'ils lui font, l'effet d'une Obsession. */
+    diriges?: readonly { ligne: number; cible: string; effet: string; rappel?: string }[];
+    /** Un rappel du livre sur l'Attribut retenu (Égoïste au-delà de 20 : l'Avarice, p. 72). */
+    rappel?: string;
+    /** L'Inspiration en cours (p. 76-78) : ce qu'elle est, à quoi elle est liée, ce qu'elle fait à ce test. */
+    inspiration?: {
+        texte: string; liee?: string; effet?: number; peutLier: boolean; lier: boolean;
+        setLier: (v: boolean) => void; finir?: () => void;
+    };
+}> = ({ choix, setChoix, valeur, caracteristique, valeurDeGloire, interieurs = [], traitCelebre, mouvement, diriges = [], rappel, inspiration }) => (
     <div data-preparation-pendragon className="flex flex-col gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-3">
             {valeurDeGloire !== undefined && (
@@ -90,8 +103,39 @@ export const PreparationPendragon: React.FC<{
             )}
         </div>
         {choix.opposition === 'adversaire' && <ActionsDePendragon choix={choix} setChoix={setChoix} mouvement={mouvement} />}
+        {inspiration && !choix.testDeGloire && (
+            <div data-inspiration-en-cours className="flex flex-wrap items-center gap-2"
+                title="Le bonus va à une seule compétence ou un seul trait, au choix, tant que dure la situation ; sur un trait, l’opposé baisse d’autant (p. 76-78).">
+                <span><span className={etiquette}>Inspiration</span> {inspiration.texte}
+                    {inspiration.liee ? ` — liée à ${inspiration.liee}` : ' — à lier'}
+                    {inspiration.effet ? ` : ${inspiration.effet > 0 ? '+' : ''}${inspiration.effet} à ce test` : ''}</span>
+                {inspiration.peutLier && (
+                    <label className="flex items-center gap-1">
+                        <input type="checkbox" aria-label="Appliquer l’Inspiration à ce test" checked={inspiration.lier} onChange={e => inspiration.setLier(e.target.checked)} />
+                        l’appliquer à ce test
+                    </label>
+                )}
+                {inspiration.finir && (
+                    <button type="button" data-fin-inspiration onClick={inspiration.finir}
+                        className="rounded border border-app-border/60 px-2 py-0.5 hover:border-accent/50 hover:text-accent">Fin de l’Inspiration</button>
+                )}
+            </div>
+        )}
+        {diriges.length > 0 && !choix.testDeGloire && (
+            <div data-traits-diriges-pendragon className="flex flex-col gap-1">
+                {diriges.map(d => (
+                    <label key={d.ligne} className="flex items-center gap-1" title="Face à sa cible, le trait dirigé s’ajoute au trait et le trait opposé baisse d’autant (p. 71).">
+                        <input type="checkbox" aria-label={`Face à ${d.cible || 'sa cible'}`} checked={choix.faceA === d.ligne}
+                            onChange={e => setChoix(c => ({ ...c, faceA: e.target.checked ? d.ligne : undefined }))} />
+                        Face à {d.cible || 'sa cible'} : {d.effet}
+                    </label>
+                ))}
+                {diriges.filter(d => d.rappel && choix.faceA === d.ligne).map(d => <span key={`r${d.ligne}`} className="text-app-text/60">{d.rappel}</span>)}
+            </div>
+        )}
         <span data-zones-pendragon className="text-app-text/60">
             {traitCelebre && !choix.testDeGloire && <span data-trait-celebre-pendragon className="block">⚠ {traitCelebre} est Célèbre : c’est lui que le livre fait tester en premier (p. 63).</span>}
+            {rappel && !choix.testDeGloire && <span data-rappel-pendragon className="block">⚠ {rappel}</span>}
             {zonesDuTest(valeur)}
             {choix.testDeGloire ? ' Test de Gloire : aucune case ne se coche (p. 34).'
                 : caracteristique ? ' Caractéristique : le critique et l’échec critique n’y ont pas d’effet propre, et on ne coche pas (p. 28).'

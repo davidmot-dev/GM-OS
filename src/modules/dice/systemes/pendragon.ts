@@ -202,6 +202,8 @@ export interface ChoixDePendragon {
     /** Les actions de combat déclarées, contre un adversaire (p. 137-143). */
     action?: ActionDePendragon;
     actionAdverse?: ActionDePendragon;
+    /** Le trait dirigé ou l'Obsession dont la cible est en jeu : le rang de sa ligne sur la fiche (p. 71). */
+    faceA?: number;
     /** Le conflit intérieur : l'autre Attribut du personnage, et son nom pour le journal (p. 77). */
     champInterieur?: string;
     libelleInterieur?: string;

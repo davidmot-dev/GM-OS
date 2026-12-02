@@ -5,7 +5,8 @@
 > construit par `outils/pendragon/finir_pendragon.py`, contrôlé par `outils/pendragon/verifier_pilote.mjs`).
 > La 2.0.0 (le jet, la fiche) et la 2.1.0 (le combat et la santé) ont été réimportées et essayées par
 > David le 02/12, comme la 2.2.0 (case d'expérience, test de Gloire) et les traits face aux passions.
-> Les actions de combat (02/12) n'ont rien changé au pilote ; **essai de David attendu**. Thème
+> Les traits dirigés, les Obsessions et leur naissance, l'Inspiration, essayés par David le 02/12, et
+> les actions de combat n'ont rien changé au pilote. Thème
 > `pendragon`, fiche de personnage HTML, bannière et identité visuelle livrés le même jour par GM-OS
 > Studio. Retour à
 > [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -105,6 +106,48 @@ l'opposition reste possible, quand deux chevaliers se départagent dans un confl
 - Quand le trait opposé est **Célèbre** (16 ou plus) et non celui du test, « Préparer » le signale :
   c'est lui que le livre fait tester en premier (p. 63).
 
+### Les traits dirigés et les Obsessions
+
+- **Un trait dirigé** s'écrit sur une ligne « Trait dirigé » de la fiche : « *Méfiant (roi Marc) », +5
+  (p. 71). Quand le test porte sur ce trait ou sur son opposé, « Préparer » offre la case **« Face au
+  roi Marc »** : le trait gagne +5, l'opposé perd 5 — Confiant 14 / Méfiant 6 deviennent 9 / 11. Le
+  second test du trait opposé, s'il suit, tient compte du même modificateur.
+- **Une Obsession** s'écrit sur les mêmes lignes, sous son nom : « Avarice (l'épée de Gauvain) »,
+  « Jalousie (Lancelot) », « Peur (dragon) ». GM-OS la relie à son trait — Égoïste, Méfiant, Couard —
+  et, la case cochée, en rappelle les effets (p. 72-73) : le Malheur quotidien de l'Avarice, le Rival et
+  le −5 à six traits de la Jalousie, la fuite de la Peur. Ces effets restent à appliquer à la main.
+- **Surmonter une Obsession** : l'Attribut **Honneur**, l'opposition « Conflit intérieur », et
+  l'Obsession dans le menu. La table 4.1 (p. 72) récrit la ligne de la fiche : critique, l'Obsession
+  est effacée ; victoire, sa valeur est divisée par deux ; égalité, on peut retenter ; succès partiel,
+  −1 ; défaite ou échec mutuel, +50 % ; échec critique de l'Honneur, doublée. La valeur opposée à
+  l'Honneur est le **modificateur de la ligne** (+9) : le livre ne le précise pas, mais sa table divise
+  et double cette valeur-là.
+- **La naissance d'une Obsession** (p. 72-73). Sous un échec critique de Généreux, de Confiant ou de
+  Valeureux, une carte « Naissance d'une Obsession ? » rappelle la circonstance que le livre exige —
+  un objet de valeur sous les yeux, un test requis — et propose de tester le trait opposé (Égoïste,
+  Méfiant, Couard). Le meneur dit l'objet (« dragon ») et clique : sur un succès, la valeur de départ se
+  lance (Avarice et Jalousie +2D6, Peur +1D6+5) et l'Obsession s'inscrit sur la première ligne « Trait
+  dirigé » libre — « Peur (dragon) +9 ». Sous l'échec critique d'une **Adoration**, la Jalousie naît
+  d'office, contre la personne qui a causé le test, si ce test était obligatoire. Sans ligne libre, la
+  carte le dit : à noter à la main. Rien ne naît sans le geste du meneur.
+- **Égoïste au-delà de 20** : « Préparer » rappelle que le livre donne alors l'Avarice, dont le meneur
+  choisit l'objet (p. 72).
+
+### L'Inspiration : modifier un trait grâce à une passion
+
+- Un test de passion **réussi**, sans opposition, rend le chevalier **Inspiré** (+5) ; un critique,
+  **Enflammé** (+10) ; l'Adoration donne +10 dans les deux cas (p. 76, 89). La ligne sous le résultat le
+  dit, et GM-OS retient l'Inspiration sur la fiche du personnage — elle survit au panneau fermé.
+- Le bonus va à **une seule** compétence ou un seul trait, au choix, tant que dure la situation ; jamais
+  à une caractéristique ni à une autre passion (p. 74). À « Préparer », tant qu'elle n'est liée à rien, la
+  case **« l'appliquer à ce test »** la lie à l'Attribut du test ; ensuite, elle s'applique d'elle-même à
+  chaque test de cet Attribut.
+- Sur un trait, elle joue comme un trait dirigé : l'opposé baisse d'autant, second test compris. Sire
+  Yvain, Enflammé par son Hommage (Arthur), met +10 à Couard : son Valeureux Exalté redevient Normal, et
+  il peut tester Couard en premier (p. 78).
+- **« Fin de l'Inspiration »**, à « Préparer », l'efface quand la situation est terminée. Un nouveau test
+  de passion réussi la remplace.
+
 ## Le tour de combat
 
 Dans Combat-OS, **« Attaquer »** sur la carte d'un adversaire ouvre son test d'arme : sa meilleure
@@ -189,6 +232,7 @@ dés d'outrance.
 - La **Rixe avancée** (Saisir et la table 7.3, Percuter, Se libérer), **Piétiner**, **Planter sa
   lance**, **Harponner**, les actions à distance (volée, zigzag), **Contrôler sa monture** et les
   **chevaux** : au modificateur et à la main.
-- **Modifier un trait grâce à une passion** (le bonus d'Inspiration appliqué au trait, p. 78) et les
-  **Obsessions** (p. 70-72) : à régler au modificateur et à la main.
+- Une Obsession née d'un rejet public par l'être aimé, ou que le meneur décide : à inscrire à la main
+  sur une ligne « Trait dirigé ». La crise de passion après un échec spectaculaire en étant Inspiré
+  (p. 77) : un geste du meneur, au test de passion.
 - Les **captures** de cette page.

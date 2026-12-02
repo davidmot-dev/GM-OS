@@ -24,8 +24,9 @@ const JET: DescripteurDeJet = {
             skills_sword_value: 'experience_skills_sword', traits_valorous: 'experience_traits_valorous', traits_cowardly: 'experience_traits_cowardly',
             traits_modest: 'experience_traits_modest', traits_proud: 'experience_traits_proud',
             traits_merciful: 'experience_traits_merciful', traits_cruel: 'experience_traits_cruel', passions_fervor_1_value: 'experience_passions_fervor_1',
+            identity_honour: 'experience_honour',
         },
-        passions: ['passions_fervor_1_value'],
+        passions: ['passions_fervor_1_value', 'identity_honour'],
         opposes: {
             traits_valorous: 'traits_cowardly', traits_cowardly: 'traits_valorous', traits_modest: 'traits_proud', traits_proud: 'traits_modest',
             traits_merciful: 'traits_cruel', traits_cruel: 'traits_merciful',
@@ -54,11 +55,17 @@ const FICHE = {
             { id: 'experience_traits_proud', label: 'Expérience — Fier', type: 'checkbox', defaultValue: false },
             { id: 'experience_traits_merciful', label: 'Expérience — Miséricordieux', type: 'checkbox', defaultValue: false },
             { id: 'experience_traits_cruel', label: 'Expérience — Cruel', type: 'checkbox', defaultValue: false },
+            { id: 'traits_directed_0_name', label: 'Trait dirigé 1', type: 'text', defaultValue: '' },
+            { id: 'traits_directed_0_value', label: 'Trait dirigé 1', type: 'number', defaultValue: 0 },
+            { id: 'traits_directed_1_name', label: 'Trait dirigé 2', type: 'text', defaultValue: '' },
+            { id: 'traits_directed_1_value', label: 'Trait dirigé 2', type: 'number', defaultValue: 0 },
         ] },
         { id: 'passions', label: 'Passions', fields: [
             { id: 'passions_fervor_1_name', label: 'Passion — nom', type: 'text', defaultValue: '' },
             { id: 'passions_fervor_1_value', label: 'Passion', type: 'number', defaultValue: 0, libelleSur: 'passions_fervor_1_name' },
             { id: 'experience_passions_fervor_1', label: 'Expérience — passion', type: 'checkbox', defaultValue: false },
+            { id: 'identity_honour', label: 'Honneur', type: 'number', defaultValue: 0 },
+            { id: 'experience_honour', label: 'Expérience — Honneur', type: 'checkbox', defaultValue: false },
         ] },
         { id: 'chevalier', label: 'Chevalier', fields: [{ id: 'identity_glory', label: 'Gloire', type: 'number', defaultValue: 0 }] },
     ],
@@ -66,6 +73,7 @@ const FICHE = {
 const VALEURS = {
     skills_sword_value: 15, traits_valorous: 15, traits_cowardly: 5, identity_glory: 3755,
     traits_modest: 13, traits_proud: 7, combat_movement: 16, traits_merciful: 12, traits_cruel: 8, passions_fervor_1_name: 'Haine (Saxons)', passions_fervor_1_value: 18,
+    traits_directed_0_name: 'Peur (dragon)', traits_directed_0_value: 9, identity_honour: 15,
 };
 
 let de: ReturnType<typeof vi.spyOn>;
@@ -159,4 +167,90 @@ describe('Pendragon 2.2.0 au panneau', () => {
         expect((consigner.mock.calls[0][0] as { titre: string }).titre).toMatch(/Esquiver \(Mouvement 16\)/);
         expect(ecrire).not.toHaveBeenCalled();
     });
+
+    it('p. 73 : Peur (dragon) +9 — face au dragon, Couard 5 vaut 14 et la Peur se rappelle ; un 14 est un critique', () => {
+        const { panneau } = monter('traits_cowardly');
+        fireEvent.click(screen.getByLabelText('Face à dragon'));
+        expect(panneau.querySelector('[data-traits-diriges-pendragon]')!.textContent).toMatch(/Couard \+9 \(Peur \(dragon\) \+9\).*critique, il fuit de terreur/);
+        expect(panneau.querySelector('[data-zones-pendragon]')!.textContent).toMatch(/critique sur 14/);
+        faces(14);
+        lancer();
+        expect((consigner.mock.calls[0][0] as { totalDisplay: string }).totalDisplay).toMatch(/Succès critique — 14 sur 14/);
+    });
+
+    it('p. 71 : face au dragon, Valeureux 15 baisse d’autant — 6 ; et le second test de Couard prend +9', () => {
+        const { panneau, ecrire } = monter('traits_valorous');
+        fireEvent.click(screen.getByLabelText('Face à dragon'));
+        expect(panneau.querySelector('[data-zones-pendragon]')!.textContent).toMatch(/critique sur 6/);
+        faces(10, 13);
+        lancer();
+        // Valeureux 6 raté sur un 10 : Couard 5 + 9 = 14, un 13 réussit.
+        expect(panneau.querySelector('[data-second-test-pendragon]')!.textContent).toMatch(/Succès — 13 sur 14 : il agit selon Couard/);
+        expect(ecrire).toHaveBeenCalledWith({ experience_traits_cowardly: true });
+    });
+
+    it('p. 72 : l’Honneur 15 contre la Peur +9 — un 12 bat un 5 : l’Obsession divisée par deux, 9 → 5', () => {
+        const { panneau, ecrire } = monter('identity_honour');
+        fireEvent.change(screen.getByLabelText('Opposition'), { target: { value: 'interieur' } });
+        fireEvent.change(screen.getByLabelText('Attribut du conflit intérieur'), { target: { value: 'obsession:0' } });
+        faces(12, 5);
+        lancer();
+        expect(ecrire).toHaveBeenCalledWith({ traits_directed_0_value: 5 });
+        expect(panneau.querySelector('[data-obsession-pendragon="moitie"]')!.textContent).toMatch(/Obsession Peur \(dragon\) \+9 .*divisée par deux — 9 → 5/);
+    });
+
+    it('p. 73 : Valeureux 15 sur un 20, test requis — Couard 5 sur un 3 : la Peur (wyverne) naît, 4 + 5, sur la ligne libre', () => {
+        const { panneau, ecrire } = monter('traits_valorous');
+        faces(20);
+        lancer();
+        expect(panneau.querySelector('[data-naissance-obsession="peur"]')!.textContent).toMatch(/Si ce test de Valeureux était requis : on teste Couard \(5\)/);
+        fireEvent.change(screen.getByLabelText('Objet de l’Obsession'), { target: { value: 'wyverne' } });
+        faces(3, 4);
+        fireEvent.click(screen.getByText('Tester Couard'));
+        expect(ecrire).toHaveBeenCalledWith({ traits_directed_1_name: 'Peur (wyverne)', traits_directed_1_value: 9 });
+        expect(panneau.querySelector('[data-naissance-faite]')!.textContent).toMatch(/Couard : Succès — 3 sur 5\. Peur \(wyverne\) \+9 est née/);
+    });
+
+    it('le second test raté : pas d’Obsession, rien d’écrit', () => {
+        const { panneau, ecrire } = monter('traits_valorous');
+        faces(20);
+        lancer();
+        faces(12);
+        fireEvent.click(screen.getByText('Tester Couard'));
+        expect(ecrire).not.toHaveBeenCalledWith(expect.objectContaining({ traits_directed_1_name: expect.anything() }));
+        expect(panneau.querySelector('[data-naissance-faite]')!.textContent).toMatch(/Pas d’Obsession/);
+    });
+
+    it('p. 76 : Haine (Saxons) 18, un 10 — Inspiré, +5 retenu sur la fiche', () => {
+        const { panneau, ecrire } = monter('passions_fervor_1_value');
+        faces(10);
+        lancer();
+        expect(ecrire).toHaveBeenCalledWith({ __inspirationPendragon: { passion: 'passions_fervor_1_value', libelle: 'Haine (Saxons)', etat: 'inspire', bonus: 5 } });
+        expect(panneau.querySelector('[data-inspiration-pendragon="inspire"]')!.textContent).toMatch(/Inspiré par Haine \(Saxons\) : \+5/);
+    });
+
+    it('p. 78 : Enflammé (+10), lié à Couard 5 au premier test — 15, un 15 est un critique', () => {
+        const ecrire = vi.fn();
+        const valeurs = { ...VALEURS, __inspirationPendragon: { passion: 'passions_fervor_1_value', libelle: 'Haine (Saxons)', etat: 'enflamme', bonus: 10 } };
+        const panneau = render(<PanneauDeJet descripteur={JET} dice={DICE} template={FICHE} valeurs={valeurs} ecrireSurLaFiche={ecrire} />).container;
+        fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'traits_cowardly' } });
+        expect(panneau.querySelector('[data-inspiration-en-cours]')!.textContent).toMatch(/Enflammé par Haine \(Saxons\), \+10 — à lier/);
+        fireEvent.click(screen.getByLabelText('Appliquer l’Inspiration à ce test'));
+        expect(panneau.querySelector('[data-zones-pendragon]')!.textContent).toMatch(/critique sur 15/);
+        faces(15);
+        lancer();
+        expect(ecrire).toHaveBeenCalledWith({ __inspirationPendragon: expect.objectContaining({ attribut: 'traits_cowardly', bonus: 10 }) });
+    });
+
+    it('liée à Couard, l’Inspiration ôte 10 à Valeureux 15 ; « Fin de l’Inspiration » l’efface', () => {
+        const ecrire = vi.fn();
+        const valeurs = { ...VALEURS, __inspirationPendragon: { passion: 'passions_fervor_1_value', libelle: 'Haine (Saxons)', etat: 'enflamme', bonus: 10, attribut: 'traits_cowardly' } };
+        const panneau = render(<PanneauDeJet descripteur={JET} dice={DICE} template={FICHE} valeurs={valeurs} ecrireSurLaFiche={ecrire} />).container;
+        fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'traits_valorous' } });
+        expect(panneau.querySelector('[data-inspiration-en-cours]')!.textContent).toMatch(/liée à Couard : -10 à ce test/);
+        expect(panneau.querySelector('[data-zones-pendragon]')!.textContent).toMatch(/critique sur 5/);
+        fireEvent.click(screen.getByText('Fin de l’Inspiration'));
+        expect(ecrire).toHaveBeenCalledWith({ __inspirationPendragon: null });
+    });
 });
+

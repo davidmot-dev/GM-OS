@@ -15795,10 +15795,73 @@ changement de pilote.**
 
 **Vérifié :** 12 essais neufs (tour, panneau, Combat-OS) ; `tsc -b` et lint muets. Non commité.
 
+**Suite du 02/12 :** David : « commit et pousse et on continue Pendragon ». Trois commits sur
+`production` — `624753e5` (modèles sans sections), `2f4ac573` (livraison et corpus relu), `52cc30fa`
+(le pilote) — avec mes seuls blocs dans les trois documents partagés avec Codex ; poussés au second
+essai (le premier refusé par un dépassement de délai passager de `CrossWindowEventService.relay.test.ts`,
+qui passe seul). GitHub avertit : `Character_Sheet_Manager.html` pèse 53 Mo (recommandé : 50 Mo).
+
+### 302 · Pendragon — les traits dirigés et les Obsessions — 02/12/2026
+
+David : « fermé, fais le 1 », puis « ok vas-y ». Livre du joueur p. 71-73. **Aucun changement de pilote.**
+- `src/modules/dice/systemes/traitsDirigesDePendragon.ts` : les lignes « Trait dirigé » de la fiche
+  (`traits_directed_N_name`/`_value`) reliées à leur trait par son nom (« *Méfiant (roi Marc) » +5) ;
+  Avarice, Jalousie, Peur reconnues et reliées à Égoïste, Méfiant, Couard ; `modificateurDirige` (+N
+  au trait, −N à l'opposé) ; la table 4.1 (`issueDeLaTable41`, `nouvelleValeurDObsession`).
+- « Préparer » (`PendragonAuJet.tsx`) : la case « Face à … » quand le test porte sur le trait ou son
+  opposé, et le rappel des effets d'une Obsession ; le panneau ajoute le modificateur au jet et au second
+  test du trait opposé.
+- L'Honneur contre une Obsession : l'Obsession paraît dans le menu du conflit intérieur ; la table 4.1
+  récrit la ligne (effacée, moitié, −1, +50 %, doublée ; égalité, rien) et le dit (`IssueDObsession`).
+  La valeur opposée est le modificateur de la ligne : choix dit à David, le livre ne tranchant pas.
+
+**Vérifié :** 8 essais neufs (Confiant 14 / Méfiant 6 face au roi Marc, Peur (dragon), Honneur contre
+la Peur) ; `tsc -b` et lint muets. **Reste :** essai de David ; naissance d'une Obsession ; modifier un
+trait par une passion ; Rixe avancée, chevaux ; captures. Non commité.
+
+**Suite du 02/12 :** David : « c'est testé, passe à la naissance d'une Obsession » : 🟢. Suite au § 303.
+
+### 303 · Pendragon — la naissance d'une Obsession — 02/12/2026
+
+David : « passe à la naissance d'une Obsession », puis « fermé, vas-y ». Livre du joueur p. 72-73.
+**Aucun changement de pilote.**
+- `traitsDirigesDePendragon.ts` : `naissancePossible` — l'échec critique de Généreux, Confiant, Valeureux
+  propose de tester Égoïste, Méfiant, Couard ; celui d'une Adoration (`passions_adoratio_*`) donne la
+  Jalousie d'office ; `valeurDeDepart` (+2D6, Peur +1D6+5) ; `ligneLibre` ; `avariceParLeBonus`
+  (Égoïste au-delà de 20).
+- Carte `NaissanceDObsession` (`ObsessionAuJet.tsx`) sous le résultat : la circonstance exigée, l'objet
+  à saisir, « Tester Couard » ; sur un succès, l'Obsession s'inscrit sur la première ligne « Trait dirigé »
+  libre ; le second test est consigné. Rien ne naît sans le geste du meneur. Rappel d'Égoïste > 20 à
+  « Préparer ».
+- Laissés à la main : le rejet public par l'être aimé, les Obsessions que le meneur décide.
+
+**Vérifié :** 7 essais neufs ; `tsc -b` et lint muets. **Reste :** essai de David ; modifier un trait par
+une passion ; Rixe avancée, chevaux ; captures. Non commité.
+
+**Suite du 02/12 :** David : « c'est testé, passe à modifier un trait par une passion » : 🟢. Suite au § 304.
+
+### 304 · Pendragon — l'Inspiration : modifier un trait grâce à une passion — 02/12/2026
+
+David : « passe à modifier un trait par une passion », puis « fermé, vas-y ». Livre du joueur p. 74,
+76-78. **Aucun changement de pilote.**
+- `src/modules/dice/systemes/inspirationDePendragon.ts` : `inspirationNee` — un test de passion réussi
+  sans opposition rend Inspiré (+5), un critique Enflammé (+10), l'Adoration +10 ; retenue sur la fiche
+  sous `__inspirationPendragon`, pour survivre au panneau fermé ; `peutRecevoirLInspiration` (compétence
+  ou trait) ; `modificateurDInspiration` (+ sur l'Attribut lié, − sur le trait opposé, p. 78).
+- « Préparer » (`PendragonAuJet.tsx`) : l'Inspiration en cours, « l'appliquer à ce test » (la lie au
+  premier Attribut qui la reçoit), « Fin de l'Inspiration » ; le panneau l'ajoute au jet et au second
+  test, et dit sous le résultat celle qui vient de naître.
+
+**Vérifié :** 8 essais neufs (Hommage d'Yvain, Haine (Saxons)) ; `tsc -b` et lint muets. **Reste :**
+essai de David ; Rixe avancée, chevaux ; captures. Non commité.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 240 | **Pendragon — l'Inspiration** | § 304 ; 🟢 essayé par David le 02/12 | — | Reste : Rixe avancée, chevaux, captures |
+| 239 | **Pendragon — naissance d'une Obsession** | § 303 ; 🟢 essayé par David le 02/12 | — | — |
+| 238 | **Pendragon — traits dirigés et Obsessions** | § 302 ; 🟢 essayé par David le 02/12 | — | — |
 | 237 | **Pendragon — actions de combat** | § 301 ; 🟠 livré le 02/12 : outrance, défense, esquive, désengagement, désarmement, coups retenus, charge ; pilote inchangé | « Attaquer » un adversaire avec « Se défendre », puis « Esquiver », puis à outrance | Essai de David |
 | 236 | **Pendragon — traits face aux passions** | § 300 ; 🟢 essayé par David le 02/12 | — | — |
 | 235 | **Pendragon — case d'expérience et test de Gloire, pilote 2.2.0** | § 299 ; 🟢 essayé par David le 02/12 | — | — |

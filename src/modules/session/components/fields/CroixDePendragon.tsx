@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { libelleDuChampPropose } from '../../../dice/demandeDeJet';
 import { LIBELLES_DE_PENDRAGON, notationDeLaValeur, type CaseDExperience, type issueDuSecondTest, type JetDePendragon } from '../../../dice/systemes/pendragon';
 import type { SheetSection } from '../../../../data/defaultSheetTemplates';
+import { LIBELLES_DE_LA_TABLE41, type IssueDeLaTable41 } from '../../../dice/systemes/traitsDirigesDePendragon';
 
 /**
  * **La case d'expérience après un test de Pendragon** — pilote 2.2.0, 02/12/2026, à la demande de
@@ -81,6 +82,30 @@ export const SecondTestDePendragon: React.FC<{ second: SecondTestAffiche }> = ({
             {second.cause === 'echec' ? `${second.perdant} raté` : `${second.perdant} a perdu`} : on teste {second.oppose} ({second.cause === 'echec' ? 'p. 63' : 'p. 65'}).{' '}
             <span className="font-black text-app-text">{LIBELLES_DE_PENDRAGON[jet.pendragon.issue]}</span>
             {' '}— {jet.pendragon.de} sur {notationDeLaValeur(jet.pendragon.valeur)} : {conduite}{caseDite}.
+        </p>
+    );
+};
+
+/** L'issue de l'Honneur contre une Obsession, gardée par le panneau pour la dire (table 4.1). */
+export interface ObsessionAffichee {
+    libelle: string;
+    issue: IssueDeLaTable41;
+    avant: number;
+    /** `null` : l'Obsession est retirée de la fiche. */
+    apres: number | null;
+    ecrite: boolean;
+}
+
+/**
+ * **Surmonter une Obsession** — 02/12/2026, « fais le 1 ». L'Honneur contre la valeur d'Obsession, en
+ * conflit intérieur ; la table 4.1 dit l'issue, et le panneau a récrit la ligne « Trait dirigé » (p. 72).
+ */
+export const IssueDObsession: React.FC<{ obsession: ObsessionAffichee }> = ({ obsession: o }) => {
+    const valeur = o.issue === 'retenter' ? '' : o.apres === null ? ' — ligne effacée' : ` — ${o.avant} → ${o.apres}`;
+    const ecrit = o.issue === 'retenter' ? '' : o.ecrite ? '' : ' (à reporter sur la fiche)';
+    return (
+        <p data-obsession-pendragon={o.issue} className="text-xs text-app-text/70">
+            Obsession {o.libelle} (table 4.1, p. 72) : <span className="font-black text-app-text">{LIBELLES_DE_LA_TABLE41[o.issue]}</span>{valeur}{ecrit}.
         </p>
     );
 };

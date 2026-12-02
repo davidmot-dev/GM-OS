@@ -84,7 +84,10 @@ import { lireSymbaroum, sansCritiqueDeBase, type NatureDuTest } from '../../../d
 import { PreparationBarbarians, SuitesBarbarians } from './BarbariansAuJet';
 import { PreparationPendragon } from './PendragonAuJet';
 import { ACTIONS_AU_MOUVEMENT, actionsEffectives, CHOIX_DE_PENDRAGON, LIBELLES_DES_ACTIONS, caseDExperience, issueDuSecondTest, lancerPendragon, traitOpposeATester, valeurDuTestDeGloire, type CaseDExperience, type ChoixDePendragon, type JetDePendragon } from '../../../dice/systemes/pendragon';
-import { CroixDePendragon, SecondTestDePendragon, type SecondTestAffiche } from './CroixDePendragon';
+import { CroixDePendragon, IssueDObsession, SecondTestDePendragon, type ObsessionAffichee, type SecondTestAffiche } from './CroixDePendragon';
+import { avariceParLeBonus, EFFETS_DES_OBSESSIONS, issueDeLaTable41, ligneLibre, modificateurDirige, naissancePossible, nouvelleValeurDObsession, traitsDiriges, type NaissancePossible } from '../../../dice/systemes/traitsDirigesDePendragon';
+import { NaissanceDObsession } from './ObsessionAuJet';
+import { CLE_INSPIRATION, inspirationNee, LIBELLES_D_INSPIRATION, lireInspiration, modificateurDInspiration, peutRecevoirLInspiration, type InspirationDePendragon } from '../../../dice/systemes/inspirationDePendragon';
 import { TourDeCombatDePendragon } from '../../../combat/components/TourDeCombatDePendragon';
 import { PreparationTraveller, SuitesTraveller } from './TravellerAuJet';
 import { PsioniqueTraveller } from './PsioniqueTraveller';
@@ -1179,11 +1182,39 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const estUnTraitPendragon = !!champPendragon && traitsPendragon.includes(champPendragon);
     const estUnePassionPendragon = !!champPendragon && !!reglePendragon?.passions?.includes(champPendragon);
     const voulusPendragon = new Set(estUnTraitPendragon ? reglePendragon?.passions ?? [] : estUnePassionPendragon ? traitsPendragon : []);
-    const interieursPendragon = reglePendragon && descripteur.seuil?.[0] && voulusPendragon.size > 0
-        ? champsProposes(descripteur.seuil[0], template.sections, valeurs)
-            .filter(c => voulusPendragon.has(c.id))
-            .map(c => ({ id: c.id, label: c.label, valeur: Math.trunc(Number(valeurs[c.id]) || 0) }))
-        : [];
+    /*
+      Traits dirigés et Obsessions (02/12/2026, « fais le 1 ») : les lignes « Trait dirigé » de la fiche
+      (p. 71-73). Face à leur cible, elles modifient le trait et son opposé ; l'Honneur peut affronter une
+      Obsession en conflit intérieur, et la table 4.1 en écrit l'issue sur la ligne (p. 72).
+    */
+    const dirigesPendragon = reglePendragon ? traitsDiriges(valeurs, template.sections, reglePendragon.opposes) : [];
+    const honneurPendragon = estUnePassionPendragon && /^honneur$/i.test(template.sections.flatMap(sec => sec.fields).find(f => f.id === champPendragon)?.label ?? '');
+    const interieursPendragon = [
+        ...(reglePendragon && descripteur.seuil?.[0] && voulusPendragon.size > 0
+            ? champsProposes(descripteur.seuil[0], template.sections, valeurs)
+                .filter(c => voulusPendragon.has(c.id))
+                .map(c => ({ id: c.id, label: c.label, valeur: Math.trunc(Number(valeurs[c.id]) || 0) }))
+            : []),
+        ...(honneurPendragon ? dirigesPendragon.filter(d => d.obsession).map(d => ({ id: `obsession:${d.ligne}`, label: `Obsession — ${d.libelle}`, valeur: d.valeur })) : []),
+    ];
+    const dirigesDuTestPendragon = dirigesPendragon.filter(d => modificateurDirige(d, champPendragon) !== 0);
+    const dirigeActifPendragon = dirigesDuTestPendragon.find(d => d.ligne === choixPendragon.faceA);
+    /*
+      L'Inspiration (02/12/2026, « passe à modifier un trait par une passion ») : née d'un test de passion
+      réussi, gardée sur la fiche, liée au premier Attribut qui la reçoit ; sur un trait, l'opposé baisse
+      d'autant (p. 74, 76-78).
+    */
+    const inspirationPendragon = reglePendragon ? lireInspiration(valeurs) : null;
+    const [lierInspirationPendragon, setLierInspirationPendragon] = useState(false);
+    const peutRecevoirPendragon = peutRecevoirLInspiration(champPendragon, reglePendragon);
+    const inspirationDuJetPendragon: InspirationDePendragon | null = !inspirationPendragon ? null
+        : inspirationPendragon.attribut ? inspirationPendragon
+        : lierInspirationPendragon && peutRecevoirPendragon ? { ...inspirationPendragon, attribut: champPendragon } : null;
+    const modDirigePendragon = modificateurDirige(dirigeActifPendragon, champPendragon) + modificateurDInspiration(inspirationDuJetPendragon, champPendragon, reglePendragon);
+    const [inspirationNeePendragon, setInspirationNeePendragon] = useState<InspirationDePendragon | null>(null);
+    const [obsessionPendragon, setObsessionPendragon] = useState<ObsessionAffichee | null>(null);
+    // La naissance d'une Obsession (02/12/2026, p. 72-73) : proposée sous l'échec critique qui la permet.
+    const [naissancePendragon, setNaissancePendragon] = useState<{ possible: NaissancePossible; nom?: string; valeur?: number } | null>(null);
     const interieurPendragon = choixPendragon.opposition === 'interieur'
         ? interieursPendragon.find(i => i.id === choixPendragon.champInterieur) : undefined;
     const choixPendragonDuJet: ChoixDePendragon = interieurPendragon
@@ -1196,6 +1227,14 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const traitCelebrePendragon = opposePendragon && Number(valeurs[opposePendragon]) >= 16 && jet.seuil < 16
         ? `${nomPendragon(opposePendragon)} ${Math.trunc(Number(valeurs[opposePendragon]))}` : undefined;
     const [secondTestPendragon, setSecondTestPendragon] = useState<SecondTestAffiche | null>(null);
+    const dirigesPreparesPendragon = dirigesDuTestPendragon.map(d => {
+        const m = modificateurDirige(d, champPendragon);
+        return {
+            ligne: d.ligne, cible: d.cible,
+            effet: `${nomPendragon(champPendragon!)} ${m > 0 ? '+' : ''}${m}${d.trait !== champPendragon ? ` (${d.libelle})` : d.obsession ? ` (${d.libelle})` : ''}`,
+            ...(d.obsession ? { rappel: EFFETS_DES_OBSESSIONS[d.obsession] } : {}),
+        };
+    });
 
     /*
       **Provoquer le destin** (NOC). Le plafond des dés est le Domaine, moins les
@@ -1756,7 +1795,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             ? lancerBarbarians(soldeBarbarians, modificateursBarbarians, () => DiceEngine.roll(6), regleBarbarians.cible ?? 9)
             // Pendragon : un d20 contre la valeur modifiée, critique s'il l'égale (p. 28-31).
             : reglePendragon
-            ? lancerPendragon(gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : jet.seuil, () => DiceEngine.roll(20), {
+            ? lancerPendragon(gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : jet.seuil + modDirigePendragon, () => DiceEngine.roll(20), {
                 caracteristique: !gloirePendragon && !auMouvementPendragon && caracteristiquePendragon, choix: choixPendragonDuJet,
                 sansCroix: gloirePendragon || auMouvementPendragon,
             })
@@ -1885,9 +1924,37 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 const caseInterieure = reglePendragon.experience?.[interieur];
                 if (caseInterieure && valeurs[caseInterieure] !== true) ecrireSurLaFiche?.({ [caseInterieure]: true });
             }
+            // L'Honneur contre une Obsession : la table 4.1 récrit la ligne de la fiche (p. 72).
+            const obsession = interieur?.startsWith('obsession:') ? dirigesPendragon.find(x => `obsession:${x.ligne}` === interieur) : undefined;
+            if (obsession && pd?.opposition) {
+                const issue41 = issueDeLaTable41(pd.issue, pd.opposition.issue);
+                const apres = nouvelleValeurDObsession(obsession.valeur, issue41);
+                if (issue41 !== 'retenter') ecrireSurLaFiche?.(apres === null ? { [obsession.champNom]: '', [obsession.champValeur]: '' } : { [obsession.champValeur]: apres });
+                setObsessionPendragon({ libelle: obsession.libelle, issue: issue41, avant: obsession.valeur, apres, ecrite: !!ecrireSurLaFiche });
+            } else setObsessionPendragon(null);
+            // L'Inspiration se lie au premier Attribut qui la reçoit (p. 76) ; un test de passion réussi en fait naître une.
+            if (inspirationPendragon && !inspirationPendragon.attribut && inspirationDuJetPendragon?.attribut) {
+                ecrireSurLaFiche?.({ [CLE_INSPIRATION]: inspirationDuJetPendragon });
+                setLierInspirationPendragon(false);
+            }
+            const nee = pd && !gloirePendragon && !auMouvementPendragon
+                ? inspirationNee(pd.issue, jet.composantes[0]?.champ, nomPendragon(jet.composantes[0]?.champ ?? ''), reglePendragon,
+                    pd.opposition && pd.opposition.genre !== 'fixe' ? pd.opposition.issue : undefined) : null;
+            if (nee) ecrireSurLaFiche?.({ [CLE_INSPIRATION]: nee });
+            setInspirationNeePendragon(nee);
+            const naissance = pd && !gloirePendragon && !auMouvementPendragon ? naissancePossible(jet.composantes[0]?.champ, pd.issue, template.sections) : null;
+            setNaissancePendragon(naissance ? {
+                possible: naissance,
+                ...(naissance.aTester ? {
+                    nom: nomPendragon(naissance.aTester),
+                    valeur: Math.trunc(Number(valeurs[naissance.aTester]) || 0) + modificateurDirige(dirigeActifPendragon, naissance.aTester),
+                } : {}),
+            } : null);
             const aTester = pd && !gloirePendragon && !auMouvementPendragon ? traitOpposeATester(pd, jet.composantes[0]?.champ, reglePendragon, interieur) : null;
             if (aTester) {
-                const second = lancerPendragon(Math.trunc(Number(valeurs[aTester.oppose]) || 0), () => DiceEngine.roll(20));
+                // Face à la cible d'un trait dirigé, le trait opposé baisse ou monte d'autant (p. 71).
+                const second = lancerPendragon(Math.trunc(Number(valeurs[aTester.oppose]) || 0) + modificateurDirige(dirigeActifPendragon, aTester.oppose)
+                    + modificateurDInspiration(inspirationDuJetPendragon, aTester.oppose, reglePendragon), () => DiceEngine.roll(20));
                 const suite = issueDuSecondTest(second.pendragon.issue, aTester.perdant, aTester.oppose);
                 const caseDuSecond = suite.coche ? reglePendragon.experience?.[suite.coche] : undefined;
                 const dejaLa = !!caseDuSecond && valeurs[caseDuSecond] === true;
@@ -3635,7 +3702,19 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     )}
                     {reglePendragon && (
                         <PreparationPendragon choix={choixPendragon} setChoix={setChoixPendragon} mouvement={mouvementPendragon}
-                            valeur={gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : jet.seuil}
+                            valeur={gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon! : jet.seuil + modDirigePendragon}
+                            diriges={dirigesPreparesPendragon}
+                            {...(inspirationPendragon ? { inspiration: {
+                                texte: `${LIBELLES_D_INSPIRATION[inspirationPendragon.etat]} par ${inspirationPendragon.libelle}, +${inspirationPendragon.bonus}`,
+                                ...(inspirationPendragon.attribut ? { liee: nomPendragon(inspirationPendragon.attribut) } : {}),
+                                ...(inspirationDuJetPendragon && modificateurDInspiration(inspirationDuJetPendragon, champPendragon, reglePendragon)
+                                    ? { effet: modificateurDInspiration(inspirationDuJetPendragon, champPendragon, reglePendragon) } : {}),
+                                peutLier: !inspirationPendragon.attribut && peutRecevoirPendragon, lier: lierInspirationPendragon,
+                                setLier: setLierInspirationPendragon,
+                                ...(ecrireSurLaFiche ? { finir: () => { ecrireSurLaFiche({ [CLE_INSPIRATION]: null }); setLierInspirationPendragon(false); } } : {}),
+                            } } : {})}
+                            {...(avariceParLeBonus(champPendragon, jet.seuil, template.sections)
+                                ? { rappel: 'Égoïste au-delà de 20 : le livre donne l’Avarice, dont le meneur choisit l’objet ; à inscrire sur une ligne « Trait dirigé » (p. 72).' } : {})}
                             interieurs={interieursPendragon} {...(traitCelebrePendragon ? { traitCelebre: traitCelebrePendragon } : {})}
                             caracteristique={!gloirePendragon && caracteristiquePendragon}
                             {...(reglePendragon.gloire ? { valeurDeGloire: valeurDeGloire ?? null } : {})} />
@@ -4392,6 +4471,21 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                                 {...(ecrireSurLaFiche ? { cocher: (champ: string) => ecrireSurLaFiche({ [champ]: true }) } : {})} />
                         )}
                         {reglePendragon && secondTestPendragon && <SecondTestDePendragon key={`second-${comptePendragon}`} second={secondTestPendragon} />}
+                        {reglePendragon && obsessionPendragon && <IssueDObsession key={`obs-${comptePendragon}`} obsession={obsessionPendragon} />}
+                        {reglePendragon && inspirationNeePendragon && (
+                            <p data-inspiration-pendragon={inspirationNeePendragon.etat} className="text-xs text-app-text/70">
+                                <span className="font-black text-app-text">{LIBELLES_D_INSPIRATION[inspirationNeePendragon.etat]}</span> par {inspirationNeePendragon.libelle} :
+                                {' '}+{inspirationNeePendragon.bonus} à une compétence ou un trait, au choix, tant que dure la situation ; jamais une caractéristique
+                                ni une autre passion (p. 74, 76){ecrireSurLaFiche ? ' — retenu sur la fiche, à lier à « Préparer ».' : ' — à retenir à la main.'}
+                            </p>
+                        )}
+                        {reglePendragon && naissancePendragon && (
+                            <NaissanceDObsession key={`naissance-${comptePendragon}`} possible={naissancePendragon.possible}
+                                {...(naissancePendragon.nom ? { nomATester: naissancePendragon.nom, valeurATester: naissancePendragon.valeur ?? 0 } : {})}
+                                ligne={ligneLibre(valeurs, template.sections)}
+                                {...(ecrireSurLaFiche ? { ecrire: ecrireSurLaFiche } : {})}
+                                consigner={(titre, r) => redire(titre, r)} />
+                        )}
                         {/* C2 (02/12/2026) : Pendragon — le tour de combat d'un test opposé à un adversaire, chez le meneur (table 7.1, p. 132-134). */}
                         {reglePendragon && !pourLesJoueurs && (resultat as JetDePendragon | null)?.pendragon?.opposition?.genre === 'adversaire' && (
                             <TourDeCombatDePendragon key={`tour-${comptePendragon}`} jet={resultat as JetDePendragon} valeursDuPersonnage={valeurs}
