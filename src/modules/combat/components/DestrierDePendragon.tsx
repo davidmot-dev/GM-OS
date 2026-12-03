@@ -89,7 +89,9 @@ export const DestrierDePendragon: React.FC<{ combattant: Combatant; valeurs: Rec
                             {cheval.pv !== null ? ` · ${cheval.pv - e.perdus} / ${cheval.pv} PV` : ''}
                             {e.etat ? ` · ${LIBELLES_D_EPUISEMENT[e.etat as Exclude<EtatDEpuisement, ''>] ?? e.etat}` : ''}
                             {e.pansage ? ` · pansage ${e.pansage}` : ''}{e.calme ? ' · calmé' : ''}
+                            {cheval.harnois ? ` · ${cheval.harnois.nom}, armure ${cheval.armure}` : ''}
                         </span>
+                        {cheval.harnoisTropLourd && <span data-harnois-trop-lourd className="text-etat-alerte" title={cheval.harnoisTropLourd}>⚠ FOR {cheval.harnois?.forMinimum}</span>}
                         {cheval.douteux && <span data-cheval-douteux className="text-etat-alerte" title={cheval.douteux}>⚠ FOR 10</span>}
                     </li>
                 ))}

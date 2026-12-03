@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-    caracteristiquesDuDestrier, epuisement, FOR_DOUTEUSE, guerisonDuCheval, lireLeCheval, montureDuJour, pansage, TABLE_DES_CHEVAUX, typeDeCheval,
+    ARMURES_DE_CHEVAL, armureNommee, avertissementDuHarnois, caracteristiquesDuDestrier, epuisement, FOR_DOUTEUSE, guerisonDuCheval, lireLeCheval, montureDuJour, pansage, TABLE_DES_CHEVAUX, typeDeCheval,
 } from './ecurieDePendragon';
 import { lireLeDestrier, semaineDuCheval } from './destrierDePendragon';
 import { degatsNormauxDuCheval } from './montureDePendragon';
@@ -72,5 +72,26 @@ describe('épuisement, pansage, guérison', () => {
         expect(semaineDuCheval(fatigue).maj).toEqual({ ecurie_best_perdus: 0, ecurie_best_etat: '' });
         const epuise = lireLeDestrier({ horses_best_type: 'Roncin', ecurie_best_perdus: 5, ecurie_best_etat: 'epuise' }, 'best');
         expect(semaineDuCheval(epuise).maj).toEqual({ ecurie_best_perdus: 2 });
+    });
+});
+
+/** L'armure des chevaux (03/12/2026, « fait l'armure des cheveaux ») : table 10.7, p. 187. */
+describe('l’armure portée (table 10.7)', () => {
+    it('six armures : trois caparaçons décoratifs, matelassage 1 (FOR 30), demi-gambison 2 (FOR 32), gambison complet 4 (FOR 34)', () => {
+        expect(ARMURES_DE_CHEVAL.map(a => [a.armure, a.forMinimum])).toEqual([[0, null], [0, null], [0, null], [1, 30], [2, 32], [4, 34]]);
+    });
+    it('l’armure du cheval = naturelle + portée ; le tir et la lance la lisent', () => {
+        const v = { horses_war_armour: 5, horses_war_strength: 34, horses_war_hp: 55, destrier_harnois: 'Gambison, complet' };
+        expect(lireLeCheval(v, 'war')).toMatchObject({ armureNaturelle: 5, armure: 9, harnois: { nom: 'Gambison, complet' } });
+        expect(lireLeCheval(v, 'war').harnoisTropLourd).toBeUndefined();
+    });
+    it('avertir sans refuser : le destrier normal (FOR 32) sous un gambison complet ; une FOR inconnue ; un caparaçon jamais', () => {
+        expect(lireLeCheval({ horses_war_armour: 5, horses_war_strength: 32, destrier_harnois: 'gambison, complet' }, 'war'))
+            .toMatchObject({ armure: 9, harnoisTropLourd: expect.stringMatching(/demande FOR 34, le cheval n'a que 32/) });
+        expect(avertissementDuHarnois(armureNommee('Matelassage, complet')!, null)).toMatch(/n'est pas connue/);
+        expect(avertissementDuHarnois(armureNommee('Caparaçon, complet')!, 10)).toBeUndefined();
+        const roncin = lireLeCheval({ horses_best_type: 'Roncin', ecurie_best_harnois: 'Matelassage, complet' }, 'best');
+        expect(roncin.armure).toBe(5);
+        expect(roncin.harnoisTropLourd).toBeUndefined();
     });
 });

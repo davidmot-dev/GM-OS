@@ -1,5 +1,5 @@
 {
   "versionContrat": 1, "id": "pendragon-ecurie", "libelle": "Écurie et combat monté", "description": "PDR-M4 : les cinq chevaux réels de la fiche, monture du jour, blessures, soins, pansage et épuisement. Le combat monté continue dans Combat-OS.",
   "version": "1.0.0", "versionDonnees": 1, "corpusCompatibles": ["pendragon"],
-  "commandes": [{ "id": "reflet", "roles": ["mj"] }, { "id": "agir", "roles": ["mj"] }]
+  "commandes": [{ "id": "reflet", "roles": ["mj"] }, { "id": "agir", "roles": ["mj"] }, { "id": "elevage", "roles": ["mj"] }]
 }

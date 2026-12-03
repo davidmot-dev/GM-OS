@@ -130,7 +130,7 @@ const ImpactDuTir: React.FC<{
             </div>
             {base !== null && (
                 <p data-calcul-du-tir className="text-app-muted">
-                    {base} − {armure} d’armure{auCheval ? ' naturelle du cheval' : ' (ni bouclier ni parade contre un tir, p. 152)'} = <span className="font-black text-app-text">{net}</span>.
+                    {base} − {armure} d’armure{auCheval ? ' du cheval (naturelle et portée, table 10.7)' : ' (ni bouclier ni parade contre un tir, p. 152)'} = <span className="font-black text-app-text">{net}</span>.
                     {chute !== 'rien' ? ` ${direLaChute(chute, nomDeLaCible, montee)}` : ''}
                 </p>
             )}

@@ -101,6 +101,13 @@ export function champsDEtat(e: EmplacementDeCheval) {
         etat: `${p}_etat`,
         /** Pansage (table 10.6) : 0, −5, −10 aux tests d'Équitation, jusqu'au maréchal-ferrant. */
         pansage: `${p}_pansage`,
+        // L'élevage (03/12/2026, § 312) : la robe, l'âge, la personnalité (table 10.5), les tours (p. 184-187).
+        robe: `${p}_robe`,
+        age: `${p}_age`,
+        personnalite: `${p}_personnalite`,
+        tours: `${p}_tours`,
+        // L'armure portée (03/12/2026, table 10.7) : son nom dans la table.
+        harnois: `${p}_harnois`,
     };
 }
 
@@ -120,7 +127,12 @@ export interface ChevalDeLaFiche {
     entraine: boolean;
     pv: number | null;
     con: number | null;
+    /** L'armure naturelle plus l'armure portée (table 10.7) : ce qu'arrête un coup porté au cheval. */
     armure: number;
+    armureNaturelle: number;
+    /** L'armure portée, et l'avertissement quand sa FOR minimum n'est pas atteinte ou pas connue. */
+    harnois: ArmureDeCheval | null;
+    harnoisTropLourd?: string;
     tai: number | null;
     dex: number | null;
     for: number | null;
@@ -136,8 +148,42 @@ export function normauxDApresLaCharge(charge: number): number {
     return charge <= 0 ? 0 : charge <= 4 ? 2 : charge <= 6 ? 3 : 4;
 }
 
+/**
+ * **Les armures pour chevaux** (table 10.7, p. 187, lue en image le 03/12/2026) — « fait l'armure des
+ * cheveaux ». Le livre se contredit : la règle exige la FOR minimum, mais la table 10.2 dit qu'un destrier
+ * normal (FOR 32) peut porter un gambison complet (FOR 34) et qu'un petit destrier (FOR 10) peut porter le
+ * matelassage. Décision de David (03/12) : **avertir sans refuser**.
+ */
+export interface ArmureDeCheval { nom: string; armure: number; forMinimum: number | null; notes: string }
+export const ARMURES_DE_CHEVAL: readonly ArmureDeCheval[] = [
+    { nom: 'Caparaçon, ouvert', armure: 0, forMinimum: null, notes: 'Décoratif' },
+    { nom: 'Caparaçon, demi', armure: 0, forMinimum: null, notes: 'Décoratif' },
+    { nom: 'Caparaçon, complet', armure: 0, forMinimum: null, notes: 'Décoratif, protège des intempéries' },
+    { nom: 'Matelassage, complet', armure: 1, forMinimum: 30, notes: 'Peut être porté par les destriers petits et plus grands' },
+    { nom: 'Gambison, demi', armure: 2, forMinimum: 32, notes: 'Peut être porté par les destriers moyens et plus grands' },
+    { nom: 'Gambison, complet', armure: 4, forMinimum: 34, notes: 'Peut être porté par les grands destriers et plus grands' },
+];
+export const armureNommee = (nom: unknown): ArmureDeCheval | undefined => {
+    const n = String(nom ?? '').trim().toLowerCase();
+    return ARMURES_DE_CHEVAL.find(a => a.nom.toLowerCase() === n);
+};
+/** L'avertissement d'une armure trop lourde pour la FOR du cheval, ou portée sans FOR connue ; `undefined` sinon. */
+export function avertissementDuHarnois(a: ArmureDeCheval | null, forDuCheval: number | null): string | undefined {
+    if (!a || a.forMinimum === null) return undefined;
+    if (forDuCheval === null) return `${a.nom} demande FOR ${a.forMinimum} : la FOR du cheval n'est pas connue (p. 187).`;
+    if (forDuCheval < a.forMinimum) return `${a.nom} demande FOR ${a.forMinimum}, le cheval n'a que ${forDuCheval} : les chevaux doivent avoir la FOR requise (p. 187) ; à trancher par le meneur.`;
+    return undefined;
+}
+
 /** Un cheval de la fiche, lu d'abord sur sa ligne, puis complété par son type (décision de David, 02/12). */
 export function lireLeCheval(valeurs: Record<string, unknown>, e: EmplacementDeCheval): ChevalDeLaFiche {
+    const sans = lireLeChevalNu(valeurs, e);
+    const harnois = armureNommee(valeurs[champsDEtat(e).harnois]) ?? null;
+    const avertissement = avertissementDuHarnois(harnois, sans.for);
+    return { ...sans, armureNaturelle: sans.armure, armure: sans.armure + (harnois?.armure ?? 0), harnois, ...(avertissement ? { harnoisTropLourd: avertissement } : {}) };
+}
+
+function lireLeChevalNu(valeurs: Record<string, unknown>, e: EmplacementDeCheval): Omit<ChevalDeLaFiche, 'armureNaturelle' | 'harnois' | 'harnoisTropLourd'> {
     if (e === 'war') {
         const charge = entier(valeurs.horses_war_damage);
         const pv = entier(valeurs.horses_war_hp);

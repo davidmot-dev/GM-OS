@@ -3,7 +3,7 @@
 > **Pilote décrit :** « Pendragon », forgé par David, exporté le 2026-12-03, **version 2.4.0** — à réimporter
 > avec « Remplacer » depuis [Pendragon-2.4.0.gmos-driver](../../Export%20Dirvers/corriges/Pendragon-2.4.0.gmos-driver).
 > La 2.4.0 comprend les six modules ci-dessous, sans changer les identifiants ni les 452 champs.
-> Ces modules sont livrés et vérifiés automatiquement ; **leur essai dans l’application par David reste à faire**.
+> Ces modules, réimportés en 2.4.0, ont été **essayés par David le 03/12** : pupitres, Hub, redémarrage et `.gmos`.
 > La 2.0.0 (le jet, la fiche) et la 2.1.0 (le combat et la santé) ont été réimportées et essayées par
 > David le 02/12, comme la 2.2.0 (case d'expérience, test de Gloire) et les traits face aux passions.
 > Les traits dirigés, les Obsessions et leur naissance, l'Inspiration, la rixe, les chevaux, Planter sa
@@ -436,13 +436,12 @@ Les préparations restent dans la sauvegarde privée de campagne et son export. 
 fiche exigent un reçu relu avant validation ; une reprise ne compte pas une seconde fois le gain.
 Les trois images ci-dessus sont des **captures des composants hors ligne**, avec données fictives,
 pas la preuve d’un parcours Electron ou d’un Hub physique. Import, redémarrage et aller-retour
-`.gmos` par l’interface restent à essayer par David.
+`.gmos` par l’interface ont été essayés par David le 03/12.
 
 ## Ce qui reste au meneur ou hors périmètre
 
 - Le test de Survie de Monture est assisté dans PDR-M1 ; ses conséquences sont à examiner et reporter
-  dans l’écurie. L’élevage, la personnalité des chevaux (table 10.5), les armures (table 10.7),
-  restent à la main. Tirer dans une mêlée (cible au hasard) et la
+  dans l’écurie. Tirer dans une mêlée (cible au hasard) et la
   cadence de tir (table 7.5) : au meneur.
 - Une Obsession née d'un rejet public par l'être aimé, ou que le meneur décide : à inscrire à la main
   sur une ligne « Trait dirigé ». Les Crises liées à une autre circonstance se préparent explicitement
@@ -473,6 +472,42 @@ Une semaine rend CON/5, efface la fatigue et conserve l’épuisement définitif
 combat monté restent dans Combat-OS.
 
 ![Écurie des vrais composants, chevalière fictive, rendu hors ligne](captures/jeu-pendragon-ecurie-hors-ligne.png)
+
+#### L'élevage (03/12/2026)
+
+Dans le même pupitre (p. 184-187). Chaque carte de cheval dit sa **robe**, son **âge** et l'étape où il
+en est — dressage léger à 3 ans, complet à 4, monte vers 5, combat vers 6, sommet vers 8, déclin vers 15,
+retraite à 20 —, sa **personnalité** et ses **tours**. La **Gloire passive des robes** possédées s'affiche
+— blanc 50, gris 25, alezan 15, palomino 5, une fois par couleur — et la Phase d'hiver la **propose** à
+son « Décompte de Gloire ».
+
+- **Élevage · ce qui fait un cheval** : tirer la personnalité (1D3 traits distincts de la table 10.5),
+  noter la robe, l'âge, les tours appris (+25 % du prix chacun) ; l'écriture passe par le bilan, comme
+  les autres décisions.
+- **Naissance d'un poulain** : le livre ne donne aucune règle de naissance, le meneur la décide. Il
+  choisit les parents (chevaux de la fiche ou poulains), le type et la robe ; le pupitre **refuse** un
+  destrier dont un parent n'est pas un destrier, et un cheval à l'amble dont un parent ne va pas à
+  l'amble (p. 184). Le poulain hérite de chaque trait d'un parent sur **1D6 de 1 à 3**, jets au journal.
+- **Poulains et jeunes chevaux** : une liste du module, sans limite ; **Une année passe** les vieillit
+  d'un an ; **Placer un poulain sur la fiche** prépare sa ligne (type, robe, âge, personnalité, état remis
+  à zéro), et il ne quitte la liste qu'une fois le bilan appliqué. Le destrier n'accepte qu'un cheval
+  de combat. Les poulains ne comptent dans la Gloire des robes qu'une fois sur la fiche.
+
+Les champs `…_robe`, `…_age`, `…_personnalite`, `…_tours` s'ajoutent à ceux de l'état de chaque cheval
+(`destrier_*`, `ecurie_<cheval>_*`), hors de la fiche HTML.
+
+#### L'armure des chevaux (03/12/2026)
+
+La décision **Armure du cheval (table 10.7)** du même pupitre choisit l'**armure portée** (vide : aucune) :
+trois caparaçons décoratifs (0), le matelassage complet (1, FOR 30), le demi-gambison (2, FOR 32) et le
+gambison complet (4, FOR 34). L'armure du cheval devient **son armure naturelle plus l'armure portée** :
+la carte du pupitre la détaille (« Armure 5 + 4 (Gambison, complet) = 9 »), le bloc Écurie de Combat-OS
+l'affiche, et le tir qui touche le cheval comme la lance plantée dans la monture la retirent.
+
+Le livre se contredit : « les chevaux doivent avoir la FOR requise », mais la table 10.2 permet au
+destrier normal (FOR 32) le gambison complet (FOR 34), et la table 10.7 le matelassage au petit destrier
+(FOR 10, coquille). L'écurie **avertit sans refuser** (⚠, décision de David du 03/12) quand la FOR du
+cheval est sous le minimum ou inconnue ; le meneur tranche. Champ `…_harnois`, hors de la fiche HTML.
 
 ### Famille et succession (PDR-M5)
 

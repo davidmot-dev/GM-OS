@@ -218,7 +218,7 @@ describe('Pendragon dans Combat-OS (C2)', () => {
         fireEvent.click(screen.getByText('Qui est touché ? (1D6)'));
         expect(document.querySelector('[data-localisation-du-tir]')!.textContent).toMatch(/le cheval/);
         fireEvent.click(screen.getByText(/Lancer 9D6/));
-        expect(document.querySelector('[data-calcul-du-tir]')!.textContent).toMatch(/45 − 5 d’armure naturelle du cheval = 40/);
+        expect(document.querySelector('[data-calcul-du-tir]')!.textContent).toMatch(/45 − 5 d’armure du cheval \(naturelle et portée, table 10\.7\) = 40/);
         fireEvent.click(screen.getByText('Appliquer 40 au destrier de Sire Clarion'));
         expect(applique).not.toHaveBeenCalled();
         const apres = useCombatStore.getState().combatants.find(c => c.id === clarion.id)!;

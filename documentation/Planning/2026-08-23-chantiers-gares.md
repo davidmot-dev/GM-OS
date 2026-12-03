@@ -16000,12 +16000,53 @@ David : « fait les modules PDR-M4 à PDR-M6 ». [Spécification](2026-12-03-mod
 - **Vérifié :** 558 tests sur 61 fichiers (modules/hôte/ports natifs/archive et régressions ciblées), `tsc -b` et build complet, 32 captures de vrais composants hors ligne à quatre largeurs/deux rôles, sans réseau ni débordement ; preuves dans `output/pendragon-m4-m6/`. Manuel 53/54, livres et synthèse actualisés.
 - **Reste humain :** réimport, vrai Electron/Hub, redémarrage et aller-retour `.gmos` par l’interface, selon [LIRE-MOI](../../output/pendragon-m4-m6/LIRE-MOI.md). Les conséquences détaillées de joute restent à Combat-OS ; les cartes sont physiques, biens/particularités examinés par le MJ. Aucun service, installation ou accès au profil de David. Aucun commit. [État et reprise](2026-12-03-etat-et-reprise-codex-pendragon-modules.md).
 
+**Suite du 03/12 :** commité et poussé par Codex (`432e43ab`). David a réimporté la 2.4.0 avec
+« Remplacer », puis : « tout est testé » — les six pupitres (M1 à M6), le Hub, le redémarrage et
+l'aller-retour `.gmos`, selon les deux cahiers de recette. §§ 310 et 311 passent à 🟢 ; tout Pendragon
+est essayé. Reste (🔴) : l'élevage, la personnalité des chevaux (table 10.5), leurs armures (table 10.7).
+
+### 312 · Pendragon — l'élevage des chevaux — 03/12/2026
+
+David : « ok fait l'élevage ». Spécifié selon le skill `specifier-un-chantier` :
+[2026-12-03-elevage-pendragon.md](2026-12-03-elevage-pendragon.md). Le Livre du Maître n'en dit rien ;
+le Livre du joueur donne le dressage et l'âge, les robes et leur Gloire passive, les tours, la
+personnalité (table 10.5) et son héritage, et « un destrier ne naît que de destriers » (p. 184-187).
+Quatre décisions de David : dans le pupitre Écurie (PDR-M4) ; poulains dans une liste du module jusqu'à
+leur placement sur la fiche ; Gloire des robes proposée à la Phase d'hiver ; robe du poulain choisie par
+le meneur. Six critères, six tâches, aucun écart.
+
+**Réalisé le même jour** (« non », GM-OS fermé ; un serveur Vite resté ouvert a d'abord bloqué la garde,
+arrêté par David) : T1 à T6, sans changer le pilote — `elevageDePendragon.ts`, quatre champs de plus
+dans `champsDEtat`, le module Écurie de Codex étendu (décisions par reçu, commande `elevage`, liste des
+poulains par défaut vide, placement retiré à l'application), la vue Écurie et l'étape 8 de la Phase
+d'hiver. **Vérifié :** 22 essais neufs (logique, module, vues ; l'hiver arrivé à l'étape 8 propose 30
+de Gloire pour un gris et un palomino), `tsc -b` et lint muets. **Reste :** essai de David (C6 à
+l'écran : redémarrage, `.gmos`) ; armures pour chevaux (table 10.7). Non commité.
+
+### 313 · Pendragon — l'armure des chevaux (table 10.7) — 03/12/2026
+
+David : « fait l'armure des cheveaux ». Table 10.7 lue en image (PDF 191). Le livre se contredit : la
+règle exige la FOR minimum (gambison complet : 34), la table 10.2 permet le gambison complet au destrier
+normal (FOR 32) et la table 10.7 le matelassage au petit destrier (FOR 10). Décision de David : **avertir
+sans refuser**. Puis « oui » (GM-OS tournait : rien écrit) et « c'est fermé ».
+
+- `ecurieDePendragon.ts` : `ARMURES_DE_CHEVAL`, `armureNommee`, `avertissementDuHarnois` ; champ
+  `…_harnois` ; `lireLeCheval` rend l'armure naturelle, l'armure portée et leur somme, que le tir, la lance
+  plantée et le pupitre lisent déjà.
+- Module Écurie : décision `harnois` par reçu ; vue Écurie et bloc de Combat-OS : détail et ⚠.
+
+**Vérifié :** 4 essais neufs (un essai du tir ajusté), `tsc -b` et lint muets. **Reste :** essai de David. Non commité.
+
+**Suite du 03/12 :** David : « c'est testé » — l'élevage (§ 312, C6 compris) et l'armure des chevaux passent à 🟢. Tout Pendragon est fait et essayé : plus aucun reste.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 247 | **Pendragon — PDR-M4 à M6** | § 311 ; 🟠 livrés le 03/12, pilote 2.4.0, 558 tests/types/build et 32 captures hors ligne ; non commités | Réimporter avec Remplacer et suivre le cahier de recette | Essai humain attendu |
-| 246 | **Pendragon — PDR-M1 à M3** | § 310 ; 🟠 livrés le 03/12, pilote 2.3.0, tests/types/build et 24 captures hors ligne ; non commités | Réimporter avec Remplacer et essayer les trois pupitres | Essai humain attendu |
+| 249 | **Pendragon — l'armure des chevaux** | § 313 ; 🟢 livré et essayé par David le 03/12 ; pilote inchangé | — | — |
+| 248 | **Pendragon — l'élevage des chevaux** | § 312 ; 🟢 spécifié, livré et essayé par David le 03/12 ; pilote inchangé | — | — |
+| 247 | **Pendragon — PDR-M4 à M6** | § 311 ; 🟢 livrés le 03/12, pilote 2.4.0 réimporté et essayé par David le 03/12 ; commités (`432e43ab`) | — | — |
+| 246 | **Pendragon — PDR-M1 à M3** | § 310 ; 🟢 livrés le 03/12, essayés par David le 03/12 (pilote 2.4.0) ; commités (`432e43ab`) | — | — |
 | 245 | **Pendragon — l'écurie (PDR-M4)** | § 309 ; 🟢 spécifiée et livrée le 02/12, essayée par David le 03/12 ; pilote inchangé ; captures de la page 54 prises le 03/12 | — | Reste : modules proposés |
 | 244 | **Pendragon — tir à distance et destrier blessé** | § 308 ; 🟢 essayé par David le 03/12 ; pilote inchangé ; défaut des dégâts « –1D6, Maximum » corrigé | — | — |
 | 243 | **Pendragon — Planter sa lance et Harponner** | § 307 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
