@@ -1,4 +1,16 @@
 import * as muthur from '../../outils/alien/modules/muthur/moteur.mjs';
+import * as hiverPendragon from '../../outils/pendragon/modules/hiver';
+import * as passionsPendragon from '../../outils/pendragon/modules/passions';
+import * as honneurPendragon from '../../outils/pendragon/modules/honneur';
+import * as ecuriePendragon from '../../outils/pendragon/modules/ecurie';
+import * as famillePendragon from '../../outils/pendragon/modules/famille';
+import * as courPendragon from '../../outils/pendragon/modules/cour';
+import manifesteEcuriePendragon from '../../outils/pendragon/modules/ecurie/manifeste.json';
+import manifesteFamillePendragon from '../../outils/pendragon/modules/famille/manifeste.json';
+import manifesteCourPendragon from '../../outils/pendragon/modules/cour/manifeste.json';
+import manifesteHiverPendragon from '../../outils/pendragon/modules/hiver/manifeste.json';
+import manifestePassionsPendragon from '../../outils/pendragon/modules/passions/manifeste.json';
+import manifesteHonneurPendragon from '../../outils/pendragon/modules/honneur/manifeste.json';
 import manifeste from '../../outils/alien/modules/muthur/manifeste.json';
 import * as detecteur from '../../outils/alien/modules/detecteur/moteur.mjs';
 import manifesteDetecteur from '../../outils/alien/modules/detecteur/manifeste.json';
@@ -54,6 +66,12 @@ const contexte = (lecteur: LecteurDeModule): ContexteMuthur => {
     return lecteur as ContexteMuthur;
 };
 export const REGISTRE_DES_MOTEURS: ReadonlyMap<string, MoteurEnregistre> = new Map<string, MoteurEnregistre>([
+    ...([
+        [manifesteHiverPendragon, hiverPendragon], [manifestePassionsPendragon, passionsPendragon], [manifesteHonneurPendragon, honneurPendragon],
+        [manifesteEcuriePendragon, ecuriePendragon], [manifesteFamillePendragon, famillePendragon], [manifesteCourPendragon, courPendragon],
+    ] as const).map(([manifeste, moteur]): [string, MoteurEnregistre] => [manifeste.id, { manifeste,
+        creerEtat: moteur.creerEtat, migrerEtat: moteur.migrerEtat, arreterEffets: moteur.arreterEffets,
+        appliquerCommande: moteur.appliquerCommande, vuePour: moteur.vuePour, terminerEcriture: moteur.terminerEcriture }]),
     [manifesteEveilNoc.id, {
         manifeste: manifesteEveilNoc, creerEtat: eveilNoc.creerEtat, migrerEtat: eveilNoc.migrerEtat,
         arreterEffets: eveilNoc.arreterEffets, appliquerCommande: eveilNoc.appliquerCommande,

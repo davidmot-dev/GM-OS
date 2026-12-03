@@ -1,0 +1,5 @@
+{
+  "versionContrat": 1, "id": "pendragon-passions", "libelle": "Passions et afflictions", "description": "Invocations quotidiennes, Inspiration native, tests de Crise et suivi fictionnel de la Mélancolie, du Malheur et de la Folie.",
+  "version": "1.0.0", "versionDonnees": 1, "corpusCompatibles": ["pendragon"],
+  "commandes": [{ "id": "reflet", "roles": ["mj"] }, { "id": "agir", "roles": ["mj"] }]
+}

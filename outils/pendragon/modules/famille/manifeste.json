@@ -1,0 +1,5 @@
+{
+  "versionContrat": 1, "id": "pendragon-famille", "libelle": "Famille et succession", "description": "PDR-M5 : lignées, liens et chroniques, Gloire parentale historique et nouvelle fiche d’héritier à compléter. Le prédécesseur reste conservé.",
+  "version": "1.0.0", "versionDonnees": 1, "corpusCompatibles": ["pendragon"],
+  "commandes": [{ "id": "reflet", "roles": ["mj"] }, { "id": "agir", "roles": ["mj", "joueur"] }]
+}

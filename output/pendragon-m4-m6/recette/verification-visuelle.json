@@ -1,0 +1,327 @@
+{
+  "methode": "React réel, Edge headless, fichiers locaux ; aucun serveur ni profil GM-OS",
+  "controles": [
+    {
+      "module": "ecurie",
+      "role": "mj",
+      "largeur": 360,
+      "contenu": 360,
+      "petitsBoutons": [],
+      "titres": [
+        "Écurie et combat monté"
+      ]
+    },
+    {
+      "module": "ecurie",
+      "role": "mj",
+      "largeur": 768,
+      "contenu": 768,
+      "petitsBoutons": [],
+      "titres": [
+        "Écurie et combat monté"
+      ]
+    },
+    {
+      "module": "ecurie",
+      "role": "mj",
+      "largeur": 1180,
+      "contenu": 1180,
+      "petitsBoutons": [],
+      "titres": [
+        "Écurie et combat monté"
+      ]
+    },
+    {
+      "module": "ecurie",
+      "role": "mj",
+      "largeur": 1440,
+      "contenu": 1440,
+      "petitsBoutons": [],
+      "titres": [
+        "Écurie et combat monté"
+      ]
+    },
+    {
+      "module": "ecurie",
+      "role": "joueur",
+      "largeur": 360,
+      "contenu": 360,
+      "petitsBoutons": [],
+      "titres": [
+        "Écurie et combat monté"
+      ]
+    },
+    {
+      "module": "ecurie",
+      "role": "joueur",
+      "largeur": 768,
+      "contenu": 768,
+      "petitsBoutons": [],
+      "titres": [
+        "Écurie et combat monté"
+      ]
+    },
+    {
+      "module": "ecurie",
+      "role": "joueur",
+      "largeur": 1180,
+      "contenu": 1180,
+      "petitsBoutons": [],
+      "titres": [
+        "Écurie et combat monté"
+      ]
+    },
+    {
+      "module": "ecurie",
+      "role": "joueur",
+      "largeur": 1440,
+      "contenu": 1440,
+      "petitsBoutons": [],
+      "titres": [
+        "Écurie et combat monté"
+      ]
+    },
+    {
+      "module": "famille",
+      "role": "mj",
+      "largeur": 360,
+      "contenu": 360,
+      "petitsBoutons": [],
+      "titres": [
+        "Famille et succession"
+      ]
+    },
+    {
+      "module": "famille",
+      "role": "mj",
+      "largeur": 768,
+      "contenu": 768,
+      "petitsBoutons": [],
+      "titres": [
+        "Famille et succession"
+      ]
+    },
+    {
+      "module": "famille",
+      "role": "mj",
+      "largeur": 1180,
+      "contenu": 1180,
+      "petitsBoutons": [],
+      "titres": [
+        "Famille et succession"
+      ]
+    },
+    {
+      "module": "famille",
+      "role": "mj",
+      "largeur": 1440,
+      "contenu": 1440,
+      "petitsBoutons": [],
+      "titres": [
+        "Famille et succession"
+      ]
+    },
+    {
+      "module": "famille",
+      "role": "joueur",
+      "largeur": 360,
+      "contenu": 360,
+      "petitsBoutons": [],
+      "titres": [
+        "Famille et succession"
+      ]
+    },
+    {
+      "module": "famille",
+      "role": "joueur",
+      "largeur": 768,
+      "contenu": 768,
+      "petitsBoutons": [],
+      "titres": [
+        "Famille et succession"
+      ]
+    },
+    {
+      "module": "famille",
+      "role": "joueur",
+      "largeur": 1180,
+      "contenu": 1180,
+      "petitsBoutons": [],
+      "titres": [
+        "Famille et succession"
+      ]
+    },
+    {
+      "module": "famille",
+      "role": "joueur",
+      "largeur": 1440,
+      "contenu": 1440,
+      "petitsBoutons": [],
+      "titres": [
+        "Famille et succession"
+      ]
+    },
+    {
+      "module": "cour",
+      "role": "mj",
+      "largeur": 360,
+      "contenu": 360,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "cour",
+      "role": "mj",
+      "largeur": 768,
+      "contenu": 768,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "cour",
+      "role": "mj",
+      "largeur": 1180,
+      "contenu": 1180,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "cour",
+      "role": "mj",
+      "largeur": 1440,
+      "contenu": 1440,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "cour",
+      "role": "joueur",
+      "largeur": 360,
+      "contenu": 360,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "cour",
+      "role": "joueur",
+      "largeur": 768,
+      "contenu": 768,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "cour",
+      "role": "joueur",
+      "largeur": 1180,
+      "contenu": 1180,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "cour",
+      "role": "joueur",
+      "largeur": 1440,
+      "contenu": 1440,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "festin",
+      "role": "mj",
+      "largeur": 360,
+      "contenu": 360,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "festin",
+      "role": "mj",
+      "largeur": 768,
+      "contenu": 768,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "festin",
+      "role": "mj",
+      "largeur": 1180,
+      "contenu": 1180,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "festin",
+      "role": "mj",
+      "largeur": 1440,
+      "contenu": 1440,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "festin",
+      "role": "joueur",
+      "largeur": 360,
+      "contenu": 360,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "festin",
+      "role": "joueur",
+      "largeur": 768,
+      "contenu": 768,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "festin",
+      "role": "joueur",
+      "largeur": 1180,
+      "contenu": 1180,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    },
+    {
+      "module": "festin",
+      "role": "joueur",
+      "largeur": 1440,
+      "contenu": 1440,
+      "petitsBoutons": [],
+      "titres": [
+        "Tournois et vie de cour"
+      ]
+    }
+  ],
+  "erreurs": [],
+  "reseau": []
+}

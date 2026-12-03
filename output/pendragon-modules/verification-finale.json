@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-03",
+  "etat": "livre, a essayer dans l'application par David",
+  "modules": ["pendragon-hiver", "pendragon-passions", "pendragon-honneur"],
+  "tests": {
+    "commande": "npx vitest run --maxWorkers=4 electron/modulesDuJeu/pendragon.test.ts electron/modulesDuJeu/pendragonLivraison.test.ts electron/modulesDuJeu/service.test.ts src/modules/modulesDuJeu/pendragon src/modules/modulesDuJeu/catalogue.test.ts src/modules/session/components/fields/PanneauDeJet.pendragon.test.tsx src/modules/dice/systemes/pendragon.test.ts src/modules/dice/systemes/inspirationDePendragon.test.ts src/types/clesReserveesDeLaFiche.test.ts",
+    "exitCode": 0, "fichiers": 11, "reussis": 165,
+    "portee": "moteurs, projections, composants, panneau natif, stockage de test, hote reel, schema et archive"
+  },
+  "construction": { "commande": "npm run build", "exitCode": 0, "inclutTypesTscB": true, "journal": "build.txt" },
+  "visuel": { "captures": 24, "roles": ["mj", "joueur"], "largeurs": [360, 768, 1180, 1440], "debordements": 0, "petitsBoutons": 0, "requetesReseau": 0, "preuve": "recette/verification-visuelle.json", "relectureHumaineAgent": "six vues MJ/PJ examinees, dont formats mobile et tablette" },
+  "pilote": { "fichier": "Export Dirvers/corriges/Pendragon-2.3.0.gmos-driver", "version": "2.3.0", "id": "custom-1796169134795", "gabarit": "tpl-1796169134795", "champs": 452, "gabaritIdentique": true, "ancienInchange": true, "preuve": "verification-pilote.json" },
+  "nonExecutes": ["reimport dans l'application", "Hub physique", "redemarrage Electron avec ces registres", "export/import .gmos par l'interface", "essai de David"],
+  "serviceReseauLance": false, "profilDeDavidOuvert": false, "paquetInstalle": false, "commit": false
+}

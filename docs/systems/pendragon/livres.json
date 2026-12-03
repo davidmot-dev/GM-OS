@@ -4,5 +4,11 @@
     "titre": "Livre de base",
     "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\01. Passé\\3. Low Fantasy\\Pendragon\\Nouveau dossier\\dcpdr02_livre_du_joueur_web_v1.pdf",
     "decalage": 4
+  },
+  {
+    "cle": "maitre",
+    "titre": "Livre du Maître",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\01. Passé\\3. Low Fantasy\\Pendragon\\Nouveau dossier\\dcpdr03_livre_du_maitre_web_v1.pdf",
+    "decalage": 4
   }
 ]

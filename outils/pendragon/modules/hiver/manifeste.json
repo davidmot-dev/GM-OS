@@ -1,0 +1,10 @@
+{
+  "versionContrat": 1, "id": "pendragon-hiver", "libelle": "Phase d’hiver", "description": "Les onze étapes annuelles du chevalier : expérience, entretien, vieillissement, entourage, chevaux, formation, Gloire, prestige et famille. Bilan confirmé au poste MJ.",
+  "version": "1.0.0", "versionDonnees": 1, "corpusCompatibles": ["pendragon"],
+  "commandes": [
+    { "id": "reflet", "roles": ["mj"] }, { "id": "ouvrir", "roles": ["mj"] },
+    { "id": "note", "roles": ["mj", "joueur"] }, { "id": "note-mj", "roles": ["mj"] },
+    { "id": "calculer", "roles": ["mj"] }, { "id": "decision", "roles": ["mj"] }, { "id": "reconcilier", "roles": ["mj"] }, { "id": "recalculer-derivees", "roles": ["mj"] },
+    { "id": "valider-etape", "roles": ["mj"] }, { "id": "clore", "roles": ["mj"] }
+  ]
+}

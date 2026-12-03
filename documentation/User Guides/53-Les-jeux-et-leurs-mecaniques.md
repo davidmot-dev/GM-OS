@@ -35,7 +35,7 @@ Le fonctionnement générique de `horsJeu` décrit ci-dessous reste celui des pi
 
 | Jeu | Ce qui le distingue dans GM-OS | Page |
 | :--- | :--- | :--- |
-| 🌌 **NOC** | Dés de destin sur un Domaine. **Fiel** qui déborde en **Menace**. La **Cabale**, fiche commune où l'on puise au jet. Modules **Bureau de l’Administration**, **Sources et factions** (Faveurs natives), **Archives et cladogrammes** (versions et images privées) et **Éveil et Transcendance** (parcours individuels, Talents 6–7, créations à 2 Progression sur la fiche ; pilote 2.4.0) | [NOC](./54-Jeu-NOC.md) |
+| 🌌 **NOC** | Dés de destin sur un Domaine. **Fiel** qui déborde en **Menace**. La **Cabale**, fiche commune où l'on puise au jet. Modules **Bureau de l’Administration**, **Sources et factions** (Faveurs natives), **Archives et cladogrammes** (versions et images privées) et **Éveil et Transcendance** (parcours individuels, Talents 6–7, créations à 2 Progression sur la fiche ; pilote 2.4.0). Vidéo des quatre modules et raccord à la Menace corrigé le 30/11 | [NOC](./54-Jeu-NOC.md) |
 | 🏜️ **Dune** | 2d20 sous un seuil. **Impulsion** et **Menace**. Dés achetés, ordre du tour **alterné**, **défaite** en tâche étendue | [Dune](./54-Jeu-Dune.md) |
 | 🖖 **Star Trek** | 2d20 sous un seuil. **Impulsion** et **Menace** (deux par personnage au départ). Dés achetés ; **marge de complication**, **opposition**, **assistants** et **aide du vaisseau**, **Détermination** ; Stress et blessures, Réputation de fin de mission ; camps qui alternent ; module **Bataille spatiale et tâches étendues**, à côté de LCARS | [Star Trek](./54-Jeu-Star-Trek.md) |
 | 👽 **Alien** | Réserve de d6 et **dés de Stress**, qui déclenchent la **Panique** | [Alien](./54-Jeu-Alien.md) |
@@ -100,6 +100,12 @@ l'onglet Atlas, la carte du sous-secteur, ses mondes saisis ou générés selon 
 et les routes ; et, dans l'onglet Flotte, la bataille entre flottes de *Garde Haute* (fiches
 calculées, tirs sans jet, salves, critiques, moral). La tablette le lit sans le modifier. Voir le
 [guide Traveller](54-Jeu-Traveller.md).
+Pendragon 2.4.0 propose six entrées : **Phase d’hiver**, **Passions et afflictions**,
+**Honneur et faveurs**, **Écurie et combat monté**, **Famille et succession**, **Tournois et vie de cour**.
+Préparations par chevalier, calculs annuels, usages et durées, dettes, cinq chevaux natifs, lignée
+et nouvelle fiche d’héritier, joutes et festins ; seuls les bilans confirmés au poste MJ modifient
+une fiche. Les faits secrets restent au meneur. Voir le [guide Pendragon](54-Jeu-Pendragon.md#écurie-famille-et-vie-de-cour-240).
+Ces modules sont livrés le 03/12 ; essai dans l’application par David encore attendu.
 Les autres jeux attendent leurs modules compatibles.
 
 Dans **Cockpit › Modules du jeu**, **Ouvrir le pupitre** prépare l’outil. Pendant une séance,

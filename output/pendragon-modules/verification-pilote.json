@@ -1,0 +1,26 @@
+{
+  "source": "Export Dirvers/corriges/Pendragon-2.2.0.gmos-driver",
+  "destination": "Export Dirvers/corriges/Pendragon-2.3.0.gmos-driver",
+  "idPilote": "custom-1796169134795",
+  "idGabarit": "tpl-1796169134795",
+  "version": "2.3.0",
+  "modules": [
+    {
+      "id": "pendragon-hiver"
+    },
+    {
+      "id": "pendragon-passions"
+    },
+    {
+      "id": "pendragon-honneur"
+    }
+  ],
+  "champs": 452,
+  "gabaritIdentique": true,
+  "seulesModificationsDuPilote": [
+    "version",
+    "modulesDuJeu"
+  ],
+  "ancienInchange": true,
+  "sha256": "55251d145747689724a4bc8856f1c791ec488f71602f5ef592da669e26b18b54"
+}

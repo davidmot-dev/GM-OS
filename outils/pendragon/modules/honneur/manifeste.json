@@ -1,0 +1,5 @@
+{
+  "versionContrat": 1, "id": "pendragon-honneur", "libelle": "Honneur et faveurs", "description": "Faveurs acceptées, règlements et extinctions ; serments, accusations et réparations. Les fautes secrètes restent au meneur, seul leur effet mécanique atteint la fiche.",
+  "version": "1.0.0", "versionDonnees": 1, "corpusCompatibles": ["pendragon"],
+  "commandes": [{ "id": "reflet", "roles": ["mj"] }, { "id": "agir", "roles": ["mj"] }]
+}

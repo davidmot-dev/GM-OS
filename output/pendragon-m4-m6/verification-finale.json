@@ -1,0 +1,397 @@
+{
+  "date": "2026-12-03",
+  "demande": "PDR-M4 a PDR-M6",
+  "realise": true,
+  "tests": {
+    "reussis": 558,
+    "total": 558,
+    "fichiers": 61,
+    "suiteCompleteDuDepot": false
+  },
+  "compilation": {
+    "commande": "npm.cmd run build",
+    "code": 0,
+    "erreur": null
+  },
+  "captures": {
+    "total": 32,
+    "largeurs": [
+      360,
+      768,
+      1180,
+      1440
+    ],
+    "roles": [
+      "mj",
+      "joueur"
+    ],
+    "reseau": 0,
+    "debordements": 0,
+    "boutonsAuMoins44": true
+  },
+  "pilote": {
+    "source": "Export Dirvers/corriges/Pendragon-2.3.0.gmos-driver",
+    "destination": "Export Dirvers/corriges/Pendragon-2.4.0.gmos-driver",
+    "idPilote": "custom-1796169134795",
+    "idGabarit": "tpl-1796169134795",
+    "version": "2.4.0",
+    "modules": [
+      {
+        "id": "pendragon-hiver"
+      },
+      {
+        "id": "pendragon-passions"
+      },
+      {
+        "id": "pendragon-honneur"
+      },
+      {
+        "id": "pendragon-ecurie"
+      },
+      {
+        "id": "pendragon-famille"
+      },
+      {
+        "id": "pendragon-cour"
+      }
+    ],
+    "champs": 452,
+    "gabaritIdentique": true,
+    "seulesModificationsDuPilote": [
+      "version",
+      "modulesDuJeu"
+    ],
+    "ancienInchange": true,
+    "sha256": "eb3ba94ceaa8e12fe4443626e7c920fb0402747965a14de3e07fc133bb4d3b99"
+  },
+  "essaisHumainsRestants": [
+    "reimport Remplacer",
+    "Electron reel et Hub physique",
+    "redemarrage interface",
+    "aller-retour .gmos interface"
+  ],
+  "commit": false,
+  "fichiersNonCommitesContenantCeTravail": [
+    {
+      "etat": " M",
+      "chemin": "docs/systems/pendragon/livres.json"
+    },
+    {
+      "etat": " M",
+      "chemin": "documentation/Planning/2026-08-23-chantiers-gares.md"
+    },
+    {
+      "etat": " M",
+      "chemin": "documentation/Planning/2026-10-20-ameliorations-tous-les-pilotes.md"
+    },
+    {
+      "etat": " M",
+      "chemin": "documentation/User Guides/53-Les-jeux-et-leurs-mecaniques.md"
+    },
+    {
+      "etat": " M",
+      "chemin": "documentation/User Guides/54-Jeu-Pendragon.md"
+    },
+    {
+      "etat": " M",
+      "chemin": "e2e/capturesDesJeux.spec.ts"
+    },
+    {
+      "etat": " M",
+      "chemin": "electron/modulesDuJeu/registre.ts"
+    },
+    {
+      "etat": " M",
+      "chemin": "src/modules/modulesDuJeu/catalogue.ts"
+    },
+    {
+      "etat": " M",
+      "chemin": "src/modules/modulesDuJeu/vuesDuRegistre.tsx"
+    },
+    {
+      "etat": " M",
+      "chemin": "src/types/donneesDeFiche.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "Export Dirvers/corriges/Pendragon-2.4.0.gmos-driver"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-etat-et-reprise-codex-pendragon-modules.md"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-modules-pendragon-m4-m6.md"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/manuel-ajout.md"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/prompt-stitch.md"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/rendre-maitre.ps1"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/sources.py"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-39.jpg"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-39.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-40.jpg"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-40.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-41.jpg"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-41.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-42.jpg"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-42.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-44.jpg"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-44.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-53.jpg"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-53.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-57.jpg"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-57.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-58.jpg"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/Planning/2026-12-03-pendragon-m4-m6/tables/p-58.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/User Guides/captures/jeu-pendragon-cour-hors-ligne.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/User Guides/captures/jeu-pendragon-ecurie-hors-ligne.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/User Guides/captures/jeu-pendragon-famille-hors-ligne.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "documentation/User Guides/captures/jeu-pendragon-festin-hors-ligne.png"
+    },
+    {
+      "etat": "??",
+      "chemin": "electron/modulesDuJeu/pendragon.test.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "electron/modulesDuJeu/pendragonLivraison.test.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "electron/modulesDuJeu/pendragonM456.test.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/apercu-m456.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/apercu.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/capturer-m456.mjs"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/capturer.mjs"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/commun.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/cour.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/cour/manifeste.json"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/ecurie.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/ecurie/manifeste.json"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/famille.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/famille/manifeste.json"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/hiver.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/hiver/manifeste.json"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/honneur.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/honneur/manifeste.json"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/livrer-m456.mjs"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/livrer.mjs"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/passions.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/passions/manifeste.json"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/preparer-recette.mjs"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/recette-m456.mjs"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/reglesCour.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "outils/pendragon/modules/reglesHiver.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/ElementsPendragon.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/PupitrePendragon.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/VueCour.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/VueEcurie.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/VueFamille.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/VueHiver.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/VueHonneur.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/VuePassions.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/VuesPendragon.test.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/VuesPendragon.tsx"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/creationPendragon.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/moteursM456.test.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/moteursPendragon.test.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/pendragon.css"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/raccordNatifPendragon.test.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/raccordNatifPendragon.ts"
+    },
+    {
+      "etat": "??",
+      "chemin": "src/modules/modulesDuJeu/pendragon/raccordPendragon.ts"
+    }
+  ],
+  "noteFichiers": "Ce releve inclut les fichiers Pendragon M1-M3 encore non commites ; les documents partages peuvent aussi contenir des changements anterieurs a preserver."
+}

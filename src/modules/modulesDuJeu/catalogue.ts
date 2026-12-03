@@ -1,6 +1,12 @@
 import { resoudreCorpus, slug } from '../../../electron/corpusSysteme';
 import { validerLeManifeste, validerLesReferences } from '../../../outils/modules-du-jeu/contrat.mjs';
 import manifesteMuthur from '../../../outils/alien/modules/muthur/manifeste.json';
+import manifesteHiverPendragon from '../../../outils/pendragon/modules/hiver/manifeste.json';
+import manifestePassionsPendragon from '../../../outils/pendragon/modules/passions/manifeste.json';
+import manifesteHonneurPendragon from '../../../outils/pendragon/modules/honneur/manifeste.json';
+import manifesteEcuriePendragon from '../../../outils/pendragon/modules/ecurie/manifeste.json';
+import manifesteFamillePendragon from '../../../outils/pendragon/modules/famille/manifeste.json';
+import manifesteCourPendragon from '../../../outils/pendragon/modules/cour/manifeste.json';
 import manifesteDetecteur from '../../../outils/alien/modules/detecteur/manifeste.json';
 import manifesteCombatSpatial from '../../../outils/alien/modules/combat-spatial/manifeste.json';
 import manifesteLcars from '../../../outils/star-trek/lcars/manifeste.json';
@@ -27,6 +33,10 @@ if (validerLeManifeste(manifesteAdministrationNoc).length) throw new Error('Mani
 if (validerLeManifeste(manifesteArchivesNoc).length) throw new Error('Manifeste des archives NOC invalide.');
 if (validerLeManifeste(manifesteEveilNoc).length) throw new Error('Manifeste Éveil et Transcendance NOC invalide.');
 export const CATALOGUE_DES_MODULES: readonly ModuleDuCatalogue[] = [
+    ...[manifesteHiverPendragon, manifestePassionsPendragon, manifesteHonneurPendragon, manifesteEcuriePendragon, manifesteFamillePendragon, manifesteCourPendragon].map(m => {
+        if (validerLeManifeste(m).length) throw new Error('Manifeste Pendragon invalide.');
+        return { id: m.id, libelle: m.libelle, description: m.description, corpusCompatibles: m.corpusCompatibles, adaptation: 'prete' as const };
+    }),
     { id: manifesteEveilNoc.id, libelle: manifesteEveilNoc.libelle, description: manifesteEveilNoc.description,
         corpusCompatibles: manifesteEveilNoc.corpusCompatibles, adaptation: 'prete' },
     { id: manifesteArchivesNoc.id, libelle: manifesteArchivesNoc.libelle, description: manifesteArchivesNoc.description,

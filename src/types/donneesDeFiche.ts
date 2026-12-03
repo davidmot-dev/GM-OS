@@ -44,6 +44,8 @@ export const CLES_RESERVEES_DE_LA_FICHE: ReadonlySet<string> = new Set([
     // Pendragon (§ 304, 02/12/2026) : l'Inspiration née d'une passion, gardée jusqu'à « Fin de
     // l'Inspiration » (objet, puis `null`). Oubliée à la livraison : le push l'a refusée.
     '__inspirationPendragon',
+    '__passionsPendragon', '__honneurPendragon', '__recusModulesPendragon',
+    '__successionPendragon',
 ]);
 
 /** Une clé réservée : celles de la liste, et toute la famille `__rdd…` de Rêve de Dragon. */

@@ -1,0 +1,5 @@
+{
+  "versionContrat": 1, "id": "pendragon-cour", "libelle": "Tournois et vie de cour", "description": "PDR-M6 : tournoi abrégé, passes de joute, festins et Engouement, cartes physiques référencées et récompenses à confirmer.",
+  "version": "1.0.0", "versionDonnees": 1, "corpusCompatibles": ["pendragon"],
+  "commandes": [{ "id": "reflet", "roles": ["mj"] }, { "id": "agir", "roles": ["mj"] }]
+}

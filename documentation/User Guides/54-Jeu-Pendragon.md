@@ -1,8 +1,9 @@
 # 🛡️ Jeu — Pendragon
 
-> **Pilote décrit :** « Pendragon », forgé par David, exporté le 2026-12-02, **version 2.2.0 du
-> 2026-12-02** — à réimporter avec « Remplacer » (`Export Dirvers/corriges/Pendragon-2.2.0.gmos-driver`,
-> construit par `outils/pendragon/finir_pendragon.py`, contrôlé par `outils/pendragon/verifier_pilote.mjs`).
+> **Pilote décrit :** « Pendragon », forgé par David, exporté le 2026-12-03, **version 2.4.0** — à réimporter
+> avec « Remplacer » depuis [Pendragon-2.4.0.gmos-driver](../../Export%20Dirvers/corriges/Pendragon-2.4.0.gmos-driver).
+> La 2.4.0 comprend les six modules ci-dessous, sans changer les identifiants ni les 452 champs.
+> Ces modules sont livrés et vérifiés automatiquement ; **leur essai dans l’application par David reste à faire**.
 > La 2.0.0 (le jet, la fiche) et la 2.1.0 (le combat et la santé) ont été réimportées et essayées par
 > David le 02/12, comme la 2.2.0 (case d'expérience, test de Gloire) et les traits face aux passions.
 > Les traits dirigés, les Obsessions et leur naissance, l'Inspiration, la rixe, les chevaux, Planter sa
@@ -371,14 +372,172 @@ destrier, `ecurie_<cheval>_*` pour les autres, `ecurie_monture` pour la monture 
 
 ![La fiche HTML de Sire Évrain, reliée : nom, Gloire, caractéristiques et points de vie repris de GM-OS](captures/jeu-pendragon-fiche.jpg)
 
-## Ce qui n'est pas encore fait
+## Les trois registres du chevalier (2.3.0)
 
-- Le test de Survie de Monture (Phase d'hiver), l'élevage, la personnalité des chevaux (table 10.5),
-  les armures pour chevaux (table 10.7) : à la main. Tirer dans une mêlée (cible au hasard) et la
+Dans **Cockpit › Modules du jeu**, ouvrir **Phase d’hiver**, **Passions et afflictions** ou
+**Honneur et faveurs**. Chaque module a son entrée et son pupitre. Leur parchemin, encre brune,
+bleu héraldique, bordeaux, or et ornements reprennent l’identité Pendragon choisie par David.
+Pendant une séance, accorder l’accès au personnage pour retrouver sa vue dans son Tablet Hub.
+
+### Phase d’hiver (PDR-M1)
+
+Choisir un chevalier, ouvrir l’année et indiquer son âge avant l’hiver. Les onze étapes suivent
+le livre : Solo, Événements personnels, Expérience, Situation économique, Vieillissement,
+Écuyer et entourage, Survie des chevaux, Formation, Gloire, Prestige, Famille.
+
+Le registre conserve chaque dé annuel. Le joueur transmet ses choix dans son dossier ; le MJ
+conduit les calculs, consigne les décisions et valide chaque étape. Expérience, entretien,
+diminutions d’âge et décrépitude, progression de l’entourage, survie des montures, formation,
+nouveaux paliers de prestige et résultats familiaux sont assistés. Les cours de passions se
+comptent hors bonus de critique ; à 40, choisir la passion à diminuer avant une augmentation.
+
+Les conséquences narratives, pauvreté et restauration des pertes, changements de l’entourage
+ou de l’écurie, sage-femme et lutte d’une PJ lors d’une tragédie restent examinés par le MJ.
+**Consigner une décision** permet de noter le passage et de proposer une valeur de fiche.
+Le recalcul des caractéristiques dérivées est explicite, après examen des exceptions, et ne
+guérit pas les points de vie actuels. Après les onze validations, soumettre le bilan puis
+**Appliquer à la fiche** au poste MJ. Un hiver clôturé reste consultable.
+
+![Phase d’hiver, vrais composants rendus hors ligne avec une chevalière fictive](captures/jeu-pendragon-hiver-hors-ligne.png)
+
+### Passions et afflictions (PDR-M2)
+
+Préciser le **jour de la fiction**, puis confirmer ce premier bilan sur la fiche. Une passion
+ne s’invoque qu’une fois ce jour-là ; terminer l’Inspiration ne rend pas une seconde invocation.
+Le module réutilise l’Inspiration native (+5, +10 Enflammé ou Adoration), liée à une compétence
+ou un trait. Au panneau de jet, **Test de décision (sans invocation)** permet un test simple
+sans consommer l’usage et sans créer d’Inspiration ; un conflit intérieur ne consomme rien non plus.
+
+Un échec d’invocation ouvre un **nouveau test de Crise**. L’échec critique suit la table 4.2
+(passion −1) ; une Crise supplémentaire exige une décision MJ explicite. Mélancolie, Malheur
+et Folie gardent leurs durées fictionnelles, report après danger mortel et remèdes. Les malus
+Mélancolie −5 et Malheur −2 se cumulent sur compétences et passions ; la Folie met le chevalier
+hors jeu. Le MJ fait avancer les durées, dans leur unité, sans conversion de calendrier implicite.
+Mettre de côté une écriture conserve le résultat et interdit une relance ; **Reprendre le résultat
+conservé** prépare ses conséquences sur la fiche relue.
+
+![Passions et durées fictionnelles, vue joueur rendue hors ligne](captures/jeu-pendragon-passions-hors-ligne.png)
+
+### Honneur et faveurs (PDR-M3)
+
+Inscrire une faveur avec ses deux parties, le service extraordinaire et la valeur acceptée.
+Les remboursements partiels conservent le restant et l’historique. Refus ou décès éteint la dette.
+Les repères £1 / 10 de Gloire ne convertissent pas automatiquement les ressources du personnage.
+
+Les faits d’Honneur distinguent variations publiques, fautes secrètes et réparations. Le texte
+des faits reste au MJ ; seule la valeur publique et le malus numérique nécessaire au test
+atteignent la fiche. Une révélation prépare la perte publique correspondante. Le registre
+conserve aussi serments, réparations et quatre phases d’accusation ; leurs issues sont décidées
+dans la fiction et leurs conséquences d’Honneur proposées séparément.
+
+![Honneur et faveurs, vue joueur sans faits privés, rendue hors ligne](captures/jeu-pendragon-honneur-hors-ligne.png)
+
+Les préparations restent dans la sauvegarde privée de campagne et son export. Les écritures de
+fiche exigent un reçu relu avant validation ; une reprise ne compte pas une seconde fois le gain.
+Les trois images ci-dessus sont des **captures des composants hors ligne**, avec données fictives,
+pas la preuve d’un parcours Electron ou d’un Hub physique. Import, redémarrage et aller-retour
+`.gmos` par l’interface restent à essayer par David.
+
+## Ce qui reste au meneur ou hors périmètre
+
+- Le test de Survie de Monture est assisté dans PDR-M1 ; ses conséquences sont à examiner et reporter
+  dans l’écurie. L’élevage, la personnalité des chevaux (table 10.5), les armures (table 10.7),
+  restent à la main. Tirer dans une mêlée (cible au hasard) et la
   cadence de tir (table 7.5) : au meneur.
 - Une Obsession née d'un rejet public par l'être aimé, ou que le meneur décide : à inscrire à la main
-  sur une ligne « Trait dirigé ». La crise de passion après un échec spectaculaire en étant Inspiré
-  (p. 77) : un geste du meneur, au test de passion.
+  sur une ligne « Trait dirigé ». Les Crises liées à une autre circonstance se préparent explicitement
+  dans PDR-M2 ; le module ne décide pas à la place du MJ qu’un événement en déclenche une.
 
 *Captures prises le 03/12/2026 sur le pilote 2.2.0, par `e2e/capturesDesJeux.spec.ts` (Sire Évrain,
 personnage fictif).*
+
+## Écurie, famille et vie de cour (2.4.0)
+
+La version 2.4.0 ajoute trois entrées à **Cockpit › Modules du jeu**, en conservant les trois
+registres précédents et le même dessin Pendragon. Les préparations restent dans la campagne.
+Le MJ accorde les accès du Tablet Hub ; les décisions sur fiche se confirment au poste.
+
+### Écurie et combat monté (PDR-M4)
+
+Choisir un chevalier pour lire ses cinq chevaux et sa monture du jour. **Préparer une décision
+d’écurie** propose type, choix de monture, blessure nette, semaine, épuisement, pansage, maréchal,
+premiers soins et contrôle du cheval de guerre blessé. Le **Bilan à examiner** montre les champs ;
+**Appliquer à la fiche** confirme le changement. Ce sont les champs que lit Combat-OS.
+
+Le type remplit le destrier ; pour les autres chevaux, les caractéristiques personnalisées
+positives sont conservées. Les valeurs vides ou nulles de mouvement, et de CON/PV de la meilleure
+monture, sont complétées d’après le type. Les dégâts saisis sont déjà réduits par l’armure.
+Les premiers soins demandent une référence unique de blessure et sa perte restante ; une tentative
+reste consommée même si le bilan est annulé. Le MJ vérifie l’Équitation du soigneur (15 ou plus).
+Une semaine rend CON/5, efface la fatigue et conserve l’épuisement définitif. Les actions de
+combat monté restent dans Combat-OS.
+
+![Écurie des vrais composants, chevalière fictive, rendu hors ligne](captures/jeu-pendragon-ecurie-hors-ligne.png)
+
+### Famille et succession (PDR-M5)
+
+Inscrire les membres, dates, particularités et fiches existantes. Relier parents/enfants, conjoints,
+alliances et inimitiés ; filiation circulaire et dates impossibles sont refusées. Les événements
+peuvent être publics ou privés ; les notes des membres et liens restent au MJ. Le joueur consulte
+sa lignée et propose des précisions au meneur.
+
+**Préparer la succession** choisit un membre vivant sans fiche et demande la Gloire historique
+des parents chevaliers, à ses 14 ans ou au décès antérieur du parent. Le calcul retient le quart
+du meilleur parent chevalier, arrondi, maximum 4 000 ; les Gloires ne s’ajoutent pas. **Doué** se
+relance ; biens, armoiries et particularité demandent une décision du MJ.
+
+Le bilan **Nouvelle fiche à examiner** crée, après confirmation au poste, une **nouvelle fiche
+à compléter**, sous le joueur du prédécesseur. Les compétences du parent ne sont pas copiées ;
+les champs commencent avec les valeurs du gabarit. La particularité familiale est inscrite,
+son bonus de +3 reste à affecter pendant la création complète. L’ancienne fiche reste intacte.
+Une interruption après création retrouve le reçu et le même héritier, sans doublon.
+
+![Lignée et chronique familiale, vrais composants rendus hors ligne](captures/jeu-pendragon-famille-hors-ligne.png)
+
+### Tournois et vie de cour (PDR-M6)
+
+Trois ateliers : **Tournois et joutes**, **Festins**, **Vie de cour**. Un tournoi conserve sa taille,
+sa période, ses conditions publiques et ses notes privées. Le MJ vérifie l’entrée et saisit les
+adversaires adaptés à la période ; table 3.14 limitée à l’Enfant-Roi. Le trophée reste un objet,
+sans paiement automatique en livres.
+
+L’**épreuve abrégée** utilise Charge pour la joute ou une arme pour la mêlée. Le MJ indique la
+plus basse Charge des PJ participants ; le modificateur du tournoi donne le NDT. Deux oppositions
+distinctes déterminent Gloire et dégâts, avec dés conservés. Les boutons proposent séparément la
+récompense et les pertes sur fiche, sans armure ; ces petites blessures cumulées n’ouvrent pas de
+case de premiers soins ou de blessure majeure unique. Guérison naturelle seulement. Sous
+l’Inconscience, Affaibli est proposé ; à zéro, le MJ examine la mort imminente. Après annulation
+sans application, le résultat est reproposable sur la fiche relue, sans nouveaux dés.
+
+La **joute détaillée** conserve chaque passe selon la table 3.17 : critiques, DEX/Équitation,
+lances, points, incidents, disqualification. Choisir désarçonnement/trois lances, trois passes aux
+points, ou désarçonnement immédiat. Chutes, collisions et blessures sont affichées et se traitent
+dans Combat-OS ; les cas muets dans la table demandent un arbitrage MJ explicite. La Gloire du
+vainqueur est le dixième de celle de l’adversaire, encore divisée par deux avec des lances
+émoussées. Les duels mortels utilisent la charge de bataille existante.
+
+![Lices et rencontre détaillée, vrais composants rendus hors ligne](captures/jeu-pendragon-cour-hors-ligne.png)
+
+Au **festin**, préparer taille/tours et installer les chevaliers avant le premier tour. Le test
+de Gloire choisit le siège ; le MJ examine les conséquences d’Honneur du placement. Vêtements
+et bonus Mode déjà acquis déterminent l’Engouement initial. Chaque tour ajoute le bonus de siège
+et borne l’Engouement par l’ATT. Inscrire les cartes physiques une par une : référence, modificateur,
+symbole d’hôte. L’hôte impose de jouer sa carte et arrête le tirage ; la capacité ATT/Engouement/
+notoriété limite les autres tirages. **Résoudre la dernière carte** conserve les tests et décisions,
+applique les variations et double les pertes au-dessus du sel. Les cartes non jouées se remélangent,
+la jouée est écartée jusqu’à épuisement du paquet. Sans carte : flirter, jouer, commérer ou ripaille ;
+succès = expérience, critique = Gloire de l’ATT totale. Une activité ou carte par convive et tour.
+
+Le congé teste Courtoisie, sauf départ forcé. Céder sa place teste Modeste, est interdit à Fier
+célèbre/exalté et garde une seule tentative pour ce festin. **Clore** calcule la Gloire :
+(ATT + Engouement gagné aux événements) × tours participés, base maximum 100. Vêtements et bonus
+de siège sont exclus du gain d’événements. Un seul convive reçoit le bonus de taille : Engouement
+gagné, puis Gloire totale ; l’égalité parfaite demande un choix MJ. L’exemple p. 44 contient une
+erreur : la formule donne 82 avec ATT 11, gain 8, trois tours et bonus 25, contre 76 imprimés.
+
+![Festin, vue du chevalier sur écran étroit, rendu hors ligne](captures/jeu-pendragon-festin-hors-ligne.png)
+
+Moteurs, composants, hôte sur stockage fictif, ports natifs, reprise et archive testés ; 32 captures
+hors ligne à quatre largeurs et deux rôles. Ces images ne prouvent pas un essai du Hub physique ou
+de l’application de David. Parcours de réimport et essais humains :
+[cahier de recette M4–M6](../../output/pendragon-m4-m6/LIRE-MOI.md).

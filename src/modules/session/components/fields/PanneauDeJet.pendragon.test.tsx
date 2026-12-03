@@ -94,6 +94,44 @@ const monter = (champ?: string) => {
 };
 const lancer = () => fireEvent.click(screen.getByText('Lancer', { exact: true }));
 
+describe('les registres Pendragon au panneau natif', () => {
+    const suivi = { jour: '510-été-2', usages: [], afflictions: [], crise: null, malheurAnnees: [] };
+    it('M2 : conserve l’invocation avec son Inspiration et empêche le double clic', () => {
+        const ecrire = vi.fn();
+        render(<PanneauDeJet descripteur={JET} dice={DICE} template={FICHE} valeurs={{ ...VALEURS, __passionsPendragon: suivi }} ecrireSurLaFiche={ecrire} />);
+        fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'passions_fervor_1_value' } });
+        faces(10); lancer();
+        expect(ecrire).toHaveBeenCalledWith(expect.objectContaining({ __passionsPendragon: expect.objectContaining({ usages: [{ jour: suivi.jour, passion: 'passions_fervor_1_value' }] }), __inspirationPendragon: expect.objectContaining({ bonus: 5 }) }));
+        const nombreDeDes = de.mock.calls.length; lancer(); expect(de.mock.calls.length).toBe(nombreDeDes);
+    });
+    it('M2 : une passion utilisée ne lance aucun nouveau dé après réouverture', () => {
+        render(<PanneauDeJet descripteur={JET} dice={DICE} template={FICHE} valeurs={{ ...VALEURS, __passionsPendragon: { ...suivi, usages: [{ jour: suivi.jour, passion: 'passions_fervor_1_value' }] } }} ecrireSurLaFiche={vi.fn()} />);
+        fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'passions_fervor_1_value' } });
+        lancer(); expect(de).not.toHaveBeenCalled();
+    });
+    it('M2 : un test de décision reste possible sans consommer une invocation ni produire d’Inspiration', () => {
+        const ecrire = vi.fn();
+        render(<PanneauDeJet descripteur={JET} dice={DICE} template={FICHE} valeurs={{ ...VALEURS, __passionsPendragon: { ...suivi, usages: [{ jour: suivi.jour, passion: 'passions_fervor_1_value' }] } }} ecrireSurLaFiche={ecrire} />);
+        fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'passions_fervor_1_value' } });
+        fireEvent.click(screen.getByLabelText('Test de décision (sans invocation)')); faces(10); lancer();
+        expect(de).toHaveBeenCalled(); expect(ecrire).not.toHaveBeenCalledWith(expect.objectContaining({ __passionsPendragon: expect.anything() }));
+        expect(ecrire).not.toHaveBeenCalledWith(expect.objectContaining({ __inspirationPendragon: expect.anything() }));
+    });
+    it('M2 : Mélancolie et Malheur se cumulent sur les compétences', () => {
+        const afflictions = ['melancolie', 'malheur'].map((type, i) => ({ id: `a${i}`, type, origine: 'passion', restant: 2, unite: 'jour', reportee: false }));
+        const panneau = render(<PanneauDeJet descripteur={JET} dice={DICE} template={FICHE} valeurs={{ ...VALEURS, __passionsPendragon: { ...suivi, afflictions } }} ecrireSurLaFiche={vi.fn()} />).container;
+        fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'skills_sword_value' } });
+        expect(panneau.querySelector('[data-zones-pendragon]')!.textContent).toMatch(/critique sur 8/);
+    });
+    it('M3 : le malus secret modifie le test sans modifier l’Honneur public', () => {
+        const ecrire = vi.fn();
+        const panneau = render(<PanneauDeJet descripteur={JET} dice={DICE} template={FICHE} valeurs={{ ...VALEURS, __honneurPendragon: { malus: 2 } }} ecrireSurLaFiche={ecrire} />).container;
+        fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'identity_honour' } });
+        expect(panneau.querySelector('[data-zones-pendragon]')!.textContent).toMatch(/critique sur 13/);
+        faces(13); lancer(); expect(ecrire).not.toHaveBeenCalledWith(expect.objectContaining({ identity_honour: expect.anything() }));
+    });
+});
+
 describe('Pendragon 2.2.0 au panneau', () => {
     it('p. 28 : Épée 15, un 15 — critique, la case d’Épée cochée d’office', () => {
         const { panneau, ecrire } = monter('skills_sword_value');

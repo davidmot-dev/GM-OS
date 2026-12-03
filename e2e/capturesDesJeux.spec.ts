@@ -49,6 +49,14 @@ import { PORT_FICHES_PAR_DEFAUT } from '../electron/portsDeGmOs';
  * NOC M4 (29/11) : `node outils/noc/eveil/capturer.mjs`, trois onglets, création financée
  * puis réalisée et copies ciblées. Seize captures des composants réels hors ligne ;
  * import Electron et vrai Hub séparés dans `output/modules-noc/eveil/LIRE-MOI.md`.
+ * Pendragon PDR-M4 à M6 (03/12) : recette-m456.mjs avec le même chargeur, puis capturer-m456.mjs ;
+ * 32 captures de composants hors ligne, dont festins, mêmes quatre largeurs et deux rôles.
+ * Les bilans/reprises ont leurs tests d’hôte et de ports natifs ; essai Electron/Hub attendu.
+ * Pendragon PDR-M1 à M3 (03/12) : les six vues des vrais composants sont rendues hors ligne par
+ * `node --import ./outils/campagnes-de-recette/charger-typescript.mjs outils/pendragon/modules/preparer-recette.mjs`,
+ * puis `node outils/pendragon/modules/capturer.mjs` (24 captures, 360 à 1440 px, aucune ressource distante).
+ * Le manuel les nomme `jeu-pendragon-*-hors-ligne.png`. Import Electron/Hub physique et aller-retour
+ * .gmos restent à essayer, séparément des captures historiques 2.2.0 de ce scénario.
  */
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));

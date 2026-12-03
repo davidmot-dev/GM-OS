@@ -88,6 +88,7 @@ import { CroixDePendragon, IssueDObsession, SecondTestDePendragon, type Obsessio
 import { avariceParLeBonus, EFFETS_DES_OBSESSIONS, issueDeLaTable41, ligneLibre, modificateurDirige, naissancePossible, nouvelleValeurDObsession, traitsDiriges, type NaissancePossible } from '../../../dice/systemes/traitsDirigesDePendragon';
 import { NaissanceDObsession } from './ObsessionAuJet';
 import { CLE_INSPIRATION, inspirationNee, LIBELLES_D_INSPIRATION, lireInspiration, modificateurDInspiration, peutRecevoirLInspiration, type InspirationDePendragon } from '../../../dice/systemes/inspirationDePendragon';
+import { consommerInvocation, invocationDejaFaite, lireSuiviPassions, malusAfflictions, malusHonneur, CLE_SUIVI_PASSIONS_PENDRAGON } from '../../../dice/systemes/afflictionsDePendragon';
 import { TourDeCombatDePendragon } from '../../../combat/components/TourDeCombatDePendragon';
 import { ControleDeMonture } from '../../../combat/components/MontureDePendragon';
 import { TirDePendragon, ZigzagDePendragon } from '../../../combat/components/TirDePendragon';
@@ -1251,7 +1252,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         ...(reglePendragon && descripteur.seuil?.[0] && voulusPendragon.size > 0
             ? champsProposes(descripteur.seuil[0], template.sections, valeurs)
                 .filter(c => voulusPendragon.has(c.id))
-                .map(c => ({ id: c.id, label: c.label, valeur: Math.trunc(Number(valeurs[c.id]) || 0) }))
+                .map(c => ({ id: c.id, label: c.label, valeur: Math.trunc(Number(valeurs[c.id]) || 0) + malusAfflictions(valeurs, c.id, reglePendragon) + malusHonneur(valeurs, c.id) }))
             : []),
         ...(honneurPendragon ? dirigesPendragon.filter(d => d.obsession).map(d => ({ id: `obsession:${d.ligne}`, label: `Obsession — ${d.libelle}`, valeur: d.valeur })) : []),
     ];
@@ -1263,12 +1264,15 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
       d'autant (p. 74, 76-78).
     */
     const inspirationPendragon = reglePendragon ? lireInspiration(valeurs) : null;
+    const invocationsLocalesPendragon = useRef(new Set<string>());
+    const [decisionPassionPendragon, setDecisionPassionPendragon] = useState(false);
     const [lierInspirationPendragon, setLierInspirationPendragon] = useState(false);
     const peutRecevoirPendragon = peutRecevoirLInspiration(champPendragon, reglePendragon);
     const inspirationDuJetPendragon: InspirationDePendragon | null = !inspirationPendragon ? null
         : inspirationPendragon.attribut ? inspirationPendragon
         : lierInspirationPendragon && peutRecevoirPendragon ? { ...inspirationPendragon, attribut: champPendragon } : null;
-    const modDirigePendragon = modificateurDirige(dirigeActifPendragon, champPendragon) + modificateurDInspiration(inspirationDuJetPendragon, champPendragon, reglePendragon);
+    const modDirigePendragon = modificateurDirige(dirigeActifPendragon, champPendragon) + modificateurDInspiration(inspirationDuJetPendragon, champPendragon, reglePendragon)
+        + malusAfflictions(valeurs, champPendragon, reglePendragon) + malusHonneur(valeurs, champPendragon);
     const [inspirationNeePendragon, setInspirationNeePendragon] = useState<InspirationDePendragon | null>(null);
     const [obsessionPendragon, setObsessionPendragon] = useState<ObsessionAffichee | null>(null);
     // La naissance d'une Obsession (02/12/2026, p. 72-73) : proposée sous l'échec critique qui la permet.
@@ -1544,6 +1548,14 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
 
     const lancer = () => {
         if (!pret || briseAlien) return;
+        const suiviPassions = reglePendragon ? lireSuiviPassions(valeurs) : null;
+        const invoquePassion = !decisionPassionPendragon && !!reglePendragon?.passions?.includes(champPendragon ?? '') && choixPendragon.opposition === 'aucune'
+            && !gloirePendragon && !auMouvementPendragon;
+        const cleInvocation = `${personnageId ?? ''}:${suiviPassions?.jour ?? ''}:${champPendragon ?? ''}`;
+        if (suiviPassions?.afflictions.some(f => f.type === 'folie' && f.restant > 0 && !f.reportee)) { gmToast('Folie en cours : le chevalier est hors jeu. Résoudre sa situation avec le MJ.', 'info'); return; }
+        if (suiviPassions && invoquePassion && (!ecrireSurLaFiche || suiviPassions.jour === 'Jour à préciser' || suiviPassions.crise || invocationDejaFaite(suiviPassions, champPendragon!) || invocationsLocalesPendragon.current.has(cleInvocation))) {
+            gmToast('Invocation indisponible : préciser le jour, résoudre la Crise ou choisir une passion encore disponible dans le module Passions.', 'info'); return;
+        }
         if (prepCoc?.blocage) { gmToast(prepCoc.blocage, 'info'); return; }
         if (regleCoc?.suivi && prepCoc && (choixCoc.physique ?? (!!champCoc && !!regleCoc.physiques?.includes(champCoc)))) {
             const suivi = lireSuiviCoc(valeursCoc);
@@ -2011,10 +2023,17 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 ecrireSurLaFiche?.({ [CLE_INSPIRATION]: inspirationDuJetPendragon });
                 setLierInspirationPendragon(false);
             }
-            const nee = pd && !gloirePendragon && !auMouvementPendragon
+            const nee = pd && !decisionPassionPendragon && !gloirePendragon && !auMouvementPendragon
                 ? inspirationNee(pd.issue, jet.composantes[0]?.champ, nomPendragon(jet.composantes[0]?.champ ?? ''), reglePendragon,
                     pd.opposition && pd.opposition.genre !== 'fixe' ? pd.opposition.issue : undefined) : null;
-            if (nee) ecrireSurLaFiche?.({ [CLE_INSPIRATION]: nee });
+            const suivi = lireSuiviPassions(valeurs);
+            if (pd && suivi && invoquePassion && champPendragon) {
+                invocationsLocalesPendragon.current.add(cleInvocation);
+                const apres = consommerInvocation(suivi, champPendragon);
+                if (pd.issue === 'echec') apres.crise = { passion: champPendragon, valeur: Number(valeurs[champPendragon]) || 0, modificateur: 0 };
+                ecrireSurLaFiche?.({ [CLE_SUIVI_PASSIONS_PENDRAGON]: apres, ...(nee ? { [CLE_INSPIRATION]: nee } : {}),
+                    ...(pd.issue === 'echec-critique' ? { [champPendragon]: Math.max(0, (Number(valeurs[champPendragon]) || 0) - 1) } : {}) });
+            } else if (nee) ecrireSurLaFiche?.({ [CLE_INSPIRATION]: nee });
             setInspirationNeePendragon(nee);
             const naissance = pd && !gloirePendragon && !auMouvementPendragon ? naissancePossible(jet.composantes[0]?.champ, pd.issue, template.sections) : null;
             setNaissancePendragon(naissance ? {
@@ -3775,6 +3794,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     )}
                     {regleBarbarians && (
                         <PreparationBarbarians choix={choixBarbarians} setChoix={setChoixBarbarians} seuil={jet.seuil} />
+                    )}
+                    {reglePendragon && reglePendragon.passions?.includes(champPendragon ?? '') && choixPendragon.opposition === 'aucune' && lireSuiviPassions(valeurs) && (
+                        <label className="flex items-center gap-2 min-h-11 text-sm text-app-text"><input type="checkbox" checked={decisionPassionPendragon} onChange={e => setDecisionPassionPendragon(e.target.checked)} />Test de décision (sans invocation)</label>
                     )}
                     {reglePendragon && (
                         <PreparationPendragon choix={choixPendragon} setChoix={setChoixPendragon} mouvement={mouvementPendragon}

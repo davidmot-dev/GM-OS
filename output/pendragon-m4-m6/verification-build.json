@@ -1,0 +1,5 @@
+{
+  "commande": "npm.cmd run build",
+  "code": 0,
+  "erreur": null
+}

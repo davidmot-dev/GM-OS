@@ -15986,10 +15986,26 @@ le jet, le critique et sa case, « Préparer » à cheval, le tour de combat, le
 avec l'écurie, la fiche HTML. Le moteur des fiches (53 Mo) demande 60 s d'attente, pas 15. Aucune image
 suivie réécrite. Reste : les modules proposés (PDR-M1, M2, M3, M5, M6). Non commité.
 
+### 310 · Pendragon — modules PDR-M1 à M3 — 03/12/2026
+
+David : « fait les modules PDR-M1 à PDR-M3 » avec un visuel propre à Pendragon, puis « c’est bon continue » après la [seconde maquette](2026-12-03-pendragon-modules/maquette-hiver-r2.jpg). [Spécification et tâches](2026-12-03-modules-pendragon-m1-m3.md), 22 critères et 13 tâches. GM-OS fermé confirmé ; prompt Stitch autorisé après refus automatique du transfert ; dessin retenu avant les interfaces.
+
+**Livré, à essayer par David :** trois moteurs/pupitres et vues PJ, onze étapes de l’hiver, usages et afflictions, faveurs et Honneur privé/public ; raccord par `updateCharacter`, reçu durable et reprise. Catalogue/vues enregistrés ; [pilote 2.3.0](../../Export%20Dirvers/corriges/Pendragon-2.3.0.gmos-driver), mêmes identifiants et 452 champs, ancien inchangé. Tests des moteurs, composants, hôte réel en mémoire, garde du poste, reprise et archive ; types et compilation complète ; 24 captures hors ligne à quatre largeurs et deux rôles, sans réseau/débordement. Preuves dans `output/pendragon-modules/`. **Reste humain :** réimport, vrai Hub, redémarrage et aller-retour `.gmos` par l’interface, selon [LIRE-MOI](../../output/pendragon-modules/LIRE-MOI.md). Aucun service réseau, profil de David, paquet ou commit. Voir [état et reprise](2026-12-03-etat-et-reprise-codex-pendragon-modules.md).
+
+### 311 · Pendragon — modules PDR-M4 à M6 — 03/12/2026
+
+David : « fait les modules PDR-M4 à PDR-M6 ». [Spécification](2026-12-03-modules-pendragon-m4-m6.md), 18 critères/11 tâches. Deux livres relus, tables en image, même dessin Pendragon retenu, aucune nouvelle génération Stitch.
+
+- **Livré :** M4 entrée catalogue sur les cinq chevaux natifs ; M5 lignée/liens/dates/secrets et nouvelle fiche reçue, prédécesseur intact ; M6 tournoi abrégé, passes de joute, festins/Engouement et Gloire. Registre/catalogue/vues enregistrés ; [pilote 2.4.0](../../Export%20Dirvers/corriges/Pendragon-2.4.0.gmos-driver), six références, mêmes identifiants et 452 champs, 2.3.0 inchangée.
+- **Vérifié :** 558 tests sur 61 fichiers (modules/hôte/ports natifs/archive et régressions ciblées), `tsc -b` et build complet, 32 captures de vrais composants hors ligne à quatre largeurs/deux rôles, sans réseau ni débordement ; preuves dans `output/pendragon-m4-m6/`. Manuel 53/54, livres et synthèse actualisés.
+- **Reste humain :** réimport, vrai Electron/Hub, redémarrage et aller-retour `.gmos` par l’interface, selon [LIRE-MOI](../../output/pendragon-m4-m6/LIRE-MOI.md). Les conséquences détaillées de joute restent à Combat-OS ; les cartes sont physiques, biens/particularités examinés par le MJ. Aucun service, installation ou accès au profil de David. Aucun commit. [État et reprise](2026-12-03-etat-et-reprise-codex-pendragon-modules.md).
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 247 | **Pendragon — PDR-M4 à M6** | § 311 ; 🟠 livrés le 03/12, pilote 2.4.0, 558 tests/types/build et 32 captures hors ligne ; non commités | Réimporter avec Remplacer et suivre le cahier de recette | Essai humain attendu |
+| 246 | **Pendragon — PDR-M1 à M3** | § 310 ; 🟠 livrés le 03/12, pilote 2.3.0, tests/types/build et 24 captures hors ligne ; non commités | Réimporter avec Remplacer et essayer les trois pupitres | Essai humain attendu |
 | 245 | **Pendragon — l'écurie (PDR-M4)** | § 309 ; 🟢 spécifiée et livrée le 02/12, essayée par David le 03/12 ; pilote inchangé ; captures de la page 54 prises le 03/12 | — | Reste : modules proposés |
 | 244 | **Pendragon — tir à distance et destrier blessé** | § 308 ; 🟢 essayé par David le 03/12 ; pilote inchangé ; défaut des dégâts « –1D6, Maximum » corrigé | — | — |
 | 243 | **Pendragon — Planter sa lance et Harponner** | § 307 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
