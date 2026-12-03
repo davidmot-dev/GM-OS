@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-30",
+  "video": "montage-r3/video.mp4",
+  "sha256": "fab42119c0036147ffe9a919bb73f1d79107b46a1829a73b47b3208f114a42b2",
+  "dureeSecondes": 1148.12,
+  "dimensions": [
+    1440,
+    1000
+  ],
+  "imagesVideo": 28703,
+  "memeNombreImagesEtDuree": true,
+  "audio": false,
+  "chapitres": 6,
+  "cartes": 56,
+  "sequences": 28,
+  "calageExamine": true,
+  "imagesFinalesExaminees": true,
+  "lectureCartes": "Les 56 cartes extraites du MP4 final ont été relues en dix planches ; accents, trois lignes, contraste et absence de texte coupé contrôlés.",
+  "resultatsVisuels": "Les 28 images de résultats du MP4 ont été examinées en cinq planches ; vues principales des coûts, archives et Progression examinées en grand.",
+  "gestesEtAssertions": {
+    "repetitionComplete": "repetition-r6, 28 séquences et rechargement réussis en mode rapide non livré",
+    "priseOriginale": "27 séquences à vitesse normale, assertions achevées ; contrôle final interrompu par une course de rendu après rechargement",
+    "reprise": "Dernière séquence normale sur nouvelle instance préparée par les mêmes 27 gestes ; rechargement et valeurs vérifiés",
+    "chronologie": "Horodatages des 27 séquences retrouvés depuis les attentes et fins réelles de la trace ; preuves-reconstitution.json, origine du repère, arrondis extérieurs inférieurs à 1 ms.",
+    "aucuneSequenceRapideLivree": true
+  },
+  "typographie": "Accents Windows réparés dans une copie de montage, caractère pour caractère ; sens, cartes, nombre de mots/caractères et toutes les durées identiques. Empreintes avant/après et preuve dans compatibilite-typographique.json.",
+  "cadrage": {
+    "origine": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\noc\\2026-11-29-r1\\montage-r1\\video.mp4",
+    "intervalleGris": [
+      225.32,
+      1091.24
+    ],
+    "basDeLInterfaceConserveJusqua": 744,
+    "imagesControlees": 21649,
+    "luminanceMin": 122.0,
+    "luminanceMax": 132.0,
+    "interfaceIntegrale": true,
+    "proportionsConservees": true,
+    "tempsModifies": false,
+    "note": "Marge grise seule retirée ; vues entières réduites proportionnellement et centrées, vues contenant la marge conservées sans étirement. Bande de textes copiée en entier."
+  },
+  "decodageIntegral": true,
+  "testsCorrectif": 19,
+  "types": true,
+  "lintCible": true,
+  "build": true,
+  "visionnageContinuVitesseNormale": "NON EXÉCUTÉ ; le contrôle des images et le décodage ne remplacent pas une validation humaine du confort de lecture.",
+  "limites": [
+    "Démonstration au poste MJ ; réception Hub et appareils physiques non filmés",
+    "Dernier contrôle repris dans une instance identique préparée par interface ; pas la première instance restée ouverte",
+    "Redémarrage du processus, reprise sur panne et export/import final par interface non démontrés",
+    "Grande Faveur, Exclusion, toutes les variantes de formulaires et chaque type de création non joués",
+    "Interface dense : lecture en plein écran utile ; cadrage proportionnel, sans masquage de l’interface",
+    "Aucun essai humain de David déduit de ce film"
+  ],
+  "donneesPersonnellesLues": false,
+  "publicationExterne": false,
+  "gitEcriture": false
+}

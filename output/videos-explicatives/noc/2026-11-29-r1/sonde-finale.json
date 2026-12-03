@@ -1,0 +1,243 @@
+{
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "codec_type": "video",
+      "codec_tag_string": "avc1",
+      "codec_tag": "0x31637661",
+      "mime_codec_string": "avc1.640028",
+      "width": 1440,
+      "height": 1000,
+      "coded_width": 1440,
+      "coded_height": 1000,
+      "has_b_frames": 2,
+      "sample_aspect_ratio": "1:1",
+      "display_aspect_ratio": "36:25",
+      "pix_fmt": "yuv420p",
+      "level": 40,
+      "color_range": "tv",
+      "color_space": "bt470bg",
+      "chroma_location": "left",
+      "field_order": "progressive",
+      "is_avc": "true",
+      "nal_length_size": "4",
+      "id": "0x1",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "time_base": "1/12800",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 14695936,
+      "duration": "1148.120000",
+      "bit_rate": "189208",
+      "bits_per_raw_sample": "8",
+      "nb_frames": "28703",
+      "extradata_size": 50,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "encoder": "Lavc63.1.102 libx264"
+      }
+    },
+    {
+      "index": 1,
+      "codec_name": "mov_text",
+      "codec_long_name": "MOV text",
+      "codec_type": "subtitle",
+      "codec_tag_string": "tx3g",
+      "codec_tag": "0x67337874",
+      "id": "0x2",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/1000000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 1143639000,
+      "duration": "1143.639000",
+      "bit_rate": "35",
+      "nb_frames": "112",
+      "extradata_size": 88,
+      "disposition": {
+        "default": 0,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "fra",
+        "handler_name": "SubtitleHandler"
+      }
+    },
+    {
+      "index": 2,
+      "codec_name": "bin_data",
+      "codec_long_name": "binary data",
+      "codec_type": "data",
+      "codec_tag_string": "text",
+      "codec_tag": "0x74786574",
+      "id": "0x3",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/1000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 1148120,
+      "duration": "1148.120000",
+      "bit_rate": "1",
+      "nb_frames": "6",
+      "extradata_size": 63,
+      "disposition": {
+        "default": 0,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "eng",
+        "handler_name": "SubtitleHandler"
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "id": 0,
+      "time_base": "1/1000",
+      "start": 0,
+      "start_time": "0.000000",
+      "end": 39200,
+      "end_time": "39.200000",
+      "tags": {
+        "title": "Les quatre modules de NOC"
+      }
+    },
+    {
+      "id": 1,
+      "time_base": "1/1000",
+      "start": 39200,
+      "start_time": "39.200000",
+      "end": 277800,
+      "end_time": "277.800000",
+      "tags": {
+        "title": "Bureau de l’Administration"
+      }
+    },
+    {
+      "id": 2,
+      "time_base": "1/1000",
+      "start": 277800,
+      "start_time": "277.800000",
+      "end": 524120,
+      "end_time": "524.120000",
+      "tags": {
+        "title": "Sources et factions de la Cabale"
+      }
+    },
+    {
+      "id": 3,
+      "time_base": "1/1000",
+      "start": 524120,
+      "start_time": "524.120000",
+      "end": 770720,
+      "end_time": "770.720000",
+      "tags": {
+        "title": "Archives et cladogrammes"
+      }
+    },
+    {
+      "id": 4,
+      "time_base": "1/1000",
+      "start": 770720,
+      "start_time": "770.720000",
+      "end": 1091280,
+      "end_time": "1091.280000",
+      "tags": {
+        "title": "Éveil et Transcendance"
+      }
+    },
+    {
+      "id": 5,
+      "time_base": "1/1000",
+      "start": 1091280,
+      "start_time": "1091.280000",
+      "end": 1148120,
+      "end_time": "1148.120000",
+      "tags": {
+        "title": "Retrouver son travail"
+      }
+    }
+  ],
+  "format": {
+    "filename": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\noc\\2026-11-29-r1\\montage-r3\\video.mp4",
+    "nb_streams": 3,
+    "nb_programs": 0,
+    "nb_stream_groups": 0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "format_long_name": "QuickTime / MOV",
+    "start_time": "0.000000",
+    "duration": "1148.120000",
+    "size": "27509189",
+    "bit_rate": "191681",
+    "probe_score": 100,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "title": "NOC — Utiliser les quatre modules du jeu",
+      "encoder": "Lavf63.1.102"
+    }
+  }
+}

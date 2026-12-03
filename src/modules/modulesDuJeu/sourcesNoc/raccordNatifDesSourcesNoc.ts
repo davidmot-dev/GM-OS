@@ -10,8 +10,11 @@ export function lireCabaleNative() {
     const s = useSessionOSStore.getState(), campagne = s.campaigns.find(c => c.id === s.activeCampaignId), pilote = s.getActiveDriver();
     if (!campagne?.groupe || pilote?.corpusId !== 'noc' || !pilote.ficheDeGroupe) return null;
     const ressources = pilote.ressourcesDeTable ?? [];
-    if (!ressources.some(r => r.id === 'menace')) return null;
-    const menace = useRessourcesDeTableStore.getState().valeur(campagne.id, ressources, 'menace');
+    // Tournage NOC, 30/11/2026 : suivre le pilote, dont l’export déclare « Menace ».
+    const fiel = ressources.find(r => r.id === pilote.jet?.destin?.fiel);
+    const menaceId = fiel?.debordement?.vers;
+    if (!menaceId || !ressources.some(r => r.id === menaceId)) return null;
+    const menace = useRessourcesDeTableStore.getState().valeur(campagne.id, ressources, menaceId);
     return { campagne, menace, reflet: refletDeCabale(campagne.id, campagne.groupe.sheetData, menace) };
 }
 const verrous = new Set<string>();

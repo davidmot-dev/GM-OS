@@ -1,0 +1,2081 @@
+{
+  "traceSha256": "c1bbe7a58a4eaffec9118536fba124882841caa40f7e7c1a4ea56ca0f483b661",
+  "origineTraceMs": 2144.48,
+  "precisionArrondiMs": 1,
+  "aucuneDureeInventee": true,
+  "sequences": [
+    {
+      "id": "reperes",
+      "marqueConsoleMs": 43459.837,
+      "attentes": [
+        {
+          "callId": "pw:api@1047",
+          "debut": 4154.698,
+          "fin": 15037.907,
+          "demandeMs": 10882
+        },
+        {
+          "callId": "pw:api@1048",
+          "debut": 15039.074,
+          "fin": 16840.139,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1054",
+          "debut": 17460.78,
+          "fin": 18261.486,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1056",
+          "debut": 18415.126,
+          "fin": 19318.64,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1070",
+          "debut": 19636.797,
+          "fin": 20443.407,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1072",
+          "debut": 20480.436,
+          "fin": 21396.478,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1080",
+          "debut": 21666.505,
+          "fin": 22476.45,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1082",
+          "debut": 22507.528,
+          "fin": 23409.402,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1090",
+          "debut": 23700.478,
+          "fin": 24511.376,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1092",
+          "debut": 24540.44,
+          "fin": 25446.842,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1100",
+          "debut": 25719.163,
+          "fin": 26523.004,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1102",
+          "debut": 26558.311,
+          "fin": 27472.497,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1106",
+          "debut": 27496.988,
+          "fin": 28498.951,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1107",
+          "debut": 28500.109,
+          "fin": 38843.245,
+          "demandeMs": 10337
+        },
+        {
+          "callId": "pw:api@1108",
+          "debut": 38844.054,
+          "fin": 43356.449,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "reperes.jpg"
+    },
+    {
+      "id": "bureau-preparer",
+      "marqueConsoleMs": 100364.023,
+      "attentes": [
+        {
+          "callId": "pw:api@1111",
+          "debut": 43461.572,
+          "fin": 52421.432,
+          "demandeMs": 8950
+        },
+        {
+          "callId": "pw:api@1112",
+          "debut": 52422.09,
+          "fin": 54223.399,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1119",
+          "debut": 54499.027,
+          "fin": 55300.372,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1121",
+          "debut": 55327.58,
+          "fin": 56232.266,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1128",
+          "debut": 56500.352,
+          "fin": 57316.723,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1134",
+          "debut": 57581.157,
+          "fin": 58395.331,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1136",
+          "debut": 58422.857,
+          "fin": 59326.928,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1142",
+          "debut": 59599.531,
+          "fin": 60401.256,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1146",
+          "debut": 60979.481,
+          "fin": 61888.763,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1152",
+          "debut": 62166.461,
+          "fin": 62974.729,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1154",
+          "debut": 62987.038,
+          "fin": 63440.497,
+          "demandeMs": 450
+        },
+        {
+          "callId": "pw:api@1160",
+          "debut": 63751.688,
+          "fin": 64560.799,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1163",
+          "debut": 64582.024,
+          "fin": 65489.18,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1169",
+          "debut": 65749.856,
+          "fin": 66565.175,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1172",
+          "debut": 66594.284,
+          "fin": 67509.125,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1178",
+          "debut": 67767.975,
+          "fin": 68569.665,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1182",
+          "debut": 71157.898,
+          "fin": 72071.589,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1188",
+          "debut": 72347.673,
+          "fin": 73158.242,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1192",
+          "debut": 76143.475,
+          "fin": 77054.562,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1198",
+          "debut": 77333.452,
+          "fin": 78143.354,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1202",
+          "debut": 81301.984,
+          "fin": 82215.401,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1212",
+          "debut": 82480.944,
+          "fin": 83282.861,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1213",
+          "debut": 83283.528,
+          "fin": 84298.207,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1214",
+          "debut": 84299.383,
+          "fin": 95735.665,
+          "demandeMs": 11428
+        },
+        {
+          "callId": "pw:api@1215",
+          "debut": 95736.894,
+          "fin": 100251.609,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "bureau-preparer.jpg"
+    },
+    {
+      "id": "bureau-effets",
+      "marqueConsoleMs": 144268.169,
+      "attentes": [
+        {
+          "callId": "pw:api@1218",
+          "debut": 100364.857,
+          "fin": 114710.735,
+          "demandeMs": 14337
+        },
+        {
+          "callId": "pw:api@1219",
+          "debut": 114711.513,
+          "fin": 116518.593,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1225",
+          "debut": 116783.178,
+          "fin": 117585.974,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1228",
+          "debut": 117601.595,
+          "fin": 118508.233,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1234",
+          "debut": 118782.336,
+          "fin": 119584.643,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1237",
+          "debut": 119601.92,
+          "fin": 120517.201,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1244",
+          "debut": 120784.348,
+          "fin": 121592.59,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1245",
+          "debut": 121593.852,
+          "fin": 122596.213,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1246",
+          "debut": 122597.432,
+          "fin": 139670.54,
+          "demandeMs": 17064
+        },
+        {
+          "callId": "pw:api@1247",
+          "debut": 139671.817,
+          "fin": 144173.379,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "bureau-effets.jpg"
+    },
+    {
+      "id": "bureau-deposer",
+      "marqueConsoleMs": 174105.632,
+      "attentes": [
+        {
+          "callId": "pw:api@1250",
+          "debut": 144268.825,
+          "fin": 153516.473,
+          "demandeMs": 9246
+        },
+        {
+          "callId": "pw:api@1251",
+          "debut": 153517.527,
+          "fin": 155325.177,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1257",
+          "debut": 155600.007,
+          "fin": 156416.039,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1259",
+          "debut": 156451.91,
+          "fin": 157352.776,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1273",
+          "debut": 157648.368,
+          "fin": 158457.317,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1274",
+          "debut": 158457.829,
+          "fin": 159470.78,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1275",
+          "debut": 159471.539,
+          "fin": 169509.067,
+          "demandeMs": 10034
+        },
+        {
+          "callId": "pw:api@1276",
+          "debut": 169509.67,
+          "fin": 174010.757,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "bureau-deposer.jpg"
+    },
+    {
+      "id": "bureau-avancer",
+      "marqueConsoleMs": 208087.487,
+      "attentes": [
+        {
+          "callId": "pw:api@1279",
+          "debut": 174106.504,
+          "fin": 185545.494,
+          "demandeMs": 11428
+        },
+        {
+          "callId": "pw:api@1280",
+          "debut": 185546.515,
+          "fin": 187350.762,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1286",
+          "debut": 187616.514,
+          "fin": 188426.323,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1288",
+          "debut": 188455.009,
+          "fin": 189360.605,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1294",
+          "debut": 189614.693,
+          "fin": 190419.811,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1297",
+          "debut": 190444.829,
+          "fin": 191356.37,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1303",
+          "debut": 191614.947,
+          "fin": 192426.897,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1305",
+          "debut": 192456.429,
+          "fin": 193363.906,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1310",
+          "debut": 193380.177,
+          "fin": 194386.483,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1311",
+          "debut": 194387.079,
+          "fin": 203432.383,
+          "demandeMs": 9034
+        },
+        {
+          "callId": "pw:api@1312",
+          "debut": 203432.992,
+          "fin": 207946.489,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "bureau-avancer.jpg"
+    },
+    {
+      "id": "bureau-delivrer",
+      "marqueConsoleMs": 248259.404,
+      "attentes": [
+        {
+          "callId": "pw:api@1315",
+          "debut": 208088.255,
+          "fin": 221136.335,
+          "demandeMs": 13034
+        },
+        {
+          "callId": "pw:api@1316",
+          "debut": 221137.097,
+          "fin": 222942.384,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1322",
+          "debut": 223232.152,
+          "fin": 224044.233,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1324",
+          "debut": 224073.883,
+          "fin": 224980.058,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1336",
+          "debut": 225281.715,
+          "fin": 226082.563,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1337",
+          "debut": 226083.561,
+          "fin": 227101.232,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1338",
+          "debut": 227102.076,
+          "fin": 243631.411,
+          "demandeMs": 16519
+        },
+        {
+          "callId": "pw:api@1339",
+          "debut": 243632.136,
+          "fin": 248135.114,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "bureau-delivrer.jpg"
+    },
+    {
+      "id": "bureau-expirer",
+      "marqueConsoleMs": 282777.751,
+      "attentes": [
+        {
+          "callId": "pw:api@1342",
+          "debut": 248260.02,
+          "fin": 256959.967,
+          "demandeMs": 8700
+        },
+        {
+          "callId": "pw:api@1343",
+          "debut": 256961.037,
+          "fin": 258761.142,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1349",
+          "debut": 259067.866,
+          "fin": 259877.837,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1352",
+          "debut": 259907.414,
+          "fin": 260811.539,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1358",
+          "debut": 261134.487,
+          "fin": 261937.034,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1360",
+          "debut": 262005.232,
+          "fin": 262904.918,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1370",
+          "debut": 263234.803,
+          "fin": 264036.096,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1371",
+          "debut": 264036.675,
+          "fin": 265041.596,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1372",
+          "debut": 265042.15,
+          "fin": 278107.543,
+          "demandeMs": 13064
+        },
+        {
+          "callId": "pw:api@1373",
+          "debut": 278108.21,
+          "fin": 282613.217,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "bureau-expirer.jpg"
+    },
+    {
+      "id": "sources-rattacher",
+      "marqueConsoleMs": 330968.243,
+      "attentes": [
+        {
+          "callId": "pw:api@1376",
+          "debut": 282778.561,
+          "fin": 298218.996,
+          "demandeMs": 15428
+        },
+        {
+          "callId": "pw:api@1377",
+          "debut": 298219.882,
+          "fin": 300022.589,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1384",
+          "debut": 300332.925,
+          "fin": 301133.43,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1386",
+          "debut": 301204.075,
+          "fin": 302106.552,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1393",
+          "debut": 302434.173,
+          "fin": 303234.249,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1402",
+          "debut": 303550.489,
+          "fin": 304361.329,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1404",
+          "debut": 304451.111,
+          "fin": 305356.708,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1410",
+          "debut": 305666.425,
+          "fin": 306471.856,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1412",
+          "debut": 306490.553,
+          "fin": 306941.864,
+          "demandeMs": 450
+        },
+        {
+          "callId": "pw:api@1419",
+          "debut": 307252.232,
+          "fin": 308056.772,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1421",
+          "debut": 308233.474,
+          "fin": 309135.781,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1428",
+          "debut": 309624.211,
+          "fin": 310424.261,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1430",
+          "debut": 310524.613,
+          "fin": 311427.624,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1434",
+          "debut": 311439.696,
+          "fin": 312445.667,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1435",
+          "debut": 312446.418,
+          "fin": 326320.789,
+          "demandeMs": 13867
+        },
+        {
+          "callId": "pw:api@1436",
+          "debut": 326321.541,
+          "fin": 330830.238,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "sources-rattacher.jpg"
+    },
+    {
+      "id": "sources-confirmer",
+      "marqueConsoleMs": 362452.159,
+      "attentes": [
+        {
+          "callId": "pw:api@1439",
+          "debut": 330968.853,
+          "fin": 339674.934,
+          "demandeMs": 8700
+        },
+        {
+          "callId": "pw:api@1440",
+          "debut": 339675.611,
+          "fin": 341477.646,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1446",
+          "debut": 341816.799,
+          "fin": 342626.71,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1448",
+          "debut": 342711.731,
+          "fin": 343622.302,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1462",
+          "debut": 343987.176,
+          "fin": 344790.079,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1463",
+          "debut": 344791,
+          "fin": 345799.526,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1464",
+          "debut": 345800.871,
+          "fin": 357776.837,
+          "demandeMs": 11973
+        },
+        {
+          "callId": "pw:api@1465",
+          "debut": 357778.069,
+          "fin": 362291.397,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "sources-confirmer.jpg"
+    },
+    {
+      "id": "sources-utiliser",
+      "marqueConsoleMs": 406324.292,
+      "attentes": [
+        {
+          "callId": "pw:api@1468",
+          "debut": 362452.981,
+          "fin": 378426.465,
+          "demandeMs": 15973
+        },
+        {
+          "callId": "pw:api@1469",
+          "debut": 378427.039,
+          "fin": 380230.329,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1475",
+          "debut": 380549.517,
+          "fin": 381361.711,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1477",
+          "debut": 381420.254,
+          "fin": 382325.608,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1487",
+          "debut": 382649.825,
+          "fin": 383461.645,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1488",
+          "debut": 383462.439,
+          "fin": 384469.696,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1489",
+          "debut": 384470.499,
+          "fin": 401540.199,
+          "demandeMs": 17064
+        },
+        {
+          "callId": "pw:api@1490",
+          "debut": 401540.864,
+          "fin": 406043.734,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "sources-utiliser.jpg"
+    },
+    {
+      "id": "sources-appliquer",
+      "marqueConsoleMs": 446996.415,
+      "attentes": [
+        {
+          "callId": "pw:api@1493",
+          "debut": 406325.629,
+          "fin": 419026.043,
+          "demandeMs": 12700
+        },
+        {
+          "callId": "pw:api@1494",
+          "debut": 419026.834,
+          "fin": 420840.387,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1500",
+          "debut": 421148.931,
+          "fin": 421952.982,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1502",
+          "debut": 422094.412,
+          "fin": 423003.194,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1515",
+          "debut": 423351.613,
+          "fin": 424154.313,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1516",
+          "debut": 424155.196,
+          "fin": 425164.095,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1517",
+          "debut": 425164.933,
+          "fin": 442233.544,
+          "demandeMs": 17064
+        },
+        {
+          "callId": "pw:api@1518",
+          "debut": 442234.517,
+          "fin": 446738.787,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "sources-appliquer.jpg"
+    },
+    {
+      "id": "sources-faveur",
+      "marqueConsoleMs": 489671.418,
+      "attentes": [
+        {
+          "callId": "pw:api@1521",
+          "debut": 446997.96,
+          "fin": 460792.541,
+          "demandeMs": 13791
+        },
+        {
+          "callId": "pw:api@1522",
+          "debut": 460793.336,
+          "fin": 462598.966,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1528",
+          "debut": 462999.731,
+          "fin": 463808.48,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1530",
+          "debut": 463821.853,
+          "fin": 464271.835,
+          "demandeMs": 450
+        },
+        {
+          "callId": "pw:api@1537",
+          "debut": 464585.399,
+          "fin": 465393.307,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1539",
+          "debut": 465475.271,
+          "fin": 466375.452,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1546",
+          "debut": 466700.768,
+          "fin": 467509.39,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1548",
+          "debut": 467575.831,
+          "fin": 468483.082,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1557",
+          "debut": 468817.95,
+          "fin": 469619.574,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1558",
+          "debut": 469620.397,
+          "fin": 470626.625,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1559",
+          "debut": 470627.454,
+          "fin": 485001.31,
+          "demandeMs": 14367
+        },
+        {
+          "callId": "pw:api@1560",
+          "debut": 485002.091,
+          "fin": 489515.33,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "sources-faveur.jpg"
+    },
+    {
+      "id": "sources-payer",
+      "marqueConsoleMs": 530221.791,
+      "attentes": [
+        {
+          "callId": "pw:api@1563",
+          "debut": 489672.434,
+          "fin": 502379.285,
+          "demandeMs": 12700
+        },
+        {
+          "callId": "pw:api@1564",
+          "debut": 502380.161,
+          "fin": 504179.907,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1570",
+          "debut": 504499.178,
+          "fin": 505313.382,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1572",
+          "debut": 505399.035,
+          "fin": 506305.254,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1585",
+          "debut": 506653.236,
+          "fin": 507459.498,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1586",
+          "debut": 507460.496,
+          "fin": 508468.613,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1587",
+          "debut": 508469.294,
+          "fin": 525534.75,
+          "demandeMs": 17064
+        },
+        {
+          "callId": "pw:api@1588",
+          "debut": 525535.473,
+          "fin": 530040.13,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "sources-payer.jpg"
+    },
+    {
+      "id": "archives-dossier",
+      "marqueConsoleMs": 580190.635,
+      "attentes": [
+        {
+          "callId": "pw:api@1591",
+          "debut": 530222.962,
+          "fin": 539469.002,
+          "demandeMs": 9246
+        },
+        {
+          "callId": "pw:api@1592",
+          "debut": 539469.79,
+          "fin": 541272.355,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1599",
+          "debut": 541587.68,
+          "fin": 542390.782,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1601",
+          "debut": 542462.824,
+          "fin": 543374.622,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1608",
+          "debut": 543751.962,
+          "fin": 544557.44,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1614",
+          "debut": 544899.401,
+          "fin": 545698.981,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1616",
+          "debut": 545849.184,
+          "fin": 546753.259,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1622",
+          "debut": 547084.231,
+          "fin": 547889.136,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1626",
+          "debut": 549469.003,
+          "fin": 550373.194,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1632",
+          "debut": 550701.645,
+          "fin": 551505.644,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1636",
+          "debut": 551967.653,
+          "fin": 552871.306,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1642",
+          "debut": 553154.165,
+          "fin": 553958.359,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1646",
+          "debut": 555334.149,
+          "fin": 556234.255,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1652",
+          "debut": 556649.02,
+          "fin": 557462.538,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1656",
+          "debut": 562170.639,
+          "fin": 563085.42,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1662",
+          "debut": 563386.776,
+          "fin": 564194.668,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1664",
+          "debut": 564309.139,
+          "fin": 565212.391,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1668",
+          "debut": 565229.196,
+          "fin": 566237.456,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1669",
+          "debut": 566238.247,
+          "fin": 575489.733,
+          "demandeMs": 9246
+        },
+        {
+          "callId": "pw:api@1670",
+          "debut": 575490.792,
+          "fin": 579992.476,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "archives-dossier.jpg"
+    },
+    {
+      "id": "archives-piece",
+      "marqueConsoleMs": 641009.756,
+      "attentes": [
+        {
+          "callId": "pw:api@1673",
+          "debut": 580191.492,
+          "fin": 591621.853,
+          "demandeMs": 11428
+        },
+        {
+          "callId": "pw:api@1674",
+          "debut": 591622.686,
+          "fin": 593424.658,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1680",
+          "debut": 593801.026,
+          "fin": 594600.92,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1682",
+          "debut": 594682.431,
+          "fin": 595583.427,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1688",
+          "debut": 595884.488,
+          "fin": 596685.869,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1692",
+          "debut": 599021.368,
+          "fin": 599921.288,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1698",
+          "debut": 600269.512,
+          "fin": 601073.262,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1700",
+          "debut": 601103.796,
+          "fin": 601555.599,
+          "demandeMs": 450
+        },
+        {
+          "callId": "pw:api@1706",
+          "debut": 601900.564,
+          "fin": 602708.151,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1710",
+          "debut": 604396.435,
+          "fin": 605297.953,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1716",
+          "debut": 605616.065,
+          "fin": 606418.939,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1720",
+          "debut": 612807.121,
+          "fin": 613706.927,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1726",
+          "debut": 614135.362,
+          "fin": 614941.285,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1733",
+          "debut": 615265.908,
+          "fin": 616080.192,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1737",
+          "debut": 619187.126,
+          "fin": 620090.856,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1743",
+          "debut": 620402.433,
+          "fin": 621207.257,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1745",
+          "debut": 621273.645,
+          "fin": 622183.354,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1757",
+          "debut": 622538.953,
+          "fin": 623352.43,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1758",
+          "debut": 623353.446,
+          "fin": 624353.909,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1759",
+          "debut": 624354.499,
+          "fin": 636333.909,
+          "demandeMs": 11973
+        },
+        {
+          "callId": "pw:api@1760",
+          "debut": 636334.718,
+          "fin": 640846.456,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "archives-piece.jpg"
+    },
+    {
+      "id": "archives-reveler",
+      "marqueConsoleMs": 672483.449,
+      "attentes": [
+        {
+          "callId": "pw:api@1763",
+          "debut": 641010.759,
+          "fin": 649802.673,
+          "demandeMs": 8784
+        },
+        {
+          "callId": "pw:api@1764",
+          "debut": 649803.547,
+          "fin": 651607.291,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1771",
+          "debut": 652001.883,
+          "fin": 652802.682,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1773",
+          "debut": 652871.068,
+          "fin": 653772.132,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1780",
+          "debut": 654102.602,
+          "fin": 654905.789,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1782",
+          "debut": 654976.133,
+          "fin": 655882.147,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1788",
+          "debut": 655923.337,
+          "fin": 656925.106,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1789",
+          "debut": 656925.877,
+          "fin": 667809.326,
+          "demandeMs": 10882
+        },
+        {
+          "callId": "pw:api@1790",
+          "debut": 667809.96,
+          "fin": 672316.478,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "archives-reveler.jpg"
+    },
+    {
+      "id": "archives-corriger",
+      "marqueConsoleMs": 713898.525,
+      "attentes": [
+        {
+          "callId": "pw:api@1793",
+          "debut": 672484.345,
+          "fin": 683022.222,
+          "demandeMs": 10534
+        },
+        {
+          "callId": "pw:api@1794",
+          "debut": 683023.069,
+          "fin": 684823.429,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1800",
+          "debut": 685134.021,
+          "fin": 685937.411,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1802",
+          "debut": 686002.84,
+          "fin": 686904.069,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1808",
+          "debut": 687181.863,
+          "fin": 687992.706,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1812",
+          "debut": 693780.725,
+          "fin": 694680.959,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1818",
+          "debut": 694999.971,
+          "fin": 695800.141,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1820",
+          "debut": 695852.31,
+          "fin": 696758.967,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1827",
+          "debut": 696801.686,
+          "fin": 697802.31,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1828",
+          "debut": 697803.257,
+          "fin": 709233.151,
+          "demandeMs": 11428
+        },
+        {
+          "callId": "pw:api@1829",
+          "debut": 709233.964,
+          "fin": 713736.505,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "archives-corriger.jpg"
+    },
+    {
+      "id": "archives-transmettre",
+      "marqueConsoleMs": 744857.291,
+      "attentes": [
+        {
+          "callId": "pw:api@1832",
+          "debut": 713899.36,
+          "fin": 722600.45,
+          "demandeMs": 8700
+        },
+        {
+          "callId": "pw:api@1833",
+          "debut": 722601.585,
+          "fin": 724412.704,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1840",
+          "debut": 724785.792,
+          "fin": 725594.894,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1842",
+          "debut": 725667.454,
+          "fin": 726569.024,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1849",
+          "debut": 727017.745,
+          "fin": 727829.562,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1851",
+          "debut": 727996.794,
+          "fin": 728900.342,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1857",
+          "debut": 728965.255,
+          "fin": 729975.63,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1858",
+          "debut": 729976.423,
+          "fin": 740188.38,
+          "demandeMs": 10200
+        },
+        {
+          "callId": "pw:api@1859",
+          "debut": 740189.231,
+          "fin": 744692.459,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "archives-transmettre.jpg"
+    },
+    {
+      "id": "archives-retirer",
+      "marqueConsoleMs": 777803.838,
+      "attentes": [
+        {
+          "callId": "pw:api@1862",
+          "debut": 744858.209,
+          "fin": 753565.053,
+          "demandeMs": 8700
+        },
+        {
+          "callId": "pw:api@1863",
+          "debut": 753565.964,
+          "fin": 755371.007,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1869",
+          "debut": 755716.851,
+          "fin": 756519.686,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1871",
+          "debut": 756578.354,
+          "fin": 757486.357,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1877",
+          "debut": 757801.665,
+          "fin": 758608.102,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1879",
+          "debut": 758672.695,
+          "fin": 759575.517,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1885",
+          "debut": 759613.837,
+          "fin": 760620.773,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1886",
+          "debut": 760621.423,
+          "fin": 773141.553,
+          "demandeMs": 12519
+        },
+        {
+          "callId": "pw:api@1887",
+          "debut": 773143.127,
+          "fin": 777643.113,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "archives-retirer.jpg"
+    },
+    {
+      "id": "eveil-dossier",
+      "marqueConsoleMs": 829986.435,
+      "attentes": [
+        {
+          "callId": "pw:api@1890",
+          "debut": 777804.631,
+          "fin": 787838.997,
+          "demandeMs": 10034
+        },
+        {
+          "callId": "pw:api@1891",
+          "debut": 787839.846,
+          "fin": 789642.297,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1898",
+          "debut": 789969.166,
+          "fin": 790775.477,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1900",
+          "debut": 790839.5,
+          "fin": 791748.098,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1907",
+          "debut": 792135.76,
+          "fin": 792944.723,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1913",
+          "debut": 793424.471,
+          "fin": 794230.962,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1915",
+          "debut": 794252.95,
+          "fin": 794706.349,
+          "demandeMs": 450
+        },
+        {
+          "callId": "pw:api@1921",
+          "debut": 795015.524,
+          "fin": 795815.979,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1925",
+          "debut": 803318.121,
+          "fin": 804218.648,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1931",
+          "debut": 804575.051,
+          "fin": 805381.86,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1935",
+          "debut": 810407.465,
+          "fin": 811308.158,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1941",
+          "debut": 811654.385,
+          "fin": 812455.137,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1943",
+          "debut": 812529.504,
+          "fin": 813430.142,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1947",
+          "debut": 813452.37,
+          "fin": 814455.837,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1948",
+          "debut": 814456.671,
+          "fin": 825341.441,
+          "demandeMs": 10882
+        },
+        {
+          "callId": "pw:api@1949",
+          "debut": 825342.264,
+          "fin": 829843.251,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "eveil-dossier.jpg"
+    },
+    {
+      "id": "eveil-jalon",
+      "marqueConsoleMs": 872959.44,
+      "attentes": [
+        {
+          "callId": "pw:api@1952",
+          "debut": 829987.541,
+          "fin": 838692.2,
+          "demandeMs": 8700
+        },
+        {
+          "callId": "pw:api@1953",
+          "debut": 838693.115,
+          "fin": 840499.163,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@1959",
+          "debut": 840817.436,
+          "fin": 841616.886,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1963",
+          "debut": 843633.514,
+          "fin": 844542.501,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1969",
+          "debut": 844884.627,
+          "fin": 845690.722,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1973",
+          "debut": 849492.776,
+          "fin": 850398.302,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1979",
+          "debut": 850748.244,
+          "fin": 851548.171,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1981",
+          "debut": 851593.736,
+          "fin": 852497.062,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1987",
+          "debut": 852801.523,
+          "fin": 853605.614,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@1989",
+          "debut": 853710.711,
+          "fin": 854611.058,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@1993",
+          "debut": 854628.677,
+          "fin": 855630.74,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@1994",
+          "debut": 855631.597,
+          "fin": 868158.549,
+          "demandeMs": 12519
+        },
+        {
+          "callId": "pw:api@1995",
+          "debut": 868159.596,
+          "fin": 872680.619,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "eveil-jalon.jpg"
+    },
+    {
+      "id": "eveil-talents",
+      "marqueConsoleMs": 905605.622,
+      "attentes": [
+        {
+          "callId": "pw:api@1998",
+          "debut": 872968.387,
+          "fin": 881759.72,
+          "demandeMs": 8784
+        },
+        {
+          "callId": "pw:api@1999",
+          "debut": 881761.147,
+          "fin": 883563.556,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@2005",
+          "debut": 883937.2,
+          "fin": 884742.878,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2007",
+          "debut": 884843.154,
+          "fin": 885750.903,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2013",
+          "debut": 886086.207,
+          "fin": 886890.782,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2017",
+          "debut": 887619.392,
+          "fin": 888530.203,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2019",
+          "debut": 888537.582,
+          "fin": 889540.274,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@2020",
+          "debut": 889541.26,
+          "fin": 900969.591,
+          "demandeMs": 11428
+        },
+        {
+          "callId": "pw:api@2021",
+          "debut": 900970.41,
+          "fin": 905471.656,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "eveil-talents.jpg"
+    },
+    {
+      "id": "eveil-projet",
+      "marqueConsoleMs": 961201.033,
+      "attentes": [
+        {
+          "callId": "pw:api@2024",
+          "debut": 905606.314,
+          "fin": 916057.307,
+          "demandeMs": 10450
+        },
+        {
+          "callId": "pw:api@2025",
+          "debut": 916058.669,
+          "fin": 917860.884,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@2031",
+          "debut": 918186.021,
+          "fin": 918990.89,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2033",
+          "debut": 919070.545,
+          "fin": 919976.676,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2039",
+          "debut": 920342.879,
+          "fin": 921143.102,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2043",
+          "debut": 922858.914,
+          "fin": 923761.325,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2049",
+          "debut": 924102.843,
+          "fin": 924909.189,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2051",
+          "debut": 924921.646,
+          "fin": 925373.145,
+          "demandeMs": 450
+        },
+        {
+          "callId": "pw:api@2057",
+          "debut": 925702.242,
+          "fin": 926506.492,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2061",
+          "debut": 928619.083,
+          "fin": 929521.789,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2067",
+          "debut": 929853.6,
+          "fin": 930654.017,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2071",
+          "debut": 935624.051,
+          "fin": 936525.296,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2077",
+          "debut": 936852.602,
+          "fin": 937657.502,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2081",
+          "debut": 941020.142,
+          "fin": 941922.513,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2087",
+          "debut": 942252.113,
+          "fin": 943058.361,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2089",
+          "debut": 943166.472,
+          "fin": 944067.751,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2095",
+          "debut": 944101.082,
+          "fin": 945111.512,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@2096",
+          "debut": 945112.734,
+          "fin": 956545.666,
+          "demandeMs": 11428
+        },
+        {
+          "callId": "pw:api@2097",
+          "debut": 956546.687,
+          "fin": 961047.431,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "eveil-projet.jpg"
+    },
+    {
+      "id": "eveil-relire",
+      "marqueConsoleMs": 998983.76,
+      "attentes": [
+        {
+          "callId": "pw:api@2100",
+          "debut": 961201.781,
+          "fin": 973902,
+          "demandeMs": 12700
+        },
+        {
+          "callId": "pw:api@2101",
+          "debut": 973903.009,
+          "fin": 975709.268,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@2107",
+          "debut": 976056.687,
+          "fin": 976872.215,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2109",
+          "debut": 977044.235,
+          "fin": 977951.976,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2118",
+          "debut": 978389.613,
+          "fin": 979190.321,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2119",
+          "debut": 979191.424,
+          "fin": 980200.039,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@2120",
+          "debut": 980201.275,
+          "fin": 994321.843,
+          "demandeMs": 14117
+        },
+        {
+          "callId": "pw:api@2121",
+          "debut": 994322.906,
+          "fin": 998825.045,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "eveil-relire.jpg"
+    },
+    {
+      "id": "eveil-payer",
+      "marqueConsoleMs": 1039053.226,
+      "attentes": [
+        {
+          "callId": "pw:api@2124",
+          "debut": 998985.529,
+          "fin": 1011696.478,
+          "demandeMs": 12700
+        },
+        {
+          "callId": "pw:api@2125",
+          "debut": 1011697.555,
+          "fin": 1013502.148,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@2131",
+          "debut": 1013838.471,
+          "fin": 1014647.859,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2133",
+          "debut": 1014720.321,
+          "fin": 1015620.456,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2144",
+          "debut": 1016052.843,
+          "fin": 1016853.63,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2145",
+          "debut": 1016854.581,
+          "fin": 1017857.4,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@2146",
+          "debut": 1017858.505,
+          "fin": 1034380.565,
+          "demandeMs": 16519
+        },
+        {
+          "callId": "pw:api@2147",
+          "debut": 1034382.016,
+          "fin": 1038882.092,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "eveil-payer.jpg"
+    },
+    {
+      "id": "eveil-realiser",
+      "marqueConsoleMs": 1069112.121,
+      "attentes": [
+        {
+          "callId": "pw:api@2150",
+          "debut": 1039054.386,
+          "fin": 1047756.325,
+          "demandeMs": 8700
+        },
+        {
+          "callId": "pw:api@2151",
+          "debut": 1047757.822,
+          "fin": 1049558.007,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@2157",
+          "debut": 1049930.613,
+          "fin": 1050733.514,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2159",
+          "debut": 1050885.322,
+          "fin": 1051788.135,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2168",
+          "debut": 1052310.263,
+          "fin": 1053111.109,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2169",
+          "debut": 1053112.14,
+          "fin": 1054124.377,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@2170",
+          "debut": 1054125.108,
+          "fin": 1064464.882,
+          "demandeMs": 10337
+        },
+        {
+          "callId": "pw:api@2171",
+          "debut": 1064466.163,
+          "fin": 1068965.919,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "eveil-realiser.jpg"
+    },
+    {
+      "id": "eveil-transmettre",
+      "marqueConsoleMs": 1099790.441,
+      "attentes": [
+        {
+          "callId": "pw:api@2174",
+          "debut": 1069112.975,
+          "fin": 1077821.883,
+          "demandeMs": 8700
+        },
+        {
+          "callId": "pw:api@2175",
+          "debut": 1077823.415,
+          "fin": 1079638.13,
+          "demandeMs": 1800
+        },
+        {
+          "callId": "pw:api@2181",
+          "debut": 1079990.921,
+          "fin": 1080800.909,
+          "demandeMs": 800
+        },
+        {
+          "callId": "pw:api@2183",
+          "debut": 1080872.474,
+          "fin": 1081786.451,
+          "demandeMs": 900
+        },
+        {
+          "callId": "pw:api@2189",
+          "debut": 1081893.022,
+          "fin": 1082896.777,
+          "demandeMs": 1000
+        },
+        {
+          "callId": "pw:api@2190",
+          "debut": 1082897.68,
+          "fin": 1095100.078,
+          "demandeMs": 12200
+        },
+        {
+          "callId": "pw:api@2191",
+          "debut": 1095101.102,
+          "fin": 1099601.687,
+          "demandeMs": 4500
+        }
+      ],
+      "capture": "eveil-transmettre.jpg"
+    }
+  ]
+}

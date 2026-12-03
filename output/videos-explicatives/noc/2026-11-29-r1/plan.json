@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 2,
+  "perimetre": "modules",
+  "titre": "NOC — Utiliser les quatre modules du jeu",
+  "jeu": "NOC",
+  "pilote": {
+    "fichier": "C:\\Projet_David\\GM-OS-v5\\Export Dirvers\\corriges\\NOC-2.4.0.gmos-driver",
+    "sha256": "7b8d78bd96a65413248f8725b03df5c863323ee340ec190f2637319b7e1e8c7b",
+    "id": "custom-1776715362245",
+    "version": "2.4.0"
+  },
+  "campagne": {
+    "fichier": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\noc\\2026-11-29-r1\\NOC-Modules-TOURNAGE.gmos",
+    "sha256": "bcbad23e4b5de42b6ddf7e0129c40ff210641fcbaa5ab38fe826555a0d1f6c12",
+    "id": "recette-noc-campagne-neuvieme-timbre",
+    "nom": "TOURNAGE NOC — Le neuvième timbre et ses modules",
+    "type": "test"
+  },
+  "moduleExterne": {
+    "present": true,
+    "raison": "Quatre modules natifs au catalogue, livrés séparément des mécanismes de fiche et déclarés par NOC 2.4.0.",
+    "ids": [
+      "noc-administration",
+      "noc-sources-factions",
+      "noc-archives-cladogrammes",
+      "noc-eveil-transcendance"
+    ]
+  },
+  "chapitres": [
+    {
+      "id": "reperes",
+      "titre": "Les quatre modules de NOC"
+    },
+    {
+      "id": "administration",
+      "titre": "Bureau de l’Administration"
+    },
+    {
+      "id": "sources",
+      "titre": "Sources et factions de la Cabale"
+    },
+    {
+      "id": "archives",
+      "titre": "Archives et cladogrammes"
+    },
+    {
+      "id": "eveil",
+      "titre": "Éveil et Transcendance"
+    },
+    {
+      "id": "bilan",
+      "titre": "Retrouver son travail"
+    }
+  ],
+  "sequences": [
+    {
+      "id": "reperes",
+      "chapitre": "reperes",
+      "intention": "Retrouver les modules du pilote 2.4.0",
+      "avant": "NOC propose quatre modules. Cette vidéo suit une campagne de test avec des valeurs préparées.",
+      "geste": "Ouvrir Modules du jeu puis autoriser Soren aux quatre modules pendant la s?ance.",
+      "apres": "La Loi prépare les dossiers. Les accès joueurs se règlent séparément pendant une séance.",
+      "attendu": "Quatre modules compatibles et acc?s Soren ouverts ; aucune r?ception Hub d?montr?e.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/eveil/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "bureau-preparer",
+      "chapitre": "administration",
+      "intention": "Composer une autorisation d’accès",
+      "avant": "Au Bureau, préparez une autorisation pour consulter les archives du greffe.",
+      "geste": "Ouvrir le Bureau et renseigner demandeur, Rang, Bureau, objet et motif.",
+      "apres": "Rang 1 et Bureau 3 sont saisis depuis la fiche. Le module ne les prélève pas.",
+      "attendu": "Daria demande l’accès pour Soren ; Rang 1, Bureau 3.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/administration/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "bureau-effets",
+      "chapitre": "administration",
+      "intention": "Comprendre le budget et le délai",
+      "avant": "Ajoutez un cycle et la circulation sans surveillance. Regardez le coût et le délai.",
+      "geste": "Saisir un Cycle supplémentaire et une Circulation sans surveillance.",
+      "apres": "Deux effets coûtent trois niveaux de Bureau. Le délai est de sept heures ; la validité atteint 98 heures.",
+      "attendu": "Budget 3, coût 3, deux effets, délai 7, validité 98.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/administration/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 4000
+    },
+    {
+      "id": "bureau-deposer",
+      "chapitre": "administration",
+      "intention": "Figer et déposer la demande",
+      "avant": "Le brouillon ne compte pas encore. Commencer les démarches fige la demande.",
+      "geste": "Cliquer Commencer les démarches.",
+      "apres": "La demande compte dans cette aventure. La délivrance reste bloquée jusqu’à l’heure sept.",
+      "attendu": "Statut démarches, prêt à 7, délivrance désactivée.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/administration/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "bureau-avancer",
+      "chapitre": "administration",
+      "intention": "Avancer le temps fictionnel",
+      "avant": "Le Bureau suit le temps de la fiction. Le temps réel du PC ne suffit pas.",
+      "geste": "Dans Temps et aventure, avancer à l’heure 7.",
+      "apres": "Les démarches sont terminées. La Loi peut maintenant délivrer le formulaire.",
+      "attendu": "Heure 7 et délivrance possible.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/administration/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "bureau-delivrer",
+      "chapitre": "administration",
+      "intention": "Délivrer un document",
+      "avant": "Délivrez le formulaire après les démarches. Sa validité commence maintenant.",
+      "geste": "Cliquer Délivrer le formulaire et cadrer le document.",
+      "apres": "Le document est délivré à l’heure sept. Il expire à 105. Les notes privées restent à la Loi.",
+      "attendu": "Document délivré, bornes 7 et 105.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/administration/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 4000
+    },
+    {
+      "id": "bureau-expirer",
+      "chapitre": "administration",
+      "intention": "Voir l’expiration",
+      "avant": "Une autorisation délivrée peut expirer. Avancez jusqu’à son échéance.",
+      "geste": "Avancer le temps à l’heure 105.",
+      "apres": "Le document devient Expiré et reste au registre. Les conséquences sur les fiches restent à traiter par la Loi.",
+      "attendu": "Statut affiché Expiré à 105.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/administration/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "sources-rattacher",
+      "chapitre": "sources",
+      "intention": "Rattacher une Source existante",
+      "avant": "La Cabale possède déjà Fichier 2. Rattachons Le Cube sans ajouter ce gain une seconde fois.",
+      "geste": "Ouvrir Sources, choisir Le Cube et Gain déjà compris dans la fiche, puis préparer.",
+      "apres": "L’aperçu précède toute confirmation. La fiche de Cabale reste la référence des Atouts.",
+      "attendu": "Aperçu de rattachement du Cube, gain déjà inclus.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/sources/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 4000
+    },
+    {
+      "id": "sources-confirmer",
+      "chapitre": "sources",
+      "intention": "Confirmer le rattachement",
+      "avant": "Vérifiez l’aperçu, puis confirmez au poste MJ.",
+      "geste": "Cliquer Confirmer au poste MJ.",
+      "apres": "Le Cube est rattaché. Fichier reste à deux : rattacher une origine déjà comptée ne recharge rien.",
+      "attendu": "Source présente, Fichier 2 inchangé.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/sources/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "sources-utiliser",
+      "chapitre": "sources",
+      "intention": "Déclarer l’utilisation et lire Marqué",
+      "avant": "Utiliser la Source déclare son Revers. Le jet habituel ne choisit pas sa Source à votre place.",
+      "geste": "Cliquer Utiliser cette Source et cadrer l’aperçu.",
+      "apres": "Marqué ajoute un plus la Menace à la Traque de cette faction. Le module montre la valeur avant confirmation.",
+      "attendu": "Aperçu Traque Administration comparé à 1 + Menace.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/sources/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 4000
+    },
+    {
+      "id": "sources-appliquer",
+      "chapitre": "sources",
+      "intention": "Conserver le Revers",
+      "avant": "Confirmez l’utilisation après avoir lu la hausse de Traque.",
+      "geste": "Confirmer au poste MJ et cadrer Administration.",
+      "apres": "La piste de faction change. L’Atout Fichier reste à deux. Les jets spéciaux restent à résoudre par la Loi.",
+      "attendu": "Traque Administration modifiée, Fichier inchangé.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/sources/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 4000
+    },
+    {
+      "id": "sources-faveur",
+      "chapitre": "sources",
+      "intention": "Préparer une Petite Faveur",
+      "avant": "Associez Nora Kelm à Administration. Une Petite Faveur coûte un point de Contact.",
+      "geste": "Affecter Nora à Administration, la sélectionner et préparer Petite Faveur.",
+      "apres": "L’aperçu annonce la dépense et moins deux Traque, sans descendre sous les points permanents.",
+      "attendu": "Aperçu Faveur Nora 2 vers 1 et Traque bornée.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/sources/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 4000
+    },
+    {
+      "id": "sources-payer",
+      "chapitre": "sources",
+      "intention": "Payer une Faveur sur la fiche",
+      "avant": "Confirmez la Faveur au poste MJ.",
+      "geste": "Cliquer Confirmer au poste MJ et cadrer Nora puis Administration.",
+      "apres": "Le point est retiré de la fiche de Cabale. La décision conserve un reçu pour éviter un second débit.",
+      "attendu": "Nora 1/2 Faveurs et Traque diminuée.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/sources/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 4000
+    },
+    {
+      "id": "archives-dossier",
+      "chapitre": "archives",
+      "intention": "Créer un dossier privé",
+      "avant": "Préparez un dossier pour les copies du greffe. Enregistrer ne transmet rien.",
+      "geste": "Ouvrir Archives, créer et enregistrer un dossier privé.",
+      "apres": "Le titre est enregistré. Classement et notes de la Loi restent privés.",
+      "attendu": "Dossier Le neuvième timbre enregistré.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/archives/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "archives-piece",
+      "chapitre": "archives",
+      "intention": "Composer un cladogramme",
+      "avant": "Une pièce peut contenir du texte et une image. Créons le schéma des liens du convoi.",
+      "geste": "Créer une pièce Cladogramme avec texte et image de test, puis enregistrer.",
+      "apres": "La pièce est en version un. L’image est conservée avec la campagne, sans publier son chemin Windows.",
+      "attendu": "Pièce version 1 et image rendue.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/archives/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "archives-reveler",
+      "chapitre": "archives",
+      "intention": "Révéler une version précise",
+      "avant": "Choisissez Soren comme destinataire, puis révélez la version enregistrée.",
+      "geste": "Cocher Soren et Révéler la version enregistrée v1.",
+      "apres": "Une transmission conserve cette version. Corriger la pièce privée ne modifie pas la copie reçue.",
+      "attendu": "Transmission v1 à Soren seulement.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/archives/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "archives-corriger",
+      "chapitre": "archives",
+      "intention": "Créer une nouvelle version privée",
+      "avant": "Une découverte corrige le document. La correction reste privée tant qu’elle n’est pas révélée.",
+      "geste": "Modifier le texte de la pièce et enregistrer la version 2.",
+      "apres": "La pièce est en version deux. La transmission précédente reste une copie de la version un.",
+      "attendu": "Pièce v2, publication v1 conservée.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/archives/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "archives-transmettre",
+      "chapitre": "archives",
+      "intention": "Transmettre la correction",
+      "avant": "Révélez explicitement la version corrigée à Soren.",
+      "geste": "Sélectionner Soren et révéler la version 2.",
+      "apres": "Les deux transmissions sont distinctes. Le retrait d’une version n’efface pas la nouvelle.",
+      "attendu": "Publications v1 et v2, destinataire Soren.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/archives/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "archives-retirer",
+      "chapitre": "archives",
+      "intention": "Retirer une ancienne transmission",
+      "avant": "Retirez l’ancienne version depuis les transmissions du dossier.",
+      "geste": "Ouvrir Transmissions du dossier et retirer v1 à Soren.",
+      "apres": "L’accès à la version un est retiré. La version deux reste transmise. Une copie déjà conservée ailleurs subsiste.",
+      "attendu": "v1 inactive pour Soren, v2 active.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/archives/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "eveil-dossier",
+      "chapitre": "eveil",
+      "intention": "Attester une illumination historique",
+      "avant": "L’illumination est un événement passé. Elle se distingue du solde actuel de Progression.",
+      "geste": "Ouvrir Éveil et enregistrer le dossier de Soren avec son illumination.",
+      "apres": "La Loi atteste un point gagné pour illumination. Ce point peut déjà avoir été dépensé.",
+      "attendu": "Illumination de Soren enregistrée en privé.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/eveil/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "eveil-jalon",
+      "chapitre": "eveil",
+      "intention": "Enregistrer et transmettre un jalon",
+      "avant": "Consignez un jalon, puis choisissez de le transmettre au Héros.",
+      "geste": "Enregistrer Le ciel derrière la vanne puis Transmettre.",
+      "apres": "La transmission conserve une copie fig?e pour ce H?ros. Les notes du dossier et du jalon restent priv?es.",
+      "attendu": "Jalon privé et publication ciblée à Soren.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/eveil/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "eveil-talents",
+      "chapitre": "eveil",
+      "intention": "Consulter les Talents exceptionnels",
+      "avant": "L’onglet Talents 6–7 rappelle les effets exceptionnels et leur référence.",
+      "geste": "Ouvrir Talents 6–7 et rechercher Artisanat.",
+      "apres": "Artisanat ouvre les Merveilles ; Ingénierie ouvre les Prodiges. La Loi arbitre leurs effets en jeu.",
+      "attendu": "Référence Artisanat visible.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/eveil/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "eveil-projet",
+      "chapitre": "eveil",
+      "intention": "Préparer un Prodige",
+      "avant": "Dans cet exemple préparé, Soren a Ingénierie six et quatre Progression. Préparons un Prodige.",
+      "geste": "Créer Le palan silencieux, Lévitation, et enregistrer en privé.",
+      "apres": "Le projet est un brouillon. Il ne coûte rien tant que la dépense n’est pas confirmée.",
+      "attendu": "Projet prodige privé, Progression 4.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/eveil/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "eveil-relire",
+      "chapitre": "eveil",
+      "intention": "Vérifier le coût sur la fiche",
+      "avant": "Relisez la fiche du Héros avant toute dépense.",
+      "geste": "Cliquer Relire la fiche du Héros.",
+      "apres": "L’aperçu montre quatre vers deux Progression. Vérifiez aussi le Talent et l’illumination.",
+      "attendu": "Ingénierie 6 et Progression 4 vers 2.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/eveil/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 4000
+    },
+    {
+      "id": "eveil-payer",
+      "chapitre": "eveil",
+      "intention": "Financer sans réaliser immédiatement",
+      "avant": "Confirmez la dépense de deux Progression.",
+      "geste": "Cliquer Confirmer la dépense de 2 Progression.",
+      "apres": "La fiche passe à deux. Le projet est financé et attend l’intermède ; aucun objet n’est équipé automatiquement.",
+      "attendu": "Progression native 2, projet réservé, reçu conservé.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/eveil/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 4000
+    },
+    {
+      "id": "eveil-realiser",
+      "chapitre": "eveil",
+      "intention": "Réaliser au prochain intermède",
+      "avant": "Pendant l’intermède prévu, confirmez la réalisation.",
+      "geste": "Cliquer Marquer réalisé à l’intermède.",
+      "apres": "La création est réalisée. Ses effets en jeu restent sous l’arbitrage de la Loi.",
+      "attendu": "Projet réalisé sans nouveau débit.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/eveil/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "eveil-transmettre",
+      "chapitre": "eveil",
+      "intention": "Transmettre la création",
+      "avant": "Transmettez maintenant la création au Héros.",
+      "geste": "Cliquer Transmettre la création au Héros.",
+      "apres": "La transmission conserve cette version. Une nouvelle fonction demanderait deux Progression et un nouvel intermède.",
+      "attendu": "Publication de la création à Soren, Progression 2.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/eveil/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 0
+    },
+    {
+      "id": "persistance",
+      "chapitre": "bilan",
+      "intention": "Retrouver les données après rechargement",
+      "avant": "Rechargeons la fenêtre pour retrouver le travail enregistré.",
+      "geste": "Recharger puis rouvrir les quatre modules et la fiche de contrôle.",
+      "apres": "Le Bureau, la Cabale et les documents sont retrouv?s. Soren conserve deux Progression. Les effets narratifs restent ? la Loi.",
+      "attendu": "Bureau expiré, Source et Faveur, archive v2, création et Progression 2 conservés.",
+      "sources": [
+        "documentation/User Guides/54-Jeu-NOC.md",
+        "outils/noc/eveil/manifeste.json"
+      ],
+      "lectureSupplementaireMs": 4000
+    }
+  ],
+  "presentation": {
+    "mode": "texte",
+    "langue": "fr-FR"
+  },
+  "lecture": {
+    "motsParMinute": 110,
+    "caracteresParSeconde": 12,
+    "minimumMs": 6000,
+    "installationMs": 1200,
+    "margeMs": 1500,
+    "caracteresParLigne": 46,
+    "lignesMaximum": 3
+  },
+  "rythme": {
+    "avantGesteMs": 1800,
+    "stabilisationResultatMs": 1000,
+    "apresResultatMs": 4500
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "historique": "output/campagnes-tests/noc/01-Le-neuvieme-timbre.gmos",
+  "sha256Avant": "02dd311df3c72dea5202e79f6ad4ef90619842bf018163bdbf42d205482044f5",
+  "avant": {
+    "soren": {
+      "artisanat": 2,
+      "ingenierie": 3,
+      "progression": null
+    },
+    "daria": {
+      "rang": 0,
+      "bureau": 3
+    },
+    "version": "2.0.0"
+  },
+  "apres": {
+    "pilote": "2.4.0",
+    "soren": {
+      "artisanat": 6,
+      "ingenierie": 6,
+      "progression": 4
+    },
+    "daria": {
+      "rang": 1,
+      "bureau": 3
+    },
+    "seance": "recette-noc-seance-1"
+  },
+  "identifiantsConserves": true,
+  "mediasConserves": 39,
+  "limite": "Exemple préparé pour la vidéo, pas une création de Héros selon le livre. Import natif et valeurs de santé/ressources contrôlés séparément."
+}

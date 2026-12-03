@@ -1,0 +1,34 @@
+{
+  "campagne": "recette-noc-campagne-neuvieme-timbre",
+  "soren": "recette-noc-pj-thomas",
+  "daria": "recette-noc-pj-marie",
+  "joueur": "p-1",
+  "noms": [
+    {
+      "id": "recette-noc-pj-thomas",
+      "nom": "Soren Vale"
+    },
+    {
+      "id": "recette-noc-pj-marie",
+      "nom": "Daria Orlov"
+    },
+    {
+      "id": "recette-noc-pj-lucas",
+      "nom": "Naël Senn"
+    }
+  ],
+  "modules": [
+    {
+      "id": "noc-administration"
+    },
+    {
+      "id": "noc-sources-factions"
+    },
+    {
+      "id": "noc-archives-cladogrammes"
+    },
+    {
+      "id": "noc-eveil-transcendance"
+    }
+  ]
+}

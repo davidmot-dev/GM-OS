@@ -8,6 +8,24 @@ cellule commune à toute la table.
 
 ---
 
+## La vidéo des quatre modules — 30/11/2026
+
+[Voir la vidéo MP4 — 19 min 08 s](../../output/videos-explicatives/noc/2026-11-29-r1/livraison/NOC-Les-quatre-modules.mp4),
+textes français sans voix : Bureau de l’Administration, Sources et factions, Archives et
+cladogrammes, Éveil et Transcendance. La Loi prépare les documents, confirme les effets sur
+la Cabale, révèle des versions précises et finance puis réalise un Prodige.
+[Chapitres, transcription et campagne de départ](../../output/videos-explicatives/noc/2026-11-29-r1/livraison/LIRE-MOI.md).
+
+Le film utilise une copie de recette et des valeurs préparées annoncées. Les gestes et coûts
+sont vérifiés au poste MJ, avec un contrôle après rechargement. Réception Hub et tablettes
+physiques non filmées ; les transmissions enregistrées restent distinctes de leur réception.
+Le contrôle des images et le décodage intégral sont consignés ; le visionnage humain continu
+du confort de lecture reste distinct. Le dernier contrôle a été repris sur une instance identique.
+
+**Correction du 30/11 :** Sources et factions lit désormais la Menace désignée par le pilote
+NOC, dont la réserve s’appelle « Menace ». Le raccord était bloqué par un nom codé en minuscules.
+Le pilote 2.4.0 reste inchangé ; la correction concerne le code de l’application.
+
 ## Le clip des mécanismes et outils — 06/11/2026
 
 [Voir le clip MP4 (3 min 18)](../../output/clips/noc-mecanismes-et-outils.mp4) : huit chapitres avec légendes françaises, sans voix.
@@ -67,7 +85,8 @@ le geste **Nouveau scénario** du bandeau : ce sont deux opérations explicites.
 
 **Vérifications de livraison :** moteur, hôte natif en mémoire et composants réels contrôlés ;
 captures hors ligne à 1440/1180/768/360 px, sans débordement horizontal. Ces captures ne sont
-pas un essai Electron ou réseau. L’import dans GM-OS, le vrai Hub et l’essai de David restent à faire.
+pas un essai Electron ou réseau. Le film du 30/11 complète ces contrôles par les gestes réels
+et le rechargement du Bureau. Réimport par l’interface, vrai Hub et essai de David restent distincts.
 
 ## Sources et factions de la Cabale — module du jeu, 28/11/2026
 
@@ -135,8 +154,9 @@ Notes de la Loi, journal, intentions et pistes des autres Héros restent privés
 ![Consultation joueur : Sources partagées, pistes de Cabale et de son Héros ; capture hors ligne](captures/jeu-noc-sources-joueur.png)
 
 **Vérifié automatiquement :** règles, service, reprise sur panne et composants réels ; captures
-hors ligne à 1440/1180/768/360 px. **À essayer dans GM-OS :** remplacement du pilote, écriture
-persistée sur une campagne, redémarrage, export/import `.gmos` et vrai Hub sur les tablettes.
+hors ligne à 1440/1180/768/360 px. **Complément du 30/11 :** rattachement, Marqué, Faveur et
+écriture persistée sur la Cabale puis rechargement filmés dans Electron. **À essayer :** remplacement
+du pilote par interface, redémarrage du processus, export/import `.gmos` et vrai Hub/tablettes.
 Les règles complètes des *Lueurs obsidionales* et le catalogue complet de Sources ne sont pas
 inclus dans ce premier lot.
 
@@ -202,8 +222,9 @@ marqué comme pièce fictive de recette ; elle n’est pas un cladogramme offici
 
 **Vérifications de livraison :** moteur, hôte et médias privés, composants, extraction native
 des données d’archive et restauration en mémoire ; seize captures hors ligne à quatre largeurs.
-**À essayer dans GM-OS :** import du pilote, vraie sauvegarde, redémarrage, export/import `.gmos`
-et accès depuis les appareils du vrai Hub. Les captures hors ligne ne valent pas cet essai.
+**Complément du 30/11 :** versions, image, transmissions/retrait et rechargement filmés sur le
+poste MJ avec sauvegarde réelle du module. **À essayer :** import du pilote par interface,
+redémarrage du processus, export/import `.gmos` et accès depuis les appareils du vrai Hub.
 
 ## Le Fiel et la Menace — le bandeau des réserves
 
@@ -481,8 +502,9 @@ Seuils, les Passages et le développement complet restent des règles distinctes
 
 **Vérifié :** moteur, vrai service en mémoire, raccord et reçus sur panne, correspondance avec
 la fiche HTML, extraction native et clonage d’archive, composants et captures hors ligne à
-quatre largeurs. **À essayer par David :** import Electron, vraie persistance/redémarrage,
-export/import `.gmos` et Hub/tablettes. [Notice de réimport et recette](../../output/modules-noc/eveil/LIRE-MOI.md).
+quatre largeurs. **Complément du 30/11 :** paiement natif de Progression, reçu, réalisation et
+rechargement filmés dans Electron. **À essayer par David :** réimport par interface, redémarrage
+du processus, export/import `.gmos` et Hub/tablettes. [Notice de réimport et recette](../../output/modules-noc/eveil/LIRE-MOI.md).
 
 ## Ce qui manque encore
 

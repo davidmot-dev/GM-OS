@@ -15626,6 +15626,31 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   Hub/tablettes et essai de David. Commit M4 demandé ensuite le 29/11 ; données et changements étrangers préservés.
   [État et reprise](2026-11-29-etat-et-reprise-codex-noc-eveil.md).
 
+### 294 · NOC — vidéo explicative des quatre modules — 29–30/11/2026
+
+David : « GM-OS Vidéos explicatives — des modules du jeu NOC ». **Film livré le 30/11 :**
+[MP4 de 19 min 08 s](../../output/videos-explicatives/noc/2026-11-29-r1/livraison/NOC-Les-quatre-modules.mp4),
+[notice et campagne](../../output/videos-explicatives/noc/2026-11-29-r1/livraison/LIRE-MOI.md),
+[état de reprise](2026-11-30-etat-et-reprise-video-noc.md).
+
+Pilote 2.4.0 inchangé, copie de la recette « Le neuvième timbre », trois Héros/douze PNJ/39 médias ;
+import Nexus en mémoire vérifié, santé/équipements/Cabale conservés, valeurs préparées explicites.
+28 séquences et 56 cartes françaises sans voix, six chapitres sur les quatre modules du poste MJ.
+
+David autorise le lancement jetable (« ok vas-y »), puis confirme la fermeture de GM-OS
+(« non cela ne tourne pas »). **Raccord Sources corrigé** : suivre la destination du Fiel du
+pilote au lieu de `menace` codé en dur ; test permanent ajouté. **19 tests ciblés, types/lint/build réussis**.
+Répétition complète de 28 séquences réussie. Prise normale : 27 séquences achevées ; contrôle
+final repris sur une instance identique après une course de rendu. Temps retrouvés dans la
+trace réelle et calages mesurés ; aucune préparation rapide incluse dans le film.
+Accents restaurés à durées identiques ; marge grise seule retirée, interface entière et
+proportions conservées sur 21 649 images contrôlées. **MP4 H.264 1440 × 1000, sans audio,
+SRT et transcription**, 56 cartes et 28 résultats finaux examinés, décodage intégral.
+Visionnage humain continu, vrai Hub/appareils, redémarrage du processus et export/import final
+par interface non exécutés. Aucun essai de David déduit du film. Changements non commités.
+
+
+
 ### 296 · Pendragon — le tableau de bord qui tombait, puis le pilote fini — 02/12/2026
 
 David : « /finir-un-pilote Pendragon, j'ai des erreurs quand je démarre » (capture : « Module failure:
@@ -16061,6 +16086,7 @@ sans refuser**. Puis « oui » (GM-OS tournait : rien écrit) et « c'est fermé
 | 234 | **Pendragon — corpus relu** | § 298 ; 🟢 relu 20/20 le 02/12, quatorze modifiées ; rien à essayer | — | — |
 | 233 | **Pendragon — combat et santé, pilote 2.1.0** | § 297 ; 🟢 essayé par David le 02/12 : blessures (majeure, mortelle, Inconscience, Affaibli), tour de combat (table 7.1), Premiers soins, aggravation, la semaine | — | Reste : croix d'expérience, test de Gloire, actions de combat, captures |
 | 232 | **Pendragon — tableau de bord et pilote 2.0.0** | § 296 ; 🟢 essayé par David le 02/12 : modèles sans sections réparés à l'entrée du magasin ; `jet.pendragon`, fiche sur 452 clés, moteur de fiches 32 | — | — |
+| 230 | **NOC — vidéo des quatre modules** | § 294 ; livrée le 30/11, 19 min 08 s, 28 séquences/56 cartes, six chapitres ; raccord Menace corrigé, 19 tests/types/lint/build réussis | Regarder le MP4 et reprendre la notice pour les gestes | Visionnage humain continu et vrai Hub distincts, non exécutés |
 | 229 | **NOC-M4 — Éveil et Transcendance** | § 293 ; 🟠 livré le 29/11, pilote 2.4.0 ; 709 essais, types/lint/build, seize captures ; dessin et débit natif choisis ; M3 commité `125421ef` ; commit M4 demandé le 29/11 | Réimporter avec Remplacer, reprendre la Progression depuis la fiche et éprouver créations/reprise/Hub | Essai David, vraie persistance, import Electron et Hub à faire |
 | 228 | **NOC-M3 — Archives et cladogrammes** | § 292 ; 🟠 livré le 28/11, pilote 2.3.0 ; document large choisi, 450 essais, types/lint/build, seize captures hors ligne ; M1/M2 commités `837710a5` | Réimporter avec Remplacer ; tester versions, images et retraits ciblés sur le vrai Hub | Essai David, import Electron et vraie sauvegarde à faire |
 | 227 | **NOC-M2 — Sources et factions de la Cabale** | § 291 ; 🟠 livré le 28/11, pilote 2.2.0 ; 462 essais distincts, types/lint/build, douze captures hors ligne ; M1 conservé | Réimporter avec Remplacer ; éprouver gains, Exclusion, Faveurs, reprise et accès joueurs | Essai David, import Electron, persistance réelle et vrai Hub à faire |
