@@ -1,0 +1,18 @@
+{
+  "zip": "Star-Trek-Les-Voix-de-Nacre-Campagne-de-test.zip",
+  "sha256": "6e289bbb44ad92b9112ff8ce56d66288bcd8667f76df0ab344c19028b15ab05a",
+  "octets": 2736136,
+  "campagnes": 1,
+  "fichiers": 91,
+  "empreintesVerifiees": 90,
+  "archive": {
+    "fichier": "01-Star-Trek-Les-Voix-de-Nacre.gmos",
+    "sha256": "1d7f519954d661b062f17a0d100d71df9f73c0c29e9554e1dfeb199af5bca21d"
+  },
+  "testsAutomatiques": 145,
+  "reussis": 145,
+  "echecs": 0,
+  "recetteHumaine": "NON TESTÉ",
+  "electron": "NON EXÉCUTÉ",
+  "hub": "NON EXÉCUTÉ"
+}

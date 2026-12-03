@@ -1,0 +1,19 @@
+{
+  "zip": "Blade-Runner-Les-Cendres-d-Aurora-Campagne-de-test.zip",
+  "sha256": "a068a7279bdd0e3d0bdde34ed22994397d885dc7754c6db45a3c3327e8c54f47",
+  "octets": 8112334,
+  "campagnes": 1,
+  "fichiers": 91,
+  "empreintesVerifiees": 90,
+  "archive": {
+    "fichier": "01-Blade-Runner-Les-Cendres-d-Aurora.gmos",
+    "sha256": "18cd4fb5b08851ef7e2a0e76f920da582c6ca72621e37aceb3feae3b273905f3"
+  },
+  "testsAutomatiques": 133,
+  "reussis": 133,
+  "echecs": 0,
+  "recetteHumaine": "NON TESTÉ",
+  "electron": "NON EXÉCUTÉ",
+  "hub": "NON EXÉCUTÉ",
+  "tables": "Installation et tirages NON EXÉCUTÉS"
+}

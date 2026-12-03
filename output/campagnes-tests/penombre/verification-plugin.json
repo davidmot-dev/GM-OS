@@ -1,0 +1,5 @@
+{
+  "archiveSha256": "71a1014e5b253b0c8f51ac6bf52c195e4a9f1b4b5eb2ace11f257640b12e4b37",
+  "outil": "gmos_bundle.py verify — contrôle structurel partiel",
+  "sortie": "{\r\n  \"valid\": true,\r\n  \"errors\": [],\r\n  \"limits\": [\r\n    \"Structure Nexus v1 partielle ; règles, satellites, médias décodés, import GM-OS, tablettes et matériel non vérifiés par cet outil.\"\r\n  ],\r\n  \"sha256\": \"71a1014e5b253b0c8f51ac6bf52c195e4a9f1b4b5eb2ace11f257640b12e4b37\",\r\n  \"campaignId\": \"recette-penombre-bellombre-20261122-campagne-complete\",\r\n  \"players\": 3,\r\n  \"characters\": 6,\r\n  \"assets\": 43\r\n}\r\n"
+}

@@ -1,0 +1,454 @@
+[
+  {
+    "id": "PEN-01",
+    "mecanique": "Import et références",
+    "source": [
+      "docs/systems/penombre/rules/composition-de-la-fiche-de-personnage.md — livre p. 22-23 ; contrat logiciel : src/modules/system/archive/NexusService.ts (le livre ne définit pas le comportement de GM-OS)"
+    ],
+    "support": "natif",
+    "casIds": [
+      "IMP-01",
+      "IMP-02"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-02",
+    "mecanique": "Fiche et synchronisation",
+    "source": [
+      "docs/systems/penombre/rules/composition-de-la-fiche-de-personnage.md — livre p. 22-25 ; contrat logiciel : src/modules/fiches/correspondanceDeFiche.ts, docs/systems/penombre/fiche/correspondance.json (le livre ne définit pas le comportement de GM-OS)",
+      "docs/systems/penombre/rules/composition-de-la-fiche-de-personnage.md — livre p. 22-23 ; contrat logiciel : src/modules/fiches/correspondanceDeFiche.ts, docs/systems/penombre/fiche/correspondance.json (le livre ne définit pas le comportement de GM-OS)",
+      "docs/systems/penombre/rules/resolution-des-jets.md — livre p. 28,54 ; contrat logiciel : src/modules/fiches/correspondanceDeFiche.ts, docs/systems/penombre/fiche/correspondance.json (le livre ne définit pas le comportement de GM-OS)",
+      "docs/systems/penombre/rules/composition-de-la-fiche-de-personnage.md — livre p. 22-23 ; contrat logiciel : documentation/User Guides/54-Jeu-Penombre.md (le livre ne définit pas le comportement de GM-OS)"
+    ],
+    "support": "natif",
+    "casIds": [
+      "FIC-01",
+      "FIC-02",
+      "FIC-03",
+      "FIC-04",
+      "HUB-01"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-03",
+    "mecanique": "Composition et succès",
+    "source": [
+      "docs/systems/penombre/rules/resolution-des-jets.md — livre p. 28-32",
+      "docs/systems/penombre/rules/resolution-des-jets.md — livre p. 31-32",
+      "docs/systems/penombre/rules/resolution-des-jets.md — livre p. 24,31",
+      "docs/systems/penombre/rules/resolution-des-jets.md — livre p. 31"
+    ],
+    "support": "natif",
+    "casIds": [
+      "JET-01",
+      "JET-02",
+      "JET-03",
+      "JET-04",
+      "JET-07"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-04",
+    "mecanique": "Difficultés et contexte",
+    "source": [
+      "docs/systems/penombre/rules/resolution-des-jets.md — livre p. 30",
+      "docs/systems/penombre/rules/resolution-des-jets.md — livre p. 28,30"
+    ],
+    "support": "natif",
+    "casIds": [
+      "JET-05",
+      "JET-06"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-05",
+    "mecanique": "Modifications et riposte",
+    "source": [
+      "docs/systems/penombre/rules/jets-opposes-aide-et-cooperation.md — livre p. 34,44"
+    ],
+    "support": "natif",
+    "casIds": [
+      "JET-08"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-06",
+    "mecanique": "Conscience à trois états",
+    "source": [
+      "docs/systems/penombre/rules/jauges-et-ressources-individuelles.md — livre p. 24-25",
+      "docs/systems/penombre/rules/jauges-et-ressources-individuelles.md — livre p. 25,47",
+      "docs/systems/penombre/rules/jauges-et-ressources-individuelles.md — livre p. 24",
+      "docs/systems/penombre/rules/jauges-et-ressources-individuelles.md — livre p. 24,34",
+      "docs/systems/penombre/rules/resolution-des-jets.md — livre p. 24-25"
+    ],
+    "support": "natif",
+    "casIds": [
+      "CON-01",
+      "CON-02",
+      "CON-03",
+      "CON-04",
+      "CON-05",
+      "CON-06",
+      "CON-07"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-07",
+    "mecanique": "Relance et conséquences acquises",
+    "source": [
+      "docs/systems/penombre/rules/resolution-des-jets.md — livre p. 31",
+      "docs/systems/penombre/rules/degres-de-reussite-et-critiques.md — livre p. 34"
+    ],
+    "support": "natif",
+    "casIds": [
+      "ISS-01",
+      "ISS-02"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-08",
+    "mecanique": "Fausse note et envolée",
+    "source": [
+      "docs/systems/penombre/rules/degres-de-reussite-et-critiques.md — livre p. 33-34",
+      "docs/systems/penombre/rules/degres-de-reussite-et-critiques.md — livre p. 34"
+    ],
+    "support": "natif",
+    "casIds": [
+      "ISS-03",
+      "ISS-07"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-09",
+    "mecanique": "Trois issues",
+    "source": [
+      "docs/systems/penombre/rules/degres-de-reussite-et-critiques.md — livre p. 32",
+      "docs/systems/penombre/rules/degres-de-reussite-et-critiques.md — livre p. 33"
+    ],
+    "support": "natif",
+    "casIds": [
+      "ISS-04",
+      "ISS-05",
+      "ISS-06"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-10",
+    "mecanique": "Dé merveilleux",
+    "source": [
+      "docs/systems/penombre/rules/resolution-des-jets.md — livre p. 31",
+      "docs/systems/penombre/rules/degres-de-reussite-et-critiques.md — livre p. 31,36"
+    ],
+    "support": "natif",
+    "casIds": [
+      "PAR-01",
+      "PAR-02"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-11",
+    "mecanique": "Partition et timbre",
+    "source": [
+      "docs/systems/penombre/rules/la-regulation-du-timbre-et-de-la-partition-harmonique.md — livre p. 36-37"
+    ],
+    "support": "natif",
+    "casIds": [
+      "PAR-03",
+      "PAR-04",
+      "PAR-05",
+      "PAR-06",
+      "PAR-07"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-12",
+    "mecanique": "Incidents et peste",
+    "source": [
+      "docs/systems/penombre/rules/etats-et-conditions.md — livre p. 35,47,103"
+    ],
+    "support": "natif",
+    "casIds": [
+      "PAR-08"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-13",
+    "mecanique": "Difficulté magique",
+    "source": [
+      "docs/systems/penombre/rules/le-systeme-d-incantation-des-douze-magies.md — livre p. 29-30,35",
+      "docs/systems/penombre/rules/le-systeme-d-incantation-des-douze-magies.md — livre p. 30"
+    ],
+    "support": "natif",
+    "casIds": [
+      "MAG-01",
+      "MAG-02",
+      "MAG-03"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-14",
+    "mecanique": "Prérequis et durée",
+    "source": [
+      "docs/systems/penombre/rules/le-systeme-d-incantation-des-douze-magies.md — livre p. 29-30"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "MAG-04"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-15",
+    "mecanique": "Pouvoirs de naissance",
+    "source": [
+      "docs/systems/penombre/rules/composition-de-la-fiche-de-personnage.md — livre p. 38,67",
+      "docs/systems/penombre/rules/composition-de-la-fiche-de-personnage.md — livre p. 38,64",
+      "docs/systems/penombre/rules/composition-de-la-fiche-de-personnage.md — livre p. 38,66"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "POU-01",
+      "POU-02",
+      "POU-03"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-16",
+    "mecanique": "Réserve collégiale",
+    "source": [
+      "docs/systems/penombre/rules/monnaie-de-table.md — livre p. 24,31",
+      "docs/systems/penombre/rules/monnaie-de-table.md — livre p. 24",
+      "docs/systems/penombre/rules/monnaie-de-table.md — livre p. 24,103",
+      "docs/systems/penombre/rules/monnaie-de-table.md — livre p. 24,102"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "COL-01",
+      "COL-02",
+      "COL-03",
+      "COL-04"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-17",
+    "mecanique": "Actions collégiales",
+    "source": [
+      "docs/systems/penombre/rules/jets-opposes-aide-et-cooperation.md — livre p. 29,31",
+      "docs/systems/penombre/rules/jets-opposes-aide-et-cooperation.md — livre p. 33"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "COL-05",
+      "COL-06"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-18",
+    "mecanique": "Affrontement et ordre",
+    "source": [
+      "docs/systems/penombre/rules/initiative-et-deroulement-du-tour.md — livre p. 26,40-42"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "COM-01"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-19",
+    "mecanique": "Adversité et résilience",
+    "source": [
+      "docs/systems/penombre/rules/degats-et-types-de-degats.md — livre p. 41,44"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "COM-02"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-20",
+    "mecanique": "Défense et riposte",
+    "source": [
+      "docs/systems/penombre/rules/degats-et-types-de-degats.md — livre p. 44",
+      "docs/systems/penombre/rules/initiative-et-deroulement-du-tour.md — livre p. 44-45"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "COM-03",
+      "COM-04"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-21",
+    "mecanique": "Adversaire dissonant",
+    "source": [
+      "docs/systems/penombre/rules/bestiaire-et-adversaires.md — livre p. 43"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "COM-05"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-22",
+    "mecanique": "Opéra harmonique",
+    "source": [
+      "docs/systems/penombre/rules/l-opera-harmonique.md — livre p. 29,45"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "COM-06"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-23",
+    "mecanique": "Poursuite et distances",
+    "source": [
+      "docs/systems/penombre/rules/poursuites.md — livre p. 26-34"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "COM-07"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-24",
+    "mecanique": "Repos et complications",
+    "source": [
+      "docs/systems/penombre/rules/sante-et-blessures.md — livre p. 46",
+      "docs/systems/penombre/rules/sante-et-blessures.md — livre p. 46-47"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "REP-01",
+      "REP-02"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-25",
+    "mecanique": "Soutien et soin",
+    "source": [
+      "docs/systems/penombre/rules/sante-et-blessures.md — livre p. 34,46-47"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "REP-03"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-26",
+    "mecanique": "Épuisement et choix",
+    "source": [
+      "docs/systems/penombre/rules/sante-et-blessures.md — livre p. 47"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "REP-04"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-27",
+    "mecanique": "Évolution",
+    "source": [
+      "docs/systems/penombre/rules/jauges-et-ressources-individuelles.md — livre p. 102-103"
+    ],
+    "support": "natif et/ou manuel, voir les cas",
+    "casIds": [
+      "EVO-01"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-28",
+    "mecanique": "Secrets et droits",
+    "source": [
+      "docs/systems/penombre/rules/ton-registre-et-ambiance.md — livre p. 318-320 ; contrat logiciel : src/modules/remote/logic/caviardageDesJoueurs.ts (le livre ne définit pas le comportement de GM-OS)",
+      "docs/systems/penombre/rules/ton-registre-et-ambiance.md — livre p. 320 ; contrat logiciel : src/modules/remote/logic/caviardageDesJoueurs.ts (le livre ne définit pas le comportement de GM-OS)"
+    ],
+    "support": "natif",
+    "casIds": [
+      "GM-01",
+      "GM-02",
+      "HUB-02"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-29",
+    "mecanique": "Persistance et restauration",
+    "source": [
+      "docs/systems/penombre/rules/composition-de-la-fiche-de-personnage.md — livre p. 22-25 ; contrat logiciel : src/store/SessionService.ts, src/modules/table/useRessourcesDeTableStore.ts (le livre ne définit pas le comportement de GM-OS)"
+    ],
+    "support": "natif",
+    "casIds": [
+      "PER-01"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  },
+  {
+    "id": "PEN-30",
+    "mecanique": "Médias embarqués",
+    "source": [
+      "docs/systems/penombre/rules/ton-registre-et-ambiance.md — livre p. 324-325 ; contrat logiciel : src/modules/system/archive/NexusService.ts (le livre ne définit pas le comportement de GM-OS)"
+    ],
+    "support": "natif",
+    "casIds": [
+      "MED-01"
+    ],
+    "archive": "01-Penombre-Le-Dernier-Accord-de-Bellombre.gmos",
+    "limite": "Les résultats humains restent NON TESTÉ ; gestes du Psycholune, compte des actions, dissonance et recompte collectif restent manuels."
+  }
+]

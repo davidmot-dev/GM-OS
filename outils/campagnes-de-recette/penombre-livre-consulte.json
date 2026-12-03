@@ -1,0 +1,42 @@
+{
+  "fichier": "penombre___livre_01___light_imp_sans_signets.pdf",
+  "sha256": "dbfc44ab615617f8e8cbb1ed9224672e3057bf7cee40b34d518c087157d57c86",
+  "pagesTextuelles": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    102,
+    103
+  ],
+  "pagesReluesEnImage": [
+    53,
+    64,
+    66,
+    67
+  ],
+  "decalage": 0,
+  "preuve": "Consultation ciblée exécutée le 22/11/2026 depuis le livre enregistré dans livres.json. Empreinte calculée sur la copie temporaire intégrale, supprimée après préparation. Ce relevé conserve la provenance ; il ne réalise pas une nouvelle lecture lors de la génération."
+}

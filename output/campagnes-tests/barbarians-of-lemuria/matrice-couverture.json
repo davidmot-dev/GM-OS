@@ -1,0 +1,148 @@
+[
+  {
+    "id": "BOL-1",
+    "mecanique": "Action, carrière, difficulté et bonus/malus",
+    "source": "Livre français Mythic, pages imprimées 8, 10, 56–59 (PDF = imprimée + 2) ; docs/systems/barbarian/rules/resolution-des-jets.md",
+    "support": "natif",
+    "casIds": [
+      "JET-01",
+      "JET-02",
+      "JET-03",
+      "JET-04",
+      "JET-05",
+      "JET-06",
+      "JET-07",
+      "JET-08"
+    ],
+    "archive": "01-BOL-Les-Tambours-du-Soleil-Creux.gmos",
+    "limite": "Recette humaine NON TESTÉE. Coûts et effets hors panneau manuels ; aucun verrou magique ni module indépendant dédié annoncé."
+  },
+  {
+    "id": "BOL-2",
+    "mecanique": "Héroïsme, doubles et choix après jet",
+    "source": "Livre français Mythic, pages imprimées 56–60 (PDF = imprimée + 2) ; docs/systems/barbarian/rules/degres-de-reussite-et-critiques.md",
+    "support": "natif ; effets narratifs manuels",
+    "casIds": [
+      "HER-01",
+      "HER-02",
+      "HER-03",
+      "HER-04",
+      "HER-05",
+      "HER-06",
+      "HER-07",
+      "HER-08"
+    ],
+    "archive": "01-BOL-Les-Tambours-du-Soleil-Creux.gmos",
+    "limite": "Recette humaine NON TESTÉE. Coûts et effets hors panneau manuels ; aucun verrou magique ni module indépendant dédié annoncé."
+  },
+  {
+    "id": "BOL-3",
+    "mecanique": "Réaction et attaque",
+    "source": "Livre français Mythic, pages imprimées 60–64 (PDF = imprimée + 2) ; docs/systems/barbarian/rules/initiative-et-deroulement-du-tour.md",
+    "support": "natif ; placement Combat-OS à ajuster",
+    "casIds": [
+      "COM-01",
+      "COM-02",
+      "COM-03",
+      "COM-04",
+      "COM-05"
+    ],
+    "archive": "01-BOL-Les-Tambours-du-Soleil-Creux.gmos",
+    "limite": "Recette humaine NON TESTÉE. Coûts et effets hors panneau manuels ; aucun verrou magique ni module indépendant dédié annoncé."
+  },
+  {
+    "id": "BOL-4",
+    "mecanique": "Dégâts, armure, catégories de PNJ",
+    "source": "Livre français Mythic, pages imprimées 49–53, 62–63 (PDF = imprimée + 2) ; docs/systems/barbarian/rules/degats-et-types-de-degats.md ; Livre français Mythic, pages imprimées 108–109, 124, 132–135 (PDF = imprimée + 2) ; docs/systems/barbarian/rules/bestiaire-et-adversaires.md",
+    "support": "manuel",
+    "casIds": [
+      "DEG-01",
+      "DEG-02",
+      "DEG-03",
+      "DEG-04",
+      "BES-01",
+      "DEG-05"
+    ],
+    "archive": "01-BOL-Les-Tambours-du-Soleil-Creux.gmos",
+    "limite": "Recette humaine NON TESTÉE. Coûts et effets hors panneau manuels ; aucun verrou magique ni module indépendant dédié annoncé."
+  },
+  {
+    "id": "BOL-5",
+    "mecanique": "Vitalité, Héroïsme hors jet, repos et secours",
+    "source": "Livre français Mythic, pages imprimées 65–66 (PDF = imprimée + 2) ; docs/systems/barbarian/rules/sante-et-blessures.md",
+    "support": "manuel ; valeurs éditables",
+    "casIds": [
+      "SAN-01",
+      "SAN-02",
+      "SAN-03",
+      "SAN-04",
+      "SAN-05",
+      "SAN-06",
+      "SAN-07",
+      "SAN-08"
+    ],
+    "archive": "01-BOL-Les-Tambours-du-Soleil-Creux.gmos",
+    "limite": "Recette humaine NON TESTÉE. Coûts et effets hors panneau manuels ; aucun verrou magique ni module indépendant dédié annoncé."
+  },
+  {
+    "id": "BOL-6",
+    "mecanique": "Cercles, conditions, coût et récupération",
+    "source": "Livre français Mythic, pages imprimées 148–154 (PDF = imprimée + 2) ; docs/systems/barbarian/rules/conditions-d-incantation-de-la-sorcellerie.md",
+    "support": "manuel ; jet Esprit+Sorcier natif",
+    "casIds": [
+      "SOR-01",
+      "SOR-02",
+      "SOR-03",
+      "SOR-04",
+      "SOR-05",
+      "SOR-06"
+    ],
+    "archive": "01-BOL-Les-Tambours-du-Soleil-Creux.gmos",
+    "limite": "Recette humaine NON TESTÉE. Coûts et effets hors panneau manuels ; aucun verrou magique ni module indépendant dédié annoncé."
+  },
+  {
+    "id": "BOL-7",
+    "mecanique": "Foi et alchimie",
+    "source": "Livre français Mythic, pages imprimées 139, 146 (PDF = imprimée + 2) ; docs/systems/barbarian/rules/jauges-et-ressources-individuelles.md",
+    "support": "manuel ; dés réglables natifs",
+    "casIds": [
+      "ART-01",
+      "ART-02",
+      "ART-03",
+      "ART-04",
+      "ART-05"
+    ],
+    "archive": "01-BOL-Les-Tambours-du-Soleil-Creux.gmos",
+    "limite": "Recette humaine NON TESTÉE. Coûts et effets hors panneau manuels ; aucun verrou magique ni module indépendant dédié annoncé."
+  },
+  {
+    "id": "BOL-8",
+    "mecanique": "Progression, richesse, portées et poursuites",
+    "source": "Livre français Mythic, pages imprimées 24, 161–165 (PDF = imprimée + 2) ; docs/systems/barbarian/rules/composition-de-la-fiche-de-personnage.md ; Livre français Mythic, pages imprimées 57, 61, 74–75 (PDF = imprimée + 2) ; docs/systems/barbarian/rules/distances-et-portees.md",
+    "support": "manuel ; sélection et modificateurs natifs",
+    "casIds": [
+      "PRO-01",
+      "PRO-02",
+      "PRO-03",
+      "PRO-04",
+      "PRO-05"
+    ],
+    "archive": "01-BOL-Les-Tambours-du-Soleil-Creux.gmos",
+    "limite": "Recette humaine NON TESTÉE. Coûts et effets hors panneau manuels ; aucun verrou magique ni module indépendant dédié annoncé."
+  },
+  {
+    "id": "BOL-9",
+    "mecanique": "Portabilité, HTML et droits",
+    "source": "Contrat Nexus courant et fonctions natives ; documentation/User Guides/54-Jeu-Barbarians-of-Lemuria.md ; correspondance HTML systems/barbarian/fiche/correspondance.json",
+    "support": "natif à éprouver en interface",
+    "casIds": [
+      "GM-01",
+      "GM-02",
+      "GM-03",
+      "GM-04",
+      "GM-05"
+    ],
+    "archive": "01-BOL-Les-Tambours-du-Soleil-Creux.gmos",
+    "limite": "Recette humaine NON TESTÉE. Coûts et effets hors panneau manuels ; aucun verrou magique ni module indépendant dédié annoncé."
+  }
+]

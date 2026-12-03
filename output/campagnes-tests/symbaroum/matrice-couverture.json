@@ -1,0 +1,567 @@
+[
+  {
+    "id": "SYM-1",
+    "mecanique": "test-simple",
+    "source": "Symbaroum — Livre de Base, p.174–176 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "JET-01"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-2",
+    "mecanique": "opposition",
+    "source": "Symbaroum — Livre de Base, p.174–176 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "JET-02"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-3",
+    "mecanique": "avantage",
+    "source": "Symbaroum — Livre de Base, p.166 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "JET-03"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-4",
+    "mecanique": "tirage",
+    "source": "Symbaroum — Livre de Base, p.165 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "JET-04"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-5",
+    "mecanique": "sans-critique-de-base",
+    "source": "Symbaroum — Livre de Base, p.184 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "JET-05"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-6",
+    "mecanique": "talents-manuels",
+    "source": "Symbaroum — Livre de Base, p.103–157 ; corpus symbaroum relu",
+    "support": "manuel",
+    "casIds": [
+      "JET-06"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-7",
+    "mecanique": "initiative",
+    "source": "Symbaroum — Livre de Base, p.161 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COM-01"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-8",
+    "mecanique": "attaque",
+    "source": "Symbaroum — Livre de Base, p.162,177–178 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COM-02"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-9",
+    "mecanique": "degats",
+    "source": "Symbaroum — Livre de Base, p.164,167 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COM-03"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-10",
+    "mecanique": "armure",
+    "source": "Symbaroum — Livre de Base, p.164,167 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COM-04"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-11",
+    "mecanique": "asymetrie",
+    "source": "Symbaroum — Livre de Base, p.177–178 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COM-05"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-12",
+    "mecanique": "defense",
+    "source": "Symbaroum — Livre de Base, p.164,177–178 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COM-06"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-13",
+    "mecanique": "encaisser",
+    "source": "Symbaroum — Livre de Base, p.164–167 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COM-07"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-14",
+    "mecanique": "poison-acide",
+    "source": "Symbaroum — Livre de Base, p.182 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COM-08"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-15",
+    "mecanique": "degats-alternatifs",
+    "source": "Symbaroum — Livre de Base, p.205 ; corpus symbaroum relu",
+    "support": "manuel",
+    "casIds": [
+      "COM-09"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-16",
+    "mecanique": "suivi-pnj",
+    "source": "Symbaroum — Livre de Base, p.167,178 ; corpus symbaroum relu",
+    "support": "manuel",
+    "casIds": [
+      "COM-10"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-17",
+    "mecanique": "cloture",
+    "source": "Symbaroum — Livre de Base, p.161–167 ; manuel GM-OS ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COM-11"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-18",
+    "mecanique": "derivees",
+    "source": "Symbaroum — Livre de Base, p.103,164,179 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "SAN-01"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-19",
+    "mecanique": "raccord-sante",
+    "source": "Symbaroum — Livre de Base, p.164 ; manuel GM-OS ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "SAN-02"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-20",
+    "mecanique": "agonie",
+    "source": "Symbaroum — Livre de Base, p.164 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "SAN-03"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-21",
+    "mecanique": "tests-mort",
+    "source": "Symbaroum — Livre de Base, p.164 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "SAN-04",
+      "SAN-05"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-22",
+    "mecanique": "soins",
+    "source": "Symbaroum — Livre de Base, p.123–124,165 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "SAN-06"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-23",
+    "mecanique": "repos",
+    "source": "Symbaroum — Livre de Base, p.165 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "SAN-07"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-24",
+    "mecanique": "annulation-erreur",
+    "source": "Symbaroum — Livre de Base, Manuel GM-OS ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "SAN-08"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-25",
+    "mecanique": "total-corruption",
+    "source": "Symbaroum — Livre de Base, p.179–180 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COR-01"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-26",
+    "mecanique": "franchissement",
+    "source": "Symbaroum — Livre de Base, p.179–180 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COR-02"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-27",
+    "mecanique": "fin-scene",
+    "source": "Symbaroum — Livre de Base, p.180 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COR-03"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-28",
+    "mecanique": "reentree",
+    "source": "Symbaroum — Livre de Base, p.179–180 ; manuel GM-OS ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COR-04"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-29",
+    "mecanique": "couts",
+    "source": "Symbaroum — Livre de Base, p.180 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COR-05"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-30",
+    "mecanique": "stigmates",
+    "source": "Symbaroum — Livre de Base, p.179–180 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COR-06"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-31",
+    "mecanique": "ombre",
+    "source": "Symbaroum — Livre de Base, p.180 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COR-07"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-32",
+    "mecanique": "abomination",
+    "source": "Symbaroum — Livre de Base, p.180,184 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "COR-08"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-33",
+    "mecanique": "creation",
+    "source": "Symbaroum — Livre de Base, p.79 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "PRO-01"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-34",
+    "mecanique": "talents-progression",
+    "source": "Symbaroum — Livre de Base, p.166 ; corpus symbaroum relu ; Symbaroum — Livre de Base, p.166,180 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "PRO-02",
+      "PRO-04"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-35",
+    "mecanique": "refus-progression",
+    "source": "Symbaroum — Livre de Base, p.166 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "PRO-03"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-36",
+    "mecanique": "experience",
+    "source": "Symbaroum — Livre de Base, p.166 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "PRO-05"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-37",
+    "mecanique": "monnaies",
+    "source": "Symbaroum — Livre de Base, p.190 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "VOY-01",
+      "VOY-02"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-38",
+    "mecanique": "paiement-refus",
+    "source": "Symbaroum — Livre de Base, p.190 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "VOY-03"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-39",
+    "mecanique": "rythme-voyage",
+    "source": "Symbaroum — Livre de Base, p.190 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "VOY-04"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-40",
+    "mecanique": "jour-voyage",
+    "source": "Symbaroum — Livre de Base, p.179,190 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "VOY-05"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-41",
+    "mecanique": "allure-ereintante",
+    "source": "Symbaroum — Livre de Base, p.190 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "VOY-06"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-42",
+    "mecanique": "options-campagne",
+    "source": "Symbaroum — Livre de Base, p.183 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "OPT-01"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-43",
+    "mecanique": "degats-critiques",
+    "source": "Symbaroum — Livre de Base, p.183 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "OPT-02"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-44",
+    "mecanique": "attaques-parfaites",
+    "source": "Symbaroum — Livre de Base, p.184 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "OPT-03"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-45",
+    "mecanique": "confirmation-critiques",
+    "source": "Symbaroum — Livre de Base, p.184 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "OPT-04"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-46",
+    "mecanique": "relances",
+    "source": "Symbaroum — Livre de Base, p.184 ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "OPT-05",
+      "OPT-06"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-47",
+    "mecanique": "fiche-html",
+    "source": "Symbaroum — Livre de Base, Manuel GM-OS ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "POR-01"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-48",
+    "mecanique": "persistance",
+    "source": "Symbaroum — Livre de Base, Manuel GM-OS ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "POR-02"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-49",
+    "mecanique": "restauration-locale",
+    "source": "Symbaroum — Livre de Base, Manuel GM-OS ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "POR-03"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-50",
+    "mecanique": "droits-secrets",
+    "source": "Symbaroum — Livre de Base, Manuel GM-OS ; corpus symbaroum relu",
+    "support": "natif",
+    "casIds": [
+      "POR-04"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  },
+  {
+    "id": "SYM-51",
+    "mecanique": "modules-limites",
+    "source": "Symbaroum — Livre de Base, p.103–157,180–184 ; corpus symbaroum relu",
+    "support": "manuel",
+    "casIds": [
+      "POR-05"
+    ],
+    "archive": "01-Symbaroum-Les-Cairns-de-Seve.gmos",
+    "limite": "Recette humaine NON TESTÉE ; distinguer fonctions pures, import en mémoire, fenêtre Electron, réseau et matériel. Aucun effet de Talent déduit de son nom."
+  }
+]

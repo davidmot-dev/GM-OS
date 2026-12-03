@@ -1,0 +1,613 @@
+[
+  {
+    "id": "PDR-01",
+    "mecanique": "Test sous la valeur",
+    "source": [
+      "Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "JET-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-02",
+    "mecanique": "Modificateur du seuil",
+    "source": [
+      "Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "JET-02"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-03",
+    "mecanique": "Bonus au-delà de vingt",
+    "source": [
+      "Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "JET-03"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-04",
+    "mecanique": "Valeur négative",
+    "source": [
+      "Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "JET-04"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-05",
+    "mecanique": "Caractéristique sans croix",
+    "source": [
+      "Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "JET-05"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-06",
+    "mecanique": "Opposition fixe",
+    "source": [
+      "Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "OPP-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-07",
+    "mecanique": "Succès partiel et égalité",
+    "source": [
+      "Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "OPP-02"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-08",
+    "mecanique": "Deux critiques opposés",
+    "source": [
+      "Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "OPP-03"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-09",
+    "mecanique": "Case d’expérience",
+    "source": [
+      "Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts ; Livre du joueur p. 63–65, 77 ; docs/systems/pendragon/rules/traits-de-personnalite-en-paires-opposees.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "EXP-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-10",
+    "mecanique": "Second test du trait opposé",
+    "source": [
+      "Livre du joueur p. 63–65, 77 ; docs/systems/pendragon/rules/traits-de-personnalite-en-paires-opposees.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "TRA-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-11",
+    "mecanique": "Trait face à une passion",
+    "source": [
+      "Livre du joueur p. 63–65, 77 ; docs/systems/pendragon/rules/traits-de-personnalite-en-paires-opposees.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "TRA-02"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-12",
+    "mecanique": "Paire et trait célèbre",
+    "source": [
+      "Livre du joueur p. 63–65, 77 ; docs/systems/pendragon/rules/traits-de-personnalite-en-paires-opposees.md"
+    ],
+    "support": "natif et manuel",
+    "casIds": [
+      "TRA-03"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-13",
+    "mecanique": "Inspiration et crise",
+    "source": [
+      "Livre du joueur p. 74–89 ; docs/systems/pendragon/rules/invocation-et-crise-de-passion.md"
+    ],
+    "support": "natif et manuel",
+    "casIds": [
+      "PAS-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-14",
+    "mecanique": "Crise distincte",
+    "source": [
+      "Livre du joueur p. 74–89 ; docs/systems/pendragon/rules/invocation-et-crise-de-passion.md"
+    ],
+    "support": "manuel",
+    "casIds": [
+      "PAS-02"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-15",
+    "mecanique": "Limite quotidienne et Adoration",
+    "source": [
+      "Livre du joueur p. 74–89 ; docs/systems/pendragon/rules/invocation-et-crise-de-passion.md"
+    ],
+    "support": "manuel",
+    "casIds": [
+      "PAS-03"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-16",
+    "mecanique": "Table 7.1",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "COM-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-17",
+    "mecanique": "Égalité et échec mutuel",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "COM-02"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-18",
+    "mecanique": "Dégâts et protections",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "COM-03"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-19",
+    "mecanique": "Chute avant protection",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "COM-04"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-20",
+    "mecanique": "Outrance",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "ACT-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-21",
+    "mecanique": "Défense et annulation",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "ACT-02"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-22",
+    "mecanique": "Esquive à pied",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "ACT-03"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-23",
+    "mecanique": "Désengagement",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md"
+    ],
+    "support": "natif et manuel",
+    "casIds": [
+      "ACT-04"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-24",
+    "mecanique": "Désarmement",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "ACT-05"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-25",
+    "mecanique": "Coups retenus",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md"
+    ],
+    "support": "natif",
+    "casIds": [
+      "ACT-06"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-26",
+    "mecanique": "Charge montée et plafonds",
+    "source": [
+      "Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md ; rules/combat-monte-et-plafond-d-equitation.md"
+    ],
+    "support": "natif et manuel",
+    "casIds": [
+      "ACT-07"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-27",
+    "mecanique": "Blessure majeure",
+    "source": [
+      "Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "SAN-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-28",
+    "mecanique": "Blessure mortelle et mort imminente",
+    "source": [
+      "Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts"
+    ],
+    "support": "natif et manuel",
+    "casIds": [
+      "SAN-02"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-29",
+    "mecanique": "Sous l’Inconscience",
+    "source": [
+      "Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "SAN-03"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-30",
+    "mecanique": "Premiers soins par plaie",
+    "source": [
+      "Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "SAN-04"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-31",
+    "mecanique": "Aggravation et semaine",
+    "source": [
+      "Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts"
+    ],
+    "support": "natif et manuel",
+    "casIds": [
+      "SAN-05"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-32",
+    "mecanique": "Sept cases de blessure occupées",
+    "source": [
+      "Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts"
+    ],
+    "support": "à vérifier",
+    "casIds": [
+      "SAN-06"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-33",
+    "mecanique": "Pertes sans plaie",
+    "source": [
+      "Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts ; rules/environnement-et-dangers.md"
+    ],
+    "support": "manuel",
+    "casIds": [
+      "SAN-07"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-34",
+    "mecanique": "Test de Gloire",
+    "source": [
+      "Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts"
+    ],
+    "support": "natif",
+    "casIds": [
+      "CHR-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-35",
+    "mecanique": "Honneur et disgrâce",
+    "source": [
+      "Livre p. 51, 116–123, 129 ; rules/honneur-public-et-disgrace.md"
+    ],
+    "support": "manuel",
+    "casIds": [
+      "CHR-02"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-36",
+    "mecanique": "Faveurs et absence de réserve commune",
+    "source": [
+      "Livre p. 204–207 ; rules/systeme-de-faveurs.md ; src/modules/modulesDuJeu/catalogue.ts"
+    ],
+    "support": "manuel",
+    "casIds": [
+      "CHR-03"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-37",
+    "mecanique": "Hiver et paires opposées",
+    "source": [
+      "Livre p. 227–232 ; rules/traits-de-personnalite-en-paires-opposees.md"
+    ],
+    "support": "manuel",
+    "casIds": [
+      "CHR-04"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-38",
+    "mecanique": "Import et conservation",
+    "source": [
+      "Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre)"
+    ],
+    "support": "à vérifier",
+    "casIds": [
+      "GM-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-39",
+    "mecanique": "Fiche et persistance",
+    "source": [
+      "Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre)"
+    ],
+    "support": "natif",
+    "casIds": [
+      "GM-02"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-40",
+    "mecanique": "Hub et droits",
+    "source": [
+      "Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre)"
+    ],
+    "support": "à vérifier",
+    "casIds": [
+      "GM-03"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-41",
+    "mecanique": "Médias embarqués",
+    "source": [
+      "Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre)"
+    ],
+    "support": "natif",
+    "casIds": [
+      "GM-04"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-42",
+    "mecanique": "Secrets fictifs",
+    "source": [
+      "Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre)"
+    ],
+    "support": "à vérifier",
+    "casIds": [
+      "GM-05"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-43",
+    "mecanique": "Remise locale",
+    "source": [
+      "Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre)"
+    ],
+    "support": "manuel",
+    "casIds": [
+      "GM-06"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-44",
+    "mecanique": "Portées et limites tactiques",
+    "source": [
+      "Livre p. 147–153 ; rules/distances-et-portees.md ; pilote tactical.ranges"
+    ],
+    "support": "natif et manuel",
+    "casIds": [
+      "POR-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-45",
+    "mecanique": "Dangers sans automatisme inventé",
+    "source": [
+      "rules/environnement-et-dangers.md, sections Chutes, Feu, Froid, Asphyxie (corpus relu le 02/12)"
+    ],
+    "support": "manuel",
+    "casIds": [
+      "ENV-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-46",
+    "mecanique": "Poursuites complètes non préparées",
+    "source": [
+      "rules/poursuites.md, section Non couvert ; src/modules/modulesDuJeu/catalogue.ts"
+    ],
+    "support": "absent",
+    "casIds": [
+      "ABS-01"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  },
+  {
+    "id": "PDR-47",
+    "mecanique": "Inventaire et restitution",
+    "source": [
+      "src/modules/session/store/lootSlice.ts ; objets originaux du scénario ; rules/systeme-de-faveurs.md"
+    ],
+    "support": "à vérifier",
+    "casIds": [
+      "GM-07"
+    ],
+    "archive": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "limite": "Lire chaque cas : gestion manuelle distincte du support natif. Aucun résultat humain prévalidé."
+  }
+]

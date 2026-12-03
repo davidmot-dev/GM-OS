@@ -1,0 +1,192 @@
+[
+  {
+    "fichier": "01-Pendragon-Le-Serment-des-Trois-Gues.gmos",
+    "octets": 537622,
+    "sha256": "824f6d8ce2d4e4ef81e302ca7dad5c2d9e6377f0403ae7f1c9d88d63c9badc8c"
+  },
+  {
+    "fichier": "Pendragon-2.2.0.gmos-driver",
+    "octets": 7988,
+    "sha256": "b4fd2e8a7543f42d6eafb636b5b8ade405ec8dead00ec15707238554c2fe81a5"
+  },
+  {
+    "fichier": "LIRE-MOI.md",
+    "octets": 2701,
+    "sha256": "77e8623b2bac2d564ccd647940e3bc9267996c7c78c80f1c93359e3009c44aeb"
+  },
+  {
+    "fichier": "CAMPAGNE-DU-MENEUR.md",
+    "octets": 35480,
+    "sha256": "2062ebe86260690190cfacd9ef3240dd761ce5c0d192a51cd32c3cf44972a0b3"
+  },
+  {
+    "fichier": "CAHIER-DE-RECETTE.md",
+    "octets": 45771,
+    "sha256": "58a1bdca253dbe43f4250a357697650852cc83eda74a71a56b7398dcf2c5e7fa"
+  },
+  {
+    "fichier": "ETATS-DE-REFERENCE.md",
+    "octets": 45871,
+    "sha256": "11f225c9d71eefdf9a030de91a35996511708bea856765677cff0a1158d06974"
+  },
+  {
+    "fichier": "MATRICE-COUVERTURE.md",
+    "octets": 9052,
+    "sha256": "3d27c033849fb9588c3e39c86410da10afbe0f5717c97c9687639696e3c7eb4e"
+  },
+  {
+    "fichier": "matrice-couverture.json",
+    "octets": 21811,
+    "sha256": "8e90ef218aeb130b2c69a1a72c0c0b084924a28bcae83d78fca57526525687e7"
+  },
+  {
+    "fichier": "cas-de-recette.json",
+    "octets": 61159,
+    "sha256": "c83e29d737976112ffce649c0fad457ac93a052311ae8434eaaf9540b361e0c7"
+  },
+  {
+    "fichier": "resultats.csv",
+    "octets": 19574,
+    "sha256": "e5b76a901d5b064c79d4cc1b55fa6c4d820fcffc2f4201379dbc6988eae7521f"
+  },
+  {
+    "fichier": "provenance.json",
+    "octets": 8179,
+    "sha256": "553730685d2b74b6330a43e7dc5d0944cab8c54e71ad252b60ca88319b074584"
+  },
+  {
+    "fichier": "RAPPORT-DE-VERIFICATION.md",
+    "octets": 3814,
+    "sha256": "ab0fd3d994398480e20c008c8d85c1bbe43d4b91aad5f904e41efece602ac1eb"
+  },
+  {
+    "fichier": "ANOMALIES-CONNUES.md",
+    "octets": 1105,
+    "sha256": "f74e8fe3914d54f9b76fbb53de3e91f604f46850b77df66db3a85916e3ed5f4f"
+  },
+  {
+    "fichier": "verification-archives.json",
+    "octets": 42934,
+    "sha256": "e2027d81dbbbc2efaf80eb823713450b24ec0b950e286aeea7d90730a5be80b1"
+  },
+  {
+    "fichier": "verification-vitest.txt",
+    "octets": 220,
+    "sha256": "b9dd2a457dfad7cd86bc50409b81f53f8c120b2aee83542afd8f7ac431ba9b00"
+  },
+  {
+    "fichier": "verification-structure.json",
+    "octets": 417,
+    "sha256": "1af47ebbbdcf8cd916b98b6bbc4bc8e9ea9a828ce2f63ba33f40ab796a8c5cbe"
+  },
+  {
+    "fichier": "verification-visuels.json",
+    "octets": 248,
+    "sha256": "4690340f31057046aa858b7acde28614435ad7c0e58ae9455a0b643581bc1e43"
+  },
+  {
+    "fichier": "verification-types.json",
+    "octets": 138,
+    "sha256": "da3458acea2fcfc0b86e74d8a472802247275f8a1fe6803043e8b50d9eb2dbe6"
+  },
+  {
+    "fichier": "verification-types.txt",
+    "octets": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "fichier": "planche-medias.jpg",
+    "octets": 220554,
+    "sha256": "885da26f000bf301c6c545787aee12937058313053303aa3e816fd99d7cb296e"
+  },
+  {
+    "fichier": "controle-plan-aulne.jpg",
+    "octets": 87339,
+    "sha256": "42b03a26a891bd9c483af709d0601a4fdd6ced81bd158c1374ff058d886c6e98"
+  },
+  {
+    "fichier": "controle-piece-6.jpg",
+    "octets": 56563,
+    "sha256": "36bee8314ee17276b321a90890be434038f802af3530dd7e4f2d25dd36e98b9b"
+  },
+  {
+    "fichier": "controle-pj-aelis.jpg",
+    "octets": 66803,
+    "sha256": "c337df17722ac115e4ab151f7b3c0d7fea026f4649f4701802ca127e964548ee"
+  },
+  {
+    "fichier": "dependances/correspondance.json",
+    "octets": 41313,
+    "sha256": "bc4c8d03b5669c7dd54ac3c005d5c7d32bbc9a42bdc078f9da492a7763d0ba59"
+  },
+  {
+    "fichier": "dependances/pendragon-fiche-personnage-interactive.html",
+    "octets": 11143905,
+    "sha256": "181ed293ae6fa678e1288c529f854bb342900f7f80dba97931ac1d67eedd3132"
+  },
+  {
+    "fichier": "etat-de-construction.json",
+    "octets": 1118764,
+    "sha256": "c7d0b72cfb52a4de1b562cd21b3a3e657762feee71cbe984b113dcc36caa82b0"
+  },
+  {
+    "fichier": "reproduction/archives-de-recette.mjs",
+    "octets": 5489,
+    "sha256": "93a6fd79a4234574e2dabd2d8330e2c8c5f617df3152bbb038916040a94f18ec"
+  },
+  {
+    "fichier": "reproduction/charger-typescript.mjs",
+    "octets": 600,
+    "sha256": "0ce4d1d77e4017e39147f3eb7948e3934a3cd27ec128563754af8931d72782c2"
+  },
+  {
+    "fichier": "reproduction/cthulhu-hack-joueurs.json",
+    "octets": 353,
+    "sha256": "0032dc5a6bec43dbf515ade46ce461b71858a2a5e2cb81bb27f1380d95d912fa"
+  },
+  {
+    "fichier": "reproduction/pendragon-recette.mjs",
+    "octets": 18332,
+    "sha256": "d4d2a6ff795ecb98c6049a47a28848cc721ba3739454965d571eb7c3d0f14c67"
+  },
+  {
+    "fichier": "reproduction/pendragon-scenario.mjs",
+    "octets": 36933,
+    "sha256": "e99ebf9b124bd5fb03b6fee5ac2403101e26f93873ffcf028e0111d182c86717"
+  },
+  {
+    "fichier": "reproduction/pendragon.mjs",
+    "octets": 31379,
+    "sha256": "3777418f817b04cd81c9ca6ed45e6ec46d6360f0a943e6d79a97d9c602cb8fe5"
+  },
+  {
+    "fichier": "reproduction/pendragon.setup.ts",
+    "octets": 144,
+    "sha256": "005a9505aca9562290544c25218d85c1b1fd26174b06d4a0f6677fc1c9207e3f"
+  },
+  {
+    "fichier": "reproduction/pendragon.test.ts",
+    "octets": 15343,
+    "sha256": "86e890f2e1c0e22a5fccf8c12bea357ca9813b2442911fbf17b398bf846da0a1"
+  },
+  {
+    "fichier": "reproduction/vitest-pendragon.config.mts",
+    "octets": 804,
+    "sha256": "fe0b6858d979d14af4de3776bfda81d374cd1dfc8d058029a3aa65edddd6c630"
+  },
+  {
+    "fichier": "reproduction/pendragon-visuels.mjs",
+    "octets": 3059,
+    "sha256": "a60c996ca6da973c0b2302236308be343f33080b581da0845e8338619f6353c1"
+  },
+  {
+    "fichier": "reproduction/pendragon-types.mjs",
+    "octets": 644,
+    "sha256": "41ebed8fdd5aa3c5505177fb383ef8f51d8255225fa9de51bfb462b393235849"
+  },
+  {
+    "fichier": "reproduction/emballer-pendragon.mjs",
+    "octets": 9027,
+    "sha256": "ab1f85655bfa2c59d68f3965e8360e0aa83b857d5150eeeaee2b83014285e068"
+  }
+]

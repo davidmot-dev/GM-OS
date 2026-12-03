@@ -1,0 +1,182 @@
+{
+  "archiveSha256": "71a1014e5b253b0c8f51ac6bf52c195e4a9f1b4b5eb2ace11f257640b12e4b37",
+  "imagesDecodees": 43,
+  "imagesRendues": 43,
+  "navigateur": "Edge Chromium hors ligne",
+  "audio": "Aucun son préparé",
+  "capturesRelues": false,
+  "captures": [
+    {
+      "fichier": "captures/01-banniere.jpg.jpg",
+      "sha256": "d516b38628f9bb223c8717404b517865350d9021d3869959698cc0a0042f9983"
+    },
+    {
+      "fichier": "captures/02-bonus-1.svg.jpg",
+      "sha256": "832f9a9649d4fcdf4b8f689f94c4bcfc69c9bd2401839b016cd903bab24748f4"
+    },
+    {
+      "fichier": "captures/03-bonus-10.svg.jpg",
+      "sha256": "4d804421d4cfef7e52142643aba437718c2d6f9df3c4f46b947aac2e055b23d1"
+    },
+    {
+      "fichier": "captures/04-bonus-11.svg.jpg",
+      "sha256": "688157a9ea18835b1526453e4a065f19897e6dcb2a3372e7eb660a920a295d7a"
+    },
+    {
+      "fichier": "captures/05-bonus-12.svg.jpg",
+      "sha256": "1ad070996e173154d7351e21daaf482a0ea9e4bb63f6ea8910f4ac5e0e5bdbc9"
+    },
+    {
+      "fichier": "captures/06-bonus-2.svg.jpg",
+      "sha256": "f8c25d387472903fc808b9097c22b1d0bcabbeb54bfbef19f6bc46a7e4e17464"
+    },
+    {
+      "fichier": "captures/07-bonus-3.svg.jpg",
+      "sha256": "43ae2a8106d72367bcd8c80f23717be9acf9bcfd7b630f64819b46a879196152"
+    },
+    {
+      "fichier": "captures/08-bonus-4.svg.jpg",
+      "sha256": "11b73a5551c9de6b1c10cff9375c35fc8f42c73eedf9020f9ee771f9e3f6b5a9"
+    },
+    {
+      "fichier": "captures/09-bonus-5.svg.jpg",
+      "sha256": "7024fd4c9354c8f9b8df6cd664a86fbeb9d9e9a2ad35d6ffbc913db1b01c8a42"
+    },
+    {
+      "fichier": "captures/10-bonus-6.svg.jpg",
+      "sha256": "e28df3304dcfebdd57ce8e6af77c7bdb4c0cb673b2653735ce1904e253dea50c"
+    },
+    {
+      "fichier": "captures/11-bonus-7.svg.jpg",
+      "sha256": "53812ed1c190ecae01ccb1b1b5f54cf1fb36e01d909c70c476616c5d6c6312ed"
+    },
+    {
+      "fichier": "captures/12-bonus-8.svg.jpg",
+      "sha256": "bac19faa0bf5a017249434eb1b68fd8b987bf73a0d2c2bbb9bf080d60976f291"
+    },
+    {
+      "fichier": "captures/13-bonus-9.svg.jpg",
+      "sha256": "ba9c2a2c467000db483425c12b7838fb3a1d497e8adb7f2bfdfcbc05c1ca2b2a"
+    },
+    {
+      "fichier": "captures/14-piece-1.svg.jpg",
+      "sha256": "1d5b69f2ae74bd4dc07b8201473968060b582ae56c4b97a7956921104004eab0"
+    },
+    {
+      "fichier": "captures/15-piece-10.svg.jpg",
+      "sha256": "7d5c5709a323aeb6f277a0f8763e51826037bfcc54ef15063f8c0b10999cd242"
+    },
+    {
+      "fichier": "captures/16-piece-11.svg.jpg",
+      "sha256": "bf4c0e7b3bab377f0de4d2d426c3c56ff58029791af30b16428fc1c12ffee66d"
+    },
+    {
+      "fichier": "captures/17-piece-12.svg.jpg",
+      "sha256": "c018f2eef1f0e898f2ee99cf135adc66c10265622c3ee0548170c714cf42ec3b"
+    },
+    {
+      "fichier": "captures/18-piece-2.svg.jpg",
+      "sha256": "2df667d3f90a33ead765a93eb8d58d8b027bbf9771aaf76966375d3934d1b5a7"
+    },
+    {
+      "fichier": "captures/19-piece-3.svg.jpg",
+      "sha256": "012418ae49beb150d664edf01247b8ac7853882833b317902bb8b95853fbd332"
+    },
+    {
+      "fichier": "captures/20-piece-4.svg.jpg",
+      "sha256": "a80eb36b6659b0edd7979644e04ae02a014c85776eedbacc9e9918c82d377c65"
+    },
+    {
+      "fichier": "captures/21-piece-5.svg.jpg",
+      "sha256": "15a92ed383f91919a6e75eaab6b54be1aad8105859cba7cd5594daf89967f151"
+    },
+    {
+      "fichier": "captures/22-piece-6.svg.jpg",
+      "sha256": "cca0829ea32d53924367a62f109fc88f3d56bf20a04a07f861e2a5ab873b2642"
+    },
+    {
+      "fichier": "captures/23-piece-7.svg.jpg",
+      "sha256": "b71da69807adb1e06d1ca8039cbacbced86dac7a2fe7f89224c0d291a3e7991a"
+    },
+    {
+      "fichier": "captures/24-piece-8.svg.jpg",
+      "sha256": "fcd7b4cd9003d1598a28a1755e3cb6347e10d042696ee5b039971af7401ae0e8"
+    },
+    {
+      "fichier": "captures/25-piece-9.svg.jpg",
+      "sha256": "e42e6d931df9a1fc7742cbc7edf00eaa15036d7492f128690de1dc72d3ad2c2f"
+    },
+    {
+      "fichier": "captures/26-pj-actif.svg.jpg",
+      "sha256": "2df9fdf470f8826394151a98f3bdbdfcdc0cd3475e9258d15d89a56222d85253"
+    },
+    {
+      "fichier": "captures/27-pj-alix.svg.jpg",
+      "sha256": "c882a5b1e8daaba75a3a5250fe6bbb077c2ec7fca1cd2330ffd995261ae8aa02"
+    },
+    {
+      "fichier": "captures/28-pj-brin.svg.jpg",
+      "sha256": "c8a70675598beb4e074fef0258c4262fd51a72a133a42bd20f72b05ca0ed2f57"
+    },
+    {
+      "fichier": "captures/29-pj-dissonante.svg.jpg",
+      "sha256": "b83f2c505e7b60ea510eef6662d586baf87f063ff720a50f836027b1c3237947"
+    },
+    {
+      "fichier": "captures/30-pj-meliane.svg.jpg",
+      "sha256": "e2986aa5f460d323b1aff04cacae904f27e2b71321e182c19a69d54a5fb80b9d"
+    },
+    {
+      "fichier": "captures/31-pj-troublee.svg.jpg",
+      "sha256": "8dda0d71e65f5f10f80a0d8543c7ff00c33e084119fa5d75df47177bfaafe622"
+    },
+    {
+      "fichier": "captures/32-plan-basse.svg.jpg",
+      "sha256": "6c9899e18f7e64a23f5094c691f846d2f05d042bccce0bb068c8f4ee909b0e04"
+    },
+    {
+      "fichier": "captures/33-plan-carillon.svg.jpg",
+      "sha256": "4e601c7b1534f2093b002fd3ee2a1da8e9a936168cd2e991d4b298338dab8cd8"
+    },
+    {
+      "fichier": "captures/34-plan-college.svg.jpg",
+      "sha256": "31e6262ade9ff44af915c1eceff8b9c5ca815d55dc756dcbab5bb3ec1aed6aa8"
+    },
+    {
+      "fichier": "captures/35-plan-halle.svg.jpg",
+      "sha256": "19dbbeb0c27608f65c97d6733b9239ed1879201d4ea70269672336bd84cc56fb"
+    },
+    {
+      "fichier": "captures/36-plan-jardin.svg.jpg",
+      "sha256": "b22bfda400370bbf24029c91ccfbe8e88db19f132466270bd25222237dda686d"
+    },
+    {
+      "fichier": "captures/37-plan-passage.svg.jpg",
+      "sha256": "a532ff3209048edfd82b86d3c2786ecd65afa41cf7d58c837cb3285caabb28cc"
+    },
+    {
+      "fichier": "captures/38-plan-quai.svg.jpg",
+      "sha256": "63c22fef98d54be66ce2f18c8b6af88327f1336c9aeaa57a7691b6c254db2ec3"
+    },
+    {
+      "fichier": "captures/39-plan-recette.svg.jpg",
+      "sha256": "322ad02a542471a3ee3caea826065a010d6fe255a9947bda1e7bc144560ce81e"
+    },
+    {
+      "fichier": "captures/40-plan-relieuse.svg.jpg",
+      "sha256": "233b149007e3f57f6b08d9ec7f9e10c386acf0dce3a15d56662fa84e271e20da"
+    },
+    {
+      "fichier": "captures/41-plan-verrerie.svg.jpg",
+      "sha256": "5c82130612fbc21be9ed81bf9604f834fb49de7d73b8fa175bc524d08c85d356"
+    },
+    {
+      "fichier": "captures/42-recette-public.svg.jpg",
+      "sha256": "f78e59bd19590b5c8401c27c6f94b8d56b2e2672dd01ea33f86e45670a814d81"
+    },
+    {
+      "fichier": "captures/43-recette-secret.svg.jpg",
+      "sha256": "968556754e95cd4b29f79d5a2dbaa309082e546b10c70c20276e25813c0ac7e8"
+    }
+  ]
+}

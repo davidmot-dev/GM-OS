@@ -1,0 +1,11 @@
+{
+  "archiveSha256": "71a1014e5b253b0c8f51ac6bf52c195e4a9f1b4b5eb2ace11f257640b12e4b37",
+  "total": 126,
+  "reussis": 126,
+  "echecs": 0,
+  "echecsConnus": [],
+  "import": "Nexus réel en mémoire et sauvegarde validée, pas import Electron",
+  "recetteHumaine": "NON TESTÉ",
+  "electron": "NON EXÉCUTÉ",
+  "hub": "NON EXÉCUTÉ"
+}

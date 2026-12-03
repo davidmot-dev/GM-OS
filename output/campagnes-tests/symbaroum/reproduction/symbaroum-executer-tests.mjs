@@ -1,0 +1,6 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {empreinte} from './archives-de-recette.mjs';
+const r='output/campagnes-tests/symbaroum/',p=JSON.parse(fs.readFileSync(r+'provenance.json','utf8'));assert.equal(empreinte(fs.readFileSync(r+p.campagne.fichier)),p.campagne.sha256);
+const run=spawnSync(process.execPath,[path.resolve('node_modules/vitest/vitest.mjs'),'run','--config','outils/campagnes-de-recette/vitest-symbaroum.config.mts','--maxWorkers=4','--reporter=json','--outputFile='+r+'verification-vitest.json'],{encoding:'utf8'});
+fs.writeFileSync(r+'verification-tests.log',(run.stdout??'')+(run.stderr??''));assert.equal(run.status,0);
+const t=JSON.parse(fs.readFileSync(r+'verification-vitest.json','utf8'));assert.equal(t.numFailedTests,0);assert.equal(t.success,true);
+fs.writeFileSync(r+'verification-tests-lies.json',JSON.stringify({archiveSha256:p.campagne.sha256,rapportSha256:empreinte(fs.readFileSync(r+'verification-vitest.json')),codeVitest:run.status,total:t.numTotalTests,reussis:t.numPassedTests,echecs:t.numFailedTests,import:'Nexus en mémoire et sauvegarde validée, pas import par la fenêtre Electron'},null,2)+'\n');console.log(JSON.stringify({total:t.numTotalTests,reussis:t.numPassedTests,echecs:0}));

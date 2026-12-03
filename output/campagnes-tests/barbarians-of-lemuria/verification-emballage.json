@@ -1,0 +1,19 @@
+{
+  "zip": "BOL-Les-Tambours-du-Soleil-Creux-Campagne-de-test.zip",
+  "sha256": "8932493fce077b4808b39625e3a8778d23af043cf829ddee4eda546ad1e08d66",
+  "octets": 4439375,
+  "campagnes": 1,
+  "fichiers": 89,
+  "empreintesVerifiees": 88,
+  "archive": {
+    "fichier": "01-BOL-Les-Tambours-du-Soleil-Creux.gmos",
+    "sha256": "4b0547b72c688ca898625de459f93c2f98d6a2c64d51234655a25433111f27e9"
+  },
+  "testsAutomatiques": 67,
+  "reussis": 66,
+  "echecs": 1,
+  "anomalie": "BOL-A01",
+  "recetteHumaine": "NON TESTÉ",
+  "electron": "NON EXÉCUTÉ",
+  "hub": "NON EXÉCUTÉ"
+}

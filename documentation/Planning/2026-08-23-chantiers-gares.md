@@ -16080,10 +16080,24 @@ sans refuser**. Puis « oui » (GM-OS tournait : rien écrit) et « c'est fermé
 
 **Suite du 03/12 :** David : « c'est testé » — l'élevage (§ 312, C6 compris) et l'armure des chevaux passent à 🟢. Tout Pendragon est fait et essayé : plus aucun reste.
 
+### 314 · Consolidation NOC, Traveller et six campagnes de test — 03/12/2026
+
+David : « commit NOC, Traveller et les campagnes de test ». Trois commits thématiques sur production,
+sans push demandé. Vidéos finales, notices et sources de reproduction NOC/Traveller ; correction
+native de Menace NOC et son test ; lots Symbaroum, BOL, Blade Runner, Star Trek, Pénombre et Pendragon.
+Prises brutes, répétitions, références PDF et autres travaux locaux conservés hors commit.
+
+**Vérifié :** 787 contrôles ciblés, 785 réussis et deux échecs conservés : BOL-A01 documenté,
+provenance historique Pendragon décalée de deux sources de combat depuis la fabrication. SHA des
+six campagnes et des deux films conformes, CRC des ZIP valides. Aucun lot régénéré pour masquer
+ces constats. Aucun service lancé ni données personnelles lues. Les essais humains restent ceux
+des notices originales. [Périmètre, contrôles et reprise](2026-12-03-commit-noc-traveller-campagnes.md).
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 250 | **NOC, Traveller et campagnes — commits** | § 314 ; consolidation demandée le 03/12, 787 contrôles dont deux échecs explicites conservés ; intégrité des livraisons vérifiée | Lire la note de consolidation ; essais humains distincts | Aucun push demandé |
 | 249 | **Pendragon — l'armure des chevaux** | § 313 ; 🟢 livré et essayé par David le 03/12 ; pilote inchangé | — | — |
 | 248 | **Pendragon — l'élevage des chevaux** | § 312 ; 🟢 spécifié, livré et essayé par David le 03/12 ; pilote inchangé | — | — |
 | 247 | **Pendragon — PDR-M4 à M6** | § 311 ; 🟢 livrés le 03/12, pilote 2.4.0 réimporté et essayé par David le 03/12 ; commités (`432e43ab`) | — | — |

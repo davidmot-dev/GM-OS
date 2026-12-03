@@ -1,0 +1,5 @@
+{
+  "archiveSha256": "4b0547b72c688ca898625de459f93c2f98d6a2c64d51234655a25433111f27e9",
+  "outil": "gmos_bundle.py verify — contrôle structurel partiel",
+  "sortie": "{\r\n  \"valid\": true,\r\n  \"errors\": [],\r\n  \"limits\": [\r\n    \"Structure Nexus v1 partielle ; règles, satellites, médias décodés, import GM-OS, tablettes et matériel non vérifiés par cet outil.\"\r\n  ],\r\n  \"sha256\": \"4b0547b72c688ca898625de459f93c2f98d6a2c64d51234655a25433111f27e9\",\r\n  \"campaignId\": \"recette-bol-soleil-20261121-campagne-complete\",\r\n  \"players\": 3,\r\n  \"characters\": 6,\r\n  \"assets\": 43\r\n}\r\n"
+}

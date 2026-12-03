@@ -1,0 +1,9 @@
+{
+  "archiveSha256": "18cd4fb5b08851ef7e2a0e76f920da582c6ca72621e37aceb3feae3b273905f3",
+  "rapportSha256": "5c1c9ba7c95d5b71e54174fe503cecd0edb7ae9bfe19f627e2651df2fc8750d8",
+  "codeVitest": 0,
+  "total": 133,
+  "reussis": 133,
+  "echecs": 0,
+  "import": "Nexus en mémoire et sauvegarde validée, pas import par la fenêtre Electron"
+}

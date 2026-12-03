@@ -1,0 +1,49 @@
+# Couverture — Pendragon
+
+- PDR-01 — Test sous la valeur : natif. Cas : JET-01. Sources : Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts.
+- PDR-02 — Modificateur du seuil : natif. Cas : JET-02. Sources : Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts.
+- PDR-03 — Bonus au-delà de vingt : natif. Cas : JET-03. Sources : Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts.
+- PDR-04 — Valeur négative : natif. Cas : JET-04. Sources : Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts.
+- PDR-05 — Caractéristique sans croix : natif. Cas : JET-05. Sources : Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts.
+- PDR-06 — Opposition fixe : natif. Cas : OPP-01. Sources : Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts.
+- PDR-07 — Succès partiel et égalité : natif. Cas : OPP-02. Sources : Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts.
+- PDR-08 — Deux critiques opposés : natif. Cas : OPP-03. Sources : Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts.
+- PDR-09 — Case d’expérience : natif. Cas : EXP-01. Sources : Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts ; Livre du joueur p. 63–65, 77 ; docs/systems/pendragon/rules/traits-de-personnalite-en-paires-opposees.md.
+- PDR-10 — Second test du trait opposé : natif. Cas : TRA-01. Sources : Livre du joueur p. 63–65, 77 ; docs/systems/pendragon/rules/traits-de-personnalite-en-paires-opposees.md.
+- PDR-11 — Trait face à une passion : natif. Cas : TRA-02. Sources : Livre du joueur p. 63–65, 77 ; docs/systems/pendragon/rules/traits-de-personnalite-en-paires-opposees.md.
+- PDR-12 — Paire et trait célèbre : natif et manuel. Cas : TRA-03. Sources : Livre du joueur p. 63–65, 77 ; docs/systems/pendragon/rules/traits-de-personnalite-en-paires-opposees.md.
+- PDR-13 — Inspiration et crise : natif et manuel. Cas : PAS-01. Sources : Livre du joueur p. 74–89 ; docs/systems/pendragon/rules/invocation-et-crise-de-passion.md.
+- PDR-14 — Crise distincte : manuel. Cas : PAS-02. Sources : Livre du joueur p. 74–89 ; docs/systems/pendragon/rules/invocation-et-crise-de-passion.md.
+- PDR-15 — Limite quotidienne et Adoration : manuel. Cas : PAS-03. Sources : Livre du joueur p. 74–89 ; docs/systems/pendragon/rules/invocation-et-crise-de-passion.md.
+- PDR-16 — Table 7.1 : natif. Cas : COM-01. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md.
+- PDR-17 — Égalité et échec mutuel : natif. Cas : COM-02. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md.
+- PDR-18 — Dégâts et protections : natif. Cas : COM-03. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md.
+- PDR-19 — Chute avant protection : natif. Cas : COM-04. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md.
+- PDR-20 — Outrance : natif. Cas : ACT-01. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md.
+- PDR-21 — Défense et annulation : natif. Cas : ACT-02. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md.
+- PDR-22 — Esquive à pied : natif. Cas : ACT-03. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md.
+- PDR-23 — Désengagement : natif et manuel. Cas : ACT-04. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md.
+- PDR-24 — Désarmement : natif. Cas : ACT-05. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md.
+- PDR-25 — Coups retenus : natif. Cas : ACT-06. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md.
+- PDR-26 — Charge montée et plafonds : natif et manuel. Cas : ACT-07. Sources : Livre du joueur p. 130–143, table 7.1, p. 162, 176 ; docs/systems/pendragon/rules/degats-et-types-de-degats.md ; rules/combat-monte-et-plafond-d-equitation.md.
+- PDR-27 — Blessure majeure : natif. Cas : SAN-01. Sources : Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts.
+- PDR-28 — Blessure mortelle et mort imminente : natif et manuel. Cas : SAN-02. Sources : Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts.
+- PDR-29 — Sous l’Inconscience : natif. Cas : SAN-03. Sources : Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts.
+- PDR-30 — Premiers soins par plaie : natif. Cas : SAN-04. Sources : Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts.
+- PDR-31 — Aggravation et semaine : natif et manuel. Cas : SAN-05. Sources : Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts.
+- PDR-32 — Sept cases de blessure occupées : à vérifier. Cas : SAN-06. Sources : Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts.
+- PDR-33 — Pertes sans plaie : manuel. Cas : SAN-07. Sources : Livre du joueur p. 189–199 ; docs/systems/pendragon/rules/sante-et-blessures.md ; src/modules/combat/logic/blessuresDePendragon.ts ; rules/environnement-et-dangers.md.
+- PDR-34 — Test de Gloire : natif. Cas : CHR-01. Sources : Livre du joueur p. 28–34 ; docs/systems/pendragon/rules/resolution-des-jets.md ; src/modules/dice/systemes/pendragon.ts.
+- PDR-35 — Honneur et disgrâce : manuel. Cas : CHR-02. Sources : Livre p. 51, 116–123, 129 ; rules/honneur-public-et-disgrace.md.
+- PDR-36 — Faveurs et absence de réserve commune : manuel. Cas : CHR-03. Sources : Livre p. 204–207 ; rules/systeme-de-faveurs.md ; src/modules/modulesDuJeu/catalogue.ts.
+- PDR-37 — Hiver et paires opposées : manuel. Cas : CHR-04. Sources : Livre p. 227–232 ; rules/traits-de-personnalite-en-paires-opposees.md.
+- PDR-38 — Import et conservation : à vérifier. Cas : GM-01. Sources : Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre).
+- PDR-39 — Fiche et persistance : natif. Cas : GM-02. Sources : Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre).
+- PDR-40 — Hub et droits : à vérifier. Cas : GM-03. Sources : Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre).
+- PDR-41 — Médias embarqués : natif. Cas : GM-04. Sources : Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre).
+- PDR-42 — Secrets fictifs : à vérifier. Cas : GM-05. Sources : Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre).
+- PDR-43 — Remise locale : manuel. Cas : GM-06. Sources : Contrats GM-OS : NexusService.ts, caviardageDesJoueurs.ts, correspondanceDeFiche.ts et manifeste pendragon-fr (vérifications séparées du livre).
+- PDR-44 — Portées et limites tactiques : natif et manuel. Cas : POR-01. Sources : Livre p. 147–153 ; rules/distances-et-portees.md ; pilote tactical.ranges.
+- PDR-45 — Dangers sans automatisme inventé : manuel. Cas : ENV-01. Sources : rules/environnement-et-dangers.md, sections Chutes, Feu, Froid, Asphyxie (corpus relu le 02/12).
+- PDR-46 — Poursuites complètes non préparées : absent. Cas : ABS-01. Sources : rules/poursuites.md, section Non couvert ; src/modules/modulesDuJeu/catalogue.ts.
+- PDR-47 — Inventaire et restitution : à vérifier. Cas : GM-07. Sources : src/modules/session/store/lootSlice.ts ; objets originaux du scénario ; rules/systeme-de-faveurs.md.
