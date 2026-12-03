@@ -1,0 +1,10 @@
+{
+  "nexus": true,
+  "semenceValidee": true,
+  "pilote": "2.3.0",
+  "medias": 49,
+  "personnages": 6,
+  "personnagesEtPNJConserves": true,
+  "modulesInitiaux": {},
+  "limite": "Import en mémoire ; Electron et persistance à vérifier au tournage."
+}

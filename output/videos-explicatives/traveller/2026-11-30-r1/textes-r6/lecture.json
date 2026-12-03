@@ -1,0 +1,1065 @@
+{
+  "schemaVersion": 2,
+  "mode": "texte",
+  "langue": "fr-FR",
+  "planFichier": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\plan.json",
+  "planSha256": "5df774dac6fdf8e97b8d8e3c6ba7b1910bd03b52de40971d7e9d628e831fb217",
+  "reglage": {
+    "motsParMinute": 110,
+    "caracteresParSeconde": 12,
+    "minimumMs": 6000,
+    "installationMs": 1200,
+    "margeMs": 1500,
+    "caracteresParLigne": 46,
+    "lignesMaximum": 3
+  },
+  "sequences": [
+    {
+      "id": "reperes",
+      "avant": {
+        "texte": "Traveller, livre v2.2 et Garde Haute. Pilote 2.3.0, module 5.0.0. Voici les cinq ateliers sur une campagne de test.",
+        "cartes": [
+          {
+            "texte": "Traveller, livre v2.2 et Garde Haute. Pilote\n2.3.0, module 5.0.0. Voici les cinq ateliers\nsur une campagne de test.",
+            "mots": 19,
+            "caracteres": 115,
+            "lectureMs": 10364,
+            "dureeMs": 13064,
+            "id": "reperes-avant-1"
+          }
+        ],
+        "dureeMs": 13064
+      },
+      "apres": {
+        "texte": "Exemple préparé : les dés du module valent quatre. Les effets saisis viennent aussi d’un exemple ; aucun jet de compétence n’est lancé ici.",
+        "cartes": [
+          {
+            "texte": "Exemple préparé : les dés du module valent\nquatre. Les effets saisis viennent aussi d’un\nexemple ;",
+            "mots": 17,
+            "caracteres": 98,
+            "lectureMs": 9273,
+            "dureeMs": 11973,
+            "id": "reperes-apres-1"
+          },
+          {
+            "texte": "aucun jet de compétence n’est lancé ici.",
+            "mots": 7,
+            "caracteres": 40,
+            "lectureMs": 6000,
+            "dureeMs": 8700,
+            "id": "reperes-apres-2"
+          }
+        ],
+        "dureeMs": 20673
+      }
+    },
+    {
+      "id": "vaisseau",
+      "avant": {
+        "texte": "La Noctule utilise ici le Franc-Marchand du livre. Ce choix prépare ses jauges et ses capacités.",
+        "cartes": [
+          {
+            "texte": "La Noctule utilise ici le Franc-Marchand du\nlivre. Ce choix prépare ses jauges et ses\ncapacités.",
+            "mots": 16,
+            "caracteres": 96,
+            "lectureMs": 8728,
+            "dureeMs": 15428,
+            "id": "vaisseau-avant-1"
+          }
+        ],
+        "dureeMs": 15428
+      },
+      "apres": {
+        "texte": "200 tonnes, Saut 1, coque 80 et 21 tonnes de carburant. Ce modèle est livré sans arme.",
+        "cartes": [
+          {
+            "texte": "200 tonnes, Saut 1, coque 80 et 21 tonnes de\ncarburant. Ce modèle est livré sans arme.",
+            "mots": 17,
+            "caracteres": 86,
+            "lectureMs": 9273,
+            "dureeMs": 15973,
+            "id": "vaisseau-apres-1"
+          }
+        ],
+        "dureeMs": 15973
+      }
+    },
+    {
+      "id": "postes",
+      "avant": {
+        "texte": "Nora pilote ; Ilan prépare le saut. Affectez leurs personnages aux postes du bord.",
+        "cartes": [
+          {
+            "texte": "Nora pilote ; Ilan prépare le saut. Affectez\nleurs personnages aux postes du bord.",
+            "mots": 14,
+            "caracteres": 82,
+            "lectureMs": 7637,
+            "dureeMs": 10337,
+            "id": "postes-avant-1"
+          }
+        ],
+        "dureeMs": 10337
+      },
+      "apres": {
+        "texte": "Les postes référencent les Voyageurs. Ils ne copient pas leurs compétences et ne lancent aucun test.",
+        "cartes": [
+          {
+            "texte": "Les postes référencent les Voyageurs. Ils ne\ncopient pas leurs compétences et ne lancent\naucun test.",
+            "mots": 16,
+            "caracteres": 100,
+            "lectureMs": 8728,
+            "dureeMs": 11428,
+            "id": "postes-apres-1"
+          }
+        ],
+        "dureeMs": 11428
+      }
+    },
+    {
+      "id": "atlas",
+      "avant": {
+        "texte": "La carte et le commerce partagent les mêmes mondes. Plaçons les deux escales fictives du voyage.",
+        "cartes": [
+          {
+            "texte": "La carte et le commerce partagent les mêmes\nmondes. Plaçons les deux escales fictives du\nvoyage.",
+            "mots": 16,
+            "caracteres": 96,
+            "lectureMs": 8728,
+            "dureeMs": 11428,
+            "id": "atlas-avant-1"
+          }
+        ],
+        "dureeMs": 11428
+      },
+      "apres": {
+        "texte": "Sel et le Relais sont des exemples de campagne. Le profil UWP donne leurs caractéristiques et leurs codes.",
+        "cartes": [
+          {
+            "texte": "Sel et le Relais sont des exemples de\ncampagne. Le profil UWP donne leurs\ncaractéristiques et leurs codes.",
+            "mots": 18,
+            "caracteres": 106,
+            "lectureMs": 9819,
+            "dureeMs": 12519,
+            "id": "atlas-apres-1"
+          }
+        ],
+        "dureeMs": 12519
+      }
+    },
+    {
+      "id": "proposition",
+      "avant": {
+        "texte": "Pour inventer un voisin, générez une proposition. Elle ne devient un monde conservé qu’après votre choix.",
+        "cartes": [
+          {
+            "texte": "Pour inventer un voisin, générez une\nproposition. Elle ne devient un monde conservé\nqu’après votre choix.",
+            "mots": 16,
+            "caracteres": 105,
+            "lectureMs": 8750,
+            "dureeMs": 11450,
+            "id": "proposition-avant-1"
+          }
+        ],
+        "dureeMs": 11450
+      },
+      "apres": {
+        "texte": "Veille rejoint la carte. Générer et garder sont deux décisions séparées.",
+        "cartes": [
+          {
+            "texte": "Veille rejoint la carte. Générer et garder\nsont deux décisions séparées.",
+            "mots": 11,
+            "caracteres": 72,
+            "lectureMs": 6000,
+            "dureeMs": 8700,
+            "id": "proposition-apres-1"
+          }
+        ],
+        "dureeMs": 8700
+      }
+    },
+    {
+      "id": "route",
+      "avant": {
+        "texte": "Fixez Sel comme escale, puis le Relais comme destination. Le module mesure la distance entre les hexagones.",
+        "cartes": [
+          {
+            "texte": "Fixez Sel comme escale, puis le Relais comme\ndestination. Le module mesure la distance\nentre les hexagones.",
+            "mots": 17,
+            "caracteres": 107,
+            "lectureMs": 9273,
+            "dureeMs": 11973,
+            "id": "route-avant-1"
+          }
+        ],
+        "dureeMs": 11973
+      },
+      "apres": {
+        "texte": "Le commerce reçoit le même trajet d’un parsec. La voie dessinée sert de repère de campagne.",
+        "cartes": [
+          {
+            "texte": "Le commerce reçoit le même trajet d’un parsec.\nLa voie dessinée sert de repère de campagne.",
+            "mots": 16,
+            "caracteres": 91,
+            "lectureMs": 8728,
+            "dureeMs": 11428,
+            "id": "route-apres-1"
+          }
+        ],
+        "dureeMs": 11428
+      }
+    },
+    {
+      "id": "caisse",
+      "avant": {
+        "texte": "Le bord possède sa propre caisse. Notez une avance pour financer le voyage.",
+        "cartes": [
+          {
+            "texte": "Le bord possède sa propre caisse. Notez une\navance pour financer le voyage.",
+            "mots": 13,
+            "caracteres": 75,
+            "lectureMs": 7091,
+            "dureeMs": 13791,
+            "id": "caisse-avant-1"
+          }
+        ],
+        "dureeMs": 13791
+      },
+      "apres": {
+        "texte": "L’avance est un mouvement manuel. L’amarrage est calculé puis débité et inscrit dans l’historique.",
+        "cartes": [
+          {
+            "texte": "L’avance est un mouvement manuel. L’amarrage\nest calculé puis débité et inscrit dans\nl’historique.",
+            "mots": 14,
+            "caracteres": 98,
+            "lectureMs": 8167,
+            "dureeMs": 14867,
+            "id": "caisse-apres-1"
+          }
+        ],
+        "dureeMs": 14867
+      }
+    },
+    {
+      "id": "passagers",
+      "avant": {
+        "texte": "Saisissez l’Effet du test de commerce. Le module cherche ensuite le trafic disponible.",
+        "cartes": [
+          {
+            "texte": "Saisissez l’Effet du test de commerce. Le\nmodule cherche ensuite le trafic disponible.",
+            "mots": 13,
+            "caracteres": 86,
+            "lectureMs": 7167,
+            "dureeMs": 13867,
+            "id": "passagers-avant-1"
+          }
+        ],
+        "dureeMs": 13867
+      },
+      "apres": {
+        "texte": "Le passage est encaissé à l’embarquement. La cabine et les bagages occupent de la place à bord.",
+        "cartes": [
+          {
+            "texte": "Le passage est encaissé à l’embarquement. La\ncabine et les bagages occupent de la place à\nbord.",
+            "mots": 17,
+            "caracteres": 95,
+            "lectureMs": 9273,
+            "dureeMs": 15973,
+            "id": "passagers-apres-1"
+          }
+        ],
+        "dureeMs": 15973
+      }
+    },
+    {
+      "id": "fret",
+      "avant": {
+        "texte": "Le fret se prend par lots entiers. Contrairement aux passagers, il sera payé à destination.",
+        "cartes": [
+          {
+            "texte": "Le fret se prend par lots entiers.\nContrairement aux passagers, il sera payé à\ndestination.",
+            "mots": 15,
+            "caracteres": 91,
+            "lectureMs": 8182,
+            "dureeMs": 14882,
+            "id": "fret-avant-1"
+          }
+        ],
+        "dureeMs": 14882
+      },
+      "apres": {
+        "texte": "Le lot occupe la soute. La caisse ne reçoit encore aucun paiement pour ce fret.",
+        "cartes": [
+          {
+            "texte": "Le lot occupe la soute. La caisse ne reçoit\nencore aucun paiement pour ce fret.",
+            "mots": 15,
+            "caracteres": 79,
+            "lectureMs": 8182,
+            "dureeMs": 14882,
+            "id": "fret-apres-1"
+          }
+        ],
+        "dureeMs": 14882
+      }
+    },
+    {
+      "id": "fournisseur",
+      "avant": {
+        "texte": "Le commerce spéculatif engage l’argent du bord. Sana utilise ici Courtier 2 et un Effet préparé de deux.",
+        "cartes": [
+          {
+            "texte": "Le commerce spéculatif engage l’argent du\nbord. Sana utilise ici Courtier 2 et un Effet\npréparé de deux.",
+            "mots": 18,
+            "caracteres": 104,
+            "lectureMs": 9819,
+            "dureeMs": 16519,
+            "id": "fournisseur-avant-1"
+          }
+        ],
+        "dureeMs": 16519
+      },
+      "apres": {
+        "texte": "L’achat débite la caisse. La marchandise, son coût et son origine sont conservés en soute.",
+        "cartes": [
+          {
+            "texte": "L’achat débite la caisse. La marchandise, son\ncoût et son origine sont conservés en soute.",
+            "mots": 15,
+            "caracteres": 90,
+            "lectureMs": 8182,
+            "dureeMs": 14882,
+            "id": "fournisseur-apres-1"
+          }
+        ],
+        "dureeMs": 14882
+      }
+    },
+    {
+      "id": "saut-preparer",
+      "avant": {
+        "texte": "Le trajet demande un parsec. Le module contrôle le Saut, le carburant et l’énergie disponibles.",
+        "cartes": [
+          {
+            "texte": "Le trajet demande un parsec. Le module\ncontrôle le Saut, le carburant et l’énergie\ndisponibles.",
+            "mots": 15,
+            "caracteres": 95,
+            "lectureMs": 8182,
+            "dureeMs": 14882,
+            "id": "saut-preparer-avant-1"
+          }
+        ],
+        "dureeMs": 14882
+      },
+      "apres": {
+        "texte": "Le Franc-Marchand doit consacrer 20 tonnes au saut. L’astrogation précède l’ingénierie.",
+        "cartes": [
+          {
+            "texte": "Le Franc-Marchand doit consacrer 20 tonnes au\nsaut. L’astrogation précède l’ingénierie.",
+            "mots": 11,
+            "caracteres": 87,
+            "lectureMs": 7250,
+            "dureeMs": 13950,
+            "id": "saut-preparer-apres-1"
+          }
+        ],
+        "dureeMs": 13950
+      }
+    },
+    {
+      "id": "astrogation",
+      "avant": {
+        "texte": "Le test d’Astrogation est Facile, avec MD moins un pour ce trajet. Saisissez son Effet obtenu à la table.",
+        "cartes": [
+          {
+            "texte": "Le test d’Astrogation est Facile, avec MD\nmoins un pour ce trajet. Saisissez son Effet\nobtenu à la table.",
+            "mots": 19,
+            "caracteres": 105,
+            "lectureMs": 10364,
+            "dureeMs": 17064,
+            "id": "astrogation-avant-1"
+          }
+        ],
+        "dureeMs": 17064
+      },
+      "apres": {
+        "texte": "La chaîne de tâches fournit le MD de l’Ingénieur. Le module affiche les modificateurs à reprendre au test.",
+        "cartes": [
+          {
+            "texte": "La chaîne de tâches fournit le MD de\nl’Ingénieur. Le module affiche les\nmodificateurs à reprendre au test.",
+            "mots": 18,
+            "caracteres": 106,
+            "lectureMs": 9819,
+            "dureeMs": 16519,
+            "id": "astrogation-apres-1"
+          }
+        ],
+        "dureeMs": 16519
+      }
+    },
+    {
+      "id": "ingenieur",
+      "avant": {
+        "texte": "Après le test d’Ingénieur Propulseur-S, saisissez son Effet. Le module résout le départ.",
+        "cartes": [
+          {
+            "texte": "Après le test d’Ingénieur Propulseur-S,\nsaisissez son Effet. Le module résout le\ndépart.",
+            "mots": 13,
+            "caracteres": 88,
+            "lectureMs": 7334,
+            "dureeMs": 14034,
+            "id": "ingenieur-avant-1"
+          }
+        ],
+        "dureeMs": 14034
+      },
+      "apres": {
+        "texte": "Le saut consomme 20 tonnes. Sa durée est calculée ; la sortie de l’Espace-S reste une décision du meneur.",
+        "cartes": [
+          {
+            "texte": "Le saut consomme 20 tonnes. Sa durée est\ncalculée ; la sortie de l’Espace-S reste une\ndécision du meneur.",
+            "mots": 19,
+            "caracteres": 105,
+            "lectureMs": 10364,
+            "dureeMs": 17064,
+            "id": "ingenieur-apres-1"
+          }
+        ],
+        "dureeMs": 17064
+      }
+    },
+    {
+      "id": "arrivee",
+      "avant": {
+        "texte": "La durée fictionnelle est écoulée. Terminez le saut, puis indiquez la nouvelle escale.",
+        "cartes": [
+          {
+            "texte": "La durée fictionnelle est écoulée. Terminez le\nsaut, puis indiquez la nouvelle escale.",
+            "mots": 13,
+            "caracteres": 86,
+            "lectureMs": 7167,
+            "dureeMs": 9867,
+            "id": "arrivee-avant-1"
+          }
+        ],
+        "dureeMs": 9867
+      },
+      "apres": {
+        "texte": "Au Relais, choisissez aussi la prochaine destination. Le panneau des contrats ne s’affiche actuellement que si un trajet est défini.",
+        "cartes": [
+          {
+            "texte": "Au Relais, choisissez aussi la prochaine\ndestination.",
+            "mots": 7,
+            "caracteres": 53,
+            "lectureMs": 6000,
+            "dureeMs": 8700,
+            "id": "arrivee-apres-1"
+          },
+          {
+            "texte": "Le panneau des contrats ne s’affiche\nactuellement que si un trajet est défini.",
+            "mots": 13,
+            "caracteres": 78,
+            "lectureMs": 7091,
+            "dureeMs": 9791,
+            "id": "arrivee-apres-2"
+          }
+        ],
+        "dureeMs": 18491
+      }
+    },
+    {
+      "id": "livraison",
+      "avant": {
+        "texte": "Le fret est arrivé à sa destination. Livrez les contrats pour libérer la soute et régler les paiements.",
+        "cartes": [
+          {
+            "texte": "Le fret est arrivé à sa destination. Livrez\nles contrats pour libérer la soute et régler\nles paiements.",
+            "mots": 18,
+            "caracteres": 103,
+            "lectureMs": 9819,
+            "dureeMs": 16519,
+            "id": "livraison-avant-1"
+          }
+        ],
+        "dureeMs": 16519
+      },
+      "apres": {
+        "texte": "Le fret est encaissé maintenant. Le passager débarque ; son passage avait déjà été payé au départ.",
+        "cartes": [
+          {
+            "texte": "Le fret est encaissé maintenant. Le passager\ndébarque ; son passage avait déjà été payé au\ndépart.",
+            "mots": 17,
+            "caracteres": 98,
+            "lectureMs": 9273,
+            "dureeMs": 15973,
+            "id": "livraison-apres-1"
+          }
+        ],
+        "dureeMs": 15973
+      }
+    },
+    {
+      "id": "vente",
+      "avant": {
+        "texte": "La marchandise achetée reste votre propriété. Trouvez un acheteur au Relais, puis comparez son prix au coût d’achat.",
+        "cartes": [
+          {
+            "texte": "La marchandise achetée reste votre propriété.\nTrouvez un acheteur au Relais, puis comparez\nson prix au coût d’achat.",
+            "mots": 18,
+            "caracteres": 116,
+            "lectureMs": 9819,
+            "dureeMs": 16519,
+            "id": "vente-avant-1"
+          }
+        ],
+        "dureeMs": 16519
+      },
+      "apres": {
+        "texte": "La vente crédite la caisse et libère la tonne. Le mouvement permet de retrouver le montant encaissé.",
+        "cartes": [
+          {
+            "texte": "La vente crédite la caisse et libère la tonne.\nLe mouvement permet de retrouver le montant\nencaissé.",
+            "mots": 17,
+            "caracteres": 100,
+            "lectureMs": 9273,
+            "dureeMs": 15973,
+            "id": "vente-apres-1"
+          }
+        ],
+        "dureeMs": 15973
+      }
+    },
+    {
+      "id": "ravitailler",
+      "avant": {
+        "texte": "Il reste une tonne de carburant. Rachetez les 20 tonnes consommées au tarif raffiné de 500 Cr par tonne.",
+        "cartes": [
+          {
+            "texte": "Il reste une tonne de carburant. Rachetez les\n20 tonnes consommées au tarif raffiné de 500\nCr par tonne.",
+            "mots": 19,
+            "caracteres": 104,
+            "lectureMs": 10364,
+            "dureeMs": 17064,
+            "id": "ravitailler-avant-1"
+          }
+        ],
+        "dureeMs": 17064
+      },
+      "apres": {
+        "texte": "Le réservoir revient à 21 tonnes. Les 10 000 Cr de carburant sont portés au compte de la période.",
+        "cartes": [
+          {
+            "texte": "Le réservoir revient à 21 tonnes. Les 10 000\nCr de carburant sont portés au compte de la\npériode.",
+            "mots": 19,
+            "caracteres": 97,
+            "lectureMs": 10364,
+            "dureeMs": 17064,
+            "id": "ravitailler-apres-1"
+          }
+        ],
+        "dureeMs": 17064
+      }
+    },
+    {
+      "id": "maintenance",
+      "avant": {
+        "texte": "Le récapitulatif réunit prêt, vie à bord, carburant, maintenance et salaires. Lisez le total avant de payer.",
+        "cartes": [
+          {
+            "texte": "Le récapitulatif réunit prêt, vie à bord,\ncarburant, maintenance et salaires. Lisez le\ntotal avant de payer.",
+            "mots": 17,
+            "caracteres": 108,
+            "lectureMs": 9273,
+            "dureeMs": 15973,
+            "id": "maintenance-avant-1"
+          }
+        ],
+        "dureeMs": 15973
+      },
+      "apres": {
+        "texte": "La caisse est débitée du total affiché. La période est archivée ; le carburant ne sera pas refacturé à la suivante.",
+        "cartes": [
+          {
+            "texte": "La caisse est débitée du total affiché. La\npériode est archivée ; le carburant ne sera\npas refacturé à la suivante.",
+            "mots": 21,
+            "caracteres": 115,
+            "lectureMs": 11455,
+            "dureeMs": 18155,
+            "id": "maintenance-apres-1"
+          }
+        ],
+        "dureeMs": 18155
+      }
+    },
+    {
+      "id": "armement",
+      "avant": {
+        "texte": "La Noctule n’était pas armée. Cet exemple ajoute une tourelle simple équipée d’un laser pulsé.",
+        "cartes": [
+          {
+            "texte": "La Noctule n’était pas armée. Cet exemple\najoute une tourelle simple équipée d’un laser\npulsé.",
+            "mots": 15,
+            "caracteres": 94,
+            "lectureMs": 8182,
+            "dureeMs": 10882,
+            "id": "armement-avant-1"
+          }
+        ],
+        "dureeMs": 10882
+      },
+      "apres": {
+        "texte": "La monture consomme un Point d’emport. Ce pupitre règle l’armement ; il ne facture pas un chantier naval.",
+        "cartes": [
+          {
+            "texte": "La monture consomme un Point d’emport. Ce\npupitre règle l’armement ; il ne facture pas\nun chantier naval.",
+            "mots": 18,
+            "caracteres": 105,
+            "lectureMs": 9819,
+            "dureeMs": 12519,
+            "id": "armement-apres-1"
+          }
+        ],
+        "dureeMs": 12519
+      }
+    },
+    {
+      "id": "adversaire",
+      "avant": {
+        "texte": "Une Corvette de patrouille intercepte la Noctule. Le meneur prépare l’adversaire et la portée.",
+        "cartes": [
+          {
+            "texte": "Une Corvette de patrouille intercepte la\nNoctule. Le meneur prépare l’adversaire et la\nportée.",
+            "mots": 14,
+            "caracteres": 94,
+            "lectureMs": 7834,
+            "dureeMs": 10534,
+            "id": "adversaire-avant-1"
+          }
+        ],
+        "dureeMs": 10534
+      },
+      "apres": {
+        "texte": "Les jauges et les armes viennent de la fiche du livre. La Vigie commence ici à courte portée.",
+        "cartes": [
+          {
+            "texte": "Les jauges et les armes viennent de la fiche\ndu livre. La Vigie commence ici à courte\nportée.",
+            "mots": 18,
+            "caracteres": 93,
+            "lectureMs": 9819,
+            "dureeMs": 12519,
+            "id": "adversaire-apres-1"
+          }
+        ],
+        "dureeMs": 12519
+      }
+    },
+    {
+      "id": "initiative",
+      "avant": {
+        "texte": "Saisissez 2D plus Pilote : douze dans cet exemple. Le module ajoute la Poussée ; l’adversaire est tiré.",
+        "cartes": [
+          {
+            "texte": "Saisissez 2D plus Pilote : douze dans cet\nexemple. Le module ajoute la Poussée ;\nl’adversaire est tiré.",
+            "mots": 18,
+            "caracteres": 103,
+            "lectureMs": 9819,
+            "dureeMs": 16519,
+            "id": "initiative-avant-1"
+          }
+        ],
+        "dureeMs": 16519
+      },
+      "apres": {
+        "texte": "L’ordre est affiché avec les phases du round. Chacun agit suivant cet ordre ; le meneur garde la main sur les étapes.",
+        "cartes": [
+          {
+            "texte": "L’ordre est affiché avec les phases du round.\nChacun agit suivant cet ordre ; le meneur\ngarde la main sur les étapes.",
+            "mots": 22,
+            "caracteres": 117,
+            "lectureMs": 12000,
+            "dureeMs": 18700,
+            "id": "initiative-apres-1"
+          }
+        ],
+        "dureeMs": 18700
+      }
+    },
+    {
+      "id": "tir-pj",
+      "avant": {
+        "texte": "Choisissez le laser et la Vigie. Les MD affichés servent au test d’Artilleur ; saisissez ensuite son Effet.",
+        "cartes": [
+          {
+            "texte": "Choisissez le laser et la Vigie. Les MD\naffichés servent au test d’Artilleur ;\nsaisissez ensuite son Effet.",
+            "mots": 18,
+            "caracteres": 107,
+            "lectureMs": 9819,
+            "dureeMs": 16519,
+            "id": "tir-pj-avant-1"
+          }
+        ],
+        "dureeMs": 16519
+      },
+      "apres": {
+        "texte": "Effet trois moins évitement un : deux. Les dés donnent huit ; ajoutez deux, retirez quatre de blindage : six dégâts à la Vigie.",
+        "cartes": [
+          {
+            "texte": "Effet trois moins évitement un : deux. Les dés\ndonnent huit ; ajoutez deux, retirez quatre de\nblindage : six dégâts à la Vigie.",
+            "mots": 24,
+            "caracteres": 127,
+            "lectureMs": 13091,
+            "dureeMs": 19791,
+            "id": "tir-pj-apres-1"
+          }
+        ],
+        "dureeMs": 19791
+      }
+    },
+    {
+      "id": "tir-adverse",
+      "avant": {
+        "texte": "La Vigie répond avec son laser. Cette fois le module tire le jet d’attaque de l’équipage adverse.",
+        "cartes": [
+          {
+            "texte": "La Vigie répond avec son laser. Cette fois le\nmodule tire le jet d’attaque de l’équipage\nadverse.",
+            "mots": 17,
+            "caracteres": 97,
+            "lectureMs": 9273,
+            "dureeMs": 15973,
+            "id": "tir-adverse-avant-1"
+          }
+        ],
+        "dureeMs": 15973
+      },
+      "apres": {
+        "texte": "La Noctule perd dix points de coque. Les critiques touchent aussi son Propulseur-M : sa Poussée tombe à zéro.",
+        "cartes": [
+          {
+            "texte": "La Noctule perd dix points de coque. Les\ncritiques touchent aussi son Propulseur-M : sa\nPoussée tombe à zéro.",
+            "mots": 19,
+            "caracteres": 109,
+            "lectureMs": 10364,
+            "dureeMs": 17064,
+            "id": "tir-adverse-apres-1"
+          }
+        ],
+        "dureeMs": 17064
+      }
+    },
+    {
+      "id": "fin-combat",
+      "avant": {
+        "texte": "Passez aux actions, puis au round suivant pour voir les ressources du round se renouveler.",
+        "cartes": [
+          {
+            "texte": "Passez aux actions, puis au round suivant pour\nvoir les ressources du round se renouveler.",
+            "mots": 15,
+            "caracteres": 90,
+            "lectureMs": 8182,
+            "dureeMs": 14882,
+            "id": "fin-combat-avant-1"
+          }
+        ],
+        "dureeMs": 14882
+      },
+      "apres": {
+        "texte": "Terminer retire la rencontre, sans réparer le vaisseau. Les dommages restent sur la fiche du bord.",
+        "cartes": [
+          {
+            "texte": "Terminer retire la rencontre, sans réparer le\nvaisseau. Les dommages restent sur la fiche du\nbord.",
+            "mots": 16,
+            "caracteres": 98,
+            "lectureMs": 8728,
+            "dureeMs": 15428,
+            "id": "fin-combat-apres-1"
+          }
+        ],
+        "dureeMs": 15428
+      }
+    },
+    {
+      "id": "garde-haute",
+      "avant": {
+        "texte": "Garde Haute enrichit aussi cet onglet : baies, torpilles et écrans. Regardons une petite baie de torpilles.",
+        "cartes": [
+          {
+            "texte": "Garde Haute enrichit aussi cet onglet : baies,\ntorpilles et écrans. Regardons une petite baie\nde torpilles.",
+            "mots": 17,
+            "caracteres": 107,
+            "lectureMs": 9273,
+            "dureeMs": 11973,
+            "id": "garde-haute-avant-1"
+          }
+        ],
+        "dureeMs": 11973
+      },
+      "apres": {
+        "texte": "Le type de munition et les Points d’emport se lisent ici. L’exemple retire la baie avant la bataille de flottes.",
+        "cartes": [
+          {
+            "texte": "Le type de munition et les Points d’emport se\nlisent ici. L’exemple retire la baie avant la\nbataille de flottes.",
+            "mots": 20,
+            "caracteres": 112,
+            "lectureMs": 10910,
+            "dureeMs": 13610,
+            "id": "garde-haute-apres-1"
+          }
+        ],
+        "dureeMs": 13610
+      }
+    },
+    {
+      "id": "flotte",
+      "avant": {
+        "texte": "Le combat entre flottes suit un autre calcul. Deux unités suffisent ici pour rendre les gestes lisibles.",
+        "cartes": [
+          {
+            "texte": "Le combat entre flottes suit un autre calcul.\nDeux unités suffisent ici pour rendre les\ngestes lisibles.",
+            "mots": 17,
+            "caracteres": 104,
+            "lectureMs": 9273,
+            "dureeMs": 11973,
+            "id": "flotte-avant-1"
+          }
+        ],
+        "dureeMs": 11973
+      },
+      "apres": {
+        "texte": "Ce petit banc de démonstration utilise les règles de flotte de Garde Haute, prévues pour des batailles plus grandes.",
+        "cartes": [
+          {
+            "texte": "Ce petit banc de démonstration utilise les\nrègles de flotte de Garde Haute, prévues pour\ndes batailles plus grandes.",
+            "mots": 19,
+            "caracteres": 116,
+            "lectureMs": 10364,
+            "dureeMs": 13064,
+            "id": "flotte-apres-1"
+          }
+        ],
+        "dureeMs": 13064
+      }
+    },
+    {
+      "id": "armes-flotte",
+      "avant": {
+        "texte": "Ces corvettes de démonstration reçoivent chacune un faisceau de particules. Modifiez la fiche de chaque camp avant la bataille.",
+        "cartes": [
+          {
+            "texte": "Ces corvettes de démonstration reçoivent\nchacune un faisceau de particules. Modifiez la\nfiche de chaque camp avant la bataille.",
+            "mots": 19,
+            "caracteres": 127,
+            "lectureMs": 10584,
+            "dureeMs": 17284,
+            "id": "armes-flotte-avant-1"
+          }
+        ],
+        "dureeMs": 17284
+      },
+      "apres": {
+        "texte": "Les deux camps disposent du même armement ajouté. Les fiches restent des exemples ; le module ne vérifie pas leur construction navale.",
+        "cartes": [
+          {
+            "texte": "Les deux camps disposent du même armement\najouté. Les fiches restent des exemples ;",
+            "mots": 14,
+            "caracteres": 83,
+            "lectureMs": 7637,
+            "dureeMs": 14337,
+            "id": "armes-flotte-apres-1"
+          },
+          {
+            "texte": "le module ne vérifie pas leur construction\nnavale.",
+            "mots": 8,
+            "caracteres": 50,
+            "lectureMs": 6000,
+            "dureeMs": 12700,
+            "id": "armes-flotte-apres-2"
+          }
+        ],
+        "dureeMs": 27037
+      }
+    },
+    {
+      "id": "fiche-flotte",
+      "avant": {
+        "texte": "Dépliez une fiche : la saisie est à gauche, les valeurs calculées à droite. Choisissez aussi le vaisseau amiral.",
+        "cartes": [
+          {
+            "texte": "Dépliez une fiche : la saisie est à gauche,\nles valeurs calculées à droite. Choisissez\naussi le vaisseau amiral.",
+            "mots": 19,
+            "caracteres": 112,
+            "lectureMs": 10364,
+            "dureeMs": 17064,
+            "id": "fiche-flotte-avant-1"
+          }
+        ],
+        "dureeMs": 17064
+      },
+      "apres": {
+        "texte": "MD offensif, blindage de flotte et coque ajustée sont calculés. Les champs de correction permettent un arbitrage explicite.",
+        "cartes": [
+          {
+            "texte": "MD offensif, blindage de flotte et coque\najustée sont calculés. Les champs de\ncorrection permettent un arbitrage explicite.",
+            "mots": 18,
+            "caracteres": 123,
+            "lectureMs": 10250,
+            "dureeMs": 16950,
+            "id": "fiche-flotte-apres-1"
+          }
+        ],
+        "dureeMs": 16950
+      }
+    },
+    {
+      "id": "initiative-flotte",
+      "avant": {
+        "texte": "L’Initiative de flotte emploie les moyennes du camp. Nous saisissons huit pour les 2D et un Effet de Tactique de un.",
+        "cartes": [
+          {
+            "texte": "L’Initiative de flotte emploie les moyennes du\ncamp. Nous saisissons huit pour les 2D et un\nEffet de Tactique de un.",
+            "mots": 21,
+            "caracteres": 116,
+            "lectureMs": 11455,
+            "dureeMs": 18155,
+            "id": "initiative-flotte-avant-1"
+          }
+        ],
+        "dureeMs": 18155
+      },
+      "apres": {
+        "texte": "Les phases sont Manœuvre, Attaque, Actions. La portée commune et l’ordre des flottes restent affichés.",
+        "cartes": [
+          {
+            "texte": "Les phases sont Manœuvre, Attaque, Actions. La\nportée commune et l’ordre des flottes restent\naffichés.",
+            "mots": 15,
+            "caracteres": 102,
+            "lectureMs": 8500,
+            "dureeMs": 15200,
+            "id": "initiative-flotte-apres-1"
+          }
+        ],
+        "dureeMs": 15200
+      }
+    },
+    {
+      "id": "tir-flotte",
+      "avant": {
+        "texte": "Le tir standard de flotte ne demande pas de jet pour toucher. Lisez la formule avant de résoudre le tir.",
+        "cartes": [
+          {
+            "texte": "Le tir standard de flotte ne demande pas de\njet pour toucher. Lisez la formule avant de\nrésoudre le tir.",
+            "mots": 20,
+            "caracteres": 104,
+            "lectureMs": 10910,
+            "dureeMs": 17610,
+            "id": "tir-flotte-avant-1"
+          }
+        ],
+        "dureeMs": 17610
+      },
+      "apres": {
+        "texte": "Le facteur d’attaque et le blindage déterminent les dégâts. Les deux coques ajustées et le journal montrent le bilan.",
+        "cartes": [
+          {
+            "texte": "Le facteur d’attaque et le blindage\ndéterminent les dégâts. Les deux coques\najustées et le journal montrent le bilan.",
+            "mots": 19,
+            "caracteres": 117,
+            "lectureMs": 10364,
+            "dureeMs": 17064,
+            "id": "tir-flotte-apres-1"
+          }
+        ],
+        "dureeMs": 17064
+      }
+    },
+    {
+      "id": "moral",
+      "avant": {
+        "texte": "En Actions, le module tire le Moral. Le livre laisse au meneur le choix de son effet sur la Compétence suivante.",
+        "cartes": [
+          {
+            "texte": "En Actions, le module tire le Moral. Le livre\nlaisse au meneur le choix de son effet sur la\nCompétence suivante.",
+            "mots": 21,
+            "caracteres": 112,
+            "lectureMs": 11455,
+            "dureeMs": 18155,
+            "id": "moral-avant-1"
+          }
+        ],
+        "dureeMs": 18155
+      },
+      "apres": {
+        "texte": "Le jet est calculé ; l’interprétation du Moral reste manuelle. Le choix de Compétence est enregistré.",
+        "cartes": [
+          {
+            "texte": "Le jet est calculé ; l’interprétation du Moral\nreste manuelle. Le choix de Compétence est\nenregistré.",
+            "mots": 16,
+            "caracteres": 101,
+            "lectureMs": 8728,
+            "dureeMs": 15428,
+            "id": "moral-apres-1"
+          }
+        ],
+        "dureeMs": 15428
+      }
+    },
+    {
+      "id": "round-flotte",
+      "avant": {
+        "texte": "Avancez au round suivant. Les valeurs du nouveau round reprennent les choix et les pertes précédents.",
+        "cartes": [
+          {
+            "texte": "Avancez au round suivant. Les valeurs du\nnouveau round reprennent les choix et les\npertes précédents.",
+            "mots": 16,
+            "caracteres": 101,
+            "lectureMs": 8728,
+            "dureeMs": 15428,
+            "id": "round-flotte-avant-1"
+          }
+        ],
+        "dureeMs": 15428
+      },
+      "apres": {
+        "texte": "La bataille reste ouverte pour la reprise. La bataille de flottes et le combat du vaisseau ont des états distincts.",
+        "cartes": [
+          {
+            "texte": "La bataille reste ouverte pour la reprise. La\nbataille de flottes et le combat du vaisseau\nont des états distincts.",
+            "mots": 20,
+            "caracteres": 115,
+            "lectureMs": 10910,
+            "dureeMs": 17610,
+            "id": "round-flotte-apres-1"
+          }
+        ],
+        "dureeMs": 17610
+      }
+    },
+    {
+      "id": "persistance",
+      "avant": {
+        "texte": "Rechargeons la fenêtre pour retrouver le travail enregistré : voyage, caisse, dommages et bataille.",
+        "cartes": [
+          {
+            "texte": "Rechargeons la fenêtre pour retrouver le\ntravail enregistré : voyage, caisse, dommages\net bataille.",
+            "mots": 14,
+            "caracteres": 99,
+            "lectureMs": 8250,
+            "dureeMs": 10950,
+            "id": "persistance-avant-1"
+          }
+        ],
+        "dureeMs": 10950
+      },
+      "apres": {
+        "texte": "Les états sont retrouvés après rechargement. Le film montre le poste MJ ; la réception sur une vraie tablette reste à vérifier.",
+        "cartes": [
+          {
+            "texte": "Les états sont retrouvés après rechargement.\nLe film montre le poste MJ ; la réception sur\nune vraie tablette reste à vérifier.",
+            "mots": 22,
+            "caracteres": 127,
+            "lectureMs": 12000,
+            "dureeMs": 14700,
+            "id": "persistance-apres-1"
+          }
+        ],
+        "dureeMs": 14700
+      }
+    }
+  ]
+}

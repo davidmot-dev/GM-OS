@@ -1,0 +1,8 @@
+{
+  "ancienneVersion": "2.0.0",
+  "nouvelleVersion": "2.3.0",
+  "personnages": "Identifiants, fiches, santé, consommations et équipements conservés intégralement.",
+  "modules": "Aucun état initial ; création native à l’ouverture.",
+  "historiqueSha256": "cea275bada5294581da97f31d9bdbc76d1a1907ff60fd23dca2d9167c3cc0689",
+  "exemples": "Noctule = Franc-Marchand du livre renommé, mondes fictifs ; effets saisis 2 et 1, total de Pilote 9. Dés du module préparés à 4, dans le seul processus jetable, restaurés à la fin."
+}

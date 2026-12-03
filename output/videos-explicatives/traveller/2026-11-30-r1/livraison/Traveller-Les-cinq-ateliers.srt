@@ -1,0 +1,397 @@
+1
+00:00:00,000 --> 00:00:13,080
+Traveller, livre v2.2 et Garde Haute. Pilote
+2.3.0, module 5.0.0. Voici les cinq ateliers
+sur une campagne de test.
+
+2
+00:00:21,210 --> 00:00:33,197
+Exemple préparé : les dés du module valent
+quatre. Les effets saisis viennent aussi d’un
+exemple ;
+
+3
+00:00:33,197 --> 00:00:41,909
+aucun jet de compétence n’est lancé ici.
+
+4
+00:00:46,400 --> 00:01:01,839
+La Noctule utilise ici le Franc-Marchand du
+livre. Ce choix prépare ses jauges et ses
+capacités.
+
+5
+00:01:11,912 --> 00:01:27,896
+200 tonnes, Saut 1, coque 80 et 21 tonnes de
+carburant. Ce modèle est livré sans arme.
+
+6
+00:01:32,400 --> 00:01:42,744
+Nora pilote ; Ilan prépare le saut. Affectez
+leurs personnages aux postes du bord.
+
+7
+00:02:02,233 --> 00:02:13,671
+Les postes référencent les Voyageurs. Ils ne
+copient pas leurs compétences et ne lancent
+aucun test.
+
+8
+00:02:18,200 --> 00:02:29,630
+La carte et le commerce partagent les mêmes
+mondes. Plaçons les deux escales fictives du
+voyage.
+
+9
+00:02:55,428 --> 00:03:07,958
+Sel et le Relais sont des exemples de
+campagne. Le profil UWP donne leurs
+caractéristiques et leurs codes.
+
+10
+00:03:12,480 --> 00:03:23,946
+Pour inventer un voisin, générez une
+proposition. Elle ne devient un monde conservé
+qu’après votre choix.
+
+11
+00:03:36,508 --> 00:03:45,221
+Veille rejoint la carte. Générer et garder
+sont deux décisions séparées.
+
+12
+00:03:49,760 --> 00:04:01,738
+Fixez Sel comme escale, puis le Relais comme
+destination. Le module mesure la distance
+entre les hexagones.
+
+13
+00:04:20,123 --> 00:04:31,562
+Le commerce reçoit le même trajet d’un parsec.
+La voie dessinée sert de repère de campagne.
+
+14
+00:04:36,080 --> 00:04:49,877
+Le bord possède sa propre caisse. Notez une
+avance pour financer le voyage.
+
+15
+00:05:04,015 --> 00:05:18,893
+L’avance est un mouvement manuel. L’amarrage
+est calculé puis débité et inscrit dans
+l’historique.
+
+16
+00:05:23,440 --> 00:05:37,315
+Saisissez l’Effet du test de commerce. Le
+module cherche ensuite le trafic disponible.
+
+17
+00:05:50,241 --> 00:06:06,221
+Le passage est encaissé à l’embarquement. La
+cabine et les bagages occupent de la place à
+bord.
+
+18
+00:06:10,720 --> 00:06:25,609
+Le fret se prend par lots entiers.
+Contrairement aux passagers, il sera payé à
+destination.
+
+19
+00:06:32,529 --> 00:06:47,423
+Le lot occupe la soute. La caisse ne reçoit
+encore aucun paiement pour ce fret.
+
+20
+00:06:51,920 --> 00:07:08,444
+Le commerce spéculatif engage l’argent du
+bord. Sana utilise ici Courtier 2 et un Effet
+préparé de deux.
+
+21
+00:07:21,385 --> 00:07:36,274
+L’achat débite la caisse. La marchandise, son
+coût et son origine sont conservés en soute.
+
+22
+00:07:40,800 --> 00:07:55,698
+Le trajet demande un parsec. Le module
+contrôle le Saut, le carburant et l’énergie
+disponibles.
+
+23
+00:08:06,368 --> 00:08:20,325
+Le Franc-Marchand doit consacrer 20 tonnes au
+saut. L’astrogation précède l’ingénierie.
+
+24
+00:08:24,840 --> 00:08:41,910
+Le test d’Astrogation est Facile, avec MD
+moins un pour ce trajet. Saisissez son Effet
+obtenu à la table.
+
+25
+00:08:49,856 --> 00:09:06,385
+La chaîne de tâches fournit le MD de
+l’Ingénieur. Le module affiche les
+modificateurs à reprendre au test.
+
+26
+00:09:10,920 --> 00:09:24,962
+Après le test d’Ingénieur Propulseur-S,
+saisissez son Effet. Le module résout le
+départ.
+
+27
+00:09:32,899 --> 00:09:49,978
+Le saut consomme 20 tonnes. Sa durée est
+calculée ; la sortie de l’Espace-S reste une
+décision du meneur.
+
+28
+00:09:54,480 --> 00:10:04,361
+La durée fictionnelle est écoulée. Terminez le
+saut, puis indiquez la nouvelle escale.
+
+29
+00:10:28,210 --> 00:10:36,912
+Au Relais, choisissez aussi la prochaine
+destination.
+
+30
+00:10:36,912 --> 00:10:46,713
+Le panneau des contrats ne s’affiche
+actuellement que si un trajet est défini.
+
+31
+00:10:51,200 --> 00:11:07,731
+Le fret est arrivé à sa destination. Livrez
+les contrats pour libérer la soute et régler
+les paiements.
+
+32
+00:11:12,609 --> 00:11:28,597
+Le fret est encaissé maintenant. Le passager
+débarque ; son passage avait déjà été payé au
+départ.
+
+33
+00:11:33,120 --> 00:11:49,647
+La marchandise achetée reste votre propriété.
+Trouvez un acheteur au Relais, puis comparez
+son prix au coût d’achat.
+
+34
+00:12:00,554 --> 00:12:16,534
+La vente crédite la caisse et libère la tonne.
+Le mouvement permet de retrouver le montant
+encaissé.
+
+35
+00:12:21,040 --> 00:12:38,110
+Il reste une tonne de carburant. Rachetez les
+20 tonnes consommées au tarif raffiné de 500
+Cr par tonne.
+
+36
+00:12:48,780 --> 00:13:05,847
+Le réservoir revient à 21 tonnes. Les 10 000
+Cr de carburant sont portés au compte de la
+période.
+
+37
+00:13:10,320 --> 00:13:26,304
+Le récapitulatif réunit prêt, vie à bord,
+carburant, maintenance et salaires. Lisez le
+total avant de payer.
+
+38
+00:13:33,302 --> 00:13:51,467
+La caisse est débitée du total affiché. La
+période est archivée ; le carburant ne sera
+pas refacturé à la suivante.
+
+39
+00:13:56,000 --> 00:14:06,893
+La Noctule n’était pas armée. Cet exemple
+ajoute une tourelle simple équipée d’un laser
+pulsé.
+
+40
+00:14:18,745 --> 00:14:31,272
+La monture consomme un Point d’emport. Ce
+pupitre règle l’armement ; il ne facture pas
+un chantier naval.
+
+41
+00:14:35,760 --> 00:14:46,309
+Une Corvette de patrouille intercepte la
+Noctule. Le meneur prépare l’adversaire et la
+portée.
+
+42
+00:15:02,215 --> 00:15:14,755
+Les jauges et les armes viennent de la fiche
+du livre. La Vigie commence ici à courte
+portée.
+
+43
+00:15:19,240 --> 00:15:35,773
+Saisissez 2D plus Pilote : douze dans cet
+exemple. Le module ajoute la Poussée ;
+l’adversaire est tiré.
+
+44
+00:15:49,737 --> 00:16:08,450
+L’ordre est affiché avec les phases du round.
+Chacun agit suivant cet ordre ; le meneur
+garde la main sur les étapes.
+
+45
+00:16:12,960 --> 00:16:29,486
+Choisissez le laser et la Vigie. Les MD
+affichés servent au test d’Artilleur ;
+saisissez ensuite son Effet.
+
+46
+00:16:38,473 --> 00:16:58,271
+Effet trois moins évitement un : deux. Les dés
+donnent huit ; ajoutez deux, retirez quatre de
+blindage : six dégâts à la Vigie.
+
+47
+00:17:02,760 --> 00:17:18,749
+La Vigie répond avec son laser. Cette fois le
+module tire le jet d’attaque de l’équipage
+adverse.
+
+48
+00:17:30,780 --> 00:17:47,861
+La Noctule perd dix points de coque. Les
+critiques touchent aussi son Propulseur-M : sa
+Poussée tombe à zéro.
+
+49
+00:17:52,360 --> 00:18:07,246
+Passez aux actions, puis au round suivant pour
+voir les ressources du round se renouveler.
+
+50
+00:18:17,248 --> 00:18:32,687
+Terminer retire la rencontre, sans réparer le
+vaisseau. Les dommages restent sur la fiche du
+bord.
+
+51
+00:18:37,240 --> 00:18:49,219
+Garde Haute enrichit aussi cet onglet : baies,
+torpilles et écrans. Regardons une petite baie
+de torpilles.
+
+52
+00:19:04,999 --> 00:19:18,620
+Le type de munition et les Points d’emport se
+lisent ici. L’exemple retire la baie avant la
+bataille de flottes.
+
+53
+00:19:23,160 --> 00:19:35,143
+Le combat entre flottes suit un autre calcul.
+Deux unités suffisent ici pour rendre les
+gestes lisibles.
+
+54
+00:19:52,611 --> 00:20:05,688
+Ce petit banc de démonstration utilise les
+règles de flotte de Garde Haute, prévues pour
+des batailles plus grandes.
+
+55
+00:20:10,200 --> 00:20:27,502
+Ces corvettes de démonstration reçoivent
+chacune un faisceau de particules. Modifiez la
+fiche de chaque camp avant la bataille.
+
+56
+00:20:48,881 --> 00:21:03,234
+Les deux camps disposent du même armement
+ajouté. Les fiches restent des exemples ;
+
+57
+00:21:03,234 --> 00:21:15,948
+le module ne vérifie pas leur construction
+navale.
+
+58
+00:21:20,480 --> 00:21:37,550
+Dépliez une fiche : la saisie est à gauche,
+les valeurs calculées à droite. Choisissez
+aussi le vaisseau amiral.
+
+59
+00:21:49,542 --> 00:22:06,497
+MD offensif, blindage de flotte et coque
+ajustée sont calculés. Les champs de
+correction permettent un arbitrage explicite.
+
+60
+00:22:11,040 --> 00:22:29,204
+L’Initiative de flotte emploie les moyennes du
+camp. Nous saisissons huit pour les 2D et un
+Effet de Tactique de un.
+
+61
+00:22:43,162 --> 00:22:58,367
+Les phases sont Manœuvre, Attaque, Actions. La
+portée commune et l’ordre des flottes restent
+affichés.
+
+62
+00:23:02,880 --> 00:23:20,500
+Le tir standard de flotte ne demande pas de
+jet pour toucher. Lisez la formule avant de
+résoudre le tir.
+
+63
+00:23:35,395 --> 00:23:52,475
+Le facteur d’attaque et le blindage
+déterminent les dégâts. Les deux coques
+ajustées et le journal montrent le bilan.
+
+64
+00:23:56,960 --> 00:24:15,132
+En Actions, le module tire le Moral. Le livre
+laisse au meneur le choix de son effet sur la
+Compétence suivante.
+
+65
+00:24:26,679 --> 00:24:42,113
+Le jet est calculé ; l’interprétation du Moral
+reste manuelle. Le choix de Compétence est
+enregistré.
+
+66
+00:24:46,640 --> 00:25:02,077
+Avancez au round suivant. Les valeurs du
+nouveau round reprennent les choix et les
+pertes précédents.
+
+67
+00:25:08,017 --> 00:25:25,636
+La bataille reste ouverte pour la reprise. La
+bataille de flottes et le combat du vaisseau
+ont des états distincts.
+
+68
+00:25:30,160 --> 00:25:41,118
+Rechargeons la fenêtre pour retrouver le
+travail enregistré : voyage, caisse, dommages
+et bataille.
+
+69
+00:26:10,724 --> 00:26:25,440
+Les états sont retrouvés après rechargement.
+Le film montre le poste MJ ; la réception sur
+une vraie tablette reste à vérifier.
+

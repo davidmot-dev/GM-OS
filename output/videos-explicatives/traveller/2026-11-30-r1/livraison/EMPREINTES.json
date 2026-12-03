@@ -1,0 +1,82 @@
+[
+  {
+    "fichier": "CHAPITRES.md",
+    "octets": 379,
+    "sha256": "4a1c22a75c33ff6f56113c7e064f31e8190d85dd96ac0652b715213b53218af2"
+  },
+  {
+    "fichier": "COUVERTURE.md",
+    "octets": 2231,
+    "sha256": "fa97a89d461604b63a1a34ba0b4d8d5109489f36d4f4aecbc6479a5f926e2b43"
+  },
+  {
+    "fichier": "LIRE-MOI.md",
+    "octets": 2150,
+    "sha256": "2844acd26de734afcd85cb01a50e97a061a9b402444030736a6c0f57d731caba"
+  },
+  {
+    "fichier": "RAPPORT.json",
+    "octets": 3988,
+    "sha256": "95ee41bd7c5ecb7ad9c960957be2dea02a5dc7b2c5f3523b67eb6005937dbb82"
+  },
+  {
+    "fichier": "REPRODUIRE.md",
+    "octets": 3124,
+    "sha256": "a45780a58fb383b6422aac64c038f21519486231b767f4336c945f0ce9f8b1fe"
+  },
+  {
+    "fichier": "SCENARIO.md",
+    "octets": 13047,
+    "sha256": "0ae12fe20ed9b76914a4889077f76951aeb76d12e34d6b030c71b739d808a56b"
+  },
+  {
+    "fichier": "SOURCES.json",
+    "octets": 52652,
+    "sha256": "a569d9e9c2b568ede1072fb71d4a934876fbf56fda26e7954140cafd688d27eb"
+  },
+  {
+    "fichier": "TRANSCRIPTION.md",
+    "octets": 12182,
+    "sha256": "eeea8819ef0da8da1a4fc97c894bf6e8517fa5acd9a3f8646621b1a64324b3c4"
+  },
+  {
+    "fichier": "Traveller-2.3.0.gmos-driver",
+    "octets": 16251,
+    "sha256": "5b2dd11f70be43686f01d016b912ae67f8e9783cadc12921b7d852a83bf81373"
+  },
+  {
+    "fichier": "Traveller-Les-cinq-ateliers.mp4",
+    "octets": 57918513,
+    "sha256": "af4ef6ce98ff65d08925166a902eb8fb3616e8bf9e8f44817badce588066c2d8"
+  },
+  {
+    "fichier": "Traveller-Les-cinq-ateliers.srt",
+    "octets": 9861,
+    "sha256": "ff018a2c0eabaaf91f1692cb83f49363de8a4a5c37ef0448d9a9255b5f4f956c"
+  },
+  {
+    "fichier": "Traveller-Modules-APRES-LE-FILM.gmos",
+    "octets": 276308,
+    "sha256": "887dbb5a6d0d87c150094eee1396b50df307de973b28601b039834aa948c8724"
+  },
+  {
+    "fichier": "Traveller-Modules-DEPART.gmos",
+    "octets": 271752,
+    "sha256": "5b0b169b33bc94f3b60fd12d49963cf97ee530997a48c464a4725173a2ba58e7"
+  },
+  {
+    "fichier": "VERIFICATION-ARCHIVE-FINALE.json",
+    "octets": 260,
+    "sha256": "60cc2965d329fe3e95428f1e416fddcb5ed85b47c7b1cee58c1b1e4c60a86b59"
+  },
+  {
+    "fichier": "VERIFICATION-DES-GESTES.json",
+    "octets": 1291,
+    "sha256": "f0d4827231443303e0c8981572c0e2b066ec883864db166aafcf716a06e2fa49"
+  },
+  {
+    "fichier": "VERIFICATION-IMPORT.json",
+    "octets": 251,
+    "sha256": "f617c69cdb04860c9e5cd30e95f3e34865d2a72ce6549833e0c1fa8ba38d143a"
+  }
+]

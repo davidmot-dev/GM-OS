@@ -15651,6 +15651,22 @@ par interface non exécutés. Aucun essai de David déduit du film. Changements 
 
 
 
+### 295 · Traveller — vidéo des cinq ateliers du vaisseau — 30/11–01/12/2026
+
+David demande la vidéo des modules Traveller. **Livré :** [MP4 de 26 min 30 s](../../output/videos-explicatives/traveller/2026-11-30-r1/livraison/Traveller-Les-cinq-ateliers.mp4),
+[notice et campagnes](../../output/videos-explicatives/traveller/2026-11-30-r1/livraison/LIRE-MOI.md), [état de reprise](2026-12-01-etat-et-reprise-video-traveller.md).
+Pilote 2.3.0, module 5.0.0 ; 33 séquences/69 cartes, sept chapitres français sans voix.
+Vaisseau/postes, atlas/route, commerce/saut/maintenance, échange complet de combat spatial,
+petite baie, fiches et tirs de flotte, Moral manuel et round 2 ; rechargement réel contrôlé.
+Copie de recette : six personnages, PNJ et 49 médias conservés ; archives de départ et de fin livrées.
+Dés préparés à quatre et effets saisis annoncés. 93 tests existants, préparation, archive finale et
+build réussis. Film sans accélération, calage et décodage intégral contrôlés, cartes/résultats du MP4
+final examinés. Visionnage humain continu, vraie tablette/Hub physique, redémarrage du processus
+et export/import final par interface non exécutés. Limites observées : contrats masqués sans
+prochaine destination après arrivée ; ligne de torpilles débordante, retrait réel au clavier.
+Aucun changement applicatif ou nouveau pilote, aucun essai de David déduit ; non commité.
+
+
 ### 296 · Pendragon — le tableau de bord qui tombait, puis le pilote fini — 02/12/2026
 
 David : « /finir-un-pilote Pendragon, j'ai des erreurs quand je démarre » (capture : « Module failure:
@@ -16086,6 +16102,7 @@ sans refuser**. Puis « oui » (GM-OS tournait : rien écrit) et « c'est fermé
 | 234 | **Pendragon — corpus relu** | § 298 ; 🟢 relu 20/20 le 02/12, quatorze modifiées ; rien à essayer | — | — |
 | 233 | **Pendragon — combat et santé, pilote 2.1.0** | § 297 ; 🟢 essayé par David le 02/12 : blessures (majeure, mortelle, Inconscience, Affaibli), tour de combat (table 7.1), Premiers soins, aggravation, la semaine | — | Reste : croix d'expérience, test de Gloire, actions de combat, captures |
 | 232 | **Pendragon — tableau de bord et pilote 2.0.0** | § 296 ; 🟢 essayé par David le 02/12 : modèles sans sections réparés à l'entrée du magasin ; `jet.pendragon`, fiche sur 452 clés, moteur de fiches 32 | — | — |
+| 231 | **Traveller — vidéo des cinq ateliers** | § 295 ; livrée le 01/12, 26 min 30 s, 33 séquences/69 cartes, pilote 2.3.0/module 5.0.0 ; 93 tests et build réussis | Regarder le MP4 ; reprendre la campagne de fin au round 2 | Visionnage humain continu et vraie tablette distincts, non exécutés |
 | 230 | **NOC — vidéo des quatre modules** | § 294 ; livrée le 30/11, 19 min 08 s, 28 séquences/56 cartes, six chapitres ; raccord Menace corrigé, 19 tests/types/lint/build réussis | Regarder le MP4 et reprendre la notice pour les gestes | Visionnage humain continu et vrai Hub distincts, non exécutés |
 | 229 | **NOC-M4 — Éveil et Transcendance** | § 293 ; 🟠 livré le 29/11, pilote 2.4.0 ; 709 essais, types/lint/build, seize captures ; dessin et débit natif choisis ; M3 commité `125421ef` ; commit M4 demandé le 29/11 | Réimporter avec Remplacer, reprendre la Progression depuis la fiche et éprouver créations/reprise/Hub | Essai David, vraie persistance, import Electron et Hub à faire |
 | 228 | **NOC-M3 — Archives et cladogrammes** | § 292 ; 🟠 livré le 28/11, pilote 2.3.0 ; document large choisi, 450 essais, types/lint/build, seize captures hors ligne ; M1/M2 commités `837710a5` | Réimporter avec Remplacer ; tester versions, images et retraits ciblés sur le vrai Hub | Essai David, import Electron et vraie sauvegarde à faire |

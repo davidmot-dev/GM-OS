@@ -1,0 +1,138 @@
+{
+  "comparaisons": [
+    {
+      "id": "reperes",
+      "differenceMoyenneSur255": 1.369
+    },
+    {
+      "id": "vaisseau",
+      "differenceMoyenneSur255": 1.776
+    },
+    {
+      "id": "postes",
+      "differenceMoyenneSur255": 1.595
+    },
+    {
+      "id": "atlas",
+      "differenceMoyenneSur255": 2.308
+    },
+    {
+      "id": "proposition",
+      "differenceMoyenneSur255": 2.446
+    },
+    {
+      "id": "route",
+      "differenceMoyenneSur255": 2.535
+    },
+    {
+      "id": "caisse",
+      "differenceMoyenneSur255": 1.791
+    },
+    {
+      "id": "passagers",
+      "differenceMoyenneSur255": 2.18
+    },
+    {
+      "id": "fret",
+      "differenceMoyenneSur255": 2.252
+    },
+    {
+      "id": "fournisseur",
+      "differenceMoyenneSur255": 2.127
+    },
+    {
+      "id": "saut-preparer",
+      "differenceMoyenneSur255": 2.075
+    },
+    {
+      "id": "astrogation",
+      "differenceMoyenneSur255": 2.063
+    },
+    {
+      "id": "ingenieur",
+      "differenceMoyenneSur255": 2.204
+    },
+    {
+      "id": "arrivee",
+      "differenceMoyenneSur255": 2.584
+    },
+    {
+      "id": "livraison",
+      "differenceMoyenneSur255": 1.797
+    },
+    {
+      "id": "vente",
+      "differenceMoyenneSur255": 1.657
+    },
+    {
+      "id": "ravitailler",
+      "differenceMoyenneSur255": 2.261
+    },
+    {
+      "id": "maintenance",
+      "differenceMoyenneSur255": 1.725
+    },
+    {
+      "id": "armement",
+      "differenceMoyenneSur255": 2.387
+    },
+    {
+      "id": "adversaire",
+      "differenceMoyenneSur255": 1.83
+    },
+    {
+      "id": "initiative",
+      "differenceMoyenneSur255": 2.399
+    },
+    {
+      "id": "tir-pj",
+      "differenceMoyenneSur255": 2.171
+    },
+    {
+      "id": "tir-adverse",
+      "differenceMoyenneSur255": 2.562
+    },
+    {
+      "id": "fin-combat",
+      "differenceMoyenneSur255": 2.431
+    },
+    {
+      "id": "garde-haute",
+      "differenceMoyenneSur255": 2.418
+    },
+    {
+      "id": "flotte",
+      "differenceMoyenneSur255": 2.289
+    },
+    {
+      "id": "armes-flotte",
+      "differenceMoyenneSur255": 2.245
+    },
+    {
+      "id": "fiche-flotte",
+      "differenceMoyenneSur255": 1.344
+    },
+    {
+      "id": "initiative-flotte",
+      "differenceMoyenneSur255": 1.957
+    },
+    {
+      "id": "tir-flotte",
+      "differenceMoyenneSur255": 2.999
+    },
+    {
+      "id": "moral",
+      "differenceMoyenneSur255": 2.081
+    },
+    {
+      "id": "round-flotte",
+      "differenceMoyenneSur255": 1.827
+    },
+    {
+      "id": "persistance",
+      "differenceMoyenneSur255": 2.668
+    }
+  ],
+  "maximum": 2.999,
+  "note": "Comparer aussi visuellement début, milieu et fin ; ce score ne certifie pas le calage à lui seul."
+}

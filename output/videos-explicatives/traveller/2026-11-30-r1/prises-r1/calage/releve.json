@@ -1,0 +1,216 @@
+{
+  "sources": [
+    {
+      "source": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\page@02257681786b36b07f8816ace93e362b.webm",
+      "mireImages": [
+        [
+          17,
+          72
+        ]
+      ],
+      "decalageMs": 680,
+      "resolutionMs": 40
+    }
+  ],
+  "preuves": [
+    {
+      "id": "reperes",
+      "secondes": 24.187,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\01-reperes.jpg",
+      "observation": "Un module Traveller 5.0.0, cinq onglets ; état initial natif vide."
+    },
+    {
+      "id": "vaisseau",
+      "secondes": 75.001,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\02-vaisseau.jpg",
+      "observation": "Noctule : 200 t, Saut 1, coque 80, carburant 21, sans arme."
+    },
+    {
+      "id": "postes",
+      "secondes": 125.425,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\03-postes.jpg",
+      "observation": "Nora Pilote ; Ilan Astrogateur et Ingénieur, trois références aux PJ conservées."
+    },
+    {
+      "id": "atlas",
+      "secondes": 178.72,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\04-atlas.jpg",
+      "observation": "Deux mondes fictifs notés aux hexagones 0101 et 0102."
+    },
+    {
+      "id": "proposition",
+      "secondes": 219.867,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\05-proposition.jpg",
+      "observation": "Proposition générée puis Veille conservée ; liste de propositions vide."
+    },
+    {
+      "id": "route",
+      "secondes": 263.572,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\06-route.jpg",
+      "observation": "Sel → Relais, un parsec au commerce, une voie dans l’atlas."
+    },
+    {
+      "id": "caisse",
+      "secondes": 307.569,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\07-caisse.jpg",
+      "observation": "Avance 300000 Cr, amarrage débité ; caisse 296000."
+    },
+    {
+      "id": "passagers",
+      "secondes": 353.87,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\08-passagers.jpg",
+      "observation": "Un passager intermédiaire à bord, passage encaissé, capacité occupée."
+    },
+    {
+      "id": "fret",
+      "secondes": 396.275,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\09-fret.jpg",
+      "observation": "Lot entier accepté ; caisse inchangée avant livraison."
+    },
+    {
+      "id": "fournisseur",
+      "secondes": 445.236,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\10-fournisseur.jpg",
+      "observation": "Une tonne achetée chez le fournisseur ; caisse débitée et origine conservée."
+    },
+    {
+      "id": "saut-preparer",
+      "secondes": 490.32,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\11-saut-preparer.jpg",
+      "observation": "Saut 1 préparé, besoin 20 tonnes, étape Astrogation."
+    },
+    {
+      "id": "astrogation",
+      "secondes": 533.893,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\12-astrogation.jpg",
+      "observation": "Astrogation Effet 2, MD de chaîne +2 à l’Ingénieur."
+    },
+    {
+      "id": "ingenieur",
+      "secondes": 577.005,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\13-ingenieur.jpg",
+      "observation": "Saut réussi, 148 + six dés de 4 = 172 heures, carburant 21 → 1."
+    },
+    {
+      "id": "arrivee",
+      "secondes": 632.442,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\14-arrivee.jpg",
+      "observation": "Saut clos ; escale au Relais, prochaine destination Veille : panneau des contrats accessible."
+    },
+    {
+      "id": "livraison",
+      "secondes": 676.963,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\15-livraison.jpg",
+      "observation": "Fret payé à la livraison, passager débarqué, contrats libérés."
+    },
+    {
+      "id": "vente",
+      "secondes": 724.998,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\16-vente.jpg",
+      "observation": "Une tonne revendue au Relais ; paiement et retrait de soute vérifiés."
+    },
+    {
+      "id": "ravitailler",
+      "secondes": 773.312,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\17-ravitailler.jpg",
+      "observation": "20 t raffinées, réservoir 21, compte carburant 10000 Cr porté à la période."
+    },
+    {
+      "id": "maintenance",
+      "secondes": 817.987,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\18-maintenance.jpg",
+      "observation": "Période 219529 Cr débitée, historique conservé, compte carburant remis à zéro."
+    },
+    {
+      "id": "armement",
+      "secondes": 863.522,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\19-armement.jpg",
+      "observation": "Une tourelle simple, laser pulsé ; un Point d’emport utilisé sur deux."
+    },
+    {
+      "id": "adversaire",
+      "secondes": 907.117,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\20-adversaire.jpg",
+      "observation": "Vigie, Corvette du livre, à courte portée ; équipage et armement natifs."
+    },
+    {
+      "id": "initiative",
+      "secondes": 954.783,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\21-initiative.jpg",
+      "observation": "Initiative des deux camps établie ; manœuvre passée, phase attaque."
+    },
+    {
+      "id": "tir-pj",
+      "secondes": 1003.623,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\22-tir-pj.jpg",
+      "observation": "Effet 3 saisi ; dégâts du laser et blindage appliqués à la coque de Vigie."
+    },
+    {
+      "id": "tir-adverse",
+      "secondes": 1056.082,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\23-tir-adverse.jpg",
+      "observation": "Jet de Vigie et dégâts natifs au journal ; Noctule coque 70/80 et Poussée 0."
+    },
+    {
+      "id": "fin-combat",
+      "secondes": 1102.653,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\24-fin-combat.jpg",
+      "observation": "Round 2 engagé puis combat clos ; dommages de Noctule conservés."
+    },
+    {
+      "id": "garde-haute",
+      "secondes": 1150.495,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\25-garde-haute.jpg",
+      "observation": "Petite baie nucléaire montrée puis retirée au clavier (Tab, Entrée sur ×) ; la tourelle reste."
+    },
+    {
+      "id": "flotte",
+      "secondes": 1198.172,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\26-flotte.jpg",
+      "observation": "Deux corvettes, une par camp, bataille à courte portée et en préparation."
+    },
+    {
+      "id": "armes-flotte",
+      "secondes": 1254.548,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\27-armes-flotte.jpg",
+      "observation": "Un faisceau de particules ajouté par l’interface à chaque corvette de démonstration."
+    },
+    {
+      "id": "fiche-flotte",
+      "secondes": 1315.295,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\28-fiche-flotte.jpg",
+      "observation": "Fiche calculée dépliée pendant la lecture ; corvette alliée désignée vaisseau amiral."
+    },
+    {
+      "id": "initiative-flotte",
+      "secondes": 1369.001,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\29-initiative-flotte.jpg",
+      "observation": "Initiative 2D 8 + Tactique Effet 1 ; phase attaque du premier round."
+    },
+    {
+      "id": "tir-flotte",
+      "secondes": 1421.343,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\30-tir-flotte.jpg",
+      "observation": "Un tir standard de chaque camp, formule et dégâts natifs appliqués aux deux coques ajustées."
+    },
+    {
+      "id": "moral",
+      "secondes": 1472.753,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\31-moral.jpg",
+      "observation": "Moral des deux flottes tiré ; Compétence alliée +2 choisie manuellement pour le round suivant."
+    },
+    {
+      "id": "round-flotte",
+      "secondes": 1514.187,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\32-round-flotte.jpg",
+      "observation": "Bataille conservée au round 2, phase manœuvre ; données prêtes pour le contrôle de persistance."
+    },
+    {
+      "id": "persistance",
+      "secondes": 1576.992,
+      "image": "C:\\Projet_David\\GM-OS-v5\\output\\videos-explicatives\\traveller\\2026-11-30-r1\\prises-r1\\calage\\33-persistance.jpg",
+      "observation": "Rechargement réel : vaisseau, caisse, cargaison, saut clos, maintenance et bataille round 2 identiques."
+    }
+  ],
+  "controleVisuelExecute": false
+}

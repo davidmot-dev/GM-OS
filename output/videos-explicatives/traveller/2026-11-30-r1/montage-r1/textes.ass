@@ -1,0 +1,79 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 1228
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,39,&H00FFFFFF,&H00FFFFFF,&H00101B20,&H00101B20,0,0,0,0,100,100,0,0,1,1,0,2,40,40,36,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,00:00:00.00,00:00:13.08,Default,,0,0,0,,Traveller, livre v2.2 et Garde Haute. Pilote\N2.3.0, module 5.0.0. Voici les cinq ateliers\Nsur une campagne de test.
+Dialogue: 0,00:00:21.21,00:00:33.19,Default,,0,0,0,,Exemple préparé : les dés du module valent\Nquatre. Les effets saisis viennent aussi d’un\Nexemple ;
+Dialogue: 0,00:00:33.19,00:00:41.90,Default,,0,0,0,,aucun jet de compétence n’est lancé ici.
+Dialogue: 0,00:00:46.40,00:01:01.83,Default,,0,0,0,,La Noctule utilise ici le Franc-Marchand du\Nlivre. Ce choix prépare ses jauges et ses\Ncapacités.
+Dialogue: 0,00:01:11.91,00:01:27.89,Default,,0,0,0,,200 tonnes, Saut 1, coque 80 et 21 tonnes de\Ncarburant. Ce modèle est livré sans arme.
+Dialogue: 0,00:01:32.40,00:01:42.74,Default,,0,0,0,,Nora pilote ; Ilan prépare le saut. Affectez\Nleurs personnages aux postes du bord.
+Dialogue: 0,00:02:02.23,00:02:13.67,Default,,0,0,0,,Les postes référencent les Voyageurs. Ils ne\Ncopient pas leurs compétences et ne lancent\Naucun test.
+Dialogue: 0,00:02:18.20,00:02:29.63,Default,,0,0,0,,La carte et le commerce partagent les mêmes\Nmondes. Plaçons les deux escales fictives du\Nvoyage.
+Dialogue: 0,00:02:55.42,00:03:07.95,Default,,0,0,0,,Sel et le Relais sont des exemples de\Ncampagne. Le profil UWP donne leurs\Ncaractéristiques et leurs codes.
+Dialogue: 0,00:03:12.48,00:03:23.94,Default,,0,0,0,,Pour inventer un voisin, générez une\Nproposition. Elle ne devient un monde conservé\Nqu’après votre choix.
+Dialogue: 0,00:03:36.50,00:03:45.22,Default,,0,0,0,,Veille rejoint la carte. Générer et garder\Nsont deux décisions séparées.
+Dialogue: 0,00:03:49.76,00:04:01.73,Default,,0,0,0,,Fixez Sel comme escale, puis le Relais comme\Ndestination. Le module mesure la distance\Nentre les hexagones.
+Dialogue: 0,00:04:20.12,00:04:31.56,Default,,0,0,0,,Le commerce reçoit le même trajet d’un parsec.\NLa voie dessinée sert de repère de campagne.
+Dialogue: 0,00:04:36.08,00:04:49.87,Default,,0,0,0,,Le bord possède sa propre caisse. Notez une\Navance pour financer le voyage.
+Dialogue: 0,00:05:04.01,00:05:18.89,Default,,0,0,0,,L’avance est un mouvement manuel. L’amarrage\Nest calculé puis débité et inscrit dans\Nl’historique.
+Dialogue: 0,00:05:23.44,00:05:37.31,Default,,0,0,0,,Saisissez l’Effet du test de commerce. Le\Nmodule cherche ensuite le trafic disponible.
+Dialogue: 0,00:05:50.24,00:06:06.22,Default,,0,0,0,,Le passage est encaissé à l’embarquement. La\Ncabine et les bagages occupent de la place à\Nbord.
+Dialogue: 0,00:06:10.72,00:06:25.60,Default,,0,0,0,,Le fret se prend par lots entiers.\NContrairement aux passagers, il sera payé à\Ndestination.
+Dialogue: 0,00:06:32.52,00:06:47.42,Default,,0,0,0,,Le lot occupe la soute. La caisse ne reçoit\Nencore aucun paiement pour ce fret.
+Dialogue: 0,00:06:51.92,00:07:08.44,Default,,0,0,0,,Le commerce spéculatif engage l’argent du\Nbord. Sana utilise ici Courtier 2 et un Effet\Npréparé de deux.
+Dialogue: 0,00:07:21.38,00:07:36.27,Default,,0,0,0,,L’achat débite la caisse. La marchandise, son\Ncoût et son origine sont conservés en soute.
+Dialogue: 0,00:07:40.80,00:07:55.69,Default,,0,0,0,,Le trajet demande un parsec. Le module\Ncontrôle le Saut, le carburant et l’énergie\Ndisponibles.
+Dialogue: 0,00:08:06.36,00:08:20.32,Default,,0,0,0,,Le Franc-Marchand doit consacrer 20 tonnes au\Nsaut. L’astrogation précède l’ingénierie.
+Dialogue: 0,00:08:24.84,00:08:41.91,Default,,0,0,0,,Le test d’Astrogation est Facile, avec MD\Nmoins un pour ce trajet. Saisissez son Effet\Nobtenu à la table.
+Dialogue: 0,00:08:49.85,00:09:06.38,Default,,0,0,0,,La chaîne de tâches fournit le MD de\Nl’Ingénieur. Le module affiche les\Nmodificateurs à reprendre au test.
+Dialogue: 0,00:09:10.92,00:09:24.96,Default,,0,0,0,,Après le test d’Ingénieur Propulseur-S,\Nsaisissez son Effet. Le module résout le\Ndépart.
+Dialogue: 0,00:09:32.89,00:09:49.97,Default,,0,0,0,,Le saut consomme 20 tonnes. Sa durée est\Ncalculée ; la sortie de l’Espace-S reste une\Ndécision du meneur.
+Dialogue: 0,00:09:54.48,00:10:04.36,Default,,0,0,0,,La durée fictionnelle est écoulée. Terminez le\Nsaut, puis indiquez la nouvelle escale.
+Dialogue: 0,00:10:28.21,00:10:36.91,Default,,0,0,0,,Au Relais, choisissez aussi la prochaine\Ndestination.
+Dialogue: 0,00:10:36.91,00:10:46.71,Default,,0,0,0,,Le panneau des contrats ne s’affiche\Nactuellement que si un trajet est défini.
+Dialogue: 0,00:10:51.20,00:11:07.73,Default,,0,0,0,,Le fret est arrivé à sa destination. Livrez\Nles contrats pour libérer la soute et régler\Nles paiements.
+Dialogue: 0,00:11:12.60,00:11:28.59,Default,,0,0,0,,Le fret est encaissé maintenant. Le passager\Ndébarque ; son passage avait déjà été payé au\Ndépart.
+Dialogue: 0,00:11:33.12,00:11:49.64,Default,,0,0,0,,La marchandise achetée reste votre propriété.\NTrouvez un acheteur au Relais, puis comparez\Nson prix au coût d’achat.
+Dialogue: 0,00:12:00.55,00:12:16.53,Default,,0,0,0,,La vente crédite la caisse et libère la tonne.\NLe mouvement permet de retrouver le montant\Nencaissé.
+Dialogue: 0,00:12:21.04,00:12:38.11,Default,,0,0,0,,Il reste une tonne de carburant. Rachetez les\N20 tonnes consommées au tarif raffiné de 500\NCr par tonne.
+Dialogue: 0,00:12:48.78,00:13:05.84,Default,,0,0,0,,Le réservoir revient à 21 tonnes. Les 10 000\NCr de carburant sont portés au compte de la\Npériode.
+Dialogue: 0,00:13:10.32,00:13:26.30,Default,,0,0,0,,Le récapitulatif réunit prêt, vie à bord,\Ncarburant, maintenance et salaires. Lisez le\Ntotal avant de payer.
+Dialogue: 0,00:13:33.30,00:13:51.46,Default,,0,0,0,,La caisse est débitée du total affiché. La\Npériode est archivée ; le carburant ne sera\Npas refacturé à la suivante.
+Dialogue: 0,00:13:56.00,00:14:06.89,Default,,0,0,0,,La Noctule n’était pas armée. Cet exemple\Najoute une tourelle simple équipée d’un laser\Npulsé.
+Dialogue: 0,00:14:18.74,00:14:31.27,Default,,0,0,0,,La monture consomme un Point d’emport. Ce\Npupitre règle l’armement ; il ne facture pas\Nun chantier naval.
+Dialogue: 0,00:14:35.76,00:14:46.30,Default,,0,0,0,,Une Corvette de patrouille intercepte la\NNoctule. Le meneur prépare l’adversaire et la\Nportée.
+Dialogue: 0,00:15:02.21,00:15:14.75,Default,,0,0,0,,Les jauges et les armes viennent de la fiche\Ndu livre. La Vigie commence ici à courte\Nportée.
+Dialogue: 0,00:15:19.24,00:15:35.77,Default,,0,0,0,,Saisissez 2D plus Pilote : douze dans cet\Nexemple. Le module ajoute la Poussée ;\Nl’adversaire est tiré.
+Dialogue: 0,00:15:49.73,00:16:08.45,Default,,0,0,0,,L’ordre est affiché avec les phases du round.\NChacun agit suivant cet ordre ; le meneur\Ngarde la main sur les étapes.
+Dialogue: 0,00:16:12.96,00:16:29.48,Default,,0,0,0,,Choisissez le laser et la Vigie. Les MD\Naffichés servent au test d’Artilleur ;\Nsaisissez ensuite son Effet.
+Dialogue: 0,00:16:38.47,00:16:58.27,Default,,0,0,0,,Effet trois moins évitement un : deux. Les dés\Ndonnent huit ; ajoutez deux, retirez quatre de\Nblindage : six dégâts à la Vigie.
+Dialogue: 0,00:17:02.76,00:17:18.74,Default,,0,0,0,,La Vigie répond avec son laser. Cette fois le\Nmodule tire le jet d’attaque de l’équipage\Nadverse.
+Dialogue: 0,00:17:30.78,00:17:47.86,Default,,0,0,0,,La Noctule perd dix points de coque. Les\Ncritiques touchent aussi son Propulseur-M : sa\NPoussée tombe à zéro.
+Dialogue: 0,00:17:52.36,00:18:07.24,Default,,0,0,0,,Passez aux actions, puis au round suivant pour\Nvoir les ressources du round se renouveler.
+Dialogue: 0,00:18:17.24,00:18:32.68,Default,,0,0,0,,Terminer retire la rencontre, sans réparer le\Nvaisseau. Les dommages restent sur la fiche du\Nbord.
+Dialogue: 0,00:18:37.24,00:18:49.21,Default,,0,0,0,,Garde Haute enrichit aussi cet onglet : baies,\Ntorpilles et écrans. Regardons une petite baie\Nde torpilles.
+Dialogue: 0,00:19:04.99,00:19:18.62,Default,,0,0,0,,Le type de munition et les Points d’emport se\Nlisent ici. L’exemple retire la baie avant la\Nbataille de flottes.
+Dialogue: 0,00:19:23.16,00:19:35.14,Default,,0,0,0,,Le combat entre flottes suit un autre calcul.\NDeux unités suffisent ici pour rendre les\Ngestes lisibles.
+Dialogue: 0,00:19:52.61,00:20:05.68,Default,,0,0,0,,Ce petit banc de démonstration utilise les\Nrègles de flotte de Garde Haute, prévues pour\Ndes batailles plus grandes.
+Dialogue: 0,00:20:10.20,00:20:27.50,Default,,0,0,0,,Ces corvettes de démonstration reçoivent\Nchacune un faisceau de particules. Modifiez la\Nfiche de chaque camp avant la bataille.
+Dialogue: 0,00:20:48.88,00:21:03.23,Default,,0,0,0,,Les deux camps disposent du même armement\Najouté. Les fiches restent des exemples ;
+Dialogue: 0,00:21:03.23,00:21:15.94,Default,,0,0,0,,le module ne vérifie pas leur construction\Nnavale.
+Dialogue: 0,00:21:20.48,00:21:37.55,Default,,0,0,0,,Dépliez une fiche : la saisie est à gauche,\Nles valeurs calculées à droite. Choisissez\Naussi le vaisseau amiral.
+Dialogue: 0,00:21:49.54,00:22:06.49,Default,,0,0,0,,MD offensif, blindage de flotte et coque\Najustée sont calculés. Les champs de\Ncorrection permettent un arbitrage explicite.
+Dialogue: 0,00:22:11.04,00:22:29.20,Default,,0,0,0,,L’Initiative de flotte emploie les moyennes du\Ncamp. Nous saisissons huit pour les 2D et un\NEffet de Tactique de un.
+Dialogue: 0,00:22:43.16,00:22:58.36,Default,,0,0,0,,Les phases sont Manœuvre, Attaque, Actions. La\Nportée commune et l’ordre des flottes restent\Naffichés.
+Dialogue: 0,00:23:02.88,00:23:20.50,Default,,0,0,0,,Le tir standard de flotte ne demande pas de\Njet pour toucher. Lisez la formule avant de\Nrésoudre le tir.
+Dialogue: 0,00:23:35.39,00:23:52.47,Default,,0,0,0,,Le facteur d’attaque et le blindage\Ndéterminent les dégâts. Les deux coques\Najustées et le journal montrent le bilan.
+Dialogue: 0,00:23:56.96,00:24:15.13,Default,,0,0,0,,En Actions, le module tire le Moral. Le livre\Nlaisse au meneur le choix de son effet sur la\NCompétence suivante.
+Dialogue: 0,00:24:26.67,00:24:42.11,Default,,0,0,0,,Le jet est calculé ; l’interprétation du Moral\Nreste manuelle. Le choix de Compétence est\Nenregistré.
+Dialogue: 0,00:24:46.64,00:25:02.07,Default,,0,0,0,,Avancez au round suivant. Les valeurs du\Nnouveau round reprennent les choix et les\Npertes précédents.
+Dialogue: 0,00:25:08.01,00:25:25.63,Default,,0,0,0,,La bataille reste ouverte pour la reprise. La\Nbataille de flottes et le combat du vaisseau\Nont des états distincts.
+Dialogue: 0,00:25:30.16,00:25:41.11,Default,,0,0,0,,Rechargeons la fenêtre pour retrouver le\Ntravail enregistré : voyage, caisse, dommages\Net bataille.
+Dialogue: 0,00:26:10.72,00:26:25.44,Default,,0,0,0,,Les états sont retrouvés après rechargement.\NLe film montre le poste MJ ; la réception sur\Nune vraie tablette reste à vérifier.
