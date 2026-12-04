@@ -21,7 +21,6 @@ export interface PaireSpirituelle {
     attaquantId: string;
     /** `b` : sa cible. */
     cibleId: string;
-    ouverteAuRound: number;
     /** Le dernier round où l'opposition a été résolue. */
     resolueAuRound?: number;
     /** Le camp qui a annoncé se désengager à la fin du round (p. 370). */
@@ -90,7 +89,7 @@ export const useCombatSpirituelStore = create<CombatSpirituelState>()(
                     return { ok: false, raison: 'Après s’être retiré, l’esprit doit rester visible un round de mêlée avant de reprendre le combat (p. 370).' };
                 }
                 const id = nouvelId();
-                set({ paires: { ...s.paires, [id]: { id, attaquantId, cibleId, ouverteAuRound: round } } });
+                set({ paires: { ...s.paires, [id]: { id, attaquantId, cibleId } } });
                 return { ok: true, id };
             },
             marquerResolue: (id, round) => set(s => (s.paires[id]

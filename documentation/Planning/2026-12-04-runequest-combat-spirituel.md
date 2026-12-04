@@ -297,7 +297,7 @@ avec ses coups localisés. Prompt, écrit depuis le code :
       deux réussites, donc une égalité ; l'essai a été corrigé, pas la règle.
 - [x] T3 · Le magasin `useCombatSpirituelStore.ts` — couvre C12, C18 · essai : test du magasin,
       cas ajouté à `persistanceEntreFenetres.test.ts` · touche src/ ⛔
-      **Fait le 04/12** : paires (attaquant, cible, round d'ouverture, `resolueAuRound`,
+      **Fait le 04/12** : paires (attaquant, cible, `resolueAuRound`,
       désengagement annoncé), statut chamanique et armure spirituelle par combattant, `retraites`
       (un esprit retiré ne réengage pas le même round, p. 370) ; `peutSeResoudre`,
       `pairesAuPlateau` ; clé `gmos-combat-spirituel` en `stockageLocalDuMJ()`, aucune copie des
@@ -305,6 +305,7 @@ avec ses coups localisés. Prompt, écrit depuis le code :
       src/modules/combat/persistanceEntreFenetres.test.ts src/utils/ecritureReserveeAuMJ.test.ts`
       → 23/23 (le MJ écrit sur le disque, puis le hub et le projecteur n'y changent rien) ;
       `npx tsc -b` → 0.
+      - **Repris le 04/12** : Le push du 04/12 a été refusé : deux gardes de la suite complète accrochaient ce magasin, et je ne les avais pas lancées. `nomsSansEcrivainNiLecteur` refusait `ouverteAuRound`, écrit et jamais lu (supprimé), ainsi que `resolueAuRound` et `retraites`, lus seulement par le magasin (tolérés avec leur raison). `registreComplet` exigeait de classer le magasin pour la purge : déclaré hors périmètre, car c'est l'état du plateau, sans clé de campagne. Corrigé le 04/12 (GM-OS fermé, dit par David). Vérifié : les deux gardes, `src/services/purge` et `src/modules/combat` → 133 fichiers, 1 051/1 051 ; `tsc -b` 0 ; eslint 0.
 - [x] T4 · L'esprit au plateau : `Combatant.desincarne`, fabrication (PM = POU, dégâts de la
       table), carte sans jauge de PV ni coups localisés, RA 12 dans les rangs d'action — couvre
       C16, C17 · essai : test de la fabrication, `PanneauDesRangsDAction.test.tsx`, test de la

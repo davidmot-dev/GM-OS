@@ -16128,6 +16128,7 @@ combat spirituel ».
 - **T3 fait le 04/12** : le magasin `combat/useCombatSpirituelStore.ts` (paires, une
   résolution par round, retraite d'un round, statut et armure), `gmos-combat-spirituel` réservé
   au meneur. **Vérifié** : 23 essais (magasin, persistance entre fenêtres, garde), `tsc -b` 0.
+  - **Repris le 04/12** : Le push du 04/12 a été refusé : deux gardes de la suite complète accrochaient ce magasin, et je ne les avais pas lancées. `nomsSansEcrivainNiLecteur` refusait `ouverteAuRound`, écrit et jamais lu (supprimé), ainsi que `resolueAuRound` et `retraites`, lus seulement par le magasin (tolérés avec leur raison). `registreComplet` exigeait de classer le magasin pour la purge : déclaré hors périmètre, car c'est l'état du plateau, sans clé de campagne. Corrigé le 04/12 (GM-OS fermé, dit par David). Vérifié : les deux gardes, `src/services/purge` et `src/modules/combat` → 133 fichiers, 1 051/1 051 ; `tsc -b` 0 ; eslint 0.
 - **T4 fait le 04/12** : l'esprit au plateau — `combat/logic/espritDeRuneQuest.ts`,
   `Combatant.desincarne` ; sur sa carte, ni console de santé, ni coups localisés, ni jauge sans
   valeur (les PM restent) ; RA 12 aux rangs d'action. **Vérifié** : `src/modules/combat` 128

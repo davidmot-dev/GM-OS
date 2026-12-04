@@ -188,6 +188,10 @@ const TOLERES: Record<string, string> = {
     'resetTensionClock': "⚠️ useClockStore : implémentée, aucun appelant — une horloge de tension ne se remet pas à zéro",
     'setActiveCalendar': "⚠️ useClockStore : implémentée, aucun appelant — le calendrier actif ne se choisit pas",
     'setGems': "⚠️ useGemStore : implémentée, aucun appelant",
+
+    // 04/12/2026, combat spirituel de RuneQuest (registre § 315) : lus par le magasin lui-même.
+    'resolueAuRound': "useCombatSpirituelStore : écrit par marquerResolue, lu par peutSeResoudre — une opposition par round (p. 368)",
+    'retraites': "useCombatSpirituelStore : écrit par fermer, lu par engager — l'esprit retiré reste visible un round (p. 370)",
 };
 
 /** Les noms déclarés dans `chemin` qui n'apparaissent dans aucun autre fichier. */

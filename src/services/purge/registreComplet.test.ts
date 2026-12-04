@@ -125,6 +125,7 @@ const HORS_PERIMETRE: Record<string, string> = {
     useGemStore: 'Déclaré dans le registre du pilote (surcharges par système).',
     useJournalDesLacunes: 'Déclaré dans le registre du pilote.',
     useCombatStore: 'Déclaré dans le registre de campagne (combats garés par scène).',
+    useCombatSpirituelStore: 'Le combat spirituel en cours sur le plateau (paires, statuts, armures, par id de combattant), sans clé de campagne ni de jeu ; « Clore le combat spirituel » le vide, et une paire dont les combattants ont quitté le plateau ne s’affiche plus (§ 315).',
     useBestiaireStore: 'Déclaré dans le registre du pilote.',
     useFavoriteStore: 'Déclaré dans le registre de campagne.',
     useJournalStore: 'Déclaré dans le registre de campagne.',

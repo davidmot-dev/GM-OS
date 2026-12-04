@@ -16,7 +16,7 @@ describe('les paires engagées', () => {
         const un = engager('esprit-1', 'vasana');
         const deux = engager('esprit-2', 'vasana');
         expect(Object.keys(store().paires)).toEqual([un, deux]);
-        expect(store().paires[un]).toMatchObject({ attaquantId: 'esprit-1', cibleId: 'vasana', ouverteAuRound: 1 });
+        expect(store().paires[un]).toMatchObject({ attaquantId: 'esprit-1', cibleId: 'vasana' });
     });
 
     it('refuse la même paire deux fois, et un combattant contre lui-même', () => {
