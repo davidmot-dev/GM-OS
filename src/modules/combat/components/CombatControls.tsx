@@ -17,6 +17,7 @@ import PanneauDAlternance from './PanneauDAlternance';
 import PanneauDuPaquetDAction from './PanneauDuPaquetDAction';
 import PanneauDesPhases from './PanneauDesPhases';
 import PanneauDesRangsDAction from './PanneauDesRangsDAction';
+import PanneauDuCombatSpirituel from './PanneauDuCombatSpirituel';
 import PanneauDuRoundDeDegenesis from './PanneauDuRoundDeDegenesis';
 import LoisDuCosm from '../../session/components/LoisDuCosm';
 import { PreparationDInitiativeTraveller } from './PreparationDInitiativeTraveller';
@@ -468,6 +469,13 @@ const CombatControls: React.FC = () => {
                 </>
                 )}
             </div>
+
+            {/* RuneQuest, § 315 (04/12/2026) : le combat spirituel, résolu au RA 12, sous les rangs d'action. */}
+            {activeDriver?.combat?.combatSpirituel && (
+                <div className="mb-4">
+                    <PanneauDuCombatSpirituel />
+                </div>
+            )}
 
             {/* Ornements visibles (2026-10-13, David) : l'initiative, puis la liste. */}
             <Separateur className="mb-4" />

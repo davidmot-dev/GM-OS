@@ -2155,6 +2155,24 @@ export function controlerLePilote(
         }
     }
 
+    // ---- Le combat spirituel (RuneQuest, pilote 2.4.0, 04/12/2026, § 315) ----
+    const spirituel = driver.combat?.combatSpirituel;
+    if (spirituel) {
+        if (spirituel.mecanique !== 'runequest') {
+            erreur('combat.combatSpirituel.mecanique', `« ${String(spirituel.mecanique)} » n'est pas une règle de combat spirituel connue. La seule admise est : runequest.`);
+        }
+        const lus = [['competence', 'la compétence de Combat spirituel'], ['pou', 'le POU'], ['cha', 'le CHA'], ['pm', 'les points de magie'],
+            ['pmMax', 'le maximum de points de magie'], ['degats', 'les dégâts de combat spirituel'], ['danse', 'la Danse spirituelle']] as const;
+        for (const [cle, quoi] of lus) {
+            const champ = spirituel[cle];
+            if (champ === undefined) {
+                if (['competence', 'pou', 'cha', 'pm'].includes(cle)) erreur(`combat.combatSpirituel.${cle}`, `Le combat spirituel ne dit pas où lire ${quoi}.`);
+            } else if (!tousLesChamps.has(champ)) {
+                erreur(`combat.combatSpirituel.${cle}`, `Le combat spirituel lit ${quoi} dans « ${champ} », absent de la fiche.`);
+            }
+        }
+    }
+
     // ---- Degenesis : deux pistes de santé, l'initiative en succès (2026-10-30) ----
     const pistes = driver.combat?.pistesDeSante;
     if (pistes) {

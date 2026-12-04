@@ -24,6 +24,7 @@ vi.mock('../../utils/windowRole', () => ({
 }));
 
 const { useCombatStore } = await import('./useCombatStore');
+const { useCombatSpirituelStore } = await import('./useCombatSpirituelStore');
 const { viderLesEcrituresDifferees } = await import('../../utils/ecritureReserveeAuMJ');
 
 /**
@@ -109,6 +110,22 @@ describe('la persistance du plateau entre fenêtres', () => {
 
         expect(persiste()?.combatsGares['sc-07']).toBeTruthy();
         expect(persiste()?.sceneId).toBe('sc-12');
+    });
+
+    /** Le combat spirituel de RuneQuest (§ 315, T3, C12) : ses paires survivent au hub et au projecteur. */
+    it('les paires du combat spirituel se persistent depuis le MJ, et ni le hub ni le projecteur ne les écrasent', () => {
+        const cle = 'gmos-combat-spirituel';
+        const surDisque = () => { viderLesEcrituresDifferees(); const b = localStorage.getItem(cle); return b ? JSON.parse(b).state : null; };
+        useCombatSpirituelStore.getState().clore();
+        const r = useCombatSpirituelStore.getState().engager('esprit-1', 'vasana', 1);
+        expect(r.ok).toBe(true);
+        expect(Object.keys(surDisque()?.paires ?? {})).toHaveLength(1);
+
+        for (const fenetre of ['hub', 'projector']) {
+            role.current = fenetre;
+            useCombatSpirituelStore.setState({ paires: {} });
+            expect(Object.keys(surDisque()?.paires ?? {})).toHaveLength(1);
+        }
     });
 
     it('la lecture reste ouverte au hub — sans quoi il ne pourrait plus s’hydrater', async () => {

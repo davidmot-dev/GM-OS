@@ -35,9 +35,14 @@
 #   attributs, les zones et les modificateurs de catégorie (p. 54-59) ; `jet.runequest.magie`, les PM et,
 #   par culte, sa réserve de points de Rune et sa Vénération (p. 54, 313-315) ; `jet.runequest.progression`,
 #   les Runes et leurs paires, les Passions et le modificateur de chaque section (p. 228-236, 415) ;
-# - version 2.3.0.
+# - le combat spirituel (2.4.0, registre § 315, demandé par David le 04/12/2026, « spécifie le combat
+#   spirituel », puis « lance T1 ») : `combat.combatSpirituel` nomme la compétence, le POU, le CHA, les
+#   PM et leur maximum, les dégâts saisis et la Danse spirituelle (p. 365-371) ; la fiche ne change pas ;
+# - version 2.4.0.
 #
 # Usage : python -I -X utf8 outils/runequest/finir_runequest.py <export forgé> <sortie .gmos-driver>
+# L'entrée peut être le dernier export de David (même identifiant) : ce qu'il a ajouté dans
+# l'application (bannière, identité visuelle, 21/11) passe tel quel.
 import json, os, sys, zipfile
 
 entree, sortie = sys.argv[1:3]
@@ -335,6 +340,11 @@ combat['coupsLocalises'] = {
     'mecanique': 'runequest',
     'zones': {cle.replace('_', '-'): {'pv': f'pv_{cle}', 'armure': f'pa_{cle}', 'degats': f'degats_{cle}'} for cle, _, _ in LOCALISATIONS},
 }
+# Le combat spirituel (2.4.0, p. 365-371) : l'opposition au RA 12, les dégâts POU + CHA retirés des PM.
+combat['combatSpirituel'] = {
+    'mecanique': 'runequest', 'competence': 'combat_spirituel', 'pou': 'pou', 'cha': 'cha',
+    'pm': 'points_de_magie', 'pmMax': 'pm_max', 'degats': 'degats_spirituels', 'danse': 'danse_spirituelle',
+}
 combat['statsToTrack'] = [
     {'fieldId': 'points_de_vie', 'label': 'Points de vie', 'isMainHP': True, 'isResource': True, 'max': 'pv_max'},
     {'fieldId': 'points_de_magie', 'label': 'Points de magie (PM)', 'isMainHP': False, 'isResource': True, 'max': 'pm_max'},
@@ -346,7 +356,7 @@ pilote['ui_config']['gauges'] = [
     {'fieldId': 'points_de_magie', 'label': 'Points de magie (PM)', 'color': '#3b82f6', 'style': 'bar'},
     {'fieldId': 'points_de_rune', 'label': 'Points de Rune (PR)', 'color': '#a855f7', 'style': 'bar'},
 ]
-pilote['version'] = '2.3.0'
+pilote['version'] = '2.4.0'
 
 ids = [f['id'] for s in etat['sheetTemplate']['sections'] for f in s['fields']]
 doublons = sorted({i for i in ids if ids.count(i) > 1})
@@ -360,7 +370,8 @@ lus += [v for k, v in rq['derives'].items() if isinstance(v, str)] + list(rq['de
     + list(rq['derives']['zones'].values()) + list(rq['derives']['modificateurs'].values()) \
     + [m['champ'] for m in rq['derives']['modificateursDArmes']] \
     + [rq['magie'][k] for k in ('pm', 'pmMax', 'pou')] + [v for c in rq['magie']['cultes'] for v in c.values()] \
-    + rq['progression']['runes'] + rq['progression']['passions'] + list(rq['progression']['categories'].values())
+    + rq['progression']['runes'] + rq['progression']['passions'] + list(rq['progression']['categories'].values()) \
+    + [v for k, v in combat['combatSpirituel'].items() if k != 'mecanique']
 sections_de_la_fiche = {s['id'] for s in etat['sheetTemplate']['sections']}
 sans_section = [s for s in rq['progression']['categories'] if s not in sections_de_la_fiche]
 if sans_section:

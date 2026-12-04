@@ -4,7 +4,8 @@
 > 2026-10-30**, version **2.3.0** — les coups localisés de Combat-OS ajoutés le même jour,
 > affichage des PV de la cible corrigé le **2026-11-01** dans l'application ; **dégâts de
 > l'attaque et rangs d'action selon l'action** le **2026-11-03** (RQ-A3, RQ-A4) ; **attributs
-> calculés, magie, inspiration et expérience** le même jour (RQ-A5, RQ-A6)
+> calculés, magie, inspiration et expérience** le même jour (RQ-A5, RQ-A6) ; **combat
+> spirituel** le **2026-12-04** (RQ-A7, pilote **2.4.0**)
 > (`Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver`, construit par
 > `outils/runequest/finir_runequest.py`). Thème `runequest` et fiche de personnage
 > HTML `runequest-fr` livrés le même jour, la fiche reliée champ par champ. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -20,6 +21,11 @@ esquive — jusqu'au coup porté, et Combat-OS compose le **rang d'action** selo
 Depuis la 2.3.0, les **attributs** se calculent depuis les caractéristiques, un **sort** se paie
 selon le niveau du jet, l'**inspiration** tient toute la situation, et l'**expérience** se coche
 puis se teste en fin de saison.
+
+**Pilote 2.4.0 — 04/12/2026, à réimporter avec « Remplacer ».** Même identifiant, même fiche :
+rien n'est à ressaisir. Le pilote ajoute le bloc `combat.combatSpirituel`, qui nomme les champs
+lus par le [combat spirituel](#le-combat-spirituel--04122026) : Combat spirituel, POU, CHA,
+points de magie, dégâts de combat spirituel, Danse spirituelle.
 
 **Pilote 2.3.0 — 03/11/2026, réimporté avec « Remplacer » et essayé par David le jour même.** Même identifiant, même fiche de
 320 champs : rien n'est à ressaisir. Le pilote nomme ce que lisent les attributs calculés
@@ -384,6 +390,48 @@ Au total, **1 ou 2 points** : inconscient ; **0 ou moins** : mort à la fin du r
 Les boutons **Dégâts** et **Soins** du panneau de santé restent ceux du **total seul** : un
 poison, une chute, une hémorragie ne visent pas de zone (« sauf cas particuliers », p. 146).
 
+### Le combat spirituel — 04/12/2026
+
+![Le panneau du combat spirituel : l'Ombre du tumulus contre Vasana, résolue au RA 12 — Vasana l'emporte d'une spéciale, l'ombre perd deux fois 1D6+3 PM sur ses 20](captures/jeu-runequest-combat-spirituel.jpg)
+
+Sous le bloc d'initiative de Combat-OS, le panneau **Combat spirituel** tient les combats entre
+un esprit et un combattant, **chaque round au RA 12** (p. 368).
+
+1. **Faire paraître un esprit** : nom, POU, CHA, Combat spirituel. Le champ propose POU×5, la
+   règle des éditions précédentes : la 7e édition renvoie au *Bestiaire* (p. 366). Le bouton
+   **Esprit ordinaire** tire POU 3D6+6 et CHA 3D6 (p. 365). L'esprit entre au plateau sans
+   points de vie ni zones, avec des PM égaux à son POU. **Contre** l'engage aussitôt.
+2. **Engager** : un esprit déjà au plateau contre une cible, PJ, PNJ de la Galerie ou autre
+   esprit. Plusieurs esprits peuvent viser la même cible : chacun fait sa paire, et la cible
+   un test par esprit (p. 366, 368).
+3. Dans chaque paire, deux colonnes : l'**esprit** en lapis, l'**incarné** en jade. Chacune montre
+   le Combat spirituel, les PM et leur jauge, les dégâts (le détail en infobulle) et l'**armure
+   spirituelle**, à saisir. Le **statut chamanique** de l'incarné (assistant +1, chaman +3)
+   s'ajoute aux dégâts lus sur sa fiche.
+4. **Chaque D100** se saisit (« 00 » vaut 100), se lance au bouton, ou reste vide : GM-OS le
+   lance. **Résoudre au RA 12** : une seule fois par round.
+
+GM-OS applique le livre (p. 142 avec l'errata, p. 368-370) :
+
+- l'opposition : le **meilleur niveau** l'emporte ; à même niveau, égalité, et deux critiques
+  frappent chacun l'autre ;
+- les **dégâts** retirent des PM sur la fiche du perdant, moins l'armure spirituelle ; une
+  **spéciale** les double, une **critique** lance deux fois la formule et traverse l'armure ;
+- sur une spéciale ou une critique, un incarné perd **1 PV par D6 lancé**, sur une zone tirée au
+  D20, son armure physique ignorée ;
+- les **échecs critiques** se tirent sur la table de la p. 370. Les PM perdus, les PV, les
+  dégâts infligés à soi-même, la compétence **réduite de moitié** pendant deux rounds (en ocre)
+  et la fin du combat s'appliquent ; le reste se dit ;
+- **à 0 PM**, la paire se ferme : un bandeau mûre dit ce qu'il advient, jusqu'à **Compris** ;
+- la **ligne d'issue** dit les deux jets, les dégâts et leur détail ; le journal la garde.
+
+Pour sortir du combat : **Danse spirituelle** de la cible (un test réussi la désengage, sans
+opposition ce round), ou **Désengagement annoncé** puis l'opposition gagnée (p. 370). Un esprit
+qui s'en va de lui-même : **Fermer la paire**. **Clore le combat spirituel** vide toutes les
+paires. Le joueur voit ses PM sur sa fiche : rien ne s'affiche sur les tablettes.
+
+La règle est aussi au corpus de l'Oracle : `docs/systems/runequest/rules/combat-spirituel.md`.
+
 ## Ce qui reste à la table
 
 - **La durabilité des armes** et les **tables d'échecs critiques** : le bloc des dégâts les
@@ -396,3 +444,7 @@ poison, une chute, une hémorragie ne visent pas de zone (« sauf cas particulie
 - **Les effets d'une localisation** se disent, ils ne s'appliquent pas seuls : le combat au sol
   (attaque divisée par deux, +40 % pour l'adversaire), l'hémorragie et ses minutes, le PV perdu
   à chaque round d'une tête au double se jouent à la table (p. 147-148).
+- **Le combat spirituel** : la **possession** (p. 370-371), les **armes enchantées et les sorts**
+  contre un esprit (p. 369-370), le contrôle d'un esprit vaincu par un chaman, le sort appris de
+  lui, et les échecs critiques qui ne se chiffrent pas (actions perdues, hallucination, objet
+  magique hors d’usage, séparation du corps) se jouent à la table.

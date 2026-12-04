@@ -2001,11 +2001,12 @@ async function scenesDeRuneQuest(c: ContexteDeScene): Promise<void> {
 
     // La fiche HTML runequest-fr (30/10), remplie depuis GM-OS par la correspondance.
     await ongletDeLaFiche(f, 'Fiche du jeu');
+    // Le moteur des fiches pèse 53 Mo : « Ouverture de la fiche… » dure plus de 15 s (comme Pendragon).
     const creerLaFiche = f.getByRole('button', { name: /Créer une fiche pour/ });
-    await expect(creerLaFiche).toBeEnabled({ timeout: 15_000 });
+    await expect(creerLaFiche).toBeEnabled({ timeout: 60_000 });
     await creerLaFiche.click();
     const ficheHtml = f.frameLocator('iframe').first();
-    await expect(ficheHtml.locator('[data-key="identity.name"]')).toHaveValue('Vasana', { timeout: 30_000 });
+    await expect(ficheHtml.locator('[data-key="identity.name"]')).toHaveValue('Vasana', { timeout: 60_000 });
     await expect(ficheHtml.locator('[data-key="attributes.power"]')).toHaveValue('15');
     await expect(ficheHtml.locator('[data-key="weapons.melee.0.name"]')).toHaveValue('Épée large');
     await expect(ficheHtml.locator('[data-key="runes.air.level"]')).toHaveValue('90');
@@ -2041,6 +2042,33 @@ async function scenesDeRuneQuest(c: ContexteDeScene): Promise<void> {
     // La notification du coup localisé dure trois secondes : elle couvrirait le panneau.
     await f.waitForTimeout(3_500);
     await photographierLePanneau(rangs, 'jeu-runequest-rangs-d-action');
+
+    // RQ-A7 (04/12, registre § 315, pilote 2.4.0) : le combat spirituel. Une ombre paraît contre
+    // Vasana (Combat spirituel 75 %, 1D6+3) ; Vasana tire 12, une spéciale, l'ombre 64 contre 50 % :
+    // l'ombre perd deux fois 1D6+3 PM sur ses 20, sans tomber à 0 (p. 368).
+    if (!c.pilote.gameDriver.combat?.combatSpirituel) return;
+    await ecrireLaFiche(c, { combat_spirituel: 75, degats_spirituels: '1D6+3', danse_spirituelle: 60 });
+    const spirituel = f.locator('section[data-combat-spirituel]');
+    await expect(spirituel).toBeVisible({ timeout: 15_000 });
+    await spirituel.getByRole('button', { name: 'Faire paraître un esprit', exact: true }).click();
+    await spirituel.getByLabel('Nom de l’esprit', { exact: true }).fill('Ombre du tumulus');
+    await spirituel.getByLabel('POU de l’esprit', { exact: true }).fill('20');
+    await spirituel.getByLabel('CHA de l’esprit', { exact: true }).fill('12');
+    await spirituel.getByLabel('Combat spirituel de l’esprit', { exact: true }).fill('50');
+    await spirituel.getByLabel('Engager l’esprit contre', { exact: true }).selectOption({ label: c.nom });
+    await spirituel.getByRole('button', { name: 'Paraître', exact: true }).click();
+    const paire = spirituel.locator(`section[aria-label="Paire Ombre du tumulus ⟷ ${c.nom}"]`);
+    await expect(paire).toBeVisible();
+    await expect(paire.locator('[data-cote="esprit"] [data-pm]')).toHaveText('20/20');
+    await paire.getByLabel('D100 de Ombre du tumulus', { exact: true }).fill('64');
+    await paire.getByLabel(`D100 de ${c.nom}`, { exact: true }).fill('12');
+    await paire.getByRole('button', { name: 'Résoudre au RA 12', exact: true }).click();
+    await expect(paire.locator('[data-issue]')).toContainText(`${c.nom} l’emporte`);
+    await expect(paire.locator('[data-deja-resolue]')).toBeVisible();
+    await expect(paire.locator('[data-cote="esprit"] [data-pm]')).not.toHaveText('20/20');
+    await expect(paire.locator('[data-zero-pm]')).toHaveCount(0);
+    await f.waitForTimeout(1_000);
+    await photographierLePanneau(spirituel, 'jeu-runequest-combat-spirituel');
 }
 
 /**

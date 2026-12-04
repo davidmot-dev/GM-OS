@@ -521,7 +521,11 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
             )}
 
             {/* ── 2. Sa santé, puis les gestes : dégâts, soins, fiche, calculer ── */}
-            {estUneFicheDeVoyageur(ficheLue.gabarit) ? <div className="p-3 space-y-2">
+            {/* RuneQuest (§ 315, 04/12/2026) : un esprit désincarné n'a ni points de vie ni corps (p. 365) — rien à encaisser ici ;
+                ses PM se suivent sur la jauge du jeu, et le combat spirituel se joue dans son panneau. */}
+            {combatant.desincarne ? <p data-esprit-desincarne className="px-3 py-2 text-ui-11 italic text-app-text/60">
+                Esprit désincarné : ni points de vie ni localisations ; ses points de magie se perdent en combat spirituel.
+            </p> : estUneFicheDeVoyageur(ficheLue.gabarit) ? <div className="p-3 space-y-2">
                 <p className="text-sm">{String((combatant.healthSystem?.data.rdd as {libelle?:string} | undefined)?.libelle ?? 'Santé RdD')} · {combatant.hp}/{combatant.hpMax}</p>
                 <div className="flex flex-wrap gap-2">
                     <Bouton aLaTable={regime.aLaTable} onClick={() => gmCustom('fiche-combattant',{combatantId:combatant.id})}>Encaisser / soins RdD</Bouton>
@@ -645,7 +649,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
             {/* Blade Runner : la protection se lance à chaque coup subi. */}
             <ProtectionDuCombattant combatant={combatant} valeurs={ficheLue.valeurs} />
             {/* RuneQuest : le coup reçu passe par l'armure et la zone avant le total. */}
-            <CoupsLocalisesDuCombattant combatant={combatant} valeurs={ficheLue.valeurs} />
+            {!combatant.desincarne && <CoupsLocalisesDuCombattant combatant={combatant} valeurs={ficheLue.valeurs} />}
             {activeDriver?.combat.alien?.actions&&<div className="mx-3 my-2"><ActionsAlien id={combatant.id}/></div>}
             {activeDriver?.combat.alien && <div className="mx-3 my-2"><SanteAlien regle={activeDriver.combat.alien}
                 valeurs={{ ...ficheLue.valeurs, [activeDriver.combat.alien.sante]: ficheLue.valeurs[activeDriver.combat.alien.sante] ?? combatant.hp ?? 0,
@@ -698,7 +702,8 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                         const sheetValRaw = sheetData?.[gaugeConfig.fieldId];
                         /* § 263, T20 : une figure du livre n'a pas les jauges que le livre ne lui donne pas
                            (le Sang-froid d'un adversaire de Blade Runner s'affichait « 0/10 »). */
-                        if (combatant.origineDuLivre && (sheetValRaw === undefined || sheetValRaw === '')) return null;
+                        // Un esprit de RuneQuest non plus (§ 315) : ses PM, oui ; ses PV et ses points de Rune, il n'en a pas.
+                        if ((combatant.origineDuLivre || combatant.desincarne) && (sheetValRaw === undefined || sheetValRaw === '')) return null;
                         /* Dune : « les personnages non joueurs n'utilisent pas de Détermination », le
                            meneur dépense 3 Menace à la place (livre p. 240) — la jauge n'a rien à dire
                            sur la carte d'un PNJ (§ 1 bis du 19/11, fait le 24/11 : « fais le 4 »). */

@@ -114,6 +114,18 @@ describe('les rangs d’action selon l’action (RQ-A4)', () => {
         expect(dernierConsigne()).toContain('RA 7 Yanioth — Hache de bataille');
     });
 
+    it('un esprit désincarné se range au RA 12, sans arme ni RA inventés (§ 315, p. 368)', () => {
+        useCombatStore.setState(s => ({ combatants: [...s.combatants,
+            { id: 'cb-esprit', name: 'Fantôme', init: 12, isPlayer: false, faction: 'enemy', statuses: [], desincarne: true,
+                sheetData: { pou: 18, cha: 12, points_de_magie: 18, combat_spirituel: 70 } }] }) as never);
+        render(<PanneauDesRangsDAction />);
+        expect(within(declaration('Fantôme')).queryByLabelText('Action de Fantôme')).toBeNull();
+        expect(declaration('Fantôme').querySelector('[data-rang-esprit]')?.textContent).toContain('RA 12');
+        fireEvent.click(screen.getByText('Ordonner le round'));
+        expect(useCombatStore.getState().combatants.at(-1)).toMatchObject({ name: 'Fantôme', init: 12 });
+        expect(dernierConsigne()).toContain('RA 12 Fantôme — combat spirituel');
+    });
+
     it('à DEX égale, les actions sont simultanées', () => {
         useSessionOSStore.setState(s => ({ entities: [{ ...s.entities[0], sheetData: { dex: 11, ra_dex: 3, ra_tai: 1 } }] }) as never);
         render(<PanneauDesRangsDAction />);

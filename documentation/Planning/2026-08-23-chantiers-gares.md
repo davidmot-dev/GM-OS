@@ -16101,10 +16101,57 @@ six campagnes et des deux films conformes, CRC des ZIP valides. Aucun lot régé
 ces constats. Aucun service lancé ni données personnelles lues. Les essais humains restent ceux
 des notices originales. [Périmètre, contrôles et reprise](2026-12-03-commit-noc-traveller-campagnes.md).
 
+### 315 · RuneQuest — le combat spirituel dans Combat-OS (spécifié) — 04/12/2026
+
+David : « donne moi des idées de modules supplémentaires pour Runequest », puis « spécifie le
+combat spirituel ».
+
+- **Spécifié, pas commencé.** [Spécification](2026-12-04-runequest-combat-spirituel.md) : 19
+  critères, 9 tâches, dont six qui touchent `src/` (⛔ GM-OS tournait le 04/12). Règles lues
+  en image dans le livre de base (p. 365-371) ; l'errata ne touche pas ces pages ; le corpus
+  n'avait aucune fiche sur le combat spirituel.
+- **Décisions de David du 04/12** : l'esprit entre par un bouton du panneau (« Faire paraître
+  un esprit ») ; le lot comprend la table des échecs critiques p. 370, avec ses effets chiffrés
+  appliqués, et l'armure spirituelle ; il ne comprend ni les armes enchantées ni rien sur la
+  tablette du joueur ; une critique lance la formule entière deux fois.
+- **Q4 et Q6 tranchées par David le 04/12** (« ok pour Q4 et Q6 ») : armure physique ignorée
+  sur les PV d'une spéciale ; un esprit à 1D3 ne coûte aucun PV.
+- **T1 fait le 04/12** : pilote **2.4.0** (`combat.combatSpirituel`, type dans `drivers.ts`,
+  contrôle dans `controlesDuPilote.ts`, `finir_runequest.py`), livré dans
+  `Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver`, construit depuis l'export de David
+  du 21/11. **Vérifié** : 155 essais du contrôle, 21 essais des deux pilotes
+  (`--config outils/runequest/vitest.config.mts`, nouvelle), Forge 0 constat, `tsc -b` 0.
+- **T2 fait le 04/12** : la règle pure `dice/systemes/combatSpirituelDeRuneQuest.ts`
+  (opposition, dégâts, PV par D6, 0 PM, table p. 370). **Vérifié** : 109 essais RuneQuest dont
+  22 neufs (les deux exemples de Vishi Dunn), `tsc -b` 0. Trois lectures (L1 à L3 de la
+  spécification) **validées par David le 04/12** : « ok pour L1 à L3 ».
+- **T3 fait le 04/12** : le magasin `combat/useCombatSpirituelStore.ts` (paires, une
+  résolution par round, retraite d'un round, statut et armure), `gmos-combat-spirituel` réservé
+  au meneur. **Vérifié** : 23 essais (magasin, persistance entre fenêtres, garde), `tsc -b` 0.
+- **T4 fait le 04/12** : l'esprit au plateau — `combat/logic/espritDeRuneQuest.ts`,
+  `Combatant.desincarne` ; sur sa carte, ni console de santé, ni coups localisés, ni jauge sans
+  valeur (les PM restent) ; RA 12 aux rangs d'action. **Vérifié** : `src/modules/combat` 128
+  fichiers, 954/954, avec deux témoins ; `tsc -b` 0.
+- **T5, 04/12 : dessin Stitch produit**, en attente du choix de David. Le fichier est `stitch/runequest-combat-spirituel/vignette-stitch.png`, venu du projet neuf `16498756317383719309` (l'ancien projet RQ-A3/A4 a dépassé le délai sans rien produire). L'écran n'est arrivé qu'en vignette, donc pas de `code.html` pour l'instant. Trois écarts relevés sont à corriger au codage ; ils sont dans la spéc, à T5. **Version colorée au thème RuneQuest**, faite à la demande de David : `vignette-stitch-coloree.png`, dans le projet `10306442193125481353`. Elle reprend les jetons `--rpg-*` de `docs/systems/runequest/theme/theme.css` : en-tête vert-de-gris, lapis pour l'esprit, jade pour le gagnant, ocre pour l'annonce, mûre pour 0 PM.
+- **T5 clos le 04/12** : David retient la version colorée.
+- **T6 fait le 04/12** (GM-OS fermé) : le panneau `PanneauDuCombatSpirituel.tsx`, monté sous le bloc d'initiative de `CombatControls.tsx`, avec toute sa logique dans `combat/combatSpirituel.ts`.
+  - Gestes : faire paraître un esprit, engager, résoudre au RA 12 (D100 saisis ou lancés), Danse spirituelle, désengagement annoncé, fermer, clore.
+  - Écritures : les PM par la porte unique, les PV d'une spéciale par les coups localisés (D20, armure ignorée), les échecs critiques de la p. 370 appliqués (dont la moitié de compétence du 76-79), le journal.
+  - Couleurs du thème actif seulement.
+  - Vérifié : 191 fichiers et 1 899 essais (dont 12 neufs pour le panneau), `tsc -b` 0, eslint 0.
+  - Trois lectures du livre : L4 à L6, dans la spéc, **validées par David le 04/12** (« ok pour L4 à L6 »).
+- **T7 fait le 04/12** : la fiche `docs/systems/runequest/rules/combat-spirituel.md`, écrite et relue contre le livre et son errata (p. 365-371, les deux tables lues en image). Elle est hors canevas et dans aucun groupe de la Forge, donc sans poids sur son invite. Les lectures Q3, Q4, Q6 et L1 à L6 y sont en « Cas limites ». Corpus RuneQuest relu 18/18.
+  - Vérifié : `corpusDerivable`, `ficheQuiRepond`, `reprendreLAtelier`, `empreinteDeLaFiche` → 4 fichiers, 221/221.
+- **T8 fait le 04/12** : la capture `jeu-runequest-combat-spirituel` (scène neuve de `e2e/capturesDesJeux.spec.ts`, 1/1 avec le seul pilote 2.4.0), le manuel 54 (§ « Le combat spirituel »), le manuel 53, la synthèse des pilotes (RQ-A7).
+  - La scène de la fiche HTML de RuneQuest attend désormais 60 s, comme Pendragon : le moteur de 53 Mo dépassait 15 s.
+  - **Constaté puis corrigé le 04/12** (GM-OS fermé, dit par David) : le panneau vit dans la colonne de Combat-OS, **~215 px** (comme les rangs d'action) ; le titre de la paire et les noms se coupaient (« Ombre du tum… ») et l'étiquette « résolu ce round » passait sur trois lignes. Les noms et le titre passent désormais à la ligne, l'étiquette tient sur la sienne, et les deux listes d'« Engager » s'empilent (« contre »). Vérifié : `src/modules/combat` 129 fichiers, 967/967 ; `tsc -b` 0 ; eslint 0 ; capture refaite, 1/1.
+- **Prochain geste : T9**, à faire par David : réimporter le pilote 2.4.0 avec « Remplacer », puis jouer un esprit contre Vasana.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 251 | **RuneQuest — le combat spirituel** | § 315 ; livré, à essayer par David — T1 à T8 faits le 04/12 (pilote 2.4.0, panneau, corpus, capture, manuels, synthèse RQ-A7) | T9 : réimport du 2.4.0 et un esprit contre Vasana (David) | Largeur du panneau retouchée le 04/12 (noms et titre à la ligne), capture refaite |
 | 250 | **NOC, Traveller et campagnes — commits** | § 314 ; consolidation demandée le 03/12, 787 contrôles dont deux échecs explicites conservés ; intégrité des livraisons vérifiée | Lire la note de consolidation ; essais humains distincts | Aucun push demandé |
 | 249 | **Pendragon — l'armure des chevaux** | § 313 ; 🟢 livré et essayé par David le 03/12 ; pilote inchangé | — | — |
 | 248 | **Pendragon — l'élevage des chevaux** | § 312 ; 🟢 spécifié, livré et essayé par David le 03/12 ; pilote inchangé | — | — |

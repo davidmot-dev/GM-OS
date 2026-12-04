@@ -58,7 +58,12 @@ type Etat =
     | { quoi: 'declare'; rang: RangDAction; declaration: DeclarationDeRA }
     | { quoi: 'reporte'; ra: number; texte: string }
     | { quoi: 'en-cours'; texte: string }
-    | { quoi: 'renonce' };
+    | { quoi: 'renonce' }
+    /** Un esprit désincarné (§ 315) : le combat spirituel se résout au RA 12, quoi qu'il arrive (p. 368). */
+    | { quoi: 'esprit' };
+
+/** Le RA du combat spirituel (p. 368). */
+const RA_DU_COMBAT_SPIRITUEL = 12;
 
 const PanneauDesRangsDAction: React.FC = () => {
     const combattants = useCombatStore(s => s.combatants);
@@ -75,6 +80,7 @@ const PanneauDesRangsDAction: React.FC = () => {
     };
     const declaration = (c: Combatant) => ({ ...defautDe(c), ...declarations[c.id] });
     const etatDe = (c: Combatant): Etat => {
+        if (c.desincarne) return { quoi: 'esprit' };
         if (renonces[c.id] === round) return { quoi: 'renonce' };
         const r = reports[c.id];
         if (r && r.round === round) return { quoi: 'reporte', ra: r.ra, texte: r.quoi };
@@ -92,6 +98,7 @@ const PanneauDesRangsDAction: React.FC = () => {
         const dex = lus[c.id].fiche.dex;
         if (e.quoi === 'reporte') return [{ id: c.id, nom: `${c.name} — ${e.texte}`, ra: e.ra, dex }];
         if (e.quoi === 'declare') return [{ id: c.id, nom: `${c.name} — ${quoiDe(c)}`, ra: e.rang.ra, dex }];
+        if (e.quoi === 'esprit') return [{ id: c.id, nom: `${c.name} — combat spirituel`, ra: RA_DU_COMBAT_SPIRITUEL, dex }];
         return [];
     }));
 
@@ -140,6 +147,7 @@ const PanneauDesRangsDAction: React.FC = () => {
                                 {e.quoi === 'renonce' && <p className="text-ui-10 text-app-text/50">Renonce à son action ce round.</p>}
                                 {e.quoi === 'reporte' && <p className="text-ui-10 text-app-text/70">Reporté : {e.texte}, au RA {e.ra}.</p>}
                                 {e.quoi === 'en-cours' && <p className="text-ui-10 text-app-text/70">{e.texte}.</p>}
+                                {e.quoi === 'esprit' && <p data-rang-esprit className="text-ui-10 text-app-text/70">Esprit désincarné : le combat spirituel se résout au RA 12, quoi qu’il arrive (p. 368).</p>}
                                 {e.quoi === 'declare' && (<>
                                     <div className="grid grid-cols-2 gap-1.5">
                                         <select aria-label={`Action de ${c.name}`} className={classe} value={d.intention} onChange={ev => {

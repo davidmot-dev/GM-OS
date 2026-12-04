@@ -109,6 +109,13 @@ export interface Combatant {
      * fiche de campagne.
      */
     derniereAttaque?: { champs: Record<string, string>; libelle: string };
+    /**
+     * **Un être désincarné** — l'esprit de RuneQuest (registre § 315, 04/12/2026,
+     * `logic/espritDeRuneQuest.ts`) : un POU, un CHA, des PM, **ni points de vie ni
+     * localisations** (p. 365). Le plateau ne lui invente pas de santé, sa carte n'affiche ni
+     * jauge de PV ni coups localisés, et les rangs d'action le rangent au RA 12 (p. 368).
+     */
+    desincarne?: true;
     /** Statistiques additionnelles (Mana, Santé Mentale, etc.) */
     extraStats?: Record<string, { value: number; max: number }>; 
     resistances?: string[];

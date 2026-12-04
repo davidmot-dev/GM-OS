@@ -817,6 +817,18 @@ export interface GameDriver {
                 { pv: string; armure?: string; degats: string }>>;
         };
         /**
+         * **Le combat spirituel** — RuneQuest, pilote 2.4.0, 04/12/2026 (registre § 315,
+         * `dice/systemes/combatSpirituelDeRuneQuest.ts`). Les champs de la fiche : la compétence
+         * opposée au RA 12, le POU et le CHA de la table des dégâts (p. 368), les PM que les
+         * dégâts retirent, les dégâts saisis (ils font foi s'ils existent) et la Danse
+         * spirituelle qui désengage (p. 370).
+         */
+        combatSpirituel?: {
+            mecanique: 'runequest';
+            competence: string; pou: string; cha: string; pm: string;
+            pmMax?: string; degats?: string; danse?: string;
+        };
+        /**
          * **Deux pistes de santé** — Degenesis, 2026-10-30
          * (`combat/logic/pistesDeDegenesis.ts`). Les dégâts cochent `blessures`
          * jusqu'à son maximum (`statsToTrack[].max`), puis `traumatismes` ; la santé

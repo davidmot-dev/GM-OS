@@ -27,6 +27,21 @@ it('la Forge refuse des armes et des rangs d’action qui lisent des champs abse
     expect(erreurs.some(e => e.startsWith('combat.initiative.mode'))).toBe(false);
 });
 
+it('la Forge refuse un combat spirituel qui lit des champs absents ou qui en oublie (§ 315, pilote 2.4.0)', () => {
+    const r = controlerLePilote(pilote({ combatSpirituel: { mecanique: 'runequest', competence: 'arme1', pou: 'pou_absent', cha: 'dex', degats: 'degats_absents' } }, {}), fiche);
+    const erreurs = r.filter(c => c.gravite === 'erreur').map(c => `${c.ou} ${c.message}`);
+    expect(erreurs.some(e => e.startsWith('combat.combatSpirituel.pou') && e.includes('« pou_absent »'))).toBe(true);
+    expect(erreurs.some(e => e.startsWith('combat.combatSpirituel.degats') && e.includes('« degats_absents »'))).toBe(true);
+    expect(erreurs.some(e => e.startsWith('combat.combatSpirituel.pm '))).toBe(true);
+    expect(erreurs.some(e => e.startsWith('combat.combatSpirituel.competence') || e.startsWith('combat.combatSpirituel.cha'))).toBe(false);
+    expect(erreurs.some(e => e.startsWith('combat.combatSpirituel.danse') || e.startsWith('combat.combatSpirituel.pmMax'))).toBe(false);
+});
+
+it('un combat spirituel d’une autre mécanique est refusé', () => {
+    const r = controlerLePilote(pilote({ combatSpirituel: { mecanique: 'autre', competence: 'arme1', pou: 'dex', cha: 'dex', pm: 'dex' } }, {}), fiche);
+    expect(r.some(c => c.ou === 'combat.combatSpirituel.mecanique' && c.gravite === 'erreur')).toBe(true);
+});
+
 it('le mode « rangs-d-action » sans sa déclaration est une erreur', () => {
     const r = controlerLePilote(pilote({ initiative: { mode: 'rangs-d-action' } }, {}), fiche);
     expect(r.some(c => c.ou === 'combat.rangsDAction' && c.gravite === 'erreur')).toBe(true);
