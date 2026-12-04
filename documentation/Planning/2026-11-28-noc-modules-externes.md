@@ -1,5 +1,8 @@
 # NOC — modules externes, premier lot « Bureau de l’Administration » — 28/11/2026
 
+> **04/12/2026 — NOC-M1, NOC-M2, NOC-M3 et NOC-M4 testés et validés par David**, sur sa déclaration : « marque NOC-M1, NOC-M2, NOC-M3, NOC-M4 comme testé et commit l’ensemble ». Validation globale des modules livrés ; aucun relevé détaillé de gestes supplémentaire ni validation des 62 cas de recette n’est déduit de cette déclaration.
+> Les états « à essayer » ci-dessous décrivent la livraison historique de novembre, avant cette validation.
+
 > Demande de David (28/11) : « commence les modules externes possibles pour NOC ».
 > Réponse du 28/11 : « Non, GM-OS est fermé ».
 > État : NOC-M1/M2/M3 livrés le 28/11, M4 le 29/11, à essayer dans GM-OS par David ; pilote 2.4.0 à réimporter avec Remplacer. M1/M2 commités `837710a5`, M3 `125421ef` ; commit M4 demandé ensuite le 29/11. Débit de Progression relié à la fiche et disposition choisis par David.

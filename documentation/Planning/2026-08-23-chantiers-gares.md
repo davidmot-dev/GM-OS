@@ -15540,6 +15540,8 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
 
 ### 290 · NOC — modules externes, premier lot « Bureau de l’Administration » — 28/11/2026
 
+- **Testé et validé par David le 04/12/2026** (déclaration globale NOC-M1 à M4). Les mentions d’essai attendu ci-dessous sont historiques ; les autres parcours ne sont pas déclarés individuellement exécutés.
+
 - **Demande de David** : « commence les modules externes possibles pour NOC ». Premier lot
   NOC-M1, puis candidats NOC-M2 (Sources/factions de Cabale), NOC-M3 (Archives/cladogrammes),
   NOC-M4 (Éveil/Transcendance).
@@ -15564,6 +15566,8 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
 
 ### 291 · NOC-M2 — Sources et factions de la Cabale — 28/11/2026
 
+- **Testé et validé par David le 04/12/2026** (déclaration globale NOC-M1 à M4). Les mentions d’essai attendu ci-dessous sont historiques ; les autres parcours ne sont pas déclarés individuellement exécutés.
+
 - David : « ok commence le module 2 » ; GM-OS fermé confirmé. Périmètre : Sources, Atouts,
   Marqué/Exclusion, Traques par faction et Faveurs des Contacts existants.
 - [Spécification, quinze critères et dix tâches](2026-11-28-noc-sources-et-factions.md) ;
@@ -15582,6 +15586,8 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   M1 et les changements antérieurs sont conservés ; commit M1/M2 demandé le 28/11, sans push.
 
 ### 292 · NOC-M3 — Archives et cladogrammes — 28/11/2026
+
+- **Testé et validé par David le 04/12/2026** (déclaration globale NOC-M1 à M4). Les mentions d’essai attendu ci-dessous sont historiques ; les autres parcours ne sont pas déclarés individuellement exécutés.
 
 - **David** : « commit et commence le module 3 ». M1/M2 commités dans `837710a5`, sans push ;
   passages Traveller des documents partagés laissés hors index et conservés.
@@ -15603,6 +15609,8 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   M3 commité ensuite dans `125421ef`, à la demande « commit et commence le module 4 » (28/11).
 
 ### 293 · NOC-M4 — Éveil et Transcendance — 28/11/2026
+
+- **Testé et validé par David le 04/12/2026** (déclaration globale NOC-M1 à M4). Les mentions d’essai attendu ci-dessous sont historiques ; les autres parcours ne sont pas déclarés individuellement exécutés.
 
 - David : « commit et commence le module 4 ». M3 commité dans **`125421ef`**, 65 fichiers,
   sans push ; modifications étrangères préservées, hook des deux guides terminé avec succès.
@@ -16118,10 +16126,10 @@ des notices originales. [Périmètre, contrôles et reprise](2026-12-03-commit-n
 | 232 | **Pendragon — tableau de bord et pilote 2.0.0** | § 296 ; 🟢 essayé par David le 02/12 : modèles sans sections réparés à l'entrée du magasin ; `jet.pendragon`, fiche sur 452 clés, moteur de fiches 32 | — | — |
 | 231 | **Traveller — vidéo des cinq ateliers** | § 295 ; livrée le 01/12, 26 min 30 s, 33 séquences/69 cartes, pilote 2.3.0/module 5.0.0 ; 93 tests et build réussis | Regarder le MP4 ; reprendre la campagne de fin au round 2 | Visionnage humain continu et vraie tablette distincts, non exécutés |
 | 230 | **NOC — vidéo des quatre modules** | § 294 ; livrée le 30/11, 19 min 08 s, 28 séquences/56 cartes, six chapitres ; raccord Menace corrigé, 19 tests/types/lint/build réussis | Regarder le MP4 et reprendre la notice pour les gestes | Visionnage humain continu et vrai Hub distincts, non exécutés |
-| 229 | **NOC-M4 — Éveil et Transcendance** | § 293 ; 🟠 livré le 29/11, pilote 2.4.0 ; 709 essais, types/lint/build, seize captures ; dessin et débit natif choisis ; M3 commité `125421ef` ; commit M4 demandé le 29/11 | Réimporter avec Remplacer, reprendre la Progression depuis la fiche et éprouver créations/reprise/Hub | Essai David, vraie persistance, import Electron et Hub à faire |
-| 228 | **NOC-M3 — Archives et cladogrammes** | § 292 ; 🟠 livré le 28/11, pilote 2.3.0 ; document large choisi, 450 essais, types/lint/build, seize captures hors ligne ; M1/M2 commités `837710a5` | Réimporter avec Remplacer ; tester versions, images et retraits ciblés sur le vrai Hub | Essai David, import Electron et vraie sauvegarde à faire |
-| 227 | **NOC-M2 — Sources et factions de la Cabale** | § 291 ; 🟠 livré le 28/11, pilote 2.2.0 ; 462 essais distincts, types/lint/build, douze captures hors ligne ; M1 conservé | Réimporter avec Remplacer ; éprouver gains, Exclusion, Faveurs, reprise et accès joueurs | Essai David, import Electron, persistance réelle et vrai Hub à faire |
-| 226 | **NOC — module Bureau de l’Administration** | § 290 ; 🟠 livré le 28/11 — vues Loi/joueurs, règles de formulaires, ornements NOC ; 109 essais, types/lint/build, huit captures hors ligne relues ; pilote 2.1.0 | Réimporter avec Remplacer ; déposer, avancer le temps et délivrer ; vérifier un bénéficiaire et un autre joueur | Essai de David, import Electron/Hub réseau non exécutés |
+| 229 | **NOC-M4 — Éveil et Transcendance** | § 293 ; 🟢 testé et validé par David le 04/12/2026 ; pilote 2.4.0 regroupant M1 à M4 | — | Aucun essai David restant pour le module livré ; autres parcours suivis séparément |
+| 228 | **NOC-M3 — Archives et cladogrammes** | § 292 ; 🟢 testé et validé par David le 04/12/2026 ; pilote 2.4.0 regroupant M1 à M4 | — | Aucun essai David restant pour le module livré ; autres parcours suivis séparément |
+| 227 | **NOC-M2 — Sources et factions de la Cabale** | § 291 ; 🟢 testé et validé par David le 04/12/2026 ; pilote 2.4.0 regroupant M1 à M4 | — | Aucun essai David restant pour le module livré ; autres parcours suivis séparément |
+| 226 | **NOC-M1 — Bureau de l’Administration** | § 290 ; 🟢 testé et validé par David le 04/12/2026 ; pilote 2.4.0 regroupant M1 à M4 | — | Aucun essai David restant pour le module livré ; autres parcours suivis séparément |
 | 225 | **Traveller — TRV-M5 « Garde Haute : armes lourdes, flottes et escadrons »** | § 289 ; 🟢 livré le 28/11 — armement de *Garde Haute* dans l'onglet Combat (baies, spinales, munitions, batteries, écrans, escadrons), onglet Flotte (bataille entre flottes, fiches calculées, moral), cinq fiches du corpus relues ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |
 | 224 | **Traveller — TRV-M4 module « Atlas des mondes »** | § 288 ; 🟢 livré le 28/11 — onglet Atlas du module du vaisseau : carte du sous-secteur, génération selon le livre en proposition, provenance, routes, escale et destination sur la carte ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |
 | 223 | **Traveller — TRV-M3 module « Combat spatial et abordages »** | § 287 ; 🟢 livré le 28/11 — onglet Combat du module du vaisseau : armes montées, Initiative, phases, portées, tirs, critiques, missiles, réparations, abordages ; pilote 2.3.0 inchangé, **essayé par David le 28/11** | — | — |

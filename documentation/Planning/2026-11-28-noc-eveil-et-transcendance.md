@@ -1,5 +1,8 @@
 # NOC-M4 — Éveil et Transcendance — 28/11/2026
 
+> **04/12/2026 — NOC-M1, NOC-M2, NOC-M3 et NOC-M4 testés et validés par David**, sur sa déclaration : « marque NOC-M1, NOC-M2, NOC-M3, NOC-M4 comme testé et commit l’ensemble ». Validation globale des modules livrés ; aucun relevé détaillé de gestes supplémentaire ni validation des 62 cas de recette n’est déduit de cette déclaration.
+> Les états « à essayer » ci-dessous décrivent la livraison historique de novembre, avant cette validation.
+
 > David : « commit et commence le module 4 ».
 > M3 commité dans `125421ef`, sans push. M4 livré le 29/11, à essayer dans GM-OS ; commit demandé ensuite par David le 29/11.
 > Registre § 293. Méthode : `.agents/skills/specifier-un-chantier/SKILL.md`.

@@ -4,6 +4,7 @@ import type { CommandeDeModule, ResultatDeModule } from '../protocole';
 import { lireChevalierNatif, terminerCreationNativePendragon, terminerRaccordNatifPendragon } from './raccordNatifPendragon';
 import { VuesPendragon, VueJoueurPendragon, type VuePendragon } from './VuesPendragon';
 import type { IdModulePendragon } from './raccordPendragon';
+import { isDeepEqual } from '../../../utils/syncUtils';
 export function PupitrePendragon({ vue: brute, envoyerCommande, surLePoste = true }: { vue: unknown; envoyerCommande: (c: CommandeDeModule) => Promise<ResultatDeModule>; surLePoste?: boolean }) {
     const vue = brute as VuePendragon;
     const [choisi, choisir] = useState(''), [erreur, signaler] = useState(''), [occupe, bloquer] = useState(false), verrou = useRef(false);
@@ -12,7 +13,7 @@ export function PupitrePendragon({ vue: brute, envoyerCommande, surLePoste = tru
     let refletAEnvoyer = '', erreurLecture = '';
     if (surLePoste && actif && !vue.ecriture && !(vue.type === 'famille' && vue.creation)) try {
         const natif = lireChevalierNatif(actif)?.reflet;
-        if (natif && JSON.stringify(natif) !== JSON.stringify(vue.reflets.find(r => r.personnageId === actif))) refletAEnvoyer = JSON.stringify(natif);
+        if (natif && !isDeepEqual(natif, vue.reflets.find(r => r.personnageId === actif))) refletAEnvoyer = JSON.stringify(natif);
         else if (!natif) erreurLecture = 'Fiche Pendragon compatible absente pour ce chevalier.';
     } catch (e) { erreurLecture = e instanceof Error ? e.message : String(e); }
     useEffect(() => {

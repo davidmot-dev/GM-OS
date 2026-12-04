@@ -1,5 +1,8 @@
 # NOC-M2 — Sources et factions de la Cabale — 28/11/2026
 
+> **04/12/2026 — NOC-M1, NOC-M2, NOC-M3 et NOC-M4 testés et validés par David**, sur sa déclaration : « marque NOC-M1, NOC-M2, NOC-M3, NOC-M4 comme testé et commit l’ensemble ». Validation globale des modules livrés ; aucun relevé détaillé de gestes supplémentaire ni validation des 62 cas de recette n’est déduit de cette déclaration.
+> Les états « à essayer » ci-dessous décrivent la livraison historique de novembre, avant cette validation.
+
 > David : « ok commence le module 2 ». GM-OS fermé confirmé le 28/11.
 > État : livré le 28/11, à essayer dans GM-OS par David — registre § 291 ; pilote 2.2.0.
 
