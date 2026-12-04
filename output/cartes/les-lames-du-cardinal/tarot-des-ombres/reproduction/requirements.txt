@@ -1,2 +1,0 @@
-PyMuPDF==2.0
-Pillow==12.1.1

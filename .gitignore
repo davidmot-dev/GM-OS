@@ -94,3 +94,9 @@ scripts/.notebooklm-etat.json
 # Les exports bruts de Stitch (zips, HTML, images) : des propositions, pas des sources.
 # Une direction retenue est recopiée dans documentation/Planning/stitch/.
 /Stitch/
+
+# Les sorties de travail (vidéos, captures de recette, campagnes de test, preuves) : 7,4 Go sur le
+# disque, hors du dépôt. Demande de David du 04/12/2026, après qu'une vidéo de 55 Mo a été poussée.
+# Les fichiers restent sur le disque ; trois essais lisent encore des pilotes de
+# output/campagnes-tests/ (repriseDeFiche, cocAvance, shadowrunAvance).
+/output/

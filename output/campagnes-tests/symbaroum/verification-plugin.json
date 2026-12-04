@@ -1,5 +1,0 @@
-{
-  "archiveSha256": "26d5c761a65cb357a4cc1882f75cd50ad2b0f0e312c622e197417bb35cf7a53a",
-  "outil": "gmos_bundle.py verify — contrôle structurel partiel",
-  "sortie": "{\r\n  \"valid\": true,\r\n  \"errors\": [],\r\n  \"limits\": [\r\n    \"Structure Nexus v1 partielle ; règles, satellites, médias décodés, import GM-OS, tablettes et matériel non vérifiés par cet outil.\"\r\n  ],\r\n  \"sha256\": \"26d5c761a65cb357a4cc1882f75cd50ad2b0f0e312c622e197417bb35cf7a53a\",\r\n  \"campaignId\": \"recette-symbaroum-cairns-20261120-campagne-complete\",\r\n  \"players\": 3,\r\n  \"characters\": 6,\r\n  \"assets\": 43\r\n}\r\n"
-}
