@@ -16145,13 +16145,14 @@ combat spirituel ».
 - **T8 fait le 04/12** : la capture `jeu-runequest-combat-spirituel` (scène neuve de `e2e/capturesDesJeux.spec.ts`, 1/1 avec le seul pilote 2.4.0), le manuel 54 (§ « Le combat spirituel »), le manuel 53, la synthèse des pilotes (RQ-A7).
   - La scène de la fiche HTML de RuneQuest attend désormais 60 s, comme Pendragon : le moteur de 53 Mo dépassait 15 s.
   - **Constaté puis corrigé le 04/12** (GM-OS fermé, dit par David) : le panneau vit dans la colonne de Combat-OS, **~215 px** (comme les rangs d'action) ; le titre de la paire et les noms se coupaient (« Ombre du tum… ») et l'étiquette « résolu ce round » passait sur trois lignes. Les noms et le titre passent désormais à la ligne, l'étiquette tient sur la sienne, et les deux listes d'« Engager » s'empilent (« contre »). Vérifié : `src/modules/combat` 129 fichiers, 967/967 ; `tsc -b` 0 ; eslint 0 ; capture refaite, 1/1.
-- **Prochain geste : T9**, à faire par David : réimporter le pilote 2.4.0 avec « Remplacer », puis jouer un esprit contre Vasana.
+- **04/12, David** : « laisse-le dans Combat-OS, j'ai réimporté le pilote ». Le combat spirituel reste dans Combat-OS : ce n'est pas un module du catalogue « Modules du jeu », et RuneQuest n'en a aucun. Pilote 2.4.0 réimporté.
+- **Prochain geste : la fin de T9**, à faire par David : jouer un esprit contre Vasana dans Combat-OS, sous le bloc d'initiative, puis interroger l'Oracle.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 251 | **RuneQuest — le combat spirituel** | § 315 ; livré, à essayer par David — T1 à T8 faits le 04/12 (pilote 2.4.0, panneau, corpus, capture, manuels, synthèse RQ-A7) | T9 : réimport du 2.4.0 et un esprit contre Vasana (David) | Largeur du panneau retouchée le 04/12 (noms et titre à la ligne), capture refaite |
+| 251 | **RuneQuest — le combat spirituel** | § 315 ; livré, à essayer par David — T1 à T8 faits le 04/12 (pilote 2.4.0, panneau, corpus, capture, manuels, synthèse RQ-A7) | T9 : pilote 2.4.0 réimporté par David le 04/12 ; reste un esprit joué contre Vasana | Largeur du panneau retouchée le 04/12 (noms et titre à la ligne), capture refaite |
 | 250 | **NOC, Traveller et campagnes — commits** | § 314 ; consolidation demandée le 03/12, 787 contrôles dont deux échecs explicites conservés ; intégrité des livraisons vérifiée | Lire la note de consolidation ; essais humains distincts | Aucun push demandé |
 | 249 | **Pendragon — l'armure des chevaux** | § 313 ; 🟢 livré et essayé par David le 03/12 ; pilote inchangé | — | — |
 | 248 | **Pendragon — l'élevage des chevaux** | § 312 ; 🟢 spécifié, livré et essayé par David le 03/12 ; pilote inchangé | — | — |

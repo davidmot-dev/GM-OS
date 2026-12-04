@@ -176,6 +176,12 @@ tours et les dégâts sur papier.
   - L6 · « Danse spirituelle » et « Désengagement annoncé » valent pour **la cible**, celle qui veut
     sortir. Un esprit qui veut partir : « Fermer la paire ». Sans retraite imposée, car c'est la
     meneuse qui le décide ; une Danse réussie ou un désengagement gagné, eux, l'imposent (p. 370).
+- 04/12 — David : « je ne vois pas le combat spirituel dans les modules de jeu », puis
+  « laisse-le dans Combat-OS, j'ai réimporté le pilote ». Le combat spirituel reste une
+  mécanique du pilote (`combat.combatSpirituel`) dans **Combat-OS**, et **pas** un module du
+  catalogue « Modules du jeu » (`modulesDuJeu/catalogue.ts`, manifestes). La liste d'idées du
+  matin disait « modules » dans les deux sens : un module du jeu RuneQuest serait un chantier
+  à part, à spécifier comme tel.
 
 ## Le comment
 
@@ -414,6 +420,9 @@ avec ses coups localisés. Prompt, écrit depuis le code :
       - **Constaté puis corrigé le 04/12** (GM-OS fermé, dit par David) : le panneau vit dans la colonne de Combat-OS, **~215 px** (comme les rangs d'action) ; le titre de la paire et les noms se coupaient (« Ombre du tum… ») et l'étiquette « résolu ce round » passait sur trois lignes. Les noms et le titre passent désormais à la ligne, l'étiquette tient sur la sienne, et les deux listes d'« Engager » s'empilent (« contre »). Vérifié : `src/modules/combat` 129 fichiers, 967/967 ; `tsc -b` 0 ; eslint 0 ; capture refaite, 1/1.
 - [ ] T9 · Réimporter le pilote 2.4.0 avec **Remplacer** et jouer un esprit contre Vasana —
       couvre C14, C15, C19 (Oracle) · **à essayer par David**
+      - **04/12 : pilote 2.4.0 réimporté par David** (« j'ai réimporté le pilote »). Reste à
+        jouer un esprit contre Vasana dans Combat-OS, sous le bloc d'initiative, et à
+        interroger l'Oracle sur le combat spirituel.
 
 ## Analyse
 
