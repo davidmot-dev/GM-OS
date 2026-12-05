@@ -126,6 +126,7 @@ const HORS_PERIMETRE: Record<string, string> = {
     useJournalDesLacunes: 'Déclaré dans le registre du pilote.',
     useCombatStore: 'Déclaré dans le registre de campagne (combats garés par scène).',
     useCombatSpirituelStore: 'Le combat spirituel en cours sur le plateau (paires, statuts, armures, par id de combattant), sans clé de campagne ni de jeu ; « Clore le combat spirituel » le vide, et une paire dont les combattants ont quitté le plateau ne s’affiche plus (§ 315).',
+    useBlessuresDeRuneQuestStore: 'Les blessures qui durent du combat en cours, en RuneQuest (hémorragies, atteintes d’un seul coup, mort à annoncer, par fiche ou par combattant autonome), sans clé de campagne ni de jeu ; le plateau qui se vide les rappellera au journal et les effacera (§ 317, T3).',
     useBestiaireStore: 'Déclaré dans le registre du pilote.',
     useFavoriteStore: 'Déclaré dans le registre de campagne.',
     useJournalStore: 'Déclaré dans le registre de campagne.',

@@ -2027,6 +2027,10 @@ async function scenesDeRuneQuest(c: ContexteDeScene): Promise<void> {
     await expect.poll(() => f.evaluate(id => (window as unknown as Fenetre).useSessionOSStore.getState()
         .players.flatMap(p => p.characters).find(ch => ch.id === id)?.hp, c.personnage)).toBe(6);
     await photographier(carte, 'jeu-runequest-coups-localises');
+    // § 317 : un bras au double en un seul coup neutralise Vasana, qui n'agirait pas aux rangs d'action (p. 148).
+    await expect(carte.locator('[data-etat-de-blessure="neutralise"]')).toBeVisible();
+    await ecrireLaFiche(c, { degats_bras_gauche: 0, points_de_vie: 12 });
+    await expect(carte.locator('[data-etat-de-blessure="neutralise"]')).toHaveCount(0);
 
     // RQ-A4 (03/11) : les rangs d'action — Vasana à l'épée large (RA 7) après 3 m, un broo qui dégaine (9 + 5 = 14).
     await f.evaluate(() => (window as unknown as Fenetre).useCombatStore.getState().addCombatant(
@@ -2042,6 +2046,57 @@ async function scenesDeRuneQuest(c: ContexteDeScene): Promise<void> {
     // La notification du coup localisé dure trois secondes : elle couvrirait le panneau.
     await f.waitForTimeout(3_500);
     await photographierLePanneau(rangs, 'jeu-runequest-rangs-d-action');
+
+    // RQ-A9 (05/12, registre § 317) : les blessures qui durent. Au round 2, le broo prend 4 à
+    // l'abdomen (4 PV) : hors d'usage, il tombe au sol et se vide de son sang en 50 rounds
+    // (p. 137, 147). Au round 5, il lui en reste 47 ; son attaque à la lance est divisée par deux.
+    const broo = await f.evaluate(() => {
+        const combat = (window as unknown as Fenetre).useCombatStore;
+        const b = combat.getState().combatants.find(x => x.name === 'Broo')!;
+        combat.getState().updateCombatant(b.id, { hp: 14, hpMax: 14, sheetData: { ...b.sheetData,
+            points_de_vie: 14, pv_max: 14, arme1_nom: 'Lance courte', arme1: 50, arme1_degats: '1D6+1', arme1_ra: 2,
+            pv_jambe_droite: 5, pv_jambe_gauche: 5, pv_abdomen: 4, pv_poitrine: 6, pv_bras_droit: 4, pv_bras_gauche: 4, pv_tete: 5 } });
+        combat.setState({ round: 2 });
+        return b.id;
+    });
+    const carteDuBroo = f.locator(`[data-combattant="${broo}"]`);
+    const coupsDuBroo = carteDuBroo.locator('[data-coups-localises]');
+    await expect(coupsDuBroo).toBeVisible();
+    await coupsDuBroo.locator('[data-zone="abdomen"]').click();
+    await coupsDuBroo.getByLabel('Dégâts du coup', { exact: true }).fill('4');
+    await coupsDuBroo.getByRole('button', { name: 'Encaisser', exact: true }).click();
+    const blessures = carteDuBroo.locator('[data-blessures-qui-durent]');
+    await expect(blessures.locator('[data-etat-de-blessure="au-sol"]')).toContainText('abdomen hors d’usage');
+    await f.evaluate(() => (window as unknown as Fenetre).useCombatStore.setState({ round: 5 }));
+    await expect(blessures.locator('[data-hemorragie="abdomen"] [data-rounds-restants]')).toHaveAttribute('data-rounds-restants', '47');
+    await f.waitForTimeout(3_500);
+    await photographier(carteDuBroo, 'jeu-runequest-blessures');
+    await carteDuBroo.getByRole('button', { name: 'Fiche', exact: true }).click();
+    const jetDuBroo = f.locator('[data-jet-du-combattant]');
+    const panneauDuBroo = jetDuBroo.locator('[data-panneau-de-jet]');
+    await expect(panneauDuBroo).toBeVisible({ timeout: 15_000 });
+    await panneauDuBroo.locator('select').nth(0).selectOption('arme1');
+    const preparationDuBroo = panneauDuBroo.locator('[data-preparation-runequest]');
+    await expect(preparationDuBroo.locator('[data-au-sol]')).toContainText('Broo est au sol — abdomen hors d’usage');
+    await expect(preparationDuBroo.locator('[data-composition-runequest]')).toContainText('÷ 2 au sol');
+    await expect(preparationDuBroo.locator('[data-composition-runequest]')).toContainText('25 %');
+    await photographier(preparationDuBroo, 'jeu-runequest-au-sol');
+    await f.keyboard.press('Escape');
+    await expect(jetDuBroo).toHaveCount(0);
+    // Suite du 05/12 (David : « oui, fais-le pour la fiche du personnage ») : la carte de Vasana vise
+    // le broo au sol ; son jet, lancé depuis sa fiche, reçoit +40 % (p. 147).
+    await f.evaluate(({ id, broo }) => {
+        const combat = (window as unknown as Fenetre).useCombatStore.getState();
+        combat.updateCombatant(combat.combatants.find(x => x.sourcePlayerId === id)!.id, { targetId: broo });
+    }, { id: c.personnage, broo });
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
+    await expect(panneau).toBeVisible({ timeout: 15_000 });
+    await panneau.locator('select').nth(0).selectOption('arme1');
+    await expect(preparation.locator('[data-cible-au-sol]')).toContainText('Broo est au sol : +40 % pour qui l’attaque (p. 147).');
+    await expect(preparation.locator('[data-composition-runequest]')).toContainText('+ 40 cible au sol');
+    await expect(preparation.locator('[data-au-sol]')).toHaveCount(0);
+    await photographier(preparation, 'jeu-runequest-cible-au-sol');
+    await ouvrirLeModule(gmos, 'Combat-OS');
 
     // RQ-A7 (04/12, registre § 315, pilote 2.4.0) : le combat spirituel. Une ombre paraît contre
     // Vasana (Combat spirituel 75 %, 1D6+3) ; Vasana tire 12, une spéciale, l'ombre 64 contre 50 % :

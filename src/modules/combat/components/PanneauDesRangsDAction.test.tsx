@@ -24,6 +24,7 @@ const { useSessionOSStore } = await import('../../session/useSessionOSStore');
 const { useCombatStore } = await import('../useCombatStore');
 const { useRangsDActionStore } = await import('../useRangsDActionStore');
 const { useJournalStore } = await import('../../journal/useJournalStore');
+const { useBlessuresDeRuneQuestStore } = await import('../useBlessuresDeRuneQuestStore');
 
 const champ = (id: string, type = 'number') => ({ id, label: id, type, defaultValue: type === 'number' ? 0 : '' });
 const FICHE = {
@@ -165,5 +166,41 @@ describe('les rangs d’action selon l’action (RQ-A4)', () => {
         fireEvent.click(screen.getByText('Renoncer'));
         expect(declaration('Broo').textContent).toContain('Renonce à son action ce round.');
         expect(within(screen.getByLabelText('Ordre du round')).getByText('Broo — renonce')).toBeTruthy();
+    });
+});
+
+describe('les blessures qui durent : n’agit pas (§ 317, T5, L6)', () => {
+    const ZONES = { mecanique: 'runequest', zones: {
+        poitrine: { pv: 'pv_poitrine', degats: 'degats_poitrine' }, 'bras-droit': { pv: 'pv_bras_droit', degats: 'degats_bras_droit' },
+    } };
+    const blesser = (id: string, valeurs: Record<string, number>) => useSessionOSStore.setState(s => ({
+        customGameDrivers: [{ ...RQ, combat: { ...RQ.combat, coupsLocalises: ZONES } }],
+        players: s.players.map(p => ({ ...p, characters: p.characters.map(c => (c.id === id ? { ...c, sheetData: { ...c.sheetData, ...valeurs } } : c)) })),
+    }) as never);
+    beforeEach(() => useBlessuresDeRuneQuestStore.setState({ parCombattant: {} }));
+
+    it('la poitrine hors d’usage : il ne déclare rien, sort de l’ordre et le journal le dit', () => {
+        blesser('vasana', { pv_poitrine: 5, degats_poitrine: 5, pv_bras_droit: 4, degats_bras_droit: 0 });
+        render(<PanneauDesRangsDAction />);
+        expect(declaration('Vasana').querySelector('[data-rang-n-agit-pas]')?.textContent)
+            .toBe('N’agit pas — poitrine hors d’usage : ni agir ni se soigner (p. 148).');
+        expect(within(declaration('Vasana')).queryByLabelText('Action de Vasana')).toBeNull();
+        expect(within(screen.getByLabelText('Ordre du round')).getByText('Vasana — n’agit pas')).toBeTruthy();
+        fireEvent.click(screen.getByText('Ordonner le round'));
+        expect(dernierConsigne()).toContain('Vasana n’agit pas : poitrine hors d’usage');
+    });
+
+    it('un bras neutralisé d’un seul coup, noté au magasin des blessures', () => {
+        blesser('yanioth', { pv_poitrine: 5, degats_poitrine: 0, pv_bras_droit: 4, degats_bras_droit: 8 });
+        useBlessuresDeRuneQuestStore.setState({ parCombattant: { yanioth: { hemorragies: [], atteintes: [{ zone: 'bras-droit', atteinte: 'double' }] } } });
+        render(<PanneauDesRangsDAction />);
+        expect(declaration('Yanioth').querySelector('[data-rang-n-agit-pas]')?.textContent).toContain('bras droit au double en un seul coup');
+    });
+
+    it('un bras hors d’usage sans être au double d’un coup : il agit encore', () => {
+        blesser('yanioth', { pv_poitrine: 5, degats_poitrine: 0, pv_bras_droit: 4, degats_bras_droit: 4 });
+        render(<PanneauDesRangsDAction />);
+        expect(declaration('Yanioth').querySelector('[data-rang-n-agit-pas]')).toBeNull();
+        expect(rang('Yanioth')).toBe('RA 7 = 7 arme');
     });
 });

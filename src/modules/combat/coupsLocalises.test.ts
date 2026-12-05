@@ -5,6 +5,7 @@ import { porterUnCoupLocalise } from './coupsLocalises';
 import { useToastStore } from '../../stores/useToastStore';
 import type { GameDriver } from '../../types/drivers';
 import type { Combatant } from './types';
+import { useBlessuresDeRuneQuestStore } from './useBlessuresDeRuneQuestStore';
 
 /**
  * **Un coup localisé de RuneQuest, jusqu'à la fiche** (2026-10-30) : par la porte
@@ -76,5 +77,58 @@ describe('un coup localisé porté à un combattant', () => {
         expect(apres.hp).toBe(6);
         expect(apres.sheetData).toMatchObject({ degats_bras_droit: 6, points_de_vie: 6 });
         expect(useToastStore.getState().toasts.at(-1)?.message).toMatch(/6 retenus.*neutralisé/);
+    });
+});
+
+describe('les blessures qui durent, aux deux portes (§ 317, T2)', () => {
+    const session = useSessionOSStore.getState();
+    const combat = useCombatStore.getState();
+    const fenetre = window as unknown as { useCombatStore?: unknown };
+    const pj = { id: 'cv', name: 'Vasana', isPlayer: true, sourcePlayerId: 'vasana', hp: 12, hpMax: 12, statuses: [] } as unknown as Combatant;
+    const blessures = () => useBlessuresDeRuneQuestStore.getState().parCombattant;
+
+    beforeEach(() => {
+        vi.spyOn(console, 'log').mockImplementation(() => {});
+        fenetre.useCombatStore = useCombatStore;
+        useBlessuresDeRuneQuestStore.getState().clore();
+        useSessionOSStore.setState({
+            activeCampaignId: 'c', customGameDrivers: [RUNEQUEST],
+            campaigns: [{ id: 'c', name: 'Pavis', system: 'runequest', activeLocationIds: [] }],
+            players: [{ id: 'p', realName: 'Léa', avatarUrl: '', isOnline: false, characters: [{
+                id: 'vasana', name: 'Vasana', campaignId: 'c', templateId: 'tpl', systemId: 'runequest',
+                hp: 12, maxHp: 12, sheetData: { ...FICHE },
+            }] }],
+        } as never);
+        useCombatStore.setState({ combatants: [pj], round: 4 });
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
+        delete fenetre.useCombatStore;
+        useSessionOSStore.setState(session, true);
+        useCombatStore.setState(combat, true);
+    });
+
+    it('un PJ touché à la tête, au round 4 : l’hémorragie de 25 rounds se note sous sa fiche', () => {
+        porterUnCoupLocalise(pj, 'tete', 10);
+        expect(blessures()).toEqual({ vasana: { hemorragies: [{ zone: 'tete', debut: 4, duree: 25 }], atteintes: [] } });
+    });
+
+    it('un soin qui ramène la tête sous ses PV arrête l’hémorragie', () => {
+        porterUnCoupLocalise(pj, 'tete', 10);
+        porterUnCoupLocalise(pj, 'tete', 7, true);
+        expect(blessures().vasana.hemorragies).toEqual([{ zone: 'tete', debut: 4, duree: 25, arretee: true, arreteeAuRound: 4 }]);
+    });
+
+    it('hors combat, aucun round ne passe : rien ne se note', () => {
+        useCombatStore.setState({ combatants: [] });
+        porterUnCoupLocalise(pj, 'tete', 10);
+        expect(blessures()).toEqual({});
+    });
+
+    it('un adversaire autonome : l’atteinte du bras se note sous le combattant, une seule fois', () => {
+        const broo = { id: 'b', name: 'Broo', isPlayer: false, hp: 12, hpMax: 12, statuses: [], sheetData: { ...FICHE } } as unknown as Combatant;
+        useCombatStore.setState({ combatants: [broo] });
+        porterUnCoupLocalise(broo, 'bras-droit', 8);
+        expect(blessures()).toEqual({ b: { hemorragies: [], atteintes: [{ zone: 'bras-droit', atteinte: 'double' }] } });
     });
 });

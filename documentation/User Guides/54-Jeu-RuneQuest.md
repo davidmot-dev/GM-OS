@@ -6,7 +6,8 @@
 > l'attaque et rangs d'action selon l'action** le **2026-11-03** (RQ-A3, RQ-A4) ; **attributs
 > calculés, magie, inspiration et expérience** le même jour (RQ-A5, RQ-A6) ; **combat
 > spirituel** le **2026-12-04** (RQ-A7, pilote **2.4.0**) ; **frapper un esprit et le butin** le
-> **2026-12-05** (RQ-A8, pilote **2.5.0**)
+> **2026-12-05** (RQ-A8, pilote **2.5.0**) ; **blessures qui durent** le **2026-12-05** dans
+> l'application, sans changer le pilote (RQ-A9, registre § 317)
 > (`Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver`, construit par
 > `outils/runequest/finir_runequest.py`). Thème `runequest` et fiche de personnage
 > HTML `runequest-fr` livrés le même jour, la fiche reliée champ par champ. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -365,7 +366,7 @@ par l'armure et la zone. Sans arme chiffrée, rien n'est proposé : le meneur co
 
 ### Les coups localisés
 
-![La carte de Vasana : 8 au bras gauche, 2 d'armure — 6 retenus, le double ; 6 PV sur 12](captures/jeu-runequest-coups-localises.jpg)
+![La carte de Vasana : 8 au bras gauche, 2 d'armure — 6 retenus, le double en un seul coup : neutralisée, en état de choc ; 6 PV sur 12](captures/jeu-runequest-coups-localises.jpg)
 
 Sous la santé de chaque combattant — PJ, PNJ ou adversaire fabriqué —, les **sept zones** avec
 leurs points de vie restants et leur armure (PA). La teinte dit l'état : entamée, hors d'usage,
@@ -395,6 +396,46 @@ Au total, **1 ou 2 points** : inconscient ; **0 ou moins** : mort à la fin du r
 
 Les boutons **Dégâts** et **Soins** du panneau de santé restent ceux du **total seul** : un
 poison, une chute, une hémorragie ne visent pas de zone (« sauf cas particuliers », p. 146).
+
+### Les blessures qui durent — 05/12/2026
+
+![La carte du broo, touché de 4 à l'abdomen au round 2 : au sol, et une hémorragie de l'abdomen — il meurt dans 47 rounds sans soin, au round 5](captures/jeu-runequest-blessures.jpg)
+
+Un coup localisé porté **pendant le combat** ne s'arrête plus à l'effet dit sur le moment : sous
+les zones, la section **Blessures qui durent** suit ce qui dure (p. 146-150). Un round dure
+12 secondes : cinq minutes font 25 rounds, dix minutes 50 (p. 137).
+
+| Ce que la carte montre | Quand | Ce qui se passe |
+| :--- | :--- | :--- |
+| **Hémorragie** et son décompte | abdomen ou poitrine hors d'usage (50 rounds), tête hors d'usage (25 rounds) | le décompte baisse d'un à chaque round ; à zéro, la mort s'annonce |
+| la même ligne, **au double** | tête, poitrine ou abdomen au double | en plus, **1 PV** quitte le total à chaque round, sur la fiche, avec sa ligne au journal (p. 148) |
+| **Au sol** | une jambe ou l'abdomen hors d'usage | voir le jet, ci-dessous |
+| **Inconscient**, **Ne peut agir**, **Neutralisé**, **Hors combat** | total à 1 ou 2, tête hors d'usage, poitrine hors d'usage, membre au double ou au triple **en un seul coup** | chaque état dit sa raison et sa page ; aux **rangs d'action**, le combattant « n'agit pas » |
+
+- **Le round** compte qu'il passe par « Round suivant » des rangs d'action ou par le tour
+  suivant de Combat-OS ; revenir en arrière ne rend rien, et un second coup à la même zone ne
+  relance pas un second décompte.
+- **Hémorragie arrêtée** : des Premiers soins réussis (un round) ou un soin magique, dits à la
+  table. Le décompte et la perte de PV de cette zone s'arrêtent, le journal note le round
+  (p. 148-149). Un soin de zone qui la ramène sous ses PV l'arrête aussi.
+- **La mort s'annonce, le meneur la confirme** : délai écoulé, ou total à 0 ou moins à la fin
+  du round (p. 146-147) — un bandeau rouge sur la carte, avec **Mort** (le statut 💀, consigné)
+  et **Écarter** (un soin est arrivé à temps). GM-OS ne pose jamais la mort seul.
+- **À la fin du combat**, chaque hémorragie encore en cours s'écrit au journal, avec les rounds
+  qui restaient ; la suite se joue à la table. Un combat garé avec sa scène garde ses blessures.
+- **Hors combat**, un coup localisé n'ouvre pas de décompte : aucun round ne passe.
+
+![Le jet du broo au sol : lance courte 50 %, puis ÷ 2 au sol — 25 %](captures/jeu-runequest-au-sol.jpg)
+
+**Le jet au sol** (p. 147). Au jet d'attaque d'un combattant au sol, la ligne **Au sol** divise
+ses chances **modifiées** par deux, après la situation, l'augmentation et l'inspiration, avant
+l'opposition au-delà de 100 %. Une aptitude d'arme sert aussi à parer : la case **Parade (pas de
+÷ 2)** retire la division. Quand la cible de sa carte est au sol, la ligne **Cible au sol** ajoute
+**+40 %** à qui l'attaque. Le jet d'un adversaire le sait depuis sa carte (**Fiche** ou
+**Attaquer**) ; celui d'un personnage, lancé depuis sa fiche, le sait aussi **tant qu'il est au
+plateau de Combat-OS** — lui au sol d'après sa fiche, sa cible d'après sa carte.
+
+![Le jet de Vasana depuis sa fiche, sa carte visant le broo au sol : épée large 65 % + 30 d'inspiration + 40 cible au sol — 135 %](captures/jeu-runequest-cible-au-sol.jpg)
 
 ### Le combat spirituel — 04/12/2026
 
@@ -487,9 +528,9 @@ section.
 - **Les effets d'un sort**, sa portée et sa durée : GM-OS paie le sort, la meneuse dit ce qu'il
   fait (p. 254, 313-314). La limite de magie spirituelle (CHA) et l'INT libre se surveillent à la
   table.
-- **Les effets d'une localisation** se disent, ils ne s'appliquent pas seuls : le combat au sol
-  (attaque divisée par deux, +40 % pour l'adversaire), l'hémorragie et ses minutes, le PV perdu
-  à chaque round d'une tête au double se jouent à la table (p. 147-148).
+- **Les blessures qui durent** hors de Combat-OS : la **guérison naturelle** à la semaine, les
+  **membres amputés** et leur régénération (p. 149), les poisons et maladies ; la suite d'une
+  hémorragie après la fin du combat.
 - **Le combat spirituel** : la **possession** (p. 370-371), le contrôle d'un esprit vaincu par
   un chaman, et les échecs critiques qui ne se chiffrent pas (actions perdues, hallucination,
   objet magique hors d’usage, séparation du corps) se jouent à la table. Contre un esprit, la

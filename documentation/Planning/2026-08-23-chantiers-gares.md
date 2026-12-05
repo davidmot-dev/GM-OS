@@ -438,6 +438,20 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**05/12/2026 — Un combattant « maudit » passe pour mort (§ 317, T5).** Le statut rapide `cursed` de
+la carte porte la même icône 💀 que `dead` (`CombatCard.tsx`, liste des statuts). Or le récit du
+combat (`RecitDuCombat.ts`, l. 98) et la synchronisation d'un PNJ vers la Galerie
+(`useCombatStore.ts`, l. 1515) reconnaissent le mort à `name === 'mort'` **ou** à l'icône 💀 : un PNJ
+maudit est compté parmi les morts au récit et écrit `status: 'dead'` dans la Galerie. Non traité :
+hors du § 317, dont le crochet lit désormais le nom seul (`dead`, `mort`).
+
+**05/12/2026 — Les statuts à durée ne s'éteignent pas en RuneQuest, Degenesis et au Voyageur (§ 317).**
+« Round suivant » des rangs d'action (`useRangsDActionStore.roundSuivant`), comme ceux de Degenesis
+(`useRoundDeDegenesisStore`) et du Voyageur (`useRoundDuVoyageurStore`), pose `round + 1` sans
+passer par `nextTurn`, seul à appeler `processStatusDurations`. Un statut de 3 rounds posé à la main
+dans Combat-OS ne s'éteint donc jamais dans ces jeux. Non traité : hors du § 317, qui ne s'appuie
+que sur le numéro du round.
+
 **25/11/2026 — Fire HD 8, essai T15 (§ 256) : quatre défauts des tablettes, vus sur la vraie
 Fire.** Détail et captures dans la [spécification](2026-11-15-fire-hd8-interface.md) (T15) et
 `visuels/fire-hd8-2026-11-15/essai-t15-*.png`. Les critères C2, C3, C6, C10, C11 passent.
@@ -16192,10 +16206,30 @@ combat spirituel ».
 - **T8 fait par David le 05/12** : « j'ai réimporté le pilote, T8 est fait ». Pilote 2.5.0 réimporté avec « Remplacer » et essayé à la table. **Chantier clos.**
 - **Reste** : rien dans ce chantier. Hors champ, non spécifiés : la possession et l'exorcisme (p. 370-371, 358), le contrôle d'un esprit par un chaman, un bestiaire d'esprits (*Bestiaire de Glorantha*, absent de `livres.json`).
 
+### 317 · RuneQuest — les blessures qui durent — 05/12/2026
+
+David : « On continue les modules Runequest ? », puis « Blessures qui durent », parmi quatre propositions (possession et exorcisme ; un module du jeu, la saison ; armes, casse et échecs).
+
+- **🟢 Clos : T1 à T7 faits le 05/12, T8 essayé par David le 05/12** (« T8 est fait, commit et pousse »). [Spécification](2026-12-05-runequest-blessures-qui-durent.md) : 12 critères, 8 tâches, dont cinq qui touchent `src/`. Livre relu le 05/12 : p. 137 (un round de mêlée ≈ 12 s, un tour complet = 5 minutes = 25 rounds), p. 146-149.
+- Constat dans le code : les coups localisés **disent** l'hémorragie, la perte de 1 PV par round et le combat au sol (`coupsDeRuneQuest.ts`) sans rien appliquer. En RuneQuest, le round avance par « Round suivant » des rangs d'action, qui ne passe pas par `nextTurn`.
+- **Décisions de David du 05/12** : Q1, les quatre effets (hémorragies, 1 PV par round, au sol appliqué au jet, états sur la carte) ; Q2, la mort annoncée, le meneur confirme ; Q3, « Hémorragie arrêtée » sur la carte ; Q4, rappel au journal à la fermeture du combat.
+- Aucun champ neuf dans le pilote : pas de réimport.
+- Lectures L1 à L6 validées par David le 05/12 (« ok pour L1 à L6 »).
+- **T1, la règle pure (05/12)** : `src/modules/combat/logic/blessuresDeRuneQuest.ts` — l'hémorragie ouverte par un coup (50 rounds pour l'abdomen ou la poitrine, 25 pour la tête, jamais relancée tant qu'elle court), l'atteinte d'un membre en un seul coup, les états relus sur les zones et le total (inconscient, ne peut agir, neutralisé, hors combat, au sol), la perte de 1 PV par zone vitale au double et l'échéance au passage du round ; `coupLocaliseSelonLeJeu` (`coupsDeRuneQuest.ts`) rend aussi le `coup` lu. Vérifié : `blessuresDeRuneQuest.test.ts` (neuf) et `coupsDeRuneQuest.test.ts`, 44 essais ; `src/modules/combat` et `src/modules/session`, 3 011 essais ; `npx tsc -b`, eslint.
+- **T2, le magasin et les deux portes (05/12)** : `src/modules/combat/useBlessuresDeRuneQuestStore.ts` (persisté, `stockageLocalDuMJ`) garde par combattant les hémorragies, les atteintes d'un seul coup et la mort sur le coup ; `src/modules/combat/blessuresQuiDurent.ts` (`noterLaBlessure`) est appelé par `handleApplyImpact` (`entitySlice.ts`, dans `selonLeJeu`) et par la branche du combattant autonome de `porterUnCoupLocalise` — un coup ne passe que par l'une des deux. Hors combat, un coup ne note rien (aucun round ne passe). Déclaré aux deux gardes. Vérifié : `useBlessuresDeRuneQuestStore.test.ts` (neuf), `coupsLocalises.test.ts`, les deux gardes, 96 essais ; `src/modules/combat` et `src/modules/session`, 3 027 essais ; `npx tsc -b`, eslint.
+- **T3, le round qui passe et la fin du combat (05/12)** : `src/modules/combat/hooks/useBlessuresQuiDurent.ts`, monté dans `App.tsx` au poste du meneur, suit le **numéro** du round (« Round suivant » des rangs d'action comme le tour suivant de Combat-OS) et traite chaque round une fois (`dernierRoundTraite`, persisté ; un retour en arrière ne retraite rien). Par round : la mort s'annonce (total ≤ 0, hémorragie échue) sans rien poser, puis 1 PV par zone vitale au double, par `perdreAuTotal` (`coupsLocalises.ts`), avec sa ligne au journal. Plateau vidé : les hémorragies en cours au journal, puis le magasin se vide ; un plateau garé sous sa scène garde ses blessures. Vérifié : `useBlessuresQuiDurent.test.ts` (neuf, 13 essais, sonde dégradée : 5 chutes) ; `src/modules/combat`, `src/modules/session` et les deux gardes, 3 117 essais ; `npx tsc -b`, eslint.
+- **T4, les dessins (05/12)** : deux projets Stitch neufs, la carte (`6987592684985560626`) et le jet (`5228982860571433764`), vignettes dans `Stitch/runequest-blessures-carte/` et `Stitch/runequest-jet-au-sol/`. David : « ok pour les vignettes stitch » (05/12). Le bandeau de mort y porte **Mort** et **Écarter** (une annonce devenue fausse se retire).
+- **T5, la carte et les rangs d'action (05/12)** : `src/modules/combat/components/BlessuresDuCombattant.tsx`, sous les coups localisés de `CombatCard.tsx` — états et raisons, hémorragies et leur décompte, **Hémorragie arrêtée** (consignée), bandeau **Mort annoncée** avec **Mort** (statut `dead`) et **Écarter**. `PanneauDesRangsDAction.tsx` : « N'agit pas — raison » à la place de la déclaration, hors de l'ordre du round, dit au journal. Vérifié : `BlessuresDuCombattant.test.tsx` (neuf), `PanneauDesRangsDAction.test.tsx` ; `src/modules/combat`, `src/modules/session` et les deux gardes, 3 128 essais ; `npx tsc -b`, eslint. Pas encore vu à l'écran (capture en T7).
+- **T6, le jet au sol (05/12)** : `calculerRuneQuest` (`src/modules/dice/systemes/runequest.ts`) — une arme de la feuille est une attaque sauf la case « Parade » : +40 contre une cible au sol, puis ÷ 2 au sol sur les chances modifiées (L2), avant l'opposition au-delà de 100 %. Le jet ouvert depuis la carte (`JetDuCombattant.tsx`) lit au sol le lanceur et sa cible ; `RuneQuestAuJet.tsx` montre « Au sol » et « Cible au sol ». L'ordre dessiné sur la vignette (÷ 2 puis +40) était une erreur du prompt : le code suit L2. Vérifié : `runequest.test.ts`, `JetDuCombattant.runequest.test.tsx` ; combat, séance, dés et les deux gardes, 4 587 essais ; `npx tsc -b`, eslint.
+- **T7, la passation (05/12)** : corpus `docs/systems/runequest/rules/sante-et-blessures.md` complété, relu contre le livre — le combat au sol (÷ 2 à l'attaque, parade inchangée, +40 % pour qui attaque, p. 147) et les délais en rounds (p. 137), note de relecture, `empreinte` intacte ; manuels 53 (ligne RuneQuest, ligne « Coups localisés ») et 54 (« Les blessures qui durent — 05/12/2026 », reste à la table) ; scène e2e RQ-A9 dans `e2e/capturesDesJeux.spec.ts` (un broo touché de 4 à l'abdomen au round 2 : au sol, 47 rounds au round 5 ; son jet à la lance, 50 % ÷ 2 = 25 %) ; Vasana, neutralisée par son bras au double, est soignée avant les rangs d'action. Captures `jeu-runequest-blessures`, `jeu-runequest-au-sol` et `jeu-runequest-coups-localises` (qui montre désormais « Neutralisé ») copiées dans `documentation/User Guides/captures/`. Synthèse : ligne RQ-A9, vue d'ensemble, « Après ces lots » et le reste. **Vérifié** : `corpusDerivable.test.ts` 188/188 ; `npm run build` ; `npx playwright test e2e/capturesDesJeux.spec.ts --grep runequest` 1/1 (pilote 2.5.0), images relues.
+- **Limite constatée en T7, levée le 05/12** : le jet d'un **personnage**, lancé depuis sa fiche, ne savait pas qui est au sol. David : « oui, fais-le pour la fiche du personnage ». `PanneauDeJet.tsx` lit désormais, quand aucune carte ne le lui dit et que le personnage est au plateau, lui au sol sur sa fiche et la cible de sa carte (`raisonDEtreAuSol`) ; hors du plateau, rien. **Vérifié** : `PanneauDeJet.runequest-au-sol.test.tsx` (neuf, 4 essais) ; `src/modules/session`, `src/modules/combat`, `src/modules/dice` et les deux gardes, 4 571 essais ; `npx tsc -b` 0 ; eslint propre ; capture e2e RuneQuest 1/1, nouvelle image `jeu-runequest-cible-au-sol` (Vasana, sa carte visant le broo au sol : + 40). Manuels 53 et 54, synthèse et spécification mis à jour.
+- **Reste** : rien. Hors champ, non spécifiés : guérison naturelle, membres amputés, poisons et maladies ; deux défauts voisins au § 1 bis (le « maudit » pris pour mort, les statuts à durée qui ne s'éteignent pas avec « Round suivant »).
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 253 | **RuneQuest — les blessures qui durent** | § 317 ; 🟢 clos, livré et essayé par David le 05/12 (RQ-A9, pilote inchangé) | — | — |
 | 252 | **RuneQuest — frapper un esprit, et le butin** | § 316 ; clos, essayé par David — 05/12 | — | — |
 | 251 | **RuneQuest — le combat spirituel** | § 315 ; 🟢 clos, livré et essayé par David le 04/12 (pilote 2.4.0, RQ-A7) | — (suites proposées, non spécifiées) | — |
 | 250 | **NOC, Traveller et campagnes — commits** | § 314 ; consolidation demandée le 03/12, 787 contrôles dont deux échecs explicites conservés ; intégrité des livraisons vérifiée | Lire la note de consolidation ; essais humains distincts | Aucun push demandé |

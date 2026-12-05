@@ -144,6 +144,15 @@ export interface ChoixDeRuneQuest {
      * Passion ratée, le −20 % d'une Rune ratée. Ils durent la situation, pas un seul jet.
      */
     ajustements?: { valeur: number; libelle: string; inspiration?: boolean }[];
+    /**
+     * **Le lanceur est au sol** (§ 317, L2, L3, 05/12/2026) : la raison (« jambe gauche hors d'usage »).
+     * Une attaque avec une arme de la feuille se fait à la moitié des chances modifiées (p. 147).
+     */
+    auSol?: string;
+    /** **La cible est au sol** (L4) : son nom ; qui l'attaque gagne +40 % (p. 147). */
+    cibleAuSol?: string;
+    /** Le jet d'arme est une parade (L3) : ni ÷ 2 au sol, ni +40 contre une cible au sol. */
+    parade?: boolean;
 }
 
 export const CHOIX_DE_RUNEQUEST: ChoixDeRuneQuest = {
@@ -213,7 +222,7 @@ const decimal = (n: number) => String(n).replace('.', ',');
  * une caractéristique — elle se teste alors ×N ou sur la table de résistance.
  */
 export function calculerRuneQuest(
-    retenue: { label: string; valeur: number; caracteristique: boolean },
+    retenue: { label: string; valeur: number; caracteristique: boolean; arme?: boolean },
     choix: ChoixDeRuneQuest,
 ): CalculDeRuneQuest {
     const remarques: string[] = [];
@@ -251,6 +260,23 @@ export function calculerRuneQuest(
     }
     if (choix.modificateur) { total += choix.modificateur; parts.push(`${signe(choix.modificateur)} situation`); }
     if (choix.nouvelleTentative) { total -= 25; parts.push('− 25 nouvelle tentative'); }
+    /*
+      **Au sol** (p. 147 ; § 317, L2 à L4). Une aptitude d'arme est une attaque, sauf la case « Parade ».
+      Contre une cible au sol, +40 % ; au sol soi-même, la moitié des chances **modifiées** — tous les
+      ajustements d'abord, puis l'arrondi du jet, et l'opposition au-delà de 100 % ensuite. La parade
+      ne change pas.
+    */
+    const attaque = !!retenue.arme && !choix.parade;
+    if (attaque && choix.cibleAuSol) {
+        total += 40;
+        parts.push('+ 40 cible au sol');
+        remarques.push(`${choix.cibleAuSol} est au sol : +40 % pour qui l’attaque (p. 147).`);
+    }
+    if (attaque && choix.auSol) {
+        total /= 2;
+        parts.push('puis ÷ 2 au sol');
+        remarques.push(`Au sol (${choix.auSol}) : l’attaque se fait à la moitié des chances ; une parade, non (p. 147).`);
+    }
 
     const arrondi = Math.round(total);
     if (arrondi !== total) remarques.push(`${decimal(total)} % arrondi à ${arrondi} %.`);

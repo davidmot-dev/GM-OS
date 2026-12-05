@@ -146,12 +146,13 @@ export function direLeCoup(coup: CoupLocalise): string {
  * **La règle, à la porte des dégâts.** Un impact qui nomme une zone déclarée se
  * convertit : le total ne perd que ce que la zone retient, et la fiche reçoit les
  * dégâts de la zone. Sans zone — un poison, une chute —, l'impact passe tel quel.
+ * Un dégât rend aussi le `coup` lu, pour les blessures qui durent (§ 317, T1) ; un soin, non.
  */
 export function coupLocaliseSelonLeJeu(
     regle: RegleDesCoupsLocalises | undefined,
     fiche: Record<string, unknown> | undefined,
     impact: DamageImpact,
-): { impact: DamageImpact; fiche: Record<string, number>; texte: string } | null {
+): { impact: DamageImpact; fiche: Record<string, number>; texte: string; coup?: CoupLocalise } | null {
     if (!regle || !impact.location) return null;
     const zone = zonesDuCombattant(regle, fiche).find(z => z.cle === impact.location);
     if (!zone) return null;
@@ -170,5 +171,6 @@ export function coupLocaliseSelonLeJeu(
         impact: { ...sansZone, value: coup.retenus },
         fiche: { [zone.champDesDegats]: coup.degatsApres },
         texte: direLeCoup(coup),
+        coup,
     };
 }

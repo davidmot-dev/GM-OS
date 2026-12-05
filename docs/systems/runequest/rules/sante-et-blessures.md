@@ -48,8 +48,12 @@ Le livre précise plusieurs règles pour les situations particulières:
 2. Plafond de dégâts sur un membre: lorsqu'un membre subit un coup atteignant le double ou le triple de ses points de vie de zone, la perte maximale retirée des points de vie totaux pour ce coup unique est limitée au double des points de vie de ce membre (section « Les membres estropiés ou amputés »).
 3. Hémorragies: une blessure au double des points de vie à la tête, à la poitrine ou à l'abdomen fait perdre 1 point de vie par round jusqu'aux soins; le livre ne dit pas comment se combinent plusieurs zones touchées (section « Les dégâts sont égaux ou supérieurs au double des points de vie de la localisation »).
 4. Mutilation et amputation: les Premiers soins ne font pas repousser un membre tranché. Seul un sort de Soins de 6 points (ou une Guérison de blessures chargée de 6 points) lancé dans les dix minutes le régénère, si les morceaux sont là; sinon une magie qui fait repousser un membre, comme le sort runique Régénérer un membre. Non régénéré, il fait perdre 1 point de vie à la localisation (section « Les membres estropiés ou amputés »).
+5. Combat au sol: une jambe hors d'usage fait s'effondrer l'aventurier, qui ne fait rien d'autre ce round; l'abdomen hors d'usage rend les deux jambes inutilisables. Il peut combattre au sol les rounds suivants: ses chances d'attaque sont divisées par deux, ses chances de parade inchangées, et quiconque l'attaque gagne +40 % (p. 147).
+6. Délais en rounds: un round de mêlée dure 12 secondes, cinq minutes font 25 rounds et dix minutes 50 rounds (p. 137, 147).
+
+Dans GM-OS (registre § 317): un coup localisé au plateau de Combat-OS note l'hémorragie et son délai; chaque round compté retire 1 PV à qui saigne au double, la carte du combattant dit ses états et le délai, « Hémorragie arrêtée » consigne les Premiers soins; une mort se propose, le meneur la confirme. Au sol, le jet d'attaque est divisé par deux (case « Parade » pour l'éviter) et l'attaque d'une cible au sol reçoit +40 %.
 
 ## Non couvert
 rien
 
-*Relu le 2026-10-30 contre le livre (PDF = imprimée + 1) ; corrigé : effets des dégâts par zone, au double et au triple (p. 147-148), Premiers soins en échec et échec critique (p. 149), régénération d'un membre par Soins 6 (p. 149) ; retiré : le cumul des hémorragies, absent du livre (p. 55-56, 146-150).*
+*Relu le 2026-10-30 contre le livre (PDF = imprimée + 1) ; corrigé : effets des dégâts par zone, au double et au triple (p. 147-148), Premiers soins en échec et échec critique (p. 149), régénération d'un membre par Soins 6 (p. 149) ; retiré : le cumul des hémorragies, absent du livre (p. 55-56, 146-150). Ajouté le 2026-12-05 : le combat au sol et les délais en rounds (p. 137, 147).*

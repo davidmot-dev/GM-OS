@@ -34,6 +34,7 @@ import { dispatchRemoteAction } from './modules/remote/actions';
 import { useThemeDuJeu } from './theme/useThemeDuJeu';
 import { isMainWindow } from './utils/windowRole';
 import { useSuiviSanteVoyageur } from './modules/session/hooks/useSuiviSanteVoyageur';
+import { useBlessuresQuiDurent } from './modules/combat/hooks/useBlessuresQuiDurent';
 import { useHistoriqueDesFiches } from './modules/session/hooks/useHistoriqueDesFiches';
 import { useSuiviOuvragesEtRepos } from './modules/session/hooks/useSuiviOuvragesEtRepos';
 import type { SessionMessage } from './types/session.types';
@@ -138,6 +139,8 @@ function App() {
   // L'écran de table de la Fire (15/11/2026, § 256) : le poste compose, la tablette affiche.
   useDiffusionDeLEcranDeTable(isMainPC && isAppReady);
   useSuiviSanteVoyageur(isMainPC && isAppReady);
+  // RuneQuest (05/12/2026, § 317) : hémorragies et PV perdus au double, round après round.
+  useBlessuresQuiDurent(isMainPC && isAppReady);
   // H1 (2026-10-22) : chaque modification de fiche s'inscrit au journal, avec son origine.
   useHistoriqueDesFiches(isMainPC && isAppReady);
   useSuiviOuvragesEtRepos(isMainPC && isAppReady);

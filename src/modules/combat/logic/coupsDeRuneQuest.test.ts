@@ -108,6 +108,13 @@ describe('à la porte des dégâts', () => {
         const r = coupLocaliseSelonLeJeu(REGLE, fiche, { value: 5, location: 'bras-gauche', isRecovery: true });
         expect(r?.impact).toEqual({ value: 2, isRecovery: true });
         expect(r?.fiche).toEqual({ degats_bras_gauche: 0 });
+        expect(r?.coup).toBeUndefined();
+    });
+
+    it('rend le coup lu, pour les blessures qui durent (§ 317, T1)', () => {
+        const r = coupLocaliseSelonLeJeu(REGLE, fiche, { value: 10, location: 'tete' });
+        expect(r?.coup).toMatchObject({ net: 9, degatsApres: 9, atteinte: 'double' });
+        expect(r?.coup?.zone.cle).toBe('tete');
     });
 
     it('laisse passer un impact sans zone, ou sur une zone que le pilote ne déclare pas', () => {

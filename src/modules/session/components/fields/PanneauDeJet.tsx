@@ -129,6 +129,7 @@ import { actionsRestantes, bonusDeLaProchaineAction, maniabiliteDe } from '../..
 import { combinerLesDeclencheurs, desDeLAide, DIFFICULTE_DE_L_AIDE } from '../../../dice/systemes/jetsLiesDeDegenesis';
 import { useJetsLiesDeDegenesisStore } from '../../../combat/useJetsLiesDeDegenesisStore';
 import { valeursDuCombattant } from '../../../combat/coupsDeDegenesis';
+import { raisonDEtreAuSol } from '../../../combat/blessuresQuiDurent';
 import { PreparationDesJetsLies, ResultatDesJetsLies, type LiensDuLancer, type PersonnageLie } from './JetsLiesDegenesis';
 import { StimulationEtPotentielAuJet } from './SporulationEtBrulureDegenesis';
 import { bonusDeLaStimulation } from '../../../dice/systemes/contaminationDeDegenesis';
@@ -287,7 +288,11 @@ interface PanneauDeJetProps {
      * `cible`, l'identifiant du combattant que vise la carte — « Porter le coup » s'ouvre sur lui, et
      * non sur la cible du combattant dont c'est le rang. Lu au montage du coup seulement.
      */
-    runequestDuCombattant?: { cible?: string };
+    /**
+     * RuneQuest, ouvert depuis la carte : la cible du coup, et au sol (§ 317, T6) le lanceur (son nom
+     * et la raison : ÷ 2 à l'attaque) et la cible (son nom : +40 % pour qui l'attaque), p. 147.
+     */
+    runequestDuCombattant?: { cible?: string; auSol?: { nom: string; raison: string }; cibleAuSol?: string };
     /**
      * **L'attaque d'un adversaire de Shadowrun : Anarchy** (§ 267, T10, 23/11/2026), ouverte par « Attaquer » :
      * l'épreuve opposée préparée d'emblée — tir (p. 66) ou mêlée (p. 67), l'adversaire initiateur. Lu au montage.
@@ -1109,6 +1114,25 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const conjonctionN = tableN?.conjonction ? etatDesReserves[tableN.conjonction] : undefined;
     const intensiteN = tableN?.intensite ? etatDesReserves[tableN.intensite] : undefined;
     const seuilRKN = tableN?.seuilRK ? etatDesReserves[tableN.seuilRK] : undefined;
+    /*
+      § 317, T6 : au sol, le lanceur (÷ 2 à l'attaque) et la cible (+40 %), lus sur la carte (p. 147).
+      Suite du 05/12/2026 (David : « oui, fais-le pour la fiche du personnage ») : sans carte qui les
+      dise, le jet d'un personnage les lit lui-même, **s'il est au plateau de Combat-OS** — lui au sol
+      sur sa fiche (L5), et la cible que vise sa carte (L4). Hors du plateau, rien : aucun combat.
+      La fiche de la cible se relit à chaque rendu : le panneau suit déjà le plateau et les entités.
+    */
+    const coupsLocalisesRQ = useSessionOSStore(s => s.getActiveDriver())?.combat?.coupsLocalises;
+    const combattantRQ = regleRuneQuest && coupsLocalisesRQ && !runequestDuCombattant && personnageId
+        ? combattantsDuPlateau.find(c => c.sourcePlayerId === personnageId || c.sourceEntityId === personnageId || c.id === personnageId)
+        : undefined;
+    const raisonDuSolRQ = combattantRQ ? raisonDEtreAuSol(coupsLocalisesRQ, valeursRuneQuest) : undefined;
+    const porteurDeLaCibleRQ = combattantRQ?.targetId && combattantRQ.targetId !== combattantRQ.id
+        ? combattantsDuPlateau.find(c => c.id === combattantRQ.targetId) : undefined;
+    const auSolDuJet = runequestDuCombattant?.auSol ?? (combattantRQ && raisonDuSolRQ ? { nom: combattantRQ.name, raison: raisonDuSolRQ } : undefined);
+    const cibleAuSolDuJet = runequestDuCombattant?.cibleAuSol
+        ?? (porteurDeLaCibleRQ && raisonDEtreAuSol(coupsLocalisesRQ, valeursDuCombattant(porteurDeLaCibleRQ)) ? porteurDeLaCibleRQ.name : undefined);
+    const auSolRuneQuest = auSolDuJet?.raison;
+    const cibleAuSolRuneQuest = cibleAuSolDuJet;
     const jet = useMemo(
         () => {
             const prepare = preparerLeJet(
@@ -1117,7 +1141,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 ...(regleVampire ? { vampire: choixVampire } : {}),
                 ...(reglePenombre ? { penombre: choixPenombre } : {}),
                 ...(regleNephilim ? { nephilim: { ...choixNephilim, lieu: lieuN, conjonction: conjonctionN, intensite: intensiteN, seuilRK: seuilRKN } } : {}),
-                ...(regleRuneQuest ? { runequest: choixRuneQuest } : {}),
+                ...(regleRuneQuest ? { runequest: {
+                    ...choixRuneQuest,
+                    ...(auSolRuneQuest ? { auSol: auSolRuneQuest } : {}),
+                    ...(cibleAuSolRuneQuest ? { cibleAuSol: cibleAuSolRuneQuest } : {}),
+                } } : {}),
                 ...(regleDegenesis ? { degenesis: {
                     // DEG-A4 : les dés d'aide entrent dans la valeur d'action, sous le plafond de 12 (p. 18, 21).
                     modificateur: choixDegenesis.modificateur + maniabiliteDegenesis + desDAideDegenesis + (stimulationDuJet?.des ?? 0) + desDuPotentiel,
@@ -1178,7 +1206,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             }
             return { ...prepare, desSecondaires: stress };
         },
-        [stimulationDuJet, desDuPotentiel, desDAideDegenesis, aideVersDegenesis, maniabiliteDegenesis, etatDegenesis, bonusDegenesis, descripteur, valeurs, valeursCH, suitesAlien, valeursAlien, choix, desAchetes, difficulte, ajustementDeDifficulte, modificateurDuSeuil, valeurAdverse, avantageTactique, specialisationDeLaGarde, depassementAnnonce, modificateurDeLaGarde, seuilDeBaseImpose, actionHermetique, degresPuises, modificateur, specialisation, template.sections, regleJetAlien, reglagesAlien, equipementAlien, combatAlien, bonusDEquipement, objetsDuBonus, regleNephilim, valeursNephilim, choixNephilim, lieuN, conjonctionN, intensiteN, seuilRKN, regleRuneQuest, choixRuneQuest, valeursRuneQuest, regleDegenesis, choixDegenesis, egoDegenesis, regleVampire, choixVampire, valeursVampire, reglePenombre, choixPenombre, valeursPenombre, regleShadowrun, choixShadowrunDuJet, anarchyShadowrun, soutienDuJet, souvenirRetenu, regleDune, choixDune.opposition, choixDune.ennemi, difficulteDeRepriseDune, valeursDune, regleStarTrek, starTrekDuCombattant?.ennemi],
+        [stimulationDuJet, desDuPotentiel, desDAideDegenesis, aideVersDegenesis, maniabiliteDegenesis, etatDegenesis, bonusDegenesis, descripteur, valeurs, valeursCH, suitesAlien, valeursAlien, choix, desAchetes, difficulte, ajustementDeDifficulte, modificateurDuSeuil, valeurAdverse, avantageTactique, specialisationDeLaGarde, depassementAnnonce, modificateurDeLaGarde, seuilDeBaseImpose, actionHermetique, degresPuises, modificateur, specialisation, template.sections, regleJetAlien, reglagesAlien, equipementAlien, combatAlien, bonusDEquipement, objetsDuBonus, regleNephilim, valeursNephilim, choixNephilim, lieuN, conjonctionN, intensiteN, seuilRKN, regleRuneQuest, choixRuneQuest, auSolRuneQuest, cibleAuSolRuneQuest, valeursRuneQuest, regleDegenesis, choixDegenesis, egoDegenesis, regleVampire, choixVampire, valeursVampire, reglePenombre, choixPenombre, valeursPenombre, regleShadowrun, choixShadowrunDuJet, anarchyShadowrun, soutienDuJet, souvenirRetenu, regleDune, choixDune.opposition, choixDune.ennemi, difficulteDeRepriseDune, valeursDune, regleStarTrek, starTrekDuCombattant?.ennemi],
     );
     // Pendragon : un test de caractéristique n'a ni effet critique ni croix (p. 28).
     const caracteristiquePendragon = !!reglePendragon?.caracteristiques?.length
@@ -3855,7 +3883,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                             blues={modeleCoc === 'blues'} />
                     )}
                     {regleRuneQuest && (
-                        <PreparationRuneQuest choix={choixRuneQuest} setChoix={setChoixRuneQuest} calcul={jet.runequest} />
+                        <PreparationRuneQuest choix={choixRuneQuest} setChoix={setChoixRuneQuest} calcul={jet.runequest}
+                            {...(auSolDuJet ? { auSol: auSolDuJet } : {})}
+                            {...(cibleAuSolDuJet ? { cibleAuSol: cibleAuSolDuJet } : {})} />
                     )}
                     {regleShadowrun && (
                         <PreparationShadowrun choix={choixShadowrun} setChoix={setChoixShadowrun} reserve={jet.shadowrun}

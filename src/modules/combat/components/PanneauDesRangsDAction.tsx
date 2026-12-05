@@ -11,6 +11,9 @@ import {
     type DeclarationDeRA, type FicheDuRang, type Intention, type RangDAction, type Surprise,
 } from '../../dice/systemes/rangsDActionDeRuneQuest';
 import type { Combatant } from '../types';
+import { blessuresDe, cleDesBlessures, etatsDesBlessures, totalDuCombattant } from '../blessuresQuiDurent';
+import { nAgitPas } from '../logic/blessuresDeRuneQuest';
+import { useBlessuresDeRuneQuestStore } from '../useBlessuresDeRuneQuestStore';
 
 /**
  * **Les rangs d'action de RuneQuest** — RQ-A4, 03/11/2026 (`combat.initiative.mode:
@@ -36,8 +39,8 @@ const nombre = (v: unknown): number | undefined => {
     return Number.isFinite(n) ? n : undefined;
 };
 
-/** Ce que la fiche dit d'un combattant : RA de DEX et de TAI, DEX, et ses armes nommées. */
-function lireLeCombattant(c: Combatant): { fiche: FicheDuRang; armes: ArmeLue[] } {
+/** Ce que la fiche dit d'un combattant : RA de DEX et de TAI, DEX, ses armes nommées, et ses valeurs. */
+function lireLeCombattant(c: Combatant): { fiche: FicheDuRang; armes: ArmeLue[]; valeurs: Record<string, unknown> } {
     const s = useSessionOSStore.getState();
     const pilote = s.getActiveDriver();
     const rangs = pilote?.combat?.rangsDAction;
@@ -51,6 +54,7 @@ function lireLeCombattant(c: Combatant): { fiche: FicheDuRang; armes: ArmeLue[] 
     return {
         fiche: { raDex: nombre(v[rangs?.raDex ?? '']), raTai: nombre(v[rangs?.raTai ?? '']), dex: nombre(v[rangs?.dex ?? '']) },
         armes,
+        valeurs: v,
     };
 }
 
@@ -60,7 +64,9 @@ type Etat =
     | { quoi: 'en-cours'; texte: string }
     | { quoi: 'renonce' }
     /** Un esprit désincarné (§ 315) : le combat spirituel se résout au RA 12, quoi qu'il arrive (p. 368). */
-    | { quoi: 'esprit' };
+    | { quoi: 'esprit' }
+    /** Inconscient, ne peut agir, neutralisé, hors combat (§ 317, L6) : il ne déclare rien ce round. */
+    | { quoi: 'n-agit-pas'; raison: string };
 
 /** Le RA du combat spirituel (p. 368). */
 const RA_DU_COMBAT_SPIRITUEL = 12;
@@ -70,6 +76,8 @@ const PanneauDesRangsDAction: React.FC = () => {
     const round = useCombatStore(s => s.round);
     const setCurrentTurnTo = useCombatStore(s => s.setCurrentTurnTo);
     const { declarations, reports, renonces, declarer, reporter, renoncer, roundSuivant, clore } = useRangsDActionStore();
+    const blessures = useBlessuresDeRuneQuestStore(s => s.parCombattant);
+    const pilote = useSessionOSStore(s => s.getActiveDriver());
 
     if (combattants.length === 0) return null;
 
@@ -81,6 +89,10 @@ const PanneauDesRangsDAction: React.FC = () => {
     const declaration = (c: Combatant) => ({ ...defautDe(c), ...declarations[c.id] });
     const etatDe = (c: Combatant): Etat => {
         if (c.desincarne) return { quoi: 'esprit' };
+        const { valeurs } = lus[c.id];
+        const raison = nAgitPas(etatsDesBlessures(pilote?.combat?.coupsLocalises, valeurs,
+            totalDuCombattant(pilote, valeurs, c.hp), blessuresDe(blessures, cleDesBlessures(c))));
+        if (raison) return { quoi: 'n-agit-pas', raison };
         if (renonces[c.id] === round) return { quoi: 'renonce' };
         const r = reports[c.id];
         if (r && r.round === round) return { quoi: 'reporte', ra: r.ra, texte: r.quoi };
@@ -109,7 +121,8 @@ const PanneauDesRangsDAction: React.FC = () => {
         useJournalStore.getState().addEvent({
             type: 'COMBAT', title: 'Combat : rangs d’action',
             content: `Round ${round} — ${ordre.map(r => `RA ${r.ra} ${r.nom}${r.simultane ? ' (simultané)' : ''}`).join(' ; ') || 'personne ne déclare d’action'}.`
-                + (horsDuRound.length ? ` Au-delà de 12, rien ce round : ${horsDuRound.map(r => `${r.nom} (RA ${r.ra})`).join(', ')}.` : ''),
+                + (horsDuRound.length ? ` Au-delà de 12, rien ce round : ${horsDuRound.map(r => `${r.nom} (RA ${r.ra})`).join(', ')}.` : '')
+                + combattants.flatMap(c => { const e = etats[c.id]; return e.quoi === 'n-agit-pas' ? [` ${c.name} n’agit pas : ${e.raison}.`] : []; }).join(''),
             sceneId: s.sceneId ?? undefined, metadata: { round },
         });
     };
@@ -147,6 +160,7 @@ const PanneauDesRangsDAction: React.FC = () => {
                                 {e.quoi === 'renonce' && <p className="text-ui-10 text-app-text/50">Renonce à son action ce round.</p>}
                                 {e.quoi === 'reporte' && <p className="text-ui-10 text-app-text/70">Reporté : {e.texte}, au RA {e.ra}.</p>}
                                 {e.quoi === 'en-cours' && <p className="text-ui-10 text-app-text/70">{e.texte}.</p>}
+                                {e.quoi === 'n-agit-pas' && <p data-rang-n-agit-pas className="text-ui-10 text-etat-danger break-words">N’agit pas — {e.raison}.</p>}
                                 {e.quoi === 'esprit' && <p data-rang-esprit className="text-ui-10 text-app-text/70">Esprit désincarné : le combat spirituel se résout au RA 12, quoi qu’il arrive (p. 368).</p>}
                                 {e.quoi === 'declare' && (<>
                                     <div className="grid grid-cols-2 gap-1.5">
@@ -238,6 +252,11 @@ const PanneauDesRangsDAction: React.FC = () => {
                 {combattants.filter(c => etats[c.id].quoi === 'renonce' || etats[c.id].quoi === 'en-cours').map(c => (
                     <p key={c.id} className="px-2 py-1 text-xs italic text-app-text/40 truncate">
                         {c.name} — {etats[c.id].quoi === 'renonce' ? 'renonce' : 'sort en cours'}
+                    </p>
+                ))}
+                {combattants.filter(c => etats[c.id].quoi === 'n-agit-pas').map(c => (
+                    <p key={c.id} data-ordre-n-agit-pas className="px-2 py-1 text-xs italic text-etat-danger/80 truncate">
+                        {c.name} — n’agit pas
                     </p>
                 ))}
             </div>

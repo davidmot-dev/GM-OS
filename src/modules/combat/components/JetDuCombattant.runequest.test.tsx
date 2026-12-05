@@ -91,3 +91,40 @@ describe('« Attaquer » un adversaire de RuneQuest (T9)', () => {
         expect(document.querySelector('[data-pv-cible-runequest]')!.textContent).toBe('Vasana · Poitrine : 5 PV max. sur la fiche');
     });
 });
+
+describe('au sol, depuis la carte (§ 317, T6, p. 147)', () => {
+    const SOL = { ...PILOTE, combat: { ...PILOTE.combat, coupsLocalises: { mecanique: 'runequest', zones: {
+        'jambe-gauche': { pv: 'pv_jambe_gauche', degats: 'degats_jambe_gauche' },
+    } } } } as unknown as GameDriver;
+    const composition = () => document.querySelector('[data-composition-runequest]')!.textContent;
+
+    it('le Broo au sol attaque à la moitié ; la case « Parade » rend ses chances', () => {
+        const { vasana, broo } = plateau();
+        const valeurs = { ...BROO, pv_jambe_gauche: 4, degats_jambe_gauche: 4 };
+        render(<JetDuCombattant combattant={broo} driver={SOL} gabarit={FICHE} valeurs={valeurs} cible={vasana} auPremierPlan
+            attaqueProposee={attaqueParDefaut(SOL, [], valeurs)} />);
+        expect(document.querySelector('[data-au-sol]')!.textContent).toContain('Broo est au sol — jambe gauche hors d’usage (p. 147) : ses chances d’attaque sont divisées par deux.');
+        expect(document.querySelector('[data-cible-au-sol]')).toBeNull();
+        expect(composition()).toContain('Arme 1 60 % puis ÷ 2 au sol = 30 %');
+        fireEvent.click(screen.getByLabelText('Parade (pas de ÷ 2)'));
+        expect(composition()).not.toContain('÷ 2');
+    });
+
+    it('Vasana au sol, le Broo l’attaque : +40 % (L4)', () => {
+        const { vasana, broo } = plateau();
+        useCombatStore.setState(s => ({ combatants: s.combatants.map(c => (c.id === vasana.id
+            ? { ...c, sheetData: { ...c.sheetData, pv_jambe_gauche: 4, degats_jambe_gauche: 5 } } : c)) }));
+        render(<JetDuCombattant combattant={broo} driver={SOL} gabarit={FICHE} valeurs={BROO} cible={vasana} auPremierPlan
+            attaqueProposee={attaqueParDefaut(SOL, [], BROO)} />);
+        expect(document.querySelector('[data-cible-au-sol]')!.textContent).toBe('Cible au solVasana est au sol : +40 % pour qui l’attaque (p. 147).');
+        expect(composition()).toContain('Arme 1 60 % + 40 cible au sol = 100 %');
+    });
+
+    it('debout, contre une cible debout : rien ne change', () => {
+        const { vasana, broo } = plateau();
+        render(<JetDuCombattant combattant={broo} driver={SOL} gabarit={FICHE} valeurs={BROO} cible={vasana} auPremierPlan
+            attaqueProposee={attaqueParDefaut(SOL, [], BROO)} />);
+        expect(document.querySelector('[data-au-sol]')).toBeNull();
+        expect(document.querySelector('[data-cible-au-sol]')).toBeNull();
+    });
+});

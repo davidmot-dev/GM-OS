@@ -130,6 +130,44 @@ describe('le résultat nommé', () => {
     });
 });
 
+describe('au sol (§ 317, T6 ; L2 à L4, p. 147)', () => {
+    const epee = { label: 'Épée large', valeur: 65, caracteristique: false, arme: true };
+    const sol = { ...CHOIX_DE_RUNEQUEST, auSol: 'jambe gauche hors d’usage (p. 147)' };
+
+    it('une attaque au sol se fait à la moitié des chances, arrondie comme le reste du jet', () => {
+        const c = calculerRuneQuest(epee, sol);
+        expect(c.chancesModifiees).toBe(33);
+        expect(c.explication).toBe('Épée large 65 % puis ÷ 2 au sol = 33 %');
+        expect(c.remarques).toContain('32,5 % arrondi à 33 %.');
+    });
+
+    it('la moitié des chances MODIFIÉES : situation et +40 contre une cible au sol d’abord (L2)', () => {
+        const c = calculerRuneQuest(epee, { ...sol, modificateur: 10, cibleAuSol: 'Le Broo' });
+        expect(c.chancesModifiees).toBe(58);
+        expect(c.explication).toBe('Épée large 65 % + 10 situation + 40 cible au sol puis ÷ 2 au sol = 58 %');
+    });
+
+    it('contre une cible au sol, sans être au sol : +40 % (L4)', () => {
+        const c = calculerRuneQuest(epee, { ...CHOIX_DE_RUNEQUEST, cibleAuSol: 'Le Broo' });
+        expect(c.chancesModifiees).toBe(105);
+        expect(c.remarques).toContain('Le Broo est au sol : +40 % pour qui l’attaque (p. 147).');
+    });
+
+    it('la parade ne change pas : ni ÷ 2, ni +40 (L3)', () => {
+        expect(calculerRuneQuest(epee, { ...sol, cibleAuSol: 'Le Broo', parade: true }).chancesModifiees).toBe(65);
+    });
+
+    it('une compétence qui n’est pas une arme n’est pas une attaque', () => {
+        expect(calculerRuneQuest({ ...epee, arme: false }, { ...sol, cibleAuSol: 'Le Broo' }).chancesModifiees).toBe(65);
+    });
+
+    it('le ÷ 2 vient avant l’opposition au-delà de 100 % (L2, p. 144)', () => {
+        const c = calculerRuneQuest({ ...epee, valeur: 150 }, { ...sol, adverse: 120 });
+        expect(c.chancesModifiees).toBe(55);
+        expect(c.adverseReduite).toBe(100);
+    });
+});
+
 describe('preparerLeJet, sur un pilote RuneQuest', () => {
     const descripteur: DescripteurDeJet = {
         seuil: [{ id: 'aptitude', label: 'Aptitude', sectionId: 'competences', sectionsSupplementaires: ['caracteristiques'] }],
@@ -158,6 +196,18 @@ describe('preparerLeJet, sur un pilote RuneQuest', () => {
         const jet = preparerLeJet({ ...descripteur, seuil: [{ ...descripteur.seuil![0], sectionsSupplementaires: ['caracteristiques', 'armes'] }] },
             { arme1_nom: 'Épée large', arme1: 65 }, { champs: { aptitude: 'arme1' }, runequest: { modificateur: 10 } }, avecArme);
         expect(jet.explicationDuSeuil).toBe('Épée large 65 % + 10 situation = 75 %');
+    });
+
+    it('au sol, une arme de la feuille est une attaque : ÷ 2 ; une compétence, non (§ 317, L3)', () => {
+        const avecArme = [...sections, { id: 'armes', label: 'Armes', fields: [
+            { id: 'arme1_nom', label: 'Arme 1 — nom', type: 'text' },
+            { id: 'arme1', label: 'Arme de mêlée 1', type: 'number', libelleSur: 'arme1_nom' },
+        ] }] as unknown as SheetSection[];
+        const pilote = { ...descripteur, seuil: [{ ...descripteur.seuil![0], sectionsSupplementaires: ['caracteristiques', 'armes'] }],
+            runequest: { ...descripteur.runequest!, armes: [{ score: 'arme1', nom: 'arme1_nom', degats: 'arme1_degats', genre: 'melee' as const }] } };
+        const auSol = { auSol: 'jambe gauche hors d’usage (p. 147)' };
+        expect(preparerLeJet(pilote, { arme1_nom: 'Épée large', arme1: 65 }, { champs: { aptitude: 'arme1' }, runequest: auSol }, avecArme).seuil).toBe(33);
+        expect(preparerLeJet(pilote, { epee_large: 65 }, { champs: { aptitude: 'epee_large' }, runequest: auSol }, avecArme).seuil).toBe(65);
     });
 
     it('teste une caractéristique ×5, et non sous sa valeur brute', () => {

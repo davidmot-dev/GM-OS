@@ -20,6 +20,7 @@ import { HealthInterpreter, casesAligneesSurLaFiche, listeOuVide } from '../logi
 import { raconterLImpact } from '../../combat/logic/RecitDeLImpact';
 import { dommagesDeTorg, ajouterLeChoc, direLesDommages } from '../../combat/logic/dommagesDeTorg';
 import { coupLocaliseSelonLeJeu } from '../../combat/logic/coupsDeRuneQuest';
+import { noterLaBlessure } from '../../combat/blessuresQuiDurent';
 import { pistesDeSanteSelonLeJeu } from '../../combat/logic/pistesDeDegenesis';
 import { physiqueDeTravellerSelonLeJeu } from '../../combat/logic/physiqueDeTraveller';
 import { blessuresDePendragonSelonLeJeu } from '../../combat/logic/blessuresDePendragon';
@@ -71,6 +72,9 @@ const plateauDeCombat = () => (window as unknown as {
         getState: () => {
             /** La scène à laquelle le combat en cours est rattaché, s'il l'est. */
             sceneId?: string | null;
+            /** Le round en cours et les combattants : un plateau vide n'a pas de round qui passe. */
+            round?: number;
+            combatants?: readonly unknown[];
             noterUnCoup?: (cibleId: string, impact: DamageImpact) => void;
             noterSuiteTorg?: (cibleId: string, suite: import('../../dice/systemes/torgPersonnage').SuiteDeCoupTorg) => void;
             refleterLaFiche?: (
@@ -1025,7 +1029,13 @@ export const createEntitySlice: CreateurDeSlice<EntitySlice> = (set, get) => ({
             }
             // RuneQuest (2026-10-30) : un coup qui nomme sa zone passe par l'armure et la zone avant le total.
             const localise = coupLocaliseSelonLeJeu(pilote?.combat?.coupsLocalises, fiche, impactSaisi);
-            if (localise) return localise;
+            if (localise) {
+                // Les blessures qui durent (§ 317, 05/12/2026) : hémorragie, atteinte d'un seul coup, soin.
+                const plateau = plateauDeCombat();
+                noterLaBlessure(targetId, pilote?.combat?.coupsLocalises, fiche, localise,
+                    plateau?.combatants?.length ? plateau.round : undefined);
+                return localise;
+            }
             // Degenesis (2026-10-30) : Blessures superficielles puis Traumatismes ; l'attaque mentale va à l'Égo.
             const pistes = pistesDeSanteSelonLeJeu(pilote?.combat?.pistesDeSante, fiche, impactSaisi, pilote?.combat?.statsToTrack);
             if (pistes) return pistes;

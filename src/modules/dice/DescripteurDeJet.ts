@@ -1358,7 +1358,9 @@ export function preparerLeJet(
         ];
         runequest = {
             ...calculerRuneQuest(
-                { label: libelle, valeur: retenue.valeur, caracteristique: (descripteur.runequest.caracteristiques ?? []).includes(retenue.champ) },
+                { label: libelle, valeur: retenue.valeur, caracteristique: (descripteur.runequest.caracteristiques ?? []).includes(retenue.champ),
+                    // Une arme de la feuille : au sol, son jet est une attaque par défaut (§ 317, L3).
+                    arme: (descripteur.runequest.armes ?? []).some(a => a.score === retenue.champ) },
                 { ...CHOIX_DE_RUNEQUEST, ...choix.runequest, ...(ajustements.length ? { ajustements } : {}) },
             ),
             champ: retenue.champ,

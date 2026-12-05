@@ -14,6 +14,7 @@ import DommagesDeltaGreen from './DommagesDeltaGreen';
 import type { ProtectionLue } from '../logic/protectionDeLaCible';
 import { ecrireLaFicheDuCombattant, valeursDuCombattant } from '../ficheDesCombattants';
 import { useCombatStore } from '../useCombatStore';
+import { raisonDEtreAuSol } from '../blessuresQuiDurent';
 import { champsProposes, composantesARetenir, compositionValable } from '../../dice/demandeDeJet';
 import { cleCocDuCombattant, libelleDeLAttaque, regleDesDegats } from '../logic/jetDuCombattant';
 import type { Combatant } from '../types';
@@ -101,6 +102,11 @@ export const JetDuCombattant: React.FC<{
     const porteurDeLaCible = attaqueTorg && cible ? useCombatStore.getState().combatants.find(c => c.id === cible.id) : undefined;
     const ndTorg = attaqueTorg && porteurDeLaCible ? ndDeTorg(attaqueTorg, valeursDuCombattant(porteurDeLaCible)) : undefined;
     // § 267, T14 : NOC — le niveau requis par défaut (1 au contact, 0 à courte portée, p. 250).
+    // § 317, T6 : RuneQuest — le lanceur au sol (÷ 2 à l'attaque), la cible de la carte au sol (+40 %), p. 147.
+    const coupsRQ = driver.jet?.runequest ? driver.combat?.coupsLocalises : undefined;
+    const raisonDuSol = raisonDEtreAuSol(coupsRQ, valeurs);
+    const porteurRQ = coupsRQ && auPremierPlan && cible ? useCombatStore.getState().combatants.find(c => c.id === cible.id) : undefined;
+    const cibleAuSol = porteurRQ && raisonDEtreAuSol(coupsRQ, valeursDuCombattant(porteurRQ)) ? porteurRQ.name : undefined;
     const attaqueNoc = driver.jet?.destin?.fiel && auPremierPlan && cible ? attaqueDeNoc(valeurs) : null;
     const porteurNoc = attaqueNoc && cible ? useCombatStore.getState().combatants.find(c => c.id === cible.id) : undefined;
     const ficheNoc = porteurNoc ? valeursDuCombattant(porteurNoc) : undefined;
@@ -189,7 +195,12 @@ export const JetDuCombattant: React.FC<{
                         arme: attaqueDeDegenesis(driver.jet.degenesis.combat, valeurs)?.arme,
                     } } : {})}
                     // § 267, T9 : RuneQuest — « Porter le coup » vise la cible de la carte, pas celle du rang en cours.
-                    {...(driver.jet?.runequest && auPremierPlan && cible ? { runequestDuCombattant: { cible: cible.id } } : {})}
+                    // § 317, T6 : au sol, le lanceur et la cible (p. 147).
+                    {...(driver.jet?.runequest && ((auPremierPlan && cible) || raisonDuSol) ? { runequestDuCombattant: {
+                        ...(auPremierPlan && cible ? { cible: cible.id } : {}),
+                        ...(raisonDuSol ? { auSol: { nom: combattant.name, raison: raisonDuSol } } : {}),
+                        ...(cibleAuSol ? { cibleAuSol } : {}),
+                    } } : {})}
                     {...(shadowrun ? { shadowrunDuCombattant: { epreuve: shadowrun.epreuve } } : {})}
                     // § 267, T13 : Crimes — la cible de la carte et l'arme reconnue, dans l'attaque du panneau.
                     {...(driver.jet?.garde?.armes && auPremierPlan && cible ? { crimesDuCombattant: {

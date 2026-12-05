@@ -55,7 +55,11 @@ export const PreparationRuneQuest: React.FC<{
     setChoix: (maj: (c: ChoixDeRuneQuest) => ChoixDeRuneQuest) => void;
     /** Le calcul du jet préparé ; absent tant qu'aucune aptitude n'est retenue. */
     calcul?: CalculDeRuneQuest;
-}> = ({ choix, setChoix, calcul }) => {
+    /** Le lanceur est au sol (§ 317, T6) : son nom et la raison. */
+    auSol?: { nom: string; raison: string };
+    /** La cible de la carte est au sol : son nom. */
+    cibleAuSol?: string;
+}> = ({ choix, setChoix, calcul, auSol, cibleAuSol }) => {
     const caracteristique = calcul?.mode === 'caracteristique' || calcul?.mode === 'resistance';
     return (
         <div data-preparation-runequest className="flex flex-col gap-2 text-xs">
@@ -114,6 +118,25 @@ export const PreparationRuneQuest: React.FC<{
                         }} />
                 </label>
             </div>
+            {/* § 317, T6 (05/12/2026), dessiné sur Stitch (`Stitch/runequest-jet-au-sol/`) : au sol, p. 147. */}
+            {auSol && (
+                <div data-au-sol className="flex flex-wrap items-start gap-2">
+                    <span className="shrink-0 rounded-md border border-etat-alerte/60 px-1.5 py-0.5 font-black uppercase tracking-widest text-ui-9 text-etat-alerte">Au sol</span>
+                    <span className="min-w-0 flex-1 break-words text-app-text/80">
+                        {auSol.nom} est au sol — {auSol.raison} : ses chances d’attaque sont divisées par deux.
+                    </span>
+                    <label className="flex shrink-0 items-center gap-1" title="Une aptitude d’arme sert à l’attaque et à la parade : au sol, la parade ne change pas (p. 147).">
+                        <input type="checkbox" checked={!!choix.parade} onChange={e => setChoix(c => ({ ...c, parade: e.target.checked }))} />
+                        Parade (pas de ÷ 2)
+                    </label>
+                </div>
+            )}
+            {cibleAuSol && (
+                <div data-cible-au-sol className="flex flex-wrap items-start gap-2">
+                    <span className="shrink-0 rounded-md border border-etat-info/60 px-1.5 py-0.5 font-black uppercase tracking-widest text-ui-9 text-etat-info">Cible au sol</span>
+                    <span className="min-w-0 flex-1 break-words text-app-text/80">{cibleAuSol} est au sol : +40 % pour qui l’attaque (p. 147).</span>
+                </div>
+            )}
             {calcul && (
                 <span data-composition-runequest className="text-app-text/60">
                     {calcul.explication ? `${calcul.explication} · ` : ''}{plagesDeRuneQuest(calcul.echelle)}.
