@@ -2,7 +2,7 @@
 
 > Demande de David (04/12) : « spécifie le combat spirituel », après la liste d'idées de modules
 > RuneQuest du même jour, où il figurait en n° 1.
-> État : **livré, à essayer par David** — T1 à T8 faits le 04/12 (dessin coloré choisi par David, L4 à L6 validées) ; reste T9 (réimport du 2.4.0, un esprit contre Vasana) — registre § 315
+> État : **clos** — T1 à T9 faits le 04/12, T9 par David (« T9 est fait ») — registre § 315
 
 Règles lues **en image** dans le livre de base français (Deadcrows, 7e éd., `DCRQK02`, PDF =
 imprimée + 1, `docs/systems/runequest/livres.json`) : p. 365 (esprits, POU 3D6+6 et CHA 3D6),
@@ -419,11 +419,12 @@ avec ses coups localisés. Prompt, écrit depuis le code :
       - Manuel 54 (en-tête 2.4.0, § « Le combat spirituel », reste à la table), manuel 53 (ligne
         RuneQuest, ligne `combatSpirituel`), synthèse des pilotes (RQ-A7, 🟢 15).
       - **Constaté puis corrigé le 04/12** (GM-OS fermé, dit par David) : le panneau vit dans la colonne de Combat-OS, **~215 px** (comme les rangs d'action) ; le titre de la paire et les noms se coupaient (« Ombre du tum… ») et l'étiquette « résolu ce round » passait sur trois lignes. Les noms et le titre passent désormais à la ligne, l'étiquette tient sur la sienne, et les deux listes d'« Engager » s'empilent (« contre »). Vérifié : `src/modules/combat` 129 fichiers, 967/967 ; `tsc -b` 0 ; eslint 0 ; capture refaite, 1/1.
-- [ ] T9 · Réimporter le pilote 2.4.0 avec **Remplacer** et jouer un esprit contre Vasana —
+- [x] T9 · Réimporter le pilote 2.4.0 avec **Remplacer** et jouer un esprit contre Vasana —
       couvre C14, C15, C19 (Oracle) · **à essayer par David**
       - **04/12 : pilote 2.4.0 réimporté par David** (« j'ai réimporté le pilote »). Reste à
         jouer un esprit contre Vasana dans Combat-OS, sous le bloc d'initiative, et à
         interroger l'Oracle sur le combat spirituel.
+      - **Fait par David le 04/12** : « T9 est fait ». C14, C15 et C19 vérifiés à l'écran.
 
 ## Analyse
 
