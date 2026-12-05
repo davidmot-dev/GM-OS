@@ -57,3 +57,33 @@ l'aptitude Possession du chaman (p. 360).
   `getByRole('button', { name: 'Inconscient' })`.
 - Le bandeau de la possession vit dans son propre fichier, qui n'importe que la règle pure : la
   fiche ne doit pas tirer le moteur du combat spirituel.
+
+## Suite du 05/12 — § 320, la saison (lot 1) livré et essayé
+
+- **§ 320 · RuneQuest — la saison, entre les aventures**, lot 1 spécifié, livré et **essayé par
+  David** (« T6 est fait, commit et pousse »). [Spécification](2026-12-05-runequest-la-saison.md),
+  synthèse RQ-A11, pilote **2.6.0** (`jet.runequest.saison`), réimporté par David.
+  - Règle pure `src/modules/dice/systemes/saisonDeRuneQuest.ts` : coût de l'entraînement (table
+    p. 417, moitié prix en culte), paiement à « Commencer », une activité par saison, borne de
+    75 %, quatre coches entre les aventures, test de gain de POU et des caractéristiques (21).
+  - Carte « La saison » `src/modules/session/components/fields/SaisonRuneQuest.tsx`, montée
+    dans `CharacterSheetEditor.tsx` ; la fin de saison a quitté « Magie et progression »
+    (`CartesRuneQuest.tsx`), qui garde ses coches. Dessin Stitch A choisi par David
+    (`documentation/Planning/stitch/runequest-saison/`).
+  - Corpus `docs/systems/runequest/rules/entre-les-aventures.md` (19/19 relues), manuels 53 et
+    54, captures `jeu-runequest-saison` et `jeu-runequest-fin-de-saison`.
+
+### Par quoi reprendre
+
+Le lot 2, le Temps sacré (p. 420-427) : écrire sa spécification détaillée dans
+`2026-12-05-runequest-la-saison.md` (écran neuf pour le groupe, Q2 ; dessin Stitch avant le
+code). Question laissée sans réponse : bloquer la relance de « Lancer la fin de saison ».
+
+### Ce qu'il ne faut pas repayer
+
+- Un harnais d'essai qui affiche l'état dans un `<output>` lui donne le rôle implicite
+  « status » : `getByRole('status')` en trouve plusieurs. Afficher l'état dans un `<pre>`.
+- Un composant déclaré dans le corps d'un autre (`RadioDuGain`) est recréé à chaque rendu et
+  perd le focus : en faire une fonction qui rend du JSX.
+- `appliquerLExperience` reçoit aussi des gains négatifs (la recherche, 1D6−2) : une Rune
+  opposée reste entre 1 et 99 %, une compétence ne passe pas sous 0.

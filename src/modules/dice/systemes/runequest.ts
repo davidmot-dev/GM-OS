@@ -61,6 +61,8 @@ export interface RegleDeRuneQuest {
     magie?: import('./magieDeRuneQuest').RegleDeLaMagie;
     /** Runes, Passions et catégories, pour l'inspiration et l'expérience (2.3.0, RQ-A6, `progressionDeRuneQuest.ts`). */
     progression?: import('./progressionDeRuneQuest').RegleDeLaProgression;
+    /** Les champs de la saison, entre les aventures (2.6.0, § 320, `saisonDeRuneQuest.ts`). */
+    saison?: import('./saisonDeRuneQuest').RegleDeLaSaison;
 }
 
 export interface ArmeDeRuneQuest {

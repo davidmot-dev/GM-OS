@@ -151,17 +151,5 @@ describe('les cartes de la fiche (RQ-A5, RQ-A6)', () => {
         expect(appliquer).toHaveBeenLastCalledWith({ points_de_magie: 6 });
     });
 
-    it('lance les tests de fin de saison et n’écrit qu’après « Confirmer »', () => {
-        const appliquer = vi.fn();
-        const etat = { version: 1, malusDesRunes: {}, runesInspirees: [], coches: ['epee_large'] };
-        render(<MagieEtProgressionRuneQuest regle={RQ} sections={FICHE.sections} valeurs={{ ...VASANA, [CLE_ETAT_RUNEQUEST]: etat }}
-            appliquer={appliquer} consigner={vi.fn()} de={f => (f === 100 ? 71 : 4)} />);
-        fireEvent.click(screen.getByText('Lancer les tests (1)'));
-        expect(appliquer).not.toHaveBeenCalled();
-        expect(screen.getByText('71 + 5 = 76')).toBeTruthy();
-        fireEvent.click(screen.getByText('Confirmer'));
-        const maj = appliquer.mock.calls[0][0];
-        expect(maj.epee_large).toBe(69);
-        expect(lireLEtat(maj).coches).toEqual([]);
-    });
+    // La fin de saison est passée dans la carte « La saison » (§ 320, D4) : `SaisonRuneQuest.test.tsx`.
 });

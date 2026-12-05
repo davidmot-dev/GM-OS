@@ -1320,6 +1320,10 @@ export function controlerLePilote(
                 absent('jet.runequest.progression.categories', mod, `La section « ${section} »`);
             }
         }
+        // La saison (pilote 2.6.0, § 320, 05/12/2026) : la richesse où se paie un entraînement, et ce que lira le Temps sacré.
+        if (rq.saison) {
+            for (const [cle, champ] of Object.entries(rq.saison)) absent(`jet.runequest.saison.${cle}`, champ, 'La saison');
+        }
     }
     // Star Trek jusqu'au bout (2026-10-23) : chaque champ que `jet.starTrek` nomme, et le 2d20 qu'il suppose.
     const st = driver.jet?.starTrek;

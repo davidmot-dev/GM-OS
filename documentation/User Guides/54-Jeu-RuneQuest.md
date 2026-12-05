@@ -8,7 +8,8 @@
 > spirituel** le **2026-12-04** (RQ-A7, pilote **2.4.0**) ; **frapper un esprit et le butin** le
 > **2026-12-05** (RQ-A8, pilote **2.5.0**) ; **blessures qui durent** le **2026-12-05** dans
 > l'application, sans changer le pilote (RQ-A9, registre § 317) ; **possession et exorcisme** le
-> **2026-12-05** dans l'application, sans changer le pilote (RQ-A10, registre § 319)
+> **2026-12-05** dans l'application, sans changer le pilote (RQ-A10, registre § 319) ; **la
+> saison, entre les aventures** le **2026-12-05** (RQ-A11, pilote **2.6.0**, registre § 320, lot 1)
 > (`Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver`, construit par
 > `outils/runequest/finir_runequest.py`). Thème `runequest` et fiche de personnage
 > HTML `runequest-fr` livrés le même jour, la fiche reliée champ par champ. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -205,11 +206,8 @@ La carte **Magie et progression**, à côté du test :
 - l'**inspiration en cours** et les malus, avec **Fin de la situation**, **Journée de
   méditation** et **Nouvelle session** ;
 - les **tests d'expérience** (p. 415) : une réussite propose **« Cocher l'expérience »** au jet,
-  et la carte en coche d'autres. En **fin de saison**, on choisit pour chaque coche **+1D6 %** ou
-  **+3 %** — à annoncer avant — puis **Lancer les tests** : 1D100 plus le modificateur de
-  catégorie (aucun pour une Rune ou une Passion) doit dépasser le score, ou atteindre 100. **Rien
-  ne s'écrit sans « Confirmer »** ; une Rune d'une paire plafonne à 99 % et son opposée baisse
-  d'autant. Puis **Effacer les coches**.
+  et la carte en coche d'autres. La **fin de saison** se lance dans la carte voisine, **La
+  saison** (depuis le 05/12/2026, ci-dessous).
 
 La Réputation ne progresse pas par l'expérience (p. 237) : elle ne se coche pas. Le dernier geste
 sur les ressources s'**annule**.
@@ -570,8 +568,51 @@ Sur la **fiche**, la carte **Magie et progression** porte le même bandeau. Pour
 **dominante**, **Repos de 6 h** et **Journée entière** sont grisés, avec la raison (p. 370) ; la
 secrète ne bloque rien.
 
+### La saison, entre les aventures — 05/12/2026
+
+Livrée le 05/12/2026 avec le pilote **2.6.0** (RQ-A11, registre § 320, lot 1,
+[spécification](../Planning/2026-12-05-runequest-la-saison.md)), sur le dessin choisi par David ;
+réimportée et **essayée par David le 05/12**. Livre : « Entre les
+aventures », p. 415-418.
+
+![La carte « La saison » de Vasana : l'entraînement d'Esquive en cours, 30 L payés ; les coches de la saison — la Haine de l'aventure, Marchandage entre les aventures, le test de gain de POU à 30 %](captures/jeu-runequest-saison.jpg)
+
+La carte **La saison**, sur la fiche, sous « Magie et progression » :
+
+- **Activité de la saison** — une par saison : **Entraînement** (une compétence ou une Rune,
+  1D6−1 ou +2 %, sans test), **Recherche** (un test d'expérience, puis 1D6−2 ou +1 % ; elle
+  peut faire perdre 1 %), **Caractéristique** (FOR, CON, DEX ou CHA, deux saisons ;
+  entraînement 1D3−1 pour 500 L, ou étude : (21 − valeur) × 5, puis 1D3−1 ou +1) ou **POU au
+  temple** (500 L, le test de gain de POU à la fin de la saison). Au-dessus de 75 %, une
+  aptitude ne s'entraîne ni ne s'étudie ; une Passion jamais ; INT et TAI par la magie seule.
+- **Le coût** d'un entraînement se lit dans la table de la p. 417, selon le score et la
+  catégorie — commune, professionnelle, rare —, à **moitié prix** pour une compétence de culte ;
+  il se corrige (0 pour un service). **Commencer** le retire des **lunars** de la fiche, ou
+  refuse en disant la somme qui manque. **Abandonner** ne le rend pas ; « Annuler » le dernier
+  geste, si.
+- **Coches de la saison** : celles de l'aventure, celles **entre les aventures** (quatre
+  compétences d'occupation ou de culte au plus, marquées), le **test de gain de POU** (gagné en
+  combat spirituel, par une opposition POU contre POU, un sort, la Vénération : la meneuse le
+  coche), et « **Absent plus d'une demi-saison** », qui retire et ferme les coches entre les
+  aventures. Chaque ligne annonce avant le lancer le **dé** ou le **gain fixe**.
+
+![La fin de saison : la Haine rate, Marchandage réussit (+4 % → 9 %), le POU rate (51 contre 30 %), l'entraînement d'Esquive donne +3 % → 25 %, écrit](captures/jeu-runequest-fin-de-saison.jpg)
+
+**Lancer la fin de saison** lance tout ensemble. Chaque ligne dit son jet, ce contre quoi il se
+mesure, son issue et son gain ; **rien ne s'écrit sans « Confirmer »**, et le gain se calcule
+sur la fiche du moment. Un POU ou une caractéristique qui change : la carte **Attributs
+calculés** montre ce qu'il faut recalculer. **Saison suivante** efface les coches, clôt
+l'activité, ou fait passer une caractéristique à sa seconde saison. Chaque geste va au journal.
+
+GM-OS compte **21** pour toutes les espèces (un humain) et ne reconnaît pas une compétence
+d'occupation ou de culte : la meneuse choisit. Avec un pilote 2.5.0, la carte marche, mais le
+coût se retire à la main.
+
 ## Ce qui reste à la table
 
+- **La saison** : le CHA qui change par les événements (p. 420), la DEX bornée à sa valeur de
+  départ × 1,5, une espèce non humaine ; le **Temps sacré** (récoltes, revenus, vieillissement,
+  famille, augures, p. 420-427) viendra avec le lot 2 du registre § 320.
 - **La durabilité des armes** et les **tables d'échecs critiques** : le bloc des dégâts les
   annonce, la meneuse les note (p. 198-200).
 - **L'arme fichée** d'un empalement (la dégager, ½ dégâts par round en se déplaçant, p. 203-204)

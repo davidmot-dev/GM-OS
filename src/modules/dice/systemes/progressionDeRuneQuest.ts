@@ -65,6 +65,18 @@ export interface EtatDeRuneQuest {
     runesInspirees: string[];
     /** Les tests d'expérience cochés, par champ. */
     coches: string[];
+    /**
+     * La saison (§ 320, 05/12/2026, `saisonDeRuneQuest.ts`) — champs optionnels : un état
+     * écrit avant eux se lit toujours, et les autres écrivains les recopient par `lireLEtat`.
+     * Les coches « entre les aventures » (p. 416), qui sont aussi dans `coches`.
+     */
+    entreLesAventures?: string[];
+    /** Absent plus d'une demi-saison : aucune coche entre les aventures (p. 416). */
+    absentDemiSaison?: boolean;
+    /** Un test de gain de POU gagné pendant la saison (p. 418). */
+    testDePou?: boolean;
+    /** L'activité de la saison : entraînement, recherche, caractéristique ou POU au temple. */
+    activite?: import('./saisonDeRuneQuest').ActiviteDeLaSaison;
 }
 
 const ETAT_VIDE: EtatDeRuneQuest = { version: 1, malusDesRunes: {}, runesInspirees: [], coches: [] };
@@ -204,8 +216,14 @@ export function ajustementsDuJet(etat: EtatDeRuneQuest, champ: string): Ajusteme
 
 export const cocher = (etat: EtatDeRuneQuest, champ: string): EtatDeRuneQuest =>
     etat.coches.includes(champ) ? etat : { ...etat, coches: [...etat.coches, champ] };
-export const decocher = (etat: EtatDeRuneQuest, champ: string): EtatDeRuneQuest => ({ ...etat, coches: etat.coches.filter(c => c !== champ) });
-export const effacerLesCoches = (etat: EtatDeRuneQuest): EtatDeRuneQuest => ({ ...etat, coches: [] });
+export const decocher = (etat: EtatDeRuneQuest, champ: string): EtatDeRuneQuest => ({
+    ...etat,
+    coches: etat.coches.filter(c => c !== champ),
+    ...(etat.entreLesAventures ? { entreLesAventures: etat.entreLesAventures.filter(c => c !== champ) } : {}),
+});
+export const effacerLesCoches = (etat: EtatDeRuneQuest): EtatDeRuneQuest => ({
+    ...etat, coches: [], ...(etat.entreLesAventures ? { entreLesAventures: [] } : {}),
+});
 
 /** Le modificateur de catégorie d'un champ ; aucun pour une Rune ou une Passion (p. 415). */
 export function modificateurDExperience(
@@ -238,10 +256,11 @@ export function testDExperience(champ: string, score: number, modificateur: numb
  * Ce qu'écrit un gain confirmé. Une Rune d'une paire plafonne à 99 % et son opposée
  * baisse d'autant, sans passer sous 1 % (p. 415).
  */
-export function appliquerLExperience(regle: RegleDeLaProgression, valeurs: Record<string, unknown>, test: TestDExperience): { maj: Record<string, unknown>; ligne: string } {
+export function appliquerLExperience(regle: RegleDeLaProgression, valeurs: Record<string, unknown>, test: Pick<TestDExperience, 'champ' | 'gain'>): { maj: Record<string, unknown>; ligne: string } {
     const score = nombre(valeurs[test.champ]);
     const opposee = runeOpposee(regle, test.champ);
-    const apres = opposee ? Math.min(99, score + test.gain) : score + test.gain;
+    // Une Rune d'une paire reste entre 1 et 99 % (p. 415) ; une compétence ne passe pas sous 0.
+    const apres = opposee ? Math.min(99, Math.max(1, score + test.gain)) : Math.max(0, score + test.gain);
     const gagne = apres - score;
     const maj: Record<string, unknown> = { [test.champ]: apres };
     let suite = '';
@@ -250,5 +269,6 @@ export function appliquerLExperience(regle: RegleDeLaProgression, valeurs: Recor
         maj[opposee] = o;
         suite = ` (opposée : ${o} %)`;
     }
-    return { maj, ligne: `+${gagne} % → ${apres} %${suite}` };
+    // Une recherche peut faire perdre 1 % (1D6−2, p. 417) : le signe se dit.
+    return { maj, ligne: `${gagne < 0 ? '−' : '+'}${Math.abs(gagne)} % → ${apres} %${suite}` };
 }

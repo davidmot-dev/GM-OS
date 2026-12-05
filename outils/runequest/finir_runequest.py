@@ -41,7 +41,11 @@
 # - frapper un esprit et son butin (2.5.0, registre § 316, demandé par David le 04/12/2026, « Continue
 #   Runequest », puis « lance T3 ») : `combat.combatSpirituel.sorts` nomme la Magie spirituelle où
 #   s'ajoute le sort appris d'un esprit vaincu, `limite` sa limite (CHA) (p. 368) ; la fiche ne change pas ;
-# - version 2.5.0.
+# - la saison, entre les aventures (2.6.0, registre § 320, demandée par David le 05/12/2026, « On va faire
+#   saison », puis « lance T2 ») : `jet.runequest.saison` nomme d'un coup les champs des deux lots (D3) —
+#   les lunars où se paie un entraînement (p. 417-418), et l'occupation, le niveau de vie, l'âge, le revenu
+#   de base et la rançon que lira le Temps sacré (p. 420-427) ; la fiche ne change pas ;
+# - version 2.6.0.
 #
 # Usage : python -I -X utf8 outils/runequest/finir_runequest.py <export forgé> <sortie .gmos-driver>
 # L'entrée peut être le dernier export de David (même identifiant) : ce qu'il a ajouté dans
@@ -319,6 +323,11 @@ jet['runequest'] = {
                                                                   'perception', 'discretion')}
             | {'competences_armes': 'mod_manipulation', 'armes': 'mod_manipulation'},
     },
+    # La saison (2.6.0, § 320) : les lunars de l'entraînement ; le reste pour le Temps sacré (p. 417-427).
+    'saison': {
+        'richesse': 'richesse_lunars', 'occupation': 'occupation', 'niveauDeVie': 'niveau_de_vie', 'age': 'age',
+        'revenuDeBase': 'revenu_de_base', 'rancon': 'rancon',
+    },
 }
 
 pilote['tactical']['ranges'] = {
@@ -361,7 +370,7 @@ pilote['ui_config']['gauges'] = [
     {'fieldId': 'points_de_magie', 'label': 'Points de magie (PM)', 'color': '#3b82f6', 'style': 'bar'},
     {'fieldId': 'points_de_rune', 'label': 'Points de Rune (PR)', 'color': '#a855f7', 'style': 'bar'},
 ]
-pilote['version'] = '2.5.0'
+pilote['version'] = '2.6.0'
 
 ids = [f['id'] for s in etat['sheetTemplate']['sections'] for f in s['fields']]
 doublons = sorted({i for i in ids if ids.count(i) > 1})
@@ -376,7 +385,7 @@ lus += [v for k, v in rq['derives'].items() if isinstance(v, str)] + list(rq['de
     + [m['champ'] for m in rq['derives']['modificateursDArmes']] \
     + [rq['magie'][k] for k in ('pm', 'pmMax', 'pou')] + [v for c in rq['magie']['cultes'] for v in c.values()] \
     + rq['progression']['runes'] + rq['progression']['passions'] + list(rq['progression']['categories'].values()) \
-    + [v for k, v in combat['combatSpirituel'].items() if k != 'mecanique']
+    + [v for k, v in combat['combatSpirituel'].items() if k != 'mecanique']     + list(rq['saison'].values())
 sections_de_la_fiche = {s['id'] for s in etat['sheetTemplate']['sections']}
 sans_section = [s for s in rq['progression']['categories'] if s not in sections_de_la_fiche]
 if sans_section:

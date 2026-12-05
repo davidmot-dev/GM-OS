@@ -33,6 +33,7 @@ import { Calculator, Dices } from 'lucide-react';
 import OngletsDeLaFiche from './OngletsDeLaFiche';
 import { CarteDuJeu } from './fields/EtapesDuJet';
 import { AttributsCalculesRuneQuest, MagieEtProgressionRuneQuest } from './fields/CartesRuneQuest';
+import { SaisonRuneQuest } from './fields/SaisonRuneQuest';
 import { MaximaDegenesis } from './fields/MaximaDegenesis';
 import { SporulationEtBrulureDegenesis } from './fields/SporulationEtBrulureDegenesis';
 import { SanteEtCoherenceShadowrun, MatriceShadowrun } from './fields/CartesShadowrun';
@@ -426,6 +427,13 @@ const CharacterSheetEditor: React.FC = () => {
                                 {(rq.magie || rq.progression) && (
                                     <CarteDuJeu id="magie-progression-runequest" titre="Magie et progression">
                                         <MagieEtProgressionRuneQuest key={`magie-${character.id}`} regle={rq} sections={template.sections} valeurs={donnees}
+                                            appliquer={appliquer} consigner={consigner} />
+                                    </CarteDuJeu>
+                                )}
+                                {/* La saison (§ 320, 05/12/2026, dessin A choisi par David) : activité, coches, fin de saison. */}
+                                {rq.progression && (
+                                    <CarteDuJeu id="saison-runequest" titre="La saison">
+                                        <SaisonRuneQuest key={`saison-${character.id}`} regle={rq} sections={template.sections} valeurs={donnees}
                                             appliquer={appliquer} consigner={consigner} />
                                     </CarteDuJeu>
                                 )}

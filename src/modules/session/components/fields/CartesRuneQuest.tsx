@@ -11,8 +11,7 @@ import {
     type ImportanceDuJourSaint, type StatutDuFidele,
 } from '../../../dice/systemes/magieDeRuneQuest';
 import {
-    appliquerLExperience, decocher, cocher, effacerLesCoches, ecrireLEtat, finDeLaSituation, journeeDeMeditation, lireLEtat,
-    modificateurDExperience, nouvelleSession, testDExperience, type TestDExperience,
+    decocher, cocher, ecrireLEtat, finDeLaSituation, journeeDeMeditation, lireLEtat, modificateurDExperience, nouvelleSession,
 } from '../../../dice/systemes/progressionDeRuneQuest';
 import {
     aptitudesDeLaFiche, libelleDuChamp, sectionDuChamp, BOUTON_PRINCIPAL_RQ, BOUTON_RQ, CHAMP_RQ, ETIQUETTE_RQ,
@@ -26,8 +25,9 @@ import {
  * - **Attributs calculés** : chaque attribut, la valeur de la fiche, celle des tables, le
  *   détail et la page ; « Appliquer » ligne à ligne ou tout. Les compétences ne bougent pas.
  * - **Magie et progression** : les PM et les PR de chaque culte, le repos, le jour saint ;
- *   l'inspiration en cours et ses malus ; les coches d'expérience et la fin de saison, où
- *   rien ne s'écrit sans « Confirmer ».
+ *   l'inspiration en cours et ses malus ; les coches d'expérience. La fin de saison est passée
+ *   dans la carte « La saison » (`SaisonRuneQuest.tsx`, § 320, D4, dessin A choisi par David
+ *   le 05/12/2026).
  *
  * Elles écrivent par `appliquer`, comme les cartes du Voyageur ; chaque geste va au journal.
  */
@@ -147,8 +147,6 @@ export const MagieEtProgressionRuneQuest: React.FC<{
     const [situation, setSituation] = useState(0);
     const [resultatJourSaint, setResultatJourSaint] = useState<string | null>(null);
     const [aCocher, setACocher] = useState('');
-    const [choixDesGains, setChoixDesGains] = useState<Record<string, '1d6' | '3'>>({});
-    const [tests, setTests] = useState<(TestDExperience & { etat?: 'confirme' | 'ignore'; ligne?: string })[]>([]);
 
     const geste = (maj: Record<string, unknown>, ligne: string, avant?: Record<string, unknown>) => {
         if (!Object.keys(maj).length) return;
@@ -184,17 +182,6 @@ export const MagieEtProgressionRuneQuest: React.FC<{
         const mod = progression ? modificateurDExperience(progression, valeurs, champ, sectionDuChamp(sections, champ)) : { valeur: 0 };
         return { champ, libelle: nomDe(champ), score: nombre(valeurs[champ]), mod: mod.valeur, categorie: mod.champ };
     });
-    const lancerLesTests = () => {
-        setTests(coches.map(c => testDExperience(c.champ, c.score, c.mod, de(100), choixDesGains[c.champ] ?? '1d6', de(6))));
-    };
-    const confirmer = (i: number) => {
-        const t = tests[i];
-        if (!progression || !t.reussi) return;
-        const { maj, ligne } = appliquerLExperience(progression, valeurs, t);
-        geste({ ...maj, ...ecrireLEtat(decocher(etat, t.champ)) }, `Expérience — ${nomDe(t.champ)} : ${t.d100}${t.modificateur ? ` ${t.modificateur > 0 ? '+' : '−'} ${Math.abs(t.modificateur)}` : ''} = ${t.total} contre ${t.score} % ; ${ligne} (p. 415).`);
-        setTests(ts => ts.map((x, j) => (j === i ? { ...x, etat: 'confirme', ligne } : x)));
-    };
-    const ignorer = (i: number) => setTests(ts => ts.map((x, j) => (j === i ? { ...x, etat: 'ignore' } : x)));
 
     return (
         <div data-magie-progression-runequest className="flex flex-col gap-4 text-xs">
@@ -295,15 +282,7 @@ export const MagieEtProgressionRuneQuest: React.FC<{
                     {coches.map(c => (
                         <div key={c.champ} className="flex items-center justify-between gap-2 rounded-md border border-app-border/40 px-2 py-1" data-coche={c.champ}>
                             <span><span className="font-black text-accent">✓</span> {c.libelle} {c.score} %{c.categorie ? ` · ${libelleDuChamp(sections, valeurs, c.categorie)} ${c.mod > 0 ? '+' : ''}${c.mod} %` : ''}</span>
-                            <span className="flex items-center gap-2">
-                                <label className="flex items-center gap-1" title="À annoncer avant le lancer (p. 415).">
-                                    <input type="radio" name={`gain-${c.champ}`} checked={(choixDesGains[c.champ] ?? '1d6') === '1d6'} onChange={() => setChoixDesGains(g => ({ ...g, [c.champ]: '1d6' }))} />+1D6 %
-                                </label>
-                                <label className="flex items-center gap-1">
-                                    <input type="radio" name={`gain-${c.champ}`} checked={choixDesGains[c.champ] === '3'} onChange={() => setChoixDesGains(g => ({ ...g, [c.champ]: '3' }))} />+3 %
-                                </label>
-                                <button type="button" aria-label={`Retirer la coche de ${c.libelle}`} className={BOUTON_RQ} onClick={() => ecrireLEtatSeul(decocher(etat, c.champ))}>×</button>
-                            </span>
+                            <button type="button" aria-label={`Retirer la coche de ${c.libelle}`} className={BOUTON_RQ} onClick={() => ecrireLEtatSeul(decocher(etat, c.champ))}>×</button>
                         </div>
                     ))}
                     <div className="flex flex-wrap items-center gap-2">
@@ -313,42 +292,7 @@ export const MagieEtProgressionRuneQuest: React.FC<{
                         </select>
                         <button type="button" className={BOUTON_RQ} disabled={!aCocher} onClick={() => { ecrireLEtatSeul(cocher(etat, aCocher), `Test d’expérience coché : ${nomDe(aCocher)}.`); setACocher(''); }}>Cocher</button>
                     </div>
-                    <div className="flex flex-col gap-2 rounded-md border border-app-border/40 p-2" data-fin-de-saison>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className={ETIQUETTE_RQ}>Fin de saison</span>
-                            <button type="button" className={BOUTON_PRINCIPAL_RQ} disabled={!coches.length} onClick={lancerLesTests}>Lancer les tests ({coches.length})</button>
-                        </div>
-                        {tests.length > 0 && (
-                            <table className="w-full border-collapse">
-                                <thead><tr className={ETIQUETTE_RQ}>
-                                    <th className="text-left font-black">Aptitude</th><th className="font-black">1D100 + mod.</th><th className="font-black">Score</th>
-                                    <th className="font-black">Issue</th><th className="text-left font-black">Gain</th><th />
-                                </tr></thead>
-                                <tbody>
-                                    {tests.map((t, i) => (
-                                        <tr key={t.champ} className="border-t border-app-border/20" data-test-experience={t.champ}>
-                                            <td className="py-1 font-bold">{nomDe(t.champ)}</td>
-                                            <td className="py-1 text-center font-mono">{t.modificateur ? `${t.d100} ${t.modificateur > 0 ? '+' : '−'} ${Math.abs(t.modificateur)} = ${t.total}` : t.d100}</td>
-                                            <td className="py-1 text-center font-mono">{t.score}</td>
-                                            <td className={`py-1 text-center text-ui-9 font-black uppercase tracking-widest ${t.reussi ? 'text-etat-succes' : 'text-app-text/50'}`}>{t.reussi ? 'réussi' : 'raté'}</td>
-                                            <td className="py-1 font-mono">{t.reussi ? (t.ligne ?? `+${t.gain} %`) : '—'}</td>
-                                            <td className="py-1 text-right">
-                                                {t.reussi && !t.etat && <span className="flex justify-end gap-1">
-                                                    <button type="button" className={BOUTON_RQ} onClick={() => confirmer(i)}>Confirmer</button>
-                                                    <button type="button" className={BOUTON_RQ} onClick={() => ignorer(i)}>Ignorer</button>
-                                                </span>}
-                                                {t.etat && <span className="italic text-app-text/60">{t.etat === 'confirme' ? 'écrit' : 'ignoré'}</span>}
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        )}
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                            <button type="button" className={BOUTON_RQ} disabled={!etat.coches.length} onClick={() => { ecrireLEtatSeul(effacerLesCoches(etat), 'Coches d’expérience effacées (p. 415).'); setTests([]); }}>Effacer les coches</button>
-                            <span className="italic text-app-text/60">Rien ne s’écrit sur la fiche sans « Confirmer ».</span>
-                        </div>
-                    </div>
+                    <span className="italic text-app-text/60" data-renvoi-saison>La fin de saison se lance dans la carte « La saison » (p. 415-418).</span>
                 </section>
             )}
         </div>

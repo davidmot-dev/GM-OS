@@ -16250,10 +16250,28 @@ David : « On continue les modules RuneQuest ? », puis « Possession, exorcisme
 - **T7 essayé par David le 05/12** (« T7 est fait, commit et pousse ») : une possession jouée, puis un exorcisme réussi (C11).
 - **Reste** : rien sur ce chantier. Hors champ, dit dans la spécification : chances de base recalculées, aptitude Possession du chaman (p. 360), vision magique, conditions de la possession secrète (*Bestiaire*).
 
+### 320 · RuneQuest — la saison, entre les aventures — 05/12/2026
+
+David : « On va faire saison », après la possession (§ 319) ; la saison était proposée depuis le § 317.
+
+- **Spécifié, pas commencé (05/12).** [Spécification](2026-12-05-runequest-la-saison.md) : chapitre « Entre les aventures », p. 415-427, lu en texte, tables des p. 417 et 421 relues en image.
+- **Décisions de David (05/12)** : Q1 « Les deux, en deux lots » (lot 1 la fin de saison, ce §, puis lot 2 le Temps sacré) ; Q2 « Un écran pour le groupe » pour le Temps sacré ; Q3 la famille « tirée, écrite au journal » ; Q4 la richesse écrite « après « Confirmer » ».
+- **Lot 1** : 14 critères, 6 tâches ; T1, T2 et T4 touchent `src/` ; pilote 2.6.0 (`jet.runequest.saison`) à réimporter ; T6 à essayer par David. Restent à valider avant T1 : lectures L1 à L5, détails D1 à D3 (D4 au dessin, T3).
+- **Lot 2, le Temps sacré** : garé dans la même spécification, à spécifier en détail au début du lot (écran neuf, dessin Stitch d'abord). Le livre imprime « 61-95 » puis « 95-00 » dans le bilan des récoltes (lecture L6).
+- **05/12 — David** : lectures L1 à L5 et détails D1 à D3 validés (« Oui vas y »).
+- **T1 fait le 05/12** (GM-OS fermé) : `src/modules/dice/systemes/saisonDeRuneQuest.ts`, la règle pure (coût de la p. 417, paiement à « Commencer », une activité par saison, borne de 75 %, quatre coches entre les aventures et l'absence, 1D6−1 / +2, 1D6−2 / +1, (21 − v) × 5 puis 1D3−1 / +1, plafond 21, deux saisons d'une caractéristique) ; l'état `_gmos_runequest` gagne quatre champs optionnels ; `appliquerLExperience` écrit « −1 % ». **Vérifié** : 25 cas neufs, 36/36 avec la progression ; 112 fichiers voisins 1 359/1 359 ; `tsc -b` 0 ; eslint 0.
+- **T2 fait le 05/12** (GM-OS fermé) : pilote **2.6.0**, `jet.runequest.saison` (`richesse_lunars`, `occupation`, `niveau_de_vie`, `age`, `revenu_de_base`, `rancon` — tout le bloc des deux lots, D3) ; contrôle dans `controlesDuPilote.ts` ; `finir_runequest.py` depuis l'export de David du 21/11, livré dans `Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver`, la fiche (320 champs) ne change pas. **Vérifié** : `outils/runequest` 22 essais ; `src/modules/forge/rules` et `src/modules/dice/systemes` 1 702/1 702 ; `tsc -b` 0 ; eslint 0. Réimport par David avec T6 (« Remplacer », consignes : [AGENTS.md](../../AGENTS.md)).
+- **T3 fait le 05/12** : deux dessins Stitch, un projet neuf chacun ; David choisit « A, tout dans la carte » (`documentation/Planning/stitch/runequest-saison/saison-A-tout-dans-la-carte.jpg`) : une seule carte « La saison » et un seul « Lancer la fin de saison » ; « Magie et progression » garde ses coches et perd son cadre « Fin de saison » (D4).
+- **T4 fait le 05/12** (GM-OS fermé) : `src/modules/session/components/fields/SaisonRuneQuest.tsx`, carte « La saison » montée dans `CharacterSheetEditor.tsx` ; « Magie et progression » (`CartesRuneQuest.tsx`) garde ses coches, perd son cadre « Fin de saison » (ligne de renvoi). **Vérifié** : `SaisonRuneQuest.test.tsx` 16 cas ; session, dés, Forge et combat 5 337/5 337 ; `tsc -b` 0 ; eslint 0.
+- **T5 fait le 05/12** : corpus `entre-les-aventures.md` (relu p. 415-420 ; RuneQuest 19/19) ; manuels 54 (section « La saison, entre les aventures ») et 53 ; scène e2e et captures `jeu-runequest-saison`, `jeu-runequest-fin-de-saison`, `jeu-runequest-progression` ; synthèse des pilotes, RQ-A11. **Vérifié** : `corpusDerivable.test.ts` 188/188 ; `npm run build` puis la capture RuneQuest 1/1 (pilote 2.6.0), images relues ; `tsc -b` 0 ; eslint 0.
+- **T6 fait par David le 05/12** : pilote 2.6.0 réimporté, une saison jouée dans la carte (« T6 est fait, commit et pousse »). **Lot 1 clos.**
+- **Reste** : le lot 2, le Temps sacré — sa spécification détaillée d'abord (écran neuf pour le groupe, dessin Stitch avant le code ; lecture L6 : « 95-00 » lu 96-00). Question ouverte, sans réponse de David : bloquer la relance de « Lancer la fin de saison » (un second clic relance les lignes non confirmées, comme le faisait l'ancienne carte ; `SaisonRuneQuest.tsx`).
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 256 | **RuneQuest — la saison, entre les aventures** | § 320 ; lot 1 livré et essayé par David le 05/12 (RQ-A11, pilote 2.6.0) ; lot 2 le Temps sacré, garé — 05/12 | Lot 2 : spécifier le Temps sacré (dessin Stitch d'abord) | — |
 | 255 | **RuneQuest — possession et exorcisme** | § 319 ; clos, essayé par David — 05/12 | — | — |
 | 254 | **Deux défauts du § 1 bis : « maudit » pris pour mort, statuts au « Round suivant »** | § 318 ; 🟢 corrigés et essayés par David le 05/12 | — | — |
 | 253 | **RuneQuest — les blessures qui durent** | § 317 ; 🟢 clos, livré et essayé par David le 05/12 (RQ-A9, pilote inchangé) | — | — |

@@ -49,6 +49,15 @@ it('pilote 2.5.0 : les sorts et la limite de magie spirituelle, s’ils sont dé
     expect(erreursDe(bloc).some(e => e.startsWith('combat.combatSpirituel'))).toBe(false);
 });
 
+it('pilote 2.6.0 : la saison lit des champs de la fiche (§ 320)', () => {
+    const erreursDe = (saison: Record<string, string>) => controlerLePilote(pilote({}, { saison }), fiche)
+        .filter(c => c.gravite === 'erreur').map(c => `${c.ou} ${c.message}`);
+    const absents = erreursDe({ richesse: 'lunars_absents', age: 'age_absent' });
+    expect(absents.some(e => e.startsWith('jet.runequest.saison.richesse') && e.includes('« lunars_absents »'))).toBe(true);
+    expect(absents.some(e => e.startsWith('jet.runequest.saison.age') && e.includes('« age_absent »'))).toBe(true);
+    expect(erreursDe({ richesse: 'dex' }).some(e => e.startsWith('jet.runequest.saison'))).toBe(false);
+});
+
 it('un combat spirituel d’une autre mécanique est refusé', () => {
     const r = controlerLePilote(pilote({ combatSpirituel: { mecanique: 'autre', competence: 'arme1', pou: 'dex', cha: 'dex', pm: 'dex' } }, {}), fiche);
     expect(r.some(c => c.ou === 'combat.combatSpirituel.mecanique' && c.gravite === 'erreur')).toBe(true);

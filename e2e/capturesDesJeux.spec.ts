@@ -304,6 +304,8 @@ const MISES_EN_SCENE: MiseEnScene[] = [
             bouclier_nom: 'Bouclier moyen', bouclier: 55, observation: 30, esquive: 22,
             pv_jambe_droite: 4, pv_jambe_gauche: 4, pv_abdomen: 4, pv_poitrine: 5, pv_bras_droit: 3, pv_bras_gauche: 3, pv_tete: 4,
             points_de_vie: 12, points_de_magie: 15, points_de_rune: 3,
+            // § 320 (05/12) : de quoi payer un entraînement.
+            richesse_lunars: 145,
         },
         composantes: ['arme1'],
         scenes: c => scenesDeRuneQuest(c),
@@ -1993,6 +1995,41 @@ async function scenesDeRuneQuest(c: ContexteDeScene): Promise<void> {
     await expect(progression.locator('[data-inspiration-en-cours]')).toContainText('Épée large +30 %');
     await expect(progression.locator('[data-coche="passion2"]')).toBeVisible();
     await photographier(progression, 'jeu-runequest-progression');
+    // § 320, lot 1 (05/12) : la carte « La saison » (dessin A). Esquive 22 % s'entraîne, professionnelle :
+    // 30 L (p. 417), payés sur 145 ; Marchandage se coche entre les aventures ; le POU est gagné.
+    const saison = f.locator('[data-carte-du-jeu="saison-runequest"]');
+    await saison.getByRole('button', { name: 'Entraînement', exact: true }).click();
+    await saison.getByLabel('Aptitude de la saison', { exact: true }).selectOption('esquive');
+    await saison.getByLabel('Catégorie de l’entraînement', { exact: true }).selectOption('professionnelle');
+    await expect(saison.getByLabel('Coût de l’activité', { exact: true })).toHaveValue('30');
+    await saison.getByRole('button', { name: 'Commencer', exact: true }).click();
+    await expect(saison.locator('[data-activite-en-cours]')).toContainText('entraînement — Esquive, 30 L payés');
+    await expect(saison.locator('[data-lunars]')).toHaveCount(0);
+    await saison.getByLabel('Compétence entre les aventures', { exact: true }).selectOption('marchandage');
+    await saison.locator('[data-coches-de-la-saison]').getByRole('button', { name: 'Cocher', exact: true }).click();
+    await expect(saison.locator('[data-compteur-entre]')).toHaveText('1 / 4');
+    await saison.getByRole('checkbox', { name: 'Test de gain de POU gagné cette saison' }).check();
+    await expect(saison.locator('[data-coche-saison="pou"]')).toContainText('POU 15 : 30 %');
+    await photographier(saison, 'jeu-runequest-saison');
+    // Tous les dés à la moitié : D100 51, D6 4, D3 2. La Haine (90 %) rate, Marchandage réussit,
+    // le POU rate (51 contre 30 %), l'entraînement donne 4 − 1 = +3 %, sans test.
+    await f.evaluate(() => {
+        const w = window as unknown as { __hasardDOrigine?: () => number };
+        w.__hasardDOrigine = Math.random;
+        Math.random = () => 0.5;
+    });
+    try {
+        await saison.getByRole('button', { name: 'Lancer la fin de saison (4)', exact: true }).click();
+        await expect(saison.locator('[data-ligne-saison="__activite"]')).toContainText('+3 % → 25 %');
+        await saison.locator('[data-ligne-saison="__activite"]').getByRole('button', { name: 'Confirmer', exact: true }).click();
+        await expect(saison.locator('[data-ligne-saison="__activite"]')).toContainText('écrit');
+    } finally {
+        await f.evaluate(() => {
+            const w = window as unknown as { __hasardDOrigine?: () => number };
+            if (w.__hasardDOrigine) Math.random = w.__hasardDOrigine;
+        });
+    }
+    await photographier(saison, 'jeu-runequest-fin-de-saison');
     // RQ-A5 (03/11) : les attributs de Vasana, que le livre calcule p. 54-59.
     const attributs = f.locator('[data-carte-du-jeu="attributs-runequest"]');
     await expect(attributs.locator('[data-derive="pv-max"]')).toContainText('identique');
