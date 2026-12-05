@@ -167,3 +167,18 @@ describe('le combat de la table', () => {
         expect(combattants).toHaveLength(3);
     });
 });
+
+/** **Le Temps sacré de RuneQuest** — registre § 320, lot 2, C28 (05/12/2026) : il reste chez le meneur. */
+describe('le Temps sacré de RuneQuest', () => {
+    const charge = { session: { campaigns: [{ id: 'c-1', name: 'Les Colymar', tempsSacreRuneQuest: { version: 1, bilans: [{ annee: 1625, lignes: ['SECRET-SCANDALE'] }] } }] } };
+    it('ne part vers aucune tablette ; la campagne, si', () => {
+        const avant = structuredClone(charge);
+        for (const lecteur of [undefined, 'vasana', null]) {
+            const c = caviarderPourLesJoueurs(charge, lecteur);
+            expect(c.session.campaigns[0]).not.toHaveProperty('tempsSacreRuneQuest');
+            expect(c.session.campaigns[0]).toMatchObject({ id: 'c-1', name: 'Les Colymar' });
+            expect(JSON.stringify(c)).not.toContain('SECRET-SCANDALE');
+        }
+        expect(charge).toEqual(avant);
+    });
+});

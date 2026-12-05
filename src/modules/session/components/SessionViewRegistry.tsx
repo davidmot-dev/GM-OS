@@ -8,6 +8,7 @@ import CampaignDetails from './CampaignDetails';
 import CampaignLibrary from './CampaignLibrary';
 import PlayerManagement from './PlayerManagement';
 import FicheDuGroupe from './FicheDuGroupe';
+import TempsSacreRuneQuest from './TempsSacreRuneQuest';
 import WorldAtlas from './WorldAtlas';
 import NpcManagement from './NpcManagement';
 import SessionPrep from './SessionPrep';
@@ -51,6 +52,8 @@ const SessionViewRegistry: React.FC = () => {
                 return <PlayerManagement />;
             case 'group-sheet':
                 return <FicheDuGroupe />;
+            case 'temps-sacre':
+                return <TempsSacreRuneQuest />;
             case 'session-prep':
                 return <SessionPrep />;
             case 'session-focus':

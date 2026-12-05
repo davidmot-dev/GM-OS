@@ -2133,6 +2133,7 @@ async function scenesDeRuneQuest(c: ContexteDeScene): Promise<void> {
     await expect(preparation.locator('[data-composition-runequest]')).toContainText('+ 40 cible au sol');
     await expect(preparation.locator('[data-au-sol]')).toHaveCount(0);
     await photographier(preparation, 'jeu-runequest-cible-au-sol');
+    await sceneDuTempsSacre(c);
     await ouvrirLeModule(gmos, 'Combat-OS');
 
     // RQ-A7 (04/12, registre § 315, pilote 2.4.0) : le combat spirituel. Une ombre paraît contre
@@ -2261,6 +2262,78 @@ async function scenesDeRuneQuest(c: ContexteDeScene): Promise<void> {
     await expect(magie.getByRole('button', { name: /Repos de 6 h/ })).toBeDisabled();
     await expect(magie.locator('[data-recuperation-bloquee]')).toContainText('l\'hôte ne récupère pas de PM (p. 370)');
     await photographier(magie, 'jeu-runequest-possession-fiche');
+}
+
+/**
+ * **Le Temps sacré** de RuneQuest (RQ-A12, registre § 320, lot 2, 06/12/2026) : l'année de Vasana, de la
+ * Vénération à « Clore l'année ». Appelé avant le combat spirituel, que le pilote peut ne pas déclarer ;
+ * la fiche reprend ensuite ses PM, ses PR et ses lunars.
+ */
+async function sceneDuTempsSacre(c: ContexteDeScene): Promise<void> {
+    const f = gmos.fenetre;
+    if (!c.pilote.gameDriver.jet?.runequest?.saison) return;
+    const avant = await f.evaluate(id => {
+        const s = (window as unknown as Fenetre).useSessionOSStore.getState();
+        const d = s.players.flatMap(p => p.characters).find(ch => ch.id === id)!.sheetData as Record<string, unknown>;
+        return { points_de_magie: d.points_de_magie, points_de_rune: d.points_de_rune, richesse_lunars: d.richesse_lunars };
+    }, c.personnage);
+    // Ouvert depuis la carte de la campagne (dessin B).
+    // Vasana, initiée d'Orlanth (Vénération 70 %), 39 ans, guerrière libre, Bataille 50 %. Tous les dés à
+    // la moitié (D100 51, D6 4, D3 2) : Vénération réussie, POU raté ; récoltes 51 − 10 − 10 = 31,
+    // mauvaises ; Bataille 51 / 50, échec, 30 L ; 40 ans, 2D6 = 8, rien ; un garçon ; augures ordinaires.
+    await ecrireLaFiche(c, { culte_rang: 'Initiée', veneration: 70, points_de_magie: 15, points_de_rune: 1, age: 39, niveau_de_vie: 'Libre', bataille: 50 });
+    await vue(c.campagne, 'cockpit');
+    await f.getByRole('button', { name: /Temps sacré/ }).first().click();
+    const tempsSacre = f.locator('[data-vue-temps-sacre]');
+    await expect(tempsSacre).toBeVisible({ timeout: 15_000 });
+    await tempsSacre.getByLabel("Augures de l'année", { exact: true }).selectOption('mauvais');
+    await tempsSacre.getByRole('button', { name: "Ouvrir l'an 1625", exact: true }).click();
+    const ligneDeVasana = tempsSacre.locator(`[data-ligne-temps-sacre="${c.personnage}"]`);
+    await f.evaluate(() => {
+        const w = window as unknown as { __hasardDOrigine?: () => number };
+        w.__hasardDOrigine = Math.random;
+        Math.random = () => 0.5;
+    });
+    try {
+        await tempsSacre.getByRole('button', { name: 'Lancer — Vasana', exact: true }).click();
+        await expect(ligneDeVasana).toContainText('Vénération 51 / 70 %');
+        await photographier(tempsSacre, 'jeu-runequest-temps-sacre');
+        await tempsSacre.getByRole('button', { name: 'Confirmer — Vasana', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Phase suivante : Quête héroïque', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Pas de quête', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Phase suivante : Récoltes', exact: true }).click();
+        await tempsSacre.getByRole('checkbox', { name: /Raid limité/ }).check();
+        await tempsSacre.getByRole('button', { name: 'Lancer les récoltes', exact: true }).click();
+        await expect(tempsSacre.locator('[data-ligne-temps-sacre="region"]')).toContainText('51 − 20 = 31 : mauvaises, revenus −30 %');
+        await tempsSacre.getByRole('button', { name: 'Confirmer', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Phase suivante : Revenus', exact: true }).click();
+        await expect(tempsSacre.getByLabel('Occupation — Vasana', { exact: true })).toHaveValue('guerrier');
+        await tempsSacre.getByRole('button', { name: 'Lancer — Vasana', exact: true }).click();
+        await expect(ligneDeVasana).toContainText('Bataille 51 / 50 %');
+        await photographier(tempsSacre, 'jeu-runequest-temps-sacre-revenus');
+        await tempsSacre.getByRole('button', { name: 'Confirmer — Vasana', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Phase suivante : Vieillissement', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Lancer — Vasana', exact: true }).click();
+        await expect(ligneDeVasana).toContainText('Âge 39 → 40 ; 2D6 = 8');
+        await tempsSacre.getByRole('button', { name: 'Confirmer — Vasana', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Phase suivante : Famille', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Lancer — Vasana', exact: true }).click();
+        await expect(ligneDeVasana).toContainText('un enfant (un garçon)');
+        await tempsSacre.getByRole('button', { name: 'Confirmer — Vasana', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Phase suivante : Augures', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Tirer les augures', exact: true }).click();
+        await tempsSacre.getByRole('button', { name: 'Confirmer', exact: true }).click();
+    } finally {
+        await f.evaluate(() => {
+            const w = window as unknown as { __hasardDOrigine?: () => number };
+            if (w.__hasardDOrigine) Math.random = w.__hasardDOrigine;
+        });
+    }
+    await expect(tempsSacre.locator('[data-bilan-de-l-annee]')).toContainText("Augures de l'an prochain : 51, ordinaires");
+    await photographier(tempsSacre, 'jeu-runequest-temps-sacre-bilan');
+    await tempsSacre.getByRole('button', { name: "Clore l'année 1625", exact: true }).click();
+    await expect(tempsSacre.getByRole('button', { name: "Ouvrir l'an 1626", exact: true })).toBeVisible();
+    await ecrireLaFiche(c, avant);
 }
 
 /**

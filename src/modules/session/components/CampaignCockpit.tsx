@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useSessionOSStore } from '../useSessionOSStore';
 import { useSessionStore } from '../../../store/useSessionStore';
 import { useModalStore, gmCustom } from '../../../stores/useModalStore';
-import { AlertTriangle, BookOpen, Palette, Pause, LayoutDashboard, Swords, Users, Users2, Map as MapIcon, Archive, PlusCircle, Library, FileText, ExternalLink, File, StickyNote, Play, RefreshCw, Eye, Zap, Layers, MessageSquare } from 'lucide-react';
+import { AlertTriangle, BookOpen, Palette, Pause, LayoutDashboard, Swords, Users, Users2, Map as MapIcon, Archive, PlusCircle, Library, FileText, ExternalLink, File, StickyNote, Play, RefreshCw, Eye, Zap, Layers, MessageSquare, Sun } from 'lucide-react';
 import SessionChecklist from './SessionChecklist';
 import TradeRequestPanel from './TradeRequestPanel';
 import { tousLesPilotes } from '../store/tousLesPilotes';
@@ -249,6 +249,24 @@ const CampaignCockpit: React.FC = () => {
                         <Users2 size={13} className="shrink-0" />
                         <span className="truncate">{rattachement.pilote.ficheDeGroupe.libelle}</span>
                         <span className="ml-auto text-app-text/30 normal-case tracking-normal font-bold">Fiche du groupe</span>
+                    </button>
+                )}
+                {/*
+                    **Le Temps sacré de RuneQuest** (registre § 320, lot 2, Q5, 05/12/2026) : la fin de
+                    l'année se mène depuis la campagne, pour tous ses aventuriers ; le bouton ne paraît que
+                    si le pilote déclare la saison (`jet.runequest.saison`, pilote 2.6.0).
+                */}
+                {rattachement?.pilote?.jet?.runequest?.saison && (
+                    <button
+                        type="button"
+                        onClick={e => { e.stopPropagation(); setCurrentView('temps-sacre'); }}
+                        className="mt-2 w-full flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-2 py-1.5 text-left text-ui-10 font-black uppercase tracking-widest text-accent hover:bg-accent/20 transition-colors"
+                    >
+                        <Sun size={13} className="shrink-0" />
+                        <span className="truncate">Temps sacré</span>
+                        <span className="ml-auto text-app-text/30 normal-case tracking-normal font-bold">
+                            {activeCampaign?.tempsSacreRuneQuest?.enCours ? `an ${activeCampaign.tempsSacreRuneQuest.enCours.annee} en cours` : 'fin de l’année'}
+                        </span>
                     </button>
                 )}
                 {rattachement && !rattachement.pilote && (

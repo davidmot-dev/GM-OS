@@ -86,7 +86,9 @@ export type CurrentView =
     | 'rule-workshop'
     | 'campaign-form'
     /** La fiche du groupe de la campagne — la Cabale de NOC (`GameDriver.ficheDeGroupe`). */
-    | 'group-sheet';
+    | 'group-sheet'
+    /** Le Temps sacré de RuneQuest, la fin de l'année au poste du meneur (registre § 320, lot 2, 05/12/2026). */
+    | 'temps-sacre';
 
 
 // ─────────────────────────────────────────────
@@ -116,6 +118,12 @@ export interface Campaign {
     hypothesesDEnquete?: { id: string; texte: string; style?: string; quand: number; ecartee?: boolean }[];
     /** R7 : secrets MJ et prédictions personnelles, filtrés avant chaque diffusion joueur. */
     rddAstrologie?: import('../modules/session/logic/astrologieDuVoyageur').AstrologieVoyageur;
+    /**
+     * RuneQuest, le Temps sacré (registre § 320, lot 2, 05/12/2026) : l'année en cours, ce qu'on retient
+     * de chaque aventurier et les bilans des années closes. Écrit par la seule vue du Temps sacré ;
+     * retiré de ce qui part vers les tablettes (`caviarderPourLesJoueurs`).
+     */
+    tempsSacreRuneQuest?: import('../modules/session/logic/tempsSacreDeLaCampagne').TempsSacreDeLaCampagne;
     id: string;
     name: string;
     system: string;

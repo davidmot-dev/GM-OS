@@ -49,10 +49,11 @@ describe('les portes du cockpit', () => {
         expect(portes.has(vue)).toBe(true);
     });
 
-    it('en couvre bien neuf — sans quoi la boucle ci-dessus ne prouverait rien', () => {
+    it('en couvre bien dix — sans quoi la boucle ci-dessus ne prouverait rien', () => {
         /* Une liste vide fait passer `it.each` sans exécuter un seul cas. */
-        // Neuf depuis les Modules du jeu (Alien, 2026-10-15), après la fiche du groupe.
-        expect(desDeuxCotes.length).toBe(9);
+        // Neuf depuis les Modules du jeu (Alien, 2026-10-15), après la fiche du groupe ;
+        // dix depuis le Temps sacré de RuneQuest (registre § 320, lot 2, 05/12/2026).
+        expect(desDeuxCotes.length).toBe(10);
     });
 
     it('trouve les portes en lisant vraiment le fichier', () => {

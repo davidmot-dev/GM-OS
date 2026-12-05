@@ -76,6 +76,6 @@ Dans GM-OS, la fiche RuneQuest a une carte **« La saison »** (pilote 2.6.0, re
 
 ## Non couvert
 
-Le CHA qui change par les événements (p. 420) se corrige à la main. Le **Temps sacré** (Vénération, quête héroïque, récoltes, revenus, vieillissement, famille, augures, p. 420-427) viendra avec le lot 2 du registre § 320.
+Le CHA qui change par les événements (p. 420) se corrige à la main. Le **Temps sacré** (Vénération, quête héroïque, récoltes, revenus, vieillissement, famille, augures, p. 420-427) a sa fiche : `temps-sacre.md`.
 
 *Écrit et relu le 2026-12-05 contre le livre (PDF = imprimée + 1), p. 415-420 ; table du coût de l'entraînement lue en image (p. 417) : registre § 320, lot 1, T5.*

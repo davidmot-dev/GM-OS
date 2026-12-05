@@ -81,6 +81,8 @@ export const AFFINITE_DES_VUES: Record<CurrentView, Affinite> = {
     storyboard: 'les-deux',
     // La fiche du groupe (la Cabale de NOC) : bâtie avant, dépensée pendant.
     'group-sheet': 'les-deux',
+    // Le Temps sacré de RuneQuest (§ 320, lot 2) : entre deux séances, ou à la table quand l'année se clôt.
+    'temps-sacre': 'les-deux',
 };
 
 /**

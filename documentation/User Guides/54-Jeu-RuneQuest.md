@@ -9,7 +9,8 @@
 > **2026-12-05** (RQ-A8, pilote **2.5.0**) ; **blessures qui durent** le **2026-12-05** dans
 > l'application, sans changer le pilote (RQ-A9, registre § 317) ; **possession et exorcisme** le
 > **2026-12-05** dans l'application, sans changer le pilote (RQ-A10, registre § 319) ; **la
-> saison, entre les aventures** le **2026-12-05** (RQ-A11, pilote **2.6.0**, registre § 320, lot 1)
+> saison, entre les aventures** le **2026-12-05** (RQ-A11, pilote **2.6.0**, registre § 320, lot 1) ;
+> **le Temps sacré** le **2026-12-06** dans l'application, sans changer le pilote (RQ-A12, lot 2)
 > (`Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver`, construit par
 > `outils/runequest/finir_runequest.py`). Thème `runequest` et fiche de personnage
 > HTML `runequest-fr` livrés le même jour, la fiche reliée champ par champ. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -608,11 +609,71 @@ GM-OS compte **21** pour toutes les espèces (un humain) et ne reconnaît pas un
 d'occupation ou de culte : la meneuse choisit. Avec un pilote 2.5.0, la carte marche, mais le
 coût se retire à la main.
 
+### Le Temps sacré — 06/12/2026
+
+Livré le 06/12/2026 dans l'application (RQ-A12, registre § 320, lot 2,
+[spécification](../Planning/2026-12-05-runequest-la-saison.md)), sur le dessin B choisi par
+David ; il lit les champs de la saison du pilote **2.6.0**, rien à réimporter. Livre : « Entre les
+aventures », p. 420-427 ; corpus `docs/systems/runequest/rules/temps-sacre.md`. **Pas encore
+essayé par David à la table.**
+
+Le Temps sacré clôt l'année de **toute la campagne**, au poste du meneur. Au cockpit, sur la
+carte de la campagne, le bouton **Temps sacré** ; il n'apparaît que si le pilote déclare la
+saison. La première fois, on choisit l'année, les **augures** de l'année (choisis ou tirés), les
+récoltes de l'an passé et les aventuriers (les PJ seuls).
+
+![Le Temps sacré de l'an 1625 : les sept phases en colonne, la Vénération de Vasana lancée — 51 contre 70 %, tous ses PR, 2 PM ; le test de gain de POU raté ; les cinq dés corrigeables, « Confirmer » et « Ignorer »](captures/jeu-runequest-temps-sacre.jpg)
+
+Les sept phases s'affichent **en colonne**, dans l'ordre du livre, avec le résumé de chaque phase
+faite ; la phase en cours est à droite. Une phase ne s'ouvre que lorsque chaque ligne de la
+précédente est **confirmée** ou **ignorée**. **Lancer** (ou **Lancer pour tous**) tire les dés
+et montre le résultat ; les dés restent **corrigeables** jusqu'à « Confirmer », pour un jet fait
+à la table. **Seul « Confirmer » écrit la fiche**, et **Annuler le dernier geste** la rend.
+
+1. **Vénération** — pour chaque culte de la fiche, le test de Vénération : tous les PR, ou 2D6
+   (plafonnés), et 2 PM pour la cérémonie. Pour un initié et au-dessus, **un** test de gain de
+   POU, qui vaut aussi la coche de POU de la saison (elle s'efface). Le point gratuit de magie
+   spirituelle d'un Chantre, d'un Prêtre ou d'un Seigneur runique est annoncé.
+2. **Quête héroïque** — un modificateur des récoltes et une note, ou « Pas de quête ».
+3. **Récoltes** — les augures de l'an passé, les **raids** cochés, les récoltes précédentes et la
+   quête s'additionnent ; un D100 donne le bilan et le modificateur des revenus.
+
+![Les revenus de Vasana, guerrière : Bataille 51 contre 50 %, un échec, 30 L ; libre 60 L ; les lunars passent de 115 à 85](captures/jeu-runequest-temps-sacre-revenus.jpg)
+
+4. **Revenus** — deux lignes par aventurier. L'**occupation** est lue sur la fiche et rapprochée
+   des dix-sept de la p. 423, puis viennent la compétence (avec son score) et le revenu de base
+   (celui de la fiche, sinon la table). Selon l'occupation : les carucates ou ateliers (un test
+   chacun), le stock du marchand. Ensuite l'**absence** (−20 % par période de trois semaines au-delà
+   de trois), la **dîme** (vide : 20 % pour un fermier, rien sinon), le **niveau de vie** et « au
+   service d'un maître » pour le guerrier et le conducteur de char. « Confirmer » écrit les
+   lunars, le niveau de vie et la rançon ; un indigent teste sa CON. Une dette qui dépasse les
+   lunars reste au bilan.
+5. **Vieillissement** — un an de plus (l'âge de la fiche, ou saisi) ; à 40 ans, l'année
+   ajoutée, les dés de la p. 425. « Confirmer » écrit l'âge et les caractéristiques ; une
+   caractéristique à 0 est annoncée, la meneuse décide.
+6. **Famille** — le mariage s'il est demandé (CHA×5 ou Coutumes), les naissances (décochez
+   « naissances » pour un célibataire qui veut le rester), la mortalité infantile de chaque enfant
+   de moins de 15 ans, l'événement familial. **Rien sur la fiche** : les enfants se comptent avec
+   la campagne, ceux d'avant l'écran se saisissent.
+
+![Les augures de l'an prochain tirés (51, ordinaires) et le bilan de l'an 1625, six lignes ; « Clore l'année 1625 »](captures/jeu-runequest-temps-sacre-bilan.jpg)
+
+7. **Augures** de l'an prochain, choisis ou tirés. Le **bilan de l'année** se relit au-dessus de
+   **Clore l'année**, qui le garde avec la campagne (« Bilans des années passées », au pied de la
+   colonne), reporte les augures et les récoltes, et propose l'an suivant. L'occupation, la
+   compétence, les carucates, la dîme, le niveau de vie et « au service d'un maître » sont
+   reproposés ; les semaines d'absence repartent de zéro.
+
+Chaque ligne confirmée va au journal quand une séance enregistre. Le Temps sacré vit sur la
+campagne : il survit au redémarrage et à l'export `.gmos`, et ne part pas vers les tablettes.
+
 ## Ce qui reste à la table
 
 - **La saison** : le CHA qui change par les événements (p. 420), la DEX bornée à sa valeur de
-  départ × 1,5, une espèce non humaine ; le **Temps sacré** (récoltes, revenus, vieillissement,
-  famille, augures, p. 420-427) viendra avec le lot 2 du registre § 320.
+  départ × 1,5, une espèce non humaine. **Le Temps sacré** : le point gratuit de magie
+  spirituelle s'écrit à la main ; la quête héroïque elle-même, le commerce lointain des marchands,
+  les sept classes de mariage et les noms de la famille se jouent à la table ; les PNJ n'ont pas
+  de ligne ; un test de naissance par partenaire se lance à la main.
 - **La durabilité des armes** et les **tables d'échecs critiques** : le bloc des dégâts les
   annonce, la meneuse les note (p. 198-200).
 - **L'arme fichée** d'un empalement (la dégager, ½ dégâts par round en se déplaçant, p. 203-204)

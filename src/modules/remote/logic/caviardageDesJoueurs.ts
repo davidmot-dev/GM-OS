@@ -53,6 +53,13 @@ const RETIRES_A_LA_RACINE = new Set(['messages', 'lectureDuMeneur']);
  * même nom demanderait de lire la déclaration du pilote, que la charge ne transporte pas.
  */
 const RETIRES_PARTOUT = /^contacts_\d+_(rating|appels)$/;
+/**
+ * **Les états de jeu que seul le meneur tient**, retirés à toute profondeur. RuneQuest, le Temps sacré
+ * (registre § 320, lot 2, C28, 05/12/2026) : l'année en cours, les données retenues des aventuriers et
+ * les bilans (familles, scandales) vivent sur la campagne ; aucune tablette ne les montre, aucune ne les
+ * reçoit. Retiré, pas vidé : une tablette n'écrit jamais ce champ.
+ */
+const ETATS_DU_MENEUR = new Set(['tempsSacreRuneQuest']);
 
 export const MASQUE = '•••••';
 
@@ -61,7 +68,7 @@ function caviarder(valeur: unknown): unknown {
     if (!valeur || typeof valeur !== 'object') return valeur;
     const prototype = Object.getPrototypeOf(valeur);
     if (prototype !== Object.prototype && prototype !== null) return valeur;
-    return Object.fromEntries(Object.entries(valeur).filter(([cle]) => !RETIRES_PARTOUT.test(cle)).map(([cle, v]) => [
+    return Object.fromEntries(Object.entries(valeur).filter(([cle]) => !RETIRES_PARTOUT.test(cle) && !ETATS_DU_MENEUR.has(cle)).map(([cle, v]) => [
         cle,
         MASQUES.has(cle) && typeof v === 'string' ? MASQUE
             : VIDES.has(cle) && typeof v === 'string' ? ''
