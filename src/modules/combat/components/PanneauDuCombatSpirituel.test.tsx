@@ -78,7 +78,7 @@ const journal = useJournalStore.getState().addEvent;
 const consignes = () => consigne.mock.calls.map(c => String(c[0]?.content)).join('\n');
 
 beforeEach(() => {
-    useCombatSpirituelStore.setState({ paires: {}, statuts: {}, armures: {}, retraites: {}, moities: {}, vaincus: {} });
+    useCombatSpirituelStore.setState({ paires: {}, statuts: {}, armures: {}, retraites: {}, moities: {}, vaincus: {}, vulnerables: {}, possesseurs: {} });
     table();
     impact.mockClear(); consigne.mockClear();
     useJournalStore.setState({ addEvent: consigne } as never);

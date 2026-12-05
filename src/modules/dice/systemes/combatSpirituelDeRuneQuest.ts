@@ -227,11 +227,11 @@ export function degatsSpirituels(
 /** Les PM après la frappe : jamais sous 0. */
 export const pmApres = (pm: number, perdus: number) => Math.max(0, Math.trunc(pm) - Math.max(0, Math.trunc(perdus)));
 
-/** Ce qu'il advient de qui tombe à 0 PM (p. 368-369). */
+/** Ce qu'il advient de qui tombe à 0 PM (p. 368 ; page corrigée le 05/12, § 319 : elle disait 369). */
 export function aZeroPointDeMagie(corporel: boolean): string {
     return corporel
-        ? 'réduit à 0 point de magie : vulnérable à la possession, si tel est le but de l’esprit, sinon inconscient jusqu’à ce qu’il récupère 1 point de magie (p. 369).'
-        : 'réduit à 0 point de magie : un chaman peut le contrôler ; sinon il bat en retraite vers le monde des Esprits. Son vainqueur peut l’obliger à lui enseigner un sort qu’il connaît (p. 368-369).';
+        ? 'réduit à 0 point de magie : vulnérable à la possession, si tel est le but de l’esprit, sinon inconscient jusqu’à ce qu’il récupère 1 point de magie (p. 368).'
+        : 'réduit à 0 point de magie : un chaman peut le contrôler ; sinon il bat en retraite vers le monde des Esprits. Son vainqueur peut l’obliger à lui enseigner un sort qu’il connaît (p. 368).';
 }
 
 // ---- Frapper un esprit avec une arme ou un sort (p. 369) ------------------------------------

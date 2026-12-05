@@ -7,7 +7,8 @@
 > calculés, magie, inspiration et expérience** le même jour (RQ-A5, RQ-A6) ; **combat
 > spirituel** le **2026-12-04** (RQ-A7, pilote **2.4.0**) ; **frapper un esprit et le butin** le
 > **2026-12-05** (RQ-A8, pilote **2.5.0**) ; **blessures qui durent** le **2026-12-05** dans
-> l'application, sans changer le pilote (RQ-A9, registre § 317)
+> l'application, sans changer le pilote (RQ-A9, registre § 317) ; **possession et exorcisme** le
+> **2026-12-05** dans l'application, sans changer le pilote (RQ-A10, registre § 319)
 > (`Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver`, construit par
 > `outils/runequest/finir_runequest.py`). Thème `runequest` et fiche de personnage
 > HTML `runequest-fr` livrés le même jour, la fiche reliée champ par champ. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -519,6 +520,56 @@ par des virgules). Vaincu, l'esprit passe dans la section **Butin — esprits va
 **Un seul sort par esprit vaincu** : la carte se grise. **Clore le combat spirituel** vide la
 section.
 
+### La possession et l'exorcisme — 05/12/2026
+
+Livré le 05/12/2026 dans l'application, sans changer le pilote 2.5.0 (RQ-A10, registre § 319,
+[spécification](../Planning/2026-12-05-runequest-possession-et-exorcisme.md)) ; **essayé par David
+le jour même**.
+
+![Le panneau du combat spirituel : l'Ombre du tumulus fait une critique, Vasana tombe à 0 PM ; dans la section « Vulnérable à la possession », sa carte propose Possession dominante, Possession secrète et Inconscient](captures/jeu-runequest-vulnerable.jpg)
+
+**À 0 PM face à un esprit** (p. 368), un personnage incarné devient vulnérable à la possession.
+La paire se ferme, et le panneau ouvre la section **Vulnérable à la possession**, avec une carte
+par personnage. Rien n'est posé avant le choix de la meneuse :
+
+- **Possession dominante** (p. 370) : l'identité de l'hôte est enfermée ; il ne guérit pas et
+  ne récupère pas de PM ; le possesseur n'a que les **chances de base** — la meneuse les dit, la
+  fiche n'est pas recalculée ;
+- **Possession secrète** : l'esprit partage le corps sans l'influencer (esprits de maladie,
+  émissaires, esprits de Passion, hantises) ;
+- **Inconscient** : le statut 💤, sans durée ; la meneuse le retire quand le personnage a
+  récupéré 1 PM.
+
+La possession s'écrit sur la **fiche** de l'hôte : elle survit à la fin du combat, au
+redémarrage, à l'export et à la sauvegarde. L'esprit **quitte le plateau**, avec ses PM, sa
+compétence et ses sorts gardés pour l'exorcisme.
+
+![La carte de combat de Vasana : sous les blessures, le bandeau « Possession dominante — Ombre du tumulus », ce que cela fait et les 10 PM gardés, puis « Qui affronte le possesseur ? » et Exorciser](captures/jeu-runequest-possession.jpg)
+
+Sur la **carte de combat** de l'hôte, sous les blessures, le bandeau dit qui possède, ce que
+cela fait et les PM gardés. **Exorciser** (p. 358) demande qui affronte le possesseur : tout
+combattant du plateau sauf l'hôte — un chaman, incarné ou désincarné, ou un esprit adéquat ; la
+Seconde vue se rappelle, GM-OS ne la vérifie pas. L'esprit **reparaît** avec ses PM gardés,
+engagé contre l'exorciste, et le combat spirituel se joue comme d'habitude. Un seul exorcisme à
+la fois par possédé.
+
+![La même carte pendant l'exorcisme : « Exorcisme en cours : Vishi affronte Ombre du tumulus au combat spirituel. »](captures/jeu-runequest-exorcisme.jpg)
+
+- L'esprit tombe à **0 PM** — au combat spirituel, ou frappé par une arme ou un sort :
+  **exorcisme réussi**, il est renvoyé dans le monde des Esprits (p. 371), la possession
+  s'efface de la fiche, **sans sort à apprendre**.
+- La paire se défait autrement — l'exorciste tombe, se désengage, « Fermer la paire »,
+  « Clore le combat spirituel » : **exorcisme manqué**, l'esprit **rentre** dans le corps avec
+  les PM qu'il lui reste.
+
+Le journal garde chaque geste.
+
+![La carte « Magie et progression » de Vasana : le bandeau en tête, Repos de 6 h et Journée entière grisés, la raison en italique](captures/jeu-runequest-possession-fiche.jpg)
+
+Sur la **fiche**, la carte **Magie et progression** porte le même bandeau. Pour une possession
+**dominante**, **Repos de 6 h** et **Journée entière** sont grisés, avec la raison (p. 370) ; la
+secrète ne bloque rien.
+
 ## Ce qui reste à la table
 
 - **La durabilité des armes** et les **tables d'échecs critiques** : le bloc des dégâts les
@@ -531,8 +582,9 @@ section.
 - **Les blessures qui durent** hors de Combat-OS : la **guérison naturelle** à la semaine, les
   **membres amputés** et leur régénération (p. 149), les poisons et maladies ; la suite d'une
   hémorragie après la fin du combat.
-- **Le combat spirituel** : la **possession** (p. 370-371), le contrôle d'un esprit vaincu par
-  un chaman, et les échecs critiques qui ne se chiffrent pas (actions perdues, hallucination,
+- **Le combat spirituel** : les **chances de base** d'un possesseur, la **vision magique** de
+  l'aura, les conditions de chaque possession secrète (*Bestiaire*), l'aptitude **Possession du
+  chaman** (p. 360), le contrôle d'un esprit vaincu par un chaman, et les échecs critiques qui ne se chiffrent pas (actions perdues, hallucination,
   objet magique hors d’usage, séparation du corps) se jouent à la table. Contre un esprit, la
   meneuse déclare si l'arme est enchantée, le test de Concentration d'un sort se rappelle, et la
   limite de magie spirituelle se vérifie sur la fiche.

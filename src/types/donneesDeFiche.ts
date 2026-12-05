@@ -46,6 +46,8 @@ export const CLES_RESERVEES_DE_LA_FICHE: ReadonlySet<string> = new Set([
     '__inspirationPendragon',
     '__passionsPendragon', '__honneurPendragon', '__recusModulesPendragon',
     '__successionPendragon',
+    // RuneQuest (§ 319, 05/12/2026) : la possession de l'hôte et son esprit, gardés pour l'exorcisme.
+    '_gmos_possession_runequest',
 ]);
 
 /** Une clé réservée : celles de la liste, et toute la famille `__rdd…` de Rêve de Dragon. */

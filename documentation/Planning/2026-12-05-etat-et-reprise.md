@@ -29,3 +29,31 @@ n'éteint pas en RuneQuest, Degenesis et au Voyageur.
   le commit du § 317 n'en a pris que ses propres morceaux (index construit depuis `HEAD`).
 - Une scène e2e qui frappe Vasana au bras au double la **neutralise** désormais : elle n'agirait
   plus aux rangs d'action ; la scène la soigne avant.
+
+## Suite du 05/12 — § 318 poussé, § 319 livré
+
+- **§ 318** (le maudit n'est plus mort, « Round suivant » éteint les statuts) : commit `457280bb`,
+  poussé au deuxième essai. Le premier push a échoué parce que j'écrivais T1 du § 319 dans `src/`
+  pendant que la validation lisait le dossier de travail.
+- **§ 319 · RuneQuest — possession et exorcisme**, livré et **essayé par David** (« T7 est fait,
+  commit et pousse »), commité et poussé. [Spécification](2026-12-05-runequest-possession-et-exorcisme.md), synthèse RQ-A10.
+  Règle `possessionDeRuneQuest.ts` (clé réservée `_gmos_possession_runequest`) ; moteur
+  `combatSpirituel.ts` (`posseder`, `laisserInconscient`, `exorciser`, `defaireLaPaire`,
+  `cloreLeCombatSpirituel`) ; magasin (`vulnerables`, `possesseurs`) ; écrans
+  `PossessionDuCombattant.tsx`, `BandeauDePossession.tsx`, section du panneau, carte « Magie et
+  progression ». Pilote inchangé (2.5.0).
+
+### Par quoi reprendre
+
+Rien n'est ouvert sur RuneQuest. Les suites possibles, non spécifiées : soins et guérison
+(guérison naturelle, amputation), armes, casse et échecs critiques, la saison ; pour la possession,
+l'aptitude Possession du chaman (p. 360).
+
+### Ce qu'il ne faut pas repayer
+
+- ⛔ **Rien dans `src/` pendant un push** : la validation lance tous les essais sur le dossier
+  de travail, une constante à moitié écrite fait échouer le push d'un commit sain.
+- Un bouton dont le texte commence par un emoji caché (`aria-hidden`) se nomme sans lui :
+  `getByRole('button', { name: 'Inconscient' })`.
+- Le bandeau de la possession vit dans son propre fichier, qui n'importe que la règle pure : la
+  fiche ne doit pas tirer le moteur du combat spirituel.

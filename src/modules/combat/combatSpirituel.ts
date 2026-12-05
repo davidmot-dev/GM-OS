@@ -14,7 +14,11 @@ import { valeursDuCombattant, ecrireLaFicheDuCombattant } from './ficheDesCombat
 import { porterUnCoupLocalise } from './coupsLocalises';
 import { valeurDuChamp } from './logic/SanteDuCombattant';
 import { fabriquerUnEsprit, type RegleDuCombatSpirituel, type SaisieDEsprit } from './logic/espritDeRuneQuest';
-import { competenceEnMoitie, peutSeResoudre, useCombatSpirituelStore } from './useCombatSpirituelStore';
+import { competenceEnMoitie, peutSeResoudre, useCombatSpirituelStore, type PaireSpirituelle } from './useCombatSpirituelStore';
+import {
+    LIBELLES_DES_POSSESSIONS, apresUnExorcismeRate, bandeauDeLaPossession, ecrireLaPossession, espritPossesseur, lireLaPossession,
+    nouvellePossession, type GenreDePossession, type Possession,
+} from './logic/possessionDeRuneQuest';
 import type { Combatant } from './types';
 
 /**
@@ -158,11 +162,17 @@ export function resoudreLaPaire(paireId: string, saisis: { a?: number; b?: numbe
         if (!res) { lignes.push(`${prefixe}PM introuvables sur la fiche de ${nom(camp)} (${regle.pm}) : ${perdus} PM à retirer à la main.`); return; }
         lignes.push(`${prefixe}PM de ${nom(camp)} : ${res.avant} → ${res.apres}.`);
         if (res.apres === 0) {
-            zero.push(`${nom(camp)} ${aZeroPointDeMagie(cotes[camp].corporel)}`);
-            // § 316, D3 : l'esprit vaincu retient son vainqueur, s'il a un corps — l'élève proposé.
+            const id = cotes[camp].combattant.id;
+            const autre = cotes[camp === 'a' ? 'b' : 'a'];
+            // § 319, C7 : le possesseur à 0 PM est renvoyé et son hôte libéré — la suite de l'exorcisme le dit.
+            const possesseur = !cotes[camp].corporel && !!hoteDe(id);
+            if (!possesseur) zero.push(`${nom(camp)} ${aZeroPointDeMagie(cotes[camp].corporel)}`);
+            // § 316, D3 : l'esprit vaincu retient son vainqueur, s'il a un corps — l'élève proposé. Pas le possesseur (Q4 : sans butin).
             if (!cotes[camp].corporel) {
-                const autre = cotes[camp === 'a' ? 'b' : 'a'];
-                useCombatSpirituelStore.getState().noterLeVaincu(cotes[camp].combattant.id, autre.corporel ? autre.combattant.id : undefined);
+                if (!possesseur) useCombatSpirituelStore.getState().noterLeVaincu(id, autre.corporel ? autre.combattant.id : undefined);
+            } else if (!autre.corporel && !hoteDe(autre.combattant.id)) {
+                // § 319, L1 : un incarné tombé face à un esprit — le meneur choisit (Q1). Un possesseur, lui, rentre dans son hôte (C8).
+                useCombatSpirituelStore.getState().noterLeVulnerable(id, autre.combattant.id, round);
             }
             fermee = true;
             // L'esprit chassé ne revient qu'après un round visible (p. 370).
@@ -223,6 +233,8 @@ export function resoudreLaPaire(paireId: string, saisis: { a?: number; b?: numbe
     // Les PM d'une égalité de critiques, ou d'un échec critique : `fermee` peut venir de plusieurs côtés.
     if (fermee) useCombatSpirituelStore.getState().fermer(paireId, round, retraite);
     else useCombatSpirituelStore.getState().marquerResolue(paireId, round);
+    // § 319 : une paire d'exorcisme fermée libère l'hôte (possesseur à 0 PM) ou y fait rentrer l'esprit.
+    if (fermee) zero.push(...suiteDeLExorcisme(paire, regle, round));
 
     consigner(`Combat spirituel : ${nom('a')} ⟷ ${nom('b')}`, round, [issue, ...lignes, ...zero]);
     for (const z of zero) gmToast(z, 'warning');
@@ -248,7 +260,10 @@ export function danseSpirituelle(paireId: string, camp: Camp = 'b', saisi?: numb
     const lignes = [reussie
         ? 'Il se désengage, sans opposition ce round (p. 370).'
         : 'Il reste engagé.'];
-    if (reussie) useCombatSpirituelStore.getState().fermer(paireId, round, true);
+    if (reussie) {
+        useCombatSpirituelStore.getState().fermer(paireId, round, true);
+        lignes.push(...suiteDeLExorcisme(paire, regle, round));
+    }
     consigner('Combat spirituel : Danse spirituelle', round, [issue, ...lignes]);
     return { issue, gagnant: reussie ? c.name : undefined, lignes, zero: [], fermee: reussie };
 }
@@ -312,12 +327,13 @@ export function frapperUnEsprit(espritId: string, pm: number, motif: string, par
     const lignes = [motif.trim(), `PM de ${esprit.name} : ${res.avant} → ${res.apres}.`].filter(Boolean);
     const zero: string[] = [];
     if (res.apres === 0) {
-        const s = useCombatSpirituelStore.getState();
-        for (const p of Object.values(s.paires)) {
-            if (p.attaquantId === espritId || p.cibleId === espritId) s.fermer(p.id, round, true);
+        // § 319, C7 : un possesseur frappé à 0 PM est renvoyé, son hôte libéré, sans butin.
+        if (hoteDe(espritId)) zero.push(libererLHote(espritId, round));
+        else {
+            fermerLesPairesDe(espritId, round, true);
+            useCombatSpirituelStore.getState().noterLeVaincu(espritId, par && !par.desincarne ? par.id : undefined);
+            zero.push(`${esprit.name} ${aZeroPointDeMagie(false)}`);
         }
-        s.noterLeVaincu(espritId, par && !par.desincarne ? par.id : undefined);
-        zero.push(`${esprit.name} ${aZeroPointDeMagie(false)}`);
     }
     consigner(`Combat spirituel : ${par ? `${par.name} frappe` : 'on frappe'} ${esprit.name}`, round, [...lignes, ...zero], 'RA de l’attaquant');
     for (const z of zero) gmToast(z, 'warning');
@@ -366,4 +382,196 @@ export function apprendreUnSort(espritId: string, vainqueurId: string, sort: str
     if (limite !== undefined) lignes.push(`Limite de magie spirituelle de la fiche : ${limite} — à vérifier.`);
     consigner('Combat spirituel : un sort appris', useCombatStore.getState().round, lignes, 'après le combat');
     return { ok: true, lignes };
+}
+
+// ---- La possession et l'exorcisme (§ 319) ------------------------------------------------------
+
+/*
+ * Registre § 319, T2 (05/12/2026). Le livre : un esprit qui réduit un incarné à 0 PM peut le
+ * posséder (p. 368, 370) ; le possédé ne s'en libère pas seul, il ne peut qu'être exorcisé par un
+ * autre esprit ou un chaman (p. 358, 371) ; le possesseur vaincu est renvoyé (p. 371).
+ *
+ * La possession vit sur la fiche de l'hôte (Q2), sous sa clé réservée ; l'esprit y est gardé en
+ * entier et quitte le plateau (L2). Pendant un exorcisme, il reparaît, noté dans `possesseurs` :
+ * à 0 PM, il libère l'hôte, sans butin (C7, Q4) ; sa paire défaite autrement, il rentre avec les PM
+ * qu'il lui reste (C8, L4). Rien n'est posé sans le clic du meneur (Q1).
+ */
+
+type Issue = { ok: true; lignes: string[] } | { ok: false; raison: string };
+
+/** L'hôte que possède cet esprit, s'il est sorti d'un corps pour un exorcisme. */
+const hoteDe = (espritId: string): string | undefined => useCombatSpirituelStore.getState().possesseurs[espritId]?.hoteId;
+
+/** La possession écrite sur la fiche du combattant, ou rien. */
+export const possessionDuCombattant = (c: Combatant): Possession | undefined => lireLaPossession(valeursDuCombattant(c));
+
+/** L'esprit sorti de ce corps pour un exorcisme, s'il est encore au plateau (une seule exorcisation à la fois, C6). */
+export function exorcismeEnCours(hoteId: string): Combatant | undefined {
+    const [espritId] = Object.entries(useCombatSpirituelStore.getState().possesseurs).find(([eid, p]) => p.hoteId === hoteId && combattantDe(eid)) ?? [];
+    return espritId ? combattantDe(espritId) : undefined;
+}
+
+function fermerLesPairesDe(id: string, round: number, retraite = false) {
+    const s = useCombatSpirituelStore.getState();
+    for (const p of Object.values(s.paires)) {
+        if (p.attaquantId === id || p.cibleId === id) s.fermer(p.id, round, retraite);
+    }
+}
+
+/** L'esprit quitte le plateau : ses paires se ferment, et il n'est plus candidat à aucune possession. */
+function retirerLEsprit(espritId: string, round: number) {
+    fermerLesPairesDe(espritId, round);
+    const s = useCombatSpirituelStore.getState();
+    for (const [incarneId, v] of Object.entries(s.vulnerables)) if (v.espritId === espritId) s.oublierLeVulnerable(incarneId);
+    s.oublierLePossesseur(espritId);
+    useCombatStore.getState().removeCombatant(espritId);
+}
+
+/** C7 : le possesseur tombé à 0 PM est renvoyé dans le monde des Esprits ; la possession s'efface de la fiche. */
+function libererLHote(espritId: string, round: number): string {
+    const hote = combattantDe(hoteDe(espritId) ?? '');
+    const nomDeLEsprit = combattantDe(espritId)?.name ?? 'L’esprit';
+    if (hote) ecrireLaFicheDuCombattant(hote, ecrireLaPossession(null));
+    retirerLEsprit(espritId, round);
+    return hote
+        ? `Exorcisme réussi : ${nomDeLEsprit} est renvoyé dans le monde des Esprits et quitte le corps de ${hote.name} (p. 371). Pas de sort à apprendre.`
+        : `${nomDeLEsprit} est renvoyé dans le monde des Esprits (p. 371) ; son hôte n’est plus au plateau : effacer la possession sur sa fiche.`;
+}
+
+/** C8, L4 : l'exorcisme manqué — l'esprit rentre dans l'hôte, avec les PM qu'il lui reste. */
+function faireRentrer(espritId: string, regle: RegleDuCombatSpirituel, round: number): string {
+    const esprit = combattantDe(espritId);
+    const hote = combattantDe(hoteDe(espritId) ?? '');
+    const possession = hote ? possessionDuCombattant(hote) : undefined;
+    const pm = esprit ? valeurDuChamp(valeursDuCombattant(esprit), regle.pm) : undefined;
+    const apres = possession ? apresUnExorcismeRate(possession, pm ?? possession.esprit.pm) : undefined;
+    if (hote && apres) ecrireLaFicheDuCombattant(hote, ecrireLaPossession(apres));
+    retirerLEsprit(espritId, round);
+    const nomDeLEsprit = esprit?.name ?? 'L’esprit';
+    return hote && apres
+        ? `Exorcisme manqué : ${nomDeLEsprit} rentre dans le corps de ${hote.name}, avec ${apres.esprit.pm} PM (p. 371).`
+        : `${nomDeLEsprit} quitte le plateau ; son hôte n’y est plus : la possession reste sur sa fiche.`;
+}
+
+/** Après la fermeture d'une paire : un possesseur à 0 PM libère son hôte, sinon il y rentre. */
+function suiteDeLExorcisme(paire: PaireSpirituelle, regle: RegleDuCombatSpirituel, round: number): string[] {
+    const lignes: string[] = [];
+    for (const id of [paire.attaquantId, paire.cibleId]) {
+        const esprit = combattantDe(id);
+        if (!esprit || !hoteDe(id)) continue;
+        lignes.push(valeurDuChamp(valeursDuCombattant(esprit), regle.pm) === 0 ? libererLHote(id, round) : faireRentrer(id, regle, round));
+    }
+    return lignes;
+}
+
+/**
+ * **Posséder** (C2) : le meneur choisit la possession dominante ou secrète pour un incarné
+ * vulnérable. Elle s'écrit sur la fiche de l'hôte, l'esprit quitte le plateau.
+ */
+export function posseder(incarneId: string, genre: GenreDePossession, maintenant: Date = new Date()): Issue {
+    const regle = regleDuCombatSpirituel();
+    if (!regle) return { ok: false, raison: 'Le pilote ne déclare pas le combat spirituel.' };
+    const s = useCombatSpirituelStore.getState();
+    const v = s.vulnerables[incarneId];
+    if (!v) return { ok: false, raison: 'Ce combattant n’est pas vulnérable à la possession.' };
+    const hote = combattantDe(incarneId), esprit = combattantDe(v.espritId);
+    if (!hote || !esprit) {
+        s.oublierLeVulnerable(incarneId);
+        return { ok: false, raison: hote ? 'L’esprit n’est plus au plateau.' : 'L’incarné n’est plus au plateau.' };
+    }
+    const deja = possessionDuCombattant(hote);
+    if (deja) return { ok: false, raison: `${deja.esprit.nom} occupe déjà le corps de ${hote.name} : l’exorciser d’abord (p. 371).` };
+    const saisie = espritPossesseur(esprit.name, valeursDuCombattant(esprit), regle);
+    if (!saisie) return { ok: false, raison: `La fiche de ${esprit.name} ne dit pas son POU, son CHA ou son Combat spirituel.` };
+
+    const round = useCombatStore.getState().round;
+    const possession = nouvellePossession(genre, saisie, maintenant);
+    ecrireLaFicheDuCombattant(hote, ecrireLaPossession(possession));
+    s.oublierLeVulnerable(incarneId);
+    retirerLEsprit(esprit.id, round);
+    const lignes = [
+        `${esprit.name} prend possession du corps de ${hote.name} : ${LIBELLES_DES_POSSESSIONS[genre].toLowerCase()} (p. 370). Il quitte le plateau ; ses ${saisie.pm} PM sont gardés pour l’exorcisme.`,
+        bandeauDeLaPossession(possession).effet,
+    ];
+    consigner('Combat spirituel : possession', round, lignes);
+    return { ok: true, lignes };
+}
+
+/** **Inconscient** (C9, L5) : le statut 💤 sans durée ; le meneur le retire quand l'incarné a récupéré 1 PM. */
+export function laisserInconscient(incarneId: string): Issue {
+    const s = useCombatSpirituelStore.getState();
+    if (!s.vulnerables[incarneId]) return { ok: false, raison: 'Ce combattant n’est pas tombé à 0 PM face à un esprit.' };
+    const hote = combattantDe(incarneId);
+    s.oublierLeVulnerable(incarneId);
+    if (!hote) return { ok: false, raison: 'Ce combattant n’est plus au plateau.' };
+    useCombatStore.getState().addStatus(hote.id, { name: 'Inconscient', duration: 0, icon: '💤' });
+    const lignes = [`${hote.name} perd connaissance jusqu’à récupérer 1 point de magie (p. 368) : retirer le statut à la main.`];
+    consigner('Combat spirituel : inconscient', useCombatStore.getState().round, lignes);
+    return { ok: true, lignes };
+}
+
+/**
+ * **Exorciser** (C6) : le possesseur reparaît, avec ses PM gardés, engagé contre l'exorciste —
+ * tout combattant du plateau sauf l'hôte (L3) ; GM-OS rappelle la p. 358 sans vérifier la Seconde vue.
+ */
+export function exorciser(hoteId: string, exorcisteId: string): { ok: true; id: string; lignes: string[] } | { ok: false; raison: string } {
+    const regle = regleDuCombatSpirituel();
+    if (!regle) return { ok: false, raison: 'Le pilote ne déclare pas le combat spirituel.' };
+    const hote = combattantDe(hoteId);
+    if (!hote) return { ok: false, raison: 'Le possédé n’est plus au plateau.' };
+    const possession = possessionDuCombattant(hote);
+    if (!possession) return { ok: false, raison: `Aucun esprit ne possède ${hote.name}.` };
+    if (exorcisteId === hoteId) return { ok: false, raison: 'Le possédé ne peut pas expulser son possesseur : un autre esprit ou un chaman l’exorcise (p. 358, 371).' };
+    const exorciste = combattantDe(exorcisteId);
+    if (!exorciste) return { ok: false, raison: 'Choisir l’exorciste parmi les combattants du plateau.' };
+    const enCours = exorcismeEnCours(hoteId);
+    if (enCours) return { ok: false, raison: `${enCours.name} est déjà sorti du corps de ${hote.name} : un seul exorcisme à la fois.` };
+
+    const fabrique = fabriquerUnEsprit(regle, possession.esprit);
+    if (!fabrique.ok) return fabrique;
+    const sheetData = { ...fabrique.combattant.sheetData, [regle.pm]: possession.esprit.pm };
+    const avant = new Set(useCombatStore.getState().combatants.map(c => c.id));
+    useCombatStore.getState().addCombatant({ ...fabrique.combattant, sheetData });
+    const esprit = useCombatStore.getState().combatants.find(c => !avant.has(c.id) && c.desincarne);
+    if (!esprit) return { ok: false, raison: 'L’esprit n’a pas pu reparaître au plateau.' };
+    const s = useCombatSpirituelStore.getState();
+    s.noterLePossesseur(esprit.id, hoteId);
+    const round = useCombatStore.getState().round;
+    const e = s.engager(esprit.id, exorcisteId, round);
+    if (!e.ok) {
+        s.oublierLePossesseur(esprit.id);
+        useCombatStore.getState().removeCombatant(esprit.id);
+        return { ok: false, raison: e.raison };
+    }
+    const lignes = [`${exorciste.name} affronte ${esprit.name}, qui possède ${hote.name} (p. 358) : l’esprit reparaît avec ${possession.esprit.pm} PM.`];
+    consigner('Combat spirituel : exorcisme', round, lignes);
+    return { ok: true, id: esprit.id, lignes };
+}
+
+/** **Défaire une paire** à la main (bouton du panneau) : un possesseur rentre dans son hôte (C8). */
+export function defaireLaPaire(paireId: string): string[] {
+    const s = useCombatSpirituelStore.getState();
+    const paire = s.paires[paireId];
+    const regle = regleDuCombatSpirituel();
+    if (!paire) return [];
+    const round = useCombatStore.getState().round;
+    s.fermer(paireId, round);
+    const lignes = regle ? suiteDeLExorcisme(paire, regle, round) : [];
+    if (lignes.length) consigner('Combat spirituel : exorcisme', round, lignes);
+    return lignes;
+}
+
+/** **Clore le combat spirituel** : un possesseur encore au plateau rentre dans son hôte (L4), puis tout s'oublie. */
+export function cloreLeCombatSpirituel(): string[] {
+    const regle = regleDuCombatSpirituel();
+    const round = useCombatStore.getState().round;
+    const lignes: string[] = [];
+    if (regle) {
+        for (const espritId of Object.keys(useCombatSpirituelStore.getState().possesseurs)) {
+            if (combattantDe(espritId)) lignes.push(faireRentrer(espritId, regle, round));
+        }
+    }
+    useCombatSpirituelStore.getState().clore();
+    if (lignes.length) consigner('Combat spirituel : exorcisme', round, lignes);
+    return lignes;
 }

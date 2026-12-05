@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { Dices, Sun } from 'lucide-react';
 import { useCombatStore } from '../useCombatStore';
 import { useSessionOSStore } from '../../session/useSessionOSStore';
-import { useCombatSpirituelStore, pairesAuPlateau, peutSeResoudre, type PaireSpirituelle } from '../useCombatSpirituelStore';
+import { useCombatSpirituelStore, pairesAuPlateau, peutSeResoudre, vulnerablesAuPlateau, type PaireSpirituelle } from '../useCombatSpirituelStore';
 import {
     apprendreUnSort, danseSpirituelle, faireParaitreUnEsprit, lireLaCote, resoudreLaPaire, sortsDeLEsprit,
     type CompteRendu, type CoteLue,
+    cloreLeCombatSpirituel, defaireLaPaire, laisserInconscient, posseder,
 } from '../combatSpirituel';
 import { competenceSuggeree, type RegleDuCombatSpirituel } from '../logic/espritDeRuneQuest';
 import { valeursDuCombattant } from '../ficheDesCombattants';
@@ -287,7 +288,7 @@ const Paire: React.FC<{ paire: PaireSpirituelle; a: CoteLue; b: CoteLue; round: 
                         className="text-accent underline decoration-dotted hover:opacity-80">
                         Danse spirituelle ({b.combattant.name})
                     </button>
-                    <button type="button" onClick={() => useCombatSpirituelStore.getState().fermer(paire.id, round)}
+                    <button type="button" onClick={() => defaireLaPaire(paire.id)}
                         className="text-app-muted underline decoration-dotted hover:text-app-text">
                         Fermer la paire
                     </button>
@@ -382,6 +383,47 @@ const CarteDuButin: React.FC<{ esprit: Combatant; vaincu: EspritVaincu; regle: R
         );
     };
 
+// ---- Vulnérable à la possession (§ 319, p. 368, 370) --------------------------------------------
+
+/**
+ * Un incarné tombé à 0 PM face à un esprit (L1). Dessin Stitch choisi par David le 05/12
+ * (`documentation/Planning/stitch/combat/runequest-possession-panneau.jpg`) : le meneur choisit
+ * (Q1) — Possession dominante, Possession secrète, ou Inconscient (L5). Rien n'est posé sans clic.
+ * La phrase reste neutre : la fiche ne dit pas le genre du personnage.
+ */
+const CarteDuVulnerable: React.FC<{ incarne: Combatant; esprit: Combatant }> = ({ incarne, esprit }) => {
+    const [message, setMessage] = useState<string | null>(null);
+    const agir = (r: { ok: true } | { ok: false; raison: string }) => setMessage(r.ok ? null : r.raison);
+    return (
+        <section aria-label={`${incarne.name}, vulnérable à la possession`} data-vulnerable={incarne.id}
+            className="space-y-1.5 rounded-sm border border-app-border bg-app-surface p-2 text-ui-10">
+            <div className="flex items-center justify-between gap-2 border-b border-app-border pb-1">
+                <p className="break-words font-bold leading-tight text-app-text">{incarne.name}</p>
+                <span className="shrink-0 rounded-sm bg-etat-danger px-1 text-ui-10 font-bold text-app-on-accent">0 PM</span>
+            </div>
+            <p className="text-app-muted">
+                0 PM face à {esprit.name} (p. 368, 370) : l’esprit peut prendre possession de ce corps ; sinon, perte de connaissance jusqu’à 1 PM.
+            </p>
+            <button type="button" onClick={() => agir(posseder(incarne.id, 'dominante'))}
+                className="w-full rounded-sm bg-accent px-2 py-1 text-ui-11 font-bold text-app-on-accent hover:opacity-90">
+                Possession dominante
+            </button>
+            <button type="button" onClick={() => agir(posseder(incarne.id, 'secrete'))}
+                className="w-full rounded-sm border border-accent bg-app-surface px-2 py-1 text-ui-11 font-bold text-accent hover:bg-app-surface-2">
+                Possession secrète
+            </button>
+            <button type="button" onClick={() => agir(laisserInconscient(incarne.id))}
+                className="w-full rounded-sm border border-app-border bg-app-surface px-2 py-1 text-ui-11 font-bold text-app-text hover:bg-app-surface-2">
+                <span aria-hidden>💤 </span>Inconscient
+            </button>
+            {message && <p role="status" className="text-etat-alerte">{message}</p>}
+            <p className="italic text-app-muted">
+                Dominante : chances de base seulement, ni guérison ni PM. Secrète : partage le corps sans l’influencer.
+            </p>
+        </section>
+    );
+};
+
 // ---- Le panneau -------------------------------------------------------------------------------
 
 interface Fermee { id: string; titre: string; rendu: CompteRendu }
@@ -398,7 +440,7 @@ const PanneauDuCombatSpirituel: React.FC = () => {
     useCombatSpirituelStore(s => s.armures);
     useCombatSpirituelStore(s => s.moities);
     const vaincus = useCombatSpirituelStore(s => s.vaincus);
-    const clore = useCombatSpirituelStore(s => s.clore);
+    const vulnerables = useCombatSpirituelStore(s => s.vulnerables);
     const [rendus, setRendus] = useState<Record<string, CompteRendu>>({});
     const [fermees, setFermees] = useState<Fermee[]>([]);
     if (!regle) return null;
@@ -410,6 +452,8 @@ const PanneauDuCombatSpirituel: React.FC = () => {
     // Le butin (§ 316) : les esprits du plateau notés vaincus — par une paire ou par une frappe.
     // Lu dans le magasin, pas aux PM : « Clore » le vide, et un sort enseigné ne se reprend pas.
     const butin = regle.sorts ? esprits.filter(c => vaincus[c.id]) : [];
+    // § 319 : les incarnés tombés à 0 PM face à un esprit encore au plateau.
+    const aChoisir = vulnerablesAuPlateau(vulnerables, parId.keys());
 
     const noterLeRendu = (p: PaireSpirituelle, titre: string) => (r: CompteRendu) => {
         if (r.fermee) {
@@ -464,8 +508,16 @@ const PanneauDuCombatSpirituel: React.FC = () => {
                     </section>
                 )}
 
-                {(engagees.length > 0 || fermees.length > 0 || butin.length > 0) && (
-                    <button type="button" onClick={() => { clore(); setRendus({}); setFermees([]); }}
+                {aChoisir.length > 0 && (
+                    <section aria-label="Vulnérable à la possession" data-section-vulnerables className="space-y-2">
+                        <Separateur className="!py-0.5" />
+                        <h4 className="font-display text-ui-11 font-bold uppercase tracking-wider text-accent">Vulnérable à la possession</h4>
+                        {aChoisir.map(v => <CarteDuVulnerable key={v.incarneId} incarne={parId.get(v.incarneId)!} esprit={parId.get(v.espritId)!} />)}
+                    </section>
+                )}
+
+                {(engagees.length > 0 || fermees.length > 0 || butin.length > 0 || aChoisir.length > 0) && (
+                    <button type="button" onClick={() => { cloreLeCombatSpirituel(); setRendus({}); setFermees([]); }}
                         title="Défait toutes les paires ; les PM perdus restent sur les fiches."
                         className="w-full rounded-sm border border-[var(--app-frame-bg)] px-2 py-1 text-ui-11 font-bold text-app-text hover:bg-app-surface-2">
                         Clore le combat spirituel

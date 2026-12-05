@@ -16233,11 +16233,28 @@ David : « corrige les deux défauts du § 1 bis ».
 - **« Round suivant » fait décroître les statuts** : nouvelle action `avancerLeRound` de `useCombatStore` — le numéro + 1 et `processStatusDurations` pour chaque combattant, comme un round complet de `nextTurn` ; le tour actif ne bouge pas. Les trois « Round suivant » qui posaient `round + 1` l'appellent : rangs d'action de RuneQuest (`useRangsDActionStore`), Degenesis (`useRoundDeDegenesisStore`), Voyageur (`useRoundDuVoyageurStore`).
 - **Vérifié** : `avancerLeRound.test.ts` (neuf, 4 essais : l'action et les trois « Round suivant ») ; `RecitDuCombat.test.ts` (2 neufs) et `useCombatStore.sync.test.ts` (1 neuf : un PNJ maudit reste vivant dans la Galerie) ; combat, séance, dés, journal et les deux gardes, 4 701 essais ; `npx tsc -b` 0 ; eslint propre.
 - **Essayé par David le 05/12** (« c'est testé, commit et pousse »). Reste : rien.
+### 319 · RuneQuest — possession et exorcisme — 05/12/2026
+
+David : « On continue les modules RuneQuest ? », puis « Possession, exorcisme », parmi quatre propositions (soins et guérison ; armes, casse et échecs ; la saison).
+
+- **Clos le 05/12 : livré, essayé par David (« T7 est fait, commit et pousse »).** [Spécification](2026-12-05-runequest-possession-et-exorcisme.md) : 11 critères, 7 tâches, dont quatre qui touchent `src/`. Livre relu le 05/12 : p. 358 (exorcisme), 360 (Possession du chaman, hors champ), 368 (0 PM), 370-371 (possession dominante et secrète ; le possédé ne s'en libère pas seul ; le possesseur vaincu est renvoyé).
+- Constat dans le code : à 0 PM, le panneau du combat spirituel écrit « inconscient, ou vulnérable à la possession » et rien d'autre ; le bandeau d'une paire défaite vit dans l'état local du panneau.
+- **Décisions de David du 05/12** : Q1, le meneur choisit au bandeau (dominante, secrète, inconscient) ; Q2, la possession vit sur la fiche du possédé ; Q3, dominante : dire, et bloquer repos et journée, sans recalculer le jet ; Q4, « Exorciser » fait reparaître le possesseur contre l'exorciste choisi, sans butin, secrète comprise.
+- Lectures L1 à L5 validées par David le 05/12 (« ok pour L1 à L5, lance T1 »).
+- **T1 fait le 05/12** : règle pure `src/modules/combat/logic/possessionDeRuneQuest.ts` (lire, écrire, esprit possesseur, bandeau, blocage de la récupération, exorcisme raté) ; clé réservée `_gmos_possession_runequest` ajoutée à `CLES_RESERVEES_DE_LA_FICHE` (`src/types/donneesDeFiche.ts`). Vérifié : `possessionDeRuneQuest.test.ts`, `clesReserveesDeLaFiche.test.ts`, `entitySlice.suivisConserves.test.ts` (15 essais), `npx tsc -b`, eslint.
+- **T2 fait le 05/12** : `useCombatSpirituelStore` garde `vulnerables` et `possesseurs` (persistés, vidés par `clore`) ; `combatSpirituel.ts` note le vulnérable à 0 PM face à un esprit, et offre `posseder`, `laisserInconscient`, `exorciser`, `defaireLaPaire`, `cloreLeCombatSpirituel` ; un possesseur à 0 PM libère l'hôte, sans butin ; sa paire défaite autrement, il rentre avec ses PM. Les boutons « Fermer la paire » et « Clore » du panneau passent par le moteur. Vérifié : `combatSpirituel.possession.test.ts` (14 cas), combat spirituel et composants (57 fichiers, 328 essais), les deux gardes, `npx tsc -b`, eslint.
+- **T3 fait le 05/12** : deux dessins Stitch, un projet neuf chacun, choisis par David (« Les deux, titre neutre » : « Possession dominante — Ombre du tumulus », pas « Possédée par… »). Retenus dans `documentation/Planning/stitch/combat/runequest-possession-panneau.jpg` et `…-bandeau.jpg`.
+- **T4 fait le 05/12** : section « Vulnérable à la possession » du panneau (`CarteDuVulnerable`) ; `PossessionDuCombattant.tsx` monté sous les blessures dans `CombatCard.tsx`, bandeau exporté (`BandeauDePossession`), Exorciser puis « Exorcisme en cours ». Vérifié : `PossessionDuCombattant.test.tsx` (8 cas), `src/modules/combat` (138 fichiers, 1 095 essais), `npx tsc -b`, eslint.
+- **T5 fait le 05/12** : sur « Magie et progression » (`CartesRuneQuest.tsx`), le bandeau (`BandeauDePossession.tsx`, fichier à part) ; la dominante désactive « Repos de 6 h » et « Journée entière », avec la raison. Vérifié : `CartesRuneQuest.possession.test.tsx` (3 cas), `src/modules/session/components` et `src/modules/combat` (231 fichiers, 1 723 essais), `npx tsc -b`, eslint.
+- **T6 fait le 05/12** : corpus `combat-spirituel.md` (possession et exorcisme en règle, p. 358, 368, 370-371 ; décisions 15 à 20) ; manuel 54 (section et quatre captures `jeu-runequest-vulnerable`, `-possession`, `-exorcisme`, `-possession-fiche`) et 53 ; synthèse RQ-A10 ; scène e2e RQ-A10. Correction en passant : le message du 0 PM citait la p. 369, le livre dit p. 368 (`aZeroPointDeMagie`). Vérifié : corpus (188), Forge (985), dés et Combat-OS (2 029 essais), `npm run build`, e2e de capture RuneQuest 1/1.
+- **T7 essayé par David le 05/12** (« T7 est fait, commit et pousse ») : une possession jouée, puis un exorcisme réussi (C11).
+- **Reste** : rien sur ce chantier. Hors champ, dit dans la spécification : chances de base recalculées, aptitude Possession du chaman (p. 360), vision magique, conditions de la possession secrète (*Bestiaire*).
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 255 | **RuneQuest — possession et exorcisme** | § 319 ; clos, essayé par David — 05/12 | — | — |
 | 254 | **Deux défauts du § 1 bis : « maudit » pris pour mort, statuts au « Round suivant »** | § 318 ; 🟢 corrigés et essayés par David le 05/12 | — | — |
 | 253 | **RuneQuest — les blessures qui durent** | § 317 ; 🟢 clos, livré et essayé par David le 05/12 (RQ-A9, pilote inchangé) | — | — |
 | 252 | **RuneQuest — frapper un esprit, et le butin** | § 316 ; clos, essayé par David — 05/12 | — | — |

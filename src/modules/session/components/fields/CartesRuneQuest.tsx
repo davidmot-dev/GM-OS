@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { SheetSection } from '../../../../data/defaultSheetTemplates';
+import { bloqueLaRecuperation, lireLaPossession, raisonDuBlocage } from '../../../combat/logic/possessionDeRuneQuest';
+import BandeauDePossession from '../../../combat/components/BandeauDePossession';
 import { DiceEngine } from '../../../dice/DiceEngine';
 import { degreDuDe } from '../../../dice/degresDeReussite';
 import { echelleDeRuneQuest, niveauDeRuneQuest, LIBELLES_DE_RUNEQUEST, type RegleDeRuneQuest } from '../../../dice/systemes/runequest';
@@ -133,6 +135,10 @@ export const MagieEtProgressionRuneQuest: React.FC<{
 }> = ({ regle, sections, valeurs, appliquer, consigner, de = f => DiceEngine.roll(f) }) => {
     const magie = regle.magie;
     const progression = regle.progression;
+    // § 319 (05/12/2026) : la possession écrite sur la fiche ; la dominante bloque la récupération des PM (p. 370 ; Q3).
+    const possession = lireLaPossession(valeurs);
+    const bloquee = bloqueLaRecuperation(possession);
+    const raison = possession && bloquee ? raisonDuBlocage(possession) : undefined;
     const etat = lireLEtat(valeurs);
     const [dernier, setDernier] = useState<{ ligne: string; avant: Record<string, unknown> } | null>(null);
     const [culte, setCulte] = useState(0);
@@ -192,6 +198,7 @@ export const MagieEtProgressionRuneQuest: React.FC<{
 
     return (
         <div data-magie-progression-runequest className="flex flex-col gap-4 text-xs">
+            {possession && <BandeauDePossession possession={possession} />}
             {magie && (
                 <section className="flex flex-col gap-2" data-ressources-runequest>
                     <span className={ETIQUETTE_RQ}>Ressources</span>
@@ -202,13 +209,16 @@ export const MagieEtProgressionRuneQuest: React.FC<{
                             : null)}
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                        <button type="button" className={BOUTON_RQ} onClick={() => { const r = reposDeSixHeures(magie, valeurs); geste(r.maj, r.ligne, avantDe(r.maj)); }}>
+                        <button type="button" className={BOUTON_RQ} disabled={bloquee} title={raison}
+                            onClick={() => { const r = reposDeSixHeures(magie, valeurs); geste(r.maj, r.ligne, avantDe(r.maj)); }}>
                             Repos de 6 h : +{Math.round(nombre(valeurs[magie.pou]) / 4)} PM <span className="italic text-app-text/60">(¼ du POU {nombre(valeurs[magie.pou])}, p. 54)</span>
                         </button>
-                        <button type="button" className={BOUTON_RQ} onClick={() => { const r = journeeEntiere(magie, valeurs); geste(r.maj, r.ligne, avantDe(r.maj)); }}>
+                        <button type="button" className={BOUTON_RQ} disabled={bloquee} title={raison}
+                            onClick={() => { const r = journeeEntiere(magie, valeurs); geste(r.maj, r.ligne, avantDe(r.maj)); }}>
                             Journée entière : PM au maximum
                         </button>
                     </div>
+                    {raison && <p data-recuperation-bloquee className="italic text-app-text/60">{raison}</p>}
                     <div className="flex flex-col gap-1 rounded-md border border-app-border/40 p-2" data-jour-saint>
                         <div className="flex flex-wrap items-center gap-2">
                             <span className={ETIQUETTE_RQ}>Jour saint</span>

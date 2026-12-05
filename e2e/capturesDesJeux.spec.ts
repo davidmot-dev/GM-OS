@@ -2185,6 +2185,45 @@ async function scenesDeRuneQuest(c: ContexteDeScene): Promise<void> {
     await expect.poll(() => f.evaluate(id => (window as unknown as Fenetre).useSessionOSStore.getState()
         .players.flatMap(p => p.characters).find(ch => ch.id === id)?.sheetData?.sorts_spirituels, c.personnage))
         .toBe('Disruption\nSoins 1\nSoins 2 (appris de Fantôme)');
+
+    // RQ-A10 (05/12, registre § 319) : la possession et l'exorcisme. Au round suivant, l'ombre tire 01
+    // (critique), Vasana 90 : ses 2 PM tombent à 0 (p. 368). Le meneur choisit la possession dominante
+    // (p. 370) : l'ombre quitte le plateau, la carte et la fiche de Vasana portent le bandeau, le repos
+    // ne rend plus de PM. Vishi, chaman, l'exorcise (p. 358) : l'ombre reparaît, engagée contre lui.
+    await ecrireLaFiche(c, { points_de_magie: 2 });
+    const { vasana } = await f.evaluate(id => {
+        const combat = (window as unknown as Fenetre).useCombatStore;
+        combat.setState({ round: combat.getState().round + 1 });
+        combat.getState().addCombatant({ name: 'Vishi', init: 0, isPlayer: false, faction: 'player', statuses: [],
+            sheetData: { pou: 14, cha: 13, points_de_magie: 14, pm_max: 14, combat_spirituel: 90, degats_spirituels: '1D6+6' } } as never);
+        return { vasana: combat.getState().combatants.find(x => x.sourcePlayerId === id)!.id };
+    }, c.personnage);
+    await paire.getByLabel('D100 de Ombre du tumulus', { exact: true }).fill('1');
+    await paire.getByLabel(`D100 de ${c.nom}`, { exact: true }).fill('90');
+    await paire.getByRole('button', { name: 'Résoudre au RA 12', exact: true }).click();
+    const vulnerable = spirituel.locator(`section[data-vulnerable="${vasana}"]`);
+    await expect(vulnerable).toBeVisible();
+    await expect(vulnerable).toContainText('0 PM face à Ombre du tumulus (p. 368, 370)');
+    await f.waitForTimeout(3_500);
+    await photographierLePanneau(spirituel, 'jeu-runequest-vulnerable');
+    await vulnerable.getByRole('button', { name: 'Possession dominante', exact: true }).click();
+    await expect(vulnerable).toHaveCount(0);
+    const possessionDeVasana = f.locator(`[data-combattant="${vasana}"] [data-possession]`);
+    await expect(possessionDeVasana.locator('[data-bandeau-de-possession="dominante"]')).toContainText('Possession dominante — Ombre du tumulus');
+    await expect(f.locator('section[aria-label^="Paire Ombre du tumulus"]')).toHaveCount(0);
+    await photographier(possessionDeVasana, 'jeu-runequest-possession');
+    await possessionDeVasana.getByLabel(/Qui affronte le possesseur/).selectOption({ label: 'Vishi' });
+    await possessionDeVasana.getByRole('button', { name: 'Exorciser', exact: true }).click();
+    await expect(possessionDeVasana.locator('[data-exorcisme-en-cours]')).toHaveText('Exorcisme en cours : Vishi affronte Ombre du tumulus au combat spirituel.');
+    await expect(spirituel.locator('section[aria-label="Paire Ombre du tumulus ⟷ Vishi"]')).toBeVisible();
+    await photographier(possessionDeVasana, 'jeu-runequest-exorcisme');
+
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
+    const magie = f.locator('[data-carte-du-jeu="magie-progression-runequest"]');
+    await expect(magie.locator('[data-bandeau-de-possession="dominante"]')).toBeVisible({ timeout: 15_000 });
+    await expect(magie.getByRole('button', { name: /Repos de 6 h/ })).toBeDisabled();
+    await expect(magie.locator('[data-recuperation-bloquee]')).toContainText('l\'hôte ne récupère pas de PM (p. 370)');
+    await photographier(magie, 'jeu-runequest-possession-fiche');
 }
 
 /**

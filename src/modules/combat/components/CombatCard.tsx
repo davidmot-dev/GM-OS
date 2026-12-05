@@ -24,6 +24,7 @@ import HorsJeuDuCombattant from './HorsJeuDuCombattant';
 import ProtectionDuCombattant from './ProtectionDuCombattant';
 import CoupsLocalisesDuCombattant from './CoupsLocalisesDuCombattant';
 import BlessuresDuCombattant from './BlessuresDuCombattant';
+import PossessionDuCombattant from './PossessionDuCombattant';
 import SanteAlien from '../../session/components/fields/SanteAlien';
 import ActionsAlien from './ActionsAlien';
 import { lireLeCombatAlien } from '../../dice/systemes/combatAlien';
@@ -653,6 +654,8 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
             {!combatant.desincarne && <CoupsLocalisesDuCombattant combatant={combatant} valeurs={ficheLue.valeurs} />}
             {/* RuneQuest (05/12/2026, § 317) : hémorragies, états et mort annoncée, sous les coups localisés. */}
             {!combatant.desincarne && <BlessuresDuCombattant combatant={combatant} valeurs={ficheLue.valeurs} />}
+            {/* RuneQuest (05/12/2026, § 319) : la possession, sous les blessures ; Exorciser. */}
+            {!combatant.desincarne && <PossessionDuCombattant combatant={combatant} valeurs={ficheLue.valeurs} />}
             {activeDriver?.combat.alien?.actions&&<div className="mx-3 my-2"><ActionsAlien id={combatant.id}/></div>}
             {activeDriver?.combat.alien && <div className="mx-3 my-2"><SanteAlien regle={activeDriver.combat.alien}
                 valeurs={{ ...ficheLue.valeurs, [activeDriver.combat.alien.sante]: ficheLue.valeurs[activeDriver.combat.alien.sante] ?? combatant.hp ?? 0,

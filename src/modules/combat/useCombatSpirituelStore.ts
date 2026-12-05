@@ -38,6 +38,20 @@ export interface EspritVaincu {
     appris?: string;
 }
 
+/**
+ * Un être incarné tombé à 0 PM face à un esprit (§ 319, L1) : « vulnérable à la possession (si tel
+ * est le but de l'esprit) ou inconscient » (p. 368). Le meneur choisit (Q1) ; rien n'est posé avant.
+ */
+export interface Vulnerable {
+    espritId: string;
+    round: number;
+}
+
+/** Un esprit sorti d'un corps pour être exorcisé (§ 319, C6) : l'hôte qu'il possède. */
+export interface Possesseur {
+    hoteId: string;
+}
+
 interface CombatSpirituelState {
     paires: Record<string, PaireSpirituelle>;
     statuts: Record<string, StatutChamanique>;
@@ -54,6 +68,10 @@ interface CombatSpirituelState {
     moities: Record<string, number>;
     /** Les esprits vaincus, par id de combattant (§ 316). */
     vaincus: Record<string, EspritVaincu>;
+    /** Les incarnés vulnérables à la possession, par id de combattant (§ 319). */
+    vulnerables: Record<string, Vulnerable>;
+    /** Les possesseurs en cours d'exorcisme, par id de combattant de l'esprit (§ 319). */
+    possesseurs: Record<string, Possesseur>;
     engager: (attaquantId: string, cibleId: string, round: number) => Engagement;
     marquerResolue: (id: string, round: number) => void;
     annoncerLeDesengagement: (id: string, camp: Camp | undefined) => void;
@@ -65,6 +83,11 @@ interface CombatSpirituelState {
     /** L'esprit tombe à 0 PM : son vainqueur, s'il est connu. Un sort déjà enseigné le reste. */
     noterLeVaincu: (espritId: string, parId?: string) => void;
     noterLeSortAppris: (espritId: string, sort: string, parId: string) => void;
+    /** Une fois par incarné : le premier esprit qui l'a fait tomber reste le candidat (C1). */
+    noterLeVulnerable: (incarneId: string, espritId: string, round: number) => void;
+    oublierLeVulnerable: (incarneId: string) => void;
+    noterLePossesseur: (espritId: string, hoteId: string) => void;
+    oublierLePossesseur: (espritId: string) => void;
     clore: () => void;
 }
 
@@ -78,6 +101,14 @@ export const peutSeResoudre = (p: PaireSpirituelle, round: number) => p.resolueA
 /** La compétence est-elle réduite de moitié ce round-ci ? Les deux rounds qui suivent l'échec 76-79. */
 export const competenceEnMoitie = (depuis: number | undefined, round: number) =>
     depuis !== undefined && round > depuis && round <= depuis + 2;
+
+/** Les vulnérables dont l'incarné et l'esprit sont encore au plateau (§ 319) : un retiré les efface, à la lecture. */
+export const vulnerablesAuPlateau = (vulnerables: Record<string, Vulnerable>, presents: Iterable<string>) => {
+    const ici = new Set(presents);
+    return Object.entries(vulnerables)
+        .filter(([incarneId, v]) => ici.has(incarneId) && ici.has(v.espritId))
+        .map(([incarneId, v]) => ({ incarneId, ...v }));
+};
 
 /** Les paires dont les deux combattants sont encore au plateau : un retiré ferme les siennes, à la lecture. */
 export const pairesAuPlateau = (paires: Record<string, PaireSpirituelle>, presents: Iterable<string>) => {
@@ -94,6 +125,8 @@ export const useCombatSpirituelStore = create<CombatSpirituelState>()(
             retraites: {},
             moities: {},
             vaincus: {},
+            vulnerables: {},
+            possesseurs: {},
             engager: (attaquantId, cibleId, round) => {
                 if (attaquantId === cibleId) return { ok: false, raison: 'Un combattant ne s’engage pas contre lui-même.' };
                 const s = get();
@@ -124,12 +157,27 @@ export const useCombatSpirituelStore = create<CombatSpirituelState>()(
             marquerLaMoitie: (cid, round) => set(s => ({ moities: { ...s.moities, [cid]: round } })),
             noterLeVaincu: (eid, parId) => set(s => ({ vaincus: { ...s.vaincus, [eid]: { ...s.vaincus[eid], ...(parId ? { par: parId } : {}) } } })),
             noterLeSortAppris: (eid, sort, parId) => set(s => ({ vaincus: { ...s.vaincus, [eid]: { par: parId, appris: sort } } })),
-            clore: () => set({ paires: {}, statuts: {}, armures: {}, retraites: {}, moities: {}, vaincus: {} }),
+            noterLeVulnerable: (iid, eid, round) => set(s => (s.vulnerables[iid] ? s : { vulnerables: { ...s.vulnerables, [iid]: { espritId: eid, round } } })),
+            oublierLeVulnerable: iid => set(s => {
+                if (!s.vulnerables[iid]) return s;
+                const { [iid]: _oublie, ...vulnerables } = s.vulnerables;
+                return { vulnerables };
+            }),
+            noterLePossesseur: (eid, hoteId) => set(s => ({ possesseurs: { ...s.possesseurs, [eid]: { hoteId } } })),
+            oublierLePossesseur: eid => set(s => {
+                if (!s.possesseurs[eid]) return s;
+                const { [eid]: _oublie, ...possesseurs } = s.possesseurs;
+                return { possesseurs };
+            }),
+            clore: () => set({ paires: {}, statuts: {}, armures: {}, retraites: {}, moities: {}, vaincus: {}, vulnerables: {}, possesseurs: {} }),
         }),
         {
             name: 'gmos-combat-spirituel',
             storage: stockageLocalDuMJ(),
-            partialize: s => ({ paires: s.paires, statuts: s.statuts, armures: s.armures, retraites: s.retraites, moities: s.moities, vaincus: s.vaincus }),
+            partialize: s => ({
+                paires: s.paires, statuts: s.statuts, armures: s.armures, retraites: s.retraites, moities: s.moities, vaincus: s.vaincus,
+                vulnerables: s.vulnerables, possesseurs: s.possesseurs,
+            }),
         },
     ),
 );

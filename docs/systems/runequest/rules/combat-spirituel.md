@@ -4,7 +4,7 @@ systeme: runequest
 couverture: complète
 hors_canevas: true
 sources: "[Runequest][7Ed.][FR] - DCRQK02 - Livre de Base.pdf ; errata du livre de base"
-sections: "« Caractéristiques des esprits » ; « Combat spirituel » ; « Engager un combat spirituel » ; « Combattants » ; « Compétence Combat spirituel » ; « Résolution du combat spirituel » ; « Rang d'action » ; « Dégâts de combat spirituel » ; « Points de magie réduits à 0 » ; « Points de dégâts physiques » ; « Armure spirituelle » ; « Attaquer avec des armes et des sorts » ; « Se désengager d'un combat spirituel » ; « Échecs critiques en combat spirituel » ; « Possession »"
+sections: "« Caractéristiques des esprits » ; « Combat spirituel » ; « Engager un combat spirituel » ; « Combattants » ; « Compétence Combat spirituel » ; « Résolution du combat spirituel » ; « Rang d'action » ; « Dégâts de combat spirituel » ; « Points de magie réduits à 0 » ; « Points de dégâts physiques » ; « Armure spirituelle » ; « Attaquer avec des armes et des sorts » ; « Se désengager d'un combat spirituel » ; « Échecs critiques en combat spirituel » ; « Possession » ; « Exorcisme »"
 genere_par: claude-code
 gabarit: v3
 relu: true
@@ -29,6 +29,8 @@ Une créature prise pour cible par plusieurs esprits fait **un test distinct con
 **Les dégâts** se lisent dans la table POU + CHA de l'attaquant (« Dégâts de combat spirituel », p. 368) et réduisent les **points de magie actuels** de la cible, moins son armure spirituelle. Une **réussite spéciale double** les points obtenus. Une **réussite critique** fait lancer les dés de dégâts deux fois, et ils **traversent** l'armure spirituelle. Sur une spéciale ou une critique, une cible corporelle subit en plus des **dégâts réels** dans une localisation au hasard : **1 point de vie par D6 lancé** pour les dégâts (1D6+3 donne 1 PV, 2D6 en donnent 2) (« Points de dégâts physiques », p. 369).
 
 **À 0 point de magie** (p. 368) : un esprit peut être contrôlé par un chaman, sinon il bat en retraite vers le monde des Esprits ; son vainqueur peut l'obliger à lui enseigner un de ses sorts de magie spirituelle (au choix du joueur ; d'un sort variable, il prend tous les points). Un être corporel devient vulnérable à la possession, si tel est le but de l'esprit, ou tombe inconscient jusqu'à ce qu'il récupère 1 point de magie.
+
+**La possession** (p. 370-371) : quand un esprit réduit les points de magie d'une entité corporelle à 0, il peut la posséder. **Dominante** : l'identité (INT et POU) de l'hôte est enfermée dans son corps, incapable de communiquer ou d'agir ; le possédé **ne guérit pas naturellement et ne récupère pas de points de magie** ; le possesseur contrôle le corps et ne dispose normalement que des **chances de base** de chaque compétence (possession démoniaque, démence, l'Homme mauvais de l'initiation chamanique). **Secrète** : l'esprit partage le corps sans influencer les actions ni la conscience de l'hôte (esprits de maladie, émissaires, esprits de Passion, hantises). Le possédé ne peut pas expulser le possesseur, même ses points de magie revenus au maximum : il ne peut qu'être **exorcisé** par un autre esprit ou un chaman. **Exorcisme** (p. 358) : grâce à la Seconde vue, le chaman voit l'esprit qui a pris possession d'un corps ; avec un esprit adéquat (un esprit de soins lié contre un esprit de maladie) ou par la désincarnation, il engage un combat spirituel ; s'il le remporte, il chasse l'esprit et libère la victime. Un possesseur vaincu en combat spirituel est **aussitôt renvoyé** dans le monde des Esprits ; le chaman ne peut pas l'enfermer dans son esprit totem (p. 371).
 
 **Se désengager** (p. 370) : l'entité l'annonce dans sa déclaration d'intention, puis réussit soit un test de **Danse spirituelle**, à tout moment du tour (aucune opposition ce round), soit l'**opposition de Combat spirituel** du round. Le combat est alors terminé et les esprits retournent dans le monde des Esprits. Pour reprendre le combat, un esprit doit d'abord redevenir visible pendant un round de mêlée.
 
@@ -70,6 +72,8 @@ Frapper un esprit (registre § 316) : sous le jet d'arme ou de sort de RuneQuest
 
 Le butin (p. 368) : un esprit paraît avec ses sorts de magie spirituelle. Vaincu, il passe dans la section « Butin » du panneau : on y choisit un sort et l'élève, et « Apprendre le sort » ajoute une ligne à la Magie spirituelle de la fiche de l'élève.
 
+La possession et l'exorcisme (registre § 319) : un être incarné tombé à 0 PM face à un esprit passe dans la section « Vulnérable à la possession » du panneau. Le meneur y choisit **Possession dominante**, **Possession secrète** ou **Inconscient** (statut 💤). Possédé, l'hôte porte la possession sur sa fiche, et l'esprit quitte le plateau en gardant ses points de magie. Un bandeau le dit sur la carte de combat et sur la carte « Magie et progression » de la fiche ; pour la dominante, le repos de 6 h et la journée entière n'y rendent plus de PM. **Exorciser**, sur la carte de l'hôte, fait reparaître l'esprit, engagé au combat spirituel contre l'exorciste choisi. À 0 PM, l'esprit libère l'hôte ; sinon, il y rentre avec les PM qu'il lui reste.
+
 ## Cas limites
 
 Le livre ne tranche pas ces points ; la table de David les joue ainsi (décisions du 04/12/2026, registre § 315) :
@@ -92,8 +96,17 @@ Décisions du 04 et du 05/12/2026 (registre § 316) :
 13. Un esprit mis à 0 point de magie par une arme ou un sort **bat en retraite** comme en combat spirituel : toutes ses paires se ferment.
 14. Le **vainqueur** est celui qui a fait tomber l'esprit ; la meneuse peut choisir un autre élève parmi les êtres incarnés. **Un seul sort par esprit vaincu.** La limite de magie spirituelle (CHA) est rappelée, pas comptée : la fiche range ses sorts en texte libre.
 
+Décisions du 05/12/2026 (registre § 319) :
+
+15. La possession se propose quand l'adversaire qui fait tomber l'incarné à 0 PM est **un esprit** de la paire, échec critique 61-75 compris ; rien n'est posé sans le choix de la meneuse : possession dominante, possession secrète ou inconscience.
+16. L'inconscience dure **jusqu'à 1 PM récupéré** : la meneuse retire le statut elle-même.
+17. Le possesseur est **dans** le corps : il quitte le plateau, et ses PM, sa compétence et ses sorts restent tels qu'ils étaient pour l'exorcisme.
+18. Possession dominante : la meneuse dit les chances de base, les jets de la fiche ne sont pas recalculés ; la récupération des PM est bloquée.
+19. L'**exorciste** peut être tout combattant autre que l'hôte (chaman incarné ou désincarné, esprit lié) ; la Seconde vue est rappelée, pas vérifiée. La possession secrète s'exorcise de même.
+20. L'esprit vaincu à l'exorcisme est renvoyé **sans sort à apprendre** ; un exorcisme manqué le fait rentrer avec les PM qu'il lui reste, sans les récupérer.
+
 ## Non couvert
 
-La possession (p. 370-371) n'est que nommée ici : dominante (l'identité de l'hôte est supprimée, il ne guérit ni ne récupère de PM, le possesseur n'a que les chances de base) ou secrète (esprits de maladie, émissaires, esprits de Passion, hantises) ; le possédé ne peut expulser le possesseur, il faut l'exorciser (p. 358) ; un possesseur vaincu en combat spirituel retourne aussitôt dans le monde des Esprits. Les esprits liés (p. 366, Enchantement de lien p. 249) et le voyage dans le monde des Esprits (p. 371) ont leur propre règle.
+Pour la possession, ne sont pas couverts : la vision magique de l'aura (p. 370), les conditions de la possession secrète propres à chaque esprit (*Bestiaire de Glorantha*), et l'aptitude Possession du chaman (p. 360). Les esprits liés (p. 366, Enchantement de lien p. 249) et le voyage dans le monde des Esprits (p. 371) ont leur propre règle.
 
-*Écrit et relu le 2026-12-04 contre le livre (PDF = imprimée + 1) et son errata, qui ne touche pas ces pages mais corrige les tests en opposition (p. 142 et 144) ; tables lues en image (p. 365-371) : registre § 315, T7. Frapper un esprit et le butin relus le 2026-12-05 contre les p. 368-370 ; conforme (registre § 316).*
+*Écrit et relu le 2026-12-04 contre le livre (PDF = imprimée + 1) et son errata, qui ne touche pas ces pages mais corrige les tests en opposition (p. 142 et 144) ; tables lues en image (p. 365-371) : registre § 315, T7. Frapper un esprit et le butin relus le 2026-12-05 contre les p. 368-370 ; conforme (registre § 316). Possession et exorcisme relus le 2026-12-05 contre les p. 358, 368, 370-371 ; ajoutés (registre § 319).*
