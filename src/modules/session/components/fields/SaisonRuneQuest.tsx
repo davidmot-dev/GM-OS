@@ -164,6 +164,7 @@ export const SaisonRuneQuest: React.FC<{
 
     // ——— La fin de saison ———
     const lancer = () => {
+        if (lignes.length > 0) return; // un seul lancer par saison (C11)
         const nouvelles: Ligne[] = coches.map(c => {
             const t = testDExperience(c.champ, c.score, c.mod, de(100), choixDe(c.champ) === 'fixe' ? '3' : '1d6', de(6));
             return {
@@ -374,7 +375,11 @@ export const SaisonRuneQuest: React.FC<{
             <section className="flex flex-col gap-2 border-t border-app-border/30 pt-2" data-fin-de-saison>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className={ETIQUETTE_RQ}>Fin de saison</span>
-                    <button type="button" className={BOUTON_PRINCIPAL_RQ} disabled={!aLancer && !(etat.activite && etapeDeLActivite(etat.activite) === 'avancer')} onClick={lancer}>
+                    {/* Un seul lancer par saison (C11, David le 06/12) : grisé tant que ses lignes sont là, jusqu'à « Saison suivante ». */}
+                    <button type="button" className={BOUTON_PRINCIPAL_RQ}
+                        disabled={lignes.length > 0 || (!aLancer && !(etat.activite && etapeDeLActivite(etat.activite) === 'avancer'))}
+                        title={lignes.length > 0 ? 'Déjà lancée pour cette saison : « Saison suivante » la rouvre.' : undefined}
+                        onClick={lancer}>
                         Lancer la fin de saison ({aLancer})
                     </button>
                 </div>

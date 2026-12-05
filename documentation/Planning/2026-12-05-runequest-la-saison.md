@@ -376,6 +376,12 @@ ordinaires de la fiche. Rien de neuf hors de la fiche au lot 1.
 - 05/12 — David, D8 validé (« Oui vas y ») · Une ligne par personnage joueur de la campagne ; les PNJ n'en ont pas.
 - 05/12 — David, D9 validé (« Oui vas y ») · Le point gratuit de magie spirituelle des maîtres : annoncé au bilan, la
   meneuse l'écrit sur la fiche.
+- 06/12 — David, sur le lot 1, question 1 : « non » · Hors d'une séance qui enregistre, les lignes
+  de la carte « La saison » ne vont pas au journal ; le comportement actuel (`consignerLeJet`) reste.
+- 06/12 — David, sur le lot 1, question 2 : « oui » · Un second clic sur « Lancer la fin de saison »
+  est bloqué : le bouton reste grisé tant que les lignes de la fin de saison sont affichées, jusqu'à
+  « Saison suivante » (C11). **Fait le 06/12** : `SaisonRuneQuest.tsx`, un cas neuf dans
+  `SaisonRuneQuest.test.tsx` (17/17) ; à essayer par David.
 
 ## Le comment — lot 1
 
@@ -744,4 +750,5 @@ RuneQuest et la carte « La saison ».
   - `git status` : aucun fichier du plan n'est modifié par un autre agent (05/12) ;
   - **constat hors lot 2, sur le lot 1** : la carte « La saison » consigne ses lignes par
     `consignerLeJet` ; hors d'une séance qui enregistre, elles ne laissent aucune trace au journal
-    (le gain, lui, est bien écrit sur la fiche). Question posée à David le 05/12.
+    (le gain, lui, est bien écrit sur la fiche). Question posée à David le 05/12 ; réponse le 06/12 :
+    « non », rien ne change (voir **Décisions**).

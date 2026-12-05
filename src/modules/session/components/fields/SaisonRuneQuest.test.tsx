@@ -221,6 +221,23 @@ describe('la fin de saison (C6 à C11)', () => {
         expect(etat().activite).toBeUndefined();
     });
 
+    // « Saison suivante » le rouvre : voir l'essai de la caractéristique (C10), qui relance après elle.
+    it('un seul lancer par saison : grisé après le lancer, même après « Confirmer » (C11, David le 06/12)', () => {
+        const de = vi.fn(des({ 100: [71, 20], 6: [4, 1] }));
+        monter(avecEtat({ coches: ['esquive', 'marchandage'] }), { de });
+        fireEvent.click(screen.getByRole('button', { name: 'Lancer la fin de saison (2)' }));
+        const lancer = () => screen.getByRole('button', { name: /^Lancer la fin de saison/ }) as HTMLButtonElement;
+        expect(lancer().disabled).toBe(true);
+        expect(lancer().title).toContain('Saison suivante');
+        fireEvent.click(lancer());
+        expect(de).toHaveBeenCalledTimes(4);
+        expect(ligne('esquive').textContent).toContain('71 + 5 = 76');
+        fireEvent.click(within(ligne('esquive')).getByRole('button', { name: 'Confirmer' }));
+        expect(lancer().disabled).toBe(true);
+        fireEvent.click(screen.getByRole('button', { name: 'Saison suivante' }));
+        expect(document.querySelector('[data-ligne-saison]')).toBeNull();
+    });
+
     it('« Ignorer » n’écrit rien ; « Annuler » rend la fiche d’avant (C11)', () => {
         monter(avecEtat({ coches: ['esquive', 'marchandage'] }), { de: des({ 100: [71, 80], 6: [4, 2] }) });
         fireEvent.click(screen.getByRole('button', { name: 'Lancer la fin de saison (2)' }));
