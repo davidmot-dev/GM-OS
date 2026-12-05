@@ -75,8 +75,11 @@ describe('statut chamanique, armure spirituelle, clore', () => {
         engager('esprit-1', 'vasana');
         store().definirStatut('vishi', 'chaman');
         store().marquerLaMoitie('esprit-1', 1);
+        store().noterLeVaincu('esprit-1', 'vasana');
+        store().noterLeSortAppris('esprit-1', 'Soins 2', 'vasana');
+        expect(store().vaincus['esprit-1']).toEqual({ par: 'vasana', appris: 'Soins 2' });
         store().clore();
-        expect(store()).toMatchObject({ paires: {}, statuts: {}, armures: {}, retraites: {}, moities: {} });
+        expect(store()).toMatchObject({ paires: {}, statuts: {}, armures: {}, retraites: {}, moities: {}, vaincus: {} });
     });
 
     it('un échec critique 76-79 au round 3 : compétence de moitié aux rounds 4 et 5, pas après (p. 370)', () => {

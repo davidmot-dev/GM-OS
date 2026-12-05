@@ -1,6 +1,6 @@
 import type { GameDriver } from '../../../types/drivers';
 import type { Combatant } from '../types';
-import { formuleDuCombatSpirituel } from '../../dice/systemes/combatSpirituelDeRuneQuest';
+import { formuleDuCombatSpirituel, lireLesSorts } from '../../dice/systemes/combatSpirituelDeRuneQuest';
 
 /**
  * **Faire paraître un esprit** — RuneQuest, 04/12/2026, registre § 315, T4 (décision de David,
@@ -15,7 +15,14 @@ import { formuleDuCombatSpirituel } from '../../dice/systemes/combatSpirituelDeR
  */
 export type RegleDuCombatSpirituel = NonNullable<GameDriver['combat']['combatSpirituel']>;
 
-export interface SaisieDEsprit { nom: string; pou: number; cha: number; competence: number }
+export interface SaisieDEsprit {
+    nom: string; pou: number; cha: number; competence: number;
+    /**
+     * Les sorts de magie spirituelle qu'il connaît (§ 316, pilote 2.5.0) : son vainqueur pourra en
+     * apprendre un (p. 368). Écrits au champ `regle.sorts`, sans doublon ; ignorés sans ce champ.
+     */
+    sorts?: string;
+}
 
 /**
  * La compétence que proposent les **éditions précédentes** : POU × 5 (encadré p. 366). Le livre
@@ -35,6 +42,7 @@ export function fabriquerUnEsprit(regle: RegleDuCombatSpirituel, saisie: SaisieD
     if (!(cha >= 1)) return { ok: false, raison: 'Le CHA de l’esprit doit valoir au moins 1.' };
     if (!(competence >= 0)) return { ok: false, raison: 'Saisir sa compétence de Combat spirituel.' };
     const formule = formuleDuCombatSpirituel({ pou, cha });
+    const sorts = lireLesSorts(saisie.sorts ?? '');
     const sheetData: Record<string, unknown> = {
         [regle.pou]: pou,
         [regle.cha]: cha,
@@ -42,6 +50,7 @@ export function fabriquerUnEsprit(regle: RegleDuCombatSpirituel, saisie: SaisieD
         [regle.competence]: competence,
         ...(regle.pmMax ? { [regle.pmMax]: pou } : {}),
         ...(regle.degats && formule ? { [regle.degats]: formule.texte } : {}),
+        ...(regle.sorts && sorts.length ? { [regle.sorts]: sorts.join(', ') } : {}),
     };
     return {
         ok: true,

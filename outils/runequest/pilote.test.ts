@@ -7,18 +7,19 @@ import { calculerLesDerives } from '../../src/modules/dice/systemes/derivesDeRun
 
 /**
  * **Le pilote RuneQuest remis à David** (2.1.0 le 30/10/2026, 2.2.0 le 03/11 : RQ-A3 et RQ-A4, 2.3.0 le même jour : RQ-A5 et RQ-A6,
- * 2.4.0 le 04/12 : le combat spirituel,
+ * 2.4.0 le 04/12 : le combat spirituel, 2.5.0 le 05/12 : frapper un esprit et son butin,
  * `finir_runequest.py`). Sauté
  * tant que le fichier n'est pas là : `Export Dirvers/` ne se commite pas.
  */
 // Depuis le 11/11/2026 : l'export de référence d'`Export Dirvers/`, versionné dans git (les corrigés
 // visés jusque-là avaient été supprimés le 31/10 et l'essai sautait en silence). Absent : il échoue.
 // Depuis le 04/12/2026 (§ 315) : aussi le pilote 2.4.0 livré dans `corriges/`, construit depuis cet
-// export par `finir_runequest.py` ; il ajoute le combat spirituel. Lancer :
+// export par `finir_runequest.py` ; il ajoute le combat spirituel (2.4.0), puis les sorts et la limite
+// de magie spirituelle (2.5.0, § 316). Lancer :
 // `npx vitest run --maxWorkers=4 --config outils/runequest/vitest.config.mts`.
 const fichiers = [
     { fichier: 'Export Dirvers/Runequest_driver_gmos_1794393408870.gmos-driver', version: '2.3.0' },
-    { fichier: 'Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver', version: '2.4.0' },
+    { fichier: 'Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver', version: '2.5.0' },
 ];
 for (const { fichier } of fichiers) if (!fs.existsSync(fichier)) throw new Error(`Pilote absent : ${fichier} — réexporter depuis GM-OS ou relancer finir_runequest.py.`);
 describe.each(fichiers)('pilote RuneQuest $version ($fichier)', ({ fichier, version }) => {
@@ -106,10 +107,11 @@ describe.each(fichiers)('pilote RuneQuest $version ($fichier)', ({ fichier, vers
         expect(preparerLeJet(x.gameDriver.jet, fiche, { champs: { aptitude: 'esquive' } }, sections).seuil).toBe(35);
     });
 
-    it.runIf(version === '2.4.0')('déclare le combat spirituel sur les champs de la fiche (§ 315, p. 365-371)', () => {
+    it.runIf(version === '2.5.0')('déclare le combat spirituel et la Magie spirituelle sur les champs de la fiche (§ 315, § 316, p. 365-371)', () => {
         expect(x.gameDriver.combat.combatSpirituel).toEqual({
             mecanique: 'runequest', competence: 'combat_spirituel', pou: 'pou', cha: 'cha',
             pm: 'points_de_magie', pmMax: 'pm_max', degats: 'degats_spirituels', danse: 'danse_spirituelle',
+            sorts: 'sorts_spirituels', limite: 'limite_magie_spirituelle',
         });
         expect(defauts.combat_spirituel).toBe(20);
         // Ce que David a ajouté dans l'application le 21/11 passe tel quel.

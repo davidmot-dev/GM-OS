@@ -2069,6 +2069,67 @@ async function scenesDeRuneQuest(c: ContexteDeScene): Promise<void> {
     await expect(paire.locator('[data-zero-pm]')).toHaveCount(0);
     await f.waitForTimeout(1_000);
     await photographierLePanneau(spirituel, 'jeu-runequest-combat-spirituel');
+
+    // RQ-A8 (05/12, registre § 316, pilote 2.5.0) : frapper un esprit, et son butin. Un Fantôme
+    // (POU 7, Combat spirituel 40 %, Soins 2 et Démoralisation) paraît sans engager ; Vasana le frappe
+    // de son épée large enchantée à 40, le fantôme tire 64 : 1D8+1 sans bonus = 7, ses 7 PM tombent
+    // à 0 (p. 369-370). Au panneau, le butin : Vasana, qui connaît Soins 1, apprend Soins 2 (p. 368).
+    if (!c.pilote.gameDriver.combat?.combatSpirituel?.sorts) return;
+    await ecrireLaFiche(c, { sorts_spirituels: 'Disruption\nSoins 1', limite_magie_spirituelle: 13 });
+    await spirituel.getByRole('button', { name: 'Faire paraître un esprit', exact: true }).click();
+    await spirituel.getByLabel('Nom de l’esprit', { exact: true }).fill('Fantôme');
+    await spirituel.getByLabel('POU de l’esprit', { exact: true }).fill('7');
+    await spirituel.getByLabel('CHA de l’esprit', { exact: true }).fill('8');
+    await spirituel.getByLabel('Combat spirituel de l’esprit', { exact: true }).fill('40');
+    await spirituel.getByLabel('Sorts de l’esprit', { exact: true }).fill('Soins 2, Démoralisation');
+    await spirituel.getByRole('button', { name: 'Paraître', exact: true }).click();
+    await expect.poll(() => f.evaluate(() => (window as unknown as Fenetre).useCombatStore.getState()
+        .combatants.find(x => x.name === 'Fantôme')?.sheetData?.sorts_spirituels)).toBe('Soins 2, Démoralisation');
+
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
+    await expect(panneau).toBeVisible({ timeout: 15_000 });
+    await panneau.locator('select').nth(0).selectOption('arme1');
+    try {
+        await f.evaluate(() => {
+            const w = window as unknown as { __hasardDOrigine?: () => number };
+            w.__hasardDOrigine = Math.random;
+            // d100 : 4 puis 0 (40) ; dégâts : d8 6.
+            const file = [0.401, 0.001, 0.626];
+            Math.random = () => file.shift() ?? 0.5;
+        });
+        await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+        const frappe = panneau.locator('[data-frapper-l-esprit]');
+        await expect(frappe).toBeVisible();
+        await frappe.getByLabel('Esprit frappé', { exact: true }).selectOption({ label: 'Fantôme — CS 40 % · PM 7/7' });
+        await frappe.getByLabel('Qui frappe l’esprit', { exact: true }).selectOption({ label: c.nom });
+        await frappe.getByLabel('D100 de l’esprit', { exact: true }).fill('64');
+        await expect(frappe.locator('[data-issue-esprit]')).toContainText('L’attaque passe.');
+        await expect(frappe.locator('[data-formule-esprit]')).toHaveText('1D8+1');
+        await frappe.getByRole('button', { name: 'Lancer les dégâts', exact: true }).click();
+        await expect(frappe.getByLabel('PM retirés à l’esprit', { exact: true })).toHaveValue('7');
+        await frappe.getByRole('button', { name: 'Frapper l’esprit', exact: true }).click();
+        await expect(frappe.locator('[data-zero-pm-esprit]')).toContainText(`Vaincu par ${c.nom}`);
+        await f.waitForTimeout(3_500);
+        await photographierLePanneau(panneau.locator('[data-suites-runequest]'), 'jeu-runequest-frapper-un-esprit');
+    } finally {
+        await f.evaluate(() => {
+            const w = window as unknown as { __hasardDOrigine?: () => number };
+            if (w.__hasardDOrigine) Math.random = w.__hasardDOrigine;
+        });
+    }
+
+    await ouvrirLeModule(gmos, 'Combat-OS');
+    const butin = f.locator('section[aria-label="Butin de Fantôme"]');
+    await expect(butin).toBeVisible({ timeout: 15_000 });
+    await expect(butin.locator('[data-vainqueur]')).toHaveText(`Vaincu par ${c.nom}`);
+    await expect(butin.locator('[data-rappel-limite]')).toContainText('Disruption, Soins 1 · limite (CHA) 13');
+    await expect(butin.locator('[data-deja-connu]')).toBeVisible();
+    await photographierLePanneau(spirituel, 'jeu-runequest-butin');
+    await butin.getByRole('button', { name: 'Apprendre le sort', exact: true }).click();
+    await expect(butin).toHaveAttribute('data-butin-pille');
+    await expect.poll(() => f.evaluate(id => (window as unknown as Fenetre).useSessionOSStore.getState()
+        .players.flatMap(p => p.characters).find(ch => ch.id === id)?.sheetData?.sorts_spirituels, c.personnage))
+        .toBe('Disruption\nSoins 1\nSoins 2 (appris de Fantôme)');
 }
 
 /**

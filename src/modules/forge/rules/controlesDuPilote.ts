@@ -2162,7 +2162,9 @@ export function controlerLePilote(
             erreur('combat.combatSpirituel.mecanique', `« ${String(spirituel.mecanique)} » n'est pas une règle de combat spirituel connue. La seule admise est : runequest.`);
         }
         const lus = [['competence', 'la compétence de Combat spirituel'], ['pou', 'le POU'], ['cha', 'le CHA'], ['pm', 'les points de magie'],
-            ['pmMax', 'le maximum de points de magie'], ['degats', 'les dégâts de combat spirituel'], ['danse', 'la Danse spirituelle']] as const;
+            ['pmMax', 'le maximum de points de magie'], ['degats', 'les dégâts de combat spirituel'], ['danse', 'la Danse spirituelle'],
+            // Pilote 2.5.0 (§ 316) : la Magie spirituelle où s'ajoute le sort appris, et sa limite (CHA).
+            ['sorts', 'les sorts de magie spirituelle'], ['limite', 'la limite de magie spirituelle']] as const;
         for (const [cle, quoi] of lus) {
             const champ = spirituel[cle];
             if (champ === undefined) {

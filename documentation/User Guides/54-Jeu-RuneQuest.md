@@ -5,7 +5,8 @@
 > affichage des PV de la cible corrigé le **2026-11-01** dans l'application ; **dégâts de
 > l'attaque et rangs d'action selon l'action** le **2026-11-03** (RQ-A3, RQ-A4) ; **attributs
 > calculés, magie, inspiration et expérience** le même jour (RQ-A5, RQ-A6) ; **combat
-> spirituel** le **2026-12-04** (RQ-A7, pilote **2.4.0**)
+> spirituel** le **2026-12-04** (RQ-A7, pilote **2.4.0**) ; **frapper un esprit et le butin** le
+> **2026-12-05** (RQ-A8, pilote **2.5.0**)
 > (`Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver`, construit par
 > `outils/runequest/finir_runequest.py`). Thème `runequest` et fiche de personnage
 > HTML `runequest-fr` livrés le même jour, la fiche reliée champ par champ. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -22,7 +23,12 @@ Depuis la 2.3.0, les **attributs** se calculent depuis les caractéristiques, un
 selon le niveau du jet, l'**inspiration** tient toute la situation, et l'**expérience** se coche
 puis se teste en fin de saison.
 
-**Pilote 2.4.0 — 04/12/2026, à réimporter avec « Remplacer ».** Même identifiant, même fiche :
+**Pilote 2.5.0 — 05/12/2026, réimporté avec « Remplacer » et essayé par David le jour même.** Même identifiant, même fiche :
+rien n'est à ressaisir. Le bloc `combat.combatSpirituel` nomme en plus la **Magie spirituelle**
+et sa **limite** (CHA), où s'écrit le sort qu'un esprit vaincu enseigne : voir
+[frapper un esprit, et le butin](#frapper-un-esprit-et-le-butin--05122026).
+
+**Pilote 2.4.0 — 04/12/2026, réimporté avec « Remplacer » et essayé par David le jour même.** Même identifiant, même fiche :
 rien n'est à ressaisir. Le pilote ajoute le bloc `combat.combatSpirituel`, qui nomme les champs
 lus par le [combat spirituel](#le-combat-spirituel--04122026) : Combat spirituel, POU, CHA,
 points de magie, dégâts de combat spirituel, Danse spirituelle.
@@ -432,6 +438,46 @@ paires. Le joueur voit ses PM sur sa fiche : rien ne s'affiche sur les tablettes
 
 La règle est aussi au corpus de l'Oracle : `docs/systems/runequest/rules/combat-spirituel.md`.
 
+### Frapper un esprit, et le butin — 05/12/2026
+
+![Sous le jet de l'épée large de Vasana, le bloc « Frapper l'esprit » : le Fantôme (Combat spirituel 40 %) rate son opposition, 1D8+1 sans bonus lui retire ses 7 PM, il est vaincu par Vasana](captures/jeu-runequest-frapper-un-esprit.jpg)
+
+Un esprit engagé en combat spirituel se frappe aussi avec une **arme enchantée** ou un **sort**
+(p. 369-370), au **rang d'action de l'attaquant**, pas au RA 12 (p. 368). Sous le jet d'arme ou
+de sort, le bloc **Frapper l'esprit** paraît chez le meneur dès qu'un esprit est au plateau :
+
+1. **Esprit** (avec son Combat spirituel et ses PM), **Nature** de l'attaque et **Par** (qui
+   frappe ; le combattant du tour, par défaut). La règle de la nature s'affiche dessous :
+   - **arme enchantée** : ses dégâts normaux, **sans le bonus de FOR+TAI** ; une spéciale ou un
+     critique comptent, toujours sans bonus ;
+   - **sort qui augmente les dégâts** (Arme de vérité) : **son seul bonus** ;
+   - **sort offensif** (Disruption, Éclair) : ses dégâts ; il n'est **pas opposé** ;
+   - **Vivelame, Lame de feu, métal non enchanté** : rien. La meneuse déclare si l'arme est
+     enchantée : la fiche ne le dit pas.
+2. **L'opposition** à l'arme et au sort qui augmente : le Combat spirituel de l'esprit, son
+   **D100** saisi ou lancé. S'il l'emporte, il n'est pas touché. Ni parade ni esquive.
+3. **Lancer les dégâts**, puis **PM retirés** (modifiable) et **Frapper l'esprit** : les PM
+   s'ôtent sur sa fiche de plateau, le journal le garde. L'armure spirituelle ne compte pas.
+4. **À 0 PM**, l'esprit bat en retraite : ses paires se ferment, le bandeau mûre nomme son
+   vainqueur.
+
+**Porter le coup** ne propose plus les esprits : ils n'ont pas de localisation.
+
+![Le panneau du combat spirituel, section « Butin » : le Fantôme vaincu par Vasana, Soins 2 choisi, Vasana élève, sa Magie spirituelle et sa limite rappelées, et le Soins 1 qu'elle connaît déjà](captures/jeu-runequest-butin.jpg)
+
+**Le butin** (p. 368) : « un aventurier ayant vaincu un esprit peut s'emparer de l'un des sorts
+de magie spirituelle de celui-ci ». **Faire paraître un esprit** reçoit ses **Sorts** (séparés
+par des virgules). Vaincu, l'esprit passe dans la section **Butin — esprits vaincus** du panneau :
+
+- un **choix par sort** ; l'**Élève**, parmi les incarnés, est le vainqueur par défaut ;
+- la Magie spirituelle de l'élève et sa **limite (CHA)**, **rappelées** : la fiche range ses
+  sorts en texte libre, GM-OS ne les compte pas ; un sort **déjà connu** est signalé en ocre ;
+- **Apprendre le sort** ajoute une ligne à la Magie spirituelle de l'élève (« Soins 2 (appris de
+  Fantôme) »), sans rien effacer ; un sort variable garde ses points.
+
+**Un seul sort par esprit vaincu** : la carte se grise. **Clore le combat spirituel** vide la
+section.
+
 ## Ce qui reste à la table
 
 - **La durabilité des armes** et les **tables d'échecs critiques** : le bloc des dégâts les
@@ -444,7 +490,8 @@ La règle est aussi au corpus de l'Oracle : `docs/systems/runequest/rules/combat
 - **Les effets d'une localisation** se disent, ils ne s'appliquent pas seuls : le combat au sol
   (attaque divisée par deux, +40 % pour l'adversaire), l'hémorragie et ses minutes, le PV perdu
   à chaque round d'une tête au double se jouent à la table (p. 147-148).
-- **Le combat spirituel** : la **possession** (p. 370-371), les **armes enchantées et les sorts**
-  contre un esprit (p. 369-370), le contrôle d'un esprit vaincu par un chaman, le sort appris de
-  lui, et les échecs critiques qui ne se chiffrent pas (actions perdues, hallucination, objet
-  magique hors d’usage, séparation du corps) se jouent à la table.
+- **Le combat spirituel** : la **possession** (p. 370-371), le contrôle d'un esprit vaincu par
+  un chaman, et les échecs critiques qui ne se chiffrent pas (actions perdues, hallucination,
+  objet magique hors d’usage, séparation du corps) se jouent à la table. Contre un esprit, la
+  meneuse déclare si l'arme est enchantée, le test de Concentration d'un sort se rappelle, et la
+  limite de magie spirituelle se vérifie sur la fiche.

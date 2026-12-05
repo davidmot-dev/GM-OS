@@ -827,6 +827,13 @@ export interface GameDriver {
             mecanique: 'runequest';
             competence: string; pou: string; cha: string; pm: string;
             pmMax?: string; degats?: string; danse?: string;
+            /**
+             * Pilote 2.5.0 (§ 316) : la Magie spirituelle, en texte libre — les sorts d'un esprit au
+             * plateau, et celle du vainqueur qui en apprend un (p. 368).
+             */
+            sorts?: string;
+            /** La limite de magie spirituelle de la fiche, rappelée quand un sort s'apprend. */
+            limite?: string;
         };
         /**
          * **Deux pistes de santé** — Degenesis, 2026-10-30

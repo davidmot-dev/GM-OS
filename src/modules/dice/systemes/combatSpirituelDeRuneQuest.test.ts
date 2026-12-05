@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-    aZeroPointDeMagie, degatsSpirituels, echecCritiqueSpirituel, formuleDuCombatSpirituel, lancerLEffet, pmApres,
-    roundDeCombatSpirituel,
+    aZeroPointDeMagie, ajouterUnSort, degatsSpirituels, echecCritiqueSpirituel, formuleContreUnEsprit, formuleDuCombatSpirituel,
+    lancerLEffet, lireLesSorts, pmApres, pmPerdusContreUnEsprit, roundDeCombatSpirituel,
 } from './combatSpirituelDeRuneQuest';
+import { lireLesDegats } from './degatsDeRuneQuest';
 
 /** Des dés joués d'avance, dans l'ordre. */
 const des = (...tires: number[]) => {
@@ -173,5 +174,66 @@ describe('la table des échecs critiques (p. 370)', () => {
     it('lance la formule d’un effet chiffré', () => {
         expect(lancerLEffet('1D6', des(4))).toBe(4);
         expect(lancerLEffet('1D3', des(3))).toBe(3);
+    });
+});
+
+describe('frapper un esprit avec une arme ou un sort (p. 369, § 316)', () => {
+    const epeeLarge = lireLesDegats('1D8+1')!;
+
+    it('l’arme enchantée lance ses dégâts, sans le bonus que l’appelant a retiré', () => {
+        const f = formuleContreUnEsprit('arme-enchantee', { arme: epeeLarge });
+        expect(f.texte).toBe('1D8+1');
+        expect(f.explication).toContain('sans le bonus de FOR+TAI');
+        expect(formuleContreUnEsprit('arme-enchantee', {}).termes).toEqual([]);
+    });
+
+    it('le sort qui augmente ne compte que son bonus, égal à l’arme par défaut (Arme de vérité, 1D8+1)', () => {
+        expect(formuleContreUnEsprit('sort-augmente', { arme: epeeLarge }).texte).toBe('1D8+1');
+        expect(formuleContreUnEsprit('sort-augmente', { arme: epeeLarge, sort: lireLesDegats('1D6')! }).texte).toBe('1D6');
+        expect(formuleContreUnEsprit('sort-augmente', {}).explication).toContain('Saisir le bonus du sort');
+    });
+
+    it('le sort offensif lance ses dégâts ; sans eux, il le dit', () => {
+        expect(formuleContreUnEsprit('sort-offensif', { arme: epeeLarge, sort: lireLesDegats('1D3')! }).texte).toBe('1D3');
+        expect(formuleContreUnEsprit('sort-offensif', { arme: epeeLarge })).toMatchObject({ termes: [], texte: '—' });
+    });
+
+    it('un bonus magique temporaire ou le fer ordinaire ne blesse pas l’esprit, et la raison est dite', () => {
+        const f = formuleContreUnEsprit('sans-effet', { arme: epeeLarge });
+        expect(f.termes).toEqual([]);
+        expect(f.explication).toContain('Vivelame');
+        expect(pmPerdusContreUnEsprit('sans-effet', 9)).toMatchObject({ pm: 0 });
+    });
+
+    it('les PM perdus sont les dégâts entiers : l’exemple du livre, 7 points, de 18 à 11 PM (p. 370)', () => {
+        const r = pmPerdusContreUnEsprit('arme-enchantee', 7);
+        expect(r.pm).toBe(7);
+        expect(r.explication).toContain('sans armure spirituelle');
+        expect(pmApres(18, r.pm)).toBe(11);
+        expect(pmPerdusContreUnEsprit('sort-offensif', -2).pm).toBe(0);
+        expect(pmPerdusContreUnEsprit('sort-offensif', Number.NaN).pm).toBe(0);
+    });
+});
+
+describe('le butin de l’esprit vaincu (p. 368, § 316)', () => {
+    it('lit les sorts saisis à l’apparition, sans doublons ni blancs', () => {
+        expect(lireLesSorts('Soins 2, Disruption\nDémoralisation ;  soins 2 ')).toEqual(['Soins 2', 'Disruption', 'Démoralisation']);
+        expect(lireLesSorts(undefined)).toEqual([]);
+        expect(lireLesSorts('')).toEqual([]);
+    });
+
+    it('ajoute une ligne à la Magie spirituelle sans rien effacer, points compris', () => {
+        const r = ajouterUnSort('Disruption\nMobilité 1\n', 'Soins 2', 'Ombre du tumulus');
+        expect(r.texte).toBe('Disruption\nMobilité 1\nSoins 2 (appris de Ombre du tumulus)');
+        expect(r.ligne).toBe('Soins 2 (appris de Ombre du tumulus)');
+        expect(r.dejaConnu).toBeUndefined();
+        expect(ajouterUnSort('', 'Soins 2').texte).toBe('Soins 2');
+        expect(ajouterUnSort(undefined, ' Soins   2 ').texte).toBe('Soins 2');
+    });
+
+    it('signale un sort du même nom déjà connu, et garde les deux lignes', () => {
+        const r = ajouterUnSort('Soins 1\nDisruption', 'Soins 2');
+        expect(r.dejaConnu).toBe('Soins 1');
+        expect(r.texte).toBe('Soins 1\nDisruption\nSoins 2');
     });
 });

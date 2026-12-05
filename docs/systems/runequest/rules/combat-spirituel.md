@@ -46,7 +46,7 @@ Une créature prise pour cible par plusieurs esprits fait **un test distinct con
   6. Tous les 16 points de plus : +1D6+1
   7. Assistant chaman : dégâts +1 ; chaman : dégâts +3 (Vishi Dunn : base 1D6+3, +3 chaman, soit 1D6+6).
 - Armure spirituelle (p. 369) : Écran spirituel absorbe 1 point par point de sort, Blocage spirituel 2 points par point de sort ; aussi certains enchantements, plumes caudales (faucon vrok, faucon à queue rouge, aigle géant, condor) et plantes (datura, fleur de lune, langue-de-belle-mère).
-- Armes et sorts contre un esprit engagé (p. 369-370) : attaque résolue normalement, opposée à son Combat spirituel, au RA de mêlée de l'attaquant ; les dégâts ôtent des points de magie. Arme enchantée : dégâts normaux sans le bonus de FOR+TAI ; magie runique qui augmente les dégâts (Arme de vérité) : son seul bonus ; sorts offensifs (Disruption, Éclair) : oui ; Vivelame, Lame de feu et métal runique non enchanté : sans effet sur la plupart des esprits.
+- Armes et sorts contre un esprit engagé (p. 369-370) : attaque résolue normalement, opposée à son Combat spirituel, au RA de mêlée de l'attaquant ; les dégâts ôtent des points de magie. Arme enchantée : dégâts normaux sans le bonus de FOR+TAI ; magie runique qui augmente les dégâts (Arme de vérité) : son seul bonus ; sorts offensifs (Disruption, Éclair) : oui ; Vivelame, Lame de feu et métal runique non enchanté : sans effet sur la plupart des esprits. Exemple p. 370 : une épée en fer enchanté cause 7 points, l'esprit passe de 18 à 11 points de magie.
 - Table « Échecs critiques en combat spirituel » (D100, p. 370, lue en image) :
   1. 1-15 : confond les niveaux de réalité, perd toutes ses actions au prochain round.
   2. 16-30 : rêve, perd ses deux prochains rounds de mêlée contre des ennemis imaginaires.
@@ -66,6 +66,10 @@ Un être corporel engagé ne peut utiliser une compétence ni se battre en mêl�
 
 Dans GM-OS, le panneau « Combat spirituel » de Combat-OS tient les paires : chaque D100 se saisit ou se lance, « Résoudre au RA 12 » applique l'issue, les PM et PV sur la fiche du perdant, les échecs critiques chiffrés, et écrit le tout au journal.
 
+Frapper un esprit (registre § 316) : sous le jet d'arme ou de sort de RuneQuest, le bloc « Frapper l'esprit » paraît au meneur quand un esprit est au plateau. On y choisit l'esprit, la nature de l'attaque (les quatre de la p. 369) et qui frappe ; l'opposition au Combat spirituel de l'esprit, les dégâts sans bonus, puis « Frapper l'esprit » retire les points de magie, au RA de l'attaquant. « Porter le coup » ne vise plus un esprit : il n'a pas de localisation.
+
+Le butin (p. 368) : un esprit paraît avec ses sorts de magie spirituelle. Vaincu, il passe dans la section « Butin » du panneau : on y choisit un sort et l'élève, et « Apprendre le sort » ajoute une ligne à la Magie spirituelle de la fiche de l'élève.
+
 ## Cas limites
 
 Le livre ne tranche pas ces points ; la table de David les joue ainsi (décisions du 04/12/2026, registre § 315) :
@@ -80,8 +84,16 @@ Le livre ne tranche pas ces points ; la table de David les joue ainsi (décision
 8. Désengagement : la Danse spirituelle ou le désengagement annoncé et gagné valent pour la **cible** qui veut sortir, et renvoient l'esprit vers le monde des Esprits. Un esprit qui veut partir de lui-même : la meneuse clôt la paire, sans retraite imposée.
 9. Compétence d'un esprit : la 7e édition la renvoie au *Bestiaire de Glorantha* ; faute de mieux, GM-OS propose POU×5, la règle des éditions précédentes (p. 366).
 
+Décisions du 04 et du 05/12/2026 (registre § 316) :
+
+10. Arme contre un esprit : une **réussite spéciale ou critique** compte comme contre un corps (dégâts spéciaux, critique au maximum), **toujours sans le bonus de FOR+TAI** ; ni parade ni esquive, l'esprit s'oppose par son Combat spirituel.
+11. Un **sort offensif** (Disruption, Éclair) n'est pas opposé au Combat spirituel, que le livre n'oppose qu'aux « attaques physiques » : son jet, la résistance de POU s'il en a une, puis ses dégâts vont aux points de magie.
+12. L'**armure spirituelle** ne compte qu'en combat spirituel : une arme ou un sort retirent leurs dégâts entiers.
+13. Un esprit mis à 0 point de magie par une arme ou un sort **bat en retraite** comme en combat spirituel : toutes ses paires se ferment.
+14. Le **vainqueur** est celui qui a fait tomber l'esprit ; la meneuse peut choisir un autre élève parmi les êtres incarnés. **Un seul sort par esprit vaincu.** La limite de magie spirituelle (CHA) est rappelée, pas comptée : la fiche range ses sorts en texte libre.
+
 ## Non couvert
 
 La possession (p. 370-371) n'est que nommée ici : dominante (l'identité de l'hôte est supprimée, il ne guérit ni ne récupère de PM, le possesseur n'a que les chances de base) ou secrète (esprits de maladie, émissaires, esprits de Passion, hantises) ; le possédé ne peut expulser le possesseur, il faut l'exorciser (p. 358) ; un possesseur vaincu en combat spirituel retourne aussitôt dans le monde des Esprits. Les esprits liés (p. 366, Enchantement de lien p. 249) et le voyage dans le monde des Esprits (p. 371) ont leur propre règle.
 
-*Écrit et relu le 2026-12-04 contre le livre (PDF = imprimée + 1) et son errata, qui ne touche pas ces pages mais corrige les tests en opposition (p. 142 et 144) ; tables lues en image (p. 365-371) : registre § 315, T7.*
+*Écrit et relu le 2026-12-04 contre le livre (PDF = imprimée + 1) et son errata, qui ne touche pas ces pages mais corrige les tests en opposition (p. 142 et 144) ; tables lues en image (p. 365-371) : registre § 315, T7. Frapper un esprit et le butin relus le 2026-12-05 contre les p. 368-370 ; conforme (registre § 316).*

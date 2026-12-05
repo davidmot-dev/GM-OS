@@ -11,6 +11,13 @@ import {
 } from '../../../dice/systemes/degatsDeRuneQuest';
 import { useCombatStore } from '../../../combat/useCombatStore';
 import { porterUnCoupLocalise } from '../../../combat/coupsLocalises';
+import { frapperUnEsprit, regleDuCombatSpirituel } from '../../../combat/combatSpirituel';
+import { valeursDuCombattant } from '../../../combat/ficheDesCombattants';
+import { valeurDuChamp } from '../../../combat/logic/SanteDuCombattant';
+import {
+    NATURES_CONTRE_UN_ESPRIT, formuleContreUnEsprit, pmPerdusContreUnEsprit, type NatureContreUnEsprit,
+} from '../../../dice/systemes/combatSpirituelDeRuneQuest';
+import { Etiquette } from '../../../../components/socle';
 import { useSessionOSStore } from '../../useSessionOSStore';
 import type { SheetSection } from '../../../../data/defaultSheetTemplates';
 import { coutDuSort, nomDuCulte, payerLeSort, LIBELLES_DES_MAGIES, type GenreDeMagie, type Paiement } from '../../../dice/systemes/magieDeRuneQuest';
@@ -199,6 +206,10 @@ export const SuitesRuneQuest: React.FC<{
                 <button type="button" className={bouton} onClick={localiser} title="1D20 sur la table des localisations (p. 146).">Localiser le coup (1D20)</button>
                 {localisation && <span data-localisation-runequest className="font-bold">{localisation}</span>}
             </div>
+            {porterLeCoup && (
+                <FrapperLEsprit regle={regle} valeurs={valeurs} champLance={calcul.champ} attaque={attaque} niveau={niveau}
+                    degre={jet.degre} de={de} cibleInitiale={cibleDuCoup} consigner={consigner} />
+            )}
             {porterLeCoup && zoneTouchee && <PorterLeCoup key={`${zoneTouchee}-${degats?.cle ?? 0}`} zone={zoneTouchee} regle={regle} degats={degats ?? undefined} cibleInitiale={cibleDuCoup} />}
             {ecrire && regle.magie && (
                 <MagieAuJet regle={regle} valeurs={valeurs} champ={calcul.champ} niveau={niveau} ecrire={ecrire} consigner={consigner} />
@@ -371,12 +382,16 @@ const DegatsRuneQuest: React.FC<{
  * le total, par la même porte que la carte du combattant.
  */
 const PorterLeCoup: React.FC<{ zone: Localisation; regle: RegleDeRuneQuest; degats?: DegatsPrets; cibleInitiale?: string }> = ({ zone: tiree, regle, degats, cibleInitiale }) => {
-    const combattants = useCombatStore(s => s.combatants);
+    const tous = useCombatStore(s => s.combatants);
+    // § 316, C1 : un esprit n'a ni PV ni localisations ; il se frappe au bloc « Frapper l'esprit ».
+    const combattants = tous.filter(c => !c.desincarne);
+    const esprits = tous.length - combattants.length;
     const cibleDuTour = useCombatStore(s => s.combatants[s.currentTurnIdx]?.targetId ?? '');
     // Lu sans abonnement : le pilote ne change pas pendant le coup, et un objet neuf ferait boucler React.
     const champsDesZones = useSessionOSStore.getState().getActiveDriver()?.combat?.coupsLocalises?.zones;
     // § 267, T9 : ouvert depuis la carte d'un adversaire, le coup vise la cible de la carte.
-    const [cible, setCible] = useState(cibleInitiale ?? cibleDuTour);
+    const initiale = cibleInitiale ?? cibleDuTour;
+    const [cible, setCible] = useState(combattants.some(c => c.id === initiale) ? initiale : '');
     // Les dégâts lancés arrivent tout prêts ; une parade peut envoyer l'excédent à une zone adjacente (p. 199).
     const [zone, setZone] = useState<Localisation>(tiree);
     const [points, setPoints] = useState(degats ? String(degats.passent) : '');
@@ -432,6 +447,205 @@ const PorterLeCoup: React.FC<{ zone: Localisation; regle: RegleDeRuneQuest; dega
             {degats?.adjacente && zone === tiree && <span className="text-app-text/60">L’excédent va à une localisation adjacente : choisir la zone.</span>}
             {testLaceration && <span data-laceration-runequest className="font-bold">{testLaceration}</span>}
             {porte && <span className="font-bold">{porte}</span>}
+            {esprits > 0 && <span data-esprit-sans-zone className="italic text-app-text/60">Un esprit n’a pas de localisation : le frapper ci-dessus.</span>}
+        </div>
+    );
+};
+
+/** Le degré de réussite d'un jet de RuneQuest, tel que `issueDeLOpposition` le lit. */
+type DegreDuJet = JetDeRuneQuest['degre'];
+
+/**
+ * **Frapper l'esprit** — § 316, T5 (05/12/2026 ; dessin Stitch choisi par David). Une arme
+ * enchantée ou un sort contre un esprit désincarné : « l'attaque se résout normalement, opposée à
+ * la compétence de Combat spirituel de l'esprit » (p. 369). Les PM perdus suivent la nature de
+ * l'attaque ; ni armure spirituelle (Q4), ni parade ni esquive (D1) ; un sort offensif n'est pas
+ * opposé (D2). La frappe passe par `frapperUnEsprit`, la porte du combat spirituel, au RA de
+ * l'attaquant (p. 368). Au meneur seulement, quand un esprit est au plateau.
+ */
+const FrapperLEsprit: React.FC<{
+    regle: RegleDeRuneQuest;
+    valeurs: Record<string, unknown>;
+    champLance?: string;
+    /** Le jet est une attaque avec une arme déclarée : ses dégâts servent à l'arme enchantée. */
+    attaque: boolean;
+    niveau: NiveauDeRuneQuest;
+    degre: DegreDuJet;
+    de: (faces: number) => number;
+    cibleInitiale?: string;
+    consigner: (ligne: string) => void;
+}> = ({ regle, valeurs, champLance, attaque, niveau, degre, de, cibleInitiale, consigner }) => {
+    const combattants = useCombatStore(s => s.combatants);
+    const tour = useCombatStore(s => s.combatants[s.currentTurnIdx]);
+    // Lu sans abonnement, comme `PorterLeCoup` : le pilote ne change pas pendant le coup.
+    const spirituel = regleDuCombatSpirituel();
+    const esprits = combattants.filter(c => c.desincarne);
+    const incarnes = combattants.filter(c => !c.desincarne);
+    const [cible, setCible] = useState(esprits.some(e => e.id === cibleInitiale) ? cibleInitiale! : esprits[0]?.id ?? '');
+    const [par, setPar] = useState(tour && !tour.desincarne ? tour.id : '');
+    const [nature, setNature] = useState<NatureContreUnEsprit>(attaque ? 'arme-enchantee' : 'sort-offensif');
+    const [deEsprit, setDeEsprit] = useState('');
+    const [sort, setSort] = useState('');
+    const [special, setSpecial] = useState<DegatsSpeciaux | ''>('');
+    const [lance, setLance] = useState<string | null>(null);
+    const [pm, setPm] = useState('');
+    const [frappe, setFrappe] = useState<{ texte: string; zero: string[] } | null>(null);
+    if (!spirituel || esprits.length === 0) return null;
+
+    const esprit = esprits.find(e => e.id === cible);
+    const fiche = esprit ? valeursDuCombattant(esprit) : {};
+    const cs = valeurDuChamp(fiche, spirituel.competence);
+    const pmEsprit = valeurDuChamp(fiche, spirituel.pm);
+    const pmMax = spirituel.pmMax ? valeurDuChamp(fiche, spirituel.pmMax) : undefined;
+
+    // L'arme du jet, sans le bonus de FOR+TAI (p. 369).
+    const armeDuJet = attaque ? regle.armes?.find(a => a.score === champLance) : undefined;
+    const libelleArme = armeDuJet ? texteDe(valeurs[armeDuJet.nom ?? '']) || armeDuJet.score : '';
+    const lu = armeDuJet ? lireLesDegats(texteDe(valeurs[armeDuJet.degats])) : null;
+    const { arme: termesArme } = retirerLeBonusCompris(lu ?? [], lireLesDegats(texteDe(valeurs[regle.bonusAuxDegats ?? ''])) ?? []);
+    const formule = formuleContreUnEsprit(nature, { arme: termesArme, sort: lireLesDegats(sort) ?? undefined });
+
+    // L'opposition, sauf pour un sort offensif (D2) et une attaque sans effet.
+    const oppose = nature === 'arme-enchantee' || nature === 'sort-augmente';
+    const d = entier(deEsprit);
+    const degreEsprit = oppose && cs !== undefined && d >= 1 && d <= 100 ? degreAdverse(d, cs) : undefined;
+    const opposition = degre && degreEsprit ? issueDeLOpposition(degre, degreEsprit) : undefined;
+    const passe = !oppose || opposition === 'gagne';
+
+    // D1 : contre une arme enchantée, la spéciale et le critique comptent, toujours sans bonus.
+    const physique = nature === 'arme-enchantee';
+    const issueDuJet = issueDuCoup(niveau, 'aucune');
+    const speciaux = speciauxDeLArme(libelleArme);
+    const specialRetenu = special || speciaux[0] || '';
+    const composition = composerLesDegats({
+        arme: formule.termes, bonus: [], usage: 'aucun',
+        niveau: physique ? issueDuJet.degats : 'normaux', special: physique && specialRetenu ? specialRetenu : undefined,
+    });
+    const n = Math.max(0, entier(pm));
+    const perte = pmPerdusContreUnEsprit(nature, n);
+    const effacer = () => { setLance(null); setFrappe(null); };
+
+    const lancer = () => {
+        const { total, detail } = lancerLesDegats(composition, de);
+        const texte = `Dégâts contre ${esprit?.name ?? 'l’esprit'} : ${total} (${detail}), sans bonus aux dégâts.`;
+        setLance(texte);
+        setPm(String(total));
+        setFrappe(null);
+        consigner(texte);
+    };
+
+    const frapper = () => {
+        if (!esprit) return;
+        const motif = `${NATURES_CONTRE_UN_ESPRIT[nature].libelle}${libelleArme && nature !== 'sort-offensif' ? ` (${libelleArme})` : ''} : ${perte.explication}`;
+        const r = frapperUnEsprit(esprit.id, perte.pm, motif, par || undefined);
+        if (!r.ok) { setFrappe({ texte: r.raison, zero: [] }); return; }
+        setFrappe({ texte: `PM de ${esprit.name} : ${r.avant} → ${r.apres}. Consigné au journal (RA de l’attaquant).`, zero: r.zero });
+        setPm('');
+    };
+
+    const libelleOpposition = opposition === undefined ? null
+        : opposition === 'gagne' ? 'L’attaque passe.'
+            : `${LIBELLES_DE_L_OPPOSITION[opposition]} : l’esprit n’est pas touché.`;
+
+    return (
+        <div data-frapper-l-esprit className="flex flex-col gap-1.5 border-t border-app-border/30 pt-2">
+            <span className="flex items-center gap-2">
+                <span className={etiquette}>Frapper l’esprit</span>
+                <Etiquette ton="info" className="!px-1 !py-0 !text-ui-9">Esprit</Etiquette>
+            </span>
+            <div className="flex flex-wrap items-center gap-3">
+                <label className="flex items-center gap-1">Esprit
+                    <select aria-label="Esprit frappé" className={champ} value={cible} onChange={e => { setCible(e.target.value); setDeEsprit(''); effacer(); }}>
+                        {esprits.map(e => {
+                            const f = valeursDuCombattant(e);
+                            const max = spirituel.pmMax ? valeurDuChamp(f, spirituel.pmMax) : undefined;
+                            return <option key={e.id} value={e.id}>{e.name} — CS {valeurDuChamp(f, spirituel.competence) ?? '?'} % · PM {valeurDuChamp(f, spirituel.pm) ?? '?'}{max !== undefined ? `/${max}` : ''}</option>;
+                        })}
+                    </select>
+                </label>
+                <label className="flex items-center gap-1">Nature
+                    <select aria-label="Nature de l’attaque" className={champ} value={nature} onChange={e => { setNature(e.target.value as NatureContreUnEsprit); effacer(); setPm(''); }}>
+                        {(Object.keys(NATURES_CONTRE_UN_ESPRIT) as NatureContreUnEsprit[]).map(k =>
+                            <option key={k} value={k}>{NATURES_CONTRE_UN_ESPRIT[k].libelle}</option>)}
+                    </select>
+                </label>
+                {incarnes.length > 0 && (
+                    <label className="flex items-center gap-1" title="Celui qui frappe : s'il fait tomber l'esprit à 0 PM, il est proposé pour apprendre un de ses sorts (p. 368).">Par
+                        <select aria-label="Qui frappe l’esprit" className={champ} value={par} onChange={e => setPar(e.target.value)}>
+                            <option value="">—</option>
+                            {incarnes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                        </select>
+                    </label>
+                )}
+            </div>
+            <span data-regle-esprit className="italic text-app-text/60">{NATURES_CONTRE_UN_ESPRIT[nature].regle}{nature !== 'sans-effet' ? ' L’armure spirituelle ne compte pas.' : ''}</span>
+            {nature !== 'sans-effet' && (
+                <>
+                    {oppose ? (
+                        <div className="flex flex-wrap items-center gap-2" data-opposition-esprit>
+                            <span>Votre jet : {LIBELLES_DE_RUNEQUEST[niveau].toLowerCase()}</span>
+                            <span>· Combat spirituel de l’esprit : {cs === undefined ? 'introuvable sur sa fiche' : `${cs} %`}</span>
+                            <label className="flex items-center gap-1 font-bold">D100 de l’esprit
+                                <input aria-label="D100 de l’esprit" type="number" min={1} max={100} value={deEsprit} className={`w-16 ${champ}`}
+                                    onChange={e => { setDeEsprit(e.target.value); effacer(); }} />
+                            </label>
+                            <button type="button" className={bouton} disabled={cs === undefined}
+                                onClick={() => { setDeEsprit(String(de(100))); effacer(); }}>Lancer</button>
+                            {libelleOpposition && degreEsprit && (
+                                <span data-issue-esprit className="font-bold">
+                                    {LIBELLES_DE_RUNEQUEST[niveauDeRuneQuest(degreEsprit)]} de l’esprit ({String(d).padStart(2, '0')} contre {cs} %) → {libelleOpposition}
+                                </span>
+                            )}
+                        </div>
+                    ) : (
+                        <span className="text-app-text/60" data-sans-opposition>Un sort offensif se résout comme d’habitude, puis la résistance de POU s’il en a une ; il n’est pas opposé au Combat spirituel (p. 369).</span>
+                    )}
+                    {(nature === 'sort-augmente' || nature === 'sort-offensif') && (
+                        <label className="flex items-center gap-1">{nature === 'sort-augmente' ? 'Bonus du sort' : 'Dégâts du sort'}
+                            <input aria-label="Dégâts du sort" value={sort} placeholder={nature === 'sort-augmente' && termesArme.length ? 'les dégâts de l’arme' : '1D8+1'}
+                                className={`w-24 ${champ}`} onChange={e => { setSort(e.target.value); effacer(); }} />
+                        </label>
+                    )}
+                    {physique && issueDuJet.degats !== 'normaux' && issueDuJet.degats !== 'aucun' && (
+                        <label className="flex items-center gap-1" title="La spéciale et le critique comptent contre un esprit, sans le bonus aux dégâts (décision D1).">Dégâts spéciaux
+                            <select aria-label="Dégâts spéciaux contre l’esprit" className={champ} value={specialRetenu} onChange={e => { setSpecial(e.target.value as DegatsSpeciaux | ''); effacer(); }}>
+                                {!specialRetenu && <option value="">— choisir —</option>}
+                                {(speciaux.length ? speciaux : (Object.keys(LIBELLES_DES_SPECIAUX) as DegatsSpeciaux[])).map(k =>
+                                    <option key={k} value={k}>{LIBELLES_DES_SPECIAUX[k]}</option>)}
+                            </select>
+                        </label>
+                    )}
+                    {passe && (
+                        <div className="flex flex-wrap items-center gap-2">
+                            {composition.parts.length > 0 ? (
+                                <>
+                                    <span className="font-mono font-bold" data-formule-esprit>{composition.formule}</span>
+                                    <button type="button" className={bouton} onClick={lancer}>Lancer les dégâts</button>
+                                </>
+                            ) : <span className="text-app-text/60">{formule.explication}</span>}
+                            {lance && <span data-degats-esprit className="font-bold">{lance}</span>}
+                            <label className="flex items-center gap-1 font-bold">PM retirés
+                                <input aria-label="PM retirés à l’esprit" type="number" min={0} value={pm} className={`w-16 ${champ}`}
+                                    onChange={e => { setPm(e.target.value); setFrappe(null); }} />
+                            </label>
+                        </div>
+                    )}
+                </>
+            )}
+            <div className="flex flex-wrap items-center gap-2">
+                <button type="button" data-frapper
+                    className="rounded-md bg-accent px-2 py-0.5 text-ui-10 font-bold text-app-on-accent hover:opacity-90 disabled:opacity-30"
+                    disabled={!esprit || nature === 'sans-effet' || !passe || n === 0} onClick={frapper}>
+                    Frapper l’esprit
+                </button>
+                {esprit && pmEsprit !== undefined && !frappe && <span className="text-app-text/60">PM de {esprit.name} : {pmEsprit}{pmMax !== undefined ? `/${pmMax}` : ''}.</span>}
+                {frappe && <span data-frappe-esprit className="font-bold">{frappe.texte}</span>}
+            </div>
+            {frappe?.zero.map((z, i) => (
+                <p key={i} data-zero-pm-esprit className="rounded-sm bg-etat-danger px-2 py-1 font-bold text-app-on-accent">
+                    {z}{par ? ` Vaincu par ${combattants.find(c => c.id === par)?.name ?? '…'}.` : ''} Butin au panneau du combat spirituel.
+                </p>
+            ))}
         </div>
     );
 };

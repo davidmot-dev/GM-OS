@@ -6,8 +6,8 @@ import { DiceEngine } from '../dice/DiceEngine';
 import { degreDuDe } from '../dice/degresDeReussite';
 import { echelleDeRuneQuest, localisationDuCoup, niveauDeRuneQuest, LIBELLES_DE_RUNEQUEST } from '../dice/systemes/runequest';
 import {
-    LIBELLES_DES_ISSUES, aZeroPointDeMagie, degatsSpirituels, echecCritiqueSpirituel, formuleDuCombatSpirituel,
-    lancerLEffet, pmApres, roundDeCombatSpirituel,
+    LIBELLES_DES_ISSUES, aZeroPointDeMagie, ajouterUnSort, degatsSpirituels, echecCritiqueSpirituel, formuleDuCombatSpirituel,
+    lancerLEffet, lireLesSorts, pmApres, roundDeCombatSpirituel,
     type Camp, type FormuleSpirituelle, type StatutChamanique,
 } from '../dice/systemes/combatSpirituelDeRuneQuest';
 import { valeursDuCombattant, ecrireLaFicheDuCombattant } from './ficheDesCombattants';
@@ -116,10 +116,11 @@ function porterDesPV(id: string, pv: number, de: De): string {
     return `${c.name} perd ${pv} PV en ${zone.label.toLowerCase()} (D20 ${d20}), armure ignorée.`;
 }
 
-function consigner(titre: string, round: number, lignes: string[]) {
+/** Au journal. Le combat spirituel se résout au RA 12 ; une arme ou un sort, au RA de l'attaquant (p. 368). */
+function consigner(titre: string, round: number, lignes: string[], moment = 'RA 12') {
     useJournalStore.getState().addEvent({
         type: 'COMBAT', title: titre,
-        content: `Round ${round}, RA 12 — ${lignes.join('\n')}`,
+        content: `Round ${round}, ${moment} — ${lignes.join('\n')}`,
         sceneId: useCombatStore.getState().sceneId ?? undefined, metadata: { round },
     });
 }
@@ -158,6 +159,11 @@ export function resoudreLaPaire(paireId: string, saisis: { a?: number; b?: numbe
         lignes.push(`${prefixe}PM de ${nom(camp)} : ${res.avant} → ${res.apres}.`);
         if (res.apres === 0) {
             zero.push(`${nom(camp)} ${aZeroPointDeMagie(cotes[camp].corporel)}`);
+            // § 316, D3 : l'esprit vaincu retient son vainqueur, s'il a un corps — l'élève proposé.
+            if (!cotes[camp].corporel) {
+                const autre = cotes[camp === 'a' ? 'b' : 'a'];
+                useCombatSpirituelStore.getState().noterLeVaincu(cotes[camp].combattant.id, autre.corporel ? autre.combattant.id : undefined);
+            }
             fermee = true;
             // L'esprit chassé ne revient qu'après un round visible (p. 370).
             if (camp === 'a') retraite = true;
@@ -271,4 +277,93 @@ export function faireParaitreUnEsprit(saisie: SaisieDEsprit, contreId?: string):
         `${esprit.name} paraît : POU ${saisie.pou}, CHA ${saisie.cha}, Combat spirituel ${saisie.competence} %, ${saisie.pou} PM${cible && !raison ? ` — il engage ${cible}` : ''}.`,
     ]);
     return { ok: true, id: esprit.id, ...(raison ? { raison } : {}) };
+}
+
+// ---- Frapper un esprit avec une arme ou un sort, et le butin (§ 316) ---------------------------
+
+export interface Frappe {
+    ok: true;
+    avant: number;
+    apres: number;
+    lignes: string[];
+    /** Ce qui arrive à l'esprit tombé à 0 PM (p. 368). */
+    zero: string[];
+}
+
+/**
+ * **Frapper un esprit** — registre § 316, T2 (04/12/2026). Une arme enchantée ou un sort retire
+ * `pm` aux PM de l'esprit, relus sur sa fiche à l'instant, par la même porte que le combat
+ * spirituel. La résolution a lieu au RA de mêlée de l'attaquant, pas au RA 12 (p. 368). À 0 PM,
+ * l'esprit bat en retraite : **toutes** ses paires se ferment, avec un round de retraite (David,
+ * Q3), et il retient son vainqueur (D3). `pm` vient de `pmPerdusContreUnEsprit` : ni armure
+ * spirituelle (Q4), ni PV.
+ */
+export function frapperUnEsprit(espritId: string, pm: number, motif: string, parId?: string): Frappe | { ok: false; raison: string } {
+    const regle = regleDuCombatSpirituel();
+    if (!regle) return { ok: false, raison: 'Le pilote ne déclare pas le combat spirituel.' };
+    const esprit = combattantDe(espritId);
+    if (!esprit) return { ok: false, raison: 'Cet esprit n’est plus au plateau.' };
+    if (!esprit.desincarne) return { ok: false, raison: `${esprit.name} n’est pas un esprit : son coup se porte sur ses localisations.` };
+    const perdus = Math.max(0, Math.trunc(Number.isFinite(pm) ? pm : 0));
+    const round = useCombatStore.getState().round;
+    const par = parId ? combattantDe(parId) : undefined;
+    const res = retirerDesPM(espritId, regle, perdus);
+    if (!res) return { ok: false, raison: `PM introuvables sur la fiche de ${esprit.name} (${regle.pm}) : ${perdus} PM à retirer à la main.` };
+    const lignes = [motif.trim(), `PM de ${esprit.name} : ${res.avant} → ${res.apres}.`].filter(Boolean);
+    const zero: string[] = [];
+    if (res.apres === 0) {
+        const s = useCombatSpirituelStore.getState();
+        for (const p of Object.values(s.paires)) {
+            if (p.attaquantId === espritId || p.cibleId === espritId) s.fermer(p.id, round, true);
+        }
+        s.noterLeVaincu(espritId, par && !par.desincarne ? par.id : undefined);
+        zero.push(`${esprit.name} ${aZeroPointDeMagie(false)}`);
+    }
+    consigner(`Combat spirituel : ${par ? `${par.name} frappe` : 'on frappe'} ${esprit.name}`, round, [...lignes, ...zero], 'RA de l’attaquant');
+    for (const z of zero) gmToast(z, 'warning');
+    return { ok: true, avant: res.avant, apres: res.apres, lignes, zero };
+}
+
+/** Un esprit est vaincu s'il est noté comme tel, ou si ses PM sont à 0. */
+export function estVaincu(c: Combatant, regle: RegleDuCombatSpirituel): boolean {
+    if (!c.desincarne) return false;
+    return !!useCombatSpirituelStore.getState().vaincus[c.id] || valeurDuChamp(valeursDuCombattant(c), regle.pm) === 0;
+}
+
+/** Les sorts que l'esprit connaît, lus sur sa fiche de plateau (pilote 2.5.0). */
+export function sortsDeLEsprit(c: Combatant, regle: RegleDuCombatSpirituel): string[] {
+    return regle.sorts ? lireLesSorts(valeursDuCombattant(c)[regle.sorts]) : [];
+}
+
+/**
+ * **Apprendre un sort de l'esprit vaincu** — § 316, T2. « Un aventurier ayant vaincu un esprit
+ * peut s'emparer de l'un des sorts de magie spirituelle de celui-ci (au choix du joueur) » (p. 368).
+ * Un seul sort par esprit (D3). La ligne s'ajoute à la Magie spirituelle du vainqueur, sans rien
+ * effacer ; la limite de magie spirituelle se rappelle, elle ne s'impose pas : la fiche range ses
+ * sorts en texte libre.
+ */
+export function apprendreUnSort(espritId: string, vainqueurId: string, sort: string): { ok: true; lignes: string[] } | { ok: false; raison: string } {
+    const regle = regleDuCombatSpirituel();
+    if (!regle) return { ok: false, raison: 'Le pilote ne déclare pas le combat spirituel.' };
+    if (!regle.sorts) return { ok: false, raison: 'Le pilote ne dit pas où ranger la magie spirituelle : réimporter le pilote 2.5.0.' };
+    const esprit = combattantDe(espritId);
+    if (!esprit?.desincarne) return { ok: false, raison: 'Cet esprit n’est plus au plateau.' };
+    if (!estVaincu(esprit, regle)) return { ok: false, raison: `${esprit.name} n’est pas vaincu : il garde ses sorts tant qu’il a des PM.` };
+    const deja = useCombatSpirituelStore.getState().vaincus[espritId]?.appris;
+    if (deja) return { ok: false, raison: `${esprit.name} a déjà enseigné ${deja} : un seul sort par esprit vaincu (p. 368).` };
+    const vainqueur = combattantDe(vainqueurId);
+    if (!vainqueur || vainqueur.desincarne) return { ok: false, raison: 'Choisir le vainqueur parmi les êtres incarnés du plateau.' };
+    const propre = sort.trim();
+    if (!propre) return { ok: false, raison: 'Choisir le sort à apprendre.' };
+
+    const valeurs = valeursDuCombattant(vainqueur);
+    const ajout = ajouterUnSort(valeurs[regle.sorts], propre, esprit.name);
+    ecrireLaFicheDuCombattant(vainqueur, { [regle.sorts]: ajout.texte });
+    useCombatSpirituelStore.getState().noterLeSortAppris(espritId, propre, vainqueur.id);
+    const lignes = [`${vainqueur.name} oblige ${esprit.name} à lui enseigner ${propre} (p. 368) : ajouté à sa Magie spirituelle.`];
+    if (ajout.dejaConnu) lignes.push(`${vainqueur.name} connaissait déjà ${ajout.dejaConnu} : les deux lignes restent, à fusionner sur la fiche.`);
+    const limite = regle.limite ? valeurDuChamp(valeurs, regle.limite) : undefined;
+    if (limite !== undefined) lignes.push(`Limite de magie spirituelle de la fiche : ${limite} — à vérifier.`);
+    consigner('Combat spirituel : un sort appris', useCombatStore.getState().round, lignes, 'après le combat');
+    return { ok: true, lignes };
 }

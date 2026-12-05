@@ -38,7 +38,10 @@
 # - le combat spirituel (2.4.0, registre § 315, demandé par David le 04/12/2026, « spécifie le combat
 #   spirituel », puis « lance T1 ») : `combat.combatSpirituel` nomme la compétence, le POU, le CHA, les
 #   PM et leur maximum, les dégâts saisis et la Danse spirituelle (p. 365-371) ; la fiche ne change pas ;
-# - version 2.4.0.
+# - frapper un esprit et son butin (2.5.0, registre § 316, demandé par David le 04/12/2026, « Continue
+#   Runequest », puis « lance T3 ») : `combat.combatSpirituel.sorts` nomme la Magie spirituelle où
+#   s'ajoute le sort appris d'un esprit vaincu, `limite` sa limite (CHA) (p. 368) ; la fiche ne change pas ;
+# - version 2.5.0.
 #
 # Usage : python -I -X utf8 outils/runequest/finir_runequest.py <export forgé> <sortie .gmos-driver>
 # L'entrée peut être le dernier export de David (même identifiant) : ce qu'il a ajouté dans
@@ -344,6 +347,8 @@ combat['coupsLocalises'] = {
 combat['combatSpirituel'] = {
     'mecanique': 'runequest', 'competence': 'combat_spirituel', 'pou': 'pou', 'cha': 'cha',
     'pm': 'points_de_magie', 'pmMax': 'pm_max', 'degats': 'degats_spirituels', 'danse': 'danse_spirituelle',
+    # 2.5.0 (§ 316, p. 368) : le sort appris de l'esprit vaincu s'ajoute ici, sous la limite du CHA.
+    'sorts': 'sorts_spirituels', 'limite': 'limite_magie_spirituelle',
 }
 combat['statsToTrack'] = [
     {'fieldId': 'points_de_vie', 'label': 'Points de vie', 'isMainHP': True, 'isResource': True, 'max': 'pv_max'},
@@ -356,7 +361,7 @@ pilote['ui_config']['gauges'] = [
     {'fieldId': 'points_de_magie', 'label': 'Points de magie (PM)', 'color': '#3b82f6', 'style': 'bar'},
     {'fieldId': 'points_de_rune', 'label': 'Points de Rune (PR)', 'color': '#a855f7', 'style': 'bar'},
 ]
-pilote['version'] = '2.4.0'
+pilote['version'] = '2.5.0'
 
 ids = [f['id'] for s in etat['sheetTemplate']['sections'] for f in s['fields']]
 doublons = sorted({i for i in ids if ids.count(i) > 1})

@@ -78,7 +78,7 @@ const journal = useJournalStore.getState().addEvent;
 const consignes = () => consigne.mock.calls.map(c => String(c[0]?.content)).join('\n');
 
 beforeEach(() => {
-    useCombatSpirituelStore.setState({ paires: {}, statuts: {}, armures: {}, retraites: {}, moities: {} });
+    useCombatSpirituelStore.setState({ paires: {}, statuts: {}, armures: {}, retraites: {}, moities: {}, vaincus: {} });
     table();
     impact.mockClear(); consigne.mockClear();
     useJournalStore.setState({ addEvent: consigne } as never);
@@ -236,5 +236,98 @@ describe('le panneau du combat spirituel (§ 315, T6)', () => {
         fireEvent.click(screen.getByText('Clore le combat spirituel'));
         expect(screen.queryByLabelText('Paire Fantôme ⟷ Vasana')).toBeNull();
         expect(pmDeVasana()).toBe(8);
+    });
+});
+
+/**
+ * **Le butin de l'esprit vaincu** — registre § 316, T6 (05/12/2026), pilote 2.5.0. Les sorts se
+ * saisissent à l'apparition ; l'esprit vaincu en enseigne un à son vainqueur, proposé par défaut
+ * (D3) ; la ligne s'ajoute à la Magie spirituelle de l'élève (C9) ; la limite est rappelée (C10).
+ */
+describe('le butin de l’esprit vaincu (§ 316, T6)', () => {
+    const SORTS = { ...COMBAT_SPIRITUEL, sorts: 'sorts_spirituels', limite: 'limite_magie_spirituelle' };
+    const pilote25 = () => {
+        const p = pilote();
+        return { ...p, combat: { ...p.combat, combatSpirituel: SORTS } };
+    };
+    const vaincu = (sorts = 'Soins 2, Démoralisation') => {
+        useSessionOSStore.setState(s => ({
+            customGameDrivers: [pilote25()],
+            players: s.players.map(j => ({ ...j, characters: j.characters.map(c => ({ ...c, sheetData: { ...c.sheetData, sorts_spirituels: 'Disruption\nSoins 1', limite_magie_spirituelle: 13 } })) })),
+        }) as never);
+        useCombatStore.setState(s => ({ combatants: s.combatants.map(c => c.id === 'cb-esprit'
+            ? { ...c, sheetData: { ...c.sheetData, points_de_magie: 0, ...(sorts ? { sorts_spirituels: sorts } : {}) } } : c) }) as never);
+        useCombatSpirituelStore.getState().noterLeVaincu('cb-esprit', 'cb-vasana');
+    };
+    const carte = () => screen.getByLabelText('Butin de Fantôme');
+    const magieDeVasana = () => useSessionOSStore.getState().players[0].characters[0].sheetData?.sorts_spirituels;
+
+    it('le champ « Sorts » à l’apparition écrit la liste sur la fiche de l’esprit (C9)', () => {
+        useSessionOSStore.setState({ customGameDrivers: [pilote25()] } as never);
+        render(<PanneauDuCombatSpirituel />);
+        fireEvent.click(screen.getByText('Faire paraître un esprit'));
+        fireEvent.change(screen.getByLabelText('Nom de l’esprit'), { target: { value: 'Ombre' } });
+        fireEvent.change(screen.getByLabelText('POU de l’esprit'), { target: { value: '15' } });
+        fireEvent.change(screen.getByLabelText('CHA de l’esprit'), { target: { value: '10' } });
+        fireEvent.change(screen.getByLabelText('Sorts de l’esprit'), { target: { value: 'Soins 2, Démoralisation' } });
+        fireEvent.click(screen.getByText('Paraître'));
+        const ombre = useCombatStore.getState().combatants.find(c => c.name === 'Ombre')!;
+        expect(ombre.sheetData?.sorts_spirituels).toBe('Soins 2, Démoralisation');
+    });
+
+    it('pilote 2.4.0 : ni champ « Sorts », ni section « Butin », même pour un esprit vaincu', () => {
+        vaincu();
+        useSessionOSStore.setState({ customGameDrivers: [pilote()] } as never);
+        render(<PanneauDuCombatSpirituel />);
+        fireEvent.click(screen.getByText('Faire paraître un esprit'));
+        expect(screen.queryByLabelText('Sorts de l’esprit')).toBeNull();
+        expect(document.querySelector('[data-section-butin]')).toBeNull();
+    });
+
+    it('le vainqueur apprend un sort : une ligne ajoutée, la limite et le doublon rappelés, la carte se grise (C9, C10, D3)', () => {
+        vaincu();
+        render(<PanneauDuCombatSpirituel />);
+        expect(carte().textContent).toContain('0 PM · vaincu');
+        expect(carte().querySelector('[data-vainqueur]')?.textContent).toBe('Vaincu par Vasana');
+        expect((within(carte()).getByLabelText('Soins 2') as HTMLInputElement).checked).toBe(true);
+        expect((within(carte()).getByLabelText('Élève de Fantôme') as HTMLSelectElement).value).toBe('cb-vasana');
+        // Les incarnés seulement : l'esprit ne s'enseigne pas à lui-même.
+        expect([...(within(carte()).getByLabelText('Élève de Fantôme') as HTMLSelectElement).options].map(o => o.textContent)).toEqual(['Vasana', 'Broo']);
+        expect(carte().querySelector('[data-rappel-limite]')?.textContent).toBe('Magie spirituelle de Vasana : Disruption, Soins 1 · limite (CHA) 13 — à vérifier.');
+        expect(carte().querySelector('[data-deja-connu]')?.textContent).toBe('Vasana connaît déjà Soins 1 : les deux lignes resteront.');
+        fireEvent.click(within(carte()).getByText('Apprendre le sort'));
+        expect(magieDeVasana()).toBe('Disruption\nSoins 1\nSoins 2 (appris de Fantôme)');
+        expect(carte().hasAttribute('data-butin-pille')).toBe(true);
+        expect(carte().textContent).toContain('Soins 2 appris par Vasana');
+        expect(within(carte()).queryByText('Apprendre le sort')).toBeNull();
+        expect(consignes()).toContain('Vasana oblige Fantôme à lui enseigner Soins 2 (p. 368)');
+        expect(consignes()).toContain('Limite de magie spirituelle de la fiche : 13 — à vérifier.');
+    });
+
+    it('la meneuse choisit un autre sort et un autre élève : rien chez le vainqueur', () => {
+        vaincu();
+        render(<PanneauDuCombatSpirituel />);
+        fireEvent.click(within(carte()).getByLabelText('Démoralisation'));
+        fireEvent.change(within(carte()).getByLabelText('Élève de Fantôme'), { target: { value: 'cb-broo' } });
+        expect(carte().querySelector('[data-rappel-limite]')?.textContent).toBe('Magie spirituelle de Broo : aucune.');
+        expect(carte().querySelector('[data-deja-connu]')).toBeNull();
+        fireEvent.click(within(carte()).getByText('Apprendre le sort'));
+        expect(useSessionOSStore.getState().entities[0].sheetData?.sorts_spirituels).toBe('Démoralisation (appris de Fantôme)');
+        expect(magieDeVasana()).toBe('Disruption\nSoins 1');
+        expect(carte().textContent).toContain('Démoralisation appris par Broo');
+    });
+
+    it('un esprit vaincu sans sorts saisis : rien à apprendre', () => {
+        vaincu('');
+        render(<PanneauDuCombatSpirituel />);
+        expect(carte().textContent).toContain('Aucun sort saisi à son apparition');
+        expect(within(carte()).queryByText('Apprendre le sort')).toBeNull();
+    });
+
+    it('« Clore le combat spirituel » vide la section', () => {
+        vaincu();
+        render(<PanneauDuCombatSpirituel />);
+        fireEvent.click(screen.getByText('Clore le combat spirituel'));
+        expect(document.querySelector('[data-section-butin]')).toBeNull();
     });
 });

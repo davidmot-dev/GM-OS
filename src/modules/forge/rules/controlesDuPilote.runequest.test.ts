@@ -37,6 +37,18 @@ it('la Forge refuse un combat spirituel qui lit des champs absents ou qui en oub
     expect(erreurs.some(e => e.startsWith('combat.combatSpirituel.danse') || e.startsWith('combat.combatSpirituel.pmMax'))).toBe(false);
 });
 
+it('pilote 2.5.0 : les sorts et la limite de magie spirituelle, s’ils sont déclarés, existent sur la fiche (§ 316)', () => {
+    const bloc = { mecanique: 'runequest', competence: 'arme1', pou: 'dex', cha: 'dex', pm: 'dex' };
+    const erreursDe = (b: Record<string, unknown>) => controlerLePilote(pilote({ combatSpirituel: b }, {}), fiche)
+        .filter(c => c.gravite === 'erreur').map(c => `${c.ou} ${c.message}`);
+    const absents = erreursDe({ ...bloc, sorts: 'sorts_absents', limite: 'limite_absente' });
+    expect(absents.some(e => e.startsWith('combat.combatSpirituel.sorts') && e.includes('« sorts_absents »'))).toBe(true);
+    expect(absents.some(e => e.startsWith('combat.combatSpirituel.limite') && e.includes('« limite_absente »'))).toBe(true);
+    // Présents sur la fiche, ou non déclarés (pilote 2.4.0) : aucune erreur.
+    expect(erreursDe({ ...bloc, sorts: 'arme1_degats', limite: 'dex' }).some(e => e.startsWith('combat.combatSpirituel'))).toBe(false);
+    expect(erreursDe(bloc).some(e => e.startsWith('combat.combatSpirituel'))).toBe(false);
+});
+
 it('un combat spirituel d’une autre mécanique est refusé', () => {
     const r = controlerLePilote(pilote({ combatSpirituel: { mecanique: 'autre', competence: 'arme1', pou: 'dex', cha: 'dex', pm: 'dex' } }, {}), fiche);
     expect(r.some(c => c.ou === 'combat.combatSpirituel.mecanique' && c.gravite === 'erreur')).toBe(true);

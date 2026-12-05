@@ -29,6 +29,15 @@ export interface PaireSpirituelle {
 
 export type Engagement = { ok: true; id: string } | { ok: false; raison: string };
 
+/**
+ * Un esprit tombé à 0 PM (§ 316) : qui l'a vaincu, proposé comme élève, et le sort qu'il a
+ * enseigné, **un seul** (p. 368 ; décision de David D3, 04/12).
+ */
+export interface EspritVaincu {
+    par?: string;
+    appris?: string;
+}
+
 interface CombatSpirituelState {
     paires: Record<string, PaireSpirituelle>;
     statuts: Record<string, StatutChamanique>;
@@ -43,6 +52,8 @@ interface CombatSpirituelState {
      * est réduite de moitié pendant les **deux rounds suivants** (décision prise en T6, 04/12).
      */
     moities: Record<string, number>;
+    /** Les esprits vaincus, par id de combattant (§ 316). */
+    vaincus: Record<string, EspritVaincu>;
     engager: (attaquantId: string, cibleId: string, round: number) => Engagement;
     marquerResolue: (id: string, round: number) => void;
     annoncerLeDesengagement: (id: string, camp: Camp | undefined) => void;
@@ -51,6 +62,9 @@ interface CombatSpirituelState {
     definirStatut: (combattantId: string, statut: StatutChamanique) => void;
     definirArmure: (combattantId: string, armure: number) => void;
     marquerLaMoitie: (combattantId: string, round: number) => void;
+    /** L'esprit tombe à 0 PM : son vainqueur, s'il est connu. Un sort déjà enseigné le reste. */
+    noterLeVaincu: (espritId: string, parId?: string) => void;
+    noterLeSortAppris: (espritId: string, sort: string, parId: string) => void;
     clore: () => void;
 }
 
@@ -79,6 +93,7 @@ export const useCombatSpirituelStore = create<CombatSpirituelState>()(
             armures: {},
             retraites: {},
             moities: {},
+            vaincus: {},
             engager: (attaquantId, cibleId, round) => {
                 if (attaquantId === cibleId) return { ok: false, raison: 'Un combattant ne s’engage pas contre lui-même.' };
                 const s = get();
@@ -107,12 +122,14 @@ export const useCombatSpirituelStore = create<CombatSpirituelState>()(
             definirStatut: (cid, statut) => set(s => ({ statuts: { ...s.statuts, [cid]: statut } })),
             definirArmure: (cid, armure) => set(s => ({ armures: { ...s.armures, [cid]: Math.max(0, Math.trunc(armure) || 0) } })),
             marquerLaMoitie: (cid, round) => set(s => ({ moities: { ...s.moities, [cid]: round } })),
-            clore: () => set({ paires: {}, statuts: {}, armures: {}, retraites: {}, moities: {} }),
+            noterLeVaincu: (eid, parId) => set(s => ({ vaincus: { ...s.vaincus, [eid]: { ...s.vaincus[eid], ...(parId ? { par: parId } : {}) } } })),
+            noterLeSortAppris: (eid, sort, parId) => set(s => ({ vaincus: { ...s.vaincus, [eid]: { par: parId, appris: sort } } })),
+            clore: () => set({ paires: {}, statuts: {}, armures: {}, retraites: {}, moities: {}, vaincus: {} }),
         }),
         {
             name: 'gmos-combat-spirituel',
             storage: stockageLocalDuMJ(),
-            partialize: s => ({ paires: s.paires, statuts: s.statuts, armures: s.armures, retraites: s.retraites, moities: s.moities }),
+            partialize: s => ({ paires: s.paires, statuts: s.statuts, armures: s.armures, retraites: s.retraites, moities: s.moities, vaincus: s.vaincus }),
         },
     ),
 );

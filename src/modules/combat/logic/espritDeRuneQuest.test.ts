@@ -44,6 +44,18 @@ describe('la fabrique', () => {
         expect(fabriquerUnEsprit(REGLE, { nom: 'x', pou: 12, cha: 10, competence: NaN })).toMatchObject({ ok: false });
     });
 
+    it('pilote 2.5.0 : écrit ses sorts au champ déclaré, sans doublon (§ 316, C9)', () => {
+        const r = fabriquerUnEsprit({ ...REGLE, sorts: 'sorts_spirituels' }, { nom: 'Ombre', pou: 18, cha: 12, competence: 70, sorts: ' Soins 2 ;\nDémoralisation, soins 2 ' });
+        expect(r.ok && r.combattant.sheetData?.sorts_spirituels).toBe('Soins 2, Démoralisation');
+        const vide = fabriquerUnEsprit({ ...REGLE, sorts: 'sorts_spirituels' }, { nom: 'Ombre', pou: 18, cha: 12, competence: 70, sorts: '  ' });
+        expect(vide.ok && 'sorts_spirituels' in (vide.combattant.sheetData ?? {})).toBe(false);
+    });
+
+    it('pilote 2.4.0 (sans champ de sorts) : les sorts saisis ne s’écrivent nulle part', () => {
+        const r = fabriquerUnEsprit(REGLE, { nom: 'Ombre', pou: 18, cha: 12, competence: 70, sorts: 'Soins 2' });
+        expect(r.ok && Object.values(r.combattant.sheetData ?? {})).not.toContain('Soins 2');
+    });
+
     it('propose POU × 5, la règle des éditions précédentes (p. 366)', () => {
         expect(competenceSuggeree(18)).toBe(90);
     });

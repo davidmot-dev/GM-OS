@@ -234,6 +234,122 @@ export function aZeroPointDeMagie(corporel: boolean): string {
         : 'réduit à 0 point de magie : un chaman peut le contrôler ; sinon il bat en retraite vers le monde des Esprits. Son vainqueur peut l’obliger à lui enseigner un sort qu’il connaît (p. 368-369).';
 }
 
+// ---- Frapper un esprit avec une arme ou un sort (p. 369) ------------------------------------
+//
+// Registre § 316, T1 (04/12/2026, David : « Continue Runequest », puis « commence T1 »). Un être
+// corporel peut attaquer un esprit engagé dans un combat spirituel avec des armes enchantées et
+// des sorts ; « la perte de points de magie causée par les armes physiques dépend de leur nature
+// magique ». L'armure spirituelle n'y compte pas (David, Q4, 04/12).
+
+export type NatureContreUnEsprit = 'arme-enchantee' | 'sort-augmente' | 'sort-offensif' | 'sans-effet';
+
+export const NATURES_CONTRE_UN_ESPRIT: Record<NatureContreUnEsprit, { libelle: string; regle: string }> = {
+    'arme-enchantee': {
+        libelle: 'Arme enchantée',
+        regle: 'Fer enchanté ou autre métal runique : ses dégâts normaux, sans le bonus de FOR+TAI (p. 369).',
+    },
+    'sort-augmente': {
+        libelle: 'Sort qui augmente les dégâts',
+        regle: 'Magie runique comme Arme de vérité : l’esprit ne perd que le bonus accordé par le sort — 1D8+1 sur une épée large (p. 369).',
+    },
+    'sort-offensif': {
+        libelle: 'Sort offensif',
+        regle: 'Un sort qui cause des dégâts, comme Disruption ou Éclair, blesse l’esprit (p. 369).',
+    },
+    'sans-effet': {
+        libelle: 'Bonus magique ou métal non enchanté',
+        regle: 'Vivelame, Lame de feu et les bonus magiques temporaires n’affectent pas la plupart des esprits, pas plus que le fer ordinaire (p. 369).',
+    },
+};
+
+export interface FormuleContreUnEsprit {
+    /** Les dés à lancer ; vides quand l'attaque ne blesse pas l'esprit. */
+    termes: Terme[];
+    /** « 1D8+1 », ou « — ». */
+    texte: string;
+    /** D'où vient la formule, page comprise. */
+    explication: string;
+}
+
+/**
+ * Ce qui se lance contre l'esprit, selon la nature de l'attaque.
+ * - `arme` : les dégâts de l'arme **sans** le bonus de FOR+TAI (l'appelant le retire, comme
+ *   `retirerLeBonusCompris`) ; ils servent à l'arme enchantée, et au sort qui augmente quand
+ *   aucun bonus n'est saisi (Arme de vérité double les dés de l'arme : le bonus vaut l'arme).
+ * - `sort` : les dégâts du sort offensif, ou le bonus du sort qui augmente.
+ */
+export function formuleContreUnEsprit(nature: NatureContreUnEsprit, o: { arme?: Terme[]; sort?: Terme[] }): FormuleContreUnEsprit {
+    const regle = NATURES_CONTRE_UN_ESPRIT[nature].regle;
+    const vide = (explication: string): FormuleContreUnEsprit => ({ termes: [], texte: '—', explication });
+    const rendre = (termes: Terme[], origine: string): FormuleContreUnEsprit => {
+        const t = regrouper(termes);
+        return { termes: t, texte: ecrireLesDegats(t), explication: `${origine} ${regle}` };
+    };
+    const arme = o.arme?.length ? o.arme : undefined;
+    const sort = o.sort?.length ? o.sort : undefined;
+    switch (nature) {
+        case 'sans-effet': return vide(regle);
+        case 'arme-enchantee':
+            return arme ? rendre(arme, 'Dégâts de l’arme.') : vide(`Dégâts de l’arme introuvables. ${regle}`);
+        case 'sort-augmente':
+            if (sort) return rendre(sort, 'Bonus du sort.');
+            return arme ? rendre(arme, 'Bonus du sort égal aux dégâts de l’arme.') : vide(`Saisir le bonus du sort. ${regle}`);
+        case 'sort-offensif':
+            return sort ? rendre(sort, 'Dégâts du sort.') : vide(`Saisir les dégâts du sort. ${regle}`);
+    }
+}
+
+/**
+ * Les PM que l'esprit perd : les dégâts lancés, entiers. Ni armure spirituelle (Q4), ni corps :
+ * l'esprit n'a ni PV ni localisations. Exemple du livre : une épée en fer enchanté qui cause 7
+ * points fait passer un esprit de 18 à 11 PM (p. 370).
+ */
+export function pmPerdusContreUnEsprit(nature: NatureContreUnEsprit, degats: number): { pm: number; explication: string } {
+    if (nature === 'sans-effet') return { pm: 0, explication: NATURES_CONTRE_UN_ESPRIT[nature].regle };
+    const pm = Math.max(0, Math.trunc(Number.isFinite(degats) ? degats : 0));
+    return { pm, explication: `${pm} PM perdus, sans armure spirituelle (p. 369).` };
+}
+
+// ---- Le butin : un sort de l'esprit vaincu (p. 368) ------------------------------------------
+
+/** Les sorts d'un esprit, saisis à son apparition : une ligne, une virgule ou un point-virgule les sépare. */
+export function lireLesSorts(texte: unknown): string[] {
+    if (typeof texte !== 'string') return [];
+    const vus = new Set<string>();
+    return texte.split(/[\n,;]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(s => {
+        const cle = s.toLocaleLowerCase('fr');
+        if (!s || vus.has(cle)) return false;
+        vus.add(cle);
+        return true;
+    });
+}
+
+/** Le nom du sort sans ses points : « Soins 2 » → « soins ». */
+const nomDuSort = (s: string) => s.replace(/\s*\(.*\)\s*$/, '').replace(/\s+\d+\s*$/, '').trim().toLocaleLowerCase('fr');
+
+export interface SortAjoute {
+    /** Le texte de la Magie spirituelle, la ligne ajoutée à la fin. */
+    texte: string;
+    ligne: string;
+    /** Le personnage connaissait déjà un sort du même nom : les deux lignes restent, la meneuse tranche. */
+    dejaConnu?: string;
+}
+
+/**
+ * Ajoute le sort appris à la Magie spirituelle du vainqueur, **sans rien effacer** : la fiche le
+ * range en texte libre, que le joueur écrit aussi. Un sort variable garde tous ses points (« Soins
+ * 2 ») : « le personnage prend possession de la totalité des points que celui-ci possède dans ce
+ * sort » (p. 368).
+ */
+export function ajouterUnSort(texte: unknown, sort: string, depuis?: string): SortAjoute {
+    const avant = typeof texte === 'string' ? texte.replace(/\s+$/, '') : '';
+    const propre = sort.trim().replace(/\s+/g, ' ');
+    const ligne = depuis?.trim() ? `${propre} (appris de ${depuis.trim()})` : propre;
+    const nom = nomDuSort(propre);
+    const dejaConnu = avant ? lireLesSorts(avant).find(s => nomDuSort(s) === nom) : undefined;
+    return { texte: avant ? `${avant}\n${ligne}` : ligne, ligne, ...(dejaConnu ? { dejaConnu } : {}) };
+}
+
 // ---- Les échecs critiques (p. 370) -----------------------------------------------------------
 
 /** Ce que GM-OS applique d'un effet ; le reste se dit, la meneuse le joue. */

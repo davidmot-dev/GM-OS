@@ -16101,7 +16101,7 @@ six campagnes et des deux films conformes, CRC des ZIP valides. Aucun lot régé
 ces constats. Aucun service lancé ni données personnelles lues. Les essais humains restent ceux
 des notices originales. [Périmètre, contrôles et reprise](2026-12-03-commit-noc-traveller-campagnes.md).
 
-### 315 · RuneQuest — le combat spirituel dans Combat-OS (spécifié) — 04/12/2026
+### 315 · RuneQuest — le combat spirituel dans Combat-OS (clos, essayé par David) — 04/12/2026
 
 David : « donne moi des idées de modules supplémentaires pour Runequest », puis « spécifie le
 combat spirituel ».
@@ -16147,13 +16147,57 @@ combat spirituel ».
   - La scène de la fiche HTML de RuneQuest attend désormais 60 s, comme Pendragon : le moteur de 53 Mo dépassait 15 s.
   - **Constaté puis corrigé le 04/12** (GM-OS fermé, dit par David) : le panneau vit dans la colonne de Combat-OS, **~215 px** (comme les rangs d'action) ; le titre de la paire et les noms se coupaient (« Ombre du tum… ») et l'étiquette « résolu ce round » passait sur trois lignes. Les noms et le titre passent désormais à la ligne, l'étiquette tient sur la sienne, et les deux listes d'« Engager » s'empilent (« contre »). Vérifié : `src/modules/combat` 129 fichiers, 967/967 ; `tsc -b` 0 ; eslint 0 ; capture refaite, 1/1.
 - **04/12, David** : « laisse-le dans Combat-OS, j'ai réimporté le pilote ». Le combat spirituel reste dans Combat-OS : ce n'est pas un module du catalogue « Modules du jeu », et RuneQuest n'en a aucun. Pilote 2.4.0 réimporté.
-- **Prochain geste : la fin de T9**, à faire par David : jouer un esprit contre Vasana dans Combat-OS, sous le bloc d'initiative, puis interroger l'Oracle.
+- **T9 fait par David le 04/12** (« T9 est fait ») : pilote 2.4.0 réimporté avec « Remplacer », un esprit joué contre Vasana dans Combat-OS, l'Oracle interrogé. **Chantier clos** : les 19 critères sont vérifiés par un essai ou par David à l'écran.
+- **Commits** : be472168 (le chantier), 04955054 (la décision Combat-OS), 16ae09b3 (les deux gardes), poussés le 04/12 avec 8b8718ed (Pendragon) et 47a0e606 (Delta Green).
+- **Reste** : rien dans ce chantier. Suites proposées à David le 04/12, non spécifiées : frapper un esprit avec une arme enchantée ou un sort (p. 369-370), le butin de l'esprit vaincu (p. 368), la possession et l'exorcisme (p. 370-371, 358), un bestiaire d'esprits (*Bestiaire de Glorantha*, absent de `livres.json`). Les deux premières sont spécifiées au § 316.
+
+### 316 · RuneQuest — frapper un esprit, et le butin de l'esprit vaincu — 04/12/2026
+
+> David, le 04/12 : « Continue Runequest » (après la clôture du § 315).
+
+- **Spécifié le 04/12** (skill `specifier-un-chantier`) : [2026-12-04-runequest-frapper-un-esprit.md](2026-12-04-runequest-frapper-un-esprit.md). Il compte 12 critères et 8 tâches ; T1 à T3, T5 et T6 touchent `src/`. Le chantier s'appuie sur le livre, p. 368-370 : une arme enchantée retire ses dégâts sans bonus de FOR+TAI, un sort qui augmente les dégâts ne compte que pour son bonus, un sort offensif compte en entier, et l'esprit s'oppose par son Combat spirituel. Le vainqueur prend un sort de l'esprit.
+- **Décisions de David, 04/12** :
+  - Q1 : on frappe sous le jet d'arme.
+  - Q2 : le butin fait partie du chantier, avec le pilote 2.5.0.
+  - Q3 : un esprit à 0 PM par une arme bat en retraite, comme au § 315.
+  - Q4 : l'armure spirituelle ne compte pas contre une arme ou un sort.
+  - Trois détails, D1 à D3, attendent sa confirmation, avec une recommandation pour chacun.
+- **Constaté** : « Porter le coup » sur un esprit affiche « Porté à … » sans rien écrire, parce que `porterUnCoupLocalise` ne trouve aucune zone. C'est corrigé par ce chantier (C1, T5).
+- **T1 fait le 04/12** (David : « Commence T1, gm os est fermé ») : la règle pure ajoutée à `combatSpirituelDeRuneQuest.ts`.
+  - `formuleContreUnEsprit` et `pmPerdusContreUnEsprit` : les quatre natures de la p. 369, sans armure spirituelle.
+  - `lireLesSorts` et `ajouterUnSort` : le butin s'ajoute à la fiche sans rien effacer.
+  - Vérifié : essai de la règle 30/30, `tsc -b` 0, eslint 0.
+- **T2 fait le 04/12** (« ok pour D3, lance T2 ») : `frapperUnEsprit`, `apprendreUnSort`, `estVaincu` et `sortsDeLEsprit` dans `combat/combatSpirituel.ts` ; le champ `vaincus` dans le magasin ; le type `sorts` et `limite` du pilote, avancé de T3.
+  - Vérifié : 139/139 avec les deux gardes, `src/modules/combat` 978/978, `tsc -b` 0, eslint 0.
+- **T3 fait le 05/12** (« lance T3 », GM-OS fermé) : pilote **2.5.0**. `combat.combatSpirituel` gagne `sorts` (`sorts_spirituels`) et `limite` (`limite_magie_spirituelle`).
+  - Le contrôle de la Forge (`controlesDuPilote.ts`) vérifie que ces deux champs, s'ils sont déclarés, existent sur la fiche.
+  - `fabriquerUnEsprit` écrit les sorts saisis à l'apparition, sans doublon (`SaisieDEsprit.sorts`).
+  - `finir_runequest.py` produit le pilote depuis l'export de David du 21/11. Il est livré dans `Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver`. Par rapport à la 2.4.0, seuls changent la version et les deux champs ; la fiche (320 champs) ne change pas.
+  - `outils/runequest/pilote.test.ts` vise la 2.5.0.
+  - Vérifié : le pilote exporté passe 21 essais et 0 constat de la Forge (`--config outils/runequest/vitest.config.mts`). `src/modules/forge/rules` et `src/modules/combat` passent 174 fichiers, 1722/1722. `tsc -b` 0, eslint 0.
+  - **Réimport par David** : Forge, importer le pilote, « Remplacer » (consignes : [AGENTS.md](../../AGENTS.md)). Rien à ressaisir.
+- **05/12 : D1 et D2 confirmés par David** (« ok pour D1 et D2, lance T4 ») : une spéciale ou un critique compte sans le bonus aux dégâts, sans parade ni esquive ; un sort offensif n'est pas opposé.
+- **T4, dessins livrés le 05/12** : un projet Stitch neuf par dessin. « Frapper l'esprit » (`4727513023880242264`) → `stitch/runequest-frapper-un-esprit/vignette-stitch.png`. « Butin » (`7423579489182797541`) → `stitch/runequest-butin/vignette-stitch.png`. Les écarts à corriger au codage sont dans la spécification, T4. Les dessins attendent le choix de David.
+- **05/12 : David retient les deux dessins** (« ok pour les deux dessins »).
+- **T5 fait le 05/12** (« lance T5, gm os est fermé ») : le bloc `FrapperLEsprit` de `RuneQuestAuJet.tsx`, au meneur, quand un esprit est au plateau.
+  - Il contient les menus Esprit, Nature et Par, l'opposition au CS de l'esprit, les dégâts sans bonus (la spéciale compte, D1), le sort offensif non opposé (D2) et « Frapper l'esprit » → `frapperUnEsprit`.
+  - `PorterLeCoup` n'offre plus les esprits (C1).
+  - Vérifié : `PanneauDeJet.runequest-esprit.test.tsx` 8/8 ; `session/components/fields`, `combat` et `dice` 274 fichiers, 2822/2822 ; `tsc -b` 0 ; eslint 0.
+- **T6 fait le 05/12** (« lance T6, gm os est fermé ») : `PanneauDuCombatSpirituel.tsx`, avec un pilote 2.5.0.
+  - « Faire paraître » gagne le champ « Sorts (magie spirituelle) ».
+  - La section « Butin — esprits vaincus » liste les esprits notés au magasin `vaincus` : choix du sort, élève (le vainqueur par défaut, D3), rappel de la Magie spirituelle et de la limite (C10), sort déjà connu, « Apprendre le sort » → `apprendreUnSort`. Une carte pillée se grise ; « Clore » vide la section.
+  - Vérifié : `PanneauDuCombatSpirituel.test.tsx` 18/18 (6 nouveaux) ; `combat`, `session/components/fields`, `dice` et les deux gardes des magasins 277 fichiers, 2904/2904 ; `tsc -b` 0 ; eslint 0.
+- **T7 fait le 05/12** (« lance T7 ») : corpus `combat-spirituel.md` (le geste dans GM-OS, cas limites 10 à 14, relus p. 368-370) ; manuel 54 (section « Frapper un esprit, et le butin », deux captures) et manuel 53 ; scène e2e et captures `jeu-runequest-frapper-un-esprit` et `jeu-runequest-butin` ; synthèse des pilotes, RQ-A8.
+  - Vérifié : `corpusDerivable.test.ts` 188/188 ; `tsc -b` 0 ; eslint 0 ; `npm run build` puis la capture de RuneQuest avec le seul pilote 2.5.0, 1/1.
+- **T8 fait par David le 05/12** : « j'ai réimporté le pilote, T8 est fait ». Pilote 2.5.0 réimporté avec « Remplacer » et essayé à la table. **Chantier clos.**
+- **Reste** : rien dans ce chantier. Hors champ, non spécifiés : la possession et l'exorcisme (p. 370-371, 358), le contrôle d'un esprit par un chaman, un bestiaire d'esprits (*Bestiaire de Glorantha*, absent de `livres.json`).
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 251 | **RuneQuest — le combat spirituel** | § 315 ; livré, à essayer par David — T1 à T8 faits le 04/12 (pilote 2.4.0, panneau, corpus, capture, manuels, synthèse RQ-A7) | T9 : pilote 2.4.0 réimporté par David le 04/12 ; reste un esprit joué contre Vasana | Largeur du panneau retouchée le 04/12 (noms et titre à la ligne), capture refaite |
+| 252 | **RuneQuest — frapper un esprit, et le butin** | § 316 ; clos, essayé par David — 05/12 | — | — |
+| 251 | **RuneQuest — le combat spirituel** | § 315 ; 🟢 clos, livré et essayé par David le 04/12 (pilote 2.4.0, RQ-A7) | — (suites proposées, non spécifiées) | — |
 | 250 | **NOC, Traveller et campagnes — commits** | § 314 ; consolidation demandée le 03/12, 787 contrôles dont deux échecs explicites conservés ; intégrité des livraisons vérifiée | Lire la note de consolidation ; essais humains distincts | Aucun push demandé |
 | 249 | **Pendragon — l'armure des chevaux** | § 313 ; 🟢 livré et essayé par David le 03/12 ; pilote inchangé | — | — |
 | 248 | **Pendragon — l'élevage des chevaux** | § 312 ; 🟢 spécifié, livré et essayé par David le 03/12 ; pilote inchangé | — | — |

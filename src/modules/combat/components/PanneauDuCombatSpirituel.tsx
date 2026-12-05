@@ -4,11 +4,14 @@ import { useCombatStore } from '../useCombatStore';
 import { useSessionOSStore } from '../../session/useSessionOSStore';
 import { useCombatSpirituelStore, pairesAuPlateau, peutSeResoudre, type PaireSpirituelle } from '../useCombatSpirituelStore';
 import {
-    danseSpirituelle, faireParaitreUnEsprit, lireLaCote, resoudreLaPaire,
+    apprendreUnSort, danseSpirituelle, faireParaitreUnEsprit, lireLaCote, resoudreLaPaire, sortsDeLEsprit,
     type CompteRendu, type CoteLue,
 } from '../combatSpirituel';
-import { competenceSuggeree } from '../logic/espritDeRuneQuest';
-import { LIBELLES_DES_STATUTS, type StatutChamanique } from '../../dice/systemes/combatSpirituelDeRuneQuest';
+import { competenceSuggeree, type RegleDuCombatSpirituel } from '../logic/espritDeRuneQuest';
+import { valeursDuCombattant } from '../ficheDesCombattants';
+import { valeurDuChamp } from '../logic/SanteDuCombattant';
+import { LIBELLES_DES_STATUTS, ajouterUnSort, lireLesSorts, type StatutChamanique } from '../../dice/systemes/combatSpirituelDeRuneQuest';
+import type { EspritVaincu } from '../useCombatSpirituelStore';
 import { DiceEngine } from '../../dice/DiceEngine';
 import { Etiquette, Jauge, Separateur } from '../../../components/socle';
 import type { Combatant } from '../types';
@@ -48,12 +51,13 @@ const troisD6 = () => DiceEngine.roll(6) + DiceEngine.roll(6) + DiceEngine.roll(
 
 // ---- Faire paraître un esprit --------------------------------------------------------------
 
-const FaireParaitre: React.FC<{ incarnes: Combatant[] }> = ({ incarnes }) => {
+const FaireParaitre: React.FC<{ incarnes: Combatant[]; avecSorts: boolean }> = ({ incarnes, avecSorts }) => {
     const [ouvert, setOuvert] = useState(false);
     const [nom, setNom] = useState('');
     const [pou, setPou] = useState('');
     const [cha, setCha] = useState('');
     const [competence, setCompetence] = useState('');
+    const [sorts, setSorts] = useState('');
     const [contre, setContre] = useState('');
     const [message, setMessage] = useState<string | null>(null);
     const pouLu = entier(pou);
@@ -61,12 +65,12 @@ const FaireParaitre: React.FC<{ incarnes: Combatant[] }> = ({ incarnes }) => {
 
     const paraitre = () => {
         const r = faireParaitreUnEsprit(
-            { nom, pou: pouLu ?? NaN, cha: entier(cha) ?? NaN, competence: entier(competence) ?? suggestion ?? NaN },
+            { nom, pou: pouLu ?? NaN, cha: entier(cha) ?? NaN, competence: entier(competence) ?? suggestion ?? NaN, ...(avecSorts ? { sorts } : {}) },
             contre || undefined,
         );
         if (!r.ok) { setMessage(r.raison); return; }
         setMessage(r.raison ?? null);
-        setNom(''); setPou(''); setCha(''); setCompetence(''); setContre('');
+        setNom(''); setPou(''); setCha(''); setCompetence(''); setSorts(''); setContre('');
         if (!r.raison) setOuvert(false);
     };
     const ordinaire = () => { setPou(String(troisD6() + 6)); setCha(String(troisD6())); };
@@ -100,6 +104,14 @@ const FaireParaitre: React.FC<{ incarnes: Combatant[] }> = ({ incarnes }) => {
                             title="Le livre donne la compétence par espèce (Bestiaire) ; POU×5 est la suggestion des éditions précédentes (p. 366)."
                             className={`${champ} ${chiffres}`} />
                     </label>
+                    {/* § 316, pilote 2.5.0 : les sorts restent sur la fiche de plateau de l'esprit, pour son vainqueur. */}
+                    {avecSorts && (
+                        <label className="block text-ui-10 font-bold text-app-muted">Sorts (magie spirituelle)
+                            <textarea aria-label="Sorts de l’esprit" rows={2} value={sorts} onChange={e => setSorts(e.target.value)}
+                                placeholder="Soins 2, Démoralisation" className={`${champ} resize-y`} />
+                            <span className="block font-normal">séparés par des virgules ; son vainqueur en apprendra un (p. 368)</span>
+                        </label>
+                    )}
                     <label className="block text-ui-10 font-bold text-app-muted">Contre
                         <select aria-label="Engager l’esprit contre" value={contre} onChange={e => setContre(e.target.value)} className={champ}>
                             <option value="">— personne pour l’instant —</option>
@@ -284,6 +296,92 @@ const Paire: React.FC<{ paire: PaireSpirituelle; a: CoteLue; b: CoteLue; round: 
         );
     };
 
+// ---- Le butin : un sort de l'esprit vaincu (§ 316, p. 368) ---------------------------------------
+
+/**
+ * Une carte du butin. Dessin choisi par David le 05/12 (`stitch/runequest-butin/vignette-stitch.png`) :
+ * un choix par sort (boutons radio, c'est un choix unique), l'élève parmi les incarnés, proposé
+ * par défaut au vainqueur (D3), la Magie spirituelle de l'élève et sa limite **rappelées**
+ * (C10 : la fiche range ses sorts en texte libre, GM-OS ne compte pas). Une carte pillée se grise.
+ */
+const CarteDuButin: React.FC<{ esprit: Combatant; vaincu: EspritVaincu; regle: RegleDuCombatSpirituel; incarnes: Combatant[] }> =
+    ({ esprit, vaincu, regle, incarnes }) => {
+        const sorts = sortsDeLEsprit(esprit, regle);
+        const vainqueur = incarnes.find(c => c.id === vaincu.par);
+        const [sort, setSort] = useState('');
+        const [eleve, setEleve] = useState('');
+        const [message, setMessage] = useState<string | null>(null);
+        const s = sort && sorts.includes(sort) ? sort : sorts[0] ?? '';
+        const e = eleve && incarnes.some(c => c.id === eleve) ? eleve : vainqueur?.id ?? incarnes[0]?.id ?? '';
+        const lEleve = incarnes.find(c => c.id === e);
+
+        if (vaincu.appris) {
+            const qui = incarnes.find(c => c.id === vaincu.par)?.name;
+            return (
+                <section aria-label={`Butin de ${esprit.name}`} data-butin-pille
+                    className="space-y-1 rounded-sm border border-app-border bg-app-surface-2 p-2 text-ui-10 opacity-75">
+                    <p className="break-words font-bold leading-tight text-app-muted">{esprit.name}</p>
+                    <Etiquette ton="succes" className="!px-1 !text-ui-10 normal-case">{vaincu.appris} appris{qui ? ` par ${qui}` : ''}</Etiquette>
+                    <p className="text-app-muted">Un seul sort par esprit vaincu (p. 368).</p>
+                </section>
+            );
+        }
+
+        const valeurs = lEleve ? valeursDuCombattant(lEleve) : {};
+        const connus = regle.sorts ? lireLesSorts(valeurs[regle.sorts]) : [];
+        const limite = regle.limite ? valeurDuChamp(valeurs, regle.limite) : undefined;
+        const deja = s && regle.sorts ? ajouterUnSort(valeurs[regle.sorts], s).dejaConnu : undefined;
+        const apprendre = () => {
+            const r = apprendreUnSort(esprit.id, e, s);
+            setMessage(r.ok ? null : r.raison);
+        };
+
+        return (
+            <section aria-label={`Butin de ${esprit.name}`} data-butin className="space-y-1.5 rounded-sm border border-app-border bg-app-surface p-2 text-ui-10">
+                <div className="space-y-0.5">
+                    <p className="break-words font-bold leading-tight text-app-text">{esprit.name}</p>
+                    {/* Mûre pleine, comme le bandeau 0 PM des paires (le ton « danger » d'Etiquette n'est qu'une teinte). */}
+                    <span className="inline-block rounded-sm bg-etat-danger px-1 text-ui-10 font-bold text-app-on-accent">0 PM · vaincu</span>
+                </div>
+                <p data-vainqueur className="text-app-muted">{vainqueur ? `Vaincu par ${vainqueur.name}` : 'Vainqueur inconnu : choisir l’élève.'}</p>
+                {sorts.length === 0 ? (
+                    <p className="text-app-muted">Aucun sort saisi à son apparition : rien à apprendre.</p>
+                ) : (
+                    <>
+                        <fieldset className="space-y-0.5">
+                            <legend className="sr-only">Sort à apprendre de {esprit.name}</legend>
+                            {sorts.map(x => (
+                                <label key={x} className="flex items-start gap-1.5 text-ui-11 text-app-text">
+                                    <input type="radio" name={`butin-${esprit.id}`} value={x} checked={x === s} onChange={() => setSort(x)}
+                                        className="mt-0.5 accent-[var(--accent)]" />
+                                    <span className="break-words">{x}</span>
+                                </label>
+                            ))}
+                        </fieldset>
+                        <label className="block font-bold text-app-muted">Élève
+                            <select aria-label={`Élève de ${esprit.name}`} value={e} onChange={ev => setEleve(ev.target.value)} className={champ}>
+                                {incarnes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                            </select>
+                        </label>
+                        {lEleve && (
+                            <p data-rappel-limite className="text-app-muted">
+                                Magie spirituelle de {lEleve.name} : {connus.length ? connus.join(', ') : 'aucune'}
+                                {limite !== undefined ? ` · limite (CHA) ${limite} — à vérifier.` : '.'}
+                            </p>
+                        )}
+                        {deja && lEleve && <p data-deja-connu className="text-etat-alerte">{lEleve.name} connaît déjà {deja} : les deux lignes resteront.</p>}
+                        {message && <p role="status" className="text-etat-alerte">{message}</p>}
+                        <button type="button" onClick={apprendre} disabled={!s || !e}
+                            title="« Un aventurier ayant vaincu un esprit peut s’emparer de l’un des sorts de magie spirituelle de celui-ci » (p. 368)."
+                            className="w-full rounded-sm bg-accent px-2 py-1 text-ui-11 font-bold text-app-on-accent hover:opacity-90 disabled:opacity-40">
+                            Apprendre le sort
+                        </button>
+                    </>
+                )}
+            </section>
+        );
+    };
+
 // ---- Le panneau -------------------------------------------------------------------------------
 
 interface Fermee { id: string; titre: string; rendu: CompteRendu }
@@ -299,6 +397,7 @@ const PanneauDuCombatSpirituel: React.FC = () => {
     useCombatSpirituelStore(s => s.statuts);
     useCombatSpirituelStore(s => s.armures);
     useCombatSpirituelStore(s => s.moities);
+    const vaincus = useCombatSpirituelStore(s => s.vaincus);
     const clore = useCombatSpirituelStore(s => s.clore);
     const [rendus, setRendus] = useState<Record<string, CompteRendu>>({});
     const [fermees, setFermees] = useState<Fermee[]>([]);
@@ -308,6 +407,9 @@ const PanneauDuCombatSpirituel: React.FC = () => {
     const engagees = pairesAuPlateau(paires, parId.keys());
     const esprits = combattants.filter(c => c.desincarne);
     const incarnes = combattants.filter(c => !c.desincarne);
+    // Le butin (§ 316) : les esprits du plateau notés vaincus — par une paire ou par une frappe.
+    // Lu dans le magasin, pas aux PM : « Clore » le vide, et un sort enseigné ne se reprend pas.
+    const butin = regle.sorts ? esprits.filter(c => vaincus[c.id]) : [];
 
     const noterLeRendu = (p: PaireSpirituelle, titre: string) => (r: CompteRendu) => {
         if (r.fermee) {
@@ -326,7 +428,7 @@ const PanneauDuCombatSpirituel: React.FC = () => {
                 <Sun aria-hidden size={20} className="text-[var(--app-frame-accent)]" />
             </header>
             <div className="space-y-3 p-2">
-                <FaireParaitre incarnes={incarnes} />
+                <FaireParaitre incarnes={incarnes} avecSorts={!!regle.sorts} />
                 <Engager esprits={esprits} autres={combattants} round={round} />
 
                 {engagees.map(p => {
@@ -354,7 +456,15 @@ const PanneauDuCombatSpirituel: React.FC = () => {
                     <p className="text-ui-10 text-app-muted">Aucun esprit au plateau. Seul un être désincarné engage le combat spirituel (p. 366).</p>
                 )}
 
-                {(engagees.length > 0 || fermees.length > 0) && (
+                {butin.length > 0 && (
+                    <section aria-label="Butin — esprits vaincus" data-section-butin className="space-y-2">
+                        <Separateur className="!py-0.5" />
+                        <h4 className="font-display text-ui-11 font-bold uppercase tracking-wider text-accent">Butin — esprits vaincus</h4>
+                        {butin.map(c => <CarteDuButin key={c.id} esprit={c} vaincu={vaincus[c.id]} regle={regle} incarnes={incarnes} />)}
+                    </section>
+                )}
+
+                {(engagees.length > 0 || fermees.length > 0 || butin.length > 0) && (
                     <button type="button" onClick={() => { clore(); setRendus({}); setFermees([]); }}
                         title="Défait toutes les paires ; les PM perdus restent sur les fiches."
                         className="w-full rounded-sm border border-[var(--app-frame-bg)] px-2 py-1 text-ui-11 font-bold text-app-text hover:bg-app-surface-2">
