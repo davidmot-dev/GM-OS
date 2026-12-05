@@ -47,9 +47,8 @@ export const useRoundDuVoyageurStore = create<RoundDuVoyageurState>()(
                     phase: 1, engagement: false,
                     declarations: Object.fromEntries(Object.entries(s.declarations).map(([id, { d6: _d6, ...d }]) => [id, { ...d, charge: false }])),
                 }));
-                const combat = useCombatStore.getState();
-                useCombatStore.setState({ round: combat.round + 1 });
-                combat.broadcastSync();
+                // Le numéro + 1 et la durée des statuts, comme un round de tours (§ 1 bis, 05/12/2026).
+                useCombatStore.getState().avancerLeRound();
             },
             clore: () => set({ phase: 1, engagement: true, declarations: {} }),
         }),

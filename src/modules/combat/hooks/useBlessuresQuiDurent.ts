@@ -7,6 +7,7 @@ import { blessuresDe, cleDesBlessures, totalDuCombattant } from '../blessuresQui
 import { perdreAuTotal } from '../coupsLocalises';
 import { auPassageDuRound, roundsRestants } from '../logic/blessuresDeRuneQuest';
 import { zonesDuCombattant } from '../logic/coupsDeRuneQuest';
+import { porteLEtiquetteDeMort } from '../logic/RecitDuCombat';
 import type { Combatant } from '../types';
 import { useBlessuresDeRuneQuestStore } from '../useBlessuresDeRuneQuestStore';
 import { useCombatStore } from '../useCombatStore';
@@ -16,7 +17,7 @@ import { useCombatStore } from '../useCombatStore';
  * T3 (05/12/2026).
  *
  * ⛔ **On suit le numéro du round, pas `nextTurn`.** En RuneQuest, « Round suivant » des rangs
- * d'action pose `round + 1` sans passer par le tour suivant de Combat-OS (constat du § 1 bis, 05/12) :
+ * d'action avance le round d'un bloc (`avancerLeRound`), sans passer par le tour suivant de Combat-OS :
  * s'accrocher au tour aurait manqué la moitié des rounds (C2). Chaque round franchi se traite **une
  * seule fois** : le dernier traité est gardé au magasin, persisté (C9). Un retour en arrière ne traite
  * rien ; un round qui repart à 1 ou une autre scène recale le compte sans rien traiter.
@@ -37,8 +38,8 @@ const nomDeLaZone = (cle: string) => LOCALISATIONS.find(l => l.cle === cle)?.lab
 /** Seules la tête, la poitrine et l'abdomen saignent (p. 148). */
 const HEMORRAGIE_DE: Record<string, string> = { tete: 'de la tête', poitrine: 'de la poitrine', abdomen: 'de l’abdomen' };
 
-/** Le statut « Mort » (`dead` de la carte). Pas l'icône 💀 : « maudit » (`cursed`) la porte aussi. */
-const estMort = (c: Combatant) => c.statuses?.some(s => ['mort', 'dead'].includes(s.name.toLowerCase())) ?? false;
+/** Le statut « Mort » (`dead` de la carte, ou `mort`) : la règle commune du récit et de la Galerie. */
+const estMort = (c: Combatant) => porteLEtiquetteDeMort(c);
 
 /** La fiche tenue par la campagne pour un PJ ou un PNJ de la Galerie, sinon celle du plateau. */
 function ficheDe(c: Combatant): Record<string, unknown> | undefined {

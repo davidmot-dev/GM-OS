@@ -443,14 +443,15 @@ la carte porte la même icône 💀 que `dead` (`CombatCard.tsx`, liste des stat
 combat (`RecitDuCombat.ts`, l. 98) et la synchronisation d'un PNJ vers la Galerie
 (`useCombatStore.ts`, l. 1515) reconnaissent le mort à `name === 'mort'` **ou** à l'icône 💀 : un PNJ
 maudit est compté parmi les morts au récit et écrit `status: 'dead'` dans la Galerie. Non traité :
-hors du § 317, dont le crochet lit désormais le nom seul (`dead`, `mort`).
+hors du § 317, dont le crochet lit désormais le nom seul (`dead`, `mort`). **✅ Corrigé le 05/12
+(§ 318).**
 
 **05/12/2026 — Les statuts à durée ne s'éteignent pas en RuneQuest, Degenesis et au Voyageur (§ 317).**
 « Round suivant » des rangs d'action (`useRangsDActionStore.roundSuivant`), comme ceux de Degenesis
 (`useRoundDeDegenesisStore`) et du Voyageur (`useRoundDuVoyageurStore`), pose `round + 1` sans
 passer par `nextTurn`, seul à appeler `processStatusDurations`. Un statut de 3 rounds posé à la main
 dans Combat-OS ne s'éteint donc jamais dans ces jeux. Non traité : hors du § 317, qui ne s'appuie
-que sur le numéro du round.
+que sur le numéro du round. **✅ Corrigé le 05/12 (§ 318).**
 
 **25/11/2026 — Fire HD 8, essai T15 (§ 256) : quatre défauts des tablettes, vus sur la vraie
 Fire.** Détail et captures dans la [spécification](2026-11-15-fire-hd8-interface.md) (T15) et
@@ -16224,11 +16225,20 @@ David : « On continue les modules Runequest ? », puis « Blessures qui durent 
 - **T7, la passation (05/12)** : corpus `docs/systems/runequest/rules/sante-et-blessures.md` complété, relu contre le livre — le combat au sol (÷ 2 à l'attaque, parade inchangée, +40 % pour qui attaque, p. 147) et les délais en rounds (p. 137), note de relecture, `empreinte` intacte ; manuels 53 (ligne RuneQuest, ligne « Coups localisés ») et 54 (« Les blessures qui durent — 05/12/2026 », reste à la table) ; scène e2e RQ-A9 dans `e2e/capturesDesJeux.spec.ts` (un broo touché de 4 à l'abdomen au round 2 : au sol, 47 rounds au round 5 ; son jet à la lance, 50 % ÷ 2 = 25 %) ; Vasana, neutralisée par son bras au double, est soignée avant les rangs d'action. Captures `jeu-runequest-blessures`, `jeu-runequest-au-sol` et `jeu-runequest-coups-localises` (qui montre désormais « Neutralisé ») copiées dans `documentation/User Guides/captures/`. Synthèse : ligne RQ-A9, vue d'ensemble, « Après ces lots » et le reste. **Vérifié** : `corpusDerivable.test.ts` 188/188 ; `npm run build` ; `npx playwright test e2e/capturesDesJeux.spec.ts --grep runequest` 1/1 (pilote 2.5.0), images relues.
 - **Limite constatée en T7, levée le 05/12** : le jet d'un **personnage**, lancé depuis sa fiche, ne savait pas qui est au sol. David : « oui, fais-le pour la fiche du personnage ». `PanneauDeJet.tsx` lit désormais, quand aucune carte ne le lui dit et que le personnage est au plateau, lui au sol sur sa fiche et la cible de sa carte (`raisonDEtreAuSol`) ; hors du plateau, rien. **Vérifié** : `PanneauDeJet.runequest-au-sol.test.tsx` (neuf, 4 essais) ; `src/modules/session`, `src/modules/combat`, `src/modules/dice` et les deux gardes, 4 571 essais ; `npx tsc -b` 0 ; eslint propre ; capture e2e RuneQuest 1/1, nouvelle image `jeu-runequest-cible-au-sol` (Vasana, sa carte visant le broo au sol : + 40). Manuels 53 et 54, synthèse et spécification mis à jour.
 - **Reste** : rien. Hors champ, non spécifiés : guérison naturelle, membres amputés, poisons et maladies ; deux défauts voisins au § 1 bis (le « maudit » pris pour mort, les statuts à durée qui ne s'éteignent pas avec « Round suivant »).
+### 318 · Deux défauts du § 1 bis : le « maudit » pris pour mort, les statuts qui ne s'éteignent pas — 05/12/2026
+
+David : « corrige les deux défauts du § 1 bis ».
+
+- **Le mort se reconnaît à son nom** : `porteLEtiquetteDeMort` (`src/modules/combat/logic/RecitDuCombat.ts`) lit `dead` (le statut de la carte) ou `mort` (posé à la main), plus l'icône 💀 que « maudit » (`cursed`) porte aussi. La synchronisation vers la Galerie (`useCombatStore.ts`, `isMort`) et le crochet des blessures de RuneQuest (`useBlessuresQuiDurent.ts`) passent par elle : une seule règle. Le récit, qui ne reconnaissait `dead` que par l'icône, le reconnaît par son nom.
+- **« Round suivant » fait décroître les statuts** : nouvelle action `avancerLeRound` de `useCombatStore` — le numéro + 1 et `processStatusDurations` pour chaque combattant, comme un round complet de `nextTurn` ; le tour actif ne bouge pas. Les trois « Round suivant » qui posaient `round + 1` l'appellent : rangs d'action de RuneQuest (`useRangsDActionStore`), Degenesis (`useRoundDeDegenesisStore`), Voyageur (`useRoundDuVoyageurStore`).
+- **Vérifié** : `avancerLeRound.test.ts` (neuf, 4 essais : l'action et les trois « Round suivant ») ; `RecitDuCombat.test.ts` (2 neufs) et `useCombatStore.sync.test.ts` (1 neuf : un PNJ maudit reste vivant dans la Galerie) ; combat, séance, dés, journal et les deux gardes, 4 701 essais ; `npx tsc -b` 0 ; eslint propre.
+- **Essayé par David le 05/12** (« c'est testé, commit et pousse »). Reste : rien.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 254 | **Deux défauts du § 1 bis : « maudit » pris pour mort, statuts au « Round suivant »** | § 318 ; 🟢 corrigés et essayés par David le 05/12 | — | — |
 | 253 | **RuneQuest — les blessures qui durent** | § 317 ; 🟢 clos, livré et essayé par David le 05/12 (RQ-A9, pilote inchangé) | — | — |
 | 252 | **RuneQuest — frapper un esprit, et le butin** | § 316 ; clos, essayé par David — 05/12 | — | — |
 | 251 | **RuneQuest — le combat spirituel** | § 315 ; 🟢 clos, livré et essayé par David le 04/12 (pilote 2.4.0, RQ-A7) | — (suites proposées, non spécifiées) | — |

@@ -48,9 +48,8 @@ export const useRangsDActionStore = create<RangsDActionState>()(
                     declarations: Object.fromEntries(Object.entries(s.declarations).map(([id, d]) =>
                         [id, { ...d, preparations: 0, deplacement: 0, surprise: 'aucune' as const, armeVersSort: false, ajustement: 0 }])),
                 }));
-                const combat = useCombatStore.getState();
-                useCombatStore.setState({ round: combat.round + 1 });
-                combat.broadcastSync();
+                // Le numéro + 1 et la durée des statuts, comme un round de tours (§ 1 bis, 05/12/2026).
+                useCombatStore.getState().avancerLeRound();
             },
             clore: () => set({ declarations: {}, reports: {}, renonces: {} }),
         }),

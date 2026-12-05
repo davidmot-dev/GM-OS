@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { raconterLeCombat, ajouterUnCoup, faitsVierges } from './RecitDuCombat';
+import { raconterLeCombat, ajouterUnCoup, faitsVierges, porteLEtiquetteDeMort } from './RecitDuCombat';
 import type { CombattantRaconte, FaitsDArmes } from './RecitDuCombat';
 
 const combattant = (
@@ -217,5 +217,18 @@ describe('un combattant tombé sans étiquette « Mort »', () => {
 
         expect(recit).toContain('**Pertes :** Aucune');
         expect(recit).toContain('**Survivants :**');
+    });
+});
+
+describe('l’étiquette « Mort » se lit au nom, pas à l’icône (§ 1 bis, 05/12/2026)', () => {
+    it('« Mort » posé à la main et `dead` du menu de la carte', () => {
+        expect(porteLEtiquetteDeMort({ statuses: [{ name: 'Mort' }] })).toBe(true);
+        expect(porteLEtiquetteDeMort({ statuses: [{ name: 'dead', icon: '💀' } as { name: string }] })).toBe(true);
+    });
+
+    it('« maudit » (`cursed`) porte aussi 💀 : il n’est pas mort', () => {
+        expect(porteLEtiquetteDeMort({ statuses: [{ name: 'cursed', icon: '💀' } as { name: string }] })).toBe(false);
+        expect(porteLEtiquetteDeMort({ statuses: [] })).toBe(false);
+        expect(porteLEtiquetteDeMort({})).toBe(false);
     });
 });

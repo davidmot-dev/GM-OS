@@ -93,9 +93,15 @@ export const estTombe = (c: CombattantRaconte): boolean =>
  * Extraite pour n'être écrite qu'une fois : elle vivait recopiée dans
  * `propagateStatusToSession`, qui pouvait donc dériver de celle-ci sans que
  * rien ne le signale.
+ *
+ * **Le nom, pas l'icône** (registre § 1 bis, corrigé le 05/12/2026) : « maudit »
+ * (`cursed`) porte la même icône 💀 que « Mort » (`dead`) dans le menu des statuts
+ * de la carte ; un PNJ maudit était compté parmi les morts au récit et inscrit mort
+ * dans la Galerie. On reconnaît `dead`, celui de la carte, et `mort`, posé à la main.
  */
-export const porteLEtiquetteDeMort = (c: CombattantRaconte): boolean =>
-    c.statuses.some(s => s.name.toLowerCase() === 'mort' || s.icon === '💀');
+const NOMS_DE_LA_MORT = new Set(['dead', 'mort']);
+export const porteLEtiquetteDeMort = (c: { statuses?: readonly { name: string }[] }): boolean =>
+    (c.statuses ?? []).some(s => NOMS_DE_LA_MORT.has(s.name.trim().toLowerCase()));
 
 /**
  * Ce qu'un combattant a traversé, en une ligne.

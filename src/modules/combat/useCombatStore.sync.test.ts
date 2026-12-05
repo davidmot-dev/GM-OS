@@ -96,4 +96,17 @@ describe('Combat-OS to Session-OS Alignment', () => {
             status: 'dead'
         }));
     });
+
+    // § 1 bis (05/12/2026) : « maudit » porte la même icône 💀 que « Mort » ; il ne tue pas dans la Galerie.
+    it('a cursed combatant (💀 icon) stays alive in Session-OS', () => {
+        useCombatStore.getState().addCombatant({
+            name: 'Cursed PNJ', init: 0, hp: 10, hpMax: 10, isPlayer: false, faction: 'neutral',
+            sourceEntityId: 'npc-4', statuses: [],
+        });
+        const id = useCombatStore.getState().combatants[0].id;
+        mockUpdateEntity.mockClear();
+        useCombatStore.getState().addStatus(id, { name: 'cursed', duration: 10, icon: '💀' });
+        expect(mockUpdateEntity).toHaveBeenCalledWith('npc-4', expect.objectContaining({ status: 'alive' }));
+        expect(mockUpdateEntity).not.toHaveBeenCalledWith('npc-4', expect.objectContaining({ status: 'dead' }));
+    });
 });

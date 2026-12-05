@@ -637,6 +637,14 @@ interface CombatState {
      * ait un sens.
      */
     setCurrentTurnTo: (combatantId: string) => void;
+    /**
+     * **Le round suivant, d'un bloc** — registre § 1 bis, corrigé le 05/12/2026. Les jeux qui jouent
+     * le round entier par leur propre panneau (rangs d'action de RuneQuest, rounds de Degenesis et du
+     * Voyageur) avançaient le numéro sans passer par `nextTurn` : la durée des statuts ne décroissait
+     * jamais. Ici, comme un round complet de `nextTurn` : le numéro + 1, et chaque combattant voit ses
+     * statuts décroître d'un cran (`processStatusDurations`).
+     */
+    avancerLeRound: () => void;
     /** Réinitialise les rounds et les initiatives sans vider la liste */
     resetCombat: () => void;
 
@@ -1409,6 +1417,14 @@ export const useCombatStore = create<CombatState>()(
                 get().broadcastSync();
             },
 
+            avancerLeRound: () => {
+                set(s => ({
+                    round: s.round + 1,
+                    combatants: s.combatants.map(c => ({ ...c, statuses: processStatusDurations(c.statuses) })),
+                }));
+                get().broadcastSync();
+            },
+
             setCurrentTurnTo: (combatantId) => {
                 if(piloteActif()?.combat?.alien?.actions){const i=get().combatants.findIndex(c=>c.id===combatantId);if(i>=0)set({currentTurnIdx:i});get().broadcastSync();return;}
                 set((state) => {
@@ -1512,7 +1528,8 @@ export const useCombatStore = create<CombatState>()(
                     }
                     
                     // 2. Sync Narrative & Status
-                    const isMort = combatant.statuses.some(s => s.name.toLowerCase() === 'mort' || s.icon === '💀');
+                    // Le nom, pas l'icône 💀 que « maudit » porte aussi (§ 1 bis, 05/12/2026).
+                    const isMort = porteLEtiquetteDeMort(combatant);
                     const entityUpdates: Partial<Entity> = {
                         status: isMort ? 'dead' : 'alive',
                         roleplayingNotes: combatant.roleplayingNotes,
