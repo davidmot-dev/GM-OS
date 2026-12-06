@@ -6,8 +6,10 @@ import RQ from '../../../../docs/systems/runequest/livres.json?raw';
 import {
     cleDeLaFiche, controlerLesLivres, decalageDepuis, demandeDOuvertureValide, demandePourLeLivre, ecrireLesLivres,
     enregistrerLeLivre, lireLesLivres, livreDeLaDemande, livreDeLaFiche, livreDeLaSource, mesurerLeDecalage, pageDuPdf,
+    livreDeLIndexServi, pagesCiteesParLaFiche,
     pagesAEchantillonner, racineDeJeuValide, racineDuJeuDeLaFiche, retirerLeLivre,
 } from './livres';
+import TORG_SANTE from '../../../../docs/systems/torg/rules/sante-et-blessures.md?raw';
 import { cheminDesLivres, corpusDeSupplement } from '../../../../electron/corpusSysteme';
 
 /**
@@ -177,5 +179,36 @@ describe('ouvrir le livre à la page (étapes C et D)', () => {
         expect(demandePourLeLivre(volumes, volumes[1], 'systems/x', 4)).toEqual({ racine: 'systems/x', cle: 'jeu', rang: 1, page: 4 });
         expect(livreDeLaDemande(volumes, { cle: 'jeu', rang: 1 })?.titre).toBe('Tome 2');
         expect(livreDeLaDemande(volumes, { cle: 'jeu', rang: 2 })).toBeNull();
+    });
+});
+
+describe('les pages citées par une fiche (§ 327, C2)', () => {
+    it('sans doublon, triées ; une plage donne sa première page', () => {
+        expect(pagesCiteesParLaFiche('Choc (p. 117). Voir p. 82, 116-118 et p. 117–118.')).toEqual([82, 116, 117]);
+    });
+    it('lit « pp. », « page », « pages » et « p.117 » collé', () => {
+        expect(pagesCiteesParLaFiche('voir pp. 91-95 ; page 12 ; pages 38-55 ; P.7 ; p.117')).toEqual([7, 12, 38, 91, 117]);
+    });
+    it('ne déborde pas sur la ligne suivante et ne prend pas les mots en « p »', () => {
+        expect(pagesCiteesParLaFiche('p. 12\n30 points de vie ; un cap. 3 ; étapes 4 ; p. 0')).toEqual([12]);
+    });
+    it('rien à citer : une liste vide', () => {
+        expect(pagesCiteesParLaFiche('Aucune référence ici.')).toEqual([]);
+    });
+    it('la fiche Torg des blessures, relue : les pages du parcours de la spécification', () => {
+        expect(pagesCiteesParLaFiche(TORG_SANTE)).toEqual([82, 116, 117, 118, 123, 129]);
+    });
+});
+
+describe('le livre de l’index servi par l’Oracle (§ 327, T2)', () => {
+    it('le livre de base du jeu dont l’Oracle a lu l’index', () => {
+        expect(livreDeLIndexServi('torg')).toEqual({ racine: 'systems/torg', cle: 'jeu' });
+        expect(livreDeLIndexServi('reves de dragons')).toEqual({ racine: 'systems/reves de dragons', cle: 'jeu' });
+    });
+    it('rien sans corpus ni pour un identifiant qui sortirait du dossier', () => {
+        expect(livreDeLIndexServi(undefined)).toBeUndefined();
+        expect(livreDeLIndexServi('')).toBeUndefined();
+        expect(livreDeLIndexServi('..')).toBeUndefined();
+        expect(livreDeLIndexServi('alien/supplements/x')).toBeUndefined();
     });
 });

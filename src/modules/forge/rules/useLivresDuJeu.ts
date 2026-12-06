@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { cheminDesLivres, type Corpus } from '../../../../electron/corpusSysteme';
-import { ecrireLesLivres, lireLesLivres, type LivreDuJeu } from './livres';
+import { ecrireLesLivres, lireLesLivres, racineDeJeuValide, type LivreDuJeu } from './livres';
 import { useCorpusDuPilote, type PiloteAResoudre } from '../corpus/useCorpusDuPilote';
 import type { RegistreDesLivres } from './components/LivreALaPage';
 
@@ -11,7 +11,10 @@ import type { RegistreDesLivres } from './components/LivreALaPage';
  * chaque rendu.
  */
 export function useLivresDuJeu(corpusDuJeu: Corpus | null) {
-    const chemin = corpusDuJeu ? cheminDesLivres(corpusDuJeu) : null;
+    return useLivresAuChemin(corpusDuJeu ? cheminDesLivres(corpusDuJeu) : null);
+}
+
+function useLivresAuChemin(chemin: string | null) {
     const [lu, setLu] = useState<{ chemin: string; livres: LivreDuJeu[] } | null>(null);
     const livres = useMemo(() => (lu && lu.chemin === chemin ? lu.livres : []), [lu, chemin]);
 
@@ -47,4 +50,15 @@ export function useLivresDuPilote(pilote: PiloteAResoudre | null | undefined): R
     const { corpus } = useCorpusDuPilote(pilote);
     const { livres, racine } = useLivresDuJeu(corpus);
     return useMemo(() => ({ racine, livres }), [racine, livres]);
+}
+
+/**
+ * Le registre des livres d'une racine de jeu déjà connue (`systems/torg`) — § 327 : l'Oracle dit
+ * quel corpus il a servi, et ses pages s'ouvrent dans ce livre-là. Une racine qui n'est pas sûre ne
+ * lit rien.
+ */
+export function useLivresDeLaRacine(racine: string | null | undefined): RegistreDesLivres {
+    const sure = racineDeJeuValide(racine) ? racine : null;
+    const { livres } = useLivresAuChemin(sure ? `${sure}/livres.json` : null);
+    return useMemo(() => ({ racine: sure, livres }), [sure, livres]);
 }

@@ -145,6 +145,23 @@ Sous chaque réponse s'affiche **le nom de chaque fiche consultée**. Chacune po
 C'est la boucle qui rend un corpus fiable : l'Oracle répond mal → vous voyez **quelle** fiche l'a
 mal renseigné → vous la signalez → elle repasse à la Forge.
 
+### 📖 Ouvrir le livre à la page
+
+Depuis le 06/12/2026, deux rangées mènent au livre lui-même.
+
+- **« Le livre en parle »** apparaît quand aucune fiche ne couvre la question : l'Oracle cherche
+  alors dans l'**index du livre de base** du jeu, et donne le titre et la page, par exemple
+  « Choc **p. 117** ». Cliquez la page : le livre s'ouvre à cette page dans la fenêtre de lecture.
+- **Le nom d'une fiche source se déplie** quand on le clique : la rangée « *fiche* cite » montre
+  les pages que la fiche cite, sans doublon et dans l'ordre (une plage « p. 116-118 » donne sa
+  première page). Une fiche de supplément ouvre le livre **de ce supplément**, une fiche du jeu son
+  livre de base. Au-delà de douze pages, la liste s'arrête sur « … ». Recliquez le nom pour la
+  replier. « non relue », « relue » et « ⚑ » ne changent pas.
+
+Une page reste du **texte** quand le livre n'a pas de PDF enregistré (l'infobulle dit où l'ajouter :
+**Forge › Atelier de règles › PDF du livre**), sur une tablette, et pour une note de campagne. Un
+livre qui ne répond pas, le NAS éteint par exemple, le dit à côté de la page.
+
 ---
 
 ## 💡 Trois usages
@@ -178,3 +195,5 @@ leurs marques**, qui n'apparaissaient dans aucun guide.*
 *Relu le 2026-10-03 contre l'interface refondue, et illustré. Ajouté : l'Oracle de ce guide s'ouvre
 par **Cortex IA** ; le bouton **Oracle** de Session-OS, lui, converse avec un carnet NotebookLM — les
 deux portaient le même nom sans que le manuel le dise.*
+
+*Complété le 2026-12-06 (registre § 327) : « Le livre en parle » et les pages des fiches sources ouvrent le livre à la page.*

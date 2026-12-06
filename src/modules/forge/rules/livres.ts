@@ -123,6 +123,42 @@ export function livreDeLaFiche(livres: readonly LivreDuJeu[], cheminDeFiche: str
     return livreDeLaCle(livres, cleDeLaFiche(cheminDeFiche), sources);
 }
 
+/**
+ * **Les pages imprimées que cite une fiche** — § 327, T1 (06/12/2026) : « p. 82, 116-118 »,
+ * « pp. 91-95 », « page 12 ». Sans doublon, triées ; une plage donne sa première page (le bouton
+ * ouvre le livre là où la règle commence). Le motif est celui de `pagesInvraisemblables`
+ * (`electron/bookIndex.ts`, qu'on n'importe pas dans l'écran), borné à la ligne : une citation ne
+ * déborde pas sur la ligne suivante.
+ */
+export function pagesCiteesParLaFiche(contenu: string): number[] {
+    const pages = new Set<number>();
+    for (const m of contenu.matchAll(/\b(?:pp?\.|pages?)[ \t]*(\d[\d, \t–-]*)/gi)) {
+        for (const morceau of m[1].split(',')) {
+            const premiere = /\d+/.exec(morceau);
+            const n = premiere ? Number(premiere[0]) : 0;
+            if (n > 0 && n < 10000) pages.add(n);
+        }
+    }
+    return [...pages].sort((a, b) => a - b);
+}
+
+/** Le livre que l'index de l'Oracle a parcouru : la racine du jeu et la clé de son livre. */
+export interface LivreDeLIndex {
+    racine: string;
+    cle: string;
+}
+
+/**
+ * **Le livre de « Le livre en parle »** — § 327, T2 (06/12/2026). L'Oracle cherche dans
+ * `systems/<corpus>/index` (`ai:chercher-index`, `chargerIndex`) : l'index du jeu, jamais celui
+ * d'un supplément, dont le corpus garde l'identifiant du jeu. Ses pages sont donc celles du livre de
+ * base. Un identifiant qui ne fait pas une racine sûre ne donne rien : pas de bouton.
+ */
+export function livreDeLIndexServi(corpusId: string | null | undefined): LivreDeLIndex | undefined {
+    const racine = `systems/${corpusId ?? ''}`;
+    return corpusId && racineDeJeuValide(racine) ? { racine, cle: CLE_DU_LIVRE_DE_BASE } : undefined;
+}
+
 /** La page du PDF pour une page imprimée ; jamais avant la première. */
 export const pageDuPdf = (livre: Pick<LivreDuJeu, 'decalage'>, pageImprimee: number) => Math.max(1, Math.trunc(pageImprimee) + livre.decalage);
 

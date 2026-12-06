@@ -3,7 +3,7 @@
 > Demande de David (06/12) : « continue dans l'ordre proposé » ; la ligne 156 du registre (« Les
 > chemins des livres », § 220) gardait « à la demande : les citations de l'Oracle ». Choix de David
 > le 06/12 : « Spécifier maintenant », puis « Index et fiches ».
-> État : **spécifié, pas commencé** — premier geste : T1 — registre § 327
+> État : **livré, à essayer par David** (T1 à T5 faits le 06/12 ; reste T6, à l'écran) — registre § 327
 
 ## Ce qui existe déjà
 
@@ -18,7 +18,9 @@
   - la rangée **« Le livre en parle »** : des entrées de l'index du livre (`chercherDansLIndex`,
     `electron/bookIndex.ts`), titre et page imprimée, **en texte**. L'entrée ne dit pas de quel
     livre elle vient : l'index est celui du dossier du corpus servi (`systems/<jeu>/index`, ou celui
-    d'un supplément).
+    d'un supplément). **Corrigé le 06/12 en réalisant T2** : `ai:chercher-index` charge
+    `systems/<id>/index`, et un supplément garde l'`id` de son jeu (`corpusDeSupplement`) ; l'index
+    servi est donc **toujours celui du jeu**, et ses pages celles du livre de base.
 - `livreDeLaFiche` (`forge/rules/livres.ts`) trouve le livre d'une fiche par son chemin
   (`…/supplements/<slug>/rules/…` ou le livre de base) ; `useLivresDuJeu` lit le registre d'un
   corpus.
@@ -68,6 +70,11 @@
 - 06/12 — David, ligne 156 : « Spécifier maintenant ».
 - 06/12 — David : « Index et fiches » → les pages de « Le livre en parle » et celles des fiches
   sources ; pas celles du texte de la réponse.
+- 06/12 — constaté en réalisant T2 : l'Oracle ne lit que l'index du jeu ; C1 se lit donc « ouvre
+  le livre de base du jeu servi ». Les pages d'une fiche de supplément (C3) ouvrent bien le
+  supplément. Un jeu à deux volumes sous la même clé (Rêve de Dragon) ouvre le premier : l'index ne
+  dit pas de quel volume vient l'entrée.
+- 06/12 — GM-OS fermé (réponse de David « Fermé ») avant T1.
 - Détail, mon choix, à revoir par David : une fiche qui cite plus de douze pages n'en montre que les
   douze premières, puis « … » (les fiches relues citent rarement plus de dix pages).
 
@@ -115,17 +122,24 @@ place — même décision que l'étape D du 06/11 (« sans maquette Stitch »).
 
 ## Tâches
 
-- [ ] T1 · `pagesCiteesParLaFiche` — `livres.ts` · couvre C2 · essai : `livres.test.ts` · touche
-      src/ ⛔
-- [ ] T2 · Le verdict porte la clé du livre de l'index servi — `AIService.ts` · couvre C1 · essai
-      du service · touche src/ ⛔
-- [ ] T3 · « Le livre en parle » en boutons — `AIChatPanel.tsx` · couvre C1, C4 · essai du panneau ·
-      touche src/ ⛔
-- [ ] T4 · La pastille dépliable et ses pages — `AIChatPanel.tsx` · couvre C2, C3, C5, C6 · essai du
-      panneau · touche src/ ⛔
-- [ ] T5 · Manuel `80-Oracle-poser-une-question.md`, plan des chemins des livres ; registre
+- [x] T1 · `pagesCiteesParLaFiche` — `livres.ts` · couvre C2 · essai : `livres.test.ts` (5 cas, dont
+      la fiche Torg des blessures : p. 82 · 116 · 117 · 118 · 123 · 129) · fait le 06/12
+- [x] T2 · Le verdict porte le livre de l'index servi (`livreDeLIndex`, par `livreDeLIndexServi`
+      dans `livres.ts`) — `AIService.ts` · couvre C1 · essai : `livres.test.ts` (2 cas) · fait le 06/12
+- [x] T3 · « Le livre en parle » en boutons — `LeLivreEnParle` (`ai/components/PagesDuLivre.tsx`),
+      registre lu par `useLivresDeLaRacine` · couvre C1, C4 · essais : `PagesDuLivre.test.tsx`,
+      `AIChatPanel.test.tsx` · fait le 06/12
+- [x] T4 · La pastille dépliable et ses pages — `PagesDeLaFiche`, nom de la pastille en bouton
+      `aria-expanded` dans `AIChatPanel.tsx` · couvre C2, C3, C5, C6 · essais : `PagesDuLivre.test.tsx`
+      (6 cas), `AIChatPanel.test.tsx` (3 cas, premier essai du panneau) · fait le 06/12
+- [x] T5 · Manuel `80-Oracle-poser-une-question.md` (§ « Ouvrir le livre à la page »), plan des
+      chemins des livres ; registre · fait le 06/12
 - [ ] T6 · Essai à l'écran : Torg, puis une fiche d'un supplément d'Alien · couvre C7 · à essayer par
       David
+
+**Vérifié le 06/12** : `npx vitest run --maxWorkers=4 src/modules/ai src/modules/forge/rules` (73
+fichiers, 965 essais verts), `electron/racineDuCorpus.test.ts`, `electron/renvoiAuLivre.test.ts`,
+`electron/bookIndex*` (73 verts) ; `npx tsc -b` et eslint propres sur les fichiers touchés.
 
 ## Analyse
 

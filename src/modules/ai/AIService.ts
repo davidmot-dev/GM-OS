@@ -23,6 +23,7 @@ import { CONSIGNE_DE_JUGEMENT, doitJuger } from './lacunes/jugementDeTable';
 import { atteinteDeLaRecherche, estUneLacune } from './lacunes/atteinteDeLaRecherche';
 import { extraireLaRegle, laFicheRepondSeule } from './lacunes/ficheQuiRepond';
 import { resoudreCorpus, cheminDesPersonas } from '../../../electron/corpusSysteme';
+import { livreDeLIndexServi, type LivreDeLIndex } from '../forge/rules/livres';
 import type { Penchant } from '../../../electron/ragSelection';
 import { decrireLaSante } from '../combat/logic/SanteDuCombattant';
 import { rangerLImageFabriquee, ErreurDeRangement } from './rangementDeLImage';
@@ -147,6 +148,11 @@ export interface VerdictDeRecherche {
   jugement: boolean;
   /** Ce que l'index du livre a trouvé — étage 2 de l'axe M. */
   leLivreEnParle: { titre: string; page: number }[];
+  /**
+   * **Le livre de ces pages** — § 327, T2 (06/12/2026) : la racine du jeu et la clé du livre, pour
+   * que « Le livre en parle » ouvre le PDF à la page. Absent quand le livre n'a rien trouvé.
+   */
+  livreDeLIndex?: LivreDeLIndex;
   /**
    * **De quel côté le cortex a penché la recherche**, et il faut le dire.
    *
@@ -1412,6 +1418,7 @@ Use the names above verbatim. Do not invent a setting title.
       ).catch(() => null);
       leLivreEnParle = (trouve?.trouvailles ?? []).map(t => ({ titre: t.titre, page: t.page }));
     }
+    const livreDeLIndex = leLivreEnParle.length > 0 ? livreDeLIndexServi(ragService.dernierCorpus) : undefined;
 
     const jugement = atteinte !== undefined && doitJuger(atteinte, leLivreEnParle.length > 0);
     /*
@@ -1423,6 +1430,7 @@ Use the names above verbatim. Do not invent a setting title.
     */
     this.verdictCourant = {
       aCherche: this.aCherche, jugement, leLivreEnParle,
+      ...(livreDeLIndex ? { livreDeLIndex } : {}),
       penchant: ragService.dernierPenchant,
     };
 

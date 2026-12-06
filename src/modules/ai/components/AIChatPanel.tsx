@@ -22,6 +22,8 @@ import type { Penchant } from '../../../../electron/ragSelection';
 import { aiService } from '../AIService';
 import { useFileDAttente, depuisQuand } from '../useFileDAttente';
 import { attenteAnnoncee, budgetDuMoment } from '../budgetsDeTemps';
+import { LeLivreEnParle, PagesDeLaFiche } from './PagesDuLivre';
+import type { LivreDeLIndex } from '../../forge/rules/livres';
 
 interface Message {
   id: string;
@@ -77,6 +79,10 @@ const AIChatPanel: React.FC = () => {
    * fiche a répondu, la référence au livre n'ajoute rien et coûte une ligne.
    */
   const [dansLeLivre, setDansLeLivre] = useState<{ titre: string; page: number }[]>([]);
+  /** Le livre dont ces pages viennent, pour les ouvrir à la page (§ 327). */
+  const [livreDeLIndex, setLivreDeLIndex] = useState<LivreDeLIndex | undefined>(undefined);
+  /** La pastille de source dépliée, qui montre les pages que cite sa fiche (§ 327) ; une à la fois. */
+  const [ficheDepliee, setFicheDepliee] = useState<string | null>(null);
 
   /**
    * La dernière réponse est-elle **un jugement de table** ?
@@ -177,6 +183,8 @@ const AIChatPanel: React.FC = () => {
     setInput('');
     setSources([]);
     setDansLeLivre([]);
+    setLivreDeLIndex(undefined);
+    setFicheDepliee(null);
     setJugement(false);
     setFicheDirecte(null);
     setLoading(true);
@@ -229,6 +237,7 @@ const AIChatPanel: React.FC = () => {
           */
           setJugement(verdict.jugement);
           setDansLeLivre(verdict.leLivreEnParle);
+          setLivreDeLIndex(verdict.livreDeLIndex);
           setPenchant(verdict.penchant);
         },
       );
@@ -393,18 +402,7 @@ const AIChatPanel: React.FC = () => {
         )}
 
 
-        {dansLeLivre.length > 0 && (
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1 pb-2 text-ui-10">
-            <span className="font-black uppercase tracking-widest text-etat-info/50">
-              Le livre en parle
-            </span>
-            {dansLeLivre.map(t => (
-              <span key={`${t.titre}-${t.page}`} className="text-app-text/50">
-                {t.titre} <span className="font-mono text-etat-info/70">p. {t.page}</span>
-              </span>
-            ))}
-          </div>
-        )}
+        <LeLivreEnParle trouvailles={dansLeLivre} livre={livreDeLIndex} />
 
 
         {sources.length > 0 && (
@@ -439,7 +437,15 @@ const AIChatPanel: React.FC = () => {
                   title={source.path}
                   className="inline-flex items-center gap-1.5 rounded-full border border-app-border/30 bg-app-text/5 px-2 py-0.5 text-ui-9 font-mono text-app-text/40"
                 >
-                  {nom}
+                  <button
+                    type="button"
+                    onClick={() => setFicheDepliee(d => (d === source.path ? null : source.path))}
+                    aria-expanded={ficheDepliee === source.path}
+                    title="Les pages du livre que cite cette fiche"
+                    className="hover:text-app-text/80 transition-colors"
+                  >
+                    {nom}
+                  </button>
                   {source.relu === false && (
                     <button
                       onClick={() => void marquerRelue(source.path)}
@@ -479,6 +485,7 @@ const AIChatPanel: React.FC = () => {
             })}
           </div>
         )}
+        {ficheDepliee && sources.some(s => s.path === ficheDepliee) && <PagesDeLaFiche key={ficheDepliee} chemin={ficheDepliee} />}
 
 
         {messages.map((msg) => (

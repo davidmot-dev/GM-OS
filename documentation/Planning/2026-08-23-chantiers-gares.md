@@ -443,7 +443,7 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 « 3 créature(s) à ajouter » et lit « 71 créature(s) à ajouter · 2 complétée(s) · 17 colonne(s) à déclarer ·
 21 table(s) d'attaques rattachée(s) ». Même échec avec la 1.11.0 corrigée (sans la colonie) : ce n'est pas
 le § 326. Piste : le corpus lu par la scène a grandi (bestiaires des suppléments) depuis que l'attente a
-été écrite. Les scènes qui suivent (Panique, jets, combat…) ne tournent donc plus. Non traité.
+été écrite. Les scènes qui suivent (Panique, jets, combat…) ne tournent donc plus. Non traité. **✅ Corrigé le 06/12** (`e2e/capturesDesJeux.spec.ts` seul, aucun code de l'application) : la piste était juste — le bestiaire du livre de base, transcrit depuis (§ 210), s'ajoute aux trois créatures de *Colonial Marines* ; la scène décoche désormais les autres livres de l'aperçu. La scène des jets, qui suivait, échouait à son tour (« Actions d'éclat disponibles : 1 » au lieu de 2) : un autre tirage mangeait l'un des quatre six truqués ; le faux hasard ne sert plus qu'aux dés (`rollYZE`). Scène Alien entière passée avec le pilote 1.12.0 (2,8 min).
 
 **05/12/2026 — Un combattant « maudit » passe pour mort (§ 317, T5).** Le statut rapide `cursed` de
 la carte porte la même icône 💀 que `dead` (`CombatCard.tsx`, liste des statuts). Or le récit du
@@ -16374,13 +16374,17 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 - **Reste** : T9 — réimporter la 1.12.0 avec « Remplacer », fonder une colonie et jouer un Cycle à la table (C14, C15) ;
   revoir les choix faits là où le livre se tait (spécification, Décisions).
 
-### 327 · L'Oracle ouvre le livre à la page (spécifié) — 06/12/2026
+### 327 · L'Oracle ouvre le livre à la page (livré) — 06/12/2026
 
-> David, 06/12 : ligne 156, « Spécifier maintenant », puis « Index et fiches ».
+> David, 06/12 : ligne 156, « Spécifier maintenant », puis « Index et fiches » ; puis « Commite et pousse, et continue avec le point suivant » (feu vert), GM-OS « Fermé ».
 
-- Spécification : [2026-12-06-oracle-livre-a-la-page.md](2026-12-06-oracle-livre-a-la-page.md) — 7 critères, 6 tâches (T1 à T4 touchent `src/`) ; pas de maquette (même décision que l'étape D du § 220).
-- Constaté dans le code : « Le livre en parle » (`AIChatPanel.tsx`) montre déjà titre et page de l'index, mais sans dire de quel livre ; le verdict de `AIService` portera la clé du livre de l'index servi.
-- **Reste** : le feu vert de David, puis T1.
+- Spécification : [2026-12-06-oracle-livre-a-la-page.md](2026-12-06-oracle-livre-a-la-page.md) — 7 critères, 6 tâches ; pas de maquette (même décision que l'étape D du § 220).
+- **T1** `pagesCiteesParLaFiche` (`forge/rules/livres.ts`) : pages imprimées citées, sans doublon, triées, une plage par sa première page, bornée à la ligne.
+- **T2** le verdict de `AIService` porte `livreDeLIndex` (`livreDeLIndexServi`). **Constaté** : l'Oracle ne lit que l'index du jeu (`ai:chercher-index` → `systems/<id>/index`, un supplément garde l'`id` du jeu) ; « Le livre en parle » ouvre donc le livre de base. Spécification corrigée.
+- **T3, T4** `ai/components/PagesDuLivre.tsx` : `LeLivreEnParle` (pages en boutons « Livre, p. N ») et `PagesDeLaFiche` (montée au dépli, rien lu avant ; livre de la fiche, supplément compris ; note de campagne en texte ; douze pages puis « … ») ; le nom de la pastille devient un bouton `aria-expanded` dans `AIChatPanel.tsx`, « non relue », « relue », « ⚑ » inchangés. `useLivresDeLaRacine` (`useLivresDuJeu.ts`) lit le registre d'une racine.
+- **T5** manuel `80-Oracle-poser-une-question.md` (§ « Ouvrir le livre à la page »), plan `2026-11-06-chemins-des-livres.md`.
+- **Vérifié** : `npx vitest run --maxWorkers=4 src/modules/ai src/modules/forge/rules` (73 fichiers, 965 verts, dont `PagesDuLivre.test.tsx` 10 et `AIChatPanel.test.tsx` 3, premier essai du panneau), trois essais `electron/` de l'index (73 verts), `tsc -b` et eslint propres.
+- **Reste** : T6, à l'écran par David (C7) — une question sur Torg, le bouton d'une page, puis la pastille d'une fiche d'un supplément d'Alien.
 
 ### 328 · Commits, push et lignes soldées — 06/12/2026
 
@@ -16395,7 +16399,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 263 | **L'Oracle ouvre le livre à la page** | § 327 ; spécifié le 06/12, pas commencé | Feu vert de David, puis T1 (`pagesCiteesParLaFiche`) | David |
+| 263 | **L'Oracle ouvre le livre à la page** | § 327 ; livré le 06/12 (T1 à T5), à essayer | T6 : demander à l'Oracle sur Torg, cliquer une page, puis déplier une fiche d'un supplément d'Alien | David |
 | 262 | **Alien — la colonie (*Building Better Worlds*)** | § 326 ; livrée le 06/12 (T1 à T8), module « La colonie », pilote 1.12.0 | Réimporter la 1.12.0 avec « Remplacer », fonder une colonie et jouer un Cycle (T9) | Essai de David |
 | 261 | **RuneQuest — le bestiaire des esprits** | § 325 ; livré le 06/12 (T1 à T6), pilote 2.7.0 | Réimporter le 2.7.0 avec « Remplacer », puis un fantôme et un wyter de clan (T7) | Essai de David |
 | 260 | **Relecture des corpus : Torg, Blade Runner, COC** | § 324 ; 🟢 clos le 06/12 — Torg 17 sur 17, Blade Runner et COC complets (trois fiches) | — | — |
@@ -16502,7 +16506,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 | 159 | **Clip Star Trek et modules** | 🟢 §223 ; MP4 3 min 51, huit chapitres, LCARS/Hub et Opérations vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 158 | **Clip Symbaroum** | 🟢 §222 ; MP4 2 min 44, huit chapitres, tournage et images vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 157 | **Clip Rêve de Dragon et TMR** | 🟢 §221 ; MP4 4 min 28, huit chapitres, tournage et images vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
-| 156 | **Les chemins des livres** | 🟢 § 220 ; registre de seize jeux (dix-sept livres, réglés avec David), carte « PDF du livre » de la Forge, fenêtre de lecture à la page, boutons « Livre, p. N », skills et passation livrés ; essayé et validé par David — 06/11 | Rien | Les citations de l'Oracle spécifiées le 06/12 (§ 327, ligne 263) |
+| 156 | **Les chemins des livres** | 🟢 § 220 ; registre de seize jeux (dix-sept livres, réglés avec David), carte « PDF du livre » de la Forge, fenêtre de lecture à la page, boutons « Livre, p. N », skills et passation livrés ; essayé et validé par David — 06/11 | Rien | Les citations de l'Oracle livrées le 06/12 (§ 327, ligne 263), à essayer |
 | 155 | **Clip NOC et outils de Cabale** | 🟢 §219 ; MP4 3 min 18, huit chapitres, tournage et images vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 154 | **Clip Dune : mécanismes et module** | 🟢 §218 ; MP4 4 min 14, huit chapitres, tournage et images vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 153 | **Clip des mécanismes de Crimes** | 🟢 §217 ; MP4 3 min 54, huit chapitres, tournage et images vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |

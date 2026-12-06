@@ -175,7 +175,8 @@ Dans la **Forge**, panneau de gauche, là où David choisit déjà le livre (bas
 - **Catalogue d'équipement** : la ligne de l'objet, et la fiche Alien quand on prend un objet.
 - **Fiches de règles** : l'atelier de règles de la Forge, à côté des pages qu'une fiche cite.
 - Le bouton n'apparaît que si le livre a un chemin. Sinon : « Ajouter le PDF de ce livre ».
-- Plus tard, à la demande : les citations de l'Oracle.
+- Les citations de l'Oracle : « Le livre en parle » et les pages des fiches sources, livrées le
+  06/12/2026 ([spécification](2026-12-06-oracle-livre-a-la-page.md), registre § 327).
 
 ### Étapes C et D — livrées le 06/11
 
