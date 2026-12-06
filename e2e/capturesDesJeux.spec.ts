@@ -3258,7 +3258,16 @@ async function sceneDuBestiaireAlien(c: ContexteDeScene): Promise<void> {
     // 1. L'aperçu : rien n'est versé avant « Verser au bestiaire ».
     await section.getByRole('button', { name: /Remplir depuis le corpus/ }).click();
     const apercu = f.getByRole('dialog', { name: 'Remplir le bestiaire' });
-    await expect(apercu.getByRole('status')).toContainText('3 créature(s) à ajouter', { timeout: 30_000 });
+    await expect(apercu.getByRole('status')).toBeVisible({ timeout: 30_000 });
+    // Le seul supplément Colonial Marines : depuis que le bestiaire du livre de base est transcrit
+    // (registre § 210), « tous les livres » versait 71 créatures et la scène attendait les 3 du
+    // supplément (§ 1 bis du 06/12).
+    const livres = apercu.locator('label', { has: f.locator('input[type="checkbox"]') });
+    for (const livre of await livres.all()) {
+        const caseALivre = livre.locator('input[type="checkbox"]');
+        if (!/Colonial Marines/i.test(await livre.innerText()) && await caseALivre.isChecked()) await caseALivre.uncheck();
+    }
+    await expect(apercu.getByRole('status')).toContainText('3 créature(s) à ajouter');
     await expect(apercu.getByText(/Goreburster XX121AB : 5 attaques/)).toBeVisible();
     await photographier(apercu.locator('[data-cadre-de-surcouche]'), 'jeu-alien-bestiaire-remplir');
     await apercu.getByRole('button', { name: /Verser au bestiaire/ }).click();
@@ -3668,8 +3677,11 @@ async function sceneDesJetsAlien(c: ContexteDeScene): Promise<void> {
     await panneau.getByLabel('Arme de la fiche').selectOption('0');
     await panneau.getByLabel('Personnes qui aident').selectOption('3');
     await panneau.getByLabel('Rôle dans le test').selectOption('attaquant');
-    await f.evaluate(() => { const w = window as unknown as { hasardAlien?: () => number }; w.hasardAlien = Math.random;
-        const d = [0.99, 0.99, 0.99, 0.99]; Math.random = () => d.shift() ?? 0.2; });
+    // Les dés seuls (`rollYZE`, qui garde son nom dans la version construite) tirent la file : un autre
+    // tirage pris au passage (un identifiant) mangeait un six, et la scène lisait trois six au lieu de
+    // quatre (relevé le 06/12, § 1 bis).
+    await f.evaluate(() => { const w = window as unknown as { hasardAlien?: () => number }; const vrai = Math.random; w.hasardAlien = vrai;
+        const d = [0.99, 0.99, 0.99, 0.99]; Math.random = () => (new Error().stack ?? '').includes('rollYZE') ? (d.shift() ?? 0.2) : vrai(); });
     try { await panneau.getByRole('button', { name: 'Lancer', exact: true }).click(); }
     finally { await f.evaluate(() => { Math.random = (window as unknown as { hasardAlien: () => number }).hasardAlien; }); }
     await expect(panneau.getByText(/→ 15 dés de base, 3 de Stress/).first()).toBeVisible();
