@@ -9,6 +9,7 @@ import manifesteFamillePendragon from '../../../outils/pendragon/modules/famille
 import manifesteCourPendragon from '../../../outils/pendragon/modules/cour/manifeste.json';
 import manifesteDetecteur from '../../../outils/alien/modules/detecteur/manifeste.json';
 import manifesteCombatSpatial from '../../../outils/alien/modules/combat-spatial/manifeste.json';
+import manifesteColonie from '../../../outils/alien/modules/colonie/manifeste.json';
 import manifesteLcars from '../../../outils/star-trek/lcars/manifeste.json';
 import manifesteOperations from '../../../outils/star-trek/operations/manifeste.json';
 import manifesteTmr from '../../../outils/reve-de-dragon/tmr/manifeste.json';
@@ -24,6 +25,7 @@ import type { ModuleDuCatalogue, ModuleDuPilote, ReferenceDeModuleDuJeu } from '
 if (validerLeManifeste(manifesteMuthur).length) throw new Error('Manifeste MU/TH/UR invalide.');
 if (validerLeManifeste(manifesteDetecteur).length) throw new Error('Manifeste du détecteur invalide.');
 if (validerLeManifeste(manifesteCombatSpatial).length) throw new Error('Manifeste du combat spatial invalide.');
+if (validerLeManifeste(manifesteColonie).length) throw new Error('Manifeste de la colonie invalide.');
 if (validerLeManifeste(manifesteLcars).length) throw new Error('Manifeste LCARS invalide.');
 if (validerLeManifeste(manifesteOperations).length) throw new Error('Manifeste des opérations Star Trek invalide.');
 if (validerLeManifeste(manifesteTmr).length) throw new Error('Manifeste TMR invalide.');
@@ -63,6 +65,9 @@ export const CATALOGUE_DES_MODULES: readonly ModuleDuCatalogue[] = [
         corpusCompatibles: manifesteDetecteur.corpusCompatibles, adaptation: 'prete' },
     { id: manifesteCombatSpatial.id, libelle: manifesteCombatSpatial.libelle, description: manifesteCombatSpatial.description,
         corpusCompatibles: manifesteCombatSpatial.corpusCompatibles, adaptation: 'prete' },
+    // § 326 (06/12/2026) : la colonie de Building Better Worlds, fiche et fin de Cycle.
+    { id: manifesteColonie.id, libelle: manifesteColonie.libelle, description: manifesteColonie.description,
+        corpusCompatibles: manifesteColonie.corpusCompatibles, adaptation: 'prete' },
 ];
 
 export { validerLesReferences };

@@ -18,6 +18,9 @@ import type { CommandeDetecteur } from '../../outils/alien/modules/detecteur/mot
 import * as combatSpatial from '../../outils/alien/modules/combat-spatial/moteur.mjs';
 import manifesteCombatSpatial from '../../outils/alien/modules/combat-spatial/manifeste.json';
 import type { CommandeCombatSpatial } from '../../outils/alien/modules/combat-spatial/moteur.mjs';
+import * as colonie from '../../outils/alien/modules/colonie/moteur.mjs';
+import manifesteColonie from '../../outils/alien/modules/colonie/manifeste.json';
+import type { CommandeColonie } from '../../outils/alien/modules/colonie/moteur.mjs';
 import type { CommandeMuthur, ContexteMuthur } from '../../outils/alien/modules/muthur/moteur.mjs';
 import type { CommandeDeModule } from '../../src/modules/modulesDuJeu/protocole';
 import * as lcars from '../../outils/star-trek/lcars/natif.mjs';
@@ -167,5 +170,15 @@ export const REGISTRE_DES_MOTEURS: ReadonlyMap<string, MoteurEnregistre> = new M
             return combatSpatial.appliquerCommande(donnees, commande as CommandeCombatSpatial, lecteur);
         },
         vuePour(donnees, lecteur, contexte) { combatSpatial.validerEtat(donnees); return combatSpatial.vuePour(donnees, lecteur, contexte); },
+    }],
+    // § 326 (06/12/2026) : la colonie d'Alien ; toutes les commandes au meneur, la tablette lit.
+    [manifesteColonie.id, {
+        manifeste: manifesteColonie, creerEtat: colonie.creerEtat, migrerEtat: colonie.migrerEtat,
+        arreterEffets(donnees) { colonie.validerEtat(donnees); return colonie.arreterEffets(donnees); },
+        appliquerCommande(donnees, commande, lecteur) {
+            colonie.validerEtat(donnees);
+            return colonie.appliquerCommande(donnees, commande as CommandeColonie, lecteur);
+        },
+        vuePour(donnees, lecteur, contexte) { colonie.validerEtat(donnees); return colonie.vuePour(donnees, lecteur, contexte); },
     }],
 ]);

@@ -1,6 +1,6 @@
 # 👽 Jeu — Alien
 
-> **Pilote décrit :** « ALIEN, le jeu de rôle », exporté le 2026-10-20, corrigé A8 le 2026-10-22 (version 1.8.0, conserve A0–A7), puis complété le 2026-10-23 du **combat spatial** (version 1.9.0, `outils/alien/ajouter-combat-spatial.mjs`), le 2026-11-14 des **Marines coloniaux** (version 1.10.0, `outils/alien/ameliorer-pilote-a12-colonial-marines.mjs`), et le 2026-11-15 de ***Building Better Worlds*** (version 1.11.0, `outils/alien/ameliorer-pilote-a13-building-better-worlds.mjs`). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+> **Pilote décrit :** « ALIEN, le jeu de rôle », exporté le 2026-10-20, corrigé A8 le 2026-10-22 (version 1.8.0, conserve A0–A7), puis complété le 2026-10-23 du **combat spatial** (version 1.9.0, `outils/alien/ajouter-combat-spatial.mjs`), le 2026-11-14 des **Marines coloniaux** (version 1.10.0, `outils/alien/ameliorer-pilote-a12-colonial-marines.mjs`), le 2026-11-15 de ***Building Better Worlds*** (version 1.11.0, `outils/alien/ameliorer-pilote-a13-building-better-worlds.mjs`), puis, depuis la 1.11.0 exportée le 2026-11-21, le 2026-12-06 de **la colonie** (version 1.12.0, `outils/alien/ajouter-colonie.mjs`). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
 Le moteur Year Zero : une réserve de d6, et des **dés de Stress** qui font monter la peur.
 
@@ -1097,12 +1097,96 @@ aux personnages et au matériel. Le corpus du supplément a été relu contre le
 **Les modificateurs se mettent dans le champ « Modificateur » de Table-OS.** Sur un D66, un +1 au
 dé des dizaines vaut **+10** : une prospection à trois réussites (+2 aux dizaines) se tire avec
 +20. Les entrées au-delà du dé (trouvailles 71 et plus, brèches 7 et 8, terrain 71 et plus) ne
-s'atteignent qu'ainsi. La colonie elle-même (attributs, initiatives, Cycle) n'a pas encore d'écran :
-ses règles sont dans le corpus.
+s'atteignent qu'ainsi. La colonie elle-même (attributs, initiatives, Cycle) a son module depuis le
+06/12/2026 : voir [La colonie](#la-colonie--module-du-06122026) ci-dessous.
 
 Pour l'installer : réimporter `Export Dirvers/corriges/Alien-1.11.0.gmos-driver` avec
 **Remplacer**. Il contient A12. Les identifiants ne changent pas, et les personnages gardent leurs
 valeurs.
+
+## La colonie — module du 06/12/2026
+
+Le pilote **1.12.0** ajoute un cinquième module du jeu, **« La colonie »**, qui tient la colonie de
+*Building Better Worlds* (p. 279-288) d'une séance à l'autre : sa fiche, ses initiatives, son équipe
+de commandement et la fin de chaque Cycle de six mois. Les dés roulent au poste du meneur ; les
+joueurs lisent la fiche sur leur tablette, sans rien commander.
+
+**Pour l'installer** : réimporter `Export Dirvers/corriges/Alien-1.12.0.gmos-driver` avec
+**Remplacer**. Il part de l'export du 21/11 (la 1.11.0, tables de butin comprises) et ne change rien
+d'autre que la liste des modules. Puis *Modules du jeu* › **La colonie** › **Ouvrir le pupitre**.
+
+### Fonder la colonie
+
+**Fonder une colonie** ouvre cinq étapes, qu'on parcourt dans l'ordre ou en cliquant leur onglet :
+
+1. **Nom et planète** — le nom, la planète, la région et le **potentiel de la région** (de −3 à +3),
+   qui s'ajoute au Potentiel de départ. Planète et région se tirent aussi dans Table-OS.
+2. **Mission et sponsors** — la mission se choisit dans la liste (ses modificateurs y sont écrits)
+   ou se tire au **D66** ; les sponsors se notent à la main ou se tirent au **2D6** (combien, puis
+   lesquels, sans doublon).
+3. **Attributs** — **Tirer les D3** donne un D3+1 à chacun des six attributs, chaque valeur restant
+   modifiable ; le tableau montre la mission, la région et le total, au moins 1. Sous le tableau : le
+   total, le niveau de développement et ses quotas.
+4. **Initiatives de départ** — les 72 initiatives du livre, par type puis par attribut, avec leur
+   page, leur effet et leur coût. Un choix hors quota se dit en clair (« Inceptor : 1 politique(s) à
+   la fois… »), et la fondation est refusée tant qu'il reste.
+5. **Équipe** — chacun des sept postes reçoit un PJ de la campagne, un PNJ nommé, ou reste vacant.
+
+![Fonder la colonie : l'étape des attributs, D3+1, mission et région](./captures/jeu-alien-colonie-fonder.jpg)
+
+### La fiche et la fin de Cycle
+
+Une fois fondée, la colonie s'affiche en deux colonnes : la **fiche** à gauche, la **fin du Cycle** à
+droite, l'historique dessous.
+
+- **Attributs** : chacun a son bouton **Lancer**, qui lance autant de dés que sa valeur (p. 280) ; le
+  résultat s'écrit sous la liste. Avec les *Protocoles d'autoréparation*, une case « Contre une
+  catastrophe » ajoute leurs dés.
+- **Niveau** : les six niveaux, le courant en surbrillance, les points qui manquent pour le suivant
+  et les quotas du Cycle.
+- **Initiatives actives** : leur type, leur effet, et pour une politique les Cycles qui restent.
+- **Équipe de commandement** : chaque poste, sa compétence et son attribut. *Modifier l'équipe de
+  commandement* change un titulaire en cours de partie.
+
+**Commencer la fin du Cycle** déroule les quatre phases du livre (p. 286-288), chacune confirmée :
+
+1. **Incidents** — cocher d'abord les **effets hostiles** de la planète : chacun ajoute un D66. Le
+   plus haut est gardé et son effet s'applique ; le *Durcissement des installations* permet d'en
+   relancer un.
+2. **Commandement** — chaque poste occupé teste. Pour un PJ, la **réserve est lue sur sa fiche**
+   (attribut du personnage + compétence clé, « Lu sur la fiche : Empathie 2 + COMMANDEMENT 0 ») et
+   reste modifiable ; pour un PNJ, on la saisit. On ajoute l'aide (3 dés au plus) ; le dé d'une
+   installation qui aide ce poste s'ajoute seul. Les dés s'affichent en ligne, les 6 en vert.
+   0 succès : −1 à l'attribut du poste ; 1 : rien ; 2 ou plus : +1 ; le Superviseur répartit ±2 au
+   hasard. **Forcer** n'apparaît qu'avec les *Améliorations de l'I.A.*, une seule fois par Cycle.
+3. **Évolution** — le total, la montée ou la descente de niveau, la *Place du marché* s'il y en a
+   une. Un attribut à 0 fait **échouer** la colonie : « Constater l'échec ».
+4. **Initiatives** — on choisit celles du Cycle suivant dans les quotas du nouveau niveau ; une
+   politique en cours tient sa place, une installation ne se bâtit qu'une fois. **Clore le Cycle**
+   l'inscrit à l'historique.
+
+Les dés tirés sont gardés : si GM-OS se ferme au milieu d'une fin de Cycle, elle reprend où elle en
+était, sans rien relancer. La colonie part avec la sauvegarde et l'export `.gmos` de la campagne.
+
+![La fin du Cycle 1 : incident gardé, tests d'officier, postes vacants](./captures/jeu-alien-colonie-cycle.jpg)
+
+### Ce que le livre ne dit pas, et ce que GM-OS a choisi
+
+- L'effet d'une politique ou d'un projet s'applique **une fois, au lancement** ; rien n'est repris à
+  son terme.
+- Une politique **occupe sa place** dans le quota tant qu'elle court ; « au moins un projet » laisse
+  une place de projet.
+- Un **poste vacant ne teste pas** : son attribut ne bouge pas.
+- Hors fin de Cycle, aucun choix ne peut faire tomber un attribut sous 1.
+
+À revoir par David à la table ; les choix sont aussi notés dans la spécification
+(`documentation/Planning/2026-12-06-alien-la-colonie.md`).
+
+### Sur la tablette
+
+Ouverte aux joueurs comme les autres modules, la colonie s'y lit : attributs, niveau, initiatives,
+équipe et Cycles passés, avec l'étiquette « Lecture seule — la meneuse tient la colonie ». La
+fondation en cours et la fin de Cycle avant sa clôture n'y paraissent pas.
 
 ## La fiche HTML
 

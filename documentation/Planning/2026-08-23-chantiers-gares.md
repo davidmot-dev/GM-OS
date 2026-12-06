@@ -438,6 +438,13 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**06/12/2026 — La scène Alien des captures échoue au bestiaire (§ 326).** `e2e/capturesDesJeux.spec.ts`,
+`sceneDuBestiaireAlien` : après avoir vidé le bestiaire, l'aperçu « Remplir le bestiaire » attend
+« 3 créature(s) à ajouter » et lit « 71 créature(s) à ajouter · 2 complétée(s) · 17 colonne(s) à déclarer ·
+21 table(s) d'attaques rattachée(s) ». Même échec avec la 1.11.0 corrigée (sans la colonie) : ce n'est pas
+le § 326. Piste : le corpus lu par la scène a grandi (bestiaires des suppléments) depuis que l'attente a
+été écrite. Les scènes qui suivent (Panique, jets, combat…) ne tournent donc plus. Non traité.
+
 **05/12/2026 — Un combattant « maudit » passe pour mort (§ 317, T5).** Le statut rapide `cursed` de
 la carte porte la même icône 💀 que `dead` (`CombatCard.tsx`, liste des statuts). Or le récit du
 combat (`RecitDuCombat.ts`, l. 98) et la synchronisation d'un PNJ vers la Galerie
@@ -16338,14 +16345,34 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 - **Vérifié** : `npx vitest run --maxWorkers=4` sur `espritsDuLivre.test.ts` (11), `PanneauDuCombatSpirituel.test.tsx` (24, dont 6 neufs), `combat/logic`, `controlesDuPilote*`, `livres.test.ts` : 613 puis 35 verts ; `--config outils/runequest/vitest.config.mts` : 23 verts, aucun constat de la Forge sur le 2.7.0 ; `npx tsc -b` et eslint propres ; `npm run build` puis `npx playwright test e2e/capturesDesJeux.spec.ts --grep RuneQuest` (pilote 2.7.0 seul) : 1/1.
 - **Reste** : T7, à l'écran par David : réimporter `RQ_driver_gmos_finir.gmos-driver` (2.7.0) avec « Remplacer » (consignes : [AGENTS.md](../../AGENTS.md)), faire paraître un fantôme contre Vasana, puis un wyter de clan ; lire le menu et les aptitudes dans les deux régimes (C11, C12).
 
-### 326 · Alien — la colonie de *Building Better Worlds* (spécifiée) — 06/12/2026
+### 326 · Alien — la colonie de *Building Better Worlds* (livrée, essai de David attendu) — 06/12/2026
 
 > David, 06/12 : ligne 190, « Spécifier maintenant », puis Q1 « Fiche et Cycle », Q2 « Catalogue transcrit », Q3 « GM-OS lance », Q4 « Lecture seule ».
 
 - Spécification : [2026-12-06-alien-la-colonie.md](2026-12-06-alien-la-colonie.md) — 15 critères, 9 tâches ; un module du jeu neuf (`outils/alien/modules/colonie/`), donc maquette Stitch d'abord (T1).
 - Pages lues en image (PDF = imprimée + 4) : 280, 281-284 (le catalogue : 72 initiatives, 4 par attribut et par type), 285, 286, 288. Copie du livre effacée.
 - Trois détails choisis par moi, à revoir par David : une politique agit une fois, au lancement ; les bonus d'installation sur des jets de PJ s'affichent sans s'appliquer ; un poste vacant ne teste pas.
-- **Reste** : le feu vert de David, puis T1 (captures et prompt Stitch).
+- **Livré le 06/12** (David : « Commite pousse et continue sur alien » ; dessin « A corrigé ») : T1 à T8.
+  - **Catalogue** `outils/alien/modules/colonie/catalogue.mjs` (72 initiatives, niveaux, missions, sponsors, effets
+    hostiles, incidents, postes) et **moteur** `moteur.mjs` (sept commandes au meneur, gestes groupés sous `fondation` et
+    `cycle` ; fin de Cycle en quatre phases confirmées ; dés gardés dans l'état), `manifeste.json`, `.d.mts`.
+  - **Réserve des officiers** lue sur la fiche du PJ titulaire : `src/modules/modulesDuJeu/colonieAlien/reserveDesOfficiers.ts`
+    (attribut + compétence clé, champs pris dans `jet.alien.competences`) et `ficheDuTitulaire.ts`.
+  - **Écrans** `colonieAlien/VuesColonie.tsx` et `colonie.css` : fondation en cinq étapes, fiche et fin de Cycle côte à côte,
+    « Forcer » une fois et seulement avec les Améliorations de l'I.A., tablette en lecture seule. Inscrit dans
+    `modulesDuJeu/catalogue.ts`, `vuesDuRegistre.tsx`, `electron/modulesDuJeu/registre.ts` ; les modules implicites d'un
+    pilote Alien passent à quatre (`catalogue.test.ts`, `service.test.ts`).
+  - **Pilote 1.12.0** : `outils/alien/ajouter-colonie.mjs`, depuis l'export de David du 21/11 (seule la liste des modules
+    change), livré dans `Export Dirvers/corriges/Alien-1.12.0.gmos-driver` ; essai dans `outils/alien/pilote.test.ts`.
+  - **Manuels** : `54-Jeu-Alien.md` (§ « La colonie », en-tête), `53` ; captures `jeu-alien-colonie-fonder` et
+    `jeu-alien-colonie-cycle` (scène `sceneDeLaColonie` de `e2e/capturesDesJeux.spec.ts`) ; synthèse A14.
+- **Vérifié** : `npx vitest run --maxWorkers=4 src/modules/modulesDuJeu/ electron/modulesDuJeu/` (64 fichiers, 595 verts,
+  dont 49 de la colonie et 3 dans l'hôte : sauvegarde par campagne, reprise d'un Cycle sans appel au hasard, tablette
+  refusée) ; pilote `--config outils/pilotes.vitest.config.mts outils/alien` (7 verts) ; `npx tsc -b`, eslint ; `npm run
+  build` puis la scène Alien de l'e2e : la colonie passe, la réserve de Dana se lit (« Empathie 2 + COMMANDEMENT 0 »). La
+  scène échoue ensuite au bestiaire, comme avec la 1.11.0 (§ 1 bis, 06/12).
+- **Reste** : T9 — réimporter la 1.12.0 avec « Remplacer », fonder une colonie et jouer un Cycle à la table (C14, C15) ;
+  revoir les choix faits là où le livre se tait (spécification, Décisions).
 
 ### 327 · L'Oracle ouvre le livre à la page (spécifié) — 06/12/2026
 
@@ -16369,7 +16396,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
 | 263 | **L'Oracle ouvre le livre à la page** | § 327 ; spécifié le 06/12, pas commencé | Feu vert de David, puis T1 (`pagesCiteesParLaFiche`) | David |
-| 262 | **Alien — la colonie (*Building Better Worlds*)** | § 326 ; spécifiée le 06/12, pas commencée | Feu vert de David, puis T1 (prompt Stitch) | David |
+| 262 | **Alien — la colonie (*Building Better Worlds*)** | § 326 ; livrée le 06/12 (T1 à T8), module « La colonie », pilote 1.12.0 | Réimporter la 1.12.0 avec « Remplacer », fonder une colonie et jouer un Cycle (T9) | Essai de David |
 | 261 | **RuneQuest — le bestiaire des esprits** | § 325 ; livré le 06/12 (T1 à T6), pilote 2.7.0 | Réimporter le 2.7.0 avec « Remplacer », puis un fantôme et un wyter de clan (T7) | Essai de David |
 | 260 | **Relecture des corpus : Torg, Blade Runner, COC** | § 324 ; 🟢 clos le 06/12 — Torg 17 sur 17, Blade Runner et COC complets (trois fiches) | — | — |
 | 259 | **L'archive des médias prend ce que la campagne utilise** | § 323 ; 🟢 livré le 06/12 (T1 à T4), à essayer par David (décision : « Ajouter ce qu'elle utilise ») | Exporter les médias d'une campagne avec un portrait de PNJ non étiqueté, puis les importer ailleurs | David |

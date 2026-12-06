@@ -3,7 +3,7 @@
 > Demande de David (06/12) : « continue dans l'ordre proposé » ; la ligne 190 du registre (§ 253-254)
 > gardait « la colonie (attributs, initiatives, Cycle) » pour un chantier à part. Choix de David le
 > 06/12 : « Spécifier maintenant ».
-> État : **spécifié, pas commencé** — premier geste : T1 (prompt Stitch) — registre § 326
+> État : **livré, à essayer par David** — T1 à T8 faits le 06/12 (dessin « A corrigé », catalogue, moteur, fiches, vues, pilote 1.12.0, sauvegarde, manuels) ; reste T9 : réimporter la 1.12.0, fonder une colonie et jouer un Cycle — registre § 326
 
 Livre : *Building Better Worlds* (anglais, `docs/systems/alien/livres.json`, clé
 `building-better-worlds`, PDF = imprimée + 4). Pages relues **en image** le 06/12 : 280 (niveau de
@@ -150,8 +150,15 @@ p. 287) et `gestion-des-attributs-et-initiatives-de-colonie-….md` (sponsors, m
     affichés, pas appliqués au pupitre ;
   - un poste vacant ne teste pas (le livre ne le dit pas, corpus « Non couvert ») : son attribut ne
     bouge pas, et le module le signale.
-- [À TRANCHER au dessin] Le style : comme les autres modules d'Alien (consigne « un nouveau module
-  prend l'habillage du module existant du jeu »), à choisir par David sur la maquette Stitch.
+  - (T3, 06/12) une politique **tient sa place** dans le quota tant qu'elle court ; « au moins un
+    projet » réserve une place : installations ≤ quota − 1 ; la Place du marché ajoute son point au
+    hasard à chaque Cycle, après les officiers ; « forcer » relance les dés autres que 6 ; les
+    sponsors tirés sont distincts (un doublon se relance) ; une colonie échouée ne joue plus de
+    Cycle (« reinitialiser » pour en fonder une autre).
+- 06/12 — David, dessin : « A corrigé » → la fiche et la fin de Cycle côte à côte (`stitch-meneur.jpg`),
+  sans les inventions de Stitch (barre d'onglets, « Nouveau cycle », « Forcer » sur chaque ligne), dés en
+  ligne, réserve = attribut du personnage + compétence (p. 288) ; création (`stitch-fonder.jpg`) et
+  tablette (`stitch-tablette.jpg`) telles quelles. Habillage du jeu : celui des modules d'Alien.
 
 ## Le comment
 
@@ -195,6 +202,36 @@ Playwright du détecteur et du combat spatial (l'habillage d'Alien), puis prompt
 leurs Cycles restants) et le déroulé du Cycle (quatre phases, chacune avec ses dés et sa
 confirmation) ; vue joueur en lecture. David choisit le dessin.
 
+**Fait le 06/12 (T1).** Point de départ : les captures existantes d'Alien
+(`jeu-alien-spatial-pupitre.jpg`, `jeu-alien-spatial-tablette.jpg`, `jeu-alien-detecteur-mj.jpg`) —
+monospace vert pâle sur quasi-noir, cadres fins, coins carrés ; couleurs du thème
+`docs/systems/alien/theme/theme.css` (`--rpg-bg` #060909, `--rpg-accent` #8fb7b1, `--rpg-accent-2`
+#335e5a, états #a9c86f / #ef7867 / #dfb95d, IBM Plex Mono et Montserrat). Un projet Stitch neuf par
+dessin, chacun fermé par « C'est TOUT. N'ajoute rien. », contenu fictif (Tessera-4, officiers
+Okafor, Brandt, Reyes, Lindqvist, Tanaka, Moreau) :
+
+- **A · la vue du meneur** (1440 px, projet `541060672814538202`) : à gauche la fiche (six attributs et
+  « Lancer », échelle des six niveaux, quotas, initiatives actives à étiquette de type, équipe à sept
+  postes, poste vacant en ocre) ; à droite la fin du Cycle (quatre étapes, résumé de la phase 1,
+  tableau de la phase 2 par poste : réserve composée, aide 0-3, dés, succès, effet ; « Confirmer la
+  phase 2 »), puis l'historique. Rendu : `2026-12-06-alien-colonie/stitch-meneur.jpg`. **Inventé par
+  Stitch, à écarter** : la barre d'onglets et « Nouveau cycle », « SEC-09 », « Procédure de
+  clôture » ; « Forcer » sur chaque ligne (une fois par Cycle seulement) ; les dés empilés en colonne
+  (à mettre en ligne). **Erreur de mon prompt, recopiée par le dessin** : la réserve n'est pas
+  « attribut de la colonie + compétence ». Le livre (p. 288) dit « a skill test against the key skill
+  for their job » : c'est un test de compétence d'Alien, **l'attribut du personnage** (Force pour
+  Machines lourdes, Empathie pour Commandement et Manipulation, Esprit pour Observation et Comtech)
+  plus la compétence, lus sur la fiche du titulaire, plus l'aide (jusqu'à +3) et les modificateurs
+  des installations. Le Superviseur : un échec retire deux points, une réussite simple ne change rien,
+  deux réussites ou plus ajoutent deux points, chaque point sur un attribut tiré au hasard.
+- **B · fonder la colonie** (1440 px, projet `13537351462907540117`) : cinq étapes, résumé des étapes
+  faites, tableau des attributs (D3+1 modifiable, mission, région, total), « Tirer les D3 », total et
+  niveau, « Retour » / « Suivant ». Rendu : `2026-12-06-alien-colonie/stitch-fonder.jpg`. Fidèle au
+  prompt.
+- **C · la tablette du joueur** (768 px, projet `11450235590274782858`) : en lecture seule, attributs,
+  niveau, initiatives, équipe, Cycles passés. Rendu : `2026-12-06-alien-colonie/stitch-tablette.jpg`.
+  Fidèle au prompt, sans invention ; attributs en jauges segmentées.
+
 ### Essais
 
 - Moteur : `npx vitest run --maxWorkers=4 src/modules/modulesDuJeu/colonieAlien` (création, niveau,
@@ -206,20 +243,51 @@ confirmation) ; vue joueur en lecture. David choisit le dessin.
 
 ## Tâches
 
-- [ ] T1 · Captures de départ et prompt Stitch ; David choisit le dessin · couvre C14 · sans src/
-- [ ] T2 · Le catalogue : 72 initiatives, tables p. 280 et p. 286, équipe — `catalogue.mjs` · couvre
+- [x] T1 · Captures de départ et prompt Stitch ; David choisit le dessin · couvre C14 · sans src/
+- [x] T2 · Le catalogue : 72 initiatives, tables p. 280 et p. 286, équipe — `catalogue.mjs` · couvre
       C2, C3 · essai : compte et contrôles
-- [ ] T3 · Le moteur, création et fiche (D3+1, mission, sponsors, région, niveau, initiatives de
+- [x] T3 · Le moteur, création et fiche (D3+1, mission, sponsors, région, niveau, initiatives de
       départ, postes) — `moteur.mjs` · couvre C1, C2, C4, C5, C12 · essai : moteur
-- [ ] T4 · Le moteur, le Cycle (quatre phases, confirmation, reprise sans relance) · couvre C6-C9 ·
+- [x] T4 · Le moteur, le Cycle (quatre phases, confirmation, reprise sans relance) · couvre C6-C9 ·
       essai : moteur
-- [ ] T5 · Le raccord en lecture des fiches et la composition de la réserve · couvre C7 · essai ·
+      *Fait le 06/12 : `outils/alien/modules/colonie/moteur.mjs` (+ `.d.mts`, `manifeste.json`, sept
+      commandes au meneur, les gestes groupés sous `fondation` et `cycle`) ;
+      `src/modules/modulesDuJeu/colonieAlien/moteur.test.ts`, 20 essais (C1, C2, C4 à C9, C11, C12).
+      Vérifié : `npx vitest run --maxWorkers=4 src/modules/modulesDuJeu/colonieAlien/` (39 verts),
+      `npx tsc -b`, eslint. La réserve est reçue de l'hôte : sa composition depuis la fiche est T5.*
+- [x] T5 · Le raccord en lecture des fiches et la composition de la réserve · couvre C7 · essai ·
       touche src/ ⛔
-- [ ] T6 · Les vues du meneur et du joueur, au dessin retenu ; le catalogue des modules · couvre C11,
+      *Fait le 06/12 : `src/modules/modulesDuJeu/colonieAlien/reserveDesOfficiers.ts`
+      (`reserveDeLOfficier` : champ de compétence lu dans `jet.alien.competences` du pilote, attribut
+      reconnu à son identifiant ou à son libellé, compétence vide = 0, ce qui manque se dit) ; 4 essais
+      dans `reserveDesOfficiers.test.ts`. Le raccord à l'écran (fiche du titulaire → réserve
+      proposée, modifiable) est en T6.*
+- [x] T6 · Les vues du meneur et du joueur, au dessin retenu ; le catalogue des modules · couvre C11,
       C13, C14 · essai : vues · touche src/ ⛔
-- [ ] T7 · Sauvegarde, export, multi-fenêtres · couvre C10 · essai : `sauvegarde.test.ts`,
+      *Fait le 06/12 : `colonieAlien/VuesColonie.tsx` et `colonie.css` (fondation en cinq étapes, fiche et
+      fin de Cycle côte à côte, dés en ligne, « Forcer » une fois et seulement avec l'I.A., tablette en
+      lecture seule), `ficheDuTitulaire.ts` (réserve proposée depuis la fiche de campagne du PJ) ;
+      inscrit dans `catalogue.ts`, `vuesDuRegistre.tsx` et `electron/modulesDuJeu/registre.ts` ; pilote
+      **1.12.0** (`outils/alien/ajouter-colonie.mjs`, depuis l'export de David du 21/11) livré dans
+      `Export Dirvers/corriges/Alien-1.12.0.gmos-driver`. Essais : `VuesColonie.test.tsx` (6),
+      `catalogue.test.ts` et `service.test.ts` (modules implicites d'Alien : quatre),
+      `outils/alien/pilote.test.ts` (7 verts, `--config outils/pilotes.vitest.config.mts`).*
+- [x] T7 · Sauvegarde, export, multi-fenêtres · couvre C10 · essai : `sauvegarde.test.ts`,
       persistance · touche src/ ⛔
-- [ ] T8 · Manuel 54 et 53, captures, synthèse (A14), registre
+      *Fait le 06/12 : `electron/modulesDuJeu/alienColonie.test.ts` (3) — contrat, sauvegarde par
+      campagne, un Cycle interrompu relu par un service neuf sans appel au hasard, tablette autorisée
+      qui lit sans la fin de Cycle et dont la commande est refusée. L'export `.gmos` et la sauvegarde
+      complète passent par le chemin commun des modules (`sauvegarde.test.ts`, inchangé). Vérifié :
+      `npx vitest run --maxWorkers=4 src/modules/modulesDuJeu/ electron/modulesDuJeu/` (64 fichiers,
+      595 verts), `npx tsc -b`, eslint.*
+- [x] T8 · Manuel 54 et 53, captures, synthèse (A14), registre
+      *Fait le 06/12 : `54-Jeu-Alien.md` (§ « La colonie — module du 06/12/2026 », en-tête),
+      `53-Les-jeux-et-leurs-mecaniques.md`, captures `jeu-alien-colonie-fonder.jpg` et
+      `jeu-alien-colonie-cycle.jpg` (scène `sceneDeLaColonie` de `e2e/capturesDesJeux.spec.ts`, la
+      réserve de Dana lue sur sa fiche), synthèse (A14, vue d'ensemble), registre (§ 326, ligne 262,
+      § 1 bis : la scène du bestiaire échouait déjà avec la 1.11.0). Les captures ont fait corriger la
+      mise en page : colonnes 2/5 – 3/5, une seule sous 900 px, onglets de phase, « 5 dés » au lieu de
+      « 5 dés = 5 dés ».*
 - [ ] T9 · Fonder une colonie et jouer un Cycle à la table · couvre C14, C15 · à essayer par David
 
 ## Analyse

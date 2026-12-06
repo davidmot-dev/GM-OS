@@ -103,3 +103,24 @@ describe('pilote Alien 1.11.0 — Building Better Worlds', () => {
         expect(tables).toHaveLength(23);
     });
 });
+
+/**
+ * **Le pilote Alien 1.12.0 (§ 326, la colonie, 06/12/2026)**, produit par `ajouter-colonie.mjs` depuis
+ * l'export de David du 21/11 (la 1.11.0 réimportée). Il n'ajoute que le module `alien-colonie` ; on le
+ * compare à la 1.11.0 corrigée, hors des butins et du bestiaire que la table a fait vivre depuis.
+ */
+const colonie = 'Export Dirvers/corriges/Alien-1.12.0.gmos-driver';
+if (!fs.existsSync(colonie)) throw new Error(`Pilote absent : ${colonie}`);
+
+describe('pilote Alien 1.12.0 — la colonie', () => {
+    const avant = lire(a13), apres = lire(colonie);
+    it('ajoute le module de la colonie et rien d’autre', () => {
+        expect(apres.gameDriver.version).toBe('1.12.0');
+        expect(apres.gameDriver.modulesDuJeu.map((m: { id: string }) => m.id)).toEqual(['alien-muthur', 'alien-detecteur', 'alien-combat-spatial', 'alien-colonie']);
+        const sans = (t: typeof avant) => ({ ...t.gameDriver, version: null, modulesDuJeu: null, lootTables: null });
+        expect(sans(apres)).toEqual(sans(avant));
+        expect(apres.sheetTemplate).toEqual(avant.sheetTemplate);
+        const deja = new Set(controlerLePilote(avant.gameDriver, avant.sheetTemplate).map(c => JSON.stringify(c)));
+        expect(controlerLePilote(apres.gameDriver, apres.sheetTemplate).filter(c => !deja.has(JSON.stringify(c)))).toEqual([]);
+    });
+});

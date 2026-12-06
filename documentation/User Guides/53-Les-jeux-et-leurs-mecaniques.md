@@ -80,7 +80,7 @@ proposés pour ce pilote. Le choix s’enregistre automatiquement et accompagne 
 du pilote et de campagne. Une référence absente du catalogue est signalée au meneur et conservée
 à l’export ; elle peut être retirée explicitement.
 
-Les anciens pilotes Alien proposent **MU/TH/UR 6000**, le **Détecteur de mouvement** et le **Combat spatial** par défaut.
+Les anciens pilotes Alien proposent **MU/TH/UR 6000**, le **Détecteur de mouvement**, le **Combat spatial** et, depuis le 06/12/2026, **La colonie** par défaut ; le pilote 1.12.0 les liste tous les quatre.
 Tout décocher enregistre une liste vide : la proposition par défaut ne revient pas à la reprise.
 Star Trek propose **LCARS — Passerelle**, à sélectionner explicitement dans son pilote.
 
@@ -120,7 +120,13 @@ Le MJ peut classer/supprimer les dossiers MU/TH/UR et traiter plusieurs demandes
 Le **Combat spatial** d'Alien mène un affrontement entre vaisseaux : postes tenus par les PJ, ordres
 secrets donnés depuis la tablette, résolution dans l'ordre d'initiative, dés lancés au poste du MJ
 (voir le [guide Alien](54-Jeu-Alien.md)).
-Les trois modules Alien gardent leur préparation complète sous un nom (**préréglages**) et ont une
+**La colonie** d'Alien (pilote 1.12.0, 06/12/2026) tient la colonie de *Building Better Worlds* :
+fondation en cinq étapes (mission, sponsors, D3+1, initiatives dans les quotas, équipe), fiche à six
+attributs et niveau de développement, et fin de Cycle en quatre phases confirmées — incidents, tests
+des officiers dont la réserve se lit sur la fiche du PJ titulaire, évolution, initiatives. Les dés
+tirés survivent à une fermeture ; la tablette lit la fiche sans rien commander. Voir le
+[guide Alien](54-Jeu-Alien.md#la-colonie--module-du-06122026). Essai à la table par David attendu.
+Les trois premiers modules Alien gardent leur préparation complète sous un nom (**préréglages**) et ont une
 **remise à zéro** qui conserve ces préréglages ; le détecteur arrive avec un plan d'exemple.
 Le détecteur propose des préréglages nommés par campagne : les charger arrête le scan, qui se
 relance volontairement. Voir le [guide Alien](54-Jeu-Alien.md).

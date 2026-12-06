@@ -30,7 +30,8 @@ describe('hôte privé des modules', () => {
     });
     it('ne montre aucune carte sans ouverture explicite, même pour un ancien pilote Alien', async () => {
         const { service } = await preparer();
-        expect((await service.vueMJ()).modules).toHaveLength(3);
+        // Quatre modules implicites d'un pilote Alien sans liste, la colonie comprise (§ 326, 06/12/2026).
+        expect((await service.vueMJ()).modules).toHaveLength(4);
         expect((await service.vueJoueur('alice', 'a')).modules).toEqual([]);
         expect((await service.vueJoueur(null, 'a')).modules).toEqual([]);
     });

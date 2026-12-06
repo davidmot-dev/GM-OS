@@ -1,4 +1,4 @@
-import { test, expect, chromium, type Locator, type BrowserContext } from '@playwright/test';
+import { test, expect, chromium, type Locator, type BrowserContext, type Page } from '@playwright/test';
 import AdmZip from 'adm-zip';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -615,8 +615,10 @@ for (const { mise, pilote } of JEUX) {
             await f.getByRole('button', { name: /Modules du jeu/ }).click();
             const modules = f.getByRole('region', { name: 'Modules du jeu', exact: true });
             await expect(modules).toBeVisible();
-            // MU/TH/UR, le détecteur et, depuis A9 (23/10), le combat spatial.
-            await expect(modules.getByRole('checkbox')).toHaveCount(3);
+            // Une case par module du catalogue compatible avec Alien, cochée ou non selon le pilote : MU/TH/UR,
+            // le détecteur, le combat spatial (A9, 23/10) et la colonie (§ 326, 06/12).
+            const modulesDuPilote = (pilote.gameDriver as { modulesDuJeu?: { id: string }[] }).modulesDuJeu ?? [];
+            await expect(modules.getByRole('checkbox')).toHaveCount(4);
             await photographier(modules, 'jeu-alien-modules');
             await vue(campagne, 'modules-du-jeu');
             await expect(f.locator('[data-hub-consultation="modules-du-jeu-mj"]')).toBeVisible();
@@ -630,6 +632,8 @@ for (const { mise, pilote } of JEUX) {
             await f.getByRole('button', { name: 'Démarrer le scan', exact: true }).click();
             await expect(f.getByRole('button', { name: 'Arrêter le scan', exact: true })).toBeVisible();
             await photographier(f.locator('.gmos-detecteur'), 'jeu-alien-detecteur-mj');
+            // § 326 (06/12/2026) : la colonie de Building Better Worlds, fondée puis à la phase 2 d'une fin de Cycle.
+            if (modulesDuPilote.some(m => m.id === 'alien-colonie')) await sceneDeLaColonie(f);
             await f.getByRole('button', { name: 'Tout couper', exact: true }).click();
             await fenetreDuPupitre.evaluate(w => w.setContentSize(1440, 900));
         }
@@ -3150,6 +3154,50 @@ async function scenesDuPiloteFiniBR(c: ContexteDeScene): Promise<void> {
     await expect(echange).toBeVisible({ timeout: 15_000 });
     await echange.getByLabel('Échanger la carte avec').selectOption({ label: 'Al Jarry (7)' });
     await photographier(echange.locator('xpath=..'), 'jeu-blade-runner-echange');
+}
+
+/**
+ * **La colonie d'Alien** (§ 326, 06/12/2026) : les cinq étapes de la fondation, puis une fin de Cycle
+ * jusqu'aux tests d'officier. La réserve de Dana se lit sur sa fiche (Empathie + COMMANDEMENT).
+ */
+async function sceneDeLaColonie(f: Page): Promise<void> {
+    await f.locator('article').filter({ has: f.getByRole('heading', { name: 'La colonie', exact: true }) }).getByRole('button', { name: 'Ouvrir le pupitre', exact: true }).click();
+    const pupitre = f.locator('.gmos-colonie');
+    await expect(pupitre).toBeVisible();
+    await pupitre.getByRole('button', { name: 'Fonder une colonie', exact: true }).click();
+    const nom = pupitre.getByRole('form', { name: 'Nom et planète' });
+    await nom.getByLabel('Nom de la colonie').fill('Tessera-4');
+    await nom.getByLabel('Planète').fill('LV-1113');
+    await nom.getByRole('textbox', { name: 'Région', exact: true }).fill('Plaines de basalte');
+    await nom.getByLabel('Potentiel de la région').fill('2');
+    await nom.getByRole('button', { name: 'Suivant : mission et sponsors' }).click();
+    await pupitre.getByRole('combobox', { name: 'Mission principale' }).selectOption('mines-et-raffinage');
+    await pupitre.getByRole('form', { name: 'Sponsors' }).getByRole('textbox').fill('Weyland-Yutani, Seegson');
+    await pupitre.getByRole('button', { name: 'Noter', exact: true }).click();
+    await pupitre.getByRole('button', { name: '3 Attributs', exact: true }).click();
+    await pupitre.getByRole('button', { name: 'Tirer les D3', exact: true }).click();
+    await expect(pupitre.getByText(/^Total \d+ — /)).toBeVisible();
+    await photographier(pupitre, 'jeu-alien-colonie-fonder');
+    await pupitre.getByRole('button', { name: 'Suivant : initiatives de départ', exact: true }).click();
+    await pupitre.getByLabel(/Faible imposition/).check();
+    await pupitre.getByRole('button', { name: '5 Équipe', exact: true }).click();
+    await pupitre.getByRole('combobox', { name: 'Titulaire : Superviseur colonial' }).selectOption({ label: 'Dana Okoro (PJ)' });
+    await pupitre.getByRole('combobox', { name: 'Titulaire : Marshal civil' }).selectOption('__pnj');
+    await pupitre.getByLabel('Nom du PNJ : Marshal civil').fill('Reyes');
+    await pupitre.getByLabel('Nom du PNJ : Marshal civil').blur();
+    await pupitre.getByRole('button', { name: 'Fonder la colonie', exact: true }).click();
+    await expect(pupitre.getByRole('heading', { name: 'La colonie — Tessera-4' })).toBeVisible();
+    await pupitre.getByRole('button', { name: 'Commencer la fin du Cycle 1', exact: true }).click();
+    await pupitre.getByRole('button', { name: /^Tirer 1 D66/ }).click();
+    await pupitre.getByRole('button', { name: 'Confirmer la phase 1', exact: true }).click();
+    const superviseur = pupitre.getByRole('form', { name: 'Test : Superviseur colonial' });
+    await expect(pupitre.getByText(/^Lu sur la fiche : Empathie \d+ \+ COMMANDEMENT \d+$/)).toBeVisible();
+    await superviseur.getByRole('button', { name: 'Lancer', exact: true }).click();
+    const marshal = pupitre.getByRole('form', { name: 'Test : Marshal civil' });
+    await marshal.getByLabel(/^Réserve/).fill('5');
+    await marshal.getByRole('button', { name: 'Lancer', exact: true }).click();
+    await expect(pupitre.getByRole('button', { name: 'Confirmer la phase 2', exact: true })).toBeVisible();
+    await photographier(pupitre, 'jeu-alien-colonie-cycle');
 }
 
 /** Alien : le test de Panique qu'un 1 de Stress déclenche, et un jet forcé. */

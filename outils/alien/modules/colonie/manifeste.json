@@ -1,0 +1,20 @@
+{
+  "versionContrat": 1,
+  "id": "alien-colonie",
+  "libelle": "La colonie",
+  "description": "La colonie d'ALIEN (Building Better Worlds, p. 279-288) : fondation (mission, sponsors, D3+1 par attribut), six attributs et niveau de développement, initiatives dans les quotas du niveau, équipe de commandement, et fin de Cycle en quatre phases confirmées (incidents, tests des officiers, évolution, initiatives). Les joueurs lisent la fiche sur leur tablette.",
+  "version": "1.0.0",
+  "versionDonnees": 1,
+  "corpusCompatibles": [
+    "alien"
+  ],
+  "commandes": [
+    {"id": "fondation", "roles": ["mj"]},
+    {"id": "fonder", "roles": ["mj"]},
+    {"id": "poste", "roles": ["mj"]},
+    {"id": "effets-hostiles", "roles": ["mj"]},
+    {"id": "lancer-attribut", "roles": ["mj"]},
+    {"id": "cycle", "roles": ["mj"]},
+    {"id": "reinitialiser", "roles": ["mj"]}
+  ]
+}

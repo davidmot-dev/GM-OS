@@ -1,0 +1,69 @@
+/* La colonie d'Alien : le terminal des modules d'Alien (combat spatial, détecteur) ; rien ne déborde sur l'hôte. */
+.gmos-colonie { --colonie-texte:#c5ebd0; --colonie-discret:#9abbab; --colonie-alerte:#f1b9a5; --colonie-bon:#b9e08f; --colonie-avert:#e8c66a; --colonie-bord:#344b3f;
+  color:var(--colonie-texte); background:#080e0c; border:1px solid var(--colonie-bord); border-radius:12px; padding:clamp(14px,3vw,28px);
+  font:15px/1.55 ui-monospace,monospace; width:100%; max-width:1400px; margin:auto; box-sizing:border-box; container-type:inline-size; }
+.gmos-colonie * { box-sizing:border-box; }
+.gmos-colonie h2 { font-size:clamp(20px,4vw,28px); font-weight:700; margin:0 0 6px; text-transform:uppercase; letter-spacing:.04em; }
+.gmos-colonie h3 { font-size:17px; font-weight:700; margin:0 0 10px; text-transform:uppercase; letter-spacing:.04em; }
+.gmos-colonie h4 { font-size:13px; font-weight:700; margin:16px 0 8px; color:var(--colonie-discret); text-transform:uppercase; letter-spacing:.08em; }
+.gmos-colonie p { margin:0 0 10px; }
+.gmos-colonie small, .gmos-colonie .colonie-discret { color:var(--colonie-discret); }
+.gmos-colonie .colonie-alerte { color:var(--colonie-alerte); }
+.gmos-colonie .colonie-bon { color:var(--colonie-bon); }
+.gmos-colonie .colonie-vacant { color:var(--colonie-avert); }
+.gmos-colonie .colonie-carte { border:1px solid var(--colonie-bord); border-radius:8px; padding:12px 14px; margin:0 0 14px; min-width:0; }
+/* La fiche et la fin de Cycle côte à côte (dessin « A corrigé ») ; l'une sous l'autre quand la place manque. */
+.gmos-colonie .colonie-colonnes { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:14px; align-items:start; }
+@container (max-width: 900px) { .gmos-colonie .colonie-colonnes { grid-template-columns:1fr; } }
+.gmos-colonie .colonie-ligne { display:flex; flex-wrap:wrap; align-items:end; gap:10px; margin:8px 0; }
+.gmos-colonie .colonie-entete { justify-content:space-between; align-items:center; }
+.gmos-colonie .colonie-pied { justify-content:space-between; border-top:1px solid var(--colonie-bord); padding-top:12px; }
+.gmos-colonie button { min-height:44px; padding:8px 14px; border:1px solid #4c6f5a; border-radius:5px; background:#15291e; color:var(--colonie-texte); cursor:pointer; font:inherit; }
+.gmos-colonie button:hover { background:#213b2c; }
+.gmos-colonie button:disabled { opacity:.5; cursor:default; }
+.gmos-colonie button.colonie-principal, .gmos-colonie button.colonie-actif { background:#24564a; border-color:#b8e2c4; }
+.gmos-colonie button:focus-visible, .gmos-colonie input:focus-visible, .gmos-colonie select:focus-visible { outline:2px solid #b8e2c4; outline-offset:3px; }
+.gmos-colonie label { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.gmos-colonie input[type=number], .gmos-colonie input:not([type]), .gmos-colonie select { min-height:40px; width:100%; border:1px solid #42594b; border-radius:4px; background:#0b1710; padding:6px 10px; color:var(--colonie-texte); font:inherit; }
+.gmos-colonie input[type=number] { max-width:6rem; }
+.gmos-colonie .colonie-case { flex-direction:row; align-items:flex-start; gap:10px; min-height:36px; padding:4px 0; }
+.gmos-colonie input[type=checkbox] { width:20px; height:20px; flex:none; accent-color:#b8e2c4; }
+.gmos-colonie fieldset { border:0; padding:0; margin:10px 0; }
+.gmos-colonie legend { font-weight:700; padding:0 0 4px; }
+.gmos-colonie summary { cursor:pointer; padding:6px 0; font-weight:700; }
+.gmos-colonie ul, .gmos-colonie ol { margin:0; padding:0; list-style:none; }
+.gmos-colonie li { overflow-wrap:anywhere; }
+.gmos-colonie .colonie-liste > li { padding:6px 0; border-bottom:1px solid #1d2c25; }
+.gmos-colonie .colonie-poste { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.gmos-colonie .colonie-attributs li { display:grid; grid-template-columns:minmax(0,1fr) 1.6rem auto auto; align-items:center; gap:8px; padding:4px 0; border-bottom:1px solid #1d2c25; word-break:keep-all; overflow-wrap:normal; }
+.gmos-colonie .colonie-attributs button { white-space:nowrap; padding:6px 10px; min-height:40px; }
+.gmos-colonie .colonie-barre { display:inline-flex; gap:2px; }
+.gmos-colonie .colonie-barre span { width:9px; height:9px; border:1px solid #6f9a87; }
+.gmos-colonie .colonie-barre span.colonie-plein { background:#8fc1b0; border-color:#8fc1b0; }
+.gmos-colonie .colonie-niveaux { display:grid; grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr)); gap:6px; margin:0 0 8px; }
+.gmos-colonie .colonie-niveaux li, .gmos-colonie .colonie-phases li { border:1px solid var(--colonie-bord); border-radius:4px; padding:6px; text-align:center; display:flex; flex-direction:column; overflow-wrap:normal; word-break:keep-all; }
+.gmos-colonie .colonie-phases li { font-size:13px; }
+.gmos-colonie .colonie-niveaux li.colonie-ici, .gmos-colonie .colonie-phases li.colonie-ici { background:#24564a; border-color:#b8e2c4; }
+.gmos-colonie .colonie-phases { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 12px; }
+.gmos-colonie .colonie-phases li.colonie-faite { color:var(--colonie-avert); }
+.gmos-colonie .colonie-etapes { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:6px; margin:12px 0; }
+.gmos-colonie .colonie-etapes button { width:100%; text-align:left; }
+.gmos-colonie .colonie-type { display:inline-block; border:1px solid currentColor; padding:0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+.gmos-colonie .colonie-politique { color:#9cc3ff; }
+.gmos-colonie .colonie-installation { color:#b8e2c4; }
+.gmos-colonie .colonie-projet { color:var(--colonie-avert); }
+.gmos-colonie .colonie-table { width:100%; border-collapse:collapse; }
+.gmos-colonie .colonie-table th, .gmos-colonie .colonie-table td { text-align:left; padding:8px 6px; border-bottom:1px solid #1d2c25; vertical-align:middle; }
+.gmos-colonie .colonie-table thead th { font-size:12px; color:var(--colonie-discret); text-transform:uppercase; letter-spacing:.06em; }
+.gmos-colonie .colonie-table tbody th small { display:block; }
+.gmos-colonie .colonie-defile { overflow-x:auto; }
+.gmos-colonie .colonie-commandement td:nth-child(3) { min-width:7.5rem; }
+.gmos-colonie .colonie-des { display:inline-flex; flex-wrap:wrap; gap:4px; }
+.gmos-colonie .colonie-des > span { min-width:1.6em; text-align:center; border:1px solid #6f9a87; padding:0 4px; }
+.gmos-colonie .colonie-des > span.colonie-six { background:#b9e08f; color:#08130c; border-color:#b9e08f; font-weight:700; }
+.gmos-colonie .colonie-tuiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:10px; }
+.gmos-colonie .colonie-tuiles li { border:1px solid var(--colonie-bord); border-radius:6px; padding:10px 12px; display:grid; grid-template-columns:1fr auto; gap:6px; }
+.gmos-colonie .colonie-tuiles li strong { font-size:28px; line-height:1; }
+.gmos-colonie .colonie-tuiles li .colonie-barre { grid-column:1 / -1; }
+.gmos-colonie .colonie-etiquette { display:inline-block; border:1px solid var(--colonie-bord); padding:2px 8px; font-size:12px; }
+.gmos-colonie-tablette { max-width:760px; }

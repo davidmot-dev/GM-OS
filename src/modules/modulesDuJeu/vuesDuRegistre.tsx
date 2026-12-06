@@ -49,6 +49,14 @@ const joueurCombatSpatial = lazy(async () => {
     const { VueEquipage } = await import('./combatSpatial/VuesCombatSpatial');
     return { default: (props: Props) => <VueEquipage vue={props.vue as import('../../../outils/alien/modules/combat-spatial/moteur.mjs').VueCombatSpatial} envoyerCommande={props.envoyerCommande} /> };
 });
+const joueurColonie = lazy(async () => {
+    const { VueColonieJoueur } = await import('./colonieAlien/VuesColonie');
+    return { default: (props: Props) => <VueColonieJoueur vue={props.vue as import('../../../outils/alien/modules/colonie/moteur.mjs').VueColonie} envoyerCommande={props.envoyerCommande} /> };
+});
+const mjColonie = lazy(async () => {
+    const { PupitreColonie } = await import('./colonieAlien/VuesColonie');
+    return { default: (props: Props) => <PupitreColonie vue={props.vue as import('../../../outils/alien/modules/colonie/moteur.mjs').VueColonie} envoyerCommande={props.envoyerCommande} /> };
+});
 const mjCombatSpatial = lazy(async () => {
     const { PupitreCombatSpatial } = await import('./combatSpatial/VuesCombatSpatial');
     return { default: (props: Props) => <PupitreCombatSpatial vue={props.vue as import('../../../outils/alien/modules/combat-spatial/moteur.mjs').VueCombatSpatial} envoyerCommande={props.envoyerCommande} /> };
@@ -108,6 +116,7 @@ const REGISTRE_DES_VUES = new Map([
     ['alien-muthur', { joueur: joueurMuthur, mj: mjMuthur }],
     ['alien-detecteur', { joueur: joueurDetecteur, mj: mjDetecteur }],
     ['alien-combat-spatial', { joueur: joueurCombatSpatial, mj: mjCombatSpatial }],
+    ['alien-colonie', { joueur: joueurColonie, mj: mjColonie }],
 ]);
 class GardeDuModule extends Component<{ children: ReactNode }, { echec: boolean }> {
     state = { echec: false };
