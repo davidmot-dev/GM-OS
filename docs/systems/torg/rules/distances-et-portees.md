@@ -7,47 +7,43 @@ sources: "Torg Eternity - Livre de regles.pdf"
 sections: "« dÉplacement, attaques à distance, distance, contradictions à distance, caractÉristiques des sorts »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 7c75ab2f
 ---
 
 # Distances et portées
 
 ## Règle
-Dans Torg Eternity, la gestion de l'espace s'applique au déplacement des personnages, à l'efficacité des attaques et au maintien de la réalité (section « dÉplacement »).
+Un round de combat dure 10 secondes ; chaque personnage s'y déplace et agit à son tour. Le déplacement n'est pas une action : il fait partie du tour du héros (p. 114). Courir est permis, au prix d'un malus sur les autres tests du tour (p. 114).
 
-Le déplacement d'un Chevalier des Tempêtes s'effectue durant son tour de jeu sans consommer d'action (section « dÉplacement »). Un personnage peut marcher ou courir à vitesse maximale, mais cette seconde option entrave sa concentration (section « dÉplacement »).
+Les armes à distance ont une portée Courte, Moyenne et Longue, données dans leur description ; plus la portée est longue, plus le malus au total d'action est fort (p. 116). En combat de véhicules, le MJ fixe la distance selon les circonstances, Moyenne par défaut (p. 132). En poursuite, la distance se compte en étapes dramatiques, pas en mètres (p. 134).
 
-Les armes de jet et de tir possèdent des portées Courte, Moyenne et Longue (section « attaques à distance »). Les tirs effectués au-delà de la portée normale subissent des pénalités qui augmentent la difficulté (section « attaques à distance »). Lors d'un combat à bord de véhicules, le Meneur de jeu établit une distance par défaut (section « Véhicules »). Pendant une poursuite, l'éloignement physique relatif entre le chasseur et sa proie est divisé en plusieurs étapes, ce qui complique les attaques et les manœuvres (section « distance »).
-
-Pour le surnaturel, la portée des sorts définit la distance maximale de projection de l'effet, exigeant de voir sa cible (section « caractÉristiques des sorts »). Enfin, la distance influe sur la stabilité de la réalité: tout objet contradictoire à son environnement cesse de fonctionner s'il s'éloigne trop de son propriétaire (section « contradictions à distance »).
+Un sort porte au plus à sa Portée, mesurée depuis le lanceur ; sauf indication contraire, le lanceur doit voir sa cible ou la zone d'effet (p. 184-185). Un objet contradictoire cesse de fonctionner un round après avoir quitté son utilisateur, ou quand il en est à plus d'un kilomètre (p. 180).
 
 ## Valeurs
-- Allure de marche: Dextérité en mètres par round (section « dÉplacement »).
-- Allure de course: trois fois la Dextérité effective en mètres par round (section « dÉplacement »).
-- Malus de course: moins deux à tous les autres tests de compétence ou d'attribut du round (section « dÉplacement »).
-- Malus de portée (section « attaques à distance »):
-  - Portée Courte: aucun modificateur.
-  - Portée Moyenne: moins deux.
-  - Portée Longue: moins quatre.
-  - Portée Extrême (double de la portée Longue): moins huit.
-- Portée par défaut des combats de véhicules: Portée Moyenne (section « Véhicules »).
-- Malus de distance en poursuite: moins deux aux tests d'attaque et de manœuvre par étape dramatique séparant l'attaquant de sa cible (section « distance »).
-- Portée maximale des contradictions à distance: un kilomètre (section « contradictions à distance »).
+- Marche : la Dextérité en mètres par round (p. 114).
+- Course : trois fois la Dextérité actuelle, modifiée par l'armure, les sorts ou les pouvoirs ; −2 à tous les autres tests du tour (p. 114).
+- Malus de portée (p. 116) : Courte, aucun ; Moyenne, −2 ; Longue, −4 ; Extrême (double de la Longue), −8.
+- Véhicule rapide à sa Vitesse Maximale ou presque, malus pour le toucher : −2 (Vitesse 11-14), −4 (15-16), −6 (17 et plus) (p. 132).
+- Poursuite : −2 aux attaques et aux manœuvres par étape entre l'attaquant et sa cible (p. 134).
+- Sorts : Personnelle (le lanceur seul), Contact (toucher la cible), ou une distance (p. 184-185).
+- Contradiction à distance : un round après la séparation, ou au-delà d'un kilomètre (p. 180).
 
 ## À la table
-En combat, un **Chevalier des Tempêtes** avec une **Dextérité** de huit décide de se déplacer (section « dÉplacement »). Durant son tour, il marche de six mètres pour **s'abriter** derrière un pilier, ce qui ne lui impose aucun malus (section « dÉplacement »). Depuis sa position, il tire sur un ennemi situé à vingt mètres. La portée Courte de son pistolet étant de quinze mètres et sa portée Moyenne de trente mètres, la cible est à **portée Moyenne** (section « attaques à distance »). Le joueur applique un malus de **moins deux** à son test de compétence Armes à feu (section « attaques à distance »).
+Aidan tire au pistolet 9 mm (portées 10/25/40) sur des gospogs à 20 mètres : ils sont à Portée Moyenne, malus de −2 (l'exemple du livre, p. 116).
 
-Au round suivant, un autre héros **court** pour rattraper un véhicule (section « dÉplacement »). Sa Dextérité étant de dix, il parcourt jusqu'à **trente mètres** (section « dÉplacement »). Cette course rapide lui impose un malus de **moins deux** à toutes ses autres actions du round (section « dÉplacement »). S'il tente de lancer un sort sur une cible éloignée, il doit s'assurer d'avoir une **ligne de vue** dégagée sur elle (section « caractÉristiques des sorts »).
+Au round suivant, une héroïne de Dextérité 10 court jusqu'à 30 mètres pour rattraper une jeep ; elle subit −2 à ses autres tests du tour (p. 114). Si elle lance ensuite un sort, elle doit voir sa cible (p. 185).
 
 ## Cas limites
-Le livre de règles apporte les précisions suivantes pour éclaircir les situations ambiguës:
-1. Les armes de tir ne peuvent pas être utilisées au-delà de leur portée Longue, à moins d'utiliser des capacités spécifiques autorisant la **portée Extrême** (section « attaques à distance »).
-2. Pour les **contradictions à distance**, si un Chevalier des Tempêtes utilise un outil d'un autre cosm (comme un fusil laser sur la Terre Vivante), l'objet fonctionne tant qu'il reste à **moins d'un kilomètre** du héros. S'il est perdu ou confié à un autochtone au-delà de cette distance, il subit une déconnexion immédiate (section « contradictions à distance »).
-3. Lors d'une **poursuite**, les distances réelles en mètres sont ignorées au profit des **étapes dramatiques** (section « distance »).
+1. La Portée Extrême n'est possible que dans les bonnes circonstances (éclairage, terrain…), à la discrétion du MJ (p. 116).
+2. Une grenade lancée en Terre Vivante explose : elle fonctionne encore le round où elle quitte son utilisateur. Un missile tiré à plus d'un kilomètre peut se transformer (p. 180).
+3. Dans une Zone Pure, les Ords ne provoquent pas de contradiction, donc pas de contradiction à distance (p. 180).
+4. En poursuite, les interactions ignorent la distance, sauf les Manœuvres, possibles seulement entre protagonistes à la même étape (p. 134).
 
 ## Non couvert
-Les sources ne mentionnent pas:
-- Les modificateurs de déplacement lors d'une course sur un **terrain difficile** (section « dÉplacement »).
-- La gestion de la visibilité et des portées de tir en cas de **brouillard dense** ou d'obscurité (section « attaques à distance »).
-- L'effet de la **taille** du héros sur sa vitesse de déplacement de base (section « dÉplacement »).
+Les sources ne mentionnent pas :
+- Un malus de déplacement en terrain difficile.
+- Des malus de portée propres au brouillard ou à l'obscurité.
+- L'effet de la taille d'un personnage sur son déplacement.
+
+*Relu le 2026-12-06 contre le livre (PDF = imprimée + 2) ; corrigé : la course (malus aux autres tests, pas à la concentration), portée Extrême (MJ), contradiction à distance (un round, pas immédiate), exemple ; ajouté : vitesse des véhicules, manœuvres en poursuite (p. 114-134, 180-185).*

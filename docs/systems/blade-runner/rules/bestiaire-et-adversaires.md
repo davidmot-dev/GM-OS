@@ -7,57 +7,54 @@ sources: "BRN-01_LivreDeRegles.pdf"
 sections: "« PERSONNAGES NON JOUEURS »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: a1109db1
 ---
 
 # Bestiaire et adversaires
 
 ## Règle
-Dans le jeu, les personnages non joueurs fonctionnent selon les mêmes principes mécaniques que les personnages joueurs, accomplissant des actions et subissant les dégâts ainsi que le stress de la même manière (section « Personnages non joueurs »). Le Blade Meneur ne lance les dés pour un adversaire que lorsque celui-ci attaque directement un personnage joueur ou interagit avec lui (section « Personnages non joueurs »). Il est rare que les personnages non joueurs forcent leurs jets, cette option étant réservée aux situations majeures (section « Lancer les dés »). Les tableaux de profils recensent les attributs fondamentaux de A à D, les compétences clés de A à C (les compétences non mentionnées étant au niveau D), la valeur de Santé et l'équipement (section « Personnages non joueurs »). Pour les réplicants, il convient d'ajouter un niveau en Vigueur ou en Agilité ainsi que 2 points de Santé supplémentaires (section « Personnages non joueurs »).
+Pour les règles, les PNJ fonctionnent comme les personnages joueurs : ils accomplissent des actions et subissent dégâts et stress de la même manière. En pratique, le Blade Meneur ignore leurs mécaniques tant qu'elles n'affectent pas directement au moins un PJ, et ne lance jamais les dés pour un PNJ, sauf s'il attaque un PJ ou interagit avec lui (p. 57, 221). Les PNJ forcent rarement leurs jets : c'est réservé aux situations importantes qui concernent des PNJ majeurs (p. 57).
+
+Les profils donnent les attributs, les compétences de A à C, la Santé et l'équipement ; comme les PJ, les PNJ ont un niveau D dans les compétences non mentionnées (p. 57, 221-222). Pour un réplicant, on ajoute un niveau en Vigueur ou en Agilité, et 2 points de Santé (p. 222).
+
+Pour créer un PNJ : l'humain moyen a C dans tous ses attributs, le réplicant typique B en Vigueur, en Agilité ou dans les deux. On ne donne une compétence que s'il en aura vraiment besoin : C pour un PNJ doué, B ou A pour un expert ; le plus souvent, pas de spécialité. Il faut aussi savoir son nom, son apparence et son but (p. 221).
 
 ## Valeurs
 
 ### Tableau des profils
 
-| Créature | VIG | AGI | INT | EMP | Santé | Armes à feu | Conduite | Corps à corps | Discrétion | Manipulation | Mobilité | Observation | Psychologie | Particularités |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Agent du LAPD en uniforme** | B | C | C | C | 5 | C | C | C | – | – | – | – | – | Matraque de policier, tenue de maintien de l'ordre |
-| **Arnaqueur des rues** | C | C | B | B | 4 | – | – | – | – | B | C | – | – | Couteau pliant |
-| **Assassin des corpos** | B | B | C | D | 5 | B | C | C | C | – | – | – | – | Fusil d'assaut Ender ou PK-D M1887 calibre 20 |
-| **Blade Runner** | B | B | B | C | 5 | B | C | C | C | – | – | B | B | Blaster PK-D 5223 |
-| **Cadre supérieur** | C | C | B | B | 4 | – | – | – | – | C | – | C | C |.357 subcompact |
-| **Conducteur de métrocab** | C | C | C | B | 4 | – | – | – |
-
-Absent des sources: Tableau des attaques
-
-### Tableau des profils
-
 | Créature | Attributs | Compétences | Santé | Particularités |
 | --- | --- | --- | --- | --- |
+| **Agent du LAPD en uniforme** | VIG B, AGI C, INT C, EMP C | Corps à corps C, Armes à feu C, Conduite C | 5 | Matraque de policier, tenue de maintien de l'ordre |
+| **Arnaqueur des rues** | VIG C, AGI C, INT B, EMP B | Mobilité C, Manipulation B | 4 | Couteau pliant |
+| **Assassin des corpos** | VIG B, AGI B, INT C, EMP D | Corps à corps C, Armes à feu B, Discrétion C, Conduite C | 5 | Fusil d'assaut Ender ou PK-D M1887 calibre 20 |
+| **Blade Runner** | VIG B, AGI B, INT B, EMP C | Corps à corps C, Armes à feu B, Discrétion C, Observation B, Psychologie B, Conduite C | 5 | Blaster PK-D 5223 |
+| **Cadre supérieur** | VIG C, AGI C, INT B, EMP B | Observation C, Manipulation C, Psychologie C | 4 | .357 subcompact |
+| **Conducteur de métrocab** | VIG C, AGI C, INT C, EMP B | Observation C, Psychologie C | 4 | Métrocab |
 | **Gosse des rues** | VIG D, AGI B, INT C, EMP C | Mobilité C, Discrétion C | 4 | Couteau |
 | **Liaison** | VIG C, AGI B, INT C, EMP B | Discrétion C, Manipulation B | 5 | – |
 | **Loubard** | VIG B, AGI C, INT D, EMP D | Corps à corps C, Armes à feu C | 5 | Couteau ou coup-de-poing |
 | **Médecin** | VIG C, AGI C, INT B, EMP C | Observation C, Assistance médicale B | 4 | Trousse de chirurgien |
 | **Paparazzi** | VIG C, AGI C, INT B, EMP B | Observation C, Manipulation C, Psychologie B | 4 | Appareil photo |
 | **Suprémaciste humain** | VIG B, AGI C, INT D, EMP D | Corps à corps C | 5 | Matraque |
-
-Absent des sources: Tableau des attaques
-
-### Tableau des profils
-
-| Créature | Attributs | Compétences | Santé | Particularités |
-| --- | --- | --- | --- | --- |
 | **Sympathisant des réplicants** | VIG C, AGI B, INT C, EMP B | Mobilité C, Discrétion C | 5 | Couteau pliant |
 | **Technicien de laboratoire** | VIG C, AGI C, INT B, EMP C | Observation C, Technologie B | 4 | – |
+
+Pour un réplicant : un niveau de plus en Vigueur ou en Agilité, et +2 en Santé (p. 222).
 
 Absent des sources: Tableau des attaques
 
 ## À la table
-En cours de partie, les personnages non joueurs obéissent aux mêmes règles mécaniques que les personnages joueurs (section « Personnages non joueurs »). Cependant, le Blade Meneur n'applique pas les jets de dés aux PNJ tant qu'ils n'affectent pas directement au moins un personnage joueur: il se contente de décrire ce qui se produit (section « Personnages non joueurs »). Le Blade Meneur ne lance les dés pour un adversaire que lorsque celui-ci attaque un personnage joueur ou interagit avec lui (section « Personnages non joueurs »). Pour toutes les actions sans impact direct sur un personnage joueur, le Blade Meneur détermine simplement le résultat (section « Personnages non joueurs »). Pour un groupe de PNJ identiques situés dans la même zone, le Blade Meneur peut tirer une seule carte d'initiative pour l'ensemble du groupe, leurs membres agissant ensemble ou s'apportant du soutien (section « Initiative des PNJ »). Les PNJ peuvent être Brisés par les dégâts ou par le stress, et un PNJ peut administrer des premiers secours à un personnage joueur (section « PNJ brisés »).
+Tant qu'un PNJ n'affecte aucun PJ, le Blade Meneur décrit ce qui se passe sans lancer les dés (p. 57, 221). Pour plusieurs PNJ identiques, il tire une seule carte d'initiative pour le groupe et décide de leur ordre ; dans la même zone, ils font souvent la même action, se déplacer ou se mettre à couvert ensemble (p. 66). Un PNJ peut être Brisé comme un PJ, et un PNJ peut administrer des soins d'urgence à un PJ, et inversement (p. 72).
 
 ## Cas limites
-Le Blade Meneur ne doit forcer les jets de compétence d'un PNJ que de façon exceptionnelle, cette option étant réservée aux situations majeures impliquant des PNJ importants (section « PNJ et compétences »). Lorsqu'un PNJ aide un autre PNJ, il est inutile de lancer les dés et le Blade Meneur décide directement de la réussite (section « PNJ brisés »). Le Blade Meneur peut décider qu'un PNJ mineur meurt immédiatement lorsqu'il devient Brisé, en lui faisant transmettre un indice dans son dernier souffle (section « PNJ brisés »). Toutes les compétences non listées sur le profil d'un PNJ sont automatiquement au niveau D (section « PNJ et compétences »). Si un PNJ réplicant est Brisé par le stress et que sa hiérarchie en est informée, il doit subir un test de référentiel (section « Tests de référentiel »).
+1. Quand un PNJ aide un autre PNJ, on se passe en général des dés : le Blade Meneur décide (p. 72).
+2. Le Blade Meneur peut décider qu'un PNJ mineur meurt dès qu'il est Brisé, en livrant un indice dans son dernier souffle (p. 72).
+3. Un réplicant Brisé par le stress, si ses supérieurs l'apprennent, reçoit l'ordre de passer un test de référentiel (p. 77, 177).
+4. Les dossiers officiels, comme Rêves électriques, donnent des PNJ plus détaillés que ce tableau (p. 221).
 
 ## Non couvert
-Le livre ne contient aucune règle pour des créatures non humaines ou monstres: le bestiaire est constitué exclusivement d'adversaires humains et réplicants (section « Personnages non joueurs »). Les animoïdes synthétiques ne disposent pas de profils chiffrés distincts (section « Animoïdes »).
+Le livre ne contient aucun profil de créature ou de monstre : seulement des humains et des réplicants. Les animoïdes, synthétiques qui ne sont pas des réplicants et obéissent à des ordres simples, n'ont pas de profil chiffré (p. 192).
+
+*Relu le 2026-12-06 contre le livre (PDF = imprimée + 4) ; corrigé : tableau tronqué et dispersé, refait en un seul (quatorze profils) ; ajouté : création d'un PNJ, actions de groupe, pages (p. 57-77, 177, 192, 221-222).*

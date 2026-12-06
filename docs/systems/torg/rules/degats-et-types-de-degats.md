@@ -7,41 +7,47 @@ sources: "Torg Eternity - Livre de regles.pdf"
 sections: "« Dommages, résoudre les dommages, dommages non lÉtaux » ; « Chute » ; « Électricité » ; « Feu » ; « Noyade » ; « Radiations »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: ebb04446
 ---
 
 # Dégâts et types de dégâts
 
 ## Règle
-Une attaque réussie inflige des dommages comparés à la Résistance pour déterminer la perte de Choc et de Blessures (section « résoudre les dommages »). Les dégâts d'arme sont fixes ou cumulés avec la Force (section « Dommages »).
+Une attaque physique réussie inflige la valeur de dommages de l'arme : fixe pour une arme à feu, Force plus une valeur fixe pour une arme de mêlée, la Force seule à mains nues (p. 116). Un succès Supérieur ajoute un Dé Bonus (DB), un succès Spectaculaire deux (p. 115). Les dommages sont comparés à la Résistance de la cible sur la Table des dommages, qui donne le Choc et les Blessures (p. 116).
 
-Les dangers de l'environnement causent des dégâts spécifiques (section « Dangers environnementaux »): le feu inflige des dommages par round sur la zone la moins protégée (section « Feu »). Les chutes causent des dommages selon la hauteur, réduits par un test de Dextérité ou l'armure (section « Chute »). L'électricité provoque du Choc ou des dégâts physiques (section « Électricité »). La noyade et l'asphyxie entraînent la Fatigue puis la suffocation. Les radiations infligent des Blessures (section « Radiations »).
+Les dommages sont létaux ou non létaux au choix avec les mains nues et les armes de mêlée contondantes ; certaines armes à distance (munitions anti-émeute) sont non létales. Une attaque non létale fonctionne comme une autre, mais une cible qui subit ainsi sa dernière Blessure est mise KO sans test de Défaite (p. 123, 129).
 
-Le combat à mains nues ou les armes contondantes causent des dommages non létaux (section « dommages non lÉtaux »). Si la cible subit sa dernière Blessure, elle est mise KO sans test de Défaite (section « dommages non lÉtaux »).
+Les dangers de l'environnement infligent leurs propres dommages (p. 135-137) : chute, électricité, feu (à chaque round, sur la zone la moins protégée de la cible), noyade et suffocation, radiations, chaleur et froid extrêmes, privations.
 
 ## Valeurs
-- Dommages (versus Résistance): moins de cinq à moins un vaut un Choc; zéro à quatre vaut deux Choc; de cinq et plus vaut une Blessure et deux Choc (plus une Blessure et deux Choc par tranche de cinq). Moins de six vaut aucun effet.
-- Chutes (hauteur: dégâts): six à dix mètres: dix points + un Dé Bonus; onze à quinze mètres: quinze points + un Dé Bonus; seize à vingt mètres: vingt points + un Dé Bonus; vingt et un à trente mètres: trente points + un Dé Bonus; trente et un mètres et plus: quarante points + un Dé Bonus. Dextérité: test réussi réduit les dégâts de cinq points. Armure: maximum + deux.
-- Feu (par round): vêtements (huit points + un Dé Bonus), bûcher (dix points + un Dé Bonus), lance-flammes (seize points + un Dé Bonus).
-- Électricité: deux Choc (choc mineur); quinze points + un Dé Bonus (haute tension); dix-huit points + un Dé Bonus (foudre, au d20 sur un).
-- Noyade: retenir son souffle dure la moitié de la Force en rounds (arrondie au supérieur). Suffocation: deux Choc par round puis une Blessure par round.
-- Radiations: une Blessure après dix minutes d'exposition sans protection.
+- Table des dommages (dommages − Résistance, p. 116) : −6 ou moins, aucun effet ; −5 à −1, 1 Choc ; 0 à 4, 2 Choc ; 5 à 9, 1 Blessure et 2 Choc ; puis une Blessure et 2 Choc de plus par tranche de 5.
+- Dé Bonus : un symbole Éternité (ou un 6 sur un d6) vaut 5, et l'on relance en ajoutant, tant qu'il sort (p. 115).
+- Chute (p. 135) : 0-5 m, rien ; 6-10 m, 10 +1DB ; 11-15 m, 15 +1DB ; 16-20 m, 20 +1DB ; 21-30 m, 30 +1DB ; 31 m et plus, 40 +1DB. L'armure ajoute au plus +2 à la Résistance ; s'il existe un moyen plausible de ralentir la chute (branches, rebord, eau, neige), un test de Dextérité réduit les dommages de 5.
+- Électricité (p. 136) : choc mineur, 2 Choc ; ligne à haute tension, 15 +1DB ; foudre pendant un orage, sur 1 au d20, puis un personnage tiré au sort subit 18 +1DB.
+- Feu, à chaque round (p. 136) : feu de camp ou vêtements en feu, 8 +1DB ; bûcher, 10 +1DB ; lance-flammes ou immeuble en feu, 16 +1DB.
+- Eaux agitées (p. 136) : test de Force à chaque round, action gratuite ; un échec donne de la Fatigue. Un succès Supérieur permet de nager de la moitié de la Dextérité en mètres, un Spectaculaire de la Dextérité entière.
+- Retenir son souffle (p. 136-137) : la moitié de la Force en rounds, arrondie au supérieur ; ensuite 2 Choc par round jusqu'au KO, puis une Blessure par round jusqu'à la mort. Pas de Récupération pendant ce temps.
+- Radiations (p. 137) : une Blessure après 10 minutes dans une zone contaminée sans protection ; un test de Survie repère le danger.
+- Chaleur ou froid extrême (p. 135) : test de Survie ou de Force toutes les huit heures, ND 12 au-delà de 40 °C ou sous −10 °C, ou de la Fatigue.
+- Privations (p. 137) : 1 Choc par jour sans eau, 1 tous les deux jours sans nourriture ; une fois KO, une Blessure par jour.
+- Collision (p. 133) : Vitesse Maximale du véhicule +2DB, selon le test de véhicule du pilote ; les passagers subissent le même total, −2 avec une ceinture, −4 avec des airbags.
 
 ## À la table
-En combat, un Chevalier des Tempêtes est griffé par un gospog (section « COMPÉTENCES »). Les dommages sont de dix points. Le joueur compare ce total à sa Résistance de huit (section « R é s i s t a n c e »). La différence étant de deux points, la Table des Dommages lui inflige deux points de Choc (section « résoudre les dommages »).
+Un Chevalier des Tempêtes de Résistance 8 est frappé pour 10 points : la différence de +2 lui inflige 2 Choc (p. 116).
 
-Plus tard, Aidan McAllister rate un saut et tombe d'un pont de douze mètres (section « Chute »). Cette hauteur (tranche de onze à quinze mètres) inflige quinze points de dommages plus un Dé Bonus (section « Chute »). Comme Aidan se raccroche à des branches, un test de Dextérité réussi réduit les dégâts de de de cinq points (section « Chute »), soit dix points plus un Dé Bonus. Le joueur jette le Dé Bonus et obtient le symbole Éternité, valant cinq points plus une relance cumulée (section « Bonus aux dommages »). La relance donne un trois, pour un bonus total de huit points. Les dommages finaux s'élèvent à dix-huit points. Face à sa Résistance de onze (section « R é s i s t a n c e »), la différence est de sept points. Selon la Table des Dommages, Aidan subit une Blessure et deux points de Choc (section « résoudre les dommages »).
+Plus tard, il tombe d'un pont de 12 mètres : 15 +1DB (p. 135). Des branches freinent sa chute ; un test de Dextérité réussi retire 5 points. Le DB donne le symbole Éternité : 5, et la relance donne 3, soit 10 + 8 = 18. Sa Résistance de 11 monte à 13 avec son armure, plafonnée à +2 contre une chute : la différence de 5 lui inflige une Blessure et 2 Choc.
 
 ## Cas limites
-Le livre de règles apporte les précisions suivantes sur les situations ambiguës:
-1. Les véhicules ne subissent pas de points de Choc. Si une attaque n'inflige aucune Blessure mais dépasse la Résistance du véhicule, les points de Choc correspondants sont infligés à tous les passagers à bord (section « Blessures »).
-2. L'armure physique n'ajoute qu'un bonus maximal de plus deux à la Résistance du personnage contre les dommages d'une chute, quelle que soit sa valeur réelle (section « Chute »).
-3. Le combat à mains nues et les armes contondantes infligent des dommages non létaux. Si une cible subit sa dernière Blessure par cette source, elle est mise KO sans test de Défaite (section « dommages non lÉtaux »).
-4. Le test d'Annulation par la compétence Réalité doit être tenté immédiatement après l'attaque, avant que les dégâts ne prennent effet (section « ANNULATION DES DOMMAGES »).
+1. Les véhicules ne subissent pas de Choc : chaque point de Choc qu'ils auraient dû encaisser est infligé aux passagers. Une attaque qui excède la Résistance sans infliger de Blessure donne 2 Choc à tous les passagers (p. 132).
+2. Une Blessure de véhicule retire 1 aux tests de pilotage (au plus −3), pas aux attaques ; au-delà de sa limite, il est une épave (p. 132).
+3. Les Blessures dues aux radiations ne se soignent sans magie qu'avec des outils propres à cet empoisonnement ; les soins surnaturels les soignent normalement (p. 137).
+4. L'annulation des dommages se tente juste après qu'ils sont déterminés, avant qu'ils prennent effet (p. 117).
 
 ## Non couvert
-Les sources ne mentionnent pas:
-- Des règles de dégâts pour l'exposition au vide spatial, les projections d'acide ou les gaz empoisonnés.
-- Les séquelles physiques précises (comme des membres brisés) après une chute.
-- Les modificateurs ou la possibilité de retenir son souffle plus longtemps si le personnage a un entraînement d'apnée.
+Les sources ne mentionnent pas :
+- Des dommages pour le vide spatial, les acides ou les gaz empoisonnés.
+- Des séquelles précises (membre brisé) après une chute.
+- Un entraînement à l'apnée qui allongerait le souffle retenu.
+
+*Relu le 2026-12-06 contre le livre (PDF = imprimée + 2) ; corrigé : sections remplacées par les pages, exemple ; ajouté : armes à distance non létales, Dé Bonus, eaux agitées, chaleur et froid, privations, collisions, véhicules (p. 115-137).*

@@ -7,43 +7,48 @@ sources: "Torg Eternity - Livre de regles.pdf"
 sections: "« DANGERS ENVIRONNEMENTAUX » ; « CHALEUR/FROID EXTRÊME » ; « CHUTE » ; « ÉLECTRICITÉ » ; « FEU » ; « NOYADE » ; « RADIATIONS » ; « SURVIE »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 46c90a06
 ---
 
 # Environnement et dangers
 
 ## Règle
-Les conditions hostiles et les accidents imposent des épreuves physiques aux héros (section « DANGERS ENVIRONNEMENTAUX »). Les températures de froid ou de chaleur extrêmes causent de la fatigue (section « CHALEUR/FROID EXTRÊME »). Les chutes infligent des dommages selon la hauteur, atténués par l'agilité ou une protection (section « CHUTE »). Les chocs électriques causent du Choc ou des dégâts physiques (section « ÉLECTRICITÉ »). Le feu inflige des dommages continus et cible les zones les moins protégées (section « FEU »).
+Les dangers de l'environnement sont regroupés p. 135-137 ; de nombreux équipements aident à y résister (p. 135). La chaleur et le froid extrêmes donnent de la Fatigue, dont on ne se remet qu'en atténuant leurs effets (p. 135). Les chutes infligent des dommages selon la hauteur (p. 135). L'escalade et les sauts demandent des tests (p. 136). L'électricité inflige du Choc ou des dommages. Le feu frappe à chaque round les zones les moins protégées : tête, jambes, bras ou torse (p. 136).
 
-En milieu aquatique, l'eau agitée fatigue les nageurs et le manque d'oxygène conduit à l'asphyxie (section « NOYADE »). Les radiations des zones contaminées de Tharkold empoisonnent les tissus (section « RADIATIONS »). Enfin, trouver des ressources ou s'orienter nécessite de s'adapter à la nature (section « SURVIE »).
+Les eaux agitées font boire la tasse, et le manque d'air fait suffoquer (p. 136-137). Certaines zones de Tharkold sont contaminées par des radiations (p. 137). La Survie sert à trouver un abri, de l'eau et de la nourriture, à s'orienter et à éviter maladies, insolations et engelures (p. 137).
 
 ## Valeurs
-- Chaleur et froid extrêmes: test toutes les huit heures (ND de douze) si la température dépasse quarante degrés ou descend sous moins dix degrés.
-- Chutes: de six à dix mètres: dix points plus un Dé Bonus; de onze à quinze mètres: quinze points plus un Dé Bonus (puis plus cinq points par tranche de cinq mètres). Maximum de plus deux d'armure à la Résistance contre une chute. Test de Dextérité réussi réduit les dégâts de cinq points.
-- Électricité: choc mineur: deux points de Choc; haute tension: de quinze points plus un Dé Bonus; foudre: de dix-huit points plus un Dé Bonus (frappe sur un résultat de un au dé à vingt faces).
-- Feu par round: vêtements en feu: de huit points plus un Dé Bonus; bûcher: de dix points plus un Dé Bonus; lance-flammes: de seize points plus un Dé Bonus.
-- Noyade: test de Force requis par round en eau agitée pour éviter la Fatigue.
-- Apnée: respiration retenue pendant la moitié de la Force en rounds. Suffocation: deux points de Choc par round, puis une Blessure par round après KO.
-- Radiations: une Blessure après dix minutes d'exposition sans protection.
-- Survie et carences: test de Survie quotidien. Succès Simple: ressources pour une personne, Supérieur: pour cinq, Spectaculaire: pour dix. Sans eau: un point de Choc par jour. Sans nourriture: un point de Choc tous les deux jours. Après KO, une Blessure par jour.
+- Chaleur ou froid extrême : test de Survie ou de Force toutes les huit heures, ND 12 au-delà de 40 °C ou sous −10 °C, sinon Fatigue (p. 135).
+- Chute (p. 135) : 0-5 m, rien ; 6-10 m, 10 +1DB ; 11-15 m, 15 +1DB ; 16-20 m, 20 +1DB ; 21-30 m, 30 +1DB ; 31 m et plus, 40 +1DB. L'armure ajoute au plus +2 à la Résistance ; un moyen plausible de freiner la chute permet un test de Dextérité qui retire 5 points.
+- Escalade, test de Force (p. 136) : ND 8 arbre ou corde à nœuds, 10 paroi rocheuse ou corde, 12 falaise avec prises ou mur avec rebords, 16 surface lisse. 1 m par round ; 2 m sur un Supérieur, 3 m sur un Spectaculaire.
+- Saut, test du plus faible de Dextérité ou de Force (p. 136) : ND 10 jusqu'à 2 m en longueur ou 1 m en hauteur ; 12, 3 m ou 2 m ; 14, 4 m ou 3 m ; la longueur double avec de l'élan.
+- Électricité (p. 136) : choc mineur, 2 Choc ; haute tension, 15 +1DB ; foudre pendant un orage sur 1 au d20, puis un personnage tiré au sort subit 18 +1DB.
+- Feu, à chaque round (p. 136) : feu de camp ou vêtements, 8 +1DB ; bûcher, 10 +1DB ; lance-flammes ou immeuble en feu, 16 +1DB.
+- Eaux agitées (p. 136) : test de Force à chaque round, action gratuite, sinon Fatigue. Un Supérieur fait nager de la moitié de la Dextérité en mètres, un Spectaculaire de la Dextérité.
+- Souffle retenu (p. 136-137) : la moitié de la Force en rounds, arrondie au supérieur ; puis 2 Choc par round jusqu'au KO, puis une Blessure par round jusqu'à la mort.
+- Radiations (p. 137) : une Blessure après 10 minutes dans une zone contaminée, sans protection ; un test de Survie repère le danger.
+- Survie, le premier jour sans ressources (p. 137) : Simple, de quoi vivre un jour pour une personne ; Supérieur, pour cinq ; Spectaculaire, pour dix. Sans eau, 1 Choc par jour ; sans nourriture, 1 tous les deux jours ; une fois KO, une Blessure par jour.
 
 ## À la table
-Lors d'une exploration dans les ruines de Tharkold, les Chevaliers des Tempêtes font face à de multiples menaces (section « DANGERS ENVIRONNEMENTAUX »). Un héros traverse une zone contaminée sans équipement adapté. Toutes les dix minutes, le Meneur de jeu lui inflige directement une Blessure (section « RADIATIONS »). Le joueur ne peut pas utiliser son armure physique contre ce danger (section « RADIATIONS »).
+Dans les ruines de Tharkold, un héros sans protection traverse une zone contaminée : après 10 minutes, il subit une Blessure (p. 137). Un détecteur de radiations l'aurait alerté (p. 141).
 
-Soudain, une explosion projette un allié dans une crevasse de huit mètres. La chute lui inflige dix points de dommages plus un Dé Bonus (section « CHUTE »). Le joueur tente d'atténuer le choc en réalisant un test de Dextérité (section « CHUTE »). Comme il réussit, il réduit les dommages de sa chute de de de cinq points, soit un total de cinq points plus un Dé Bonus (section « CHUTE »). Son armure n'ajoute qu'un maximum de plus deux à sa Résistance contre cet impact (section « CHUTE »).
+Une explosion projette une alliée dans une crevasse de 8 mètres : 10 +1DB (p. 135). Elle se rattrape à une corniche : un test de Dextérité réussi ramène les dommages à 5 +1DB, et son armure n'ajoute que +2 à sa Résistance.
 
-Plus loin, le groupe traverse un lac en crue. Le Meneur de jeu exige un test de Force par round (section « NOYADE »). Un héros rate son test et subit de la Fatigue (section « NOYADE »). Puis il glisse sous l'eau et doit retenir sa respiration. Sa Force étant de huit, il peut tenir quatre rounds (section « NOYADE »). Au cinquième round, il suffoque et subit deux points de Choc par round (section « NOYADE »). S'il tombe KO à cause du Choc, il subira une Blessure par round jusqu'à ce qu'il soit secouru (section « NOYADE »).
+Le groupe traverse ensuite un torrent en crue. Chacun fait un test de Force à chaque round ; un échec donne de la Fatigue (p. 136). Un héros de Force 8 est entraîné sous l'eau : il retient son souffle quatre rounds, puis subit 2 Choc par round jusqu'au KO, puis une Blessure par round (p. 136-137).
 
 ## Cas limites
-Le livre de règles apporte les précisions suivantes:
-1. L'armure étanche protège totalement des radiations, annulant la Blessure subie (section « RADIATIONS »).
-2. Pour les dégâts du feu, la chaleur cible toujours la partie du corps la moins protégée par une armure (section « FEU »).
-3. La fatigue de natation ratée est traitée comme du Choc, récupérable uniquement une fois sorti de l'eau (section « NOYADE »).
-4. Lors d'un test de Survie quotidien, un succès supérieur nourrit plusieurs personnes mais n'améliore pas la qualité des ressources (section « SURVIE »).
+1. Pendant que l'on retient son souffle, on ne peut pas utiliser l'option Récupération (p. 137).
+2. La Fatigue due à la chaleur ou au froid ne se récupère qu'en atténuant les effets de l'environnement (p. 135).
+3. Les Blessures dues aux radiations ne se soignent sans magie qu'avec les outils pour traiter cet empoisonnement ; les soins surnaturels les soignent normalement (p. 137). Une pilule antiradiations efface une de ces Blessures (p. 142).
+4. Une Fatigue ratée dans l'eau ajoute du Choc : une armure lourde peut en infliger davantage (p. 136).
+5. Le Choc de la faim et de la soif ne se récupère qu'en mangeant et en buvant ; un peu d'eau et de nourriture suffit à l'arrêter pour une journée (p. 137).
+6. Trouver des ressources pour plus de dix personnes fait partie de l'histoire : une communauté, une cache, une oasis (p. 137).
 
 ## Non couvert
-Les sources ne précisent pas:
-- Si des sorts de manipulation de l'air permettent d'ignorer la limite de l'apnée en cas de suffocation (section « NOYADE »).
-- Les effets de la déshydratation sur les tests d'attributs avant que le héros ne tombe KO (section « SURVIE »).
-- La résistance des objets ou des équipements face aux radiations (section « DANGERS ENVIRONNEMENTAUX »).
+Les sources ne précisent pas :
+- Si un sort agissant sur l'air prolonge le souffle retenu.
+- Les effets de la déshydratation sur les tests avant le KO.
+- La résistance des objets aux radiations.
+
+*Relu le 2026-12-06 contre le livre (PDF = imprimée + 2) ; corrigé : chutes au-delà de 15 m, radiations (une Blessure après 10 min, pas d'armure étanche) ; retiré : deux cas inventés (Fatigue dans l'eau, qualité de la Survie) ; ajouté : escalade, sauts, cas du livre (p. 135-142).*

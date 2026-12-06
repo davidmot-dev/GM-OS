@@ -7,42 +7,41 @@ sources: "Torg Eternity - Livre de regles.pdf"
 sections: "« Ambiance » ; « Aventures » ; « Les personnages du meneur de jeu » ; « Structure d’une Scène » ; « Rounds & Tours » ; « Les Axiomes »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 64286919
 ---
 
 # Ton, registre et ambiance
 
 ## Règle
-Le ton général de **Torg Eternity** se caractérise non pas comme un univers sombre, mais comme un **monde empreint de désespoir** où les enjeux sont extrêmement élevés et les ennemis très redoutables (section « Ambiance »). Dans ce contexte dramatique, la **Loi de l’Espoir** de la Prime Terre insuffle une lueur persistante: les **Chevaliers des Tempêtes** sont avant tout les **gentils** et leurs aventures doivent constamment renforcer cette orientation morale positive (section « Ambiance »).
+Torg Eternity n'est pas un jeu sombre, mais un univers empreint de désespoir : les enjeux sont très élevés et les ennemis très dangereux, mais la Loi de l'Espoir imprègne le jeu. Les héros sont les gentils, et leurs aventures doivent renforcer cette tendance (p. 252).
 
-L'**aventure** constitue le moteur de l'intrigue en plaçant les héros face à l'adversité et à de mystérieuses découvertes à travers le mélange des réalités (section « Aventures »). Au-delà de la simple opposition armée, le **registre est héroïque et cinématique**. Les actions des personnages joueurs guident le cours de l’histoire, créant des moments divertissants, exaspérants ou inattendus (section « Aventures »).
+L'aventure fournit un contexte aux actes de bravoure ; l'intrigue n'offre que des possibilités, et ce sont les actions des Chevaliers des Tempêtes qui la mènent, « divertissantes, exaspérantes et surtout inattendues » (p. 252). Chaque cosm a sa propre ambiance, du sword and sorcery d'Aysle à l'horreur gothique d'Orrorsh, et la Prime Terre est une version cinématique du monde réel, nourrie de films d'action (p. 252-255).
 
-Dans la mise en scène, le **Meneur de jeu** s'appuie sur des **personnages non-joueurs** pour façonner cette atmosphère. Les alliés, les victimes à sauver ou les rivaux apportent de la légèreté par des comportements amusants ou soulignent le danger environnant en devenant les victimes des forces d'invasion (section « Les personnages du meneur de jeu »).
+Les personnages du MJ donnent le ton : chacun tient un rôle d'ambiance, de motivation, d'obstacle, de révélation ou de vilain (p. 259). Le rythme mêle découvertes et périls ; le dénouement est toujours une Scène dramatique (p. 261).
 
 ## Valeurs
-Les valeurs chiffrées liées à la gestion dramatique et à l'ambiance des personnages sont:
-- Profil d'un **personnage non-joueur moyen**: caractéristiques de **six à huit** (section « Les personnages du meneur de jeu »).
-- Profil d'un **adversaire bien entraîné**: caractéristiques égales à **dix** (section « Les personnages du meneur de jeu »).
-- Profil d'un **puissant vilain**: caractéristiques de **quinze à vingt** dans sa spécialité (section « Les personnages du meneur de jeu »).
-- Réserve d'un **Tourmenteur**: au moins **deux Possibilités** par Acte (section « Les personnages du meneur de jeu »).
-- Taille recommandée d’un **Acte**: de **trois à cinq Scènes** (section « Structure d’une Scène »).
-- Durée standard d’un **round de combat**: **dix secondes** (section « Rounds & Tours »).
-- **Axiomes** de développement de la Prime Terre: valeur de **vingt-trois** (section « Les Axiomes »).
+- Personnages du MJ : valeurs de 6 à 8 pour un personnage moyen, 10 pour un adversaire bien entraîné, 15 à 20 dans sa spécialité pour un puissant vilain (p. 260).
+- Tourmenteur : au moins deux Possibilités par Acte (p. 260).
+- Acte : trois à cinq Scènes suffisent la plupart du temps, dont généralement une Scène dramatique (p. 258).
+- Récompense : une Possibilité, immédiate, pour une action très drôle ou qui renforce l'atmosphère d'un cosm ou ses Lois du Monde (p. 261).
+- Fin d'Acte : cinq PX à chaque Chevalier des Tempêtes, à dépenser avant l'Acte suivant (p. 261).
+- Axiomes de la Prime Terre : Magie 9, Social 23, Spirituel 10, Technologie 23 (p. 15).
 
 ## À la table
-Le Meneur de jeu applique cette ambiance en contrastant la noirceur des Seigneurs de Réalité avec l'héroïsme des Chevaliers des Tempêtes (section « Ambiance »). Lorsqu'un gospog menace des civils, le Meneur de jeu décrit l'oppression locale pour installer ce sentiment de désespoir (section « Ambiance »). Mais dès que les héros interviennent, la tonalité change grâce à la Loi de l'Espoir (section « Ambiance »).
+Le MJ oppose la noirceur des Seigneurs de Réalité à l'héroïsme des Chevaliers des Tempêtes (p. 252). Un civil terrifié, victime de ce qui attend les héros s'ils échouent, installe l'ambiance d'une Scène (p. 259). Quand un joueur lance une réplique qui fait rire la table, ou qu'il incarne bien les Lois du Monde du cosm, le MJ lui donne tout de suite une Possibilité (p. 261).
 
-Les joueurs traduisent ce registre héroïque par leurs descriptions et l'usage de leurs ressources. Durant un combat contre une horde, un joueur joue une Carte du Destin pour réaliser une prouesse et inspirer les survivants (section « CARTES DU DESTIN »). Le Meneur de jeu adapte la narration en montrant comment cette action héroïque redonne courage aux opprimés. Les Cartes de Cosm interviennent aussi pour ajouter des rebondissements, forçant les héros à surmonter des complications locales avant de triompher (section « CARTES DE COSM »).
+En Cyberpapauté, l'oppression doit être omniprésente et les victoires limitées et personnelles ; en Orrorsh, la peur domine et les monstres ont l'avantage (p. 253-254).
 
 ## Cas limites
-Le livre de règles apporte les précisions suivantes sur les cas particuliers:
-1. Bien que le monde soit désespéré, les Chevaliers des Tempêtes sont fondamentalement des héros. Le Meneur de jeu doit éviter de présenter des dilemmes moraux qui forceraient les joueurs à commettre des actes malveillants, ce qui contredirait la Loi de l'Espoir de la Prime Terre (section « Ambiance »).
-2. L'ambiance change selon le cosm traversé. Si les héros quittent la Prime Terre, les Lois de Monde locales (comme la Loi de l'Horreur) supplantent la Loi de l'Espoir de base (section « Lois de Monde »).
-3. Les personnages non-joueurs alliés ne possèdent pas l'énergie des Possibilités, mais leur présence sert à souligner le danger. Si un allié est capturé, cela doit renforcer la détermination des héros plutôt que de plonger la table dans un fatalisme excessif (section « Les personnages du meneur de jeu »).
+1. Si une séance s'arrête en plein Acte, chacun note ses Possibilités et ses cartes pour reprendre au même point ; le MJ peut aussi clore l'Acte artificiellement (p. 259).
+2. Les informations de mécanique (Possibilités d'un adversaire, défenses, modificateurs, étapes d'une Résolution dramatique) ne sont pas secrètes ; les plans d'un vilain peuvent l'être (p. 260).
+3. Si les héros perdent le dénouement, le MJ ne jubile pas et laisse les survivants battre en retraite avec dignité (p. 261).
 
 ## Non couvert
-Les sources ne mentionnent pas:
-- Des mécanismes ou jauges chiffrées pour suivre la perte d'espoir ou la peur des populations locales.
-- Des outils de sécurité émotionnelle pour aborder les thèmes sombres de certains cosms.
-- La manière d'adapter l'ambiance si la table choisit de jouer des personnages cyniques ou égoïstes.
+Les sources ne mentionnent pas :
+- Une jauge chiffrée de l'espoir ou de la peur des populations.
+- Des outils de sécurité émotionnelle pour les thèmes sombres.
+- Comment adapter l'ambiance à des héros cyniques ou égoïstes.
+
+*Relu le 2026-12-06 contre le livre (PDF = imprimée + 2) ; corrigé : axiomes de la Prime Terre ; retiré : trois cas inventés (dilemmes moraux, Lois qui supplantent l'Espoir, alliés capturés) ; ajouté : ambiance des cosms, récompenses, transparence, pages (p. 15, 252-261).*

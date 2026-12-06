@@ -7,14 +7,16 @@ sources: "BRN-01_LivreDeRegles.pdf"
 sections: "« Pfläger-Katsumata – Blaster Série D 5223 (« PK-D ») » ; « Pfläger-Katsumata – Blaster Série D FKM890 » ; « Armes de combat rapproché » ; « Équipement de protection et entraves » ; « Explosifs et projectiles » ; « Services médicaux, stimulants et médicaments » ; « Augmentations synthétiques » ; « Caractéristiques des véhicules » ; « Armes des véhicules » ; « Achats » ; « Presse »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: f6dd6817
 ---
 
 # Équipement et matériel
 
 ## Règle
-Le matériel comprend la dotation réglementaire fournie par le LAPD et les équipements spécialisés réquisitionnés ou achetés au marché noir (section « Les outils du métier »). Les armes à distance s'utilisent avec la compétence ARMES À FEU et se caractérisent par leurs dégâts, leur dé de critique, leur type de dégâts et leurs portées minimale et maximale (section « Combat à distance »). Les armes de mêlée emploient la compétence CORPS À CORPS, le dé de critique des attaques contondantes étant égal au dé de Vigueur de l'attaquant (section « Combat rapproché »). Les protections possèdent une valeur de A à D et réduisent les dégâts subis de 1 point par symbole œil obtenu sur deux dés de base, tout en infligeant des désavantages aux jets de MOBILITÉ ou de DISCRÉTION (section « Équipement de protection »). Les véhicules disposent de valeurs de Maniabilité, de Coque et de Protection (section « Véhicules au combat »). L'acquisition s'effectue selon la disponibilité de l'objet en dépensant des points de chinyen ou de Promotion avec un jet de CONTACTS (section « Biens et services »).
+Le coût d'un objet est le nombre de points de Promotion ou de chinyen à dépenser pour l'acheter, en plus d'un jet de CONTACTS ; les demandes à l'UDR relèvent du chapitre 07, les achats privés se paient en chinyen (p. 178-179, 204). Les armes s'utilisent selon le chapitre 04 et se caractérisent par leurs dégâts, leur dé de critique, leur type (perforant ou percutant), leurs portées minimale et maximale (p. 178). Le dé de critique des armes contondantes est égal à la Vigueur de l'attaquant (p. 184).
+
+Une protection a une valeur de A à D ; on n'en porte qu'une à la fois. Quand on subit les dégâts d'une attaque, on lance deux dés de base de la valeur de Protection : chaque succès retire 1 point de dégâts. Elle donne un désavantage à certains jets, selon la liste ; l'enfiler ou la retirer en combat est une action (p. 71). Les véhicules ont une Maniabilité, une Coque et une Protection (p. 197-201).
 
 ## Valeurs
 
@@ -32,7 +34,18 @@ Le matériel comprend la dotation réglementaire fournie par le LAPD et les équ
 | Arme | Dégâts | Dé de critique | Type | Portée min. | Portée max. | Disponibilité | Coût | Spécial |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Blaster PK-D FKM890** | – | – | – | – | – | Standard | 2 | – |
+| **Munition sonique** | 1 | D6 | Percutant | Courte | Longue | – | – | – |
 | **Explosion sonique** | 2 | D10 | Percutant | Courte | Moyenne | – | – | – |
+
+### Tableau de l'Armurerie de l'UDR (p. 178-179)
+
+| Arme | Dégâts | Dé de critique | Type | Portée min. | Portée max. | Disponibilité | Coût | Spécial |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **.357 subcompact** | 1 | D12 | Perforant | Au contact | Courte | Standard | 1 | Jet d'OBSERVATION pour la repérer. |
+| **.357 Magnum** | 2 | D10 | Perforant | Courte | Moyenne | Standard | 1 | – |
+| **PK-D M1887 calibre 20** | 3 | D10 | Perforant | Courte | Moyenne | Standard | 2 | – |
+| **Fusil à lunette Ender** | 2 | D12 | Perforant | Moyenne | Extrême | Inhabituel | 2 | Double détente à stetcher ; silencieux amovible (jet d'OBSERVATION pour repérer le tireur). |
+| **Fusil d'assaut Ender** | 2 | D10 | Perforant | Moyenne | Longue | Inhabituel | 3 | Silencieux amovible (jet d'OBSERVATION pour repérer le tireur) ; mode tir automatique. |
 
 ### Tableau des Armes de combat rapproché
 
@@ -102,6 +115,10 @@ Le matériel comprend la dotation réglementaire fournie par le LAPD et les équ
 
 | Véhicule | Passagers | Maniabilité | Coque | Protection | Disponibilité | Coût |
 | --- | --- | --- | --- | --- | --- | --- |
+| **Spinner du LAPD Detective Special 294-02** | 2 | B | 4 | C | – | – |
+| **Spinner du LAPD DMV 137** | 2 | C | 5 | C | – | – |
+| **Spinner d'intervention rapide** | 6 | B | 6 | C | Rare | 6 |
+| **Spinner de transport de troupes** | 20 | D | 8 | C | Luxueux | 10 |
 | **Camion civil** | 3 | D | 8 | D | Rare | 4 |
 | **Voiture civile** | 4 | C | 4 | D | Inhabituel | 3 |
 
@@ -137,10 +154,16 @@ Le matériel comprend la dotation réglementaire fournie par le LAPD et les équ
 | **Mechanismo** | Magazine mensuel | Technologie et pop culture pour un lectorat averti |
 
 ## À la table
-En combat, manipuler son équipement suit une gestion précise. Dégainer une arme ou activer le mode sonique du blaster ne compte pas comme une action, mais charger une cartouche de.222 en demande une (section « Blaster PK-D 5223 »). Mettre ou retirer une protection consomme une action (section « Équipement de protection »). L'usage de grenades s'effectue à portée MOYENNE maximum et déclenche un jet d'explosion où chaque symbole œil inflige des dégâts ou impose un jet d'ENDURANCE ou d'OBSERVATION (section « Explosifs et projectiles »). Les médicaments et stimulants s'utilisent durant son tour ou un Quart de pause pour soigner de la Santé, du Sang-froid ou donner un avantage (section « Services médicaux, stimulants et médicaments »). Obtenir du matériel nécessite de dépenser des points de Promotion ou de chinyen avec un jet de CONTACTS (section « Achats »).
+En combat, dégainer son blaster n'est pas une action (p. 70) ; activer la cartouche sonique du PK-D 5223 non plus, mais charger une cartouche de .222 en est une (p. 180-181). Enfiler ou retirer une protection est une action (p. 71). On ne compte pas les munitions (p. 70).
+
+Une grenade se lance à portée MOYENNE au plus (p. 185). Pour chaque personnage à portée COURTE de l'explosion, on lance deux dés de base de sa Puissance, sans pouvoir forcer : un succès touche, chaque succès de plus ajoute 1 dégât, et deux succès ou plus infligent une blessure critique ; au contact, +1 dégât. Une Puissance de A ou B atteint aussi la portée MOYENNE, réduite de deux crans (p. 77).
+
+Pour un achat privé, on dépense des chinyen et on fait un jet de CONTACTS ; payer le double donne un avantage, rater fait perdre son temps et chercher ailleurs (p. 204).
 
 ## Cas limites
-La protection d'une armure ne réduit pas les dégâts subis en forçant un jet (section « Équipement de protection »). Si le jet d'armure réduit les dégâts à zéro, la blessure critique est annulée (section « Équipement de protection »). La bombe au poivre ne peut pas infliger de blessure critique, et un objet contondant se brise après une utilisation (section « Armes de combat rapproché »). Les armes dissimulées comme le couteau pliant exigent un jet d'OBSERVATION pour être détectées (section « Armes de combat rapproché »). Les passagers tirant depuis un véhicule subissent un désavantage, sauf si le conducteur fait un Tir statique ou si l'arme est automatisée (section « Tirer depuis un véhicule »). Le narcotique ZLLSH interdit tout jet de compétence jusqu'à la fin du Quart (section « Services médicaux, stimulants et médicaments »). Les procédures médicales de l'UDR sont gratuites pour les Blade Runners (section « Services médicaux, stimulants et médicaments »).
+Si la protection ramène les dégâts à 0, elle annule aussi la blessure critique ; un bouclier antiémeute n'a pas de valeur de Protection mais donne un désavantage aux attaques venant d'en face (p. 71). La bombe au poivre ne peut pas infliger de blessure critique, un objet contondant ne sert qu'une fois, et un couteau pliant ou des coups-de-poing demandent un jet d'OBSERVATION pour être détectés (p. 184). Les passagers d'un véhicule tirent avec un désavantage quand le conducteur fait une autre manœuvre qu'un Tir statique, sauf avec une arme à système de visée intégré (p. 86). Après du ZLLSH, aucun jet de compétence jusqu'à la fin du Quart (p. 186). Les procédures médicales des services de l'UDR sont gratuites (p. 186). Installer une augmentation est une opération d'un Quart qui laisse Brisé ; en cas d'échec du jet d'ASSISTANCE MÉDICALE, l'augment ne fonctionne pas et l'on subit une blessure critique perforante (p. 193).
 
 ## Non couvert
-Les sources ne proposent pas de système chiffré de charge maximale pour le poids transporté, laissant l'arbitrage au Blade Meneur (section « Transport de matériel »). Il n'y a pas de décompte de munitions pour les armes ordinaires (section « Munitions »), ni de règle de dégradation des armures.
+Les sources n'ont pas de système chiffré de charge ou de poids transporté, ni de règle d'usure des protections.
+
+*Relu le 2026-12-06 contre le livre (PDF = imprimée + 4, tableaux lus en image) ; corrigé : armure (rien sur le jet forcé), achats ; ajouté : armurerie de l'UDR (cinq armes), munition sonique du FKM890, quatre spinners, explosions, augmentations (p. 70-86, 178-205).*

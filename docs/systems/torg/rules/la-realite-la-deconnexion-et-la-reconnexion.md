@@ -7,47 +7,47 @@ sources: "Torg Eternity - Livre de regles.pdf"
 sections: "« Contradictions » ; « Déconnexion » ; « Reconnexion » ; « Transformation » ; « Instant fatidique »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 7f89022c
 ---
 
 # La Réalité, la déconnexion et la reconnexion
 
 ## Règle
-Une contradiction survient lorsqu'un personnage utilise une capacité ou un équipement dépassant les limites d'axiomes locales ou de sa propre réalité (section « CONTRADICTIONS »). Cela déclenche un test de contradiction pouvant mener à la déconnexion (section « CONTRADICTIONS »). Un personnage Déconnecté ne peut plus dépenser de Possibilités, y compris via les cartes Drame ou Héros, ni annuler des dommages. Les instruments et actions contraires aux axiomes locaux ne fonctionnent plus. Cela n'interdit pas globalement les autres Cartes du Destin, leur échange ou la Réserve d'Action (livre p. 179).
+Une contradiction survient lorsqu'un personnage utilise des outils ou des capacités qui excèdent les limites d'axiomes du royaume ou de sa propre réalité, ou qui dépendent des Lois du Monde d'un autre cosm ; dans une Zone Mixte, l'action doit dépasser les axiomes des deux réalités (p. 178). Le test de contradiction fait généralement partie du test de compétence et peut mener à la déconnexion (p. 178). Un personnage Déconnecté ne peut plus provoquer de contradiction ni utiliser d'instruments ou d'actions contraires aux axiomes locaux : ils ne fonctionnent pas, n'accordent aucun bonus. Chargé en possibilités, il ne peut plus dépenser de Possibilités, y compris via les cartes Drame ou Héros, ni annuler des dommages. Cela n'interdit pas globalement les autres Cartes du Destin, leur échange ou la Réserve d'Action (p. 179).
 
-La reconnexion s'effectue au début de son tour par une action gratuite via un test de la compétence Réalité (section « reconnexion »). Un échec critique de reconnexion provoque la transformation définitive du personnage en s'adaptant à la réalité locale, sauf s'il sacrifie un rang de sa compétence Réalité (section « Transformation »). Les Ords non chargés en possibilités se reconnectent d'office en retournant dans leur réalité d'origine (section « Ords et Reconnexion »).
+La reconnexion s'effectue au début de son tour par une action gratuite, avec un test de la compétence Réalité modifié selon la zone (p. 179). Un échec critique de reconnexion transforme un PNJ ; un PJ choisit de se transformer ou de perdre un rang de Réalité, ce qui le reconnecte immédiatement (p. 180). Les Ords non transformés se reconnectent sans test, en quelques minutes, en retournant dans une zone de leur propre réalité (p. 180).
 
 ## Valeurs
-- Déconnexion Cas un (axiome supérieur à la zone ou au personnage): déconnexion sur un résultat de un au dé à vingt faces (section « CONTRADICTIONS »).
-- Déconnexion Cas quatre (axiome supérieur à la fois à la zone et au personnage): déconnexion sur un résultat de un à quatre au dé à vingt faces (section « CONTRADICTIONS »).
-- Seuil de déferlement: déconnexion sur un résultat de un (Cas un) ou un à quatre (Cas quatre) au dé à vingt faces (section « dÉferlement »).
-- Temps d'inactivité des objets contradictoires séparés: un round (section « contradictions à distance »).
-- Portée maximale des contradictions à distance: un kilomètre (section « contradictions à distance »).
-- Test de reconnexion (Niveau de Difficulté de base de dix) selon la zone (section « TABLE DE RECONNEXION »):
-  - Zone Mixte: aucun modificateur.
-  - Zone Dominante: moins quatre au test (Niveau de Difficulté de quatorze).
-  - Zone Pure: moins huit au test (Niveau de Difficulté de dix-huit).
-- Fréquence de reconnexion hors combat: toutes les dix secondes (section « reconnexion »).
-- Échec critique de reconnexion: choix entre se conformer au cosm ou perdre un rang de la compétence Réalité.
-- Seuil d'obligation de transformation: compétence Réalité réduite à un unique rang.
+- Cas 1 (axiome de l'outil supérieur à celui du personnage ou de la zone, pas aux deux) : déconnexion sur un 1 au d20 (p. 178).
+- Cas 4 (axiome supérieur à la fois à celui du personnage et de la zone) : déconnexion sur 1 à 4 au d20 (p. 178).
+- Déferlement (sur la Ligne de Conflit du Paquet d'action) : un seul d20, sans compétence, avec la contradiction la plus défavorable ; 1 (ou 1-4) déconnecte (p. 178).
+- Objet contradictoire séparé de son utilisateur : il cesse de fonctionner un round après, ou au-delà d'un kilomètre (p. 180).
+- Table de reconnexion (p. 179) :
+  - Zone Mixte : aucun modificateur.
+  - Zone Dominante : −4 (soit un ND de 14, p. 109).
+  - Zone Pure : −8 (soit un ND de 18).
+- Hors combat : une tentative toutes les dix secondes (p. 179).
+- Échec critique de reconnexion : transformation, ou perte d'un rang de Réalité pour un PJ (p. 180).
+- Réalité réduite à un seul rang : la transformation est obligatoire (p. 180).
+- Ord Déconnecté : il lance un d20 ; sur 1, il se transforme (p. 177, 179).
 
 ## À la table
-En combat, un Chevalier des Tempêtes de la Prime Terre utilise un fusil d'assaut de haute technologie dans une zone de la Terre Vivante (section « CONTRADICTIONS »). Durant son tour, il tire sur un ennemi. Le joueur lance le dé à vingt faces et obtient un résultat de un. C'est une contradiction du Cas un (section « CONTRADICTIONS »). Le Meneur de jeu déclare le héros immédiatement déconnecté (section « DÉCONNEXION »). Le joueur ne peut plus dépenser de Possibilités pour relancer son dé ni pour annuler des blessures (section « DÉCONNEXION »). Son fusil cesse de fonctionner car son niveau dépasse l'axiome local (section « dÉconnexion »).
+En combat, un Chevalier des Tempêtes de la Prime Terre utilise un fusil d'assaut moderne en Terre Vivante. L'axiome Technologie de l'arme dépasse celui de la zone mais pas le sien : c'est un Cas 1 (l'exemple d'Aidan, p. 178). Le joueur obtient un 1 au d20 : son héros est Déconnecté. Il ne peut plus dépenser de Possibilités pour relancer ni pour annuler des blessures, et son fusil, contraire aux axiomes locaux, ne fonctionne plus (p. 179).
 
-Au round suivant, au début de son tour, le joueur tente une reconnexion par une action gratuite (section « RECONNEXION »). Comme le combat a lieu dans une zone dominante de la Terre Vivante, le test de Réalité subit un malus de moins quatre, fixant le Niveau de Difficulté à quatorze (section « RECONNEXION »). Le joueur lance le dé et obtient un total de quinze. Son personnage est reconnecté et peut à nouveau utiliser ses Possibilités, bien que son arme reste inactive pour ce round (section « contradictions à distance »).
+Au round suivant, au début de son tour, il tente de se reconnecter par une action gratuite. La zone est Dominante : son test de Réalité subit −4, soit un ND de 14 (p. 109, 179). Il obtient 15 : il est reconnecté, retrouve ses Possibilités et peut de nouveau provoquer des contradictions — donc utiliser son fusil, au risque d'une nouvelle déconnexion.
 
 ## Cas limites
-Le livre de règles apporte des précisions sur plusieurs situations ambiguës:
-1. La déconnexion interdit les dépenses de Possibilités, y compris les cartes Drame et Héros ; elle n'interdit pas toute carte ou tout échange depuis la Réserve d'Action (p. 179).
-2. Si un objet contradictoire est séparé de son propriétaire, il s'éteint après un round d'inactivité s'il se trouve à plus d'un kilomètre (section « contradictions à distance »).
-3. La déconnexion brise instantanément la concentration d'un lanceur de sorts si le sort fait appel à un axiome supérieur à l'axiome local (section « concentration »).
-4. Un Ord déconnecté subissant un effet de transformation se conforme à la réalité locale sans pouvoir dépenser de Possibilité (section « Ords et Reconnexion »).
+1. La déconnexion interdit les dépenses de Possibilités, y compris les cartes Drame et Héros ; elle n'interdit pas toute carte ni tout échange depuis la Réserve d'Action (p. 179).
+2. Un objet contradictoire lancé ou laissé derrière soi fonctionne encore un round, et à moins d'un kilomètre : une grenade explose en Terre Vivante, un missile tiré de loin se transforme (p. 180).
+3. Les sorts, miracles et capacités que le royaume ne tolère pas cessent de fonctionner pour un Déconnecté (p. 179).
+4. Dans une Zone Pure, les Ords ne provoquent pas de contradiction ; les personnages chargés en possibilités le peuvent tant qu'ils ne sont pas Déconnectés (p. 177).
+5. Un Chevalier des Tempêtes Déconnecté dans sa propre réalité : un échec critique le reconnecte, mais son équipement contradictoire se transforme (p. 181).
+6. Transformation d'un héros : son équipement se transforme, sa race ne change pas ; ses attributs peuvent être permutés au gré du MJ ; une compétence ou un Atout inadapté est remplacé à rangs égaux (p. 181).
 
 ## Non couvert
-Les sources ne précisent pas:
-- Les détails des altérations physiques ou psychologiques qu'un Chevalier des Tempêtes subit lors de sa transformation définitive après un échec critique (section « Transformation »).
-- Si la perte d'un rang de Réalité suite à un échec critique de reconnexion entraîne une perte d'expérience accumulée (section « Transformation »).
-- La gestion d'une contradiction si un personnage utilise un objet combinant un axiome magique et un axiome spirituel hors limites (section « CONTRADICTIONS »).
+Les sources ne précisent pas :
+- Si la perte d'un rang de Réalité après un échec critique rend une partie de l'expérience dépensée.
+- La contradiction d'un objet qui dépasse à la fois un axiome magique et un axiome spirituel.
 
-> Relecture ciblée du 07/11/2026 : interdictions de Déconnexion confrontées au livre de base p. 179 (PDF 181). Le reste de la fiche n'a pas été intégralement relu ; `relu: false` et l'empreinte d'origine sont conservés.
+*Relu le 2026-12-06 contre le livre (PDF = imprimée + 2) ; corrigé : l'exemple (l'arme ne reste pas inactive après la reconnexion), les Ords ; retiré : « Non couvert » de la transformation, décrite p. 181 ; ajouté : pages (p. 109, 177-181).*

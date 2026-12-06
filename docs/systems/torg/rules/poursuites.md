@@ -7,56 +7,45 @@ sources: "Torg Eternity - Livre de regles.pdf"
 sections: "« Poursuites » ; « Étapes d’une poursuite, distance, dilemmes » ; « Résolution dramatique d’une tâche »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 38c6ed85
 ---
 
 # Poursuites
 
 ## Règle
-Une poursuite est une confrontation cinématographique résolue comme une Résolution dramatique d’une tâche (section « Poursuites »).
+Une poursuite n'est pas un combat de véhicules : l'un des protagonistes tente d'échapper à l'autre. Elle se joue comme une Résolution dramatique d'une tâche (p. 130, 134). Si la proie accomplit l'Étape D la première, elle s'échappe ; si c'est le chasseur, la proie est interceptée, acculée ou forcée de s'arrêter (p. 134).
 
-Chaque camp progresse de l’étape A à D séparément (section « Étapes d’une poursuite »). Pour avancer, l’étape doit figurer sur la Carte d’Action (section « Étapes d’une poursuite »). Le pilote teste sa compétence de véhicule (ou sa Dextérité à pied) contre la Vitesse Maximale du plus rapide (section « Étapes d’une poursuite »). Avancer reste facultatif: un chasseur peut stagner pour faire feu sur sa cible (section « Étapes d’une poursuite »).
+Chaque protagoniste avance séparément, de l'Étape A à l'Étape D ; les passagers d'un même véhicule sont à la même étape. Pour avancer, l'étape suivante doit figurer sur la Carte d'Action du round. On fait alors un test de la compétence de véhicule appropriée (Véhicules aériens, terrestres ou aquatiques), ou de Dextérité à pied. Avancer est facultatif : un chasseur peut rester à son étape pour tirer. On ne recule que par un Dilemme (p. 134).
 
-L’écart d’étapes inflige des malus aux attaques et manœuvres (section « distance »). Les dilemmes s’appliquent, causant pertes d’étapes, malus de contrôle cumulatifs ou collisions (section « dilemmes »).
+L'écart d'étapes gêne les attaques et les manœuvres (p. 134). Tous les Dilemmes des Étapes Dramatiques s'appliquent (p. 130, 134).
 
 ## Valeurs
-Jauge des Étapes de poursuite:
-- Ce qu’elle mesure: La position relative de fuite ou d’interception (section « Poursuites »).
-- Départ: Étape A pour le chasseur, A, B ou C pour la proie (section « Étapes d’une poursuite »).
-- Bornes: Étape A à D (section « Poursuites »).
-- Sens: Elle descend vers A quand la situation empire (section « dilemmes »).
-- Facteurs: Monte sur test réussi de pilotage ou de Dextérité (section « Étapes d’une poursuite »). Descend d’une étape sur échec de Revers possibles, ou retombe à A sur échec de Problème critique (section « dilemmes »).
-- Seuils: A, B et C sont intermédiaires. Le seuil D est le dénouement: la proie s’échappe ou le chasseur l’intercepte (section « Poursuites »).
-- Nature: Elle s’accumule.
-
-Valeurs et modificateurs:
-- Difficulté d’étape: Vitesse Maximale du plus rapide (section « Étapes d’une poursuite »).
-- Bonus de vitesse selon le véhicule (section « Poursuites »):
-  - Ultra rapide (vitesse dix-sept et plus): plus six.
-  - Très rapide (vitesse de quinze à seize): plus quatre.
-  - Rapide (vitesse de onze à quatorze): plus deux.
-- Malus d’écart: moins deux aux attaques et manœuvres par étape de différence (section « distance »).
-- Manœuvres: possibles uniquement à la même étape (section « distance »).
-- Malus de Complication: moins un cumulatif sur les futurs tests de pilotage (section « dilemmes »).
-- Durée standard: de cinq rounds (section « Timing & échec »).
+- ND de chaque étape : la Vitesse Maximale du participant le plus rapide, pour tous (p. 134).
+- Bonus de vitesse au test d'étape (p. 134) : Rapide (11-14), +2 ; Très rapide (15-16), +4 ; Ultra rapide (17 et plus), +6.
+- Distance : −2 aux attaques et aux manœuvres par étape entre l'attaquant et sa cible (p. 134).
+- Manœuvres : seulement entre protagonistes à la même étape ; les autres interactions ignorent la distance (p. 134).
+- Revers possibles : un échec fait perdre une étape (p. 134).
+- Complication : un échec donne −1 aux tests de ce véhicule pour le reste de la poursuite, cumulatif (p. 134).
+- Problème critique : un test de compétence pendant son action ; un échec ramène à l'Étape A (p. 134).
+- Durée : une Résolution dramatique normale dure cinq rounds ; certaines n'ont pas de limite fixe (p. 130).
+- Ultime tentative : une fois par tâche, toutes les étapes restantes en un round, en Actions multiples avec −2 de plus à chaque action (p. 130).
 
 ## À la table
-Lors d'une poursuite de voitures, le Meneur de jeu pose une carte d'action (section « Poursuites »). Le pilote des héros commence à l'étape A et les ennemis à l'étape B (section « Étapes d’une poursuite »). L'écart d'une étape inflige un malus de moins deux aux ennemis pour tirer sur les héros (section « distance »).
+Maru, sur sa moto Ishido Spéciale, tente de distancer un gang de motards. Sa moto a la plus haute Vitesse Maximale, 15 : c'est le ND de chaque étape pour tous. Très rapide, elle lui donne +4 ; les motos des poursuivants, Rapides, +2 (l'exemple du livre, p. 134).
 
-À son tour, le pilote allié tente de rejoindre l'étape B. Il fait un test de conduite contre la Vitesse de la voiture adverse (section « Étapes d’une poursuite »). Si sa propre voiture est très rapide, il bénéficie d'un bonus de plus quatre (section « Poursuites »). Le joueur obtient une réussite simple: l'étape B figurant sur la carte d'action, sa voiture progresse à l'étape B (section « Étapes d’une poursuite »).
-
-Désormais à la même étape, un ennemi tente une queue de poisson (section « distance »). Il choisit d'affronter un dilemme pour obtenir un bonus (section « dilemmes »). Mais il échoue au test, subissant un Revers qui fait reculer son véhicule à l'étape A (section « dilemmes »).
+Un détective de Tokyo à l'Étape C tire sur un ninja à l'Étape A : −4 à son attaque (p. 134).
 
 ## Cas limites
-Le livre de règles apporte les précisions suivantes:
-1. Si un personnage poursuit une cible à pied, il effectue ses tests de poursuite sous sa caractéristique de Dextérité brute (section « Étapes d’une poursuite »).
-2. En cas de collision provoquée par un dilemme, les dégâts de l'impact s'opposent à la Résistance des véhicules, modifiée par l'écart de vitesse (section « Collisions »).
-3. Si le pilote est mis KO ou déconnecté de sa réalité, le véhicule devient incontrôlable et subit un échec critique automatique au prochain tour, provoquant un crash immédiat (section « dilemmes »).
-4. Les passagers d'un véhicule subissent le même malus d'écart d'étape que le conducteur pour toutes leurs attaques à distance (section « distance »).
+1. Un échec critique au test d'un pilote provoque une Collision ; de même pour un échec critique en évitant un Dilemme (p. 132, 134).
+2. Collision : le pilote fait un test de véhicule, action gratuite, qui fixe les dommages. Échec, Vitesse Maximale +2DB ; Simple, +1DB ; Supérieur, la Vitesse Maximale ; Spectaculaire, aucun effet. Les passagers subissent le même total, −2 avec une ceinture, −4 avec des airbags (p. 133).
+3. Un héros qui ne peut pas tenter d'étape ce round peut faire le test suivant ; réussi, il compte comme Action approuvée (p. 130).
+4. Actions combinées et Actions multiples s'utilisent pour franchir plusieurs étapes, si la carte les montre (p. 130).
 
 ## Non couvert
-Les sources ne précisent pas:
-- Comment gérer une poursuite impliquant trois factions ou plus aux objectifs divergents (section « Poursuites »).
-- Les modificateurs aux tests sous une visibilité nulle ou une tempête de sable (section « Poursuites »).
-- Si un passager peut remplacer le pilote évanoui en plein mouvement sans perdre de tour.
+Les sources ne précisent pas :
+- Une poursuite à trois factions ou plus.
+- Des modificateurs pour une visibilité nulle ou une tempête de sable.
+- Si un passager peut remplacer un pilote évanoui sans perdre son tour.
+
+*Relu le 2026-12-06 contre le livre (PDF = imprimée + 2) ; corrigé : étapes de départ (non écrites), exemple ; retiré : trois cas inventés (KO du pilote, malus des passagers, collision opposée) ; ajouté : issue de la poursuite, Ultime tentative, Collision (p. 130-134).*

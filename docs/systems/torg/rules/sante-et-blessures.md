@@ -7,54 +7,56 @@ sources: "Torg Eternity - Livre de regles.pdf"
 sections: "« chocs et Blessures » ; « Choc » ; « Blessures, ko, malus de Blessures, résoudre les dommages » ; « Défaite, récupération »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: d46e9d00
 ---
 
 # Santé et blessures
 
 ## Règle
-La santé utilise deux jauges: le Choc et les Blessures (section « chocs et Blessures »).
+La santé utilise deux jauges : le Choc et les Blessures (p. 116-117).
 
-La jauge de Choc mesure le stress superficiel (section « Choc »). Départ: zéro. Bornes: de zéro au maximum égal à l'Esprit (section « Choc »). Elle monte quand la situation empire. Elle augmente via les dommages, la fatigue ou des capacités (section « Choc »). Elle diminue de un point par minute hors combat (section « Choc ») ou de deux points en sacrifiant un tour (section « récupération »). Si elle dépasse son maximum, le personnage tombe KO: il perd connaissance pour trente minutes ou jusqu'à la fin de la Scène (section « ko »). Cette jauge s'accumule.
+La jauge de Choc mesure le stress et les blessures superficielles. Départ : zéro. Maximum : généralement égal à l'Esprit (p. 117). Elle augmente par les dommages, la Fatigue ou certaines capacités. Elle diminue d'un point par minute hors combat ou situation stressante, de deux points en sacrifiant un tour, et se vide après un combat si le MJ estime qu'on peut se reposer (p. 117). Au-delà du maximum, le personnage est KO : inconscient et hors de combat pendant 30 minutes ou jusqu'à la fin de la Scène ; le Choc supplémentaire est ignoré (p. 117).
 
-La jauge de Blessures mesure les traumatismes sérieux (section « Blessures »). Départ: zéro. Bornes: de zéro à trois pour un Chevalier des Tempêtes (section « Blessures »). Elle monte quand la situation empire. Elle augmente si les dommages dépassent la Résistance de cinq points ou plus (section « résoudre les dommages »). Elle diminue via des Premiers soins, la médecine ou des miracles (section « Blessures »). Chaque Blessure applique un malus de moins un à tous les tests, plafonné à moins trois (section « malus de Blessures »). Si elle dépasse son maximum, le personnage tombe KO, est vaincu et subit un test de Défaite (section « Défaite »). Cette jauge s'accumule.
+La jauge de Blessures mesure les traumatismes sérieux. Départ : zéro. Maximum : trois pour un Chevalier des Tempêtes, indiqué dans le profil d'un PNJ (p. 117). Elle augmente quand les dommages dépassent la Résistance de cinq points ou plus. Elle diminue par les Premiers soins, la guérison naturelle et des pouvoirs spéciaux (p. 82, 118). Chaque Blessure applique −1 à tous les tests, au plus −3 (p. 117). Au-delà du maximum, le personnage est KO et fait un test de Défaite (p. 117-118).
 
 ## Valeurs
-- Dé: un unique dé à vingt faces.
-- Seuil de Défaite: dix.
-- Maximum de Blessures: trois pour un Chevalier des Tempêtes, une pour un sbire.
-- Malus de Blessure: moins un par Blessure subie (maximum moins trois).
-- Récupération de Choc: un point par minute de repos, deux points par tour sacrifié.
-- Durée du KO: trente minutes ou fin de Scène.
-- Échelle de dommages (dégâts moins Résistance):
-  - Cinq points ou plus: une Blessure et deux points de Choc par tranche de de cinq points.
-  - Zéro à quatre points: deux points de Choc.
-  - Moins de cinq à moins un point: un point de Choc.
-  - Moins de de six points: aucun effet.
-- Échelle de Défaite (du meilleur au pire):
-  - Succès Spectaculaire: KO sans séquelle.
-  - Succès Supérieur: KO avec séquelle temporaire s'arrêtant à la guérison.
-  - Succès Simple: KO avec Séquelle permanente (moins un à un attribut).
-  - Échec: mort immédiate.
+- Table des dommages (dommages − Résistance, p. 116) :
+  - −6 ou moins : aucun effet.
+  - −5 à −1 : 1 point de Choc.
+  - 0 à 4 : 2 points de Choc.
+  - Par tranche de 5 au-dessus : une Blessure et 2 points de Choc (5-9 : 1 Blessure et 2 Choc ; 10-14 : 2 et 4…).
+- Maximum de Blessures : trois pour un Chevalier des Tempêtes ; un PNJ à « — » est éliminé par une seule Blessure (p. 117).
+- Malus de Blessure : −1 par Blessure, au plus −3 (p. 117).
+- Annulation des dommages : une Possibilité et un test de Réalité ND 10, action gratuite, même KO. Simple : une Blessure et tout le Choc ; Supérieur : deux Blessures et tout le Choc ; Spectaculaire : tout (p. 117).
+- Défaite : test Normal (ND 10) de Force ou d'Esprit, le plus faible des deux (p. 118) :
+  - Spectaculaire : KO.
+  - Supérieur : KO, et une Séquelle jusqu'à ce que toutes les Blessures soient guéries.
+  - Simple : KO et une Séquelle.
+  - Échec : mort, après une dernière action dramatique qui ignore les malus de Blessures.
+- Séquelle : −1 à un attribut au choix (p. 118).
+- Premiers soins : ND 10 plus le malus de Blessures du patient, environ 10 minutes ; Simple, une Blessure et l'état KO retirés ; Supérieur, deux ; Spectaculaire, trois (p. 82).
+- Guérison naturelle : un test de Force par jour, avec les malus de Blessures ; une réussite soigne une Blessure (p. 118).
 
 ## À la table
-Quand un Chevalier des Tempêtes est touché, le joueur compare les dégâts à la Résistance (section « résoudre les dommages »). Il peut dépenser une Possibilité pour tenter d'annuler les blessures et le Choc imminents par un test de Réalité (section « ANNULATION DES DOMMAGES »). Sinon, le Choc et les Blessures sont reportés sur sa fiche (section « chocs et Blessures »).
+Quand un Chevalier des Tempêtes est touché, le joueur compare les dommages à la Résistance (p. 116). Avant qu'ils prennent effet, il peut dépenser une Possibilité et tenter de les annuler par un test de Réalité (p. 117). Sinon, le Choc et les Blessures sont reportés sur sa fiche.
 
-Tant qu'il est blessé, il subit un malus sur ses tests (section « malus de Blessures »). S'il accumule trop de Choc, il tombe KO (section « ko »). En combat, il peut passer son tour à se reposer pour récupérer du Choc (section « récupération »). Si ses Blessures dépassent sa limite, il s'effondre et fait un test de Défaite (section « Défaite »). En cas de survie avec des séquelles, il réduit l'un de ses attributs (section « sÉquelle »).
+Blessé, il subit un malus sur ses tests. Trop de Choc le met KO. En combat, il peut sacrifier un tour pour récupérer 2 points de Choc, hors de la mêlée (p. 117). Si ses Blessures dépassent sa limite, il s'effondre et fait un test de Défaite ; une Séquelle lui coûte un point d'attribut (p. 118).
 
-Ensuite, un allié peut soigner les plaies par des Premiers soins dans l'heure (section « premiers soins »). Puis, le blessé fait un test de Force pour guérir naturellement, aidé par un médecin pour atténuer ses malus (section « GUÉRISON »).
+Dans l'heure, un allié le soigne par des Premiers soins (p. 82). Ensuite, il fait chaque jour un test de Force pour guérir ; un allié qui réussit un test de Médecine réduit d'un point par succès les malus de Blessures de ce test (p. 118).
 
 ## Cas limites
-Le livre précise plusieurs situations ambiguës:
-- L'annulation par la compétence Réalité se tente immédiatement après l'attaque. Elle ne peut servir à soigner des Blessures ou du Choc déjà enregistrés (section « ANNULATION DES DOMMAGES »).
-- Si un personnage est vaincu par des dégâts non létaux (combat à mains nues), il est mis KO automatiquement sans subir de test de Défaite (section « dommages non lÉtaux »).
-- Une séquelle ne peut jamais réduire un attribut sous cinq. Si l'attribut choisi est déjà à cinq, le joueur doit en sélectionner un autre (section « sÉquelle »).
-- Un soigneur ne peut tenter qu'un test de Premiers soins par victime pour les mêmes blessures. Si de nouveaux dégâts surviennent plus tard, un nouveau jet est possible (section « premiers soins »).
-- Un personnage KO ne peut effectuer aucune action, y compris les actions gratuites, dépenser des Possibilités ou échanger et jouer des cartes (section « ko »).
+- L'annulation se tente juste après que les dommages sont déterminés, avant qu'ils prennent effet ; elle ne rend pas le Choc ni les Blessures déjà subis (p. 117).
+- Des dommages non létaux (mains nues, par choix) ne provoquent qu'un KO, jamais une Défaite (p. 123, 129).
+- Une Séquelle ne peut pas faire tomber un attribut sous 5 : le joueur en choisit alors un autre (p. 118).
+- Chaque soigneur ne tente qu'une fois les Premiers soins sur une victime, dans l'heure de la blessure ; il peut soigner toute nouvelle Blessure (p. 82).
+- Un personnage KO n'agit pas, même par action gratuite, ne dépense pas de Possibilités et ne joue ni n'échange de cartes — sauf pour annuler des dommages (p. 117).
+- Un personnage vaincu qui subit une nouvelle Blessure refait un test de Défaite (p. 117).
 
 ## Non couvert
-Les sources ne mentionnent pas:
-- Si la guérison naturelle s'applique durant un voyage éprouvant ou sans abri face à un climat extrême (section « GUÉRISON »).
-- Les conséquences psychologiques d'un test de Défaite ou d'une séquelle, la règle se limitant à une baisse d'attribut (section « sÉquelle »).
-- La possibilité de coopérer à plusieurs médecins via des actions combinées pour soigner un patient (section « GUÉRISON »).
+Les sources ne mentionnent pas :
+- Si la guérison naturelle s'applique durant un voyage éprouvant ou sans abri face à un climat extrême.
+- Les conséquences psychologiques d'une Défaite, au-delà de la Séquelle que joueur et MJ décrivent ensemble (p. 118).
+- Si plusieurs médecins peuvent cumuler leurs tests de Médecine pour un même patient.
+
+*Relu le 2026-12-06 contre le livre (PDF = imprimée + 2) ; corrigé : maximum des PNJ (« — »), Défaite (Force ou Esprit, dernière action), Premiers soins ; ajouté : annulation (même KO), nouvelle Blessure après la Défaite, pages (p. 82, 116-118, 123, 129).*

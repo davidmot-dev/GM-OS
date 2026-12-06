@@ -7,56 +7,54 @@ sources: "COC2_01_Livre_de_Regles_web_v0.pdf"
 sections: "« BIENS ET SERVICES » ; « SALAIRE MÉDIAN » ; « VÊTEMENTS » ; « BIENS DIVERS » ; « ARMES » ; « PROTECTIONS »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: d697fd32
 ---
 
 # Equipements et Objets
 
 ## Règle
-L'équipement et les objets sont évalués en dollars américains, valables à l'équivalent en euros dans les pays industrialisés (section « BIENS ET SERVICES »). Les tarifs sont établis selon des repères chronologiques espacés de quarante ans: 1865, 1905, 1945, 1985 et 2025 (section « SALAIRE MÉDIAN »).
+Les prix du chapitre 3 sont en dollars américains (USD) ; on peut les lire comme des euros, valables en Occident et dans les pays industrialisés. Ils donnent le salaire médian et les biens et services tous les 40 ans, de 1865 à 2025 (p. 44). Ce sont des prix moyens : pour un bien ou service de luxe, on applique arbitrairement un multiplicateur de 2 à 5 (p. 45).
 
-La valeur des biens varie selon leur gamme et leur rareté: les objets de luxe appliquent un multiplicateur sur le prix moyen (section « BIENS ET SERVICES »). Dans un pays en développement, les prix retenus sont ceux de 1985 ou 1945, tandis que les produits importés doublent leur prix de 2025 (section « BIENS ET SERVICES »).
+Dans un pays en développement, on utilise les prix de 1985, voire de 1945, sauf pour les produits importés, dont on double le prix de 2025 (p. 45). Dans un monde alternatif ou un futur proche, plus un produit est rare, plus il est cher ; plus l'univers est sombre ou l'économie en crise, plus le salaire médian est bas (p. 45).
 
-Chaque voie de personnage fournit un équipement de départ lors de la création (section « BIENS DIVERS »). Pour l'armement, le coût d'un chargeur de munitions se calcule en pourcentage du prix de l'arme (section « ARMES »). Les protections individuelles se divisent en gilets pare-balles souples, rigides ou tactiques multimenaces (section « PROTECTIONS »). Les véhicules et les services relèvent de sujets distincts.
+En acquérant une voie, un personnage reçoit l'équipement de départ qu'elle indique (p. 29). Les munitions se paient en plus des armes (p. 52). Les protections réduisent les dommages (RD) mais imposent un malus à l'Initiative, aux tests d'AGI et aux attaques au contact (ATC) (p. 96). Les statistiques des armes sont au chapitre 6 (p. 52).
 
 ## Valeurs
-- Repères chronologiques d'évolution des prix: 1865, 1905, 1945, 1985, 2025
-- Échelle ordonnée des gammes de vêtements (du plus cher au moins cher):
-  1. Vêtement de luxe ou haute couture: 1 000 dollars en 2025
-  2. Vêtement haut de gamme ou sur mesure: 200 dollars en 2025
-  3. Tenue technique (randonnée, sport): 150 dollars en 2025
-  4. Prêt-à-porter moyen de gamme: 50 dollars en 2025
-  5. Vêtement d'entrée de gamme: 20 dollars en 2025
-- Modificateurs de prix des biens:
-  - Bien de luxe: multiplicateur de 2 à 5 sur le prix moyen
-  - Produit haut de gamme: prix moyen multiplié par 2
-  - Produit d'entrée de gamme: prix moyen divisé par 2
-  - Produit importé en pays en développement: prix de 2025 multiplié par 2
-- Coût des munitions:
-  - Chargeur standard: 1 pour cent du prix de l'arme
-  - Obus d'artillerie légère: 5 pour cent du prix de l'arme
-- Échelle ordonnée des gilets de protection (du meilleur état de protection au moins couvrant):
-  1. Gilet tactique multimenaces: RD 4/8, malus -2/-4
-  2. Gilet rigide: RD 8, malus -4
-  3. Gilet souple: RD 4, malus -2
-  4. Gilet rembourré: RD 2, malus -1
+- Salaire médian annuel (p. 45) : 300 USD en 1865, 500 en 1905, 2 400 en 1945, 23 620 en 1985, 57 000 en 2025.
+- Inflation : prix multipliés par environ 120 de 1865 à 2025 (1,6 × 3,5 × 8,5 × 2,5) ; salaire médian, par près de 200 (p. 44-45).
+- Vêtements en 2025, du plus cher au moins cher (p. 50) :
+  1. Vêtement de luxe ou haute couture : 1 000 USD
+  2. Vêtement haut de gamme ou sur mesure : 200 USD
+  3. Tenue technique (randonnée, escalade, sport) : 150 USD
+  4. Prêt-à-porter moyen de gamme : 50 USD
+  5. Vêtement d'entrée de gamme : 20 USD
+- Modificateurs de prix :
+  - Bien ou service de luxe : × 2 à 5 (p. 45)
+  - Bien divers haut de gamme : × 2 ; entrée de gamme : ÷ 2 (p. 50)
+  - Produit importé dans un pays en développement : prix de 2025 × 2 (p. 45)
+  - Arme selon le modèle : jusqu'au double ou au triple ; arme d'époque ou forgée par un artisan renommé (un katana) : jusqu'à 50 fois (p. 52)
+- Munitions : un chargeur coûte 1 % du prix de l'arme ; un obus de canon léger, jusqu'à 5 % (p. 52).
+- Transport public : prix d'un aller simple en classe économique ; × 2 pour un aller-retour ; affaires ou première classe × 2 en train, × 3 en avion ; première classe en avion, en paquebot ou en train de luxe × 10 (p. 46).
+- Protections, RD et malus à l'Initiative, à l'AGI et à l'ATC (p. 96) :
+  1. Gilet rigide ou armure de plaques : RD 8, −4
+  2. Gilet tactique multimenaces : RD 4/8, −2/−4 (avec plaques de céramique)
+  3. Gilet souple, cotte de mailles ou casque : RD 4, −2
+  4. Gilet rembourré : RD 2, −1
+- Prix des protections en 2025 (p. 54) : gilet souple 600 USD, rigide 1 800, tactique 3 000, casque moderne 600 ; le gilet rembourré n'existe qu'en 1865-1945 (10 à 50 USD).
 
 ## À la table
-Lors des préparatifs d'une aventure ou pendant une escale en ville, le meneur de jeu utilise le salaire médian de l'époque pour déterminer les ressources financières des personnages et les biens ou services accessibles (section « SALAIRE MÉDIAN »). Les joueurs choisissent leurs achats dans les listes de biens divers, de vêtements ou d'équipements généraux en réglant le prix moyen correspondant à l'année de récit (section « BIENS ET SERVICES »).
+Le meneur choisit l'année de référence la plus proche de son récit ; le salaire médian de cette époque situe la richesse des personnages, et les tableaux donnent le prix des achats (p. 44-45). Il module à la volée selon l'époque et le pays (p. 45).
 
-Lorsque les personnages recherchent un matériel spécifique ou souhaitent se procurer un objet de marque, le joueur applique un multiplicateur sur le prix de base selon le niveau de gamme visé (section « BIENS ET SERVICES »). Si l'objet doit être trouvé auprès d'un réseau ou d'un fournisseur particulier, un test d'Intelligence ou de Charisme peut être réclamé par le meneur de jeu selon la voie mobilisée par le personnage (section « BIENS DIVERS »).
-
-Lorsqu'un personnage s'équipe d'une protection individuelle, celle-ci offre une Réduction des Dommages mais impose un malus aux tests physiques, à l'Initiative et à la Défense en raison de son encombrement (section « PROTECTIONS »). Les caractéristiques martiales détaillées des armes et des armures en combat appartiennent aux sujets du combat et de la santé (section « ARMES » et section « ARMURES »).
+Un personnage qui veut une arme paie aussi ses chargeurs : 1 % du prix de l'arme chacun (p. 52). Un gilet souple lui donne RD 4, mais −2 à l'Initiative, à l'AGI et à l'ATC (p. 96).
 
 ## Cas limites
-Dans un pays en développement, les prix locaux de la nourriture et du logement s'alignent sur les valeurs des époques antérieures, mais tout produit importé subit un doublement du prix le plus récent (section « BIENS ET SERVICES »).
-
-La rareté d'un produit dans un univers futuriste ou uchronique augmente directement son tarif, tandis qu'une crise économique abaisse le salaire médian général (section « BIENS ET SERVICES »).
-
-Pour les armes d'époque ou fabriquées artisanalement par un maître d'art, le prix réel peut atteindre jusqu'à cinquante fois la valeur de référence indiquée dans les tables (section « ARMES »).
-
-Les véhicules et les moyens de transport bénéficient d'un traitement dédié dans le sujet des poursuites et de la navigation (section « MOYENS DE TRANSPORT »).
+- Le gilet tactique multimenaces voit sa RD doublée par des plaques de céramique ; ses malus d'encombrement doublent aussi (p. 96).
+- La RD d'un casque s'ajoute à celle de l'armure qu'il complète (p. 96).
+- Dans un pays pauvre, nourriture et logement coûtent les prix de 1985 ou de 1945 ; un fromage ou une voiture importés coûtent le double de 2025 (p. 45).
+- Par rapport au revenu médian, les biens de consommation ont baissé et le logement a fortement augmenté (p. 45).
 
 ## Non couvert
-rien
+Les sources ne donnent pas de règle pour trouver un objet rare ou un fournisseur (pas de test d'achat), ni de règle d'encombrement pour le matériel transporté.
+
+*Relu le 2026-12-06 contre le livre (PDF = imprimée + 3) ; corrigé : malus des protections (Initiative, AGI, ATC — pas la Défense), « × 2 » des biens divers ; retiré : test d'Intelligence ou de Charisme pour un fournisseur (non écrit) ; ajouté : salaires médians, transports, casques et armures, prix des gilets (p. 29, 44-54, 96).*
