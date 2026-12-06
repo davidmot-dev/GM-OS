@@ -299,6 +299,10 @@ vient de la Forge et n'existe que dans la base de session**. `annoncerLesDefauts
 ferme cette moitié à l'exécution, en **avertissement** — un gabarit qu'on est en
 train d'enrichir (`humanite`) n'est pas une panne.
 
+> ✅ **Étapes 5 et 6 soldées le 06/12/2026** (registre, ligne 3b) : l'Humanité est au pilote Blade Runner
+> (`pointsHumanite` ↔ `points.humanity`) ; les séries de cases d'Alien et de Star Trek passent par la
+> transformation `serie` depuis le 13/10, NOC lit sa piste d'un tenant.
+
 **5. Converger sur le `hotspot`.** Alien, NOC et Star Trek encodent encore leurs
 pistes en `checkbox` indépendantes — 182 au total. Chacune rendrait la
 transformation « série contre scalaire » nécessaire, alors que le `hotspot` la
