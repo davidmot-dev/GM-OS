@@ -58,4 +58,12 @@ export default defineConfig([
     files: ['**/*.test.{ts,tsx}'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
+  /* Les essais de la chaîne de recette (`outils/campagnes-de-recette/`) lisent une archive `.gmos`
+     telle qu'elle sort, en JSON non typé, et se lancent par leurs propres scripts, pas par vitest.
+     Leurs `any` sont leur outillage : 161 des 162 avertissements du lint global au 06/12/2026.
+     Exception décidée par David ce jour-là (ligne 60 du registre). */
+  {
+    files: ['outils/campagnes-de-recette/**/*.test.{ts,tsx}'],
+    rules: { '@typescript-eslint/no-explicit-any': 'off' },
+  },
 ])

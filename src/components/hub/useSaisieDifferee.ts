@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * **Une saisie de la tablette, envoyée après une pause de frappe** — Nephilim,
@@ -21,9 +21,14 @@ export function useSaisieDifferee(
     const [brouillons, setBrouillons] = useState<Record<string, string>>({});
     const enAttente = useRef<Record<string, string>>({});
     const minuteurs = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
-    // La dernière fonction d'envoi : la fermeture envoie avec elle, pas avec celle du premier rendu.
+    /*
+      La dernière fonction d'envoi : la fermeture envoie avec elle, pas avec celle du premier rendu.
+      Posée après le rendu, jamais pendant (06/12/2026, ligne 60 du registre) : une directive
+      `eslint-disable` plus bas faisait sauter au compilateur React tout ce crochet, et cachait
+      cette écriture d'une référence pendant le rendu (`react-hooks/refs`).
+    */
     const envoi = useRef(envoyer);
-    envoi.current = envoyer;
+    useLayoutEffect(() => { envoi.current = envoyer; });
 
     const partir = (champ: string) => {
         if (!(champ in enAttente.current)) return;
@@ -39,11 +44,17 @@ export function useSaisieDifferee(
         minuteurs.current[champ] = setTimeout(() => partir(champ), delai);
     };
 
-    // À la fermeture, ce qui attend part tout de suite.
-    useEffect(() => () => {
-        Object.values(minuteurs.current).forEach(clearTimeout);
-        Object.keys(enAttente.current).forEach(partir);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+    // À la fermeture, ce qui attend part tout de suite — par les seules références.
+    useEffect(() => {
+        const minuteursEnCours = minuteurs.current;
+        const attente = enAttente.current;
+        return () => {
+            Object.values(minuteursEnCours).forEach(clearTimeout);
+            for (const [champ, valeur] of Object.entries(attente)) {
+                delete attente[champ];
+                envoi.current(champ, valeur);
+            }
+        };
     }, []);
 
     // La fiche du meneur porte la valeur : le brouillon n'a plus lieu d'être.

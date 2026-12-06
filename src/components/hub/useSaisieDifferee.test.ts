@@ -27,6 +27,20 @@ describe('une saisie de la tablette', () => {
         expect(envoyer).toHaveBeenCalledWith('incarnations_0_era', 'Le Déluge');
     });
 
+    it('envoie avec la dernière fonction reçue, après la pause comme à la fermeture (06/12/2026)', () => {
+        const premier = vi.fn(), dernier = vi.fn();
+        const { result, rerender, unmount } = renderHook(({ envoyer }) => useSaisieDifferee(envoyer, {}), { initialProps: { envoyer: premier } });
+        act(() => { result.current.saisir('vecu', 'Aède'); });
+        rerender({ envoyer: dernier });
+        act(() => { vi.advanceTimersByTime(700); });
+        expect(dernier).toHaveBeenCalledWith('vecu', 'Aède');
+        act(() => { result.current.saisir('epoque', 'Le Déluge'); });
+        unmount();
+        expect(dernier).toHaveBeenCalledWith('epoque', 'Le Déluge');
+        expect(premier).not.toHaveBeenCalled();
+        expect(dernier).toHaveBeenCalledTimes(2);
+    });
+
     it('le brouillon s’efface quand la fiche du meneur porte la valeur', () => {
         const envoyer = vi.fn();
         const { result, rerender } = renderHook(({ fiche }) => useSaisieDifferee(envoyer, fiche), { initialProps: { fiche: {} as Record<string, unknown> } });
