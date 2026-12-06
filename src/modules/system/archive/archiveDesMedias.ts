@@ -129,6 +129,18 @@ function referencesDesSons(atmospheres: readonly Atmosphere[], playlists: readon
  * et playlists désignent sans qu'ils portent l'étiquette — un son du hub glissé
  * dans un pad n'est pas étiqueté pour autant, et sans lui le pad serait muet.
  *
+ * **Plus ce que la campagne utilise** (registre § 323, décision de David du
+ * 06/12/2026 : « Ajouter ce qu'elle utilise ») : `utilisesParLaCampagne` est la
+ * liste de l'archive de campagne (`NexusService.collectAssetPaths`) — fond,
+ * portraits de PNJ, portraits et jetons, cartes de l'Atlas, wiki, indices —,
+ * avec l'usage de chaque référence. *Une seule liste pour les deux archives* :
+ * un usage ajouté à l'une l'est à l'autre. Seuls ses médias du Media Hub
+ * (`m-…`) partent ici ; un portrait posé par un chemin de fichier n'aurait rien
+ * qui pointe vers lui dans la campagne d'arrivée, il reste à l'archive `.gmos`.
+ *
+ * `sansEtiquette` : combien de médias partent sans porter l'étiquette de la
+ * campagne, pour que le bilan le dise.
+ *
  * `fichiers` : les chemins du disque (sons et musiques hors Media Hub), copiés
  * dans l'archive par le pont Electron.
  */
@@ -138,8 +150,10 @@ export function rassemblerLesMedias(
         mediaList: readonly MediaItem[]; atmospheres: readonly Atmosphere[]; playlists: readonly Playlist[]; scenes: Record<string, LightScene>;
         /** Image-OS et les moments qui l'appellent (2026-10-19). Absents : l'archive n'en porte pas. */
         imageOs?: BibliothequeDImageOs; moments?: readonly StoryboardMoment[];
+        /** Ce que la campagne utilise, référence → usage (§ 323). Absent : rien de plus que les étiquettes. */
+        utilisesParLaCampagne?: ReadonlyMap<string, string>;
     },
-): { state: NexusMediasState; fichiers: string[]; introuvables: { ref: string; usage: string }[] } {
+): { state: NexusMediasState; fichiers: string[]; introuvables: { ref: string; usage: string }[]; sansEtiquette: number } {
     const atmospheres = magasins.atmospheres.filter(a => a.campagneId === campagne.id);
     const playlists = magasins.playlists.filter(p => p.campagneId === campagne.id);
     /* Les tuiles RÉGLÉES seulement (2026-10-19) : une case vide du râtelier
@@ -151,7 +165,9 @@ export function rassemblerLesMedias(
         : undefined;
     // Ce que les pads ET Image-OS désignent : un média du hub part, un fichier du disque est copié.
     const references = [...referencesDesSons(atmospheres, playlists), ...(imageOs?.images ?? []).map(i => i.path)];
-    const designes = new Set(references.filter(estUnMedia));
+    // Ce que la campagne utilise (§ 323) : ses médias du hub seulement, jamais ses fichiers du disque.
+    const utilises = [...(magasins.utilisesParLaCampagne ?? new Map<string, string>())].filter(([ref]) => estUnMedia(ref));
+    const designes = new Set([...references.filter(estUnMedia), ...utilises.map(([ref]) => ref)]);
     const medias = magasins.mediaList.filter(m => etiquetes.has(m.id) || designes.has(m.id));
     /* Ce que les pads et Image-OS désignent, et que le Media Hub n'a pas : ces
        références partiraient sans contenu. On les rend pour que le bilan le dise. */
@@ -160,9 +176,11 @@ export function rassemblerLesMedias(
     for (const a of atmospheres) for (const p of Object.values(a.pads ?? {})) if (p.filePath) usageDe.set(p.filePath, 'sons');
     for (const pl of playlists) for (const p of pl.pads ?? []) if (p.type === 'local' && p.url && !usageDe.has(p.url)) usageDe.set(p.url, 'musiques');
     for (const i of imageOs?.images ?? []) if (!usageDe.has(i.path)) usageDe.set(i.path, "images d'Image-OS");
+    for (const [ref, usage] of utilises) if (!usageDe.has(ref)) usageDe.set(ref, usage);
     const introuvables = [...designes].filter(ref => !presents.has(ref)).map(ref => ({ ref, usage: usageDe.get(ref) ?? 'médias' }));
     return {
         introuvables,
+        sansEtiquette: medias.filter(m => !etiquetes.has(m.id)).length,
         state: {
             origine: { campaignId: campagne.id, campaignName: campagne.name, system: campagne.system },
             medias, atmospheres, playlists, tuilesDeLumiere,

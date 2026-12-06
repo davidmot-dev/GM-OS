@@ -924,7 +924,13 @@ export class NexusService {
             this.emitProgress('scraping', 10, i18next.t('modules:system.nexus.messages.export_scraping'));
             const mediaStore = useMediaStore.getState();
             if (!mediaStore.isInitialized) await mediaStore.initDB();
-            const { state, fichiers, introuvables } = rassemblerLesMedias(campagne, {
+            /* Ce que la campagne utilise, lu par la MÊME liste que l'archive de
+               campagne (registre § 323, David le 06/12 : « Ajouter ce qu'elle
+               utilise ») : un portrait de PNJ non étiqueté part aussi ici. */
+            const utilisesParLaCampagne = new Map<string, string>();
+            this.collectAssetPaths(this.scrapeCampaignData(campaignId), utilisesParLaCampagne);
+            const { state, fichiers, introuvables, sansEtiquette } = rassemblerLesMedias(campagne, {
+                utilisesParLaCampagne,
                 mediaList: useMediaStore.getState().mediaList,
                 atmospheres: useSoundStore.getState().atmospheres ?? [],
                 playlists: useMusicStore.getState().playlists ?? [],
@@ -985,6 +991,7 @@ export class NexusService {
                 ];
                 const bilan = [
                     `Médias de « ${campagne.name} » exportés : ${enUneLigne(recenserLesMedias(state))}.`,
+                    ...(sansEtiquette ? [`Dont ${sansEtiquette} média(s) sans l'étiquette de la campagne, partis parce qu'elle les utilise.`] : []),
                     `${total + fichiers.length - result.missingAssets.length} fichier(s) dans l'archive.`,
                     ...(usagesManquants.length ? [
                         `⚠️ ${usagesManquants.length} média(s) désigné(s) introuvable(s) sur ce poste, partis sans leur contenu : ${direLesIntrouvables(usagesManquants)}.`,

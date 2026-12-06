@@ -179,6 +179,7 @@ pad désigne et que le Media Hub de ce poste n'a pas.
 | :--- | :--- |
 | Les médias du **Media Hub** étiquetés pour la campagne | images, sons, vidéos, documents |
 | Les médias que ses ambiances et playlists **utilisent** sans les porter | un son du hub glissé dans un pad n'est pas étiqueté pour autant : sans lui, le pad serait muet |
+| Les médias du Media Hub que la campagne **utilise** sans les porter à son étiquette *(depuis le 06/12/2026)* | son fond, les portraits de ses PNJ, les portraits et jetons de ses personnages, ses cartes de l'Atlas, les images de son wiki et les médias de ses indices — la même liste que l'archive de campagne. Le bilan dit combien sont partis ainsi. Un portrait posé par un chemin de fichier, hors du Media Hub, part avec l'archive de campagne (`.gmos`) |
 | Ses **ambiances sonores** et ses **playlists**, avec leurs **fichiers audio** copiés depuis le disque | les liens distants (YouTube, Spotify…) restent des liens |
 | Ses **tuiles de Light-OS réglées** | réglages des lampes compris ; les cases vides de son râtelier restent |
 | Ce qu'**Image-OS** tient pour elle | les images et diaporamas appelés par ses moments de storyboard, les images dont le média est étiqueté pour elle, et les dossiers qui les rangent |

@@ -83,6 +83,10 @@ réutilisables »*, puis : *« rédige le chantier et n'oublie pas la trame »*.
 > **Question ouverte** : l'archive des médias ne prend que les médias **étiquetés** (et ceux des
 > sons et d'Image-OS) ; un portrait de PNJ non étiqueté part dans le `.gmos` mais pas dans le
 > `.gmos-medias`. Proposé : y ajouter tout ce que la campagne **utilise**.
+> **Tranchée par David le 06/12/2026** : « Ajouter ce qu'elle utilise ». Fait le même jour (registre
+> § 323, [spécification](2026-12-06-archive-des-medias-utilises.md)) : l'archive des médias lit la
+> liste de l'archive de campagne (`collectAssetPaths`) et emporte ses médias du Media Hub, étiquetés
+> ou non ; le bilan dit combien partent sans étiquette.
 
 **Les décisions du § 7 sont prises ; E0 à E6 sont codés et essayés par David le 19/10 (instance de
 test).** Cette page dit ce qui existe, ce qui manque, ce que je propose, et les décisions

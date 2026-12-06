@@ -218,6 +218,81 @@ describe('exporter les médias d’une campagne', () => {
     });
 });
 
+describe('ce que la campagne utilise part aussi (registre § 323, David le 06/12 : « Ajouter ce qu’elle utilise »)', () => {
+    const sansEtiquette = (id: string, campaignIds: string[] = []): Media => ({ id, name: `${id}.png`, type: 'image', size: 4, createdAt: 0, tags: [], campaignIds });
+    const poserLaCampagne = () => {
+        useSessionOSStore.setState({
+            entities: [{ id: 'npc-1', campaignId: 'c-br', name: 'Rachael', avatar: 'm-rachael', relations: [] }],
+            players: [{ id: 'j1', realName: 'Ada', avatarUrl: '', isOnline: true, characters: [
+                { id: 'p1', name: 'Deckard', campaignId: 'c-br', templateId: 't', portraitUrl: 'm-deckard', sheetData: {} },
+            ] }],
+            atlasMaps: [
+                { id: 'map-1', campaignId: 'c-br', name: 'Los Angeles', fileUrl: 'm-la' },
+                { id: 'map-2', campaignId: 'c-2049', name: 'Las Vegas', fileUrl: 'm-vegas' },
+            ],
+        } as never);
+        mediaHub.setState({ mediaList: [
+            ...ARCHIVE.medias, sansEtiquette('m-rachael'), sansEtiquette('m-deckard'), sansEtiquette('m-la'), sansEtiquette('m-vegas', ['c-2049']),
+        ] as never });
+    };
+    afterEach(() => useSessionOSStore.setState({ entities: [], players: [], atlasMaps: [] } as never));
+
+    const exporter = async () => {
+        let stateJson = '';
+        window.appBridge = { ...pontInitial, nexus: {
+            selectExportPath: vi.fn(async () => 'br.gmos-medias'),
+            clearAssets: vi.fn(async () => ({ ok: true })),
+            registerAsset: vi.fn(async () => ({ ok: true })),
+            exportBundle: vi.fn(async (_id: string, _c: string, s: string) => { stateJson = s; return { success: true, missingAssets: [] }; }),
+        } } as unknown as Window['appBridge'];
+        const r = await nexusService.exportMediasBundle('c-br');
+        return { r, etat: JSON.parse(stateJson) as { medias: Media[] } };
+    };
+
+    it('le portrait du PNJ, celui du personnage et la carte de l’Atlas partent sans étiquette ; la carte d’une autre campagne non (C1, C2)', async () => {
+        poserLaCampagne();
+        const { etat } = await exporter();
+        const ids = etat.medias.map(m => m.id);
+        expect(ids).toEqual(expect.arrayContaining(['m-rachael', 'm-deckard', 'm-la']));
+        expect(ids).not.toContain('m-vegas');
+    });
+
+    it('la même liste que l’archive de campagne (C3)', async () => {
+        poserLaCampagne();
+        const { etat } = await exporter();
+        const deLaCampagne = [...nexusService.collectAssetPaths(nexusService.scrapeCampaignData('c-br'))].filter(r => r.startsWith('m-'));
+        expect(deLaCampagne.length).toBeGreaterThan(0);
+        expect(etat.medias.map(m => m.id)).toEqual(expect.arrayContaining(deLaCampagne));
+    });
+
+    it('le bilan dit combien partent sans étiquette (C4)', async () => {
+        poserLaCampagne();
+        const { r } = await exporter();
+        expect(r.bilan).toContain("Dont 3 média(s) sans l'étiquette de la campagne, partis parce qu'elle les utilise.");
+    });
+
+    it('à l’import, le portrait garde son identifiant et reçoit l’étiquette de la cible ; déjà là, il n’est pas doublé (C5)', async () => {
+        mediaHub.setState({ mediaList: [...mediaHub.getState().mediaList, sansEtiquette('m-deckard')] });
+        const archive = { ...ARCHIVE, medias: [...ARCHIVE.medias, sansEtiquette('m-rachael'), sansEtiquette('m-deckard')] };
+        const manifeste = { ...MANIFESTE, assetMap: [
+            ...MANIFESTE.assetMap,
+            { originalRef: 'm-rachael', relativePath: 'assets/profiles/m-rachael.png' },
+            { originalRef: 'm-deckard', relativePath: 'assets/profiles/m-deckard.png' },
+        ] };
+        (window.appBridge!.nexus!.importBundle as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+            success: true, manifestJson: JSON.stringify(manifeste), stateJson: JSON.stringify(archive),
+            assetData: {
+                'assets/profiles/m-pluie.png': OCTETS, 'assets/profiles/m-orage.mp3': OCTETS, 'assets/audio/sirene.mp3': OCTETS,
+                'assets/profiles/m-rachael.png': OCTETS, 'assets/profiles/m-deckard.png': OCTETS,
+            },
+        });
+        await importerDans('c-2049');
+        expect(appels).toContain('restaurer:m-rachael:c-2049');
+        expect(appels).toContain('etiqueter:m-deckard:c-2049');
+        expect(appels.filter(a => a.includes('m-deckard'))).toEqual(['etiqueter:m-deckard:c-2049']);
+    });
+});
+
 describe('le bilan des exports dit ce qui manque (essai de David, 19/10)', () => {
     const pontDExport = () => {
         const sortie: { stateJson?: string } = {};

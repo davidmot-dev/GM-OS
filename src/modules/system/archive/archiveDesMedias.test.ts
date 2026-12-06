@@ -202,3 +202,46 @@ describe('ce qui manque se dit, ce qui est vide ne part pas (essai de David, 19/
         expect(rassemblerLesMedias(BR, MAGASINS).introuvables).toEqual([]);
     });
 });
+
+describe('ce que la campagne utilise sans l’étiqueter part aussi (registre § 323, David le 06/12 : « Ajouter ce qu’elle utilise »)', () => {
+    const USAGES: [string, string][] = [
+        ['m-fond', 'fond de campagne'],
+        ['m-pnj', 'portraits de PNJ'],
+        ['m-deckard', 'portraits de personnages'],
+        ['m-jeton', 'jetons de personnages'],
+        ['m-carte', "cartes de l'Atlas"],
+        ['m-wiki', 'images du wiki'],
+        ['m-indice', "médias d'indices"],
+    ];
+    const UTILISES = new Map<string, string>([...USAGES, ['D:/Portraits/rachael.png', 'portraits de PNJ'], ['m-orage', 'sons']]);
+    const AVEC = { ...MAGASINS, mediaList: [...MAGASINS.mediaList, ...USAGES.map(([id]) => media(id, [])), media('m-autre', ['c-nephilim'])], utilisesParLaCampagne: UTILISES };
+
+    it.each(USAGES)('%s (%s) part sans étiquette', id => {
+        expect(rassemblerLesMedias(BR, AVEC).state.medias.map(m => m.id)).toContain(id);
+    });
+
+    it('un média d’une autre campagne, ni étiqueté ni utilisé, reste sur le poste (C2)', () => {
+        const ids = rassemblerLesMedias(BR, AVEC).state.medias.map(m => m.id);
+        expect(ids).not.toContain('m-autre');
+        expect(ids).not.toContain('m-ailleurs');
+    });
+
+    it('un portrait posé par un chemin de fichier n’est pas copié ici : il part avec le .gmos', () => {
+        expect(rassemblerLesMedias(BR, AVEC).fichiers).not.toContain('D:/Portraits/rachael.png');
+    });
+
+    it('le compte de ce qui part sans étiquette (C4)', () => {
+        // les sept usages, et le son du pad (`m-orage`) qui partait déjà sans étiquette
+        expect(rassemblerLesMedias(BR, AVEC).sansEtiquette).toBe(8);
+        expect(rassemblerLesMedias(BR, MAGASINS).sansEtiquette).toBe(1);
+    });
+
+    it('un média utilisé que le Media Hub n’a pas est introuvable, avec son usage (C4)', () => {
+        const { introuvables } = rassemblerLesMedias(BR, { ...MAGASINS, utilisesParLaCampagne: new Map([['m-pnj', 'portraits de PNJ']]) });
+        expect(introuvables).toEqual([{ ref: 'm-pnj', usage: 'portraits de PNJ' }]);
+    });
+
+    it('sans la liste, rien de plus qu’avant', () => {
+        expect(rassemblerLesMedias(BR, MAGASINS).state.medias.map(m => m.id)).toEqual(['m-pluie', 'm-orage']);
+    });
+});
