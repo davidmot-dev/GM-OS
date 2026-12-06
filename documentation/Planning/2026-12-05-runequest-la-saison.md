@@ -3,7 +3,7 @@
 > Demande de David (05/12) : « On va faire saison », après la possession (§ 319) ; la saison était
 > l'une des propositions faites depuis le § 317 (« un module du jeu, la saison »).
 > Lot 2 (05/12) : « On passe au lot 2, le Temps sacré » ; Q5 à Q8 tranchées le 05/12.
-> État : **lot 1 clos, essayé par David le 05/12 (T6)** ; **lot 2 en cours** (T7 à T12 faits ; premier geste : T13, l'essai de David) — Q1 à Q4 tranchées par David le 05/12 ; L1 à L5 et D1 à D3
+> État : **lot 1 clos, essayé par David le 05/12 (T6)** ; **lot 2 clos, essayé par David le 06/12 (T13)** ; blocage de « Lancer la fin de saison » poussé (`96c9dbbb`) — Q1 à Q4 tranchées par David le 05/12 ; L1 à L5 et D1 à D3
 > validés le 05/12 (« Oui vas y ») ; D4 tranché au dessin (A) ; lot 1 au registre § 320, clos (T1 à T5 faits le 05/12, T6 essayé par David le 05/12).
 
 Suite des modules RuneQuest (§ 315 à § 319). Livre de base français, chapitre « Entre les
@@ -733,7 +733,9 @@ RuneQuest et la carte « La saison ».
       - **Vérifié** : `phasesDuTempsSacre.test.ts` 24/24 et `TempsSacreRuneQuest.test.tsx` 23/23
         (47/47) ; suites du corpus 896/896, `corpusDerivable.test.ts` 188/188 ; capture RuneQuest
         1/1 (pilote 2.6.0 seul) ; `npx tsc -b` 0 ; eslint 0.
-- [ ] T13 · Un Temps sacré joué à la table · couvre C29 et le parcours entier · à essayer par David
+- [x] T13 · Un Temps sacré joué à la table · couvre C29 et le parcours entier · à essayer par David
+      **Validé par David le 06/12** : « tous les points qui restent ouvert sont testé et correct »
+      (registre § 321), le blocage de « Lancer la fin de saison » compris.
 
 ## Analyse — lot 2
 
