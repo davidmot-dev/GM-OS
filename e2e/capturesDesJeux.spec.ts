@@ -645,6 +645,19 @@ for (const { mise, pilote } of JEUX) {
             await expect(reprise).toHaveCount(0);
             await ongletDeLaFiche(f, 'Lancer un test');
         }
+        // § 322 (06/12/2026) : l'icône d'une notion de jeu devant le libellé du champ qui la déclare.
+        const champsAIcone = (pilote.sheetTemplate?.sections ?? []).flatMap(s => s.fields as { id: string; icone?: string }[]).filter(ch => ch.icone);
+        if (champsAIcone.length) {
+            await ongletDeLaFiche(f, 'Formulaire');
+            for (const champ of champsAIcone) {
+                const icone = f.locator(`[data-icone-du-champ="${champ.icone}"]:visible`).first();
+                await expect(icone).toBeVisible({ timeout: 15_000 });
+                const cadre = icone.locator('xpath=ancestor::*[contains(@class,"rounded-xl")][1]');
+                await cadre.scrollIntoViewIfNeeded();
+                await photographier(cadre, `jeu-${mise.slug}-icone-${champ.icone}`);
+            }
+            await ongletDeLaFiche(f, 'Lancer un test');
+        }
         const panneau = f.locator('[data-panneau-de-jet]').first();
         await expect(panneau).toBeVisible({ timeout: 15_000 });
         for (const [i, champ] of mise.composantes.entries()) {

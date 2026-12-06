@@ -18,7 +18,7 @@
  */
 
 /** La version du cahier des charges que ce fichier traduit. */
-export const VERSION_DU_CONTRAT = '1.7';
+export const VERSION_DU_CONTRAT = '1.8';
 
 /**
  * - **LU** : GM-OS l'applique aujourd'hui — ceux marqués `personnalites`
@@ -299,6 +299,15 @@ export const NOMS_D_ICONES: readonly { nom: string; designe: string }[] = [
     { nom: 'lieu', designe: 'un lieu' },
     { nom: 'scene', designe: 'une scène de la trame' },
     { nom: 'oracle', designe: 'l’Oracle' },
+    /*
+      v1.8, 06/12/2026 (registre § 322) — trois notions propres à des jeux, choix de
+      David : « Les trois noms propres aux jeux ». Le 10/10, `humanite` et `promotion`
+      avaient été « signalés, jamais inventés » (§ 134). Elles s'affichent devant le
+      libellé du champ dont le pilote déclare l'icône (`SheetField.icone`).
+    */
+    { nom: 'sante-mentale', designe: 'la santé mentale (Cthulhu Hack)' },
+    { nom: 'humanite', designe: 'les points d’Humanité (Blade Runner)' },
+    { nom: 'promotion', designe: 'les points de Promotion (Blade Runner)' },
 ];
 
 /** Les tailles maximales des fichiers joints, en octets (§ 7, § 8, § 9). */

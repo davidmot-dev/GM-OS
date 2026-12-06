@@ -1,6 +1,6 @@
 # 🐙 Jeu — Cthulhu Hack
 
-> **Pilote décrit :** « Cthulhu Hack » **1.2.0**, exporté le 2026-11-19 (`Export Dirvers/corriges/Cthulhu-Hack-1.2.0.gmos-driver`), corrigé contre le livre français fourni par David ; le 1.1.0 du 23/10 a été essayé par David le 23/10/2026 ; le 1.2.0 y ajoute le **bestiaire du livre** (22 adversaires, p. 54-62). Réimportez-le avec **Remplacer** : aucun identifiant ne change. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+> **Pilote décrit :** « Cthulhu Hack » **1.3.0**, du 2026-12-06 (`Export Dirvers/corriges/Cthulhu-Hack-1.3.0.gmos-driver`), qui ne change au 1.2.0 du 19/11 que l'**icône de la Santé mentale** (ci-dessous), corrigé contre le livre français fourni par David ; le 1.1.0 du 23/10 a été essayé par David le 23/10/2026 ; le 1.2.0 y ajoute le **bestiaire du livre** (22 adversaires, p. 54-62). Réimportez-le avec **Remplacer** : aucun identifiant ne change. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
 Deux gestes : la **Sauvegarde**, un d20 sous la caractéristique, et les **dés d'usure**, des
 ressources qui sont des dés et qui s'épuisent. Autour d'eux : la **Fortune**, la **Folie
@@ -12,6 +12,18 @@ passagère** et le **Choc**, le **Hors Jeu**.
 > `chocs`, `consequences_du_hors_jeu`.
 
 ---
+
+## L'icône de la Santé mentale — 06/12/2026
+
+La **Santé mentale** porte son icône devant son libellé, dans le style du thème Cthulhu Hack : une tête
+de profil, une spirale à la place de la pensée. L'icône suit le champ partout où il s'affiche — la fiche,
+la fiche d'un PNJ, la tablette, et sur la carte de combat le dé d'usure de la Santé mentale.
+
+![La Santé mentale dans la fiche, avec son icône](captures/jeu-cthulhu-hack-icone-sante-mentale.jpg)
+
+Le pilote 1.3.0 déclare l'icône sur le champ (`"icone": "sante-mentale"`) ; le thème en fournit le
+dessin (contrat des thèmes v1.8). Sans le dessin du thème, GM-OS met le sien. Réimportez le pilote avec
+**Remplacer** pour la voir.
 
 ## Le clip des mécanismes — 06/11/2026
 

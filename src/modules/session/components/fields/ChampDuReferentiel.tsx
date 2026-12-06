@@ -4,6 +4,7 @@ import type { SheetField } from '../../../../data/defaultSheetTemplates';
 import type { GameDriver } from '../../../../types/drivers';
 import { useDescriptionDeLEntree, useReferentiel } from '../../hooks/useReferentiel';
 import { direLesDetails, entreesDuNom, entreesSelon, estPermise, libelleCourt, liesALaValeur, nomsDuReferentiel, origineDansLaFiche, type EntreeDeReferentiel } from '../../logic/referentiels';
+import { IconeDuChamp } from '../../../../components/socle/IconeDuChamp';
 
 type PiloteDuJeu = Pick<GameDriver, 'id' | 'name'> & { corpusId?: string; ragPath?: string };
 
@@ -80,7 +81,7 @@ const ChampDuReferentiel: React.FC<{
     return (
         <div className="p-3 bg-app-bg/40 rounded-xl border border-app-border/40 space-y-2" data-champ-du-referentiel={field.id}>
             <div className="flex items-center gap-3">
-                <label htmlFor={field.id} className="text-ui-10 font-black uppercase tracking-widest text-app-text/40 w-28 flex-shrink-0">{field.label}</label>
+                <label htmlFor={field.id} className="text-ui-10 font-black uppercase tracking-widest text-app-text/40 w-28 flex-shrink-0"><IconeDuChamp nom={field.icone} />{field.label}</label>
                 <input
                     id={field.id}
                     type="text"

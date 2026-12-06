@@ -24,6 +24,7 @@ import { RiposteDeSymbaroum } from './RiposteDeSymbaroum';
 import { armesDeLAdversaire, armesDeLaFicheAlien, armesDuCatalogue, attaqueDeVampire, attaqueParDefaut } from '../logic/attaqueDeLAdversaire';
 import { protectionLue } from '../logic/protectionDeLaCible';
 import { valeursDuCombattant } from '../ficheDesCombattants';
+import { IconeDuChamp } from '../../../components/socle/IconeDuChamp';
 
 /**
  * **La fiche d'un combattant, en lecture.**
@@ -240,7 +241,7 @@ export const FicheDuCombattant: React.FC = () => {
 
                             return (
                                 <div key={champ.id} className="flex items-baseline justify-between gap-3 border-b border-app-border/20 pb-1">
-                                    <span className="text-ui-11 text-app-muted truncate">{champ.label}</span>
+                                    <span className="text-ui-11 text-app-muted truncate"><IconeDuChamp nom={champ.icone} />{champ.label}</span>
                                     <span className="text-sm font-black font-mono text-app-text shrink-0">
                                         {affichage}
                                         {champ.max ? <span className="text-ui-9 text-app-subtle font-bold"> / {champ.max}</span> : null}

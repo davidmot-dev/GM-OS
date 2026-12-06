@@ -53,6 +53,7 @@ import { avecOrigine } from '../logic/origineDesModifications';
 import { champsDEquipement, objetsPortes, sectionDuCatalogue as sectionAvecLeCatalogue } from '../../equipement/equiperLaFiche';
 import PrendreDansLeCatalogue from './PrendreDansLeCatalogue';
 import AtoutsTorgDeLaFiche from './AtoutsTorgDeLaFiche';
+import { IconeDuChamp } from '../../../components/socle/IconeDuChamp';
 
 
 // --- Sub-components ---
@@ -63,7 +64,7 @@ const FieldFormula: React.FC<{
     <div className="flex items-center justify-between p-3 bg-accent/5 rounded-xl border border-accent/20 shadow-inner group">
         <label className="text-ui-10 font-black uppercase tracking-widest text-accent/60 flex items-center gap-2">
             <Calculator size={12} className="group-hover:rotate-12 transition-transform" />
-            {field.label}
+            <IconeDuChamp nom={field.icone} />{field.label}
         </label>
         <div className="flex items-center gap-2">
             <span className="text-ui-11 font-black text-app-text bg-accent/20 px-3 py-1 rounded-lg border border-accent/10 min-w-[3rem] text-center font-mono">

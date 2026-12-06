@@ -26,6 +26,7 @@ import { Calculator } from 'lucide-react';
 import { estUneFicheDeVoyageur } from '../logic/ficheDeVoyageur';
 import { PanneauHautReveVoyageur } from './PanneauHautReveVoyageur';
 import { FaireUnPersonnageJoueur } from './TransformationDuPersonnage';
+import { IconeDuChamp } from '../../../components/socle/IconeDuChamp';
 
 const ROLE_COLORS = {
     ally: 'bg-etat-succes/10 text-etat-succes border-etat-succes/20 hover:bg-etat-succes/20',
@@ -70,7 +71,7 @@ const FieldNumber: React.FC<{
     t: (key: string) => string;
 }> = ({ field, value, onChange }) => (
     <div className="flex items-center justify-between gap-3 p-3 bg-app-bg/40 rounded-xl border border-app-border/40">
-        <label className="min-w-0 truncate text-ui-11 font-black uppercase tracking-wider text-app-text/60">{field.label}</label>
+        <label className="min-w-0 truncate text-ui-11 font-black uppercase tracking-wider text-app-text/60"><IconeDuChamp nom={field.icone} />{field.label}</label>
         <input
             type="number"
             value={value ?? 0}
@@ -88,7 +89,7 @@ const FieldText: React.FC<{
     t: (key: string) => string;
 }> = ({ field, value, onChange }) => (
     <div className="flex items-center gap-3 p-3 bg-app-bg/40 rounded-xl border border-app-border/40">
-        <label className="text-ui-11 font-black uppercase tracking-wider text-app-text/60 max-w-[45%] shrink-0 truncate">{field.label}</label>
+        <label className="text-ui-11 font-black uppercase tracking-wider text-app-text/60 max-w-[45%] shrink-0 truncate"><IconeDuChamp nom={field.icone} />{field.label}</label>
         <input
             type="text"
             value={value ?? ''}
@@ -112,7 +113,7 @@ const FieldCheckbox: React.FC<{
         <div className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${value ? 'bg-accent border-accent' : 'border-app-text/20'}`}>
             {value && <CheckCircle size={10} className="text-app-text" />}
         </div>
-        <label className="text-ui-11 font-black uppercase tracking-wider text-app-text/60 cursor-pointer">{field.label}</label>
+        <label className="text-ui-11 font-black uppercase tracking-wider text-app-text/60 cursor-pointer"><IconeDuChamp nom={field.icone} />{field.label}</label>
     </button>
 );
 
@@ -123,7 +124,7 @@ const FieldSelect: React.FC<{
     t: (key: string) => string;
 }> = ({ field, value, onChange, t }) => (
     <div className="flex items-center justify-between gap-3 p-3 bg-app-bg/40 rounded-xl border border-app-border/40">
-        <label className="min-w-0 truncate text-ui-11 font-black uppercase tracking-wider text-app-text/60">{field.label}</label>
+        <label className="min-w-0 truncate text-ui-11 font-black uppercase tracking-wider text-app-text/60"><IconeDuChamp nom={field.icone} />{field.label}</label>
         <select
             value={value}
             onChange={e => onChange(e.target.value)}
@@ -145,7 +146,7 @@ const FieldTextarea: React.FC<{
     t: (key: string) => string;
 }> = ({ field, value, onChange }) => (
     <div className="flex flex-col gap-2 p-3 bg-app-bg/40 rounded-xl border border-app-border/40 col-span-full">
-        <label className="text-ui-11 font-black uppercase tracking-wider text-app-text/60">{field.label}</label>
+        <label className="text-ui-11 font-black uppercase tracking-wider text-app-text/60"><IconeDuChamp nom={field.icone} />{field.label}</label>
         <textarea
             value={value}
             onChange={e => onChange(e.target.value)}
@@ -174,7 +175,7 @@ const FieldFormula: React.FC<{
     <div className="flex items-center justify-between p-3 bg-accent/5 rounded-xl border border-accent/20 shadow-inner group">
         <label className="text-ui-10 font-black uppercase tracking-widest text-accent/60 flex items-center gap-2">
             <Calculator size={12} className="group-hover:rotate-12 transition-transform" />
-            {field.label}
+            <IconeDuChamp nom={field.icone} />{field.label}
         </label>
         <span className="text-ui-11 font-black text-app-text bg-accent/20 px-3 py-1 rounded-lg border border-accent/10 min-w-[3rem] text-center font-mono">
             {value}

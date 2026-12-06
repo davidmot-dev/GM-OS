@@ -47,6 +47,7 @@ import { useSaisieDifferee } from './useSaisieDifferee';
 import BanniereDeDemande from './BanniereDeDemande';
 import { useDemandesDeLaTablette } from '../../modules/dice/demandesDeLaTablette';
 import { compositionValable, type DemandeDeJet } from '../../modules/dice/demandeDeJet';
+import { IconeDuChamp } from '../socle/IconeDuChamp';
 
 type OngletDuJoueur = 'synthese' | 'test' | 'fiche' | 'groupe';
 
@@ -553,7 +554,7 @@ const HubCharacterSheetContent: React.FC<ContentProps> = ({
                                         const affiche = field.type === 'formula' ? evaluateFormula(field.formula || '') : value;
                                         return (
                                             <Panneau as="div" habillage="libre" key={field.id} className="p-4 bg-app-surface/40 border border-app-border/10 rounded-2xl">
-                                                <span className="text-ui-9 font-black text-app-text/30 uppercase tracking-widest">{field.label}</span>
+                                                <span className="text-ui-9 font-black text-app-text/30 uppercase tracking-widest"><IconeDuChamp nom={field.icone} />{field.label}</span>
                                                 {field.type === 'gauge' ? (
                                                     <div className="space-y-2 mt-1">
                                                         <span className="text-lg font-black text-app-text font-mono">{String(value)}</span>

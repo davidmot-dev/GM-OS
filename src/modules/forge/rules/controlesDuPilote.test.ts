@@ -64,6 +64,17 @@ describe('l\'étalon passe les contrôles', () => {
 });
 
 describe('ce qui ne se raccorde à rien est nommé', () => {
+    it('une icône de champ hors du § 9 du contrat des thèmes (registre § 322)', () => {
+        const avecIcones: Partial<SheetTemplate> = { sections: [{ id: 'jauges', label: 'Jauges', fields: [
+            { id: 'mentale', label: 'Santé mentale', type: 'number', icone: 'sante-mentale' },
+            { id: 'sangFroid', label: 'Sang-froid', type: 'number', icone: 'sang-froid' },
+        ] }] as SheetTemplate['sections'] };
+        const constats = controlerLePilote({} as Partial<GameDriver>, avecIcones);
+        expect(constats.map(c => c.ou)).toEqual(['template.sections[jauges].fields[sangFroid].icone']);
+        expect(constats[0].gravite).toBe('avertissement');
+        expect(constats[0].message).toContain('sante-mentale, humanite, promotion');
+    });
+
     it('une jauge suivie qui ne pointe aucun champ', () => {
         const constats = controlerLePilote(
             { combat: { statsToTrack: [{ fieldId: 'points-de-progression', label: 'Points de progression' }], initiativeFormula: '' } } as Partial<GameDriver>,

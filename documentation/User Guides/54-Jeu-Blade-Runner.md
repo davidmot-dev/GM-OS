@@ -1,9 +1,25 @@
 # 🌃 Jeu — Blade Runner
 
-> **Pilote décrit :** « Blade Runner: Le Jeu de Rôle » **2.1.0**, exporté le 2026-11-19 (`Export Dirvers/corriges/Blade-Runner-2.1.0.gmos-driver`), selon le livre de base français (Arkhane Asylum, pages imprimées). Le 2.0.0 du 24/10 ajoutait au pilote du 16/10 le **suivi des blessures critiques** (mort, stabilisation, guérison, secours), le **soutien**, le **souvenir clé**, l'**objet fétiche** et levait le plafond de deux D12 ; le 2.1.0 **relie le bestiaire à la fiche** (ci-dessous). Réimportez-le avec **Remplacer** : aucun identifiant de champ ne change. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+> **Pilote décrit :** « Blade Runner: Le Jeu de Rôle » **2.2.0**, du 2026-12-06 (`Export Dirvers/corriges/Blade-Runner-2.2.0.gmos-driver`), qui ne change au 2.1.0 du 19/11 que les **icônes de l'Humanité et de la Promotion** (ci-dessous), selon le livre de base français (Arkhane Asylum, pages imprimées). Le 2.0.0 du 24/10 ajoutait au pilote du 16/10 le **suivi des blessures critiques** (mort, stabilisation, guérison, secours), le **soutien**, le **souvenir clé**, l'**objet fétiche** et levait le plafond de deux D12 ; le 2.1.0 **relie le bestiaire à la fiche** (ci-dessous). Réimportez-le avec **Remplacer** : aucun identifiant de champ ne change. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
 Le moteur Year Zero, en **dés échelonnés** : chaque valeur de la fiche est une lettre, et chaque
 lettre est un dé.
+
+---
+
+## Les icônes de l'Humanité et de la Promotion — 06/12/2026
+
+Les **Points d'Humanité** et les **Points de Promotion** portent chacun leur icône devant leur libellé,
+dans le style du thème Blade Runner : une empreinte digitale pour l'Humanité, deux chevrons de grade
+pour la Promotion, dans les coins en équerre de l'icône Santé. L'icône suit le champ partout où il
+s'affiche — la fiche, la fiche d'un PNJ, la tablette, la carte de combat.
+
+![Les Points d'Humanité dans la fiche, avec leur icône](captures/jeu-blade-runner-icone-humanite.jpg)
+![Les Points de Promotion dans la fiche, avec leur icône](captures/jeu-blade-runner-icone-promotion.jpg)
+
+Le pilote 2.2.0 déclare l'icône sur les deux champs (`"icone": "humanite"`, `"icone": "promotion"`) ;
+le thème en fournit le dessin (contrat des thèmes v1.8). Sans le dessin du thème, GM-OS met le sien.
+Réimportez le pilote avec **Remplacer** pour les voir.
 
 ---
 

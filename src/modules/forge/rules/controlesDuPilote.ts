@@ -9,6 +9,8 @@ import { sectionDeLaComposante, type SensDuJet } from '../../dice/DescripteurDeJ
 import { MECANIQUES_DE_CIBLE } from '../../dice/systemes';
 import { LOCALISATIONS } from '../../dice/systemes/runequest';
 import { GROUPES } from './GroupesDeChamps';
+import { iconeValide } from '../../../theme/iconesDesChamps';
+import { NOMS_D_ICONES } from '../../../theme/contratDuTheme';
 import { champsDUneFormule, clefDeChamp } from '../../combat/logic/SanteDuCombattant';
 
 /**
@@ -322,6 +324,14 @@ export function controlerLePilote(
                 avertir(
                     `template.sections[${section.id}].fields[${champ.id}].maxSur`,
                     `« ${champ.label} » prend son plafond sur « ${champ.maxSur} », absent de la fiche : il ne sera pas borné.`,
+                );
+            }
+            // L'icône d'une notion de jeu (registre § 322) : un nom du § 9 du contrat des thèmes.
+            if (champ.icone !== undefined && !iconeValide(champ.icone)) {
+                avertir(
+                    `template.sections[${section.id}].fields[${champ.id}].icone`,
+                    `« ${champ.label} » déclare l'icône « ${String(champ.icone)} », absente du § 9 du contrat des thèmes : `
+                    + 'aucune icône ne s’affichera. Noms possibles : ' + NOMS_D_ICONES.map(i => i.nom).join(', ') + '.',
                 );
             }
         }

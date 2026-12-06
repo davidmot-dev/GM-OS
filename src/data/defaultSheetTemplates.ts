@@ -49,6 +49,14 @@ export interface SheetField {
      * champs rempli : toute la liste. Un nom saisi reste libre.
      */
     referentielSelon?: { detail: string; champs: string[]; /** « incarnations », pour le dire. */ libelle?: string };
+    /**
+     * **L'icône de la notion que ce champ porte** (06/12/2026, registre § 322) : un nom
+     * du § 9 du contrat des thèmes (`NOMS_D_ICONES`) — `sante-mentale` chez Cthulhu Hack,
+     * `humanite` et `promotion` chez Blade Runner. Elle précède le libellé partout où le
+     * champ s'affiche, dessinée par le thème du jeu, sinon par GM-OS (`IconeDuChamp`).
+     * David : « Le pilote le déclare » — GM-OS ne devine rien au nom du champ.
+     */
+    icone?: string;
 }
 
 export interface SheetSection {

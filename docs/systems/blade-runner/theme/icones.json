@@ -8,5 +8,7 @@
   "scene": "icones/scene.svg",
   "sante": "icones/sante.svg",
   "oracle": "icones/oracle.svg",
-  "journal": "icones/journal.svg"
+  "journal": "icones/journal.svg",
+  "humanite": "icones/humanite.svg",
+  "promotion": "icones/promotion.svg"
 }

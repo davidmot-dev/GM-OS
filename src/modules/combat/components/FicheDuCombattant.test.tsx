@@ -45,12 +45,12 @@ const FICHE = { id: 'tpl', name: 'Vampire', sections: [
     { id: 'attributs', label: 'Attributs', fields: [{ id: 'dexterite', label: 'Dextérité', type: 'number', defaultValue: 1 }] },
 ] };
 
-const ouvrir = (pilote: object, ouvrirSur?: 'jet') => {
+const ouvrir = (pilote: object, ouvrirSur?: 'jet', fiche: object = FICHE) => {
     useSessionOSStore.setState({
         activeCampaignId: 'c1',
         campaigns: [{ id: 'c1', name: 'Essai', system: (pilote as { id: string }).id }],
         customGameDrivers: [pilote],
-        customSheetTemplates: [FICHE],
+        customSheetTemplates: [fiche],
         players: [], entities: [],
     } as never);
     useCombatStore.setState({ combatants: [
@@ -83,5 +83,17 @@ describe('la fenêtre « Fiche » ouverte par « Attaquer » (T5)', () => {
         ouvrir({ ...PILOTE, id: 'autre', jet: { sens: 'superieur-ou-egal' } }, 'jet');
         expect(document.querySelector('[data-jet-du-combattant]')).toBeNull();
         expect(document.querySelector('[data-aucun-jet]')?.textContent).toContain('Aucun jet d’adversaire');
+    });
+});
+
+describe('l’icône d’un champ dans la fiche du combattant (registre § 322)', () => {
+    it('le champ qui déclare une icône la porte devant son libellé', () => {
+        ouvrir(PILOTE, undefined, { ...FICHE, sections: [{ id: 'attributs', label: 'Attributs', fields: [
+            { id: 'dexterite', label: 'Dextérité', type: 'number', defaultValue: 1 },
+            { id: 'mentale', label: 'Santé mentale', type: 'number', defaultValue: 5, icone: 'sante-mentale' },
+        ] }] });
+        const icones = document.querySelectorAll('[data-icone-du-champ="sante-mentale"]');
+        expect(icones.length).toBeGreaterThan(0);
+        expect(icones[0].parentElement!.textContent).toContain('Santé mentale');
     });
 });

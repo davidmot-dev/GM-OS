@@ -47,6 +47,8 @@ import DommagesDeltaGreen from './DommagesDeltaGreen';
 import { calculateurDisponible, ciblesDuCalculateur, majDeLaConsole } from '../logic/calculateurDeDegats';
 import { attaqueSurLaCarte, jeuDuCombat } from '../logic/jetDuCombattant';
 import { armureDeLAdversaire } from '../logic/attaqueDeLAdversaire';
+import { IconeDuChamp } from '../../../components/socle/IconeDuChamp';
+import { iconeDuChampDuGabarit } from '../../../theme/iconesDesChamps';
 
 const PRESET_STATUSES = [
     { name: 'poison', icon: '🤢', duration: 3 },
@@ -250,7 +252,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                 title={de === null ? `${label} : épuisée` : `Lancer ${label} (d${de}) — un 1 ou un 2 la fait descendre`}
                 className="flex-1 flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-app-border bg-app-bg/50 hover:border-accent/60 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
-                <span className="text-ui-10 font-black uppercase tracking-wider text-app-muted truncate">{label}</span>
+                <span className="text-ui-10 font-black uppercase tracking-wider text-app-muted truncate"><IconeDuChamp nom={iconeDuChampDuGabarit(sourceTemplate, fieldId)} />{label}</span>
                 <span className={`font-mono text-sm font-black ${de === null ? 'text-etat-danger' : 'text-accent'}`}>
                     {de === null ? 'épuisée' : `d${de}`}
                 </span>
@@ -783,7 +785,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                                     title={`${gaugeConfig.label}: ${val}/${max} (L-Click: -1 | R-Click: +1)`}
                                 >
                                     <div className="flex items-center justify-between px-1">
-                                        <span className="stitch-label text-app-text">{gaugeConfig.label}</span>
+                                        <span className="stitch-label text-app-text"><IconeDuChamp nom={iconeDuChampDuGabarit(sourceTemplate, gaugeConfig.fieldId)} />{gaugeConfig.label}</span>
                                         {reglageDeJauge(gaugeConfig.fieldId, gaugeConfig.label, <span className="text-ui-12 font-black text-accent drop-shadow-[0_0_3px_rgba(231,176,8,0.3)]" style={styleDuChiffre}>{val} <span className="opacity-50">/ {max}</span></span>)}
                                     </div>
                                     <div className="flex gap-1 h-2.5 bg-app-bg/40 p-0.5 rounded-sm border border-app-border/20">
@@ -814,7 +816,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                                     title={`${gaugeConfig.label}: ${val}/${max} (L-Click: -1 | R-Click: +1)`}
                                 >
                                     <div className="flex justify-between items-center px-1">
-                                        <span className="stitch-label text-app-text">{gaugeConfig.label}</span>
+                                        <span className="stitch-label text-app-text"><IconeDuChamp nom={iconeDuChampDuGabarit(sourceTemplate, gaugeConfig.fieldId)} />{gaugeConfig.label}</span>
                                         {reglageDeJauge(gaugeConfig.fieldId, gaugeConfig.label, <span className="text-ui-12 font-black text-accent" style={styleDuChiffre}>{val} <span className="opacity-50">/ {max}</span></span>)}
                                     </div>
                                     <div className="h-3 bg-app-bg/60 rounded-full overflow-hidden border border-app-border/30 p-[1.5px]">
@@ -837,7 +839,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                                 title={`${gaugeConfig.label}: ${val}/${max} (L-Click: -1 | R-Click: +1)`}
                             >
                                 <div className="flex justify-between items-center px-0.5">
-                                    <span className="text-ui-10 font-black uppercase tracking-wider text-app-text/80">{gaugeConfig.label}</span>
+                                    <span className="text-ui-10 font-black uppercase tracking-wider text-app-text/80"><IconeDuChamp nom={iconeDuChampDuGabarit(sourceTemplate, gaugeConfig.fieldId)} />{gaugeConfig.label}</span>
                                     {reglageDeJauge(gaugeConfig.fieldId, gaugeConfig.label, <span className="text-ui-10 font-bold text-app-text/90">{val} <span className="opacity-50">/ {max}</span></span>)}
                                 </div>
                                 <div className="h-2 bg-app-bg/40 border border-app-border/20 rounded-full overflow-hidden">
@@ -887,7 +889,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                                         title={`${stat.label}: ${val}/${max} (L-Click: -1 | R-Click: +1)`}
                                     >
                                         <div className="flex items-center justify-between px-1">
-                                            <span className="stitch-label text-app-text/70">{stat.label}</span>
+                                            <span className="stitch-label text-app-text/70"><IconeDuChamp nom={iconeDuChampDuGabarit(sourceTemplate, stat.fieldId)} />{stat.label}</span>
                                             {reglageDeJauge(stat.fieldId, stat.label, <span className="text-ui-11 font-black text-accent">{val} <span className="opacity-50">/ {max}</span></span>)}
                                         </div>
                                         <div className="flex gap-1 h-1.5 bg-app-bg/40 p-[1px] rounded-full border border-app-border/20">
