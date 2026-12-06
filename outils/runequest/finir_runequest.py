@@ -45,7 +45,13 @@
 #   saison », puis « lance T2 ») : `jet.runequest.saison` nomme d'un coup les champs des deux lots (D3) —
 #   les lunars où se paie un entraînement (p. 417-418), et l'occupation, le niveau de vie, l'âge, le revenu
 #   de base et la rançon que lira le Temps sacré (p. 420-427) ; la fiche ne change pas ;
-# - version 2.6.0.
+# - les esprits du livre (2.7.0, registre § 325, demandés par David le 06/12/2026, « Esprits seulement »,
+#   puis « Les désincarnés », « Moyenne, puis tirer », « Texte seulement », « Dans le pilote ») :
+#   `combat.combatSpirituel.esprits` porte les douze esprits désincarnés du *Bestiaire de Glorantha* et la
+#   table « Créer un esprit » (p. 164-187, lus en image), que « Faire paraître un esprit » propose ; les
+#   moyennes se calculent sur les formules (une demi-unité se prend en bas, « 16–17 » → 16) ; la fiche ne
+#   change pas ;
+# - version 2.7.0.
 #
 # Usage : python -I -X utf8 outils/runequest/finir_runequest.py <export forgé> <sortie .gmos-driver>
 # L'entrée peut être le dernier export de David (même identifiant) : ce qu'il a ajouté dans
@@ -359,6 +365,124 @@ combat['combatSpirituel'] = {
     # 2.5.0 (§ 316, p. 368) : le sort appris de l'esprit vaincu s'ajoute ici, sous la limite du CHA.
     'sorts': 'sorts_spirituels', 'limite': 'limite_magie_spirituelle',
 }
+# Les esprits du livre (2.7.0, § 325) : *Bestiaire de Glorantha*, « Les esprits », p. 164-187, lus en
+# image le 06/12/2026. Les esprits incarnés (p. 169), le spectre et l'âme tourbillonnante sont hors champ.
+def v(formule, moyenne=None):
+    """Une valeur du livre : la formule et sa moyenne (demi-unité prise en bas), sauf moyenne imprimée."""
+    if moyenne is None:
+        total, reste = 0.0, formule.upper().replace(' ', '')
+        for terme in reste.split('+'):
+            if 'D' in terme:
+                n, f = terme.split('D')
+                total += int(n or 1) * (int(f) + 1) / 2
+            else:
+                total += int(terme)
+        moyenne = int(total)
+    return {'formule': formule, 'moyenne': moyenne}
+
+# La table « Créer un esprit » (p. 165) : D100 → POU / CHA.
+TABLE_P165 = [((1, 10), '1D6', '1D3'), ((11, 20), '2D6', '1D6'), ((21, 35), '3D6', '2D6'), ((36, 75), '3D6+6', '3D6'),
+              ((76, 90), '4D6+6', '3D6+3'), ((91, 95), '5D6+6', '3D6+6'), ((96, 96), '6D6+6', '3D6+6'),
+              ((97, 97), '7D6+6', '3D6+6'), ((98, 98), '8D6+6', '3D6+6'), ((99, 99), '9D6+6', '4D6+6'),
+              ((100, 100), '10D6+6', '4D6+6')]
+def puissance(pou, cha, de=None):
+    return {'groupe': 'Puissance', 'nom': f'POU {pou}, CHA {cha}', 'pou': v(pou), 'cha': v(cha), **({'de': list(de)} if de else {})}
+
+ESPECES = [  # p. 168 : « Ce ne sont que des exemples. »
+    ('Amphibien', 'grenouille, triton', 'Détecter l’ennemi, Glue'),
+    ('Arthropode', 'scolopendre, araignée, scorpion', 'Coordination, Enchantement de lien d’esprit'),
+    ('Céphalopode', 'pieuvre, poulpe', 'Mur de ténèbres'),
+    ('Crustacé', 'homard, crabe, bernache', 'Protection'),
+    ('Insecte, carnivore', 'scarabée gardien, mante religieuse, guêpe', 'Disruption, Mobilité'),
+    ('Insecte, herbivore', 'sauterelle, abeille, cafard', 'Coordination, Mobilité'),
+    ('Invertébré', 'palourde, ver, méduse', 'Seconde vue'),
+    ('Mammifère, grand carnivore', 'lion, ours, félin à dents-de-sabre', 'Démoralisation, Force, Main de fer'),
+    ('Mammifère, grand herbivore', 'cheval, bison, cerf', 'Détecter l’ennemi, Mobilité, Vigueur'),
+    ('Mammifère, petit carnivore', 'belette, musaraigne, chauve-souris', 'Main de fer, Mobilité'),
+    ('Mammifère, petit herbivore', 'lapin, rat, marmouset', 'Détecter l’ennemi, Silence'),
+    ('Oiseau, aquatique', 'canard, mouette, héron', 'Détecter l’ennemi, Mobilité'),
+    ('Oiseau, carnivore', 'faucon, corbeau, hibou, vautour', 'Démoralisation, Longue vue, Mobilité'),
+    ('Oiseau, herbivore', 'colombe, coq, oiseau chanteur', 'Distorsion, Glamour'),
+    ('Oiseau, incapable de voler', 'manchot, autruche, semi-oiseau', 'Main de fer, Mobilité'),
+    ('Poisson, grand carnivore', 'requin, mérou, brochet', 'Démoralisation, Force, Ralentissement'),
+    ('Poisson, grand pâturage', 'raie, poisson lune, carpe', 'Mobilité, Soins'),
+    ('Poisson, petit', 'truite, limande, piranha', 'Coordination, Distorsion, Yeux de la rivière'),
+    ('Reptile, carnivore', 'alligator, tortue serpentine', 'Démoralisation, Protection'),
+    ('Reptile, herbivore', 'tortue, iguane marin', 'Contremagie, Protection'),
+    ('Serpent', '', 'Glamour, Ralentissement, Soins, Vigueur'),
+]
+TAILLES_DU_WYTER = [  # p. 185
+    ('Sanctuaire, famille élargie ou vexille (50–100 membres)', '4D6+6', '3D6'),
+    ('Autel, village ou compagnie (100–250 membres)', '5D6+6', '3D6'),
+    ('Temple mineur, clan ou régiment (250–1 000 membres)', '6D6+6', '4D6'),
+    ('Temple majeur, petite tribu, grande ville (1 000–3 000 membres)', '7D6+6', '3D6+6'),
+    ('Temple majeur, grande tribu, cité (3 000–7 000 membres)', '8D6+6', '5D6'),
+    ('Grand temple ou grande cité (7 000+ membres)', '9D6+6', '4D6+6'),
+    ('Grand temple ou métropole (15 000+ membres)', '10D6+6', '6D6'),
+]
+DIT_DES_SOINS = 'Combat spirituel 75 % (p. 169).'
+combat['combatSpirituel']['esprits'] = [
+    {'id': 'table', 'nom': 'Esprit', 'page': 165, 'competence': 'pou×5',
+     'aptitudes': 'Table « Créer un esprit » : gardiens, genius loci et esprits sur mesure (p. 164-165, 181). '
+                  'La compétence « dépend généralement de son type » ; en cas de doute, POU × 5 %.',
+     'variantes': [puissance(pou, cha, de) for de, pou, cha in TABLE_P165]},
+    {'id': 'animal', 'nom': 'Esprit animal', 'page': 168, 'int': v('3D6', 11), 'competence': 'pou×5',
+     'aptitudes': 'Possède un hôte, souvent un animal de son espèce ; change en cet animal l’hôte qu’il possède, '
+                  'jusqu’à ce qu’il soit expulsé. Magie spirituelle : son CHA en sorts — ceux de l’espèce ne sont '
+                  '« que des exemples ». Déplacement égal au POU.',
+     'variantes': [{'groupe': 'Espèce', 'nom': nom, 'sorts': sorts, 'dansLeNom': True,
+                    **({'aptitudes': f'Par exemple : {ex}.'} if ex else {})} for nom, ex, sorts in ESPECES]
+                  + [puissance(pou, cha) for _, pou, cha in TABLE_P165[:3]]
+                  + [{'groupe': 'Puissance', 'nom': 'POU 4D6, CHA 3D6+3', 'pou': v('4D6'), 'cha': v('3D6+3')}]},
+    {'id': 'maladie', 'nom': 'Esprit de maladie', 'page': 169, 'pou': v('3D6+6'), 'cha': v('3D6'), 'competence': 75,
+     'deduit': ['cha'],
+     'aptitudes': 'Infecte sa victime à la première attaque réussie en combat spirituel. Vaincu, la victime lui '
+                  'vole 1D3 POU et est immunisée contre cette maladie pendant un an.'},
+    {'id': 'soins', 'nom': 'Esprit de soins', 'page': 169, 'pou': v('3D6+6'), 'cha': v('3D6'), 'competence': 75,
+     'deduit': ['cha'],
+     'aptitudes': 'Engage la maladie d’un malade en combat spirituel ; la force de la maladie est le POU de la victime.'},
+    {'id': 'cheval-des-rivieres', 'nom': 'Cheval des rivières', 'page': 176, 'pou': v('4D6+6'), 'cha': v('2D6+14'),
+     'int': v('3D6+6'), 'competence': 80,
+     'aptitudes': 'Dégâts spirituels 2D6+3 (le livre, et non la table POU + CHA). Passe d’une source à l’autre, '
+                  'même menacé. Eau 90 %.'},
+    {'id': 'vegetal', 'nom': 'Esprit végétal', 'page': 180, 'competence': 'pou×5',
+     'aptitudes': 'INT 3D6 à 4D6 (11–14). Magie spirituelle : son CHA parmi Confusion, Contremagie, Détecter la vie, '
+                  'Dissipation de la magie, Écran spirituel, Force, Protection, Soins. Soins ; magie runique '
+                  '(Aldrya ou Flamal) ; malveillant : Folie ou Mort lente (p. 180-181).',
+     'variantes': [puissance(pou, cha) for _, pou, cha in TABLE_P165[:6]]},
+    {'id': 'nature', 'nom': 'Esprit de la nature', 'page': 181, 'pou': v('3D6+6'), 'cha': v('3D6'), 'int': v('3D6'),
+     'competence': 75,
+     'aptitudes': 'Magie spirituelle : son CHA parmi Contremagie, Démoralisation, Dissipation, Écran spirituel, '
+                  'Embrasement, Mobilité, Réparation, Seconde vue, Soins. Magie runique (Bénir les récoltes, '
+                  'Divination), Mort lente, Soins. Le livre imprime « PM 10–11 » ; ici PM = POU (livre de base, p. 365).'},
+    {'id': 'fantome', 'nom': 'Fantôme', 'page': 182, 'pou': v('4D6'), 'cha': v('3D6'), 'int': v('2D6+6'), 'competence': 70,
+     'aptitudes': 'Lié à son site. Possède l’ennemi réduit à 0 PM. Sorts de tout type, au choix de la meneuse.'},
+    {'id': 'nymphe', 'nom': 'Nymphe', 'page': 182, 'pou': v('2D6+18'), 'cha': v('2D6+12'), 'int': v('3D6+6'),
+     'competence': 115, 'sorts': 'Confusion, Coordination, Distorsion, Enchantement de lien, Extinction, Soins',
+     'aptitudes': '« Peut engager un combat spirituel lorsqu’elle est désincarnée. » 1D20 points de Rune ; '
+                  'Commander (1 PM). Naïade, oréade, femme sauvage.'},
+    {'id': 'wyter', 'nom': 'Wyter', 'page': 184, 'competence': 'pou×5', 'deduit': ['competence'],
+     'aptitudes': 'Lié à sa communauté et à son prêtre ; lance les sorts connus de son prêtre, ses chances de '
+                  'réussite égales à son CHA × 5 ; paie en POU ses sorts runiques et ses aptitudes (p. 184-185).',
+     'variantes': [{'groupe': 'Taille', 'nom': nom, 'pou': v(pou), 'cha': v(cha)} for nom, pou, cha in TAILLES_DU_WYTER]},
+    {'id': 'celle-qui-frappe-de-loin', 'nom': 'Celle qui frappe de loin', 'page': 185, 'pou': v('31'), 'cha': v('17'),
+     'int': v('17'), 'competence': 155,
+     'aptitudes': 'Wyter d’une Classe mineure du Collège de magie lunar. Attaque à la fois en combat spirituel et '
+                  'comme une grande lune ; 16 points de Rune ; lance les sorts de sa prêtresse en payant en POU. '
+                  'Son POU suit le cycle lunaire.',
+     'variantes': [{'groupe': 'Phase de la lune', 'nom': nom, 'pou': v(pou)}
+                   for nom, pou in (('Pleine lune', '46'), ('Demi-lune', '31'), ('Lune croissante', '24'),
+                                    ('Lune descendante ou noire', '15'))]},
+    {'id': 'fille-serpent', 'nom': 'Fille-serpent', 'page': 185, 'pou': v('6D6+6'), 'cha': v('3D6+8'), 'int': v('2D6+6'),
+     'competence': 135,
+     'aptitudes': 'Désincarnée dans toute l’enceinte de son temple. Magie spirituelle : son CHA ; 4D6 points de Rune '
+                  'd’Ernalda ; Danse 120 % (p. 185-186). Le livre imprime une moyenne de CHA « 16–17 » pour 3D6+8 '
+                  '(18,5) : la formule est gardée.'},
+    {'id': 'kogui', 'nom': 'Kogui', 'page': 186, 'pou': v('23'), 'cha': v('11'), 'int': v('13'), 'competence': 90,
+     'sorts': 'Confusion, Mobilité, Soins 6',
+     'aptitudes': 'Esprit gardien de Valwapiti, en Sartar ; se manifeste en wapiti. 10 points de Rune ; '
+                  'Détecter les intrus 100 % (p. 186-187).'},
+]
 combat['statsToTrack'] = [
     {'fieldId': 'points_de_vie', 'label': 'Points de vie', 'isMainHP': True, 'isResource': True, 'max': 'pv_max'},
     {'fieldId': 'points_de_magie', 'label': 'Points de magie (PM)', 'isMainHP': False, 'isResource': True, 'max': 'pm_max'},
@@ -370,7 +494,7 @@ pilote['ui_config']['gauges'] = [
     {'fieldId': 'points_de_magie', 'label': 'Points de magie (PM)', 'color': '#3b82f6', 'style': 'bar'},
     {'fieldId': 'points_de_rune', 'label': 'Points de Rune (PR)', 'color': '#a855f7', 'style': 'bar'},
 ]
-pilote['version'] = '2.6.0'
+pilote['version'] = '2.7.0'
 
 ids = [f['id'] for s in etat['sheetTemplate']['sections'] for f in s['fields']]
 doublons = sorted({i for i in ids if ids.count(i) > 1})
@@ -385,7 +509,7 @@ lus += [v for k, v in rq['derives'].items() if isinstance(v, str)] + list(rq['de
     + [m['champ'] for m in rq['derives']['modificateursDArmes']] \
     + [rq['magie'][k] for k in ('pm', 'pmMax', 'pou')] + [v for c in rq['magie']['cultes'] for v in c.values()] \
     + rq['progression']['runes'] + rq['progression']['passions'] + list(rq['progression']['categories'].values()) \
-    + [v for k, v in combat['combatSpirituel'].items() if k != 'mecanique']     + list(rq['saison'].values())
+    + [v for k, v in combat['combatSpirituel'].items() if k not in ('mecanique', 'esprits')]     + list(rq['saison'].values())
 sections_de_la_fiche = {s['id'] for s in etat['sheetTemplate']['sections']}
 sans_section = [s for s in rq['progression']['categories'] if s not in sections_de_la_fiche]
 if sans_section:

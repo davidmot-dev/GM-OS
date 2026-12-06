@@ -16321,10 +16321,56 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 - **Vérifié** : `npx vitest run --maxWorkers=4 src/modules/forge/rules/corpusDerivable.test.ts` 188/188 après chaque lot ; `npx vitest run --maxWorkers=4 src/modules/forge/rules` 744/744 ; `grep -l "relu: false" docs/systems/{torg,blade-runner,coc}/rules/*.md` vide.
 - **Reste** : rien sur ces trois corpus. Les autres corpus non relus (2d20, Cthulhu Hack, Nephilim, NOC, Rêve de Dragon, SRD YZE, Star Trek) restent à relire quand leur jeu sera repris. Aucun défaut de pilote trouvé à porter au skill `finir-un-pilote`.
 
+### 325 · RuneQuest — le bestiaire des esprits (livré, essai de David attendu) — 06/12/2026
+
+> David, 06/12 : « Commit et pousse ensuite continue dans l'ordre proposé » ; ligne 251, suite du combat spirituel : « Esprits seulement », puis Q1 « Les désincarnés », Q2 « Moyenne, puis tirer », Q3 « Texte seulement », Q4 « Dans le pilote ».
+
+- Spécification : [2026-12-06-runequest-bestiaire-des-esprits.md](2026-12-06-runequest-bestiaire-des-esprits.md) — 12 critères, 7 tâches (T2 à T4 touchent `src/`).
+- *Bestiaire de Glorantha* (`DCRQK03`, PDF = imprimée + 1) lu en image, chapitre « Les esprits » p. 164-187 : douze esprits désincarnés et la table « Créer un esprit » (p. 165) inventoriés dans la spécification ; les incarnés exclus (« ne peuvent pas volontairement engager un combat spirituel », p. 169). Copie du livre effacée.
+- Le plan réutilise `fabriquerUnEsprit` sans le changer ; la liste vit dans `combat.combatSpirituel.esprits` (pilote 2.7.0). Piège noté : `finir_runequest.py` prend toute valeur de `combatSpirituel` pour un champ de fiche (l. 388).
+- **Réalisé le 06/12** (David : « Ok commence gm-os est fermé ») :
+  - T1 : le livre au registre, entrée `bestiaire-de-glorantha` de `docs/systems/runequest/livres.json` (décalage 1) ; essai dans `livres.test.ts`.
+  - T2 : `EspritDuLivre`, `VarianteDEsprit`, `ValeurDEsprit` (`src/types/drivers.ts`) ; `src/modules/combat/logic/espritsDuLivre.ts` (nouveau) : `profilDeLEsprit`, `saisieALaMoyenne`, `tirerLEsprit` (D100 d'abord pour une ligne au hasard), `DIT_DU_DEDUIT`, `controlerLesEsprits`.
+  - T3 : `controlesDuPilote.ts` appelle `controlerLesEsprits` ; essai « pilote 2.7.0 » dans `controlesDuPilote.runequest.test.ts`.
+  - T4 : `PanneauDuCombatSpirituel.tsx`, menu « Esprit du livre », menu de variante par groupe, bloc des aptitudes (`data-aptitudes-de-l-esprit`), « Tirer les dés » (`data-tirage-de-l-esprit`), remise à zéro après « Paraître ».
+  - T5 : `outils/runequest/finir_runequest.py` en 2.7.0, treize entrées (21 espèces, et non 22 comme l'écrivait la spécification), `esprits` exclu de `lus` ; livré dans `Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver` depuis l'export du 21/11. Table de la p. 165, espèces (p. 168), tailles du wyter et phases (p. 185), fille-serpent (p. 186) relues en image. Deux écarts du livre dits dans les aptitudes : « PM 10–11 » de l'esprit de la nature, moyenne « 16–17 » pour CHA 3D6+8 de la fille-serpent (formule gardée, moyenne 18).
+  - T6 : manuels 54 (« Les esprits du livre ») et 53, capture `jeu-runequest-esprits-du-livre` (scène e2e du wyter de clan, dés à 4), synthèse RQ-A13.
+- **Vérifié** : `npx vitest run --maxWorkers=4` sur `espritsDuLivre.test.ts` (11), `PanneauDuCombatSpirituel.test.tsx` (24, dont 6 neufs), `combat/logic`, `controlesDuPilote*`, `livres.test.ts` : 613 puis 35 verts ; `--config outils/runequest/vitest.config.mts` : 23 verts, aucun constat de la Forge sur le 2.7.0 ; `npx tsc -b` et eslint propres ; `npm run build` puis `npx playwright test e2e/capturesDesJeux.spec.ts --grep RuneQuest` (pilote 2.7.0 seul) : 1/1.
+- **Reste** : T7, à l'écran par David : réimporter `RQ_driver_gmos_finir.gmos-driver` (2.7.0) avec « Remplacer » (consignes : [AGENTS.md](../../AGENTS.md)), faire paraître un fantôme contre Vasana, puis un wyter de clan ; lire le menu et les aptitudes dans les deux régimes (C11, C12).
+
+### 326 · Alien — la colonie de *Building Better Worlds* (spécifiée) — 06/12/2026
+
+> David, 06/12 : ligne 190, « Spécifier maintenant », puis Q1 « Fiche et Cycle », Q2 « Catalogue transcrit », Q3 « GM-OS lance », Q4 « Lecture seule ».
+
+- Spécification : [2026-12-06-alien-la-colonie.md](2026-12-06-alien-la-colonie.md) — 15 critères, 9 tâches ; un module du jeu neuf (`outils/alien/modules/colonie/`), donc maquette Stitch d'abord (T1).
+- Pages lues en image (PDF = imprimée + 4) : 280, 281-284 (le catalogue : 72 initiatives, 4 par attribut et par type), 285, 286, 288. Copie du livre effacée.
+- Trois détails choisis par moi, à revoir par David : une politique agit une fois, au lancement ; les bonus d'installation sur des jets de PJ s'affichent sans s'appliquer ; un poste vacant ne teste pas.
+- **Reste** : le feu vert de David, puis T1 (captures et prompt Stitch).
+
+### 327 · L'Oracle ouvre le livre à la page (spécifié) — 06/12/2026
+
+> David, 06/12 : ligne 156, « Spécifier maintenant », puis « Index et fiches ».
+
+- Spécification : [2026-12-06-oracle-livre-a-la-page.md](2026-12-06-oracle-livre-a-la-page.md) — 7 critères, 6 tâches (T1 à T4 touchent `src/`) ; pas de maquette (même décision que l'étape D du § 220).
+- Constaté dans le code : « Le livre en parle » (`AIChatPanel.tsx`) montre déjà titre et page de l'index, mais sans dire de quel livre ; le verdict de `AIService` portera la clé du livre de l'index servi.
+- **Reste** : le feu vert de David, puis T1.
+
+### 328 · Commits, push et lignes soldées — 06/12/2026
+
+> David, 06/12 : « Commit et pousse ensuite continue dans l'ordre proposé ».
+
+- Six commits poussés sur `production` (`96c9dbbb..bca3d59b`) : `dba7ce84` (icônes, § 322), `5cdfbf06` (archive des médias, § 323), `fff029cd` (saisie différée, ligne 60), `563b6850` (corpus, § 324), `c15d54cc` (registre et synthèse, mes seules lignes), `bca3d59b` (manuel).
+- **Premier push refusé** par la validation : `electron/manuelDesJeux.test.ts` exige « exporté le AAAA-MM-JJ » dans l'en-tête des pages 54 ; j'avais écrit « du 2026-12-06 » (Blade Runner, Cthulhu Hack). Corrigé par `bca3d59b`, second push réussi (1 061 fichiers d'essais).
+- Lignes trouvées déjà faites dans le code et sur `origin`, soldées : 214 (Traveller), 245 (Pendragon), 140, 141, 142, 145. Lignes 146 et 139 : « Laisser à la demande » (David).
+- Restés non commités, hors de mon travail : les validations du 04/12 de la synthèse des pilotes (autre session), `2026-10-19-registre-ameliorations-alien.md`, `50-Forge-des-systemes.md`, `Export Dirvers/`, `docs/Reference/` et les documents non suivis d'autres sessions.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 263 | **L'Oracle ouvre le livre à la page** | § 327 ; spécifié le 06/12, pas commencé | Feu vert de David, puis T1 (`pagesCiteesParLaFiche`) | David |
+| 262 | **Alien — la colonie (*Building Better Worlds*)** | § 326 ; spécifiée le 06/12, pas commencée | Feu vert de David, puis T1 (prompt Stitch) | David |
+| 261 | **RuneQuest — le bestiaire des esprits** | § 325 ; livré le 06/12 (T1 à T6), pilote 2.7.0 | Réimporter le 2.7.0 avec « Remplacer », puis un fantôme et un wyter de clan (T7) | Essai de David |
 | 260 | **Relecture des corpus : Torg, Blade Runner, COC** | § 324 ; 🟢 clos le 06/12 — Torg 17 sur 17, Blade Runner et COC complets (trois fiches) | — | — |
 | 259 | **L'archive des médias prend ce que la campagne utilise** | § 323 ; 🟢 livré le 06/12 (T1 à T4), à essayer par David (décision : « Ajouter ce qu'elle utilise ») | Exporter les médias d'une campagne avec un portrait de PNJ non étiqueté, puis les importer ailleurs | David |
 | 258 | **Les icônes des notions de jeu (santé mentale, humanité, promotion)** | § 322 ; 🟢 livré le 06/12 (T1 à T7), à essayer par David | Réimporter Cthulhu Hack 1.3.0 et Blade Runner 2.2.0 avec « Remplacer », puis voir les trois icônes | David (réimport plus tard) |
@@ -16334,13 +16380,13 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 | 254 | **Deux défauts du § 1 bis : « maudit » pris pour mort, statuts au « Round suivant »** | § 318 ; 🟢 corrigés et essayés par David le 05/12 | — | — |
 | 253 | **RuneQuest — les blessures qui durent** | § 317 ; 🟢 clos, livré et essayé par David le 05/12 (RQ-A9, pilote inchangé) | — | — |
 | 252 | **RuneQuest — frapper un esprit, et le butin** | § 316 ; clos, essayé par David — 05/12 | — | — |
-| 251 | **RuneQuest — le combat spirituel** | § 315 ; 🟢 clos, livré et essayé par David le 04/12 (pilote 2.4.0, RQ-A7) | — (suites proposées, non spécifiées) | — |
+| 251 | **RuneQuest — le combat spirituel** | § 315 ; 🟢 clos, livré et essayé par David le 04/12 (pilote 2.4.0, RQ-A7) | — (suites faites : frapper un esprit et le butin, § 316 ; possession, § 319 ; le bestiaire d'esprits spécifié au § 325, ligne 261) | — |
 | 250 | **NOC, Traveller et campagnes — commits** | § 314 ; consolidation demandée le 03/12, 787 contrôles dont deux échecs explicites conservés ; intégrité des livraisons vérifiée ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 249 | **Pendragon — l'armure des chevaux** | § 313 ; 🟢 livré et essayé par David le 03/12 ; pilote inchangé | — | — |
 | 248 | **Pendragon — l'élevage des chevaux** | § 312 ; 🟢 spécifié, livré et essayé par David le 03/12 ; pilote inchangé | — | — |
 | 247 | **Pendragon — PDR-M4 à M6** | § 311 ; 🟢 livrés le 03/12, pilote 2.4.0 réimporté et essayé par David le 03/12 ; commités (`432e43ab`) | — | — |
 | 246 | **Pendragon — PDR-M1 à M3** | § 310 ; 🟢 livrés le 03/12, essayés par David le 03/12 (pilote 2.4.0) ; commités (`432e43ab`) | — | — |
-| 245 | **Pendragon — l'écurie (PDR-M4)** | § 309 ; 🟢 spécifiée et livrée le 02/12, essayée par David le 03/12 ; pilote inchangé ; captures de la page 54 prises le 03/12 | — | Reste : modules proposés |
+| 245 | **Pendragon — l'écurie (PDR-M4)** | § 309 ; 🟢 spécifiée et livrée le 02/12, essayée par David le 03/12 ; pilote inchangé ; captures de la page 54 prises le 03/12 | — | — (les six modules proposés livrés et essayés le 03/12, § 310-311 ; constaté le 06/12) |
 | 244 | **Pendragon — tir à distance et destrier blessé** | § 308 ; 🟢 essayé par David le 03/12 ; pilote inchangé ; défaut des dégâts « –1D6, Maximum » corrigé | — | — |
 | 243 | **Pendragon — Planter sa lance et Harponner** | § 307 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
 | 242 | **Pendragon — les chevaux** | § 306 ; 🟢 essayé par David le 02/12 ; pilote inchangé | — | — |
@@ -16371,7 +16417,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 | 217 | **Crimes, Dune, Star Trek — chiffres des fiches HTML lisibles** | § 281 ; 🟢 corrigé et essayé par David le 27/11 — flèches masquées, moteur 31, garde générale | — | — |
 | 216 | **Traveller — chiffres de la fiche HTML lisibles** | § 280 ; 🟢 corrigé et essayé par David le 27/11 — flèches masquées, moteur 30, capture refaite | — | — |
 | 215 | **Traveller — La Part des absents, campagne de recette** | § 279 ; 🟢 préparée et **testée par David le 27/11** — une campagne, douze séances, dix ateliers, 62 cas humains ; 121 contrôles ciblés réussis, médias et ZIP relus | — | — |
-| 214 | **Traveller — pilote 2.0.0, corpus relu, fiche reliée** | § 278 ; 🟢 livré le 26/11, **essayé par David le 27/11** — `jet.traveller`, report des dégâts END → FOR/DEX, corpus 21/21, fiche HTML reliée ; e2e réussi | Suites proposées : TRV-A1 à A6 et modules TRV-M1 à M4 (synthèse des pilotes) | — |
+| 214 | **Traveller — pilote 2.0.0, corpus relu, fiche reliée** | § 278 ; 🟢 livré le 26/11, **essayé par David le 27/11** — `jet.traveller`, report des dégâts END → FOR/DEX, corpus 21/21, fiche HTML reliée ; e2e réussi | — (TRV-A1 à A6 et TRV-M1 à M5 livrés les 27-28/11, § 282-289 ; constaté le 06/12) | — |
 | 213 | **Le M314 en paysage** | § 277 ; 🟠 corrigé le 25/11 — radar à gauche, commandes à droite, sans défilement à 960 × 600 ; e2e réussi ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 212 | **Tablette de la table — accueil et code du meneur (T14)** | § 276 ; 🟠 livré le 24/11 — accueil à trois rôles, dernier rôle rouvert, « Changer de rôle », code comparé par le serveur ; e2e réussi ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 211 | **Delta Green finalisé** | § 275 ; 🟠 livré le 24/11 — corpus relu 18/18, catalogue refait depuis le livre (138 objets), pilote 2.2.0 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
@@ -16395,7 +16441,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 | 193 | **Vampire V5 — index et table des matières** | 🟢 § 257 ; documents livrés le 16/11 : 174 + 552 entrées, six pages vérifiées visuellement ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 192 | **La Fire HD 8 comme interface de GM-OS** | 🟠 § 256 ; spécifié le 15/11, T1 à T2 faites (Firefox 143 retenu, Fire préparée), T3 : maquettes validées, T4 à T7 : onglet Tables essayé sur la Fire, T8 à T11 : appareil de table, T12-T13 : écran de table, validé par David — 15/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 191 | **Alien — vidéo des trois modules, détail du M314** | 🟢 § 255 ; MP4 2 min 57, pilote 1.11.0, cap partagé et immobilité filmés — 15/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
-| 190 | **Alien — *Building Better Worlds* dans le pilote (A13)** | 🟢 § 254 ; pilote 1.11.0 (Prospecteur, Artiste, 53 objets au catalogue) et 23 tables Table-OS — 15/11 ; **validé par David le 15/11** | Rien ; la colonie est un chantier à spécifier | Rien |
+| 190 | **Alien — *Building Better Worlds* dans le pilote (A13)** | 🟢 § 254 ; pilote 1.11.0 (Prospecteur, Artiste, 53 objets au catalogue) et 23 tables Table-OS — 15/11 ; **validé par David le 15/11** | La colonie spécifiée le 06/12 (§ 326, ligne 262) | Rien |
 | 189 | **Alien — *Building Better Worlds* relu** | 🟢 § 253 ; seize fiches forgées par David et relues le 15/11, toutes corrigées, tables du livre ajoutées ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 188 | **Alien — Marines coloniaux dans le pilote (A12)** | 🟠 § 252 ; pilote 1.10.0 (SM, Statut, Grade, Événements de terrain) et cinq tables Table-OS du supplément — 14/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 187 | **Alien — corpus relu en entier** | 🟢 § 251 ; 27 fiches relues (22 + 2 + 1 corrigées), plus aucune `relu: false` hors archive — 14/11 | Rien | Rien |
@@ -16429,7 +16475,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 | 159 | **Clip Star Trek et modules** | 🟢 §223 ; MP4 3 min 51, huit chapitres, LCARS/Hub et Opérations vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 158 | **Clip Symbaroum** | 🟢 §222 ; MP4 2 min 44, huit chapitres, tournage et images vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 157 | **Clip Rêve de Dragon et TMR** | 🟢 §221 ; MP4 4 min 28, huit chapitres, tournage et images vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
-| 156 | **Les chemins des livres** | 🟢 § 220 ; registre de seize jeux (dix-sept livres, réglés avec David), carte « PDF du livre » de la Forge, fenêtre de lecture à la page, boutons « Livre, p. N », skills et passation livrés ; essayé et validé par David — 06/11 | Rien | Rien ; à la demande : les citations de l'Oracle |
+| 156 | **Les chemins des livres** | 🟢 § 220 ; registre de seize jeux (dix-sept livres, réglés avec David), carte « PDF du livre » de la Forge, fenêtre de lecture à la page, boutons « Livre, p. N », skills et passation livrés ; essayé et validé par David — 06/11 | Rien | Les citations de l'Oracle spécifiées le 06/12 (§ 327, ligne 263) |
 | 155 | **Clip NOC et outils de Cabale** | 🟢 §219 ; MP4 3 min 18, huit chapitres, tournage et images vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 154 | **Clip Dune : mécanismes et module** | 🟢 §218 ; MP4 4 min 14, huit chapitres, tournage et images vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 153 | **Clip des mécanismes de Crimes** | 🟢 §217 ; MP4 3 min 54, huit chapitres, tournage et images vérifiés —06/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
@@ -16439,14 +16485,14 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 | 149 | **Clip des nouveautés Shadowrun Anarchy** | 🟢 § 213 ; clip MP4 3 min 12 livré et relu, parcours Playwright passé — 04/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 148 | **Shadowrun — SR-A4/A5/A6** | 🟢 § 212 ; pilote 2.2.0 livré et validé par David — 04/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 147 | **Shadowrun — SR-A1/A2/A3** | 🟢 § 211 ; pilote 2.1.0 livré et validé par David — 04/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
-| 146 | **Le bestiaire du pilote** | 🟢 § 210 ; étapes A à E validées le 05/11 ; le bestiaire du livre de base d'Alien transcrit (27 créatures reliées aux tables du jeu) et deux défauts de lecture corrigés — 06/11 ; **chargé par David, Alien et Argyropée, le 12/11** | Rien ; les autres jeux à la demande | Rien |
-| 145 | **Degenesis — DEG-A5 et DEG-A6** | 🟢 § 209 ; carte « Sporulation et Brûlure » (Germe, exposition, EX, Brûlure, stimulation aux jets, Argus, Potentiel), adversaires sans fiche à deux pistes, pilote 2.3.0, validés par David — 04/11 | Rien : DEG-A1 à DEG-A6 tous faits ; ensuite un autre lot (COC, Shadowrun) | Rien |
+| 146 | **Le bestiaire du pilote** | 🟢 § 210 ; étapes A à E validées le 05/11 ; le bestiaire du livre de base d'Alien transcrit (27 créatures reliées aux tables du jeu) et deux défauts de lecture corrigés — 06/11 ; **chargé par David, Alien et Argyropée, le 12/11** | Rien ; les autres jeux à la demande (David, 06/12 : « Laisser à la demande ») | Rien |
+| 145 | **Degenesis — DEG-A5 et DEG-A6** | 🟢 § 209 ; carte « Sporulation et Brûlure » (Germe, exposition, EX, Brûlure, stimulation aux jets, Argus, Potentiel), adversaires sans fiche à deux pistes, pilote 2.3.0, validés par David — 04/11 | Rien : DEG-A1 à DEG-A6 tous faits ; les lots COC et Shadowrun ont suivi le 04/11 (constaté le 06/12) | Rien |
 | 144 | **Degenesis — DEG-A3 et DEG-A4** | 🟢 § 208 ; carte « Maxima » (branches, Égo maximal), aide, combinaison, confrontation et action complexe livrées, pilote 2.2.0, validées par David — 04/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 143 | **Degenesis — DEG-A1 et DEG-A2** | 🟢 § 207 ; round (Égo payé une fois, actions), défense passive ou active, dégâts nets livrés, pilote 2.1.0, validés par David — 04/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
-| 142 | **RuneQuest — RQ-A5 et RQ-A6** | 🟢 § 206 ; attributs calculés, sort payé, inspiration et expérience livrés, pilote 2.3.0, validés par David — 03/11 | Rien pour RQ-A1 à RQ-A6 ; ensuite un autre lot (Degenesis, COC, Shadowrun) | Rien |
-| 141 | **RuneQuest — RQ-A3 et RQ-A4** | 🟢 § 205 ; dégâts de l'attaque et rangs d'action livrés, pilote 2.2.0, validés par David — 03/11 | Commit et push demandés ; ensuite RQ-A5 ou RQ-A6 | Rien |
-| 140 | **NP-C2 / NP-C3 — fiches, droits, variantes** | 🟢 § 204 ; livré, 252 tests ciblés et six parcours Electron verts ; huit captures relues, validé par David — 03/11 | Commit et push demandés ; puis choisir un autre lot | Rien pour NP-C2/NP-C3 ; aucune nouvelle preuve instrumentée de tablette physique |
-| 139 | **Catalogue d'équipement du pilote** | 🟢 § 203 : pour Alien, étapes A à E livrées le 02/11 et essayées par David (« ok ca marche ») ; A et B poussées (`a0299fc1`) ; C (66 objets de Colonial Marines, 89 du livre de base transcrit) poussée dans `abf3f020`, D et E dans `0792cb85` (02/11 ; vérifié le 14/11) | Un autre jeu, à la demande | Rien |
+| 142 | **RuneQuest — RQ-A5 et RQ-A6** | 🟢 § 206 ; attributs calculés, sort payé, inspiration et expérience livrés, pilote 2.3.0, validés par David — 03/11 | Rien : les lots suivants sont faits (Degenesis, COC, Shadowrun le 04/11 ; RuneQuest RQ-A7 à A12) — constaté le 06/12 | Rien |
+| 141 | **RuneQuest — RQ-A3 et RQ-A4** | 🟢 § 205 ; dégâts de l'attaque et rangs d'action livrés, pilote 2.2.0, validés par David — 03/11 | — (poussé, `edc53c3e` ; RQ-A5 et RQ-A6 faits, `9c44c044`) — constaté le 06/12 | Rien |
+| 140 | **NP-C2 / NP-C3 — fiches, droits, variantes** | 🟢 § 204 ; livré, 252 tests ciblés et six parcours Electron verts ; huit captures relues, validé par David — 03/11 | — (poussé, `86e489c0`) — constaté le 06/12 | Rien pour NP-C2/NP-C3 ; aucune nouvelle preuve instrumentée de tablette physique |
+| 139 | **Catalogue d'équipement du pilote** | 🟢 § 203 : pour Alien, étapes A à E livrées le 02/11 et essayées par David (« ok ca marche ») ; A et B poussées (`a0299fc1`) ; C (66 objets de Colonial Marines, 89 du livre de base transcrit) poussée dans `abf3f020`, D et E dans `0792cb85` (02/11 ; vérifié le 14/11) | Un autre jeu, à la demande (David, 06/12 : « Laisser à la demande ») | Rien |
 | 138 | **RuneQuest — recette 2.1.0** | § 202 ; RQ-A1 livré et validé par David, 96 tests, E2E et trois Hub passent, 78 cas — 01/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 137 | **RuneQuest — PV de cible** | § 201 ; RQ-A2 livré et validé par David — 01/11 ; 89 tests, lint, build et E2E passent ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 136 | **GM-05 — secrets de séance** | § 200 ; corrigé et validé par David — 01/11 ; 70 tests et quatre E2E, douze Hub sans fuite ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |

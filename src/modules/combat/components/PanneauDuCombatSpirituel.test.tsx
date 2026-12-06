@@ -331,3 +331,99 @@ describe('le butin de l’esprit vaincu (§ 316, T6)', () => {
         expect(document.querySelector('[data-section-butin]')).toBeNull();
     });
 });
+
+/**
+ * **Les esprits du livre** — registre § 325, T4 (06/12/2026), pilote 2.7.0. Le menu « Esprit du
+ * livre » remplit le formulaire aux moyennes du *Bestiaire de Glorantha* ; « Tirer les dés » lance
+ * les formules ; les aptitudes se lisent, aucune n'est jouée ; « Paraître » ne change pas.
+ */
+describe('les esprits du livre (§ 325, T4)', () => {
+    const ESPRITS = [
+        { id: 'fantome', nom: 'Fantôme', page: 182, pou: { formule: '4D6', moyenne: 14 }, cha: { formule: '3D6', moyenne: 10 },
+            int: { formule: '2D6+6', moyenne: 13 }, competence: 70, aptitudes: 'Lié à son site ; possède l’ennemi réduit à 0 PM.' },
+        { id: 'maladie', nom: 'Esprit de maladie', page: 169, pou: { formule: '3D6+6', moyenne: 16 }, cha: { formule: '3D6', moyenne: 10 },
+            competence: 75, deduit: ['cha'] },
+        { id: 'wyter', nom: 'Wyter', page: 184, competence: 'pou×5', deduit: ['competence'], variantes: [
+            { groupe: 'Taille', nom: 'sanctuaire', pou: { formule: '4D6+6', moyenne: 20 }, cha: { formule: '3D6', moyenne: 10 }, dansLeNom: true },
+            { groupe: 'Taille', nom: 'clan', pou: { formule: '6D6+6', moyenne: 27 }, cha: { formule: '4D6', moyenne: 14 }, dansLeNom: true },
+        ] },
+        { id: 'table', nom: 'Esprit', page: 165, competence: 'pou×5', variantes: [
+            { groupe: 'Puissance', nom: '1D6 / 1D3', pou: { formule: '1D6', moyenne: 3 }, cha: { formule: '1D3', moyenne: 2 }, de: [1, 35] },
+            { groupe: 'Puissance', nom: '3D6+6 / 3D6', pou: { formule: '3D6+6', moyenne: 16 }, cha: { formule: '3D6', moyenne: 10 }, de: [36, 100] },
+        ] },
+    ];
+    const pilote27 = () => {
+        const p = pilote();
+        return { ...p, combat: { ...p.combat, combatSpirituel: { ...COMBAT_SPIRITUEL, sorts: 'sorts_spirituels', esprits: ESPRITS } } };
+    };
+    const ouvrir = () => {
+        useSessionOSStore.setState({ customGameDrivers: [pilote27()] } as never);
+        render(<PanneauDuCombatSpirituel />);
+        fireEvent.click(screen.getByText('Faire paraître un esprit'));
+    };
+    const valeur = (libelle: string) => (screen.getByLabelText(libelle) as HTMLInputElement).value;
+    const aptitudes = () => document.querySelector('[data-aptitudes-de-l-esprit]')?.textContent ?? '';
+
+    it('C8 : sans liste dans le pilote, le formulaire est celui d’aujourd’hui', () => {
+        render(<PanneauDuCombatSpirituel />);
+        fireEvent.click(screen.getByText('Faire paraître un esprit'));
+        expect(screen.queryByLabelText('Esprit du livre')).toBeNull();
+        expect(screen.queryByText('Tirer les dés')).toBeNull();
+        expect(screen.getByLabelText('Nom de l’esprit')).toBeTruthy();
+    });
+
+    it('C1, C2, C6 : le fantôme remplit nom, POU, CHA, compétence ; ses aptitudes se lisent avec la page', () => {
+        ouvrir();
+        const options = [...(screen.getByLabelText('Esprit du livre') as HTMLSelectElement).options].map(o => o.textContent);
+        expect(options).toEqual(['— saisi à la main —', 'Fantôme (p. 182)', 'Esprit de maladie (p. 169)', 'Wyter (p. 184)', 'Esprit (p. 165)']);
+        fireEvent.change(screen.getByLabelText('Esprit du livre'), { target: { value: 'fantome' } });
+        expect([valeur('Nom de l’esprit'), valeur('POU de l’esprit'), valeur('CHA de l’esprit'), valeur('Combat spirituel de l’esprit')])
+            .toEqual(['Fantôme', '14', '10', '70']);
+        expect(aptitudes()).toContain('Bestiaire de Glorantha, p. 182');
+        expect(aptitudes()).toContain('INT 2D6+6 (13)');
+        expect(aptitudes()).toContain('possède l’ennemi réduit à 0 PM');
+    });
+
+    it('C5 : une valeur déduite le dit à côté du formulaire', () => {
+        ouvrir();
+        fireEvent.change(screen.getByLabelText('Esprit du livre'), { target: { value: 'maladie' } });
+        expect(aptitudes()).toContain('CHA non donné par le profil');
+    });
+
+    it('C3 : la taille du wyter remplit POU, CHA et le nom ; la compétence suit POU × 5', () => {
+        ouvrir();
+        fireEvent.change(screen.getByLabelText('Esprit du livre'), { target: { value: 'wyter' } });
+        expect(valeur('POU de l’esprit')).toBe('');
+        fireEvent.change(screen.getByLabelText('Taille de l’esprit'), { target: { value: 'clan' } });
+        expect([valeur('Nom de l’esprit'), valeur('POU de l’esprit'), valeur('CHA de l’esprit'), valeur('Combat spirituel de l’esprit')])
+            .toEqual(['Wyter (clan)', '27', '14', '']);
+        expect(screen.getByLabelText('Combat spirituel de l’esprit').getAttribute('placeholder')).toBe('135 = POU×5');
+        expect(aptitudes()).toContain('POU × 5 %');
+    });
+
+    it('C4 : « Tirer les dés » tire la ligne au D100, puis le POU et le CHA, et le dit', () => {
+        ouvrir();
+        fireEvent.change(screen.getByLabelText('Esprit du livre'), { target: { value: 'table' } });
+        expect((screen.getByLabelText('Puissance de l’esprit') as HTMLSelectElement).options[0].textContent).toBe('— au hasard (D100) —');
+        des = [42, 4, 4, 4, 3, 3, 3];
+        fireEvent.click(screen.getByText('Tirer les dés'));
+        expect([valeur('POU de l’esprit'), valeur('CHA de l’esprit')]).toEqual(['18', '9']);
+        expect(valeur('Puissance de l’esprit')).toBe('3D6+6 / 3D6');
+        expect(screen.getByRole('status').textContent).toBe('D100 = 42 → 3D6+6 / 3D6 ; POU 3D6+6 = 18 ; CHA 3D6 = 9');
+    });
+
+    it('C7 : « Paraître » fait le même combattant qu’à la main, puis le formulaire revient à zéro', () => {
+        ouvrir();
+        fireEvent.change(screen.getByLabelText('Esprit du livre'), { target: { value: 'fantome' } });
+        fireEvent.change(screen.getByLabelText('Engager l’esprit contre'), { target: { value: 'cb-vasana' } });
+        fireEvent.click(screen.getByText('Paraître'));
+        const fantomes = useCombatStore.getState().combatants.filter(c => c.name === 'Fantôme' && c.id !== 'cb-esprit');
+        expect(fantomes).toHaveLength(1);
+        expect(fantomes[0].desincarne).toBe(true);
+        expect(fantomes[0].sheetData).toMatchObject({ points_de_magie: 14, pm_max: 14, combat_spirituel: 70 });
+        expect(consignes()).toContain('Fantôme paraît : POU 14, CHA 10, Combat spirituel 70 %, 14 PM — il engage Vasana');
+        fireEvent.click(screen.getByText('Faire paraître un esprit'));
+        expect([valeur('Esprit du livre'), valeur('Nom de l’esprit'), valeur('POU de l’esprit')]).toEqual(['', '', '']);
+        expect(document.querySelector('[data-aptitudes-de-l-esprit]')).toBeNull();
+    });
+});

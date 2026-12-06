@@ -10,7 +10,8 @@
 > l'application, sans changer le pilote (RQ-A9, registre § 317) ; **possession et exorcisme** le
 > **2026-12-05** dans l'application, sans changer le pilote (RQ-A10, registre § 319) ; **la
 > saison, entre les aventures** le **2026-12-05** (RQ-A11, pilote **2.6.0**, registre § 320, lot 1) ;
-> **le Temps sacré** le **2026-12-06** dans l'application, sans changer le pilote (RQ-A12, lot 2)
+> **le Temps sacré** le **2026-12-06** dans l'application, sans changer le pilote (RQ-A12, lot 2) ;
+> **les esprits du livre** le **2026-12-06** (RQ-A13, pilote **2.7.0**, registre § 325)
 > (`Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver`, construit par
 > `outils/runequest/finir_runequest.py`). Thème `runequest` et fiche de personnage
 > HTML `runequest-fr` livrés le même jour, la fiche reliée champ par champ. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
@@ -446,8 +447,10 @@ un esprit et un combattant, **chaque round au RA 12** (p. 368).
 
 1. **Faire paraître un esprit** : nom, POU, CHA, Combat spirituel. Le champ propose POU×5, la
    règle des éditions précédentes : la 7e édition renvoie au *Bestiaire* (p. 366). Le bouton
-   **Esprit ordinaire** tire POU 3D6+6 et CHA 3D6 (p. 365). L'esprit entre au plateau sans
-   points de vie ni zones, avec des PM égaux à son POU. **Contre** l'engage aussitôt.
+   **Esprit ordinaire** tire POU 3D6+6 et CHA 3D6 (p. 365). Depuis le pilote 2.7.0, le menu
+   **Esprit du livre** remplit ces champs depuis le *Bestiaire de Glorantha* (voir
+   [plus bas](#les-esprits-du-livre--06122026)). L'esprit entre au plateau sans points de vie ni
+   zones, avec des PM égaux à son POU. **Contre** l'engage aussitôt.
 2. **Engager** : un esprit déjà au plateau contre une cible, PJ, PNJ de la Galerie ou autre
    esprit. Plusieurs esprits peuvent viser la même cible : chacun fait sa paire, et la cible
    un test par esprit (p. 366, 368).
@@ -478,6 +481,39 @@ qui s'en va de lui-même : **Fermer la paire**. **Clore le combat spirituel** vi
 paires. Le joueur voit ses PM sur sa fiche : rien ne s'affiche sur les tablettes.
 
 La règle est aussi au corpus de l'Oracle : `docs/systems/runequest/rules/combat-spirituel.md`.
+
+### Les esprits du livre — 06/12/2026
+
+![Faire paraître un esprit : le Wyter d'un clan choisi dans « Esprit du livre », ses aptitudes et sa page sous le menu, la compétence déduite en ocre ; « Tirer les dés » a donné POU 6D6+6 = 30 et CHA 4D6 = 16, la compétence propose 150 = POU×5](captures/jeu-runequest-esprits-du-livre.jpg)
+
+Livrés avec le pilote **2.7.0** (RQ-A13, registre § 325). Le pilote porte les **douze esprits
+désincarnés** du *Bestiaire de Glorantha* (« Les esprits », p. 164-187) et la table **Créer un
+esprit** (p. 165). Dans **Faire paraître un esprit** :
+
+1. **Esprit du livre** : choisir, par exemple, « Fantôme (p. 182) ». Le formulaire se remplit
+   aux **moyennes du livre** : nom, POU 14, CHA 10, Combat spirituel 70 %, et les sorts quand le
+   livre les donne (nymphe, Kogui, espèce de l'esprit animal). Sous le menu, la page, l'INT et
+   les **aptitudes**, en texte : GM-OS **n'en joue aucune** (infection, soins, change-forme,
+   points de Rune…).
+2. **Un second menu** pour les esprits à variantes : la **taille** de la communauté du wyter
+   (sept lignes, p. 185), la **phase de la lune** de Celle qui frappe de loin (POU 46, 31, 24
+   ou 15), l'**espèce** et la **puissance** de l'esprit animal, la **puissance** de l'esprit
+   végétal. La table de la p. 165 propose « au hasard (D100) ».
+3. **Tirer les dés** lance les formules du POU et du CHA. Une ligne laissée au hasard se tire
+   d'abord au D100. La ligne sous le bouton dit les dés (« D100 = 42 → … ; POU 3D6+6 = 18 »).
+4. Tout se corrige encore à la main, puis **Paraître** : l'esprit est le même combattant
+   qu'avant, PM = POU et dégâts de la table POU + CHA.
+
+Ce que le livre ne donne pas se déduit **et se dit en ocre** : le CHA des esprits de maladie et
+de soins (3D6, table de la p. 165), la compétence du wyter et des esprits « à bornes » (POU × 5 %,
+« en cas de doute », p. 165) ; dans ce cas, le champ reste vide et propose POU×5. Deux écarts du
+livre sont écrits dans les aptitudes : l'esprit de la nature imprime « PM 10–11 » pour un POU de
+16 (ici PM = POU) ; la fille-serpent, une moyenne de CHA « 16–17 » pour 3D6+8.
+
+Hors champ : les esprits incarnés (élémentaires, démons…), le spectre et l'âme tourbillonnante,
+qui ont des PV. Un pilote sans liste (avant 2.7.0) montre le formulaire d'avant, sans menu. La
+Forge contrôle la liste (identifiant, nom, page, formules, moyennes, plages du D100) et dit
+chaque faute sans la réparer.
 
 ### Frapper un esprit, et le butin — 05/12/2026
 

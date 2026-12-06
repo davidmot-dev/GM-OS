@@ -2156,6 +2156,32 @@ async function scenesDeRuneQuest(c: ContexteDeScene): Promise<void> {
     await ecrireLaFiche(c, { combat_spirituel: 75, degats_spirituels: '1D6+3', danse_spirituelle: 60 });
     const spirituel = f.locator('section[data-combat-spirituel]');
     await expect(spirituel).toBeVisible({ timeout: 15_000 });
+    // RQ-A13 (06/12, registre § 325, pilote 2.7.0) : les esprits du livre. Le wyter d'un clan
+    // (p. 184-185), aux moyennes puis aux dés : chaque dé tombe sur 4, POU 6D6+6 = 30, CHA 4D6 = 16.
+    if (c.pilote.gameDriver.combat?.combatSpirituel?.esprits?.length) {
+        await spirituel.getByRole('button', { name: 'Faire paraître un esprit', exact: true }).click();
+        await spirituel.getByLabel('Esprit du livre', { exact: true }).selectOption('wyter');
+        await spirituel.getByLabel('Taille de l’esprit', { exact: true }).selectOption('Temple mineur, clan ou régiment (250–1 000 membres)');
+        await expect(spirituel.getByLabel('POU de l’esprit', { exact: true })).toHaveValue('27');
+        try {
+            await f.evaluate(() => {
+                const w = window as unknown as { __hasardDOrigine?: () => number };
+                w.__hasardDOrigine = Math.random;
+                Math.random = () => 0.5;
+            });
+            await spirituel.getByRole('button', { name: 'Tirer les dés', exact: true }).click();
+        } finally {
+            await f.evaluate(() => {
+                const w = window as unknown as { __hasardDOrigine?: () => number };
+                if (w.__hasardDOrigine) Math.random = w.__hasardDOrigine;
+            });
+        }
+        await expect(spirituel.locator('[data-tirage-de-l-esprit]')).toHaveText('POU 6D6+6 = 30 ; CHA 4D6 = 16');
+        await expect(spirituel.locator('[data-aptitudes-de-l-esprit]')).toContainText('Bestiaire de Glorantha, p. 184');
+        await photographierLePanneau(spirituel, 'jeu-runequest-esprits-du-livre');
+        // Refermé, le formulaire garde sa saisie ; la scène suivante la récrit champ par champ.
+        await spirituel.getByRole('button', { name: 'Faire paraître un esprit', exact: true }).click();
+    }
     await spirituel.getByRole('button', { name: 'Faire paraître un esprit', exact: true }).click();
     await spirituel.getByLabel('Nom de l’esprit', { exact: true }).fill('Ombre du tumulus');
     await spirituel.getByLabel('POU de l’esprit', { exact: true }).fill('20');

@@ -6,5 +6,12 @@
     "decalage": 1,
     "errata": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\01. Passé\\4. Antiquité\\RuneQuest\\RuneQuest [FR]\\Nouvelle version\\[Runequest][7Ed.][FR] - DCRQK02 - Livre de Base - Errata.pdf",
     "notes": "Décalage mesuré le 06/11/2026 sur les numéros imprimés en pied de page. Le fichier de la relecture du 30/10 (même taille). pypdf perd des colonnes : rendre la page en image pour les tableaux. Le Bestiaire de Glorantha (DCRQK03) est dans le même dossier."
+  },
+  {
+    "cle": "bestiaire-de-glorantha",
+    "titre": "RuneQuest — Bestiaire de Glorantha (7e édition française)",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\01. Passé\\4. Antiquité\\RuneQuest\\RuneQuest [FR]\\Nouvelle version\\[Runequest][7Ed.][FR] - DCRQK03 - Bestiaire de Glorantha.pdf",
+    "decalage": 1,
+    "notes": "Décalage mesuré le 06/12/2026 : le pied de la page PDF 165 imprime 164. Chapitre « Les esprits » p. 164-187, lu en image (profils en colonnes) pour le bestiaire des esprits (registre § 325)."
   }
 ]

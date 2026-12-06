@@ -4,10 +4,12 @@ import { describe, it, expect } from 'vitest';
 import { controlerLePilote } from '../../src/modules/forge/rules/controlesDuPilote';
 import { preparerLeJet } from '../../src/modules/dice/DescripteurDeJet';
 import { calculerLesDerives } from '../../src/modules/dice/systemes/derivesDeRuneQuest';
+import { groupesDeVariantes, profilDeLEsprit, saisieALaMoyenne } from '../../src/modules/combat/logic/espritsDuLivre';
+import type { EspritDuLivre } from '../../src/types/drivers';
 
 /**
  * **Le pilote RuneQuest remis à David** (2.1.0 le 30/10/2026, 2.2.0 le 03/11 : RQ-A3 et RQ-A4, 2.3.0 le même jour : RQ-A5 et RQ-A6,
- * 2.4.0 le 04/12 : le combat spirituel, 2.5.0 le 05/12 : frapper un esprit et son butin, 2.6.0 le 05/12 : la saison,
+ * 2.4.0 le 04/12 : le combat spirituel, 2.5.0 le 05/12 : frapper un esprit et son butin, 2.6.0 le 05/12 : la saison, 2.7.0 le 06/12 : les esprits du livre,
  * `finir_runequest.py`). Sauté
  * tant que le fichier n'est pas là : `Export Dirvers/` ne se commite pas.
  */
@@ -15,11 +17,12 @@ import { calculerLesDerives } from '../../src/modules/dice/systemes/derivesDeRun
 // visés jusque-là avaient été supprimés le 31/10 et l'essai sautait en silence). Absent : il échoue.
 // Depuis le 04/12/2026 (§ 315) : aussi le pilote 2.4.0 livré dans `corriges/`, construit depuis cet
 // export par `finir_runequest.py` ; il ajoute le combat spirituel (2.4.0), puis les sorts et la limite
-// de magie spirituelle (2.5.0, § 316), puis les champs de la saison (2.6.0, § 320). Lancer :
+// de magie spirituelle (2.5.0, § 316), puis les champs de la saison (2.6.0, § 320), puis les esprits
+// du *Bestiaire de Glorantha* (2.7.0, § 325). Lancer :
 // `npx vitest run --maxWorkers=4 --config outils/runequest/vitest.config.mts`.
 const fichiers = [
     { fichier: 'Export Dirvers/Runequest_driver_gmos_1794393408870.gmos-driver', version: '2.3.0' },
-    { fichier: 'Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver', version: '2.6.0' },
+    { fichier: 'Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver', version: '2.7.0' },
 ];
 for (const { fichier } of fichiers) if (!fs.existsSync(fichier)) throw new Error(`Pilote absent : ${fichier} — réexporter depuis GM-OS ou relancer finir_runequest.py.`);
 describe.each(fichiers)('pilote RuneQuest $version ($fichier)', ({ fichier, version }) => {
@@ -107,7 +110,7 @@ describe.each(fichiers)('pilote RuneQuest $version ($fichier)', ({ fichier, vers
         expect(preparerLeJet(x.gameDriver.jet, fiche, { champs: { aptitude: 'esquive' } }, sections).seuil).toBe(35);
     });
 
-    it.runIf(version === '2.6.0')('nomme les champs de la saison, présents sur la fiche (§ 320, p. 417-427)', () => {
+    it.runIf(version === '2.7.0')('nomme les champs de la saison, présents sur la fiche (§ 320, p. 417-427)', () => {
         expect(x.gameDriver.jet.runequest.saison).toEqual({
             richesse: 'richesse_lunars', occupation: 'occupation', niveauDeVie: 'niveau_de_vie', age: 'age',
             revenuDeBase: 'revenu_de_base', rancon: 'rancon',
@@ -115,15 +118,31 @@ describe.each(fichiers)('pilote RuneQuest $version ($fichier)', ({ fichier, vers
         for (const champ of Object.values(x.gameDriver.jet.runequest.saison)) expect(champ in defauts, String(champ)).toBe(true);
     });
 
-    it.runIf(version === '2.6.0')('déclare le combat spirituel et la Magie spirituelle sur les champs de la fiche (§ 315, § 316, p. 365-371)', () => {
+    it.runIf(version === '2.7.0')('déclare le combat spirituel et la Magie spirituelle sur les champs de la fiche (§ 315, § 316, p. 365-371)', () => {
         expect(x.gameDriver.combat.combatSpirituel).toEqual({
             mecanique: 'runequest', competence: 'combat_spirituel', pou: 'pou', cha: 'cha',
             pm: 'points_de_magie', pmMax: 'pm_max', degats: 'degats_spirituels', danse: 'danse_spirituelle',
-            sorts: 'sorts_spirituels', limite: 'limite_magie_spirituelle',
+            sorts: 'sorts_spirituels', limite: 'limite_magie_spirituelle', esprits: expect.any(Array),
         });
         expect(defauts.combat_spirituel).toBe(20);
         // Ce que David a ajouté dans l'application le 21/11 passe tel quel.
         expect(x.gameDriver.banniere).toBe('RuneQuest Band.jpg');
         expect(x.gameDriver.identiteVisuelle).toBeTruthy();
+    });
+
+    it.runIf(version === '2.7.0')('porte les douze esprits désincarnés et la table de la p. 165, aux moyennes du livre (§ 325, C10)', () => {
+        const esprits = x.gameDriver.combat.combatSpirituel.esprits as EspritDuLivre[];
+        expect(esprits.map(e => e.id)).toEqual(['table', 'animal', 'maladie', 'soins', 'cheval-des-rivieres', 'vegetal',
+            'nature', 'fantome', 'nymphe', 'wyter', 'celle-qui-frappe-de-loin', 'fille-serpent', 'kogui']);
+        const e = (id: string) => esprits.find(x => x.id === id)!;
+        expect(saisieALaMoyenne(profilDeLEsprit(e('fantome')))).toEqual({ nom: 'Fantôme', pou: 14, cha: 10, competence: 70 });
+        expect(saisieALaMoyenne(profilDeLEsprit(e('wyter'), { Taille: 'Temple mineur, clan ou régiment (250–1 000 membres)' })))
+            .toMatchObject({ pou: 27, cha: 14, competence: 135 });
+        expect(saisieALaMoyenne(profilDeLEsprit(e('celle-qui-frappe-de-loin'), { 'Phase de la lune': 'Pleine lune' })))
+            .toMatchObject({ pou: 46, cha: 17, competence: 155 });
+        expect(groupesDeVariantes(e('animal')).map(g => [g.groupe, g.variantes.length])).toEqual([['Espèce', 21], ['Puissance', 4]]);
+        // La table D100 couvre 1 à 100 sans trou ni chevauchement.
+        const plages = groupesDeVariantes(e('table'))[0].variantes.map(v => v.de!);
+        expect(plages.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i))).toEqual(Array.from({ length: 100 }, (_, i) => i + 1));
     });
 });

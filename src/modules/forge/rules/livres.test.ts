@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 // Les registres réels, lus par Vite (pas de `node:fs` dans les essais de l'interface).
 import ALIEN from '../../../../docs/systems/alien/livres.json?raw';
 import RDD from '../../../../docs/systems/reves de dragons/livres.json?raw';
+import RQ from '../../../../docs/systems/runequest/livres.json?raw';
 import {
     cleDeLaFiche, controlerLesLivres, decalageDepuis, demandeDOuvertureValide, demandePourLeLivre, ecrireLesLivres,
     enregistrerLeLivre, lireLesLivres, livreDeLaDemande, livreDeLaFiche, livreDeLaSource, mesurerLeDecalage, pageDuPdf,
@@ -35,6 +36,17 @@ describe('le registre réel d’Alien', () => {
         const jeu = { racine: 'systems/alien', id: 'alien', raison: 'choisi' as const, aCreer: false };
         expect(cheminDesLivres(jeu)).toBe('systems/alien/livres.json');
         expect(cheminDesLivres(corpusDeSupplement(jeu, 'colonial-marines')!)).toBe('systems/alien/livres.json');
+    });
+});
+
+describe('le registre réel de RuneQuest', () => {
+    // 06/12/2026, registre § 325 : le Bestiaire de Glorantha, lu en image pour les esprits (PDF = imprimée + 1).
+    it('le livre de base et le Bestiaire de Glorantha, sans constat', () => {
+        const livres = lireLesLivres(RQ);
+        expect(livres.map(l => [l.cle, l.decalage])).toEqual([['jeu', 1], ['bestiaire-de-glorantha', 1]]);
+        expect(livres[1].chemin).toMatch(/DCRQK03 - Bestiaire de Glorantha\.pdf$/);
+        expect(controlerLesLivres(RQ, ['jeu', 'bestiaire-de-glorantha'])).toEqual([]);
+        expect(pageDuPdf(livres[1], 164)).toBe(165);
     });
 });
 

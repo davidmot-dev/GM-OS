@@ -16,6 +16,11 @@ import type { EspritVaincu } from '../useCombatSpirituelStore';
 import { DiceEngine } from '../../dice/DiceEngine';
 import { Etiquette, Jauge, Separateur } from '../../../components/socle';
 import type { Combatant } from '../types';
+import type { EspritDuLivre } from '../../../types/drivers';
+import {
+    DIT_DU_DEDUIT, groupesDeVariantes, profilDeLEsprit, saisieALaMoyenne, tirerLEsprit, type ChoixDesVariantes,
+} from '../logic/espritsDuLivre';
+import type { SaisieDEsprit } from '../logic/espritDeRuneQuest';
 
 /**
  * **Le combat spirituel de RuneQuest** — 04/12/2026, registre § 315, T6
@@ -52,8 +57,12 @@ const troisD6 = () => DiceEngine.roll(6) + DiceEngine.roll(6) + DiceEngine.roll(
 
 // ---- Faire paraître un esprit --------------------------------------------------------------
 
-const FaireParaitre: React.FC<{ incarnes: Combatant[]; avecSorts: boolean }> = ({ incarnes, avecSorts }) => {
+const FaireParaitre: React.FC<{ incarnes: Combatant[]; avecSorts: boolean; livre?: readonly EspritDuLivre[] }> = ({ incarnes, avecSorts, livre = [] }) => {
     const [ouvert, setOuvert] = useState(false);
+    // § 325, pilote 2.7.0 : l'esprit du Bestiaire choisi, ses variantes, le dernier tirage.
+    const [espritId, setEspritId] = useState('');
+    const [choix, setChoix] = useState<ChoixDesVariantes>({});
+    const [tirage, setTirage] = useState<string | null>(null);
     const [nom, setNom] = useState('');
     const [pou, setPou] = useState('');
     const [cha, setCha] = useState('');
@@ -72,9 +81,41 @@ const FaireParaitre: React.FC<{ incarnes: Combatant[]; avecSorts: boolean }> = (
         if (!r.ok) { setMessage(r.raison); return; }
         setMessage(r.raison ?? null);
         setNom(''); setPou(''); setCha(''); setCompetence(''); setSorts(''); setContre('');
+        setEspritId(''); setChoix({}); setTirage(null);
         if (!r.raison) setOuvert(false);
     };
     const ordinaire = () => { setPou(String(troisD6() + 6)); setCha(String(troisD6())); };
+
+    // ---- Les esprits du livre (§ 325) : la moyenne au choix, « Tirer les dés » ensuite ----
+    const esprit = livre.find(e => e.id === espritId);
+    const profil = esprit ? profilDeLEsprit(esprit, choix) : undefined;
+    const remplir = (x: Partial<SaisieDEsprit>, e: EspritDuLivre, c: ChoixDesVariantes) => {
+        setNom(x.nom ?? '');
+        setPou(x.pou !== undefined ? String(x.pou) : '');
+        setCha(x.cha !== undefined ? String(x.cha) : '');
+        // « POU × 5 » : le champ reste vide, la suggestion suit le POU (comme à la main).
+        setCompetence(profilDeLEsprit(e, c).competence === 'pou×5' || x.competence === undefined ? '' : String(x.competence));
+        setSorts(x.sorts ?? '');
+    };
+    const choisirLEsprit = (id: string) => {
+        setEspritId(id); setChoix({}); setTirage(null); setMessage(null);
+        const e = livre.find(x => x.id === id);
+        if (e) remplir(saisieALaMoyenne(profilDeLEsprit(e, {})), e, {});
+    };
+    const choisirLaVariante = (groupe: string, nomDeLaVariante: string) => {
+        if (!esprit) return;
+        const { [groupe]: _ancienne, ...reste } = choix;
+        const suivant = nomDeLaVariante ? { ...reste, [groupe]: nomDeLaVariante } : reste;
+        setChoix(suivant); setTirage(null);
+        remplir(saisieALaMoyenne(profilDeLEsprit(esprit, suivant)), esprit, suivant);
+    };
+    const tirer = () => {
+        if (!esprit) return;
+        const t = tirerLEsprit(esprit, choix, faces => DiceEngine.roll(faces));
+        setChoix(t.choix);
+        remplir(t.saisie, esprit, t.choix);
+        setTirage(t.detail);
+    };
 
     return (
         <div className="space-y-2">
@@ -84,6 +125,43 @@ const FaireParaitre: React.FC<{ incarnes: Combatant[]; avecSorts: boolean }> = (
             </button>
             {ouvert && (
                 <div className="space-y-1.5 rounded-sm border border-app-border bg-app-surface-2 p-2">
+                    {livre.length > 0 && (
+                        <div className="space-y-1.5 border-b border-app-border pb-1.5">
+                            <label className="block text-ui-10 font-bold text-app-muted">Esprit du livre
+                                <select aria-label="Esprit du livre" value={espritId} onChange={e => choisirLEsprit(e.target.value)} className={champ}>
+                                    <option value="">— saisi à la main —</option>
+                                    {livre.map(e => <option key={e.id} value={e.id}>{e.nom} (p. {e.page})</option>)}
+                                </select>
+                            </label>
+                            {esprit && groupesDeVariantes(esprit).map(g => (
+                                <label key={g.groupe} className="block text-ui-10 font-bold text-app-muted">{g.groupe}
+                                    <select aria-label={`${g.groupe} de l’esprit`} value={choix[g.groupe] ?? ''}
+                                        onChange={e => choisirLaVariante(g.groupe, e.target.value)} className={champ}>
+                                        <option value="">{g.auHasard ? '— au hasard (D100) —' : '— choisir —'}</option>
+                                        {g.variantes.map(v => <option key={v.nom} value={v.nom}>{v.nom}</option>)}
+                                    </select>
+                                </label>
+                            ))}
+                            {profil && (
+                                <div data-aptitudes-de-l-esprit className="space-y-0.5 text-ui-10 text-app-muted">
+                                    <p><span className="font-bold">Bestiaire de Glorantha, p. {profil.page}</span>
+                                        {profil.int ? <> · INT {profil.int.formule} ({profil.int.moyenne})</> : null}
+                                        {profil.pou ? <> · POU {profil.pou.formule}</> : null}
+                                        {profil.cha ? <> · CHA {profil.cha.formule}</> : null}</p>
+                                    {profil.aptitudes.map(a => <p key={a}>{a}</p>)}
+                                    {profil.deduit.map(d => <p key={d} className="text-etat-alerte">{DIT_DU_DEDUIT[d]}</p>)}
+                                </div>
+                            )}
+                            {esprit && (
+                                <button type="button" onClick={tirer}
+                                    title="Lance les formules du livre pour le POU et le CHA ; une ligne « au hasard » se tire d’abord au D100 (p. 165)."
+                                    className="flex items-center gap-1 text-ui-10 font-bold text-accent hover:underline">
+                                    <Dices size={11} /> Tirer les dés
+                                </button>
+                            )}
+                            {tirage && <p role="status" data-tirage-de-l-esprit className="text-ui-10 text-app-muted tabular-nums">{tirage}</p>}
+                        </div>
+                    )}
                     <label className="block text-ui-10 font-bold text-app-muted">Nom
                         <input aria-label="Nom de l’esprit" value={nom} onChange={e => setNom(e.target.value)} placeholder="Esprit" className={champ} />
                     </label>
@@ -472,7 +550,7 @@ const PanneauDuCombatSpirituel: React.FC = () => {
                 <Sun aria-hidden size={20} className="text-[var(--app-frame-accent)]" />
             </header>
             <div className="space-y-3 p-2">
-                <FaireParaitre incarnes={incarnes} avecSorts={!!regle.sorts} />
+                <FaireParaitre incarnes={incarnes} avecSorts={!!regle.sorts} livre={regle.esprits} />
                 <Engager esprits={esprits} autres={combattants} round={round} />
 
                 {engagees.map(p => {

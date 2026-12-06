@@ -3,6 +3,7 @@ import type { GameDriver, DiceRollLogic, DiceConfig, MouvementDeFiche } from '..
 import { modulesDuPilote } from '../../modulesDuJeu/catalogue';
 import { controlerLeCatalogue } from '../../equipement/catalogue';
 import { controlerLeBestiaire } from '../../bestiaire/bestiaire';
+import { controlerLesEsprits } from '../../combat/logic/espritsDuLivre';
 import type { HealthSystemType } from '../../../types/entity.types';
 import type { SheetTemplate, SheetSection, SheetFieldType } from '../../../data/defaultSheetTemplates';
 import { sectionDeLaComposante, type SensDuJet } from '../../dice/DescripteurDeJet';
@@ -2187,6 +2188,8 @@ export function controlerLePilote(
                 erreur(`combat.combatSpirituel.${cle}`, `Le combat spirituel lit ${quoi} dans « ${champ} », absent de la fiche.`);
             }
         }
+        // Pilote 2.7.0 (§ 325, 06/12/2026) : les esprits du Bestiaire de Glorantha.
+        constats.push(...controlerLesEsprits(spirituel.esprits));
     }
 
     // ---- Degenesis : deux pistes de santé, l'initiative en succès (2026-10-30) ----

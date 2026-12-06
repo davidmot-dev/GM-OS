@@ -81,3 +81,14 @@ it('la Forge refuse des attributs, une magie et une progression qui lisent des c
     expect(erreurs.some(e => e.startsWith('jet.runequest.progression.categories') && e.includes('« section_absente »'))).toBe(true);
     expect(erreurs.some(e => e.includes('« dex »'))).toBe(false);
 });
+
+it('pilote 2.7.0 : la Forge contrôle les esprits du livre (§ 325, C9)', () => {
+    const bloc = { mecanique: 'runequest', competence: 'arme1', pou: 'dex', cha: 'dex', pm: 'dex' };
+    const erreursDe = (esprits: unknown) => controlerLePilote(pilote({ combatSpirituel: { ...bloc, esprits } }, {}), fiche)
+        .filter(c => c.gravite === 'erreur' && c.ou.startsWith('combat.combatSpirituel.esprits')).map(c => c.ou);
+    const fantome = { id: 'fantome', nom: 'Fantôme', page: 182, pou: { formule: '4D6', moyenne: 14 }, cha: { formule: '3D6', moyenne: 10 }, competence: 70 };
+    expect(erreursDe([fantome])).toEqual([]);
+    expect(erreursDe([fantome, { ...fantome, pou: { formule: '4D6', moyenne: 40 } }])).toEqual([
+        'combat.combatSpirituel.esprits[1].id', 'combat.combatSpirituel.esprits[1].pou.moyenne',
+    ]);
+});

@@ -655,6 +655,52 @@ export interface ConfigurationTorg {
     sciencesHumaines: string;
 }
 
+/**
+ * **Une valeur du Bestiaire de Glorantha** (§ 325) : sa formule (« 3D6+6 », ou « 31 » pour une
+ * valeur fixe) et la moyenne que le livre imprime (« 16–17 » se prend à 16).
+ */
+export interface ValeurDEsprit { formule: string; moyenne: number }
+
+/**
+ * Ce qu'une variante change à un esprit du livre : la taille d'un wyter, la phase de la lune,
+ * l'espèce d'un esprit animal, une puissance. Une seule variante par `groupe` ; les variantes
+ * se superposent dans l'ordre de leurs groupes. `de` : la plage du D100 qui la choisit quand la
+ * meneuse la laisse « au hasard » (table « Créer un esprit », p. 165).
+ */
+export interface VarianteDEsprit {
+    groupe: string;
+    nom: string;
+    pou?: ValeurDEsprit;
+    cha?: ValeurDEsprit;
+    int?: ValeurDEsprit;
+    competence?: number | 'pou×5';
+    sorts?: string;
+    aptitudes?: string;
+    de?: [number, number];
+    /** Le nom de la variante s'ajoute au nom proposé : « Wyter (clan) ». */
+    dansLeNom?: boolean;
+}
+
+/**
+ * **Un esprit désincarné du livre** (§ 325, pilote 2.7.0) : ce que « Faire paraître un esprit »
+ * remplit quand la meneuse le choisit. Les aptitudes se lisent, aucune n'est jouée (décision de
+ * David du 06/12). `deduit` dit ce que le profil ne donne pas et que la table de la p. 165
+ * fournit (CHA des esprits de maladie, compétence « POU × 5 % » en cas de doute).
+ */
+export interface EspritDuLivre {
+    id: string;
+    nom: string;
+    page: number;
+    pou?: ValeurDEsprit;
+    cha?: ValeurDEsprit;
+    int?: ValeurDEsprit;
+    competence?: number | 'pou×5';
+    sorts?: string;
+    aptitudes?: string;
+    deduit?: ('cha' | 'competence')[];
+    variantes?: VarianteDEsprit[];
+}
+
 export interface GameDriver {
     /** Atouts et capacités cochés sur la fiche (livre p. 85, 94, 105, 265 ; Empire du Nil p. 17). */
     torg?: ConfigurationTorg;
@@ -834,6 +880,12 @@ export interface GameDriver {
             sorts?: string;
             /** La limite de magie spirituelle de la fiche, rappelée quand un sort s'apprend. */
             limite?: string;
+            /**
+             * Pilote 2.7.0 (§ 325, 06/12/2026) : **les esprits du livre** — les désincarnés du
+             * *Bestiaire de Glorantha* (p. 164-187) et la table « Créer un esprit » (p. 165), que
+             * « Faire paraître un esprit » propose (`combat/logic/espritsDuLivre.ts`).
+             */
+            esprits?: EspritDuLivre[];
         };
         /**
          * **Deux pistes de santé** — Degenesis, 2026-10-30
