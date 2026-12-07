@@ -1,6 +1,6 @@
 # Cahier des charges — thème de jeu pour GM-OS
 
-**Contrat v1.7 — 2026-10-03.** Destinataire : l'assistant qui construit les thèmes de jeu.
+**Contrat v1.8 — 2026-12-06.** Destinataire : l'assistant qui construit les thèmes de jeu.
 
 Ce document est une **contrainte**, pas une inspiration. Il dit exactement ce que GM-OS lit dans un
 thème, ce qu'il ignore et ce qu'il refuse. Tout ce qui n'y figure pas n'aura **aucun effet** dans
@@ -389,6 +389,14 @@ GM-OS. **Appliquées quand le meneur allume les personnalités** (LU ⚙), comme
 | `lieu` | Un lieu |
 | `scene` | Une scène de la trame |
 | `oracle` | L’Oracle |
+| `sante-mentale` | La santé mentale (Cthulhu Hack) — v1.8 |
+| `humanite` | Les points d’Humanité (Blade Runner) — v1.8 |
+| `promotion` | Les points de Promotion (Blade Runner) — v1.8 |
+
+Les trois derniers noms sont des **notions propres à un jeu** : GM-OS les montre devant le libellé du
+champ de la fiche dont le **pilote** déclare l’icône (`"icone": "sante-mentale"`), partout où ce champ
+s’affiche — fiche, carte de combat, tablette. Sans dessin du thème, GM-OS met la sienne. Une notion de
+ton jeu qui n’est pas dans ce tableau : **signale-la** au meneur, ne l’invente pas.
 
 **Règles des icônes** — celles des SVG du § 8, plus deux :
 
@@ -432,7 +440,7 @@ meneur plutôt que d'inventer un nom : GM-OS ne le lirait pas.
 ```css
 /* ==========================================================================
    RPG THEME — <NOM DU JEU>
-   Contrat GM-OS v1.7
+   Contrat GM-OS v1.8
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=<Police+Titre>:wght@500;700&family=<Police+Mono>:wght@400;600&display=swap');
@@ -531,6 +539,7 @@ meneur plutôt que d'inventer un nom : GM-OS ne le lirait pas.
 | **v1** | 2026-09-26 | Premier contrat écrit. GM-OS lit **13 réglages** (6 couleurs, 2 polices, 5 tailles), la polarité et les polices importées. Les jetons **V2** sont réservés et annoncés : forme, relief, verre, états, matières, ornements. |
 | **v1.1** | 2026-09-26 | ⛔ Le **piège « page de livre »** (§ 4.1) : dans GM-OS, le texte est posé sur `bg`, pas seulement sur `surface` — quatre des six thèmes existants y tombent. **Polarité vérifiable** (§ 3.5). **`intention.md` obligatoire**, avec les limites signalées et leur classe (§ 1.1). Le déroulé du travail vit dans [`Pipeline-des-themes.md`](./Pipeline-des-themes.md). |
 | **v1.2** | 2026-09-26 | ⛔ **Un seul consommateur** (§ 2) : les fiches de personnage sont **indépendantes des thèmes** (décision de David) et ne lisent jamais `theme.css` — la v1 affirmait l'inverse. Les composants `.rpg-*` et les jetons `paper`, `ink`, `accent-2`, `font-ui` passent au statut **SDK** : facultatifs, sans effet dans GM-OS. La classe de limite « fiches seulement » disparaît. |
+| **v1.8** | 2026-12-06 | ⭐ **Trois notions de jeu entrent au § 9** : `sante-mentale` (Cthulhu Hack), `humanite` et `promotion` (Blade Runner), relevées le 10/10 en complétant le thème Blade Runner et ajoutées sur décision du meneur. Elles s'affichent devant le champ de la fiche dont le pilote déclare l'icône. Aucun nom n'est retiré ni renommé : **tout thème v1.7 reste valide**. |
 | **v1.7** | 2026-10-03 | ⭐ **Le texte sur la matière** (§ 7) : les contrastes du § 6 se mesurent aussi **au pire point de la matière**, et refusent sous le minimum. Aucun jeton ne change ; les sept thèmes du dépôt restent acceptés. Un thème v1.6 dont la matière noie le texte est désormais refusé. |
 | **v1.6** | 2026-10-03 | ⭐ **Les icônes sont publiées** (§ 9) : trente noms — les modules, puis les notions de jeu (PJ, santé, initiative, indice, butin, lieu, scène, Oracle). `icones.json` et `icones/*.svg` entrent au paquet (§ 1), sous l'interrupteur des personnalités. Surcharge partielle, repli sur les icônes de GM-OS. Aucun jeton ne change : **tout thème v1.5 reste valide**. |
 | **v1.5** | 2026-09-30 | ⭐ **Plus aucun jeton V2** : les treize derniers passent à **LU ⚙**, lus par les nouveaux composants de GM-OS — `surface-2`, `accent-contrast`, `border-soft`, les **quatre couleurs d'état**, `border-width`, `border-style`, `title-tracking`, `kicker-tracking`, `title-transform`, `texture-panel`. **Les ornements** (§ 8) s'appliquent aussi, sous le même interrupteur. Un nom de bloc peut contenir une espace : `:root[data-theme="cthulhu hack"]` (le nom du dossier). |

@@ -1,6 +1,6 @@
 # Cahier des charges — fiche de personnage pour GM-OS
 
-**Version 1.0 — 2026-10-13.** Pour *Character Sheet HTML Studio*, le constructeur de fiches dans
+**Version 1.1 — 2026-12-07** (1.0 du 2026-10-13 ; la 1.1 ajoute le poids des fonds, § 3). Pour *Character Sheet HTML Studio*, le constructeur de fiches dans
 ChatGPT, et pour Claude Code qui dépose, valide et branche les fiches. La boucle de travail est
 commune aux deux constructeurs : [`Flux-des-constructeurs.md`](./Flux-des-constructeurs.md) ; les
 spécificités du chantier : [`Pipeline-des-fiches.md`](./Pipeline-des-fiches.md).
@@ -82,6 +82,12 @@ PDF) et **intègre son image de fond** :
 `backgroundData` est **obligatoire** et commence par `data:image/png`, `data:image/jpeg` ou
 `data:image/webp`. Une image référencée par un chemin (`page-1.png`) ne voyage pas avec la fiche.
 
+**Le poids d'un fond (v1.1, 2026-12-07).** Livrer chaque fond à **au plus trois fois la largeur
+de la page** (1 836 px pour une page de 612), en **WebP ou JPEG** plutôt qu'en PNG. Le moteur
+porte les fonds de toutes les fiches, et chaque tablette le tire par le Wi-Fi : il pesait 56 Mo
+le 07/12, dont 11 pour les fonds de Pendragon, livrés à quatre fois la page. Au-delà de **1 Mo**,
+le validateur avertit sans refuser ; GM-OS allège de toute façon les fonds à l'intégration (§ 8).
+
 ## § 4 · Les champs
 
 Chaque champ a une `key`, un `type` et sa géométrie `x`, `y`, `w`, `h` **en coordonnées natives de
@@ -119,6 +125,15 @@ imprimé sur la fiche ou fourni.
 ceux de la fiche, traduits en anglais court et stable.
 
 ## § 5 · L'autonomie
+
+**Migration d'anciennes cases (NOC, 25/10/2026).** Pour convertir une série de cases en piste
+numérique sans retirer de clés (§ 6), le modèle peut déclarer `legacySeries` :
+`{"tracks.vecu":["tracks.vecu.1","tracks.vecu.2"]}`. Les anciennes cases restent des champs
+`checkbox`, avec `legacy: true`, masquées par le style propre au modèle. Les hotspots visibles
+partagent la nouvelle clé numérique. Si celle-ci manque, le moteur compte les anciennes cases
+cochées ; ensuite le nombre fait foi et les anciennes clés sont synchronisées. Le HTML autonome
+doit appliquer la même migration aux sauvegardes et imports. Le validateur vérifie les deux côtés
+de cette déclaration ; une case simplement marquée `legacy` n'échappe pas aux contrôles.
 
 La fiche fonctionne **hors ligne**, sur une tablette sans Internet : **aucune** ressource chargée
 depuis le réseau — ni script, ni feuille de style, ni police, ni image (`http://`, `https://`,
@@ -176,7 +191,10 @@ clés ajoutées ou retirées** par rapport à la version précédente, s'il y en
 2. lance `npm run fiche:valider -- <Jeu>` — refusée, le rapport repart vers le constructeur ;
 3. intègre le gabarit au moteur (`builtinTemplates` de `Character_Sheet_Manager.html`, avec
    `_builtin: true`) **et monte `BUILTIN_VERSION`** — sans quoi la bibliothèque d'un meneur déjà
-   garnie ne la reçoit jamais (« Modèle inconnu », 2026-10-02) ;
+   garnie ne la reçoit jamais (« Modèle inconnu », 2026-10-02) ; puis relance
+   `node outils/fiches/alleger_les_fonds.mjs`, qui borne chaque fond du moteur à trois fois sa
+   page en WebP 85 et monte `BUILTIN_VERSION` une fois de plus s'il a allégé quelque chose (la
+   fiche déposée dans `docs/fiches/<Jeu>/` garde ses fonds d'origine) ;
 4. écrit ou complète la correspondance (§ 7) ;
 5. relance le validateur, puis les essais, avant tout envoi.
 

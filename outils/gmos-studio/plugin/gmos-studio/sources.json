@@ -45,7 +45,7 @@
         },
         {
           "path": "references/Cahier-des-charges-theme-de-jeu.md",
-          "sha256": "324ca9f08f01419f7be983536e78bf69a3cd6bb85b860b86b47226a4d5b57bd7"
+          "sha256": "f2015f73c32a3d933a5e28dbf6efed7cc203cab5e93905248870ac4e71b4f3b2"
         },
         {
           "path": "references/README.md",
@@ -61,7 +61,7 @@
         },
         {
           "path": "references/Cahier-des-charges-fiche-de-personnage.md",
-          "sha256": "3ffc7b6c8a5925f3595fb30be0ef7cd3ec4baf15512b662d2b569843e1b26ace"
+          "sha256": "8b7d9d0a8bf369890d4adb71d68ea871fd50e314e6a7581ede66389e3e597ecb"
         },
         {
           "path": "references/Pipeline-des-themes.md",
@@ -69,7 +69,7 @@
         },
         {
           "path": "references/Pipeline-des-fiches.md",
-          "sha256": "9cdd5d88883f369dd881d77d9ae9b26a0dafabbdc34995390dfcc2c2ecfeb68c"
+          "sha256": "e474b57566f1be227e3c42837033fb012999082648f225ee842d869cfd9991f7"
         },
         {
           "path": "references/Flux-des-constructeurs.md",
@@ -117,7 +117,7 @@
         },
         {
           "path": "references/Cahier-des-charges-fiche-de-personnage.md",
-          "sha256": "3ffc7b6c8a5925f3595fb30be0ef7cd3ec4baf15512b662d2b569843e1b26ace"
+          "sha256": "8b7d9d0a8bf369890d4adb71d68ea871fd50e314e6a7581ede66389e3e597ecb"
         },
         {
           "path": "references/cthulhu_7_fiche_classique_interactive.html",
@@ -137,7 +137,7 @@
         },
         {
           "path": "references/Cahier-des-charges-theme-de-jeu.md",
-          "sha256": "324ca9f08f01419f7be983536e78bf69a3cd6bb85b860b86b47226a4d5b57bd7"
+          "sha256": "f2015f73c32a3d933a5e28dbf6efed7cc203cab5e93905248870ac4e71b4f3b2"
         },
         {
           "path": "references/Pipeline-des-themes.md",
@@ -145,7 +145,7 @@
         },
         {
           "path": "references/Pipeline-des-fiches.md",
-          "sha256": "9cdd5d88883f369dd881d77d9ae9b26a0dafabbdc34995390dfcc2c2ecfeb68c"
+          "sha256": "e474b57566f1be227e3c42837033fb012999082648f225ee842d869cfd9991f7"
         },
         {
           "path": "references/Flux-des-constructeurs.md",

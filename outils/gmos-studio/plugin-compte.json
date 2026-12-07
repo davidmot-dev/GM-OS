@@ -16,7 +16,8 @@
     {
       "path": "plugin.json",
       "verified": true,
-      "byteIdentical": false
+      "byteIdentical": false,
+      "reason": "Version 0.1.1 et metadonnees normalisees par le backend"
     },
     {
       "path": "skills/accueil/SKILL.md",
@@ -24,14 +25,14 @@
       "byteIdentical": true
     },
     {
-      "path": "skills/theme/SKILL.md",
-      "verified": true,
-      "byteIdentical": false
-    },
-    {
       "path": "skills/fiche/SKILL.md",
       "verified": true,
       "byteIdentical": true
+    },
+    {
+      "path": "skills/theme/SKILL.md",
+      "verified": true,
+      "byteIdentical": false
     },
     {
       "path": "skills/identite/SKILL.md",
@@ -52,10 +53,66 @@
       "path": "skills/cartes/SKILL.md",
       "verified": true,
       "byteIdentical": true
+    },
+    {
+      "path": "skills/fiche/references/Cahier-des-charges-fiche-de-personnage.md",
+      "verified": true,
+      "byteIdentical": true
+    },
+    {
+      "path": "skills/theme/references/Cahier-des-charges-fiche-de-personnage.md",
+      "verified": true,
+      "byteIdentical": true
+    },
+    {
+      "path": "skills/fiche/references/Cahier-des-charges-theme-de-jeu.md",
+      "verified": true,
+      "byteIdentical": false
+    },
+    {
+      "path": "skills/theme/references/Cahier-des-charges-theme-de-jeu.md",
+      "verified": true,
+      "byteIdentical": false
+    },
+    {
+      "path": "skills/fiche/references/Pipeline-des-fiches.md",
+      "verified": true,
+      "byteIdentical": false
+    },
+    {
+      "path": "skills/theme/references/Pipeline-des-fiches.md",
+      "verified": true,
+      "byteIdentical": false
     }
   ],
   "normalizations": [
     "Le backend applique les informations du créateur connecté dans les métadonnées du manifeste.",
     "Les fins de ligne CRLF résiduelles du skill thème sont normalisées en LF ; son contenu est identique."
-  ]
+  ],
+  "updated": {
+    "plugin_id": "plugins_6ad3afde7bb08191a3f1ac5155fc9748",
+    "name": "gmos-studio",
+    "description": "Un accueil et six ateliers pour préparer un jeu dans GM-OS : thème, fiche interactive, identité visuelle, bannière, table des matières et extraction de cartes.",
+    "version": "0.1.1",
+    "current_release_id": "pluginrel_6b16e1c813f0819197c39210d89c0656",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "plugin_url": "https://chatgpt.com/plugins/plugins_6ad3afde7bb08191a3f1ac5155fc9748",
+    "release_id": "pluginrel_6b16e1c813f0819197c39210d89c0656",
+    "latest_release_id": "pluginrel_6b16e1c813f0819197c39210d89c0656",
+    "status": "updated"
+  },
+  "current_release_id": "pluginrel_6b16e1c813f0819197c39210d89c0656",
+  "lastRemoteVerification": {
+    "date": "2026-12-07",
+    "release_id": "pluginrel_6b16e1c813f0819197c39210d89c0656",
+    "filesRead": 15,
+    "missing_paths": [],
+    "size_limited_paths": [],
+    "scopePreserved": true,
+    "discoverabilityPreserved": true,
+    "defaultPromptsPreserved": true,
+    "archiveRebuilt": false,
+    "gitCommandsExecuted": false
+  }
 }
