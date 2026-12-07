@@ -3,7 +3,7 @@
 > Demande de David (06/12) : « continue dans l'ordre proposé » ; la ligne 251 du registre (combat
 > spirituel, § 315) gardait une suite non spécifiée, « un bestiaire d'esprits (*Bestiaire de
 > Glorantha*) ». Choix de David le 06/12 : « Esprits seulement ».
-> État : **livré le 06/12 (T1 à T6), à essayer par David (T7)** — registre § 325
+> État : **clos — livré le 06/12 (T1 à T6), T7 essayé par David le 06/12** — registre § 325
 
 Livre : *Bestiaire de Glorantha* (Deadcrows, 7e éd. française, `DCRQK03`), chapitre « Les
 esprits », p. 164-187, **lu en image** le 06/12 (PDF = imprimée + 1 : le pied de la page PDF 165
@@ -225,7 +225,7 @@ capture e2e montrera le formulaire rempli.
       `Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver` avec la consigne de réimport · couvre C10 · essai : le script, le
       contrôle de la Forge, relecture croisée contre les pages en image
 - [x] T6 · Manuels 54 et 53, capture, synthèse (RQ-A13), registre · couvre C11 (préparation)
-- [ ] T7 · Réimporter le 2.7.0 et jouer un fantôme puis un wyter de clan · couvre C11, C12 · à
+- [x] T7 · Réimporter le 2.7.0 et jouer un fantôme puis un wyter de clan · couvre C11, C12 · à
       essayer par David
 
 Vérifié le 06/12 : `npx vitest run --maxWorkers=4` sur `espritsDuLivre.test.ts`,

@@ -5,7 +5,7 @@
 > Origine : la question ouverte du [chantier des archives](2026-10-18-chantier-archives-de-campagne.md)
 > après le second essai de David, le 19/10 : « un portrait de PNJ non étiqueté part dans le `.gmos`
 > mais pas dans le `.gmos-medias`. Proposé : y ajouter tout ce que la campagne utilise. »
-> État : livré, à essayer par David (T1 à T4 faits le 06/12 ; T5 à l'écran) — registre § 323
+> État : clos — T1 à T4 faits le 06/12, T5 essayé par David le 06/12 — registre § 323
 
 ## Le quoi
 
@@ -143,7 +143,7 @@ Sans objet : aucun écran neuf ni aucune section neuve.
 - [x] T4 · Manuel 90, chantier des archives (question ouverte close), registre — documentation.
       **Fait le 06/12** : une ligne au tableau « Ce qui part » du manuel 90 ; la question ouverte du
       chantier des archives porte la décision ; registre § 323, lignes 259 et 78.
-- [ ] T5 · Export puis import d'une campagne avec un portrait non étiqueté — couvre C6 · à essayer
+- [x] T5 · Export puis import d'une campagne avec un portrait non étiqueté — couvre C6 · à essayer
       par David
 
 ## Analyse

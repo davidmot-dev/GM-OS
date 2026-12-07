@@ -438,6 +438,8 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**07/12/2026 — Le moteur des fiches pèse 56 Mo, et les captures l'attendaient 15 s (§ 329).** `docs/fiches/Character_Sheet_Manager.html` : 41 Mo le 17/11 (`e1a04216`), 44 Mo le 27/11, **56 Mo depuis l'intégration de Pendragon le 02/12** (`52cc30fa`, +11 Mo). La scène Vampire de `e2e/capturesDesJeux.spec.ts` restait sur « Ouverture de la fiche… » au-delà de ses 15 s, deux fois de suite ; à 90 s elle passe (37 s en tout). Seule la scène Vampire a été allongée : les douze autres scènes qui créent une fiche gardent 15 s et peuvent échouer de même. À la table, chaque ouverture de fiche HTML lit ces 56 Mo. Pistes, non traitées : chercher ce qui a tant grossi au 02/12 (images embarquées ?), ou allonger l'attente commune. Non traité.
+
 **06/12/2026 — La scène Alien des captures échoue au bestiaire (§ 326).** `e2e/capturesDesJeux.spec.ts`,
 `sceneDuBestiaireAlien` : après avoir vidé le bestiaire, l'aperçu « Remplir le bestiaire » attend
 « 3 créature(s) à ajouter » et lit « 71 créature(s) à ajouter · 2 complétée(s) · 17 colonne(s) à déclarer ·
@@ -531,7 +533,7 @@ crée cinq cases ; pour le profil CORPS, Vigueur 3, le maximum calculé et le li
 L'assertion `[VAM-A01] conformité Santé` de `outils/campagnes-de-recette/vampire.test.ts` échoue
 effectivement (5 au lieu de 6), parmi 104 réussites. **Aucun correctif applicatif** ; le lot conserve
 l'état natif et expose l'écart dans COR-02. [Livraison et preuve](2026-11-17-campagne-recette-vampire.md).
-→ **Corrigé par le pilote 2.1.0 le 17/11 (§ 261)** : santé en points, Vigueur 3 naît à 6/6 ; essai de David attendu.
+→ **Corrigé par le pilote 2.1.0 le 17/11 (§ 261)** : santé en points, Vigueur 3 naît à 6/6. ✅ **Essayé par David le 18/11** (« j'ai fait les tests de vampire marque comme fait ») ; marqué le 07/12. Reste, hors de l'application : l'assertion de la recette compte encore `data.boxes`, à réécrire sur `data.max` par son auteur (§ 329).
 
 **15/11/2026 — Un essai Shadowrun échoue par intermittence dans la suite complète.**
 `src/modules/session/components/fields/PanneauDeJet.shadowrun.test.tsx` › « une blessure grave impose le
@@ -563,7 +565,7 @@ Fire HD 8 (§ 256) : sous Silk 108, le Hub démarre et se connecte, mais « Quit
 un pavé rose plein, texte invisible. Tailwind 4.2.1 vise Chrome 111 ; la feuille construite porte
 1 798 `color-mix()` dont 885 seulement ont une valeur de repli (`@supports`). Firefox 143 sur la même
 tablette : correct. **Aucun code modifié** ; la Fire passe par Firefox. À traiter si une autre
-tablette n'a qu'un vieux Chromium. **✅ Traité le 06/12** (David : « Repli transparent ») : le repli de Tailwind est la couleur **pleine** (`.bg-etat-danger\/10{background-color:var(--etat-danger)}`, puis le mélange sous `@supports`), d'où le pavé. Le greffon PostCSS `outils/construction/repliDesTeintesPales.mjs`, branché après Tailwind dans `postcss.config.js`, fait retomber les **fonds de 30 % ou moins** sur `transparent` (règles imbriquées, aplaties ou regroupées par l'optimiseur) ; bordures et textes gardent leur repli plein. Feuille construite : 206 fonds pâles, 152 replis devenus transparents, 0 repli plein restant ; 887 `@supports` et 1 802 `color-mix(` inchangés (Tailwind seul ou avec le greffon, même compte) — les navigateurs récents ne voient rien de neuf. Essai `src/theme/repliDesTeintesPales.test.ts` (6), essais du thème 397 verts, `tsc -b` et eslint propres. **Reste** : un essai sous Silk sur la Fire, par David (« Quitter la session » lisible).
+tablette n'a qu'un vieux Chromium. **✅ Traité le 06/12** (David : « Repli transparent ») : le repli de Tailwind est la couleur **pleine** (`.bg-etat-danger\/10{background-color:var(--etat-danger)}`, puis le mélange sous `@supports`), d'où le pavé. Le greffon PostCSS `outils/construction/repliDesTeintesPales.mjs`, branché après Tailwind dans `postcss.config.js`, fait retomber les **fonds de 30 % ou moins** sur `transparent` (règles imbriquées, aplaties ou regroupées par l'optimiseur) ; bordures et textes gardent leur repli plein. Feuille construite : 206 fonds pâles, 152 replis devenus transparents, 0 repli plein restant ; 887 `@supports` et 1 802 `color-mix(` inchangés (Tailwind seul ou avec le greffon, même compte) — les navigateurs récents ne voient rien de neuf. Essai `src/theme/repliDesTeintesPales.test.ts` (6), essais du thème 397 verts, `tsc -b` et eslint propres. ✅ **Essayé par David sous Silk sur la Fire le 06/12** (« j'ai fais les 4 essais restant »).
 
 **09/11/2026 — Argyropée : santé négative et zéro du d10 dans le combat générique.**
 La campagne de recette (§ 240) reproduit deux écarts, sans toucher le code applicatif :
@@ -675,7 +677,7 @@ les secrets de séance ; quatre tests applicatifs passent sur douze Hub (initial
 reconnexion), les résumés publics restent reçus et les secrets du MJ intacts. Les reproductions
 ci-dessous sont conservées comme historique avant correction, pas comme état du code corrigé.
 
-**25/10/2026 — Secrets de séance transmis aux tablettes (GM-05, § 178).** La campagne de
+**25/10/2026 — Secrets de séance transmis aux tablettes (GM-05, § 178).** ✅ **Corrigé le 01/11 par `973e3a17`** (« retirer les secrets de séance des flux joueurs ») : `caviardageDesJoueurs.ts` vide `gmSecrets` avec `gmNotes` et `notesDuMeneur` (`VIDES`). Vérifié dans le code et marqué le 07/12 (David : « Marque et commit »). La campagne de
 recette CH place un marqueur fictif dans `GameSession.gmSecrets`. Après import des trois
 archives et connexion des joueurs, il est reçu dans `payload.session.sessions[*].gmSecrets`
 sur les tablettes 360/768/1180 : douze chemins observés. Le filtre
@@ -16305,7 +16307,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 - **06/12** : à la demande de David (« Install le navigateur playwright »), Chromium de Playwright 1.63.0 installé (`npx playwright install chromium` : `chromium-1243`, `chromium_headless_shell-1243` dans `%LOCALAPPDATA%\ms-playwright`) ; `npx playwright screenshot` marche de nouveau. Planche refaite au vrai rendu du navigateur.
 - **06/12, suite** : planche validée par David (« Oui je valide finis le travail ») ; T6 : `outils/icones-des-notions/poser_les_icones.py` pose les clés `icone` sur les exports de David — `Export Dirvers/corriges/Cthulhu-Hack-1.3.0.gmos-driver` (`mentalHealth` → `sante-mentale`) et `Export Dirvers/corriges/Blade-Runner-2.2.0.gmos-driver` (`pointsHumanite` → `humanite`, `pointsPromotion` → `promotion`), écart des `state.json` relu (version et clés `icone` seules) ; T7 : cahier des charges v1.8 et sa copie dans `outils/rpg-theme-builder/`, pages 54 de Blade Runner et de Cthulhu Hack, ligne au 53, synthèse des pilotes ; `e2e/capturesDesJeux.spec.ts` photographie tout champ qui déclare une icône.
 - **Vérifié** : e2e `capturesDesJeux` Blade Runner 1/1 et Cthulhu Hack 1/1 (chacun avec son seul pilote corrigé), trois captures dans `User Guides/captures/` ; `npm run theme:valider` ACCEPTÉ v1.8 sur les deux thèmes.
-- **Reste** : T8, à essayer par David (« Je vais reimporter plus tard ») — réimporter les deux pilotes avec **Remplacer** (consignes : [AGENTS.md](../../AGENTS.md)), puis voir les trois icônes sur la fiche, la tablette et Combat-OS. Le cahier v1.8 est à redonner à RPG Theme Builder dans ChatGPT.
+- ✅ **T8 fait par David le 06/12** (« j'ai fais les 4 essais restant ») ; c'était : réimporter les deux pilotes avec **Remplacer** (consignes : [AGENTS.md](../../AGENTS.md)), puis voir les trois icônes sur la fiche, la tablette et Combat-OS. Le cahier v1.8 est à redonner à RPG Theme Builder dans ChatGPT.
 
 ### 323 · L'archive des médias prend ce que la campagne utilise — 06/12/2026
 
@@ -16315,7 +16317,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 - Hors champ : les portraits posés par un chemin de fichier (ils partent avec le `.gmos`), Image-OS (règle du 19/10 inchangée).
 - **Livré le 06/12** (GM-OS fermé, David : « Vas y gm os est ferme ») : `rassemblerLesMedias` (`archiveDesMedias.ts`) reçoit `utilisesParLaCampagne` et rend `sansEtiquette` ; `exportMediasBundle` (`NexusService.ts`) lui passe `collectAssetPaths(scrapeCampaignData(id), usages)` ; le bilan ajoute « Dont N média(s) sans l'étiquette de la campagne, partis parce qu'elle les utilise. » L'import n'a pas changé. Manuel 90 (tableau « Ce qui part ») et chantier des archives mis à jour.
 - **Vérifié** : `npx vitest run --maxWorkers=4 src/modules/system/archive` 187/187 (dont seize cas neufs dans `archiveDesMedias.test.ts` et `importDesMedias.test.ts`) ; `npx tsc -b` 0 ; eslint 0.
-- **Reste** : T5, à essayer par David — exporter les médias d'une campagne qui a un portrait de PNJ non étiqueté, le voir compté au bilan, puis l'importer dans une autre campagne.
+- ✅ **T5 fait par David le 06/12** (« j'ai fais les 4 essais restant ») ; c'était : exporter les médias d'une campagne qui a un portrait de PNJ non étiqueté, le voir compté au bilan, puis l'importer dans une autre campagne.
 
 ### 324 · Relecture des corpus : Torg en entier, deux fiches de Blade Runner, une de COC — 06/12/2026
 
@@ -16343,7 +16345,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
   - T5 : `outils/runequest/finir_runequest.py` en 2.7.0, treize entrées (21 espèces, et non 22 comme l'écrivait la spécification), `esprits` exclu de `lus` ; livré dans `Export Dirvers/corriges/RQ_driver_gmos_finir.gmos-driver` depuis l'export du 21/11. Table de la p. 165, espèces (p. 168), tailles du wyter et phases (p. 185), fille-serpent (p. 186) relues en image. Deux écarts du livre dits dans les aptitudes : « PM 10–11 » de l'esprit de la nature, moyenne « 16–17 » pour CHA 3D6+8 de la fille-serpent (formule gardée, moyenne 18).
   - T6 : manuels 54 (« Les esprits du livre ») et 53, capture `jeu-runequest-esprits-du-livre` (scène e2e du wyter de clan, dés à 4), synthèse RQ-A13.
 - **Vérifié** : `npx vitest run --maxWorkers=4` sur `espritsDuLivre.test.ts` (11), `PanneauDuCombatSpirituel.test.tsx` (24, dont 6 neufs), `combat/logic`, `controlesDuPilote*`, `livres.test.ts` : 613 puis 35 verts ; `--config outils/runequest/vitest.config.mts` : 23 verts, aucun constat de la Forge sur le 2.7.0 ; `npx tsc -b` et eslint propres ; `npm run build` puis `npx playwright test e2e/capturesDesJeux.spec.ts --grep RuneQuest` (pilote 2.7.0 seul) : 1/1.
-- **Reste** : T7, à l'écran par David : réimporter `RQ_driver_gmos_finir.gmos-driver` (2.7.0) avec « Remplacer » (consignes : [AGENTS.md](../../AGENTS.md)), faire paraître un fantôme contre Vasana, puis un wyter de clan ; lire le menu et les aptitudes dans les deux régimes (C11, C12).
+- ✅ **T7 fait par David le 06/12** (« j'ai fais les 4 essais restant ») ; c'était : réimporter `RQ_driver_gmos_finir.gmos-driver` (2.7.0) avec « Remplacer » (consignes : [AGENTS.md](../../AGENTS.md)), faire paraître un fantôme contre Vasana, puis un wyter de clan ; lire le menu et les aptitudes dans les deux régimes (C11, C12).
 
 ### 326 · Alien — la colonie de *Building Better Worlds* (livrée, essai de David attendu) — 06/12/2026
 
@@ -16395,17 +16397,30 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 - Lignes trouvées déjà faites dans le code et sur `origin`, soldées : 214 (Traveller), 245 (Pendragon), 140, 141, 142, 145. Lignes 146 et 139 : « Laisser à la demande » (David).
 - Restés non commités, hors de mon travail : les validations du 04/12 de la synthèse des pilotes (autre session), `2026-10-19-registre-ameliorations-alien.md`, `50-Forge-des-systemes.md`, `Export Dirvers/`, `docs/Reference/` et les documents non suivis d'autres sessions.
 
+### 329 · Vampire — l'armure et les blessures incapacitantes au coup (livré, essai de David attendu) — 06/12/2026
+
+> David, 06/12 : « Vampire : audit », sur les sujets laissés le 18/11 dans la synthèse des pilotes (armure p. 304, blessures incapacitantes p. 303, assertion VAM-A01 de la recette) ; puis « Partage automatique » pour l'armure et « Proposer le jet » pour les blessures.
+
+- **Le livre** (V5 français, PDF = imprimée + 4, copie de travail effacée) : « Chaque point d'armure transforme 1 point de dégâts aggravés (par jet de dégâts) causé par les armes tranchantes ou perforantes en dégâts superficiels, qui sont ensuite divisés par deux » (p. 304) ; « Dès qu'un personnage subit des dégâts alors qu'il est Affaibli, on lance 1d10 […] en y ajoutant le nombre de dégâts aggravés sur sa jauge » (p. 303, règle optionnelle, tableau en six lignes et exemple d'Éric).
+- **Moteur** (`src/modules/dice/systemes/degatsDeVampire.ts`) : `partagerParLArmure`, `encaisserEnParts` (aggravés d'abord, puis superficiels ; `debordement` = niveaux tombés sur une jauge pleine), `BLESSURES_INCAPACITANTES`, `blessureIncapacitante`, `direLaBlessureIncapacitante`. `armureDeVampirePortee` (`combat/logic/pistesDeVampire.ts`) lit la plus forte protection du catalogue rangée dans le Sac à dos ; `sacDuCombattant` (`combat/ficheDesCombattants.ts`) rend celui d'un PJ (un PNJ n'en a pas).
+- **Écran** (`AppliquerALaCible.tsx`, prop `armureDeLaCible` passée par `FicheDuCombattant` et `JetDuCombattant`) : sur un coup aggravé à la Santé, case « Lame ou balle » (cochée) et « Armure de [cible] » préremplie ; le coup part en deux `applyDamage`, les aggravés puis les superficiels, à la même porte des dégâts. Avant le coup, la fiche de la cible dit s'il tombera sur une jauge pleine : alors « Blessure incapacitante : 1d10 + N » se propose, et son résultat dit la ligne du tableau. Le meneur applique l'effet ; rien n'est écrit d'office. Écart à ma proposition : aucun réglage du pilote, le bouton est seulement proposé (« Proposer le jet »). Pilote inchangé (2.2.0).
+- **VAM-A01** : l'assertion de la recette (`outils/campagnes-de-recette/vampire*`, lot `5b492a09`) compte encore `data.boxes` ; laissée à son auteur, qui doit refaire la campagne de recette avec le pilote 2.1.0 ou plus.
+- **Vérifié** : `npx vitest run --maxWorkers=4 src/modules/combat src/modules/dice/systemes/degatsDeVampire.test.ts src/modules/equipement` 1 201/1 201 (douze essais neufs) ; `npx tsc -b` 0 ; eslint 0. Manuel 54 Vampire et ligne du 53, synthèse des pilotes (🟠 P2).
+- **07/12, fini** (David : « Fini l'armure et blessure de Vampire ») : scène ajoutée à `scenesDeVampire` (`e2e/capturesDesJeux.spec.ts`) — Nadia, Affaiblie, une veste en kevlar dans son Sac à dos, visée par le lieutenant : l'armure 4 se préremplit, le coup de 6 part en 2 aggravés et 4 superficiels, puis la blessure incapacitante 1d10 5 + 6 aggravés = 11, Traumatisme physique. Deux captures au manuel 54 (`jeu-vampire-armure`, `jeu-vampire-blessure-incapacitante`). `npm run build` puis `npx playwright test e2e/capturesDesJeux.spec.ts --grep Vampire` (pilote 2.2.0 seul) : 1/1, après avoir allongé l'attente du moteur des fiches (§ 1 bis du 07/12).
+- **Reste** : à l'écran par David — un adversaire tire sur un PJ qui porte une veste en kevlar (Sac à dos) : type « Aggravés », armure 4 préremplie, le coup se partage ; puis un coup sur une Santé déjà pleine : le bouton de la blessure incapacitante.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 263 | **L'Oracle ouvre le livre à la page** | § 327 ; livré le 06/12 (T1 à T5), à essayer | T6 : demander à l'Oracle sur Torg, cliquer une page, puis déplier une fiche d'un supplément d'Alien | David |
-| 262 | **Alien — la colonie (*Building Better Worlds*)** | § 326 ; livrée le 06/12 (T1 à T8), module « La colonie », pilote 1.12.0 | Réimporter la 1.12.0 avec « Remplacer », fonder une colonie et jouer un Cycle (T9) | Essai de David |
-| 261 | **RuneQuest — le bestiaire des esprits** | § 325 ; livré le 06/12 (T1 à T6), pilote 2.7.0 | Réimporter le 2.7.0 avec « Remplacer », puis un fantôme et un wyter de clan (T7) | Essai de David |
+| 264 | **Vampire — l'armure et les blessures incapacitantes** | § 329 ; livré le 06/12, fini le 07/12 (e2e et captures du manuel), à essayer | Un tir sur un PJ en kevlar, puis un coup sur une Santé pleine | — |
+| 263 | **L'Oracle ouvre le livre à la page** | § 327 ; livré le 06/12 (T1 à T5), à essayer ; ✅ **testé et approuvé par David le 06/12** | — | — |
+| 262 | **Alien — la colonie (*Building Better Worlds*)** | § 326 ; livrée le 06/12 (T1 à T8), module « La colonie », pilote 1.12.0 ; ✅ **testé et approuvé par David le 06/12** | — | — |
+| 261 | **RuneQuest — le bestiaire des esprits** | § 325 ; livré le 06/12 (T1 à T6), pilote 2.7.0 ; ✅ **testé et approuvé par David le 06/12** (T7) | — | — |
 | 260 | **Relecture des corpus : Torg, Blade Runner, COC** | § 324 ; 🟢 clos le 06/12 — Torg 17 sur 17, Blade Runner et COC complets (trois fiches) | — | — |
-| 259 | **L'archive des médias prend ce que la campagne utilise** | § 323 ; 🟢 livré le 06/12 (T1 à T4), à essayer par David (décision : « Ajouter ce qu'elle utilise ») | Exporter les médias d'une campagne avec un portrait de PNJ non étiqueté, puis les importer ailleurs | David |
-| 258 | **Les icônes des notions de jeu (santé mentale, humanité, promotion)** | § 322 ; 🟢 livré le 06/12 (T1 à T7), à essayer par David | Réimporter Cthulhu Hack 1.3.0 et Blade Runner 2.2.0 avec « Remplacer », puis voir les trois icônes | David (réimport plus tard) |
-| 257 | **Les essais ouverts du registre — validés par David** | § 321 ; 🟢 169 lignes de cette vue closes le 06/12 : tous les essais qui restaient ouverts sont « testé et correct » (David) | — | Restent 19 lignes qui ne sont pas des essais : questions, décisions et suites proposées (§ 321) |
+| 259 | **L'archive des médias prend ce que la campagne utilise** | § 323 ; 🟢 livré le 06/12 (T1 à T4), décision : « Ajouter ce qu'elle utilise » ; ✅ **testé et approuvé par David le 06/12** (T5) | — | — |
+| 258 | **Les icônes des notions de jeu (santé mentale, humanité, promotion)** | § 322 ; 🟢 livré le 06/12 (T1 à T7) ; ✅ **réimporté, testé et approuvé par David le 06/12** (T8) | — | — |
+| 257 | **Les essais ouverts du registre — validés par David** | § 321 ; 🟢 169 lignes de cette vue closes le 06/12 : tous les essais qui restaient ouverts sont « testé et correct » (David) | — | — (les 19 lignes restantes, questions, décisions et suites, toutes soldées le 06/12 ; vérifié le 07/12) |
 | 256 | **RuneQuest — la saison, entre les aventures** | § 320 ; 🟢 clos — lot 1 (RQ-A11, pilote 2.6.0) et lot 2 le Temps sacré (RQ-A12, pilote inchangé) livrés, blocage de « Lancer la fin de saison » poussé (`96c9dbbb`) ; essais validés par David le 06/12 (§ 321) | — | — |
 | 255 | **RuneQuest — possession et exorcisme** | § 319 ; clos, essayé par David — 05/12 | — | — |
 | 254 | **Deux défauts du § 1 bis : « maudit » pris pour mort, statuts au « Round suivant »** | § 318 ; 🟢 corrigés et essayés par David le 05/12 | — | — |

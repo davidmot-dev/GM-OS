@@ -3,7 +3,7 @@
 > Demande de David (06/12), en traitant la ligne 12 du registre (refonte de l'interface, « À trancher
 > par David : les noms d'icônes absents du contrat, santé mentale (Cthulhu Hack), humanité et
 > promotion (Blade Runner) ») : il choisit **« Les trois noms propres aux jeux »**.
-> État : livré, à essayer par David (T1 à T7 faits le 06/12 ; T8, le réimport et l'essai à l'écran, plus tard) — registre § 322
+> État : clos — T1 à T7 faits le 06/12, T8 (réimport et essai à l'écran) fait par David le 06/12 — registre § 322
 
 ## Ce que GM-OS fait déjà
 
@@ -186,7 +186,7 @@ deux jeux (`e2e/capturesDesJeux.spec.ts`, `--grep` sur chaque jeu) pour les manu
       tout champ qui déclare une icône (onglet « Formulaire ») : e2e Blade Runner 1/1, Cthulhu Hack 1/1,
       avec chacun son seul pilote corrigé ; trois captures `jeu-blade-runner-icone-humanite.jpg`,
       `…-promotion.jpg`, `jeu-cthulhu-hack-icone-sante-mentale.jpg` dans `User Guides/captures/`.
-- [ ] T8 · Réimport des deux pilotes et vue des trois icônes — couvre C9 · à essayer par David
+- [x] T8 · Réimport des deux pilotes et vue des trois icônes — couvre C9 · à essayer par David
       David, le 06/12 : « Je vais reimporter plus tard ».
 
 ## Analyse
