@@ -145,8 +145,8 @@ describe('les gabarits intégrés du moteur', () => {
             // 26 : la fiche d'Agent de Delta Green (2026-11-12) ; 27 : celle de Vampire : la Mascarade V5 (2026-11-17) ;
             // 28 : la fiche standard de Pénombre (2026-11-22) ; 29 : celle de Traveller (2026-11-26) ;
             // 30 : Traveller, les chiffres lisibles (2026-11-27) ; 31 : Crimes, Dune et Star Trek, les flèches masquées ;
-            // 32 : la fiche de Pendragon (2026-12-02).
-            version: 32,
+            // 32 : la fiche de Pendragon (2026-12-02) ; 33 : les fonds de page allégés (2026-12-07).
+            version: 33,
             ids: ['alien-v2-normalise', 'argyropee-fr', 'barbarian-of-lemuria-fr', 'blade-runner-fr', 'coc2-fr', 'crimes-fr', 'cthulhu-hack', 'degenesis-fr', 'delta-green-agent-fr', 'dune-maison-fr', 'dune-pj-fr', 'nephilim-legende-fr', 'noc-cabale', 'noc-reference', 'pendragon-fr', 'penombre-standard-fr', 'reve-de-dragon-voyageur-fr', 'runequest-fr', 'shadowrun-anarchy2-fr', 'star-trek-adventures-2e-dossier-personnel-fr', 'symbaroum-fr', 'torg-eternity-fr', 'traveller-fr', 'vampire-v5-fr'],
         });
     });
@@ -176,7 +176,13 @@ it.each([
     const manifeste = JSON.parse(fiche.match(/<script\b[^>]*\bid="character-sheet-template"[^>]*>([\s\S]*?)<\/script>/)![1]);
     const { _builtin, ...integre } = MOTEURS.find(g => g.id === manifeste.template.id)! as GabaritDuMoteur & { _builtin?: boolean };
     expect(_builtin).toBe(true);
-    expect(integre).toEqual(manifeste.template);
+    // 07/12/2026 (« Investigue le poids ») : le moteur porte des fonds allégés par
+    // `outils/fiches/alleger_les_fonds.mjs`, la fiche livrée garde les siens en pleine définition.
+    // Tout le reste se compare ; du fond, on exige seulement qu'il soit là, en image intégrée.
+    const sansFonds = (t: { pages?: object[] }) => ({ ...t, pages: (t.pages ?? []).map(p => ({ ...p, backgroundData: undefined })) });
+    expect(sansFonds(integre as { pages?: object[] })).toEqual(sansFonds(manifeste.template));
+    for (const page of (integre as { pages?: { backgroundData?: string }[] }).pages ?? [])
+        expect(page.backgroundData).toMatch(/^data:image\/(png|jpeg|webp);base64,/);
 });
 
 /**
