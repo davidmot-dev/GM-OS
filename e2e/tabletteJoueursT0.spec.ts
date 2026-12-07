@@ -83,7 +83,7 @@ for (const taille of TAILLES) {
                         enMain: [{ index: 2, porteur: 'temoin-pj-1', face: 'revelee' }] } },
                 });
                 w.useFavoriteStore.setState({ favorites: [] });
-                w.useClockStore.setState({ isClockProjected: true, tensions: [
+                w.useClockStore.setState({ horlogeVueParLesJoueurs: true, minuteurVuParLesJoueurs: true, tensions: [
                     { id: 't0-alerte', name: 'Alerte de la station', totalSegments: 8, filledSegments: 3, vueParLesJoueurs: true },
                     { id: 't0-secret', name: 'Secret du meneur', totalSegments: 4, filledSegments: 1, vueParLesJoueurs: false },
                 ], timestamp: Date.parse('2026-10-03T19:00:00Z'), mode: 'static' });

@@ -133,26 +133,26 @@ const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
  * (`addTensionClock`), et l'horloge doit être projetée : *un absent silencieux se cherche une heure.*
  */
 export function etatDuWidgetDeLEcran(widgetId: string, m: {
-    isClockProjected?: boolean;
+    horlogeVueParLesJoueurs?: boolean;
+    minuteurVuParLesJoueurs?: boolean;
     tensions?: Parameters<typeof horlogesPourLaTable>[0]['tensions'];
     timerDuration?: number;
     combat: Parameters<typeof ordreDuTourPourLaTable>[0];
     reserves: number;
 }): { texte: string; vide: boolean } {
-    const nonProjetee = { texte: 'horloge non projetée', vide: true };
     switch (widgetId) {
         case 'horloges': {
-            if (!m.isClockProjected) return nonProjetee;
-            const vues = horlogesPourLEcran({ isClockProjected: true, tensions: m.tensions }).length;
+            /* Plus d'interrupteur général depuis le 07/12/2026 : chaque jauge a le sien. */
+            const vues = horlogesPourLEcran({ tensions: m.tensions }).length;
             const secretes = (m.tensions?.length ?? 0) - vues;
             if (!vues) return { texte: secretes ? `aucune jauge visible (${pluriel(secretes, 'secrète')})` : 'aucune jauge', vide: true };
             return { texte: `${vues} affichée${vues > 1 ? 's' : ''}${secretes ? ` · ${pluriel(secretes, 'secrète')}` : ''}`, vide: false };
         }
         case 'minuteur':
-            if (!m.isClockProjected) return nonProjetee;
+            if (!m.minuteurVuParLesJoueurs) return { texte: 'minuteur caché aux joueurs', vide: true };
             return (m.timerDuration ?? 0) > 0 ? { texte: 'affiché', vide: false } : { texte: 'aucun minuteur', vide: true };
         case 'heure':
-            return m.isClockProjected ? { texte: 'affichée', vide: false } : nonProjetee;
+            return m.horlogeVueParLesJoueurs ? { texte: 'affichée', vide: false } : { texte: 'horloge cachée aux joueurs', vide: true };
         case 'ordre':
             if (ordreDuTourPourLaTable(m.combat)) return { texte: 'affiché', vide: false };
             return { texte: m.combat.isCombatProjected ? 'aucun combattant visible' : 'combat non projeté', vide: true };

@@ -26,7 +26,7 @@ const { useClockStore } = await import('../../store/useClockStore');
 const THEMES: ClockTheme[] = ['modern', 'cyberpunk', 'oldstyle'];
 
 const afficher = (theme: ClockTheme = 'cyberpunk') =>
-    render(<ClockVisualizer theme={theme} timestamp={0} mode="timer" />).container;
+    render(<ClockVisualizer affichage="minuteur" theme={theme} timestamp={0} mode="realtime" />).container;
 
 /**
  * jsdom normalise `#f43f5e` en `rgb(...)` : chercher la forme hexadécimale

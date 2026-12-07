@@ -116,7 +116,6 @@
     "modes": {
       "realtime": "Real Time",
       "static": "Static",
-      "timer": "Timer",
       "fantasy": "Fantasy"
     },
     "visual_theme": "Visual Theme",
@@ -166,9 +165,29 @@
     "rappel_ecarter": "Dismiss",
     "rappel_ecarter_hint": "The reminder will not come back until the gauge leaves its end.",
     "rappel_carte": "Reminder",
+    "instrument": {
+      "titre": "Instrument",
+      "auto": "Automatic — the game's: {{famille}}",
+      "a_venir": "(drawing to come)",
+      "theme_du_neutre": "— for the neutral instrument",
+      "familles": {
+        "terminal": "Terminal",
+        "console": "Ship console",
+        "mecanique-moderne": "Modern mechanical",
+        "gousset": "Pocket watch",
+        "solaire": "Sundial",
+        "sablier": "Hourglass",
+        "astrolabe": "Astrolabe and hour wheel",
+        "neutre": "Neutral (GM-OS themes)"
+      }
+    },
     "projection": {
-      "show": "Visible everywhere: Player Hub, tablets and table display — click to hide it all",
-      "hide": "Hidden everywhere: no clock or gauges for players or on the display — click to show it all"
+      "horloge_vue": "Clock visible to players: Player Hub, tablets and display — click to hide it (the timer and gauges keep their own setting)",
+      "horloge_cachee": "Clock hidden from players — click to show it",
+      "minuteur_vu": "Timer visible to players: Player Hub, tablets and display — click to hide it",
+      "minuteur_cache": "Timer hidden from players — click to show it",
+      "horloge": "Show the clock to players",
+      "minuteur": "Show the timer to players"
     },
     "empty": {
       "no_gauges": "No active gauges",

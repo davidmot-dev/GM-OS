@@ -2,7 +2,7 @@ import React from 'react';
 import { Coffee, MonitorSmartphone, ChevronRight, ChevronDown, WifiOff, RotateCcw, Activity } from 'lucide-react';
 import { useUlanziStore } from './useUlanziStore';
 import { QUARTS, composerDefile, stressDuQuart, jourDe } from './widgets/defileDesQuarts';
-import { widgetsActifs, widgetsDuJeu, estActif, reservesPourLaTable } from './widgets/librairie';
+import { widgetsActifs, widgetsDuJeu, estActif, reservesPourLaTable, horlogesPourLaTable } from './widgets/librairie';
 import { CATALOGUE_DE_L_ECRAN, etatDuWidgetDeLEcran } from './ecranDeTable';
 import { useCombatStore } from '../combat/useCombatStore';
 import { reservesDeLaCampagne } from './useBattementUlanzi';
@@ -36,7 +36,6 @@ const COULEURS_D_ORIGINE: Record<string, string> = {
 const LIBELLES_DE_MODE: Record<string, string> = {
     realtime: 'temps réel',
     static: 'heure posée',
-    timer: 'minuteur',
     fantasy: 'fantastique',
 };
 
@@ -100,11 +99,13 @@ const TableauDeBordUlanzi: React.FC<Props> = ({ seanceOuverte }) => {
 
     /** Ce que le miroir des horloges montre réellement — voir plus bas. */
     const tensions = useClockStore(s => s.tensions);
-    const isClockProjected = useClockStore(s => s.isClockProjected);
-    const horlogesMontrees = isClockProjected ? (tensions?.length ?? 0) : 0;
+    /* Chacun sa visibilité depuis le 07/12/2026 (§ 331, C16) : l'heure, le minuteur, chaque jauge. */
+    const horlogeVue = useClockStore(s => s.horlogeVueParLesJoueurs);
+    const minuteurVu = useClockStore(s => s.minuteurVuParLesJoueurs);
+    const horlogesMontrees = React.useMemo(() => horlogesPourLaTable({ tensions }).length, [tensions]);
     const timerRemaining = useClockStore(s => s.timerRemaining);
     const timerDuration = useClockStore(s => s.timerDuration);
-    const minuteurMontre = isClockProjected && (timerDuration ?? 0) > 0;
+    const minuteurMontre = minuteurVu && (timerDuration ?? 0) > 0;
     const modeDeLHorloge = useClockStore(s => s.mode);
 
     /*
@@ -232,9 +233,7 @@ const TableauDeBordUlanzi: React.FC<Props> = ({ seanceOuverte }) => {
                                 */}
                                 {coche && widget.source.de === 'horloge' && (
                                     <span className={`shrink-0 text-ui-10 ${horlogesMontrees > 0 ? 'text-app-text/40' : 'text-etat-alerte/70'}`}>
-                                        {!isClockProjected
-                                            ? 'non projetées'
-                                            : horlogesMontrees === 0
+                                        {horlogesMontrees === 0
                                                 ? 'aucune horloge'
                                                 : `${horlogesMontrees} affichée${horlogesMontrees > 1 ? 's' : ''}`}
                                     </span>
@@ -247,14 +246,14 @@ const TableauDeBordUlanzi: React.FC<Props> = ({ seanceOuverte }) => {
                                     </span>
                                 )}
                                 {coche && widget.source.de === 'temps' && (
-                                    <span className={`shrink-0 text-ui-10 ${isClockProjected ? 'text-app-text/40' : 'text-etat-alerte/70'}`}>
-                                        {isClockProjected ? LIBELLES_DE_MODE[modeDeLHorloge] : 'non projetée'}
+                                    <span className={`shrink-0 text-ui-10 ${horlogeVue ? 'text-app-text/40' : 'text-etat-alerte/70'}`}>
+                                        {horlogeVue ? LIBELLES_DE_MODE[modeDeLHorloge] : 'cachée aux joueurs'}
                                     </span>
                                 )}
                                 {coche && widget.source.de === 'minuteur' && (
                                     <span className={`shrink-0 text-ui-10 ${minuteurMontre ? 'text-app-text/40' : 'text-etat-alerte/70'}`}>
-                                        {!isClockProjected
-                                            ? 'non projeté'
+                                        {!minuteurVu
+                                            ? 'caché aux joueurs'
                                             : minuteurMontre
                                                 ? enMinutesSecondes(timerRemaining ?? 0)
                                                 : 'aucun minuteur'}
@@ -526,7 +525,8 @@ function SectionDeLEcranDeTable({ jeu }: { jeu: string | null }) {
     const basculer = useUlanziStore(s => s.basculerLeWidgetDeLEcran);
     const choisis = new Set((jeu ? selectionEcran?.[jeu] : undefined)?.map(e => e.widgetId) ?? []);
     // Les mêmes sources que l'écran : ce qui est dit ici est ce que la Fire montrera.
-    const isClockProjected = useClockStore(s => s.isClockProjected);
+    const horlogeVueParLesJoueurs = useClockStore(s => s.horlogeVueParLesJoueurs);
+    const minuteurVuParLesJoueurs = useClockStore(s => s.minuteurVuParLesJoueurs);
     const tensions = useClockStore(s => s.tensions);
     const timerDuration = useClockStore(s => s.timerDuration);
     // Un champ par sélecteur : un objet fabriqué dans le sélecteur boucle sans fin sous zustand 5.
@@ -547,7 +547,7 @@ function SectionDeLEcranDeTable({ jeu }: { jeu: string | null }) {
                         className="h-3 w-3 shrink-0 rounded border-app-border/60 bg-app-bg/60 accent-[var(--app-accent)]" />
                     <span className={`flex-1 truncate ${choisis.has(widget.id) ? 'text-app-text' : 'text-app-text/40'}`}>{widget.nom}</span>
                     {choisis.has(widget.id) && (() => {
-                        const { texte, vide } = etatDuWidgetDeLEcran(widget.id, { isClockProjected, tensions, timerDuration, combat, reserves });
+                        const { texte, vide } = etatDuWidgetDeLEcran(widget.id, { horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, tensions, timerDuration, combat, reserves });
                         return <span className={`shrink-0 text-ui-10 ${vide ? 'text-etat-alerte/70' : 'text-app-text/40'}`}>{texte}</span>;
                     })()}
                 </label>

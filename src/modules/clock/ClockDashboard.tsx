@@ -29,6 +29,10 @@ import { nomDeLaJauge, SEGMENTS_PROPOSES, SEGMENTS_PAR_DEFAUT } from './logic/no
 import { estBissextile, heureNommee } from './logic/formeDuCalendrier';
 import { AtelierDesCalendriers } from './atelier/AtelierDesCalendriers';
 import { useTranslation } from 'react-i18next';
+import { FAMILLES_D_INSTRUMENTS, resoudreLInstrument, type FamilleDInstrument } from './instruments/familles';
+import { familleDuJeu } from './instruments/familleDuJeu';
+import { DESSINS } from './instruments/dessins';
+import { useCorpusDeLaCampagne } from '../session/hooks/useCorpusDeLaCampagne';
 
 
 const ClockDashboard: React.FC = () => {
@@ -81,8 +85,12 @@ const ClockDashboard: React.FC = () => {
         timerLabel,
         sonnerieDuMinuteur,
         basculerLaSonnerie,
-        isClockProjected,
-        setIsClockProjected,
+        horlogeVueParLesJoueurs,
+        minuteurVuParLesJoueurs,
+        instruments,
+        choisirLaFamille,
+        montrerLHorlogeAuxJoueurs,
+        montrerLeMinuteurAuxJoueurs,
         availableCalendars,
         activeCalendarId,
         calendars,
@@ -94,6 +102,19 @@ const ClockDashboard: React.FC = () => {
     const { t } = useTranslation('modules');
 
     const fantasyDate = getFantasyDate();
+
+    /*
+      **La famille qui dessine l'horloge et le minuteur** (§ 331, T4-T5) : le
+      choix du meneur, sinon celle du jeu de la campagne ouverte (table
+      `familleDuJeu`, demandée par David le 07/12 : « Table jeu → famille
+      aussi »), sinon le neutre et ses trois thèmes historiques.
+    */
+    const corpus = useCorpusDeLaCampagne();
+    const familleDeCeJeu = familleDuJeu(corpus);
+    const familleDeLHorloge = resoudreLInstrument({ choix: instruments.horloge, familleDuJeu: familleDeCeJeu, theme }).famille;
+    const familleDuMinuteur = resoudreLInstrument({ choix: instruments.minuteur, familleDuJeu: familleDeCeJeu, theme }).famille;
+    const nomDeFamille = (f: FamilleDInstrument) => t(`clock.instrument.familles.${f}`)
+        + (f !== 'neutre' && !DESSINS[f] ? ` ${t('clock.instrument.a_venir')}` : '');
 
 
     // Fetch calendars on mount
@@ -126,7 +147,6 @@ const ClockDashboard: React.FC = () => {
     const modes: { id: typeof mode; label: string; icon: React.ElementType }[] = [
         { id: 'realtime', label: t('clock.modes.realtime'), icon: Clock },
         { id: 'static', label: t('clock.modes.static'), icon: Settings },
-        { id: 'timer', label: t('clock.modes.timer'), icon: Timer },
         { id: 'fantasy', label: t('clock.modes.fantasy'), icon: Calendar },
     ];
 
@@ -148,7 +168,12 @@ const ClockDashboard: React.FC = () => {
                     <div className="space-y-4">
                         <div>
                             <label className="text-xs text-app-text/50 mb-2 block uppercase font-medium">{t('clock.time_mode')}</label>
-                            <div className="grid grid-cols-2 gap-2">
+                            {/*
+                              Trois modes, et non plus quatre : le minuteur n'en
+                              est plus un (David, 07/12/2026 : « Je veux pouvoir
+                              afficher une horloge, un minuteur et des jauges »).
+                            */}
+                            <div className="grid grid-cols-3 gap-2">
                                 {modes.map((m) => (
                                     <button
                                         key={m.id}
@@ -165,8 +190,33 @@ const ClockDashboard: React.FC = () => {
                             </div>
                         </div>
 
+                        {/*
+                          **L'instrument** — une liste simple, que T8 enrichira
+                          (aperçu, choix séparé de l'horloge et du minuteur).
+                          Elle règle les deux à la fois.
+                        */}
                         <div>
-                            <label className="text-xs text-app-text/50 mb-2 block uppercase font-medium">{t('clock.visual_theme')}</label>
+                            <label htmlFor="clock-instrument" className="text-xs text-app-text/50 mb-2 block uppercase font-medium">{t('clock.instrument.titre')}</label>
+                            <select
+                                id="clock-instrument"
+                                value={instruments.horloge ?? ''}
+                                onChange={(e) => {
+                                    const famille = (e.target.value || null) as FamilleDInstrument | null;
+                                    choisirLaFamille('horloge', famille);
+                                    choisirLaFamille('minuteur', famille);
+                                }}
+                                className="w-full bg-app-surface/80 border border-app-border rounded-lg p-2 text-xs text-app-text focus:outline-none focus:border-accent"
+                            >
+                                <option value="">{t('clock.instrument.auto', { famille: nomDeFamille(familleDeCeJeu ?? 'neutre') })}</option>
+                                {FAMILLES_D_INSTRUMENTS.map(f => <option key={f} value={f}>{nomDeFamille(f)}</option>)}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="text-xs text-app-text/50 mb-2 block uppercase font-medium">
+                                {t('clock.visual_theme')}
+                                {DESSINS[familleDeLHorloge] && <span className="ml-1 normal-case font-normal text-app-subtle">{t('clock.instrument.theme_du_neutre')}</span>}
+                            </label>
                             <div className="grid grid-cols-3 gap-2">
                                 {themes.map((t) => (
                                     <button
@@ -374,6 +424,19 @@ const ClockDashboard: React.FC = () => {
                         >
                             {sonnerieDuMinuteur ? <Bell size={14} /> : <BellOff size={14} />}
                         </button>
+                        {/* Le minuteur a sa visibilité, distincte de celle de l'horloge (07/12/2026, C16). */}
+                        <button
+                            type="button"
+                            onClick={() => montrerLeMinuteurAuxJoueurs(!minuteurVuParLesJoueurs)}
+                            aria-label={t('clock.projection.minuteur')}
+                            aria-pressed={minuteurVuParLesJoueurs}
+                            title={minuteurVuParLesJoueurs ? t('clock.projection.minuteur_vu') : t('clock.projection.minuteur_cache')}
+                            className={`shrink-0 transition-colors ${minuteurVuParLesJoueurs
+                                ? 'text-accent hover:text-accent/80'
+                                : 'text-app-subtle hover:text-app-muted'}`}
+                        >
+                            <Monitor size={14} />
+                        </button>
                     </h3>
 
                     <div className="space-y-2 mb-4">
@@ -497,20 +560,49 @@ const ClockDashboard: React.FC = () => {
                 {/* Main Clock Area */}
                 <div className="shrink-0 h-[44%] min-h-[18rem] bg-app-surface/40 border border-app-border/50 rounded-2xl relative flex items-center justify-center overflow-hidden group">
                     <div className="absolute top-4 right-4 flex gap-2">
+                        {/*
+                          **L'horloge seule**, depuis le 07/12/2026. Ce bouton
+                          cachait aussi le minuteur et toutes les jauges ; chacun
+                          a désormais la sienne (critère C16 du § 331). Son
+                          infobulle était de plus inversée : « Masqué partout »
+                          quand l'horloge était projetée.
+                        */}
                         <button
-                            onClick={() => setIsClockProjected(!isClockProjected)}
-                            className={`p-2 rounded-full transition-all border ${isClockProjected
+                            type="button"
+                            onClick={() => montrerLHorlogeAuxJoueurs(!horlogeVueParLesJoueurs)}
+                            aria-label={t('clock.projection.horloge')}
+                            aria-pressed={horlogeVueParLesJoueurs}
+                            className={`p-2 rounded-full transition-all border ${horlogeVueParLesJoueurs
                                 ? 'bg-accent/20 border-accent text-accent shadow-glow-accent'
                                 : 'bg-app-surface/50 border-app-border text-app-text/50 hover:text-app-text'
                                 }`}
-                            title={isClockProjected ? t('clock.projection.hide') : t('clock.projection.show')}
+                            title={horlogeVueParLesJoueurs ? t('clock.projection.horloge_vue') : t('clock.projection.horloge_cachee')}
                         >
                             <Monitor size={16} />
                         </button>
                     </div>
 
-                    <div className="w-full h-full flex items-center justify-center p-12">
-                        <ClockVisualizer theme={theme} timestamp={timestamp} mode={mode} />
+                    {/*
+                      **L'heure et le minuteur côte à côte** (David, 07/12/2026).
+                      Le minuteur ne paraît qu'une fois réglé. Son cadran est
+                      dessiné pour 24 rem : réduit ici, en attendant les
+                      instruments par famille (T5 à T7), pour tenir dans la
+                      hauteur du panneau au lieu d'en déborder.
+
+                      ⚠️ **`zoom`, pas `scale`** : `scale` rapetisse le dessin
+                      mais lui laisse toute sa place — en « old style », le
+                      minuteur chevauchait la carte de l'horloge (capture du
+                      07/12). `zoom` réduit aussi la place qu'il occupe.
+                    */}
+                    <div className={`w-full h-full flex items-center justify-center gap-6 ${timerDuration > 0 ? 'p-6' : 'p-12'}`}>
+                        <div className={`flex-1 min-w-0 flex items-center justify-center ${timerDuration > 0 ? '[zoom:0.85]' : ''}`}>
+                            <ClockVisualizer theme={theme} timestamp={timestamp} mode={mode} famille={familleDeLHorloge} />
+                        </div>
+                        {timerDuration > 0 && (
+                            <div aria-label={t('clock.timer_section')} className="shrink-0 flex items-center justify-center [zoom:0.6]">
+                                <ClockVisualizer affichage="minuteur" theme={theme} timestamp={timestamp} mode={mode} famille={familleDuMinuteur} />
+                            </div>
+                        )}
                     </div>
 
                 </div>

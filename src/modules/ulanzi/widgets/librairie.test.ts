@@ -219,26 +219,26 @@ describe('ce que la table a le droit de voir', () => {
         { id: 'c2', name: 'Fuite', totalSegments: 6, filledSegments: 3 },
     ];
 
-    it('ne montre RIEN quand les horloges ne sont pas projetées', () => {
-        expect(horlogesPourLaTable({ isClockProjected: false, tensions: TENSIONS })).toEqual([]);
-    });
-
-    /** Un état incomplet — magasin en cours de réhydratation — vaut « non projeté ». */
-    it('ne montre rien quand la projection n’est pas déclarée', () => {
-        expect(horlogesPourLaTable({ tensions: TENSIONS })).toEqual([]);
+    /**
+     * **Plus d'interrupteur général** (David, 07/12/2026, § 331 C16) : les
+     * jauges ne suivent que leurs drapeaux, et rien quand il n'y en a pas.
+     */
+    it('les jauges ne dépendent que de leurs drapeaux', () => {
+        expect(horlogesPourLaTable({ tensions: [{ ...TENSIONS[0], vueParLesJoueurs: false }] })).toEqual([]);
         expect(horlogesPourLaTable({})).toEqual([]);
     });
 
-    /** Le minuteur suit exactement la même règle et le même interrupteur. */
-    it('cache aussi le minuteur quand rien n’est projeté', () => {
-        expect(minuteurPourLaTable({ isClockProjected: false, timerDuration: 900, timerRemaining: 300 }))
+    /** Le minuteur a son interrupteur ; absent — magasin en cours de réhydratation — vaut « caché ». */
+    it('cache le minuteur que le meneur ne montre pas', () => {
+        expect(minuteurPourLaTable({ minuteurVuParLesJoueurs: false, timerDuration: 900, timerRemaining: 300 }))
             .toBeNull();
+        expect(minuteurPourLaTable({ timerDuration: 900, timerRemaining: 300 })).toBeNull();
     });
 
     it('montre le minuteur posé, et rien quand il n’y en a pas', () => {
-        expect(minuteurPourLaTable({ isClockProjected: true, timerDuration: 900, timerRemaining: 300 }))
+        expect(minuteurPourLaTable({ minuteurVuParLesJoueurs: true, timerDuration: 900, timerRemaining: 300 }))
             .toEqual({ restant: 300, duree: 900 });
-        expect(minuteurPourLaTable({ isClockProjected: true })).toBeNull();
+        expect(minuteurPourLaTable({ minuteurVuParLesJoueurs: true })).toBeNull();
     });
 
     /**
@@ -249,7 +249,6 @@ describe('ce que la table a le droit de voir', () => {
      */
     it('n’envoie que les jauges marquées pour l’afficheur', () => {
         const vues = horlogesPourLaTable({
-            isClockProjected: true,
             tensions: [
                 { ...TENSIONS[0], surLAfficheur: false },
                 { ...TENSIONS[1], surLAfficheur: true },
@@ -261,11 +260,11 @@ describe('ce que la table a le droit de voir', () => {
 
     /** *Absent = elle part*, comme avant ce champ. Aucune migration. */
     it('envoie une jauge qui n’a pas le drapeau', () => {
-        expect(horlogesPourLaTable({ isClockProjected: true, tensions: TENSIONS })).toHaveLength(2);
+        expect(horlogesPourLaTable({ tensions: TENSIONS })).toHaveLength(2);
     });
 
     it('traduit les horloges projetées sans rien inventer', () => {
-        expect(horlogesPourLaTable({ isClockProjected: true, tensions: TENSIONS })).toEqual([
+        expect(horlogesPourLaTable({ tensions: TENSIONS })).toEqual([
             { id: 'c1', nom: 'Alerte', remplis: 1, total: 4, couleur: '#00C853', seVide: false },
             { id: 'c2', nom: 'Fuite', remplis: 3, total: 6, couleur: undefined, seVide: false },
         ]);
@@ -280,7 +279,7 @@ describe('ce que la table a le droit de voir', () => {
     it('emporte le sens d’une jauge qui se vide', () => {
         const vivres = { ...TENSIONS[0], id: 'c3', name: 'Vivres', sens: 'epuisement' as const };
 
-        expect(horlogesPourLaTable({ isClockProjected: true, tensions: [vivres] })[0])
+        expect(horlogesPourLaTable({ tensions: [vivres] })[0])
             .toMatchObject({ id: 'c3', seVide: true });
     });
 });

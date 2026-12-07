@@ -162,7 +162,15 @@ export const useHubSync = () => {
     const toutesLesJauges = useMagasin('useClockStore', s => s.tensions, EMPTY_ARR);
     const tensions = useMemo<TensionClock[]>(
         () => jaugesVuesParLesJoueurs<TensionClock>(toutesLesJauges), [toutesLesJauges]);
-    const isClockProjected = useMagasin('useClockStore', s => s.isClockProjected, false);
+    /*
+      **Chacun sa visibilité** (David, 07/12/2026, § 331 — C16) : l'horloge, le
+      minuteur, et chaque jauge par le filtre ci-dessus. L'ancien
+      `isClockProjected` cachait les trois d'un coup.
+    */
+    const horlogeVueParLesJoueurs = useMagasin('useClockStore', s => s.horlogeVueParLesJoueurs, false);
+    const minuteurVuParLesJoueurs = useMagasin('useClockStore', s => s.minuteurVuParLesJoueurs, false);
+    /* Un minuteur jamais réglé n'a rien à montrer : `00:00` au repos n'est pas une information. */
+    const minuteurPose = useMagasin('useClockStore', s => (s.timerDuration ?? 0) > 0, false);
 
     const favorites = useMagasin('useFavoriteStore', s => s.favorites, EMPTY_ARR);
     
@@ -830,7 +838,9 @@ export const useHubSync = () => {
         mode,
         theme,
         tensions,
-        isClockProjected,
+        horlogeVueParLesJoueurs,
+        minuteurVuParLesJoueurs,
+        minuteurPose,
         combatants,
         currentTurnIdx,
         round,

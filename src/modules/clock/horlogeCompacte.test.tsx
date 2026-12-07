@@ -25,7 +25,7 @@ describe('la lecture compacte de la tablette', () => {
 
     it.each(['modern', 'cyberpunk', 'oldstyle'] as const)('lit le décompte et son nom en %s', theme => {
         useClockStore.setState({ timerDuration: 120, timerRemaining: 65, timerLabel: 'Porte du relais' });
-        const vue = render(<ClockVisualizer compact theme={theme} mode="timer" timestamp={0} />);
+        const vue = render(<ClockVisualizer compact affichage="minuteur" theme={theme} mode="realtime" timestamp={0} />);
         expect(vue.getByRole('timer').textContent).toBe('01:05');
         expect(vue.getByText('Porte du relais')).toBeTruthy();
     });

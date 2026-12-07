@@ -47,7 +47,7 @@ test('l’écran de table montre les widgets cochés pour lui, et rien de caché
         // Une jauge vue par les joueurs, une cachée ; un combat projeté avec un rôdeur caché.
         await f.evaluate(() => {
             const w = window as unknown as Fenetre;
-            w.useClockStore.setState({ isClockProjected: true, tensions: [
+            w.useClockStore.setState({ horlogeVueParLesJoueurs: true, minuteurVuParLesJoueurs: true, tensions: [
                 { id: 'air', name: 'Air restant', totalSegments: 10, filledSegments: 6 },
                 { id: 'secret', name: 'Plan de la Compagnie', totalSegments: 4, filledSegments: 1, vueParLesJoueurs: false },
             ] } as never);

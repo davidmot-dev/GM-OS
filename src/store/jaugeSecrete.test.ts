@@ -68,7 +68,6 @@ describe('une jauge neuve', () => {
 describe("l'afficheur de table obéit aussi", () => {
     it('les 32 pixels sont posés sur la table — une jauge secrète n’y va pas', () => {
         const rendu = horlogesPourLaTable({
-            isClockProjected: true,
             tensions: [
                 { id: 'a', name: 'Alerte', totalSegments: 4, filledSegments: 1 },
                 { id: 'b', name: 'Secret', totalSegments: 6, filledSegments: 3, vueParLesJoueurs: false },
@@ -86,7 +85,6 @@ describe("l'afficheur de table obéit aussi", () => {
           retirée.
         */
         const rendu = horlogesPourLaTable({
-            isClockProjected: true,
             tensions: [
                 { id: 'a', name: 'Alerte', totalSegments: 4, filledSegments: 1, surLAfficheur: false, vueParLesJoueurs: true },
             ],

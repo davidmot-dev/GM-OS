@@ -24,6 +24,8 @@ import {
     type SensDeLaJauge,
     type UsureDUneJauge,
 } from '../modules/clock/logic/sensDeLaJauge';
+import { famillesLisibles, migrerLHorloge, VERSION_DE_L_HORLOGE, type FamillesChoisies } from '../modules/clock/logic/migrationDeLHorloge';
+import type { FamilleDInstrument } from '../modules/clock/instruments/familles';
 
 /**
  * **Un horodatage est-il utilisable ?**
@@ -45,8 +47,16 @@ export function horodatageValide(valeur: unknown): valeur is number {
         && Math.abs(valeur) <= HORODATAGE_MAX;
 }
 
-/** Mode de fonctionnement de l'horloge */
-export type ClockMode = 'realtime' | 'static' | 'timer' | 'fantasy';
+/**
+ * **Ce que montre l'horloge** : l'heure réelle, une heure figée, ou le
+ * calendrier du jeu.
+ *
+ * ⚠️ **Le minuteur n'est plus un mode** (David, 07/12/2026 : « Je veux pouvoir
+ * afficher une horloge, un minuteur et des jauges ») : `'timer'` remplaçait
+ * l'heure par le minuteur ; les deux s'affichent désormais ensemble, chacun avec
+ * sa visibilité. Un `'timer'` enregistré est repris par `migrerLHorloge`.
+ */
+export type ClockMode = 'realtime' | 'static' | 'fantasy';
 /** Thèmes visuels disponibles pour l'affichage */
 export type ClockTheme = 'cyberpunk' | 'oldstyle' | 'modern';
 
@@ -147,8 +157,9 @@ export interface TensionClock {
      * défaut le moins surprenant : on retire une jauge de l'afficheur, on ne
      * l'y ajoute pas.
      *
-     * ⚠️ Ne remplace pas `isClockProjected`, qui reste l'interrupteur général :
-     * *le drapeau choisit lesquelles, l'interrupteur décide si.*
+     * ⚠️ L'interrupteur général `isClockProjected` n'existe plus depuis le
+     * 07/12/2026 (chacun sa visibilité, `migrerLHorloge`) : une jauge part sur
+     * l'afficheur si elle est vue par les joueurs **et** marquée ici.
      */
     surLAfficheur?: boolean;
     /**
@@ -166,8 +177,9 @@ export interface TensionClock {
      * écrit `false` — parce qu'une jauge qu'on vient de créer n'a pas encore de
      * nom qu'on assume, et qu'*ouvrir est un geste, refermer est un regret*.
      *
-     * ⚠️ Ne remplace pas `isClockProjected`, qui reste l'interrupteur général :
-     * *le drapeau choisit lesquelles, l'interrupteur décide si.* Ni
+     * ⚠️ **Depuis le 07/12/2026, c'est le seul interrupteur de la jauge** :
+     * cacher l'horloge (`horlogeVueParLesJoueurs`) ne la cache plus (David :
+     * « Oui », critère C16 du § 331). Ne remplace pas
      * `surLAfficheur`, qui ne parle qu'à l'Ulanzi — une jauge secrète est
      * retirée des deux, l'afficheur est posé sur la table.
      */
@@ -299,8 +311,25 @@ interface ClockState {
     tensions: TensionClock[];
 
     // Projection State
-    /** Indique si l'horloge/minuteur est projeté sur le Player Hub */
-    isClockProjected: boolean;
+    /**
+     * **Les joueurs voient-ils l'horloge ?** — tablettes, Player Hub, afficheur.
+     *
+     * Remplace, avec `minuteurVuParLesJoueurs`, l'ancien `isClockProjected`, qui
+     * cachait d'un coup l'horloge, le minuteur **et toutes les jauges** (David,
+     * 07/12/2026 : chacun sa visibilité — critère C16 du § 331). *Masquer l'un ne
+     * masque plus les autres* : une jauge suit son propre `vueParLesJoueurs`.
+     */
+    horlogeVueParLesJoueurs: boolean;
+    /** **Les joueurs voient-ils le minuteur ?** Même règle que l'horloge. */
+    minuteurVuParLesJoueurs: boolean;
+    /**
+     * **La famille de dessin choisie pour l'horloge et pour le minuteur** —
+     * `null` : automatique, la famille du jeu actif (§ 331, T4 ; table dans
+     * `instruments/familleDuJeu.ts`). Une donnée d'affichage seulement : changer
+     * de famille ne touche ni l'heure, ni la durée, ni la marche, ni les
+     * visibilités (C3).
+     */
+    instruments: FamillesChoisies;
     /**
      * **La cloche sonne-t-elle quand le minuteur atteint zéro ?**
      *
@@ -405,8 +434,12 @@ interface ClockState {
     setFantasyDate: (date: Partial<FantasyDate>) => void;
 
     // Projection Actions
-    /** Active/Désactive la projection sur le moniteur externe */
-    setIsClockProjected: (projected: boolean) => void;
+    /** Montre ou cache l'horloge aux joueurs. */
+    montrerLHorlogeAuxJoueurs: (vue: boolean) => void;
+    /** Montre ou cache le minuteur aux joueurs. */
+    montrerLeMinuteurAuxJoueurs: (vu: boolean) => void;
+    /** Choisit la famille d'un instrument ; `null` le rend à la famille du jeu. */
+    choisirLaFamille: (instrument: keyof FamillesChoisies, famille: FamilleDInstrument | null) => void;
     /** Allume ou éteint la cloche de fin de minuteur. */
     basculerLaSonnerie: () => void;
     /** Écrit (ou efface, texte vide ou `null`) ce qu'il faudra lancer au bout de la jauge (lot 2). */
@@ -478,7 +511,9 @@ export const useClockStore = create<ClockState>()(
             availableCalendars: [],
 
             tensions: [],
-            isClockProjected: true,
+            horlogeVueParLesJoueurs: true,
+            minuteurVuParLesJoueurs: true,
+            instruments: { horloge: null, minuteur: null },
             sonnerieDuMinuteur: true,
 
             setMode: (mode) => set({ mode }),
@@ -743,7 +778,11 @@ export const useClockStore = create<ClockState>()(
                 }
             },
 
-            setIsClockProjected: (isClockProjected) => set({ isClockProjected }),
+            montrerLHorlogeAuxJoueurs: (horlogeVueParLesJoueurs) => set({ horlogeVueParLesJoueurs }),
+            montrerLeMinuteurAuxJoueurs: (minuteurVuParLesJoueurs) => set({ minuteurVuParLesJoueurs }),
+            choisirLaFamille: (instrument, famille) => set((etat) => ({
+                instruments: famillesLisibles({ ...etat.instruments, [instrument]: famille }),
+            })),
 
             basculerLaSonnerie: () => set((etat) => ({ sonnerieDuMinuteur: !etat.sonnerieDuMinuteur })),
 
@@ -941,9 +980,20 @@ export const useClockStore = create<ClockState>()(
                 activeCalendarId: state.activeCalendarId,
                 calendars: state.calendars,
                 availableCalendars: state.availableCalendars,
-                isClockProjected: state.isClockProjected,
+                horlogeVueParLesJoueurs: state.horlogeVueParLesJoueurs,
+                minuteurVuParLesJoueurs: state.minuteurVuParLesJoueurs,
+                instruments: state.instruments,
                 sonnerieDuMinuteur: state.sonnerieDuMinuteur
             }),
+            /*
+              **Version 1, 07/12/2026 : l'horloge et le minuteur se séparent.**
+              Un `mode: 'timer'` et l'ancien interrupteur `isClockProjected` sont
+              repris sans rien révéler de ce qui était caché — la règle et ses
+              raisons vivent dans `migrerLHorloge`. **Version 2, même jour** : le
+              choix de la famille de chaque instrument, automatique par défaut.
+            */
+            version: VERSION_DE_L_HORLOGE,
+            migrate: (enregistre, version) => migrerLHorloge(enregistre, version) as unknown as ClockState,
             /*
               **Un horodatage déjà corrompu ne doit pas revenir au démarrage.**
 
@@ -963,6 +1013,8 @@ export const useClockStore = create<ClockState>()(
               à maintenant — elle est seulement plus surprenante.
             */
             onRehydrateStorage: () => (etat) => {
+                /* Un choix de famille abîmé dans le stockage, même à la bonne version, vaut « automatique ». */
+                if (etat) etat.instruments = famillesLisibles(etat.instruments);
                 if (etat && !horodatageValide(etat.timestamp)) {
                     console.warn(
                         `[Clock-OS] Horodatage persisté inutilisable (${String(etat.timestamp)}) — `

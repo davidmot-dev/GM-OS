@@ -79,13 +79,14 @@ describe('messages réels du Hub, par IPC et WebSocket', () => {
 
     it('applique les effacements explicites et les zéros dans les segments partiels', () => {
         const magasin = installer('useSessionOSStore', sessionInitiale());
-        const clock = installer('useClockStore', { timestamp: 123, mode: 'timer', theme: 'modern', tensions: [], isClockProjected: true, timerRemaining: 8 });
+        const clock = installer('useClockStore', { timestamp: 123, mode: 'static', theme: 'modern', tensions: [], horlogeVueParLesJoueurs: true, minuteurVuParLesJoueurs: true, timerRemaining: 8 });
         renderHook(() => useHubSync());
-        act(() => diffuser({ clock: { timerRemaining: 0, isClockProjected: false }, session: {
+        act(() => diffuser({ clock: { timerRemaining: 0, minuteurVuParLesJoueurs: false }, session: {
             customSheetTemplates: [], customGameDrivers: [], decks: [], demandesDeCarte: [], mainsDesPaquets: {}, cartesRestantes: {},
         } } satisfies DonneesDuHub));
         expect(clock.getState().timerRemaining).toBe(0);
-        expect(clock.getState().isClockProjected).toBe(false);
+        expect(clock.getState().minuteurVuParLesJoueurs).toBe(false);
+        expect(clock.getState().horlogeVueParLesJoueurs).toBe(true);
         expect(clock.getState().timestamp).toBe(123);
         expect(magasin.getState().customSheetTemplates).toEqual([]);
         expect(magasin.getState().customGameDrivers).toEqual([]);

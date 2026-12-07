@@ -51,7 +51,7 @@ async function rejoindre(page: Page, taille: typeof TAILLES[number]) {
         });
         w.useFavoriteStore.setState({ favorites: [] });
         w.useCombatStore.setState({ combatants: [], isCombatProjected: false });
-        w.useClockStore.setState({ isClockProjected: true, tensions: [
+        w.useClockStore.setState({ horlogeVueParLesJoueurs: true, minuteurVuParLesJoueurs: true, tensions: [
             { id: 'alerte', name: 'Alerte de la station', totalSegments: 8, filledSegments: 3, vueParLesJoueurs: true },
             { id: 'secret', name: 'Secret du meneur', totalSegments: 4, filledSegments: 1, vueParLesJoueurs: false },
         ] });

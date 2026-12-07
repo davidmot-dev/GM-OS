@@ -485,7 +485,7 @@ export interface HorlogeAAfficher {
  * L'état du monde que les widgets reflètent ou poussent.
  *
  * ⚠️ **`horloges` ne contient que ce que la table a le droit de voir.** Le
- * caviardage se fait **en amont**, chez l'appelant qui lit `isClockProjected` :
+ * caviardage se fait **en amont**, par les fonctions `…PourLaTable` ci-dessous :
  * l'afficheur est public par construction (§ 1), et filtrer au dessin
  * reviendrait à envoyer un secret en comptant sur l'affichage pour le taire —
  * la faute déjà refusée sur les cartes scellées de Deck-OS.
@@ -511,12 +511,13 @@ export interface MondeDesWidgets {
 /**
  * **L'heure que la table a le droit de voir.**
  *
- * Même interrupteur que les horloges et le minuteur : `isClockProjected`.
+ * Même interrupteur que sur les tablettes : `horlogeVueParLesJoueurs` (avant le
+ * 07/12/2026, `isClockProjected`, qui décidait aussi du minuteur et des jauges).
  * L'afficheur est public par construction, et une heure de jeu que le meneur ne
- * projette pas n'a pas à paraître au milieu de la table.
+ * montre pas n'a pas à paraître au milieu de la table.
  */
 export function tempsPourLaTable(etat: {
-    isClockProjected?: boolean;
+    horlogeVueParLesJoueurs?: boolean;
     mode?: TempsAAfficher['mode'];
     timestamp?: number;
     getFantasyDate?: () => {
@@ -529,7 +530,7 @@ export function tempsPourLaTable(etat: {
     activeCalendarId?: string | null;
     calendars?: Record<string, { months: { name: string; displayName?: string; isIntercalary?: boolean }[]; hoursPerDay?: number; nomsDesHeures?: string[] }>;
 }): TempsAAfficher | null {
-    if (!etat.isClockProjected) return null;
+    if (!etat.horlogeVueParLesJoueurs) return null;
 
     const mode = etat.mode ?? 'realtime';
     const temps: TempsAAfficher = { mode, timestamp: etat.timestamp ?? 0, dateFantastique: null };
@@ -568,17 +569,17 @@ export function tempsPourLaTable(etat: {
 /**
  * **Le minuteur que la table a le droit de voir.**
  *
- * Même règle et même interrupteur que les horloges : l'afficheur est public par
- * construction, et `isClockProjected` décide déjà de ce que les tablettes
- * voient. Un minuteur non posé ne se montre pas — un `00:00` permanent
- * occuperait un tour de rotation pour ne rien dire.
+ * L'afficheur est public par construction : il suit `minuteurVuParLesJoueurs`, le
+ * même interrupteur que les tablettes (le sien propre depuis le 07/12/2026, § 331
+ * C16). Un minuteur non posé ne se montre pas — un `00:00` permanent occuperait
+ * un tour de rotation pour ne rien dire.
  */
 export function minuteurPourLaTable(etat: {
-    isClockProjected?: boolean;
+    minuteurVuParLesJoueurs?: boolean;
     timerRemaining?: number;
     timerDuration?: number;
 }): MinuteurAAfficher | null {
-    if (!etat.isClockProjected || !ilYAUnMinuteur(etat)) return null;
+    if (!etat.minuteurVuParLesJoueurs || !ilYAUnMinuteur(etat)) return null;
     return { restant: etat.timerRemaining ?? 0, duree: etat.timerDuration ?? 0 };
 }
 
@@ -586,8 +587,10 @@ export function minuteurPourLaTable(etat: {
  * **Les horloges que la table a le droit de voir.**
  *
  * L'afficheur est **public par construction** (§ 1) : il ne doit jamais montrer
- * une horloge que le meneur garde pour lui. On suit donc `isClockProjected`, le
- * même interrupteur qui décide de ce que les tablettes voient.
+ * une horloge que le meneur garde pour lui. On suit donc `vueParLesJoueurs`, le
+ * drapeau de chaque jauge, comme les tablettes. ⚠️ Depuis le 07/12/2026 il n'y a
+ * plus d'interrupteur général (`isClockProjected`) : cacher l'horloge ne cache
+ * plus les jauges (David, « Oui », § 331 C16).
  *
  * *Le caviardage se fait à la source, pas à l'affichage* — la règle déjà payée
  * sur les cartes scellées de Deck-OS. Elle vit ici, pure et testée, parce que
@@ -595,20 +598,15 @@ export function minuteurPourLaTable(etat: {
  * montré qu'on pouvait la supprimer sans faire tomber un seul test.
  */
 export function horlogesPourLaTable(etat: {
-    isClockProjected?: boolean;
     tensions?: {
         id: string; name: string; totalSegments: number; filledSegments: number;
         color?: string; surLAfficheur?: boolean; vueParLesJoueurs?: boolean;
         sens?: 'remplissage' | 'epuisement';
     }[];
 }): HorlogeAAfficher[] {
-    if (!etat.isClockProjected) return [];
-
     return (etat.tensions ?? [])
         /*
-          **Le drapeau choisit lesquelles, l'interrupteur décide si.** Deux
-          questions différentes : `isClockProjected` dit si la table voit les
-          jauges, `surLAfficheur` dit lesquelles vont sur les 32 pixels. Absent,
+          **`surLAfficheur` dit lesquelles vont sur les 32 pixels.** Absent,
           elle y va — comme avant ce champ.
         */
         .filter(t => t.surLAfficheur ?? true)

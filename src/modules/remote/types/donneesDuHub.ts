@@ -33,7 +33,7 @@ export type DesDuHub = Partial<Pick<EtatsDuHub['useDiceStore'],
 
 export type HorlogesDuHub = Partial<Pick<EtatsDuHub['useClockStore'],
     'timestamp' | 'mode' | 'theme' | 'tensions' | 'timerRemaining' | 'timerIsRunning'
-    | 'timerLabel' | 'timerDuration' | 'isClockProjected'
+    | 'timerLabel' | 'timerDuration' | 'horlogeVueParLesJoueurs' | 'minuteurVuParLesJoueurs'
 >>;
 export type CarteDuHub = Partial<Pick<EtatsDuHub['useMapStore'],
     'projectionTarget' | 'projectedMapUrl' | 'projectedIsVideo' | 'projectedTokens'

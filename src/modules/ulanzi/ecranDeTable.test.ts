@@ -34,14 +34,15 @@ describe('ordre du tour', () => {
 });
 
 describe('jauges de tension', () => {
-    const horloge = { isClockProjected: true, tensions: [
+    const horloge = { tensions: [
         { id: 'air', name: 'Air restant', totalSegments: 10, filledSegments: 6, surLAfficheur: false },
         { id: 'secret', name: 'Plan de la Compagnie', totalSegments: 4, filledSegments: 1, vueParLesJoueurs: false },
     ] };
     it('toutes celles que les joueurs peuvent voir, même hors de l’Ulanzi ; jamais une jauge cachée', () => {
         const horloges = horlogesPourLEcran(horloge);
         expect(horloges.map(h => h.nom)).toEqual(['Air restant']);
-        expect(horlogesPourLEcran({ ...horloge, isClockProjected: false })).toEqual([]);
+        /* Plus d'interrupteur général depuis le 07/12/2026 : seules les jauges secrètes restent dehors. */
+        expect(horlogesPourLEcran({ tensions: [horloge.tensions[1]] })).toEqual([]);
     });
 });
 
@@ -85,16 +86,20 @@ describe('pourquoi un widget coché ne montre rien', () => {
         { id: 'air', name: 'Air restant', totalSegments: 10, filledSegments: 6 },
         { id: 'neuve', name: 'Jauge neuve', totalSegments: 4, filledSegments: 0, vueParLesJoueurs: false },
     ];
-    it('horloge non projetée, puis jauges secrètes comptées', () => {
-        expect(etatDuWidgetDeLEcran('horloges', { isClockProjected: false, tensions: jauges, combat, reserves: 0 })).toEqual({ texte: 'horloge non projetée', vide: true });
-        expect(etatDuWidgetDeLEcran('horloges', { isClockProjected: true, tensions: [jauges[1]], combat, reserves: 0 }))
+    it('horloge cachée sans effet sur les jauges, puis jauges secrètes comptées', () => {
+        expect(etatDuWidgetDeLEcran('horloges', { horlogeVueParLesJoueurs: false, tensions: jauges, combat, reserves: 0 }))
+            .toEqual({ texte: '1 affichée · 1 secrète', vide: false });
+        expect(etatDuWidgetDeLEcran('heure', { horlogeVueParLesJoueurs: false, combat, reserves: 0 }))
+            .toEqual({ texte: 'horloge cachée aux joueurs', vide: true });
+        expect(etatDuWidgetDeLEcran('horloges', { tensions: [jauges[1]], combat, reserves: 0 }))
             .toEqual({ texte: 'aucune jauge visible (1 secrète)', vide: true });
-        expect(etatDuWidgetDeLEcran('horloges', { isClockProjected: true, tensions: jauges, combat, reserves: 0 }))
+        expect(etatDuWidgetDeLEcran('horloges', { horlogeVueParLesJoueurs: true, tensions: jauges, combat, reserves: 0 }))
             .toEqual({ texte: '1 affichée · 1 secrète', vide: false });
     });
     it('combat non projeté, aucun minuteur, aucune réserve', () => {
         expect(etatDuWidgetDeLEcran('ordre', { combat, reserves: 0 }).texte).toBe('combat non projeté');
-        expect(etatDuWidgetDeLEcran('minuteur', { isClockProjected: true, timerDuration: 0, combat, reserves: 0 }).texte).toBe('aucun minuteur');
+        expect(etatDuWidgetDeLEcran('minuteur', { minuteurVuParLesJoueurs: true, timerDuration: 0, combat, reserves: 0 }).texte).toBe('aucun minuteur');
+        expect(etatDuWidgetDeLEcran('minuteur', { minuteurVuParLesJoueurs: false, timerDuration: 90, combat, reserves: 0 }).texte).toBe('minuteur caché aux joueurs');
         expect(etatDuWidgetDeLEcran('reserves', { combat, reserves: 2 })).toEqual({ texte: '2 affichées', vide: false });
     });
 });

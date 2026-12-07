@@ -4,17 +4,32 @@ import NarrativeClock from '../../modules/clock/components/NarrativeClock';
 import type { useHubSync } from '../../modules/session/hooks/useHubSync';
 import { Panneau } from '../socle';
 
-type Props = Pick<ReturnType<typeof useHubSync>, 'isClockProjected' | 'timestamp' | 'mode' | 'theme' | 'tensions'> & { colonneEnPaysage?: boolean };
+type Props = Pick<ReturnType<typeof useHubSync>,
+    'horlogeVueParLesJoueurs' | 'minuteurVuParLesJoueurs' | 'minuteurPose' | 'timestamp' | 'mode' | 'theme' | 'tensions'
+> & { colonneEnPaysage?: boolean };
 
-/** Les mêmes informations publiques sur les trois écrans de travail J1. */
-export const HubHorlogesPubliques: React.FC<Props> = ({ isClockProjected, timestamp, mode, theme, tensions, colonneEnPaysage = false }) => {
-    const horlogeVisible = String(mode) !== 'hidden';
-    if (!isClockProjected || (!horlogeVisible && !tensions.length)) return null;
+/**
+ * Les mêmes informations publiques sur les trois écrans de travail J1.
+ *
+ * **L'horloge, le minuteur et les jauges, ensemble, chacun selon sa visibilité**
+ * (David, 07/12/2026 : « Je veux pouvoir afficher une horloge, un minuteur et des
+ * jauges » ; § 331, C16). Cacher l'horloge ne cache plus les jauges : elles
+ * arrivent déjà filtrées par `jaugesVuesParLesJoueurs`.
+ */
+export const HubHorlogesPubliques: React.FC<Props> = ({
+    horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, colonneEnPaysage = false,
+}) => {
+    const minuteurVisible = minuteurVuParLesJoueurs && minuteurPose;
+    if (!horlogeVueParLesJoueurs && !minuteurVisible && !tensions.length) return null;
     return (
         <div aria-label="Horloges publiques" className={`order-1 grid grid-cols-2 gap-3 ${colonneEnPaysage ? 'lg:grid-cols-1' : 'lg:grid-cols-3'}`}>
-            {horlogeVisible && <Panneau className="min-w-0 p-3">
+            {horlogeVueParLesJoueurs && <Panneau className="min-w-0 p-3">
                 <h2 className="mb-3 text-[14px] font-bold text-app-muted">Horloge</h2>
                 <ClockVisualizer compact theme={theme} timestamp={timestamp} mode={mode} />
+            </Panneau>}
+            {minuteurVisible && <Panneau className="min-w-0 p-3">
+                <h2 className="mb-3 text-[14px] font-bold text-app-muted">Minuteur</h2>
+                <ClockVisualizer compact affichage="minuteur" theme={theme} timestamp={timestamp} mode={mode} />
             </Panneau>}
             {tensions.map(clock => <Panneau key={clock.id} className="min-w-0 p-3">
                 <h2 className="mb-2 text-[14px] font-bold leading-snug text-app-text break-words">{clock.name}</h2>

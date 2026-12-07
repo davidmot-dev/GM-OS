@@ -43,11 +43,11 @@ export function lireChamps<T>(valeur: unknown, regles: Regles<T>): Partial<T> | 
 }
 
 const horloges: Regles<HorlogesDuHub> = {
-    timestamp: nombre, mode: choix('realtime', 'static', 'timer', 'fantasy'),
+    timestamp: nombre, mode: choix('realtime', 'static', 'fantasy'),
     theme: choix('cyberpunk', 'oldstyle', 'modern'),
     tensions: tableau(v => nomme(v) && estObjet(v) && nombre(v.totalSegments) && nombre(v.filledSegments)),
     timerRemaining: nombre, timerIsRunning: booleen, timerLabel: texte,
-    timerDuration: nombre, isClockProjected: booleen,
+    timerDuration: nombre, horlogeVueParLesJoueurs: booleen, minuteurVuParLesJoueurs: booleen,
 };
 const combat: Regles<CombatDuHub> = {
     combatants: tableau(v => nomme(v) && estObjet(v) && nombre(v.init) && booleen(v.isPlayer)

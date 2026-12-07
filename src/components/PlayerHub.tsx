@@ -35,7 +35,7 @@ const PlayerHub: React.FC = React.memo(() => {
     const {
         liveImagePath, liveMediaEstUneVideo, liveVideoBoucle, niveauSonVideo,
         liveEntity, showDice, signalerLesDesPoses, resolvedFavorites,
-        isClockProjected, timestamp, mode, theme, tensions,
+        horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions,
         combatants, currentTurnIdx, round, isCombatProjected,
         activeCampaignWallpaper, voiceLevel
     } = hubSync;
@@ -229,7 +229,9 @@ const PlayerHub: React.FC = React.memo(() => {
                 
                 {/* Clock & Tension Widgets */}
                 <HubClockWidgets 
-                    isClockProjected={isClockProjected}
+                    horlogeVueParLesJoueurs={horlogeVueParLesJoueurs}
+                    minuteurVuParLesJoueurs={minuteurVuParLesJoueurs}
+                    minuteurPose={minuteurPose}
                     timestamp={timestamp}
                     mode={mode}
                     theme={theme}

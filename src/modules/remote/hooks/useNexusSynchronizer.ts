@@ -85,7 +85,7 @@ export const useNexusSynchronizer = (isMainPC: boolean) => {
                 payload.clock = segmentDesHorloges(s);
             } else if (segmentName === 'combat') {
                 const s = useCombatStore.getState();
-                // `isCombatProjected` fait partie du segment, comme `isClockProjected`
+                // `isCombatProjected` fait partie du segment, comme les visibilités
                 // pour l'horloge : sans lui, un destinataire qui ne recevrait que ce
                 // segment garderait indéfiniment son ancien état de projection.
                 payload.combat = {

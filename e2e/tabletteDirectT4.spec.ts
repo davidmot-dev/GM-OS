@@ -66,7 +66,7 @@ for (const taille of [
     await gmos.fenetre.evaluate(semence => {
         const w = window as unknown as Magasins;
         w.useSessionOSStore.setState({ ...semence.modules.sessionOS, sessions: semence.modules.sessionOS.sessions.map((s: { id: string }) => ({ ...s, status: s.id === 'demo-seance-2' ? 'active' : 'done' })) });
-        w.useClockStore.setState({ isClockProjected: true, timestamp: Date.parse('2026-10-03T19:00:17Z'), mode: 'static', tensions: [
+        w.useClockStore.setState({ horlogeVueParLesJoueurs: true, minuteurVuParLesJoueurs: true, timestamp: Date.parse('2026-10-03T19:00:17Z'), mode: 'static', tensions: [
             { id: 'alerte', name: 'Alerte de la station', totalSegments: 8, filledSegments: 3, vueParLesJoueurs: true },
             { id: 'secret', name: 'Secret du meneur', totalSegments: 4, filledSegments: 1, vueParLesJoueurs: false },
         ] });
@@ -132,11 +132,18 @@ for (const taille of [
 
     await gmos.fenetre.evaluate(() => {
         const w = window as unknown as Magasins;
-        w.useClockStore.setState({ mode: 'timer', timerDuration: 120, timerRemaining: 65, timerIsRunning: false, timerLabel: 'Décompte de Varn' });
+        w.useClockStore.setState({ timerDuration: 120, timerRemaining: 65, timerIsRunning: false, timerLabel: 'Décompte de Varn' });
     });
+    /* L'heure et le minuteur ensemble (David, 07/12/2026 ; § 331, C16). */
     await expect(direct.getByRole('timer')).toHaveText('01:05');
     await expect(direct.getByText('Décompte de Varn', { exact: true })).toBeVisible();
-    await gmos.fenetre.evaluate(() => (window as unknown as Magasins).useClockStore.setState({ isClockProjected: false }));
+    await expect(direct.getByText('Horloge', { exact: true })).toBeVisible();
+    /* Cacher l'horloge et le minuteur ne cache pas la jauge vue par les joueurs. */
+    await gmos.fenetre.evaluate(() => (window as unknown as Magasins).useClockStore.setState({ horlogeVueParLesJoueurs: false, minuteurVuParLesJoueurs: false }));
+    await expect(direct.getByRole('timer')).toHaveCount(0);
+    await expect(direct.getByText('Horloge', { exact: true })).toHaveCount(0);
+    await expect(direct.getByText('Alerte de la station', { exact: true })).toBeVisible();
+    await gmos.fenetre.evaluate(() => (window as unknown as Magasins).useClockStore.setState({ tensions: [] }));
     await expect(direct.getByLabel('Horloges publiques')).toHaveCount(0);
     await verifierLaNavigation(page);
 

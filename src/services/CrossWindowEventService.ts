@@ -563,7 +563,8 @@ class CrossWindowEventService {
                 timerIsRunning: state.timerIsRunning,
                 timerLabel: state.timerLabel,
                 timerDuration: state.timerDuration,
-                isClockProjected: state.isClockProjected
+                horlogeVueParLesJoueurs: state.horlogeVueParLesJoueurs,
+                minuteurVuParLesJoueurs: state.minuteurVuParLesJoueurs
             });
         });
     }

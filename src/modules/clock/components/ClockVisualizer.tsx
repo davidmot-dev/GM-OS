@@ -3,6 +3,9 @@ import type { ClockMode, ClockTheme } from '../../../store/useClockStore';
 import { useClockStore } from '../../../store/useClockStore';
 import { useTranslation } from 'react-i18next';
 import { heureNommee, mentionDeLaFete } from '../logic/formeDuCalendrier';
+import type { FamilleDInstrument } from '../instruments/familles';
+import { DESSINS } from '../instruments/dessins';
+import { heuresParTour, lireLeMinuteur } from '../instruments/lectures';
 
 interface ClockVisualizerProps {
     theme: ClockTheme;
@@ -10,6 +13,19 @@ interface ClockVisualizerProps {
     mode: ClockMode;
     /** T4 : même heure et même calendrier, dans la colonne de la tablette. */
     compact?: boolean;
+    /**
+     * **L'heure ou le minuteur.** Ce n'est plus `mode` qui en décide (`'timer'`
+     * a disparu le 07/12/2026) : l'écran qui veut les deux pose deux cadrans,
+     * chacun selon sa visibilité. Absent : l'heure.
+     */
+    affichage?: 'heure' | 'minuteur';
+    /**
+     * **La famille qui dessine l'instrument**, déjà résolue (choix du meneur →
+     * jeu → neutre : `resoudreLInstrument`). Absente, neutre, ou pas encore
+     * dessinée (T6) : le rendu historique du `theme`. La présentation compacte
+     * des tablettes garde le sien jusqu'à T9.
+     */
+    famille?: FamilleDInstrument;
 }
 
 /**
@@ -145,7 +161,7 @@ function habillageDuMinuteur(theme: ClockTheme, epuise: boolean): HabillageDuMin
     }
 }
 
-const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mode, compact = false }) => {
+const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mode, compact = false, affichage = 'heure', famille }) => {
     const { timerRemaining, timerDuration, timerIsRunning, timerLabel, calendars, activeCalendarId, getFantasyDate } = useClockStore();
     const [realtimeDate, setRealtimeDate] = useState(new Date());
     const { t, i18n } = useTranslation('modules');
@@ -466,7 +482,7 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
 
     if (compact) {
         const { hh, mm, ss } = morceaux();
-        const minuteur = mode === 'timer';
+        const minuteur = affichage === 'minuteur';
         const epuise = minuteur && timerDuration > 0 && timerRemaining === 0;
         const urgent = minuteur && timerIsRunning && timerRemaining < 10;
         return (
@@ -484,7 +500,29 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
         );
     }
 
-    if (mode === 'timer') return renderTimer();
+    /*
+      **Les familles d'instruments** (§ 331, T5). Elles reçoivent des lectures,
+      calculées ici une seule fois pour tous les dessins : l'heure du calendrier
+      du jeu comprise, et la règle d'alarme du minuteur (`lireLeMinuteur`).
+    */
+    const dessin = famille ? DESSINS[famille] : undefined;
+    if (dessin) {
+        if (affichage === 'minuteur') {
+            return <dessin.Minuteur lecture={lireLeMinuteur({
+                restant: timerRemaining, duree: timerDuration, enMarche: timerIsRunning,
+                libelle: timerLabel || t('clock.timerLabel', 'Minuteur'),
+            })} />;
+        }
+        const morceau = morceaux();
+        const calendrier = mode === 'fantasy' && activeCalendarId ? calendars[activeCalendarId] : undefined;
+        return <dessin.Heure lecture={{
+            ...morceau,
+            heuresParTour: calendrier ? heuresParTour(calendrier.hoursPerDay) : 12,
+            date: formatDate(date),
+        }} />;
+    }
+
+    if (affichage === 'minuteur') return renderTimer();
 
     switch (theme) {
         case 'cyberpunk': return renderCyberpunk();

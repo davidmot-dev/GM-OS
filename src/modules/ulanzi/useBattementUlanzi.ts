@@ -110,7 +110,9 @@ export function useBattementUlanzi(seanceOuverte: boolean, systemId?: string | n
       distingue un miroir d'un instrument — personne ne pousse le miroir.
     */
     const tensions = useClockStore(s => s.tensions);
-    const isClockProjected = useClockStore(s => s.isClockProjected);
+    /* Chacun sa visibilité depuis le 07/12/2026 (§ 331, C16) : l'heure et le minuteur ont la leur. */
+    const horlogeVue = useClockStore(s => s.horlogeVueParLesJoueurs);
+    const minuteurVu = useClockStore(s => s.minuteurVuParLesJoueurs);
     /* Le mode et l'heure posée : changer de mode doit se voir tout de suite. */
     const modeDeLHorloge = useClockStore(s => s.mode);
     const horodatage = useClockStore(s => s.timestamp);
@@ -492,9 +494,9 @@ export function useBattementUlanzi(seanceOuverte: boolean, systemId?: string | n
         // `quarts` en dépendance : un Quart poussé depuis le cockpit doit se
         // voir tout de suite, pas au prochain battement.
         // `selection` et `systemId` : cocher un widget ou changer de campagne
-        // doit se voir tout de suite. `tensions` et `isClockProjected` : un
+        // doit se voir tout de suite. `tensions` et les visibilités : un
         // segment rempli aussi — c'est un miroir, personne ne le pousse.
-    }, [doitAfficher, hote, quarts, signal, seuilSansPause, selection, systemId, tensions, isClockProjected,
+    }, [doitAfficher, hote, quarts, signal, seuilSansPause, selection, systemId, tensions, horlogeVue, minuteurVu,
         modeDeLHorloge, horodatage, reservesDeTable, campagneOuverte,
         silencerLesNatives, setJoignable, setRoutine, memoriserLaRoutine]);
 }

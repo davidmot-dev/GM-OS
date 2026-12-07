@@ -70,7 +70,7 @@ async function rejoindre(page: Page, taille: typeof TAILLES[number]) {
         });
         w.useFavoriteStore.setState({ favorites: [] });
         w.useCombatStore.setState({ combatants: [], isCombatProjected: false });
-        w.useClockStore.setState({ isClockProjected: true, timestamp: Date.parse('2026-10-03T19:00:00Z'), mode: 'static', tensions: [
+        w.useClockStore.setState({ horlogeVueParLesJoueurs: true, minuteurVuParLesJoueurs: true, timestamp: Date.parse('2026-10-03T19:00:00Z'), mode: 'static', tensions: [
             { id: 'j2-alerte', name: 'Alerte de la station', totalSegments: 8, filledSegments: 3, vueParLesJoueurs: true },
             { id: 'j2-secret', name: 'Secret du meneur', totalSegments: 4, filledSegments: 1, vueParLesJoueurs: false },
         ] });

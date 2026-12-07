@@ -116,7 +116,6 @@
     "modes": {
       "realtime": "Temps Réel",
       "static": "Statique",
-      "timer": "Minuteur",
       "fantasy": "Fantastique"
     },
     "visual_theme": "Thème Visuel",
@@ -166,9 +165,29 @@
     "rappel_ecarter": "Écarter",
     "rappel_ecarter_hint": "Le rappel ne reviendra pas tant que la jauge ne quitte pas le bout.",
     "rappel_carte": "Rappel",
+    "instrument": {
+      "titre": "Instrument",
+      "auto": "Automatique — celui du jeu : {{famille}}",
+      "a_venir": "(dessin à venir)",
+      "theme_du_neutre": "— pour l'instrument neutre",
+      "familles": {
+        "terminal": "Terminal",
+        "console": "Console de bord",
+        "mecanique-moderne": "Mécanique moderne",
+        "gousset": "Montre de gousset",
+        "solaire": "Cadran solaire",
+        "sablier": "Sablier",
+        "astrolabe": "Astrolabe et roue des heures",
+        "neutre": "Neutre (thèmes de GM-OS)"
+      }
+    },
     "projection": {
-      "show": "Visible partout : Player Hub, tablettes et afficheur de table — cliquez pour tout masquer",
-      "hide": "Masqué partout : ni horloge ni jauges chez les joueurs ni sur l'afficheur — cliquez pour tout montrer"
+      "horloge_vue": "Horloge visible des joueurs : Player Hub, tablettes et afficheur — cliquez pour la cacher (le minuteur et les jauges gardent leur réglage)",
+      "horloge_cachee": "Horloge cachée aux joueurs — cliquez pour la montrer",
+      "minuteur_vu": "Minuteur visible des joueurs : Player Hub, tablettes et afficheur — cliquez pour le cacher",
+      "minuteur_cache": "Minuteur caché aux joueurs — cliquez pour le montrer",
+      "horloge": "Montrer l'horloge aux joueurs",
+      "minuteur": "Montrer le minuteur aux joueurs"
     },
     "empty": {
       "no_gauges": "Aucune jauge active",

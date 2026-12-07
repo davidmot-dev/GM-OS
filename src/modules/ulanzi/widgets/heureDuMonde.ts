@@ -39,7 +39,7 @@ import { nomPourLaMatrice } from './compteARebours';
 
 /** Ce que l'afficheur doit connaître du temps de Clock-OS. */
 export interface TempsAAfficher {
-    mode: 'realtime' | 'static' | 'timer' | 'fantasy';
+    mode: 'realtime' | 'static' | 'fantasy';
     /** Le point dans le temps du magasin. Ignoré en mode temps réel. */
     timestamp: number;
     /** La date fantastique déjà calculée, ou `null` hors de ce mode. */
