@@ -57,7 +57,7 @@ await test('Empreintes du manifeste de provenance cohérentes',async()=>{
  const index=JSON.parse(await textOf('sources.json'));assert.equal(index.sources.length,6);for(const a of index.sources){for(const f of a.files)assert.equal(sha(await fs.readFile(path.join(base,'skills',a.atelier,f.path))),f.sha256);}
 });
 await test('Archive privée à racine unique, sans perte ni fichier supplémentaire',async()=>{
- const archive=unzipSync(await fs.readFile(path.join(dist,'gmos-studio-0.1.0.zip')));assert.equal(Object.keys(archive).length,all.length);
+ const archive=unzipSync(await fs.readFile(path.join(dist,'gmos-studio-'+JSON.parse(await fs.readFile(path.join(root,'plugin','gmos-studio','plugin.json'),'utf8')).version+'.zip')));assert.equal(Object.keys(archive).length,all.length);
  for(const p of all)assert.equal(sha(archive['gmos-studio/'+p]),sha(await fs.readFile(path.join(base,p))));
 });
 await test('Vérificateur STYLE / AVOID utilisable depuis le paquet fusionné',async()=>{

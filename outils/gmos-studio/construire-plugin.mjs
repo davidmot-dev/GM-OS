@@ -7,7 +7,7 @@ import YAML from 'yaml';
 import {zipSync,unzipSync,strToU8,strFromU8} from 'fflate';
 
 const root=path.dirname(fileURLToPath(import.meta.url)),repo=path.resolve(root,'../..');
-const name='gmos-studio',version='0.1.0',output=path.join(root,'plugin',name),dist=path.join(root,'dist');
+const name='gmos-studio',version='0.1.1',output=path.join(root,'plugin',name),dist=path.join(root,'dist');
 const ateliers=JSON.parse(await fs.readFile(path.join(root,'ateliers.json'),'utf8'));
 const files=new Map(),sources=[],sha=b=>createHash('sha256').update(b).digest('hex');
 const put=(p,value)=>{assert.ok(!p.startsWith('/')&&!p.split('/').includes('..'));files.set(p,Buffer.isBuffer(value)?value:Buffer.from(value));};
