@@ -1,0 +1,303 @@
+# Clock-OS — instruments visuels et configurations par pilote
+
+**Chantier préparé le 05/12/2026 par Codex, relu et corrigé par Claude Code le 07/12/2026 (§ 0). État : cadré, trois décisions de David prises ; T1 commencée (cartographie au § 0), réalisation non commencée ; registre § 331.**
+
+**Passation demandée à Claude Code le 06/12/2026 :** lire la [note de reprise dédiée](2026-12-06-etat-et-reprise-codex-clock-os.md) avant T1/T2. Les propositions visuelles et les limites proposées restent à valider ; aucun développement n'est annoncé comme commencé.
+
+David demande : « veux-tu bien en faire un chantier complet, avec les librairies logicielles nécessaires et les différentes configuration par pilotes ? »
+
+Demandes précédentes : cadrans numériques Cyberpunk/SF, aiguilles modernes ou médiévales, cadran solaire, sablier, minuteurs et jauges qui se remplissent ou se vident. Tous doivent être exploitables dans Clock-OS, sur les tablettes joueurs et dans le Player Hub.
+
+Ce document est le dossier autonome du chantier. L'inscription au registre reste à coordonner : `2026-08-23-chantiers-gares.md` comporte des modifications d'un autre agent au moment de cette préparation. Aucun numéro de section n'est réservé.
+
+## 0. Décisions de David et corrections du 07/12/2026
+
+David : « Examine les conclusions et dis moi si les options choisies sont correctes ». Relecture de
+Claude Code contre le code ; sont justes : les bibliothèques (SVG, React, `d3`, `framer-motion`, pas
+de PixiJS), les principes (le dessin ne change jamais la valeur, battement hors des dessins, règle
+centrale des alertes, douze heures de Rêve de Dragon, solaire stylisé, Ulanzi en texte, hors ligne)
+et la méthode (planches Stitch avant l'interface, aucun pilote modifié). Trois options reposaient
+sur une lecture inexacte de l'existant ; David a tranché le 07/12 :
+
+1. **« Je veux pouvoir afficher une horloge, un minuteur et des jauges »** — en même temps. Le code
+   n'a aujourd'hui qu'**un cadran** : `mode` (`realtime` / `static` / `timer` / `fantasy`) choisit
+   l'heure **ou** le minuteur (`ClockVisualizer.tsx` : `if (mode === 'timer') return renderTimer()`),
+   avec un seul `theme` et un seul `isClockProjected`. Mais les données du minuteur
+   (`timerDuration`, `timerRemaining`, `timerIsRunning`, `timerLabel`) sont déjà séparées et
+   `useBattementDuMinuteur` bat sur `timerIsRunning` **quel que soit le mode** : seule la vue est
+   exclusive. Le chantier sépare donc **l'horloge** (heure réelle, figée ou calendaire) et **le
+   minuteur** (un seul, comme aujourd'hui), chacun avec sa forme et sa visibilité, à côté des
+   jauges. Le battement ne bouge pas.
+2. **« Ok » — pas d'étage « défaut de la campagne ».** Clock-OS ne voyage pas avec la campagne :
+   le magasin vit dans `gm-os-clock-storage` (stockage local du MJ, **commun à toutes les
+   campagnes**) ; la sauvegarde complète ne garde que `clock: { timestamp }`
+   (`SessionService.construireLaSauvegarde`) ; l'export `.gmos` (`NexusService`) ne porte rien de
+   Clock-OS — ni jauges ni calendrier. Résolution retenue : **choix explicite de l'instrument →
+   famille du jeu actif → neutre / rendu historique**. Le voyage de Clock-OS avec la campagne est
+   un constat à part (registre § 1 bis du 07/12), hors de ce chantier.
+3. **« Ok » — les couleurs viennent du thème du jeu, et 7 ou 8 familles de forme au lieu de 24
+   habillages.** 22 jeux ont un thème (`docs/systems/<jeu>/theme/`, contrat v1.8,
+   `src/theme/contratDuTheme.ts`) dont les jetons arrivent déjà aux tablettes
+   (`src/theme/apparenceTablettes.ts`). Les instruments se peignent avec **les jetons du thème
+   actif** ; un jeu ne choisit qu'une **famille** (§ 3 bis). BRP et Within, sans thème, prennent le
+   neutre. Le tableau du § 3 reste la proposition de famille par jeu ; ses colonnes « matière /
+   palette » décrivent ce que le thème fournit déjà, ce ne sont pas des valeurs à coder.
+
+**Conséquences** : C8, C15 réécrits et C16 ajouté (§ 5) ; T3, T4, T8 et T9 portent la séparation
+horloge / minuteur ; T10 à T12 fondus en une table jeu → famille ; les variantes de Torg par Cosm
+deviennent facultatives (T12).
+
+### Cartographie T1 — lu dans le code le 07/12
+
+| Donnée | Écrit par | Lu par |
+| --- | --- | --- |
+| `mode` (à scinder) | `ClockDashboard` (`setMode`) | `ClockVisualizer` (heure, date, calendrier, minuteur), `HubClockWidgets`, `HubHorlogesPubliques` (teste aussi `'hidden'`), `HubDirect`, `PlayerHub`, `TabletHub` (six appels), `segmentDesHorloges` (transport), `lectureDuHub` (contrôle des valeurs reçues), `ulanzi/widgets/heureDuMonde.ts` |
+| `theme` (3 valeurs, global) | `ClockDashboard` (`setTheme`) | `ClockVisualizer`, `HubClockWidgets` (`theme === 'cyberpunk'` en dur), transport |
+| minuteur (`timer…`) | `ClockDashboard`, `tickTimer` via `useBattementDuMinuteur` | `ClockVisualizer.renderTimer`, transport (`timerRemaining`, `timerIsRunning`), Ulanzi |
+| `isClockProjected` | `ClockDashboard` | Player Hub, tablettes, transport — **un seul drapeau** pour le cadran |
+| jauges (`tensions`) : `forme` (anneau, barre, points, aiguille), `sens`, `vueParLesJoueurs`, `surLAfficheur`, `rappel` | `ClockDashboard`, rappels, `clotureDeSeance` (usure de fin de scène) | `NarrativeClock`, `CarteDeJauge`, Hub (`jaugesVuesParLesJoueurs` filtre les privées), Ulanzi, Image-OS |
+| persistance | `persist` → `gm-os-clock-storage`, garde `stockageLocalDuMJ` (seul le MJ écrit) | sauvegarde complète : `timestamp` seul ; `.gmos` : rien |
+
+**Fin de T1, 07/12** (David : « Ok commence ») :
+
+- **`isClockProjected` est un interrupteur général, pas celui du cadran.** Sur la tablette,
+  `HubHorlogesPubliques` rend `null` s'il est faux : ni l'horloge ni **aucune jauge**, même marquée
+  `vueParLesJoueurs`. L'Ulanzi fait de même (`TableauDeBordUlanzi` : `horlogesMontrees =
+  isClockProjected ? … : 0` ; `etatDuWidgetDeLEcran` : « horloge non projetée »). C16 demande donc
+  **trois visibilités** : l'horloge, le minuteur, et chaque jauge par son `vueParLesJoueurs`.
+- **Migration proposée** (T4), sans rien révéler qui était caché : `mode: 'timer'` → horloge en
+  temps réel, minuteur visible si `isClockProjected` ; `isClockProjected` → visibilité de l'horloge
+  et du minuteur ; une jauge `vueParLesJoueurs` sous un `isClockProjected` faux reste cachée (son
+  drapeau passe à faux). *Posée avec les planches : David, 07/12, « Oui » — désormais une jauge vue
+  par les joueurs reste visible quand l'horloge est cachée ; la migration ne révèle rien de ce qui
+  était caché.*
+- **`'hidden'` est un vestige** : `HubHorlogesPubliques` teste `String(mode) !== 'hidden'`, mais
+  `ClockMode` n'a pas cette valeur et `lectureDuHub` la refuserait à la réception. À retirer en T3.
+- **Le transport** : `segmentDesHorloges` (envoi) et `lectureDuHub` (contrôle à la réception :
+  `mode` et `theme` limités à leurs valeurs) changent ensemble ; un champ ajouté d'un seul côté est
+  rejeté en silence.
+- **Lecteurs qui ne changent pas** : `clotureDeSeance` (bilan des jauges), `trameSlice` (usure de
+  fin de scène), `SuiviBladeRunner` (heure), Ulanzi `heureDuMonde` (texte ; il lira le nouveau mode
+  de l'heure). Image-OS ne lit pas Clock-OS (fausse piste de la recherche : « ex**tensions** »).
+- **Thème historique** : `theme` (`cyberpunk`, `oldstyle`, `modern`) devient le rendu « historique »
+  du neutre, pour qu'une installation existante s'ouvre à l'identique.
+
+## 1. Résultat attendu à la table
+
+Le meneur choisit un instrument, sa fonction et son habillage. Le pilote suggère une sélection cohérente ; le meneur peut la remplacer. Une même durée peut prendre la forme d'un sablier, d'un compteur de terminal ou d'un chronomètre mécanique. Changer de dessin conserve la durée, la progression, les rappels et la visibilité.
+
+Chaque instrument distingue :
+
+- **Fonction** : heure réelle, heure de fiction statique ou calendaire, minuteur, jauge narrative.
+- **Forme** : afficheur numérique, cadran à aiguilles, roue calendaire, cadran solaire stylisé, sablier, clepsydre, anneau, barre, points, manomètre.
+- **Habillage** : matériaux, palette, typographie, graduations et ornements du jeu.
+- **Présentation** : complète chez le meneur, compacte sur tablette, projection dans le Player Hub.
+
+L'habillage n'invente aucune règle métier : pas de nouvelle réserve de sang, de carburant, de corruption ou de Menace du seul fait qu'un dessin l'évoque.
+
+### Parcours
+
+1. Ouvrir Clock-OS : les anciens instruments restent disponibles et inchangés.
+2. Régler l'horloge, le minuteur et chaque jauge, qui s'affichent **en même temps** (décision du 07/12, § 0) : pour chacun, les formes compatibles apparaissent avec un aperçu et la famille du jeu actif.
+3. Régler la valeur, la durée ou les segments ; choisir remplissage ou épuisement pour une jauge.
+4. Choisir l'habillage, éventuellement distinct de celui du pilote. Pour Torg, proposer aussi les variantes par Cosm.
+5. Démarrer, suspendre, remettre à zéro ou modifier la progression avec les commandes existantes.
+6. Rendre public : joueurs et Player Hub reçoivent le même instrument et la même valeur. Rendre privé : il disparaît aussi après reconnexion.
+7. Changer de forme pendant une pause ou pendant la marche : seule la représentation change.
+8. Recharger, rouvrir puis exporter/importer : retrouver les réglages selon la portée retenue ci-dessous.
+
+### Portée proposée et compatibilité
+
+- Le choix explicite de l'instrument prime sur la famille du jeu (pas d'étage « campagne », § 0).
+- Aucun changement automatique des campagnes anciennes lors d'un réimport de pilote ou d'un changement de thème.
+- Un bouton explicite permet d'adopter les suggestions du pilote, avec aperçu avant application.
+- Une horloge, **un** minuteur et les jauges s'affichent ensemble ; le minuteur reste unique, comme aujourd'hui. Pas de système de minuteurs multiples.
+- Un cadran solaire représente l'heure de fiction de façon stylisée. Une simulation astronomique avec latitude, saison et météo est hors champ.
+- Le sablier et la clepsydre sont des représentations d'une durée ou d'une fraction ; leur animation ne fait jamais avancer la valeur métier.
+- Les douze heures nommées de Rêve de Dragon et les calendriers existants restent la source de l'heure. Une forme incompatible avec un calendrier doit proposer une alternative, sans conversion silencieuse vers 24 heures.
+
+## 2. Bibliothèques et ressources
+
+| Élément | Rôle | Décision proposée |
+| --- | --- | --- |
+| SVG natif, React et CSS | Dessin vectoriel, masques, graduations, aiguilles, sable et liquide stylisés | Socle nécessaire ; aucune installation |
+| `src/modules/clock/components/formesDeJauge.ts` | Géométrie déjà écrite et éprouvée : `arcsDeLAnneau`, `pointSurLeCercle`, `fractionRemplie`, drapeau `large-arc` | **Retenu le 07/12** à la place de `d3` : l'étendre (graduations, secteurs, aiguilles, sablier) |
+| `d3` déclaré `^7.9.0` | Seul usage : le graphe social (`forceCollide`) | **Écarté le 07/12** : il remplacerait une géométrie testée sans rien apporter ; reste disponible pour une courbe complexe |
+| `framer-motion` déclaré `^12.38.0` | Changements d'état : aiguille qui saute, jauge qui se remplit, passage d'une forme à l'autre | **Retenu le 07/12, pour les transitions seulement.** Déjà sur les tablettes (`TabletHub`, sept écrans du Hub) ; `CadreDeTablette.tsx` règle l'animation réduite (`MotionConfig`, `useReducedMotion`, graphismes allégés). Le mouvement continu (trotteuse, sable) se redessine au battement avec une transition CSS : pas une boucle d'animation par instrument (C14). Ne pas ajouter le paquet `motion` |
+| Vitest, outils React et Playwright du dépôt | Vérification métier, composants, parcours et captures | Réutiliser |
+| `pixi.js` | Sable à grains, particules | **Retiré du plan le 07/12** (T13 réduite à la mesure) : installation, WebGL et rendu hors React sur un Chromium ancien. À rouvrir seulement si le SVG se montre trop lent sur une vraie tablette |
+| React-Clock, bibliothèques de progress bars, Konva, Rive | Autres moteurs ou composants | Non retenus dans le socle : aucune fonction requise ne les impose ; ne pas multiplier les moteurs |
+
+**Aucune nouvelle dépendance n'est nécessaire.** (David, 07/12 : « Est-ce que les choix des librairies est correcte ? », puis « Ok commence » sur ces trois corrections.)
+
+**Les couleurs sur les tablettes** : le Chromium des Fire HD 8 ne connaît pas `color-mix` (registre § 1 bis du 15/11, traité le 06/12). Les cadrans prennent les jetons du thème directement (`var(--accent)`, `var(--etat-danger)`…) ou par une opacité SVG (`fill-opacity`), jamais par un mélange de couleurs.
+
+Références : [D3, arcs](https://github.com/d3/d3/blob/main/docs/d3-shape/arc.md), [Motion, SVG](https://motion.dev/docs/react-svg-animation), [PixiJS, dessin](https://pixijs.com/8.x/guides/components/scene-objects/graphics). Les versions ci-dessus viennent de `package.json`, pas des dernières versions publiées.
+
+Les cadrans sont des créations vectorielles originales. Réutiliser les ressources locales autorisées du thème ; aucun chargement obligatoire de texture, police, script ou animation sur Internet en séance. Les polices ont un repli local lisible. Les motifs de l'identité d'images ne sont pas des obligations de technique de rendu : une consigne « éviter le vectoriel » destinée aux illustrations ne prohibe pas SVG pour l'interface.
+
+## 3. Catalogue des configurations proposées
+
+Lecture effectuée : 24 archives racines de `Export Dirvers/`, leur `gameDriver` et, lorsqu'elles existent, `identiteVisuelle`, `ui_config` et les intentions `docs/systems/<jeu>/theme/intention.md`. Les archives corrigées portent parfois une version plus récente : la réalisation vérifiera la dernière livraison et identifiera les profils par identifiant stable/corpus, jamais par numéro de version ou seul nom affiché.
+
+Les identifiants ci-dessous sont **de nouveaux profils proposés**, pas des champs déjà présents dans les pilotes. Une palette reprend le thème mais préserve les contrastes et les couleurs d'alerte communes. Les alternatives restent choisissables ; aucune modification d'archive n'est effectuée à cette étape.
+
+| Pilote / profil proposé | Heure, cadran principal | Durée, minuteur | Jauges et alternatives | Matière / palette |
+| --- | --- | --- | --- | --- |
+| Alien / `alien-terminal` | Numérique de terminal industriel | Décompte de procédure | Barres compartimentées, anneau technique | Métal sombre, phosphore vert désaturé, ambre |
+| Argyropée / `argyropee-gravure` | Aiguilles d'instrument savant gravé | Sablier fin | Secteurs hachurés, fiole graduée | Ivoire gris, encre, argent mat |
+| Barbarians of Lemuria / `barbarian-solaire` | Disque solaire stylisé | Sablier de bronze | Cases gravées, anneau solaire | Pierre, bronze, ivoire et vert jungle |
+| Blade Runner / `blade-runner-retro` | Numérique rétro de dossier policier | Décompte technique | Segments et barres, cadran de mesure | Bleu pétrole, corail, halos contenus |
+| BRP SRD / `brp-neutre` | Aiguilles modernes ou numérique sobre | Chronomètre | Anneau, barre et points | Palette de campagne ; profil générique |
+| COC / `coc-moderne` | Aiguilles modernes géométriques | Numérique de terrain | Cases et barres | Ivoire, prune, orange, surfaces mates |
+| Crimes / `crimes-gousset` | Montre de gousset Belle Époque | Chronomètre mécanique | Petit cadran, cases de dossier | Émail ivoire, vert noir, métal patiné |
+| Cthulhu Hack / `cthulhu-archives` | Horloge de bureau des années 1920 | Chronomètre ancien | Secteurs à l'encre ; variante occulte | Ivoire grisé, charbon, olive |
+| Degenesis / `degenesis-recuperation` | Instrument industriel de récupération | Compteur mécanique | Manomètre, barres de réserve | Métal usé, cendre, oxyde |
+| Delta Green / `delta-green-operation` | Montre opérationnelle contemporaine | Décompte de mission | Barres et cases de formulaire | Noir, vert sombre, papier grisé ; sans néon |
+| Dune / `dune-imperial` | Cadran astronomique impérial | Sablier de sable et de cuivre | Arcs gravés, colonne minérale | Cuivre, argile, pierre sombre ; sans néon |
+| Nephilim / `nephilim-astrolabe` | Astrolabe stylisé, heure explicite | Sablier alchimique | Cercles concentriques, fiole | Vélin, or patiné, bleu pétrole |
+| NOC / `noc-institution` | Horloge institutionnelle rétro-industrielle | Compteur à rouleaux | Colonnes de pression, segments | Charbon, bordeaux, laiton terni ; austère |
+| Pendragon / `pendragon-chronique` | Roue des heures et des saisons | Sablier de bois et de métal | Écus compartimentés, anneaux | Parchemin, encre brune, bleu héraldique |
+| Pénombre / `penombre-renaissance` | Cadran Renaissance gravé | Sablier ouvragé | Rosace, colonne de liquide | Vélin chaud, bois sombre, métal gravé |
+| Rêve de Dragon / `reve-heures` | Roue des douze heures nommées | Sablier de voyage | Cases de manuscrit, disque illustré | Plume, ivoire, terres et verts assourdis |
+| RuneQuest / `runequest-bronze` | Cadran solaire de bronze stylisé | Clepsydre ; sablier alternatif | Anneaux gravés, réservoir | Bronze, pierre, cinabre, vert-de-gris ; pas de gothique médiéval |
+| Shadowrun Anarchy / `shadowrun-augmentee` | Numérique de réalité augmentée | Décompte de piratage/extraction | Arcs et segments techniques | Cyan, magenta, jaune acide sur fond lisible |
+| Star Trek / `star-trek-console` | Numérique de console LCARS | Décompte intégré | Bandes et arcs de console | Bleu graphite, tons LCARS cohérents avec les modules |
+| Symbaroum / `symbaroum-davokar` | Disque ancien gravé | Sablier patiné | Marques et secteurs bordés de racines | Bois sombre, olive, ivoire, rouge terre |
+| Torg / `torg-cosmique` | Cadran d'aventure cosmique | Décompte pulp | Anneau et barres ; variantes par Cosm | Bleu profond et bronze, modifiables par instrument |
+| Traveller / `traveller-bord` | Chronomètre de bord fonctionnel | Procédure/navigation | Barres et segments de réserve | Bleu nuit, ambre, cuivre, sans surcharge néon |
+| Vampire / `vampire-nocturne` | Horloge nocturne contemporaine | Montre ou numérique discret | Réservoir sombre, segments ; gouttes facultatives | Noir, ivoire, bordeaux ; gothique contemporain |
+| Within / `within-fragments` | Horloge contemporaine dépouillée | Décompte sobre | Marques fragmentées, barre lisible | Noir et blanc ; proposition provisoire, identité absente de l'export |
+
+### 3 bis. Les familles de forme (décision du 07/12)
+
+Les couleurs, polices et ornements viennent des jetons du thème actif ; une famille ne fixe que la
+forme et le dessin. Proposition de regroupement, à confirmer sur les planches de T2 :
+
+| Famille | Horloge | Minuteur | Jeux (d'après le § 3) |
+| --- | --- | --- | --- |
+| Terminal | Numérique segmenté | Décompte de procédure | Alien, Blade Runner, Shadowrun, Traveller, Delta Green |
+| Console | Bandes et arcs (LCARS) | Décompte intégré | Star Trek |
+| Mécanique moderne | Aiguilles géométriques | Chronomètre | COC, Vampire, Cthulhu Hack, Degenesis, NOC, Torg |
+| Gousset | Montre à aiguilles ornée | Chronomètre mécanique | Crimes |
+| Solaire | Disque solaire stylisé | Clepsydre ou sablier | RuneQuest, Barbarians of Lemuria |
+| Sablier | Cadran gravé | Sablier | Dune, Symbaroum, Argyropée, Pénombre |
+| Astrolabe et roue | Astrolabe, roue des heures (heures nommées) | Sablier | Nephilim, Pendragon, Rêve de Dragon |
+| Neutre | Numérique sobre ou aiguilles | Barre | BRP, Within, jeu sans thème, profil inconnu |
+
+### Torg : variantes proposées, sans changement automatique (facultatif, T12)
+
+| Cosm | Famille recommandée |
+| --- | --- |
+| Terre Prime | Moderne, montre et chronomètre |
+| Aysle | Médiéval, sablier et disque gravé |
+| Empire du Nil | Pulp, chronomètre Art déco et cadran de machine |
+| Cyberpapauté | Numérique technique, géométrie gothique contenue |
+| Pan-Pacifica | Numérique contemporain, instrumentation de laboratoire |
+| Tharkold | Instrument industriel sombre, pression et témoins techniques |
+| Terre Vivante | Cycle solaire, marques de pierre et réservoir stylisé |
+| Orrorsh | Horlogerie ancienne inquiétante, bois sombre et cadran patiné |
+
+Ces choix sont des directions artistiques à essayer, pas des affirmations sur les technologies ou règles obligatoires de chaque Cosm. La sélection reste par instrument pour une scène traversant plusieurs réalités.
+
+## 4. Architecture et données proposées
+
+### Existant vérifié
+
+| Fichier | Responsabilité actuelle et reprise |
+| --- | --- |
+| `src/store/useClockStore.ts` | Modes `realtime/static/timer/fantasy`, thème global `modern/oldstyle/cyberpunk`, valeurs, jauges et persistance ; ajouter une migration compatible, pas remplacer le métier |
+| `src/modules/clock/ClockDashboard.tsx` | Réglages, création, visibilité ; intégrer le choix et l'aperçu |
+| `src/modules/clock/components/ClockVisualizer.tsx` | Heure et minuteur ; déléguer au rendu commun |
+| `src/modules/clock/components/NarrativeClock.tsx` | Jauges ; déléguer au même catalogue |
+| `src/modules/clock/components/formesDeJauge.ts` | Anneau, barre, points et aiguille ; conserver compatibilité et géométrie éprouvée |
+| `src/modules/clock/logic/sensDeLaJauge.ts` | Remplissage/épuisement et gravité ; source unique des alertes |
+| `src/modules/clock/useBattementDuMinuteur.ts` | Battement hors de l'écran et sonnerie ; ne pas déplacer dans les dessins |
+| `src/modules/clock/logic/formeDuCalendrier.ts` | Calendriers et heures nommées ; conserver cette autorité |
+| `src/components/hub/HubClockWidgets.tsx` | Projection Player Hub ; remplacer les dépendances aux trois thèmes par la configuration résolue |
+| `src/components/hub/HubHorlogesPubliques.tsx` | Tablettes, rendu compact et données publiques |
+| `src/modules/remote/logic/segmentDesHorloges.ts` | Charge publique filtrée ; transporter les nouveaux réglages sans perdre le filtre |
+| `src/modules/remote/hooks/useNexusSynchronizer.ts` | Première synchronisation et mises à jour |
+| `src/modules/session/hooks/useHubSync.ts` | Réception Hub et exposition des valeurs |
+
+### Nouveaux éléments proposés
+
+- `src/modules/clock/instruments/` : types, registre des formes, résolution des profils, composant de rendu partagé et dessins par famille.
+- `src/modules/clock/instruments/profilsDesPilotes.ts` : catalogue initial des 24 profils et variantes Torg, validé statiquement.
+- `src/modules/clock/instruments/migrationDesInstruments.ts` : lecture des trois thèmes historiques et des quatre formes de jauge, sans écrasement.
+- Un contrat proposé `ConfigurationVisuelleInstrument` : `version`, `formeId`, `profilId`, `varianteId?`, `animation` (`auto/reduite/aucune`). Paramètres de valeur/durée conservés dans le métier existant, jamais dupliqués dans ce contrat.
+- La présentation complète/compacte/projection est une propriété du contexte d'écran, pas une valeur synchronisée de l'instrument.
+- Une suggestion facultative du pilote pourra référencer un profil connu. Son emplacement exact dans le contrat du pilote sera choisi après lecture du type et des contrôles Forge pendant T1 ; ne pas ajouter maintenant une clé arbitraire aux archives.
+- Résolution (décision du 07/12) : choix explicite de l'instrument → famille du jeu actif → repli historique/neutre. Un profil inconnu ne bloque jamais l'ouverture. La famille d'un jeu vit dans le catalogue de l'application, rangée par jeu : ni le pilote ni la campagne ne la portent.
+- Le catalogue livré avec l'application permet de couvrir les pilotes sans imposer leur réimport. Une modification ultérieure d'archives suit les scripts de chaque jeu et se livre dans `Export Dirvers/corriges/`.
+
+### Qui lit, qui écrit
+
+Le meneur reste propriétaire des valeurs et réglages persistés ; les commandes distantes existantes conservent leurs contrôles de droits. Les dessins ne mutent aucun magasin. Les clients reçoivent les réglages publics résolus et animent localement ; ils ne décrémentent pas de leur propre autorité. Première connexion, changement en direct et reconnexion utilisent le même contrat public.
+
+T1 doit tracer et nommer les chemins exacts de sauvegarde de campagne, export/import `.gmos`, remise à zéro et changement de campagne : leur couverture par la seule persistance Zustand n'est pas présumée. Les réglages de campagne doivent voyager avec la campagne ; une préférence locale de réduction des animations reste locale. Aucun sélecteur de profil ne doit faire fuiter le libellé ou les données d'un instrument privé.
+
+## 5. Critères d'acceptation
+
+| Critère | Vérification attendue |
+| --- | --- |
+| C1 | Les 24 profils sont reconnus, les variantes Torg sélectionnables, inconnu/absent revient au neutre ; test du catalogue |
+| C2 | Heure, minuteur et jauge utilisent uniquement les formes compatibles ; test de résolution et écran |
+| C3 | Changer de forme/habillage conserve valeur, durée, marche/pause, rappels, visibilité et sens ; tests métier |
+| C4 | Début, milieu et fin du sablier/clepsydre sont cohérents, y compris durée nulle ; aucune valeur négative ou géométrie invalide ; tests |
+| C5 | Une jauge montante alerte vers le plein, une jauge descendante vers le vide ; les dessins ne changent pas ces règles ; tests existants et nouveaux rendus |
+| C6 | Heure et progression sont identiques dans les trois surfaces ; pause, remise à zéro, changement de forme et reconnexion éprouvés en Electron/Hub |
+| C7 | Instruments privés absents du transport et des écrans joueurs, y compris reconnexion ; contrôles de droits inchangés ; tests de charge publique |
+| C8 | Anciennes sauvegardes lisibles sans redessin imposé, y compris un `mode: 'timer'` enregistré ; nouveaux réglages conservés après rechargement ; la sauvegarde complète et l'export `.gmos` ne perdent rien de ce qu'ils portent aujourd'hui (le voyage de Clock-OS avec la campagne est hors champ, § 0) ; essais de migration |
+| C9 | Horloge de Rêve de Dragon conserve douze heures nommées et calendrier ; cadrans solaires/roues ne supposent pas 24 heures ; tests calendaires |
+| C10 | Trois présentations lisibles sans découpe à 360 px, tablette 768×1024/1024×768 et Hub 1920×1080 ; captures, lecture à distance par David |
+| C11 | Animation réduite respectée, valeur disponible sous forme textuelle, commandes clavier et tactiles ; danger identifiable sans couleur seule ; tests et revue visuelle |
+| C12 | Le minuteur continue hors de Clock-OS ; une arrivée à zéro ne multiplie pas la sonnerie avec les écrans ; tests existants et parcours |
+| C13 | Fonctionnement hors connexion, sans ressource graphique distante obligatoire ; essai réseau désactivé sur profil jetable |
+| C14 | Budget proposé : 12 jauges et un minuteur publics pendant 10 minutes ; pas d'augmentation continue des boucles d'animation après montages/démontages. Mesurer la fluidité sur une tablette réelle et comparer à l'existant ; cible 30 images/s pour les mouvements continus, sans en faire dépendre la justesse de l'heure |
+| C15 | Chaque famille (§ 3 bis) a une planche complète/compacte/projection relue, peinte avec les jetons de deux thèmes différents ; cinq prototypes représentatifs approuvés visuellement par David avant généralisation |
+| C16 | L'horloge, le minuteur et les jauges publiques s'affichent ensemble chez le meneur, sur la tablette et dans le Player Hub, chacun avec sa visibilité ; masquer l'un ne masque pas les autres ; tests du transport et parcours |
+
+## 6. Réalisation par lots
+
+Chaque tâche applicative nécessite le feu vert de réalisation et la vérification « GM-OS tourne-t-il ? » avant d'écrire dans `src/` ou `electron/`. Aucune installation ni lancement de service n'est autorisé par cette seule note.
+
+- [x] **T1 · Cartographier les données et verrouiller les contrats.** *Fait le 07/12 (§ 0).* Tracer persistance/export/import, droits, identifiants de pilotes et tous les lecteurs, y compris afficheur de table/Ulanzi et compte rendu. Choisir le champ de suggestion de pilote et la stratégie de migration. C1, C7, C8, C12. Livrable documentaire avant code.
+- [x] **T2 · Préparer les écrans et planches.** *Fait le 07/12 : captures de départ (`e2e/capturesDeClockOs.spec.ts`), treize planches Stitch en deux tours ([2026-12-07-clock-os-prompts-stitch.md](2026-12-07-clock-os-prompts-stitch.md)) : les cinq prototypes, l'alarme des cinq familles, Mécanique moderne (COC), Astrolabe (Rêve de Dragon) et Neutre. David : « Garder » pour chacune, puis « Oui je garde » ; les défauts relevés se corrigent à l'intégration.* Captures de départ ; prompt Stitch ancré dans les composants existants, choix de l'instrument et aperçu. Planches Alien, Crimes, RuneQuest, Dune et Star Trek dans les trois présentations ; David choisit le dessin avant l'interface. C10, C15. Pas de modification applicative.
+- [x] **T3 · Poser le contrat et le registre de rendu.** *Fait le 07/12 (David : « Oui je garde, gm os est fermé »).* **Horloge et minuteur séparés** : `ClockMode` n'a plus `'timer'` ; `isClockProjected` remplacé par `horlogeVueParLesJoueurs` et `minuteurVuParLesJoueurs` ; chaque jauge ne suit plus que son `vueParLesJoueurs` ; `ClockVisualizer` prend `affichage: 'heure' | 'minuteur'`. Reprise des réglages enregistrés : `migrerLHorloge` (`src/modules/clock/logic/migrationDeLHorloge.ts`, `persist` en version 1), qui ne révèle rien de ce qui était caché. Lecteurs mis à jour : `ClockDashboard` (trois modes, l'heure et le minuteur côte à côte, un bouton « montrer aux joueurs » pour chacun), `HubHorlogesPubliques`, `HubClockWidgets`, `HubDirect`, `TabletHub`, `PlayerHub`, `useHubSync`, le transport (`segmentDesHorloges`, `lectureDuHub`, `donneesDuHub`, `CrossWindowEventService`) et l'afficheur (`librairie`, `ecranDeTable`, `TableauDeBordUlanzi`, `useBattementUlanzi`, `heureDuMonde`). Le contrat des familles : `src/modules/clock/instruments/familles.ts` (huit familles, `resoudreLInstrument` : choix → jeu → neutre avec thème historique ; une valeur inconnue est ignorée). **Vérifié** : `npx tsc -b`, eslint des fichiers touchés, vitest ciblé 110 fichiers / 1 210 essais puis les nouveaux (`migrationDeLHorloge.test.ts`, `familles.test.ts`, `horlogesPubliques.test.tsx`, `segmentDesHorloges.test.ts`), `npm run build` puis e2e `clockOs`, `tabletteDirectT4` (cacher l'horloge et le minuteur laisse la jauge vue), `ecranDeTable`, `tabletteJ1T4`, `tabletteJ2T4`, `tabletteJoueursT0`, `capturesDeClockOs` : 111 réussis ; captures relues. **Limites connues** : les valeurs du minuteur voyagent même quand il est caché (les remettre à zéro dans le segment les ferait renvoyer au meneur par la fenêtre du Player Hub) ; en thème cyberpunk, les chiffres du minuteur sont minuscules (défaut antérieur, vu sur la capture du 07/12, à reprendre en T5) ; le choix d'une famille par le meneur n'est pas encore un champ du magasin (T8), C3 se vérifie donc avec lui. Types proposés, résolution, profil neutre, repli historique ; **séparer l'horloge et le minuteur** (`mode` scindé, visibilité propre au minuteur), avec tous les lecteurs de la cartographie du § 0 ; tests C1–C3, C16. Touche `src/`.
+- [x] **T4 · Migrer et conserver les réglages.** *Fait le 07/12 (David : « fait T4 et T5 », GM-OS fermé).* Le choix du meneur devient un champ du magasin : `instruments: { horloge, minuteur }` (`FamillesChoisies`, `null` = automatique), action `choisirLaFamille`, enregistré par `persist` (`gm-os-clock-storage`, **version 2**). `migrerLHorloge` reprend une version 0 (T3) puis passe toujours `instruments` à `famillesLisibles` : une famille inconnue ou une forme ancienne redevient « automatique », rien n'est imposé ; `onRehydrateStorage` fait la même toilette. **Export et sauvegarde** : la sauvegarde de séance (`SessionService`) ne porte que `clock.timestamp` et le recharge par `setState` partiel — le choix n'y est pas et n'est donc ni perdu ni écrasé ; le voyage de Clock-OS avec la campagne reste hors champ (§ 0). Rien dans `electron/`. **Vérifié** : `migrationDeLHorloge.test.ts` (cas v2), `dessins.test.tsx` (C3 : choisir une famille ne change ni l'heure, ni le minuteur et sa marche, ni les visibilités, ni les jauges, ni le thème).
+- [x] **T5 · Livrer les familles numériques et à aiguilles.** *Fait le 07/12, côté meneur.* Quatre familles dessinées en SVG et Tailwind, aux couleurs **des jetons du thème actif** (`src/modules/clock/instruments/dessins/`) : **Terminal** (chiffres à segments, lunette double, balayage ; décompte sur barre de dix cases), **Console** (le coude et le bandeau des modules Star Trek, sans la marque ; pastilles), **Mécanique moderne** (cadran à aiguilles calculées et heure en chiffres ; anneau gradué qui tient dans son panneau), **Gousset** (montre à chiffres romains, petite trotteuse ; chronographe). Les « rouleaux » de l'énoncé ne sont pas une famille du § 3 bis : non faits. Calculs communs dans `instruments/lectures.ts` : aiguilles exactes, cadran de `heuresParTour` heures (jamais 24 d'office, C9), alarme dans le dernier dixième (dix secondes au moins). **Alarme sans la couleur seule** (C11) : icône ⚠ « Alarme » sur le coin et contour en tirets (`CadreDAlarme`). Chaque valeur reste lisible en texte (`role="timer"`, chiffres à segments doublés d'un texte `sr-only`). Le sélecteur « Instrument » de Clock-OS (« Automatique — celui du jeu : … » et les huit familles) pose les deux instruments ; le choix horloge / minuteur séparé et l'aperçu restent à T8. Solaire, Sablier et Astrolabe gardent le rendu historique (« dessin à venir ») jusqu'à T6 ; **les tablettes et le Player Hub gardent leur rendu compact actuel jusqu'à T9**. **Vérifié** : `npx tsc -b`, eslint, `lectures.test.ts`, `familleDuJeu.test.ts`, `dessins.test.tsx` (les quatre familles : heure, date, minuteur, durée, alarme ; angle de l'aiguille des heures à 21:42:17), suite complète 1 075 fichiers / 12 402 essais, `npm run build` puis e2e `clockOs`, `capturesDeClockOs` (34 réussis) ; captures des quatre familles au calme et en alarme relues — trois défauts vus et corrigés : chiffres du gousset minuscules (la règle `.font-mono` d'`index.css` fixe `1em` et l'emporte sur `text-5xl` posé sur le même élément), icône d'alarme cachée par la barre du coude, décompte du gousset trop petit une fois réduit. **À essayer par David.**
+- [ ] **T6 · Livrer les formes exotiques.** Sablier, clepsydre, solaire stylisé, roue calendaire/astrolabe ; prototypes Dune et RuneQuest ; compatibilité Rêve de Dragon. C2–C4, C9–C11. Touche `src/`.
+- [ ] **T7 · Harmoniser les jauges.** Anneau, barre, points, aiguille, réservoir et secteurs ; mêmes gravités et gestes. C3–C5, C11. Touche `src/`.
+- [ ] **T8 · Installer le choix dans Clock-OS.** Aperçu, compatibilité, adopter les suggestions, choix individuel et variantes Torg ; pas d'application implicite aux anciens instruments. C1–C3, C10, C11. Touche `src/`.
+- [ ] **T9 · Propager aux tablettes et Player Hub.** Contrat filtré, première connexion, mises à jour, reconnexion, vues compactes et projection ; horloge, minuteur et jauges côte à côte, chacun selon sa visibilité. C6, C7, C10–C12, C16. Touche `src/`.
+- [ ] **T10 · La table jeu → famille** (remplace les trois lots de profils, décision du 07/12). Les 24 jeux rangés dans les familles du § 3 bis, résolution par jeu actif, neutre pour BRP, Within et l'inconnu ; une planche par famille avec deux thèmes. C1, C10, C15. Touche `src/`. **Avancée avec T5 le 07/12** (David : « Table jeu → famille aussi ») : la table est faite (`instruments/familleDuJeu.ts`, lue sur le corpus de la campagne active ; 22 jeux rangés, 2d20, BRP et Year Zero génériques au neutre ; `familleDuJeu.test.ts`), et Clock-OS la suit en automatique. **Reste** : la planche par famille sur deux thèmes de jeu (C15), après T6.
+- [ ] **T11 · (fondue dans T10.)**
+- [ ] **T12 · Variantes de Torg par Cosm — facultatif**, seulement si David les demande après T10. C1. Touche `src/`.
+- [ ] **T13 · Mesurer.** Animations réduites, hors ligne, charge et endurance sur PC et sur une vraie tablette (PixiJS retiré du plan le 07/12, § 2). C11, C13, C14. Aucune installation.
+- [ ] **T14 · Recette et documentation.** Parcours à trois surfaces, migrations et ressources hors ligne ; captures relues, manuel Clock-OS et pages des jeux effectivement concernées, synthèse et registre coordonnés. C1–C15 ; essais physiques et appréciation esthétique par David distincts des tests automatisés.
+
+### Commandes et essais
+
+- Tests ciblés avec `npx vitest run --maxWorkers=4` sur le registre de profils, migration, géométrie, composants, `segmentDesHorloges` et réception Hub.
+- Conserver les tests de sens, rappels, minuteur au repos, gel, cadrans compacts et calendrier ; ajouter les cas qui changent réellement.
+- `npx tsc -b`, lint des fichiers touchés, puis suite complète une fois les lots intégrés.
+- Étendre `e2e/clockOs.spec.ts` et `e2e/calendrierReveDeDragon.spec.ts` ; capturer les trois surfaces avec données fictives et profil jetable. Sauvegarder la documentation avant les parcours qui régénèrent les captures.
+- Planches : heure, pause, milieu et fin de durée ; jauge montante/descendante calme, alerte et épuisée ; animation réduite ; noms longs ; profils inconnus.
+- Les essais physiques tablette, la lisibilité à distance et l'approbation artistique ne sont jamais déduits d'un test Playwright.
+
+## 7. Risques, décisions et suivi
+
+**Acquis de David :** flexibilité des formes, habillages adaptés aux pilotes et exploitation sur tablettes/Player Hub. **Propositions à confirmer avant réalisation :** planches, configurations artistiques, choix individuel prioritaire sur le pilote, périmètre à un minuteur actuel et solaire stylisé. Ces propositions ne sont pas des décisions déjà prises par David.
+
+Points à vérifier pendant T1 : fenêtres secondaires en lecture seule et garde `ecritureReserveeAuMJ`, deux ports Vite/SyncServer, réglages d'apparence tablette, i18n, tailles atelier/table et racine à 85 %, registre des surcouches pour le sélecteur, remise à zéro entre campagnes. Les valeurs d'alerte communes doivent rester reconnaissables malgré les palettes.
+
+Les thèmes de jeu existants restent la source de leurs palettes et ressources ; ce chantier dessine les instruments dans l'application, il ne reconstruit pas les paquets `theme.css` à leur place. Les éléments nativement rendus en texte sur Ulanzi gardent leur fonctionnement ; aucune promesse de dessin SVG sur cet afficheur.
+
+**Relecture de cohérence (07/12) :** C1–C16 sont couverts par T1–T14 ; les 24 jeux sont rangés en familles (§ 3 bis) par T10. Aucun code ni pilote modifié ; aucune dépendance installée. Les chemins exacts d'export/import et le champ facultatif du pilote restent à établir par T1 avant un plan de modification définitif. Aucun chantier d'astronomie ou de nouvelles règles de jeu ajouté.
+
+### Entrée du registre à reporter après coordination
+
+Titre : **Clock-OS — instruments visuels et profils des 24 pilotes**. État : **cadré, réalisation non commencée ; choix des planches à valider**. Premier geste : **T1, puis T2 ; aucun code avant feu vert**. Lien : ce document. Une section et une ligne de la vue d'ensemble seront attribuées au moment de l'inscription, sans réserver de numéro susceptible d'être pris par l'autre agent.
+
+À la livraison, mettre aussi à jour la synthèse des pilotes et les registres détaillés pour les configurations réellement intégrées, en distinguant livré, vérifié automatiquement et essayé par David. Aucune validation humaine du futur rendu n'est annoncée ici.
