@@ -197,3 +197,67 @@ export function depenserUnPoint(jauge: 'Santé' | 'Volonté', marques: unknown, 
     const e = encaisserVampire(avant, capacite, 1, 'superficiel', { diviser: false });
     return { marques: ecrireLesMarques(e.piste), restante: casesSansAggrave(e.piste, capacite), texte: direLEncaissement(jauge, 1, 'superficiel', e, { diviser: false }) };
 }
+
+/* ── L'armure et les blessures incapacitantes (p. 303-304) ───────────────── */
+
+/**
+ * **L'armure** (p. 304) — 06/12/2026, audit de David (« Partage automatique ») : « Chaque point
+ * d'armure transforme 1 point de dégâts aggravés (par jet de dégâts) causé par les armes
+ * tranchantes ou perforantes en dégâts superficiels, qui sont ensuite divisés par deux selon les
+ * règles habituelles. » Elle ne retire rien : elle change la nature d'une part du coup.
+ */
+export interface CoupPartage {
+    aggraves: number;
+    /** Les aggravés que l'armure a changés en superficiels — à diviser par deux en les notant. */
+    superficiels: number;
+}
+
+export function partagerParLArmure(montant: number, armure: number): CoupPartage {
+    const m = entier(montant);
+    const superficiels = Math.min(m, entier(armure));
+    return { aggraves: m - superficiels, superficiels };
+}
+
+/**
+ * Un coup en deux parts, **les aggravés d'abord**, puis les superficiels (divisés par deux sauf
+ * `diviser: false`) — l'ordre dans lequel « Appliquer à la cible » les envoie à la porte des dégâts.
+ * `debordement` : les niveaux tombés sur une jauge déjà pleine (« / » changés en « X », ou perdus) —
+ * le personnage a été blessé **en étant Affaibli** (p. 127, 303).
+ */
+export function encaisserEnParts(
+    piste: PisteDeVampire, capacite: number, parts: CoupPartage, options: { diviser?: boolean } = {},
+): { piste: PisteDeVampire; debordement: number; avant: EtatDeLaPiste; apres: EtatDeLaPiste } {
+    const a = encaisserVampire(piste, capacite, parts.aggraves, 'aggrave');
+    const s = encaisserVampire(a.piste, capacite, parts.superficiels, 'superficiel', options);
+    return { piste: s.piste, debordement: a.convertis + a.perdus + s.convertis + s.perdus, avant: a.avant, apres: s.apres };
+}
+
+/**
+ * **Les blessures incapacitantes** (p. 303, règle optionnelle) — 06/12/2026, décision de David
+ * (« Proposer le jet ») : « Dès qu'un personnage subit des dégâts alors qu'il est Affaibli, on lance
+ * 1d10 sur le tableau des blessures incapacitantes, en y ajoutant le nombre de dégâts aggravés sur
+ * sa jauge au résultat du dé. » Le jet est proposé, jamais imposé : le meneur applique l'effet.
+ */
+export interface BlessureIncapacitante { de: number; jusqua: number; nom: string; effet: string }
+
+export const BLESSURES_INCAPACITANTES: readonly BlessureIncapacitante[] = [
+    { de: 1, jusqua: 6, nom: 'Sonné', effet: 'la cible dépense 1 point de Volonté ou perd un tour.' },
+    { de: 7, jusqua: 8, nom: 'Traumatisme crânien', effet: '−1 dé sur les jets physiques ; −2 dés sur les jets mentaux.' },
+    { de: 9, jusqua: 10, nom: 'Fracture ou aveuglé', effet: 'fracture : −3 dés sur les jets impliquant le membre brisé, ou aveuglé : −3 dés sur les jets liés à la vue (combat inclus) ; le conteur choisit le plus logique pour ce combat.' },
+    { de: 11, jusqua: 11, nom: 'Traumatisme physique', effet: '−2 dés sur tous les jets, dégâts subis augmentés de +1.' },
+    { de: 12, jusqua: 12, nom: 'Estropié', effet: 'même effet que la fracture, mais le membre est définitivement inutilisable ou sectionné.' },
+    { de: 13, jusqua: Infinity, nom: 'Mort ou torpeur', effet: 'mort (mortel) ou torpeur instantanée (vampire).' },
+];
+
+/** La ligne du tableau pour un total (1d10 + aggravés) ; sous 1, la première. */
+export function blessureIncapacitante(total: number): BlessureIncapacitante {
+    const t = Math.trunc(Number(total) || 0);
+    return BLESSURES_INCAPACITANTES.find(b => t <= b.jusqua) ?? BLESSURES_INCAPACITANTES[BLESSURES_INCAPACITANTES.length - 1];
+}
+
+/** Le jet : 1d10 + les « X » de la jauge de Santé après le coup. */
+export function direLaBlessureIncapacitante(d10: number, aggraves: number): { total: number; blessure: BlessureIncapacitante; texte: string } {
+    const total = entier(d10) + entier(aggraves);
+    const blessure = blessureIncapacitante(total);
+    return { total, blessure, texte: `1d10 ${entier(d10)} + ${entier(aggraves)} aggravé${entier(aggraves) > 1 ? 's' : ''} = ${total} : ${blessure.nom} — ${blessure.effet}` };
+}

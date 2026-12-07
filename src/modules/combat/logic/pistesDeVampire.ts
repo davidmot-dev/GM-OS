@@ -1,4 +1,6 @@
 import type { DamageImpact } from '../../../types/entity.types';
+import type { ObjetDuCatalogue } from '../../../types/drivers';
+import type { InventoryItem } from '../../../types/player.types';
 import {
     capaciteLueSurLaFiche, casesSansAggrave, direLEncaissement, ecrireLesMarques, encaisserVampire, lireLesMarques, soignerVampire,
     type NatureDuDegat, type PisteDeVampire,
@@ -95,3 +97,23 @@ export function degatsDeVampireSelonLeJeu(
     };
 }
 
+
+/**
+ * **L'armure que porte la cible** (p. 304) — 06/12/2026, audit de Vampire (« Partage automatique ») :
+ * la plus forte des protections du catalogue rangées dans son Sac à dos (`properties.catalogueId`,
+ * colonne `valeur-d-armure`). Seul un PJ a un Sac à dos : pour un PNJ, le meneur la saisit.
+ * « Cuir épais 2 (0 contre les balles) » se lit 2 : le meneur corrige contre une balle.
+ */
+export function armureDeVampirePortee(
+    catalogue: { objets?: readonly ObjetDuCatalogue[] } | undefined,
+    sac: readonly Pick<InventoryItem, 'properties'>[],
+): { nom: string; valeur: number } | null {
+    const parId = new Map((catalogue?.objets ?? []).filter(o => o.famille === 'protection').map(o => [o.id, o]));
+    let meilleure: { nom: string; valeur: number } | null = null;
+    for (const item of sac) {
+        const o = parId.get(String(item.properties?.catalogueId ?? ''));
+        const valeur = Number(String(o?.valeurs?.['valeur-d-armure'] ?? '').match(/\d+/)?.[0] ?? NaN);
+        if (o && Number.isFinite(valeur) && valeur > 0 && valeur > (meilleure?.valeur ?? 0)) meilleure = { nom: o.nom, valeur };
+    }
+    return meilleure;
+}

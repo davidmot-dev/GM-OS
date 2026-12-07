@@ -1,6 +1,7 @@
 import { useSessionOSStore } from '../session/useSessionOSStore';
 import { useCombatStore } from './useCombatStore';
 import type { Combatant } from './types';
+import type { InventoryItem, PlayerCharacter } from '../../types/player.types';
 import { ficheDuCombattant } from './logic/ficheDuCombattant';
 import { champDeSantePrincipale, maximumDeLaJauge, santeDeLaFicheDuCombattant, valeurDuChamp } from './logic/SanteDuCombattant';
 import { ajouterLeChoc } from './logic/dommagesDeTorg';
@@ -29,6 +30,14 @@ function source(c: Combatant): { sheetData?: Record<string, unknown> } | undefin
 }
 
 /** Les valeurs de la fiche, d'où qu'elles viennent — même lecture que la carte. */
+/**
+ * Le Sac à dos du combattant : celui de son PJ (un PNJ de la Galerie et un combattant autonome n'en
+ * ont pas). Lu par « Appliquer à [cible] » pour l'armure de Vampire (06/12/2026, p. 304).
+ */
+export function sacDuCombattant(c: Combatant): InventoryItem[] {
+    return c.isPlayer ? ((source(c) as Pick<PlayerCharacter, 'inventoryItems'> | undefined)?.inventoryItems ?? []) : [];
+}
+
 export function valeursDuCombattant(c: Combatant): Record<string, unknown> {
     return ficheDuCombattant(c, source(c), [], null).valeurs;
 }

@@ -55,9 +55,11 @@ export const JetDuCombattant: React.FC<{
     /** T9 : les armes du catalogue et la protection de la cible, pour « Appliquer à [cible] ». */
     armes?: readonly ArmeProposee[];
     protectionDeLaCible?: ProtectionLue | null;
+    /** Vampire : l'armure que porte la cible (p. 304), pour « Appliquer à [cible] ». */
+    armureDeLaCible?: { nom: string; valeur: number } | null;
     /** T9 : le jet d'attaque proposé quand l'adversaire n'a pas encore de dernière attaque. */
     attaqueProposee?: Record<string, string> | null;
-}> = ({ combattant, driver, gabarit, valeurs, campaignId, cible, auPremierPlan = false, armes, protectionDeLaCible, attaqueProposee }) => {
+}> = ({ combattant, driver, gabarit, valeurs, campaignId, cible, auPremierPlan = false, armes, protectionDeLaCible, armureDeLaCible, attaqueProposee }) => {
     /*
       **La dernière attaque, relue contre la fiche d'aujourd'hui** : un champ qui a disparu, ou une
       composante devenue obligatoire, la rendent inutilisable — on le dit, on ne préremplit pas un
@@ -225,7 +227,7 @@ export const JetDuCombattant: React.FC<{
                     } } : {})} />
             </div>
             {suivreLeResultat && cible && dernierResultat && !parSaPorte && <AppliquerALaCible cible={cible} resultat={dernierResultat} driver={driver}
-                armes={armesDuCoup} protectionDeLaCible={protectionDeLaCible}
+                armes={armesDuCoup} protectionDeLaCible={protectionDeLaCible} armureDeLaCible={armureDeLaCible}
                 {...(driver.jet?.barbarians ? { barbarians: { armes: armesDeBarbarians(valeurs), vigueur: Number(valeurs.vigueur ?? 0) || 0 } } : {})}
                 {...(ficheNoc ? { noc: { constitution: Math.trunc(Number(ficheNoc.constitution) || 0), armure: Math.trunc(Number(ficheNoc.armure) || 0) } } : {})} />}
             {/* § 267, T7 : Argyropée — les dégâts de l'arme, la parade et la protection X/Y de la cible (p. 48-52). */}

@@ -113,3 +113,60 @@ describe('« Appliquer à [cible] »', () => {
         expect(document.querySelector('[data-coup-nul]')).toBeTruthy();
     });
 });
+
+/**
+ * **Vampire : l'armure et les blessures incapacitantes** (06/12/2026, audit de David : « Partage
+ * automatique », « Proposer le jet »), livre p. 303-304.
+ */
+describe('Vampire — l’armure partage le coup, la jauge pleine propose la blessure incapacitante', () => {
+    const DEGATS = { sante: 'sante_degats', volonte: 'volonte_degats', jaugeDeSante: 'sante' };
+    const VAMPIRE_FICHE = { jet: { vampire: { degats: DEGATS } }, combat: { damageTypes: ['Superficiels', 'Aggravés', 'Superficiels non divisés'] } } as never;
+    const coup = (marge: number) => ({ total: 4, successes: 4, vampire: { marge } });
+    const espionner = () => vi.spyOn(useCombatStore.getState(), 'applyDamage').mockImplementation(() => {});
+    afterEach(() => vi.restoreAllMocks());
+
+    it('kevlar 4 dans le Sac à dos : 5 aggravés de balle partent en 1 aggravé puis 4 superficiels (p. 304)', () => {
+        const appels = espionner();
+        render(<AppliquerALaCible cible={cultiste()} resultat={coup(2)} driver={VAMPIRE} armureDeLaCible={{ nom: 'Veste en kevlar', valeur: 4 }}
+            armes={[{ libelle: 'À feu moyenne', degats: 3 }]} />);
+        expect(screen.queryByLabelText('Armure de la cible')).toBeNull();
+        fireEvent.change(screen.getByLabelText('Type de dégâts'), { target: { value: 'Aggravés' } });
+        expect((screen.getByLabelText('Armure de la cible') as HTMLInputElement).value).toBe('4');
+        expect(document.querySelector('[data-partage-par-l-armure]')!.textContent).toContain('1 aggravé et 4 superficiels');
+        fireEvent.click(screen.getByRole('button', { name: 'Appliquer 5 à Cultiste' }));
+        expect(appels.mock.calls).toEqual([[1, 'Aggravés', [cultiste().id]], [4, 'Superficiels', [cultiste().id]]]);
+    });
+
+    it('« Lame ou balle » décoché (le feu, les crocs) : le coup reste aggravé en entier', () => {
+        const appels = espionner();
+        render(<AppliquerALaCible cible={cultiste()} resultat={coup(2)} driver={VAMPIRE} armureDeLaCible={{ nom: 'Veste en kevlar', valeur: 4 }}
+            armes={[{ libelle: 'À feu moyenne', degats: 3 }]} />);
+        fireEvent.change(screen.getByLabelText('Type de dégâts'), { target: { value: 'Aggravés' } });
+        fireEvent.click(screen.getByLabelText('Lame ou balle'));
+        expect(document.querySelector('[data-partage-par-l-armure]')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Appliquer 5 à Cultiste' }));
+        expect(appels.mock.calls).toEqual([[5, 'Aggravés', [cultiste().id]]]);
+    });
+
+    it('l’exemple d’Éric : 4 « / » sur 6, 6 superficiels → la jauge déborde ; 1d10 5 + 1 aggravé = 6, Sonné (p. 303)', () => {
+        espionner();
+        useCombatStore.getState().updateCombatant(cultiste().id, { sheetData: { sante: 6, sante_degats: '////' } } as never);
+        render(<AppliquerALaCible cible={cultiste()} resultat={coup(3)} driver={VAMPIRE_FICHE} armes={[{ libelle: 'À feu moyenne', degats: 3 }]} />);
+        expect(document.querySelector('[data-blessure-incapacitante]')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Appliquer 6 à Cultiste' }));
+        vi.spyOn(DiceEngine, 'roll').mockReturnValue(5);
+        fireEvent.click(screen.getByRole('button', { name: 'Blessure incapacitante : 1d10 + 1' }));
+        expect(document.querySelector('[data-blessure-incapacitante]')!.textContent).toContain('1d10 5 + 1 aggravé = 6 : Sonné');
+    });
+
+    it('un coup qui ne fait que remplir la jauge ne propose rien', () => {
+        espionner();
+        useCombatStore.getState().updateCombatant(cultiste().id, { sheetData: { sante: 6, sante_degats: '////' } } as never);
+        render(<AppliquerALaCible cible={cultiste()} resultat={coup(1)} driver={VAMPIRE_FICHE} armes={[{ libelle: 'À feu moyenne', degats: 3 }]} />);
+        fireEvent.change(screen.getByLabelText('Type de dégâts'), { target: { value: 'Aggravés' } });
+        fireEvent.click(screen.getByLabelText('Lame ou balle'));
+        fireEvent.change(screen.getByLabelText('Bonus de l’arme'), { target: { value: '1' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Appliquer 2 à Cultiste' }));
+        expect(document.querySelector('[data-blessure-incapacitante]')).toBeNull();
+    });
+});

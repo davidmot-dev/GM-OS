@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     capaciteLueSurLaFiche, casesSansAggrave, depenserUnPoint, direLEncaissement, ecrireLesMarques, encaisserVampire, etatDeLaPiste, lireLesMarques,
     recuperationDeVolonte, regenerationParExaltation, soignerVampire,
+    blessureIncapacitante, direLaBlessureIncapacitante, encaisserEnParts, partagerParLArmure,
 } from './degatsDeVampire';
 
 const vide = { superficiels: 0, aggraves: 0 };
@@ -98,5 +99,47 @@ describe('Vampire — dépenser la Volonté (p. 122, 126)', () => {
     it('plus rien à dépenser quand la jauge est pleine de « X »', () => {
         expect(depenserUnPoint('Volonté', 'XXXXX', 0)).toBeNull();
         expect(capaciteLueSurLaFiche('XX/', 3)).toBe(5);
+    });
+});
+
+describe('Vampire — l’armure change des aggravés en superficiels (p. 304)', () => {
+    it('kevlar 4 contre 5 aggravés de balle : 1 aggravé, 4 superficiels (divisés ensuite)', () => {
+        expect(partagerParLArmure(5, 4)).toEqual({ aggraves: 1, superficiels: 4 });
+    });
+
+    it('une armure plus forte que le coup le change tout entier ; sans armure, rien ne change', () => {
+        expect(partagerParLArmure(3, 6)).toEqual({ aggraves: 0, superficiels: 3 });
+        expect(partagerParLArmure(5, 0)).toEqual({ aggraves: 5, superficiels: 0 });
+        expect(partagerParLArmure(-2, 4)).toEqual({ aggraves: 0, superficiels: 0 });
+    });
+
+    it('sur un mortel de 6 cases : un « X », puis 4 superficiels notés « // »', () => {
+        const e = encaisserEnParts(vide, 6, partagerParLArmure(5, 4));
+        expect(e.piste).toEqual({ aggraves: 1, superficiels: 2 });
+        expect(e.debordement).toBe(0);
+    });
+});
+
+describe('Vampire — les blessures incapacitantes (p. 303)', () => {
+    it('l’exemple d’Éric : 4 « / » sur 6, 6 dégâts de balle → 3, le troisième déborde ; 5 + 1 aggravé = 6, Sonné', () => {
+        const e = encaisserEnParts({ superficiels: 4, aggraves: 0 }, 6, { aggraves: 0, superficiels: 6 });
+        expect(e.piste).toEqual({ aggraves: 1, superficiels: 5 });
+        expect(e.debordement).toBe(1);
+        expect(e.apres).toBe('affaibli');
+        const jet = direLaBlessureIncapacitante(5, e.piste.aggraves);
+        expect(jet.total).toBe(6);
+        expect(jet.blessure.nom).toBe('Sonné');
+        expect(jet.texte).toBe('1d10 5 + 1 aggravé = 6 : Sonné — la cible dépense 1 point de Volonté ou perd un tour.');
+    });
+
+    it('un coup qui ne fait que remplir la jauge ne déborde pas : pas de jet', () => {
+        expect(encaisserEnParts({ superficiels: 4, aggraves: 0 }, 6, { aggraves: 2, superficiels: 0 }).debordement).toBe(0);
+    });
+
+    it('les bornes du tableau', () => {
+        expect([1, 6, 7, 8, 9, 10, 11, 12, 13, 19].map(t => blessureIncapacitante(t).nom)).toEqual([
+            'Sonné', 'Sonné', 'Traumatisme crânien', 'Traumatisme crânien', 'Fracture ou aveuglé', 'Fracture ou aveuglé',
+            'Traumatisme physique', 'Estropié', 'Mort ou torpeur', 'Mort ou torpeur',
+        ]);
     });
 });

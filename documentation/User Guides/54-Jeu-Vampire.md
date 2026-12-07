@@ -153,9 +153,8 @@ rangé en PNJ (« Dans la campagne »), sur le plateau sinon. Un joueur, lui, la
 Le **catalogue** porte les armes et armures de la table p. 304 et le chapitre « Matériel »
 (p. 378-381) : armes dissimulées et incendiaires, munitions Souffle-du-Dragon et Raufoss, Hafla DM34,
 lance-flammes, cocktail Molotov, fusil à filet, lance-pieu, chaoscope, XScope, sac pare-soleil et les
-objets surnaturels. La valeur de dégâts s'ajoute à la marge du jet (p. 303) ; **l'armure n'agit pas
-seule au combat** — chaque point change un aggravé d'arme tranchante ou perforante en superficiel
-(p. 304) : choisir le type du coup en conséquence.
+objets surnaturels. La valeur de dégâts s'ajoute à la marge du jet (p. 303). L'armure (p. 304) se range
+dans le Sac à dos d'un PJ ; « Appliquer à [cible] » la lit et partage le coup (voir plus bas).
 
 **« Attaquer »** (registre § 267, T1, 22/11/2026) : sur la carte d'un adversaire qui vise une cible,
 le bouton ouvre ce même panneau au premier plan, la cible en tête et l'attaque proposée — son meilleur
@@ -168,9 +167,23 @@ ou Force + Bagarre. Après le jet, **« Appliquer à [cible] »** :
   sans marge, rien ne porte ;
 - le **type** se choisit : sur un mortel, lames, balles et feu en aggravés, coups contondants en
   superficiels ; sur un vampire, armes courantes en superficiels (divisés par deux), feu, soleil et
-  crocs en aggravés. L'armure ne retire rien : chaque point change un aggravé de lame ou de balle en
-  superficiel (p. 126, 304) ;
-- le coup s'inscrit case par case sur la Santé de la cible, comme un dégât saisi à la main.
+  crocs en aggravés ;
+- **l'armure** (06/12/2026, p. 304) : sur un coup aggravé, la case « Lame ou balle » (cochée ; la
+  décocher pour le feu, le soleil, les crocs) et l'**armure de la cible**, préremplie avec la plus forte
+  protection du catalogue rangée dans son Sac à dos (un PNJ n'en a pas : la saisir). Chaque point
+  d'armure change un aggravé en superficiel, divisé ensuite par deux : kevlar 4 contre 5 aggravés de
+  balle donne 1 « X » et 4 superficiels, notés « // ». Le cuir épais vaut 2 mais 0 contre les balles :
+  corriger le champ ;
+- le coup s'inscrit case par case sur la Santé de la cible, comme un dégât saisi à la main ;
+- **les blessures incapacitantes** (06/12/2026, règle optionnelle p. 303) : quand le coup tombe sur
+  une jauge de Santé déjà pleine (la cible est blessée en étant Affaiblie), GM-OS propose
+  « Blessure incapacitante : 1d10 + N », N étant les « X » de sa jauge après le coup ; le résultat dit
+  la ligne du tableau (Sonné, Traumatisme crânien, Fracture ou aveuglé, Traumatisme physique, Estropié,
+  Mort ou torpeur) et le meneur en applique l'effet. Sans le lancer, rien ne change.
+
+![Le lieutenant tire sur Nadia : la veste en kevlar de son Sac à dos partage le coup aggravé](captures/jeu-vampire-armure.jpg)
+
+![Nadia, déjà Affaiblie, est touchée : 1d10 + ses aggravés au tableau des blessures incapacitantes](captures/jeu-vampire-blessure-incapacitante.jpg)
 
 ## La fiche, les jauges et le combat
 
@@ -183,5 +196,4 @@ ou Force + Bagarre. Après le jet, **« Appliquer à [cible] »** :
   deux sens — identité, attributs, compétences et spécialités, disciplines et leurs pouvoirs,
   avantages, Sang, croyances, expérience, profil, et les dix cases de Santé et de Volonté (« X »
   d'abord, puis « / »). Une saisie GM-OS ne part vers la fiche HTML qu'après « Sauvegarder ».
-- **Sans outil dédié** : les blessures incapacitantes du combat avancé (1d10 + aggravés, p. 303), le
-  Coup de sang, la frénésie, les Flétrissures et le Remords se jouent à la table.
+- **Sans outil dédié** : le Coup de sang, la frénésie, les Flétrissures et le Remords se jouent à la table.

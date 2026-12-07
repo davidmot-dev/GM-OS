@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { degatsDeVampireSelonLeJeu, lireLeTypeDeVampire } from './pistesDeVampire';
+import { armureDeVampirePortee, degatsDeVampireSelonLeJeu, lireLeTypeDeVampire } from './pistesDeVampire';
 
 /** La porte des dégâts de Vampire (2026-11-17, p. 126-127) : le type du coup dit la jauge et la nature. */
 const pilote = { jet: { vampire: {
@@ -54,5 +54,25 @@ describe('Vampire — la porte des dégâts', () => {
         const r = degatsDeVampireSelonLeJeu(pilote, fiche, { value: 2, type: 'Volonté — aggravés' }, stats)!;
         expect(r.fiche).toEqual({ volonte_degats: 'XX', volonte: 3 });
         expect(r.impact.value).toBe(0);
+    });
+});
+
+describe('Vampire — l’armure que porte la cible (p. 304, 06/12/2026)', () => {
+    const catalogue = { objets: [
+        { id: 'cuir', famille: 'protection' as const, nom: 'Vêtements renforcés/cuir épais', valeurs: { 'valeur-d-armure': '2 (0 contre les balles)' } },
+        { id: 'kevlar', famille: 'protection' as const, nom: 'Veste en kevlar/gilet pare-balles', valeurs: { 'valeur-d-armure': 4 } },
+        { id: 'pistolet', famille: 'arme' as const, nom: 'Pistolet', valeurs: { 'valeur-d-armure': 9 } },
+    ] };
+    const sac = (...ids: string[]) => ids.map(id => ({ properties: { catalogueId: id } }));
+
+    it('la plus forte des protections du Sac à dos ; « 2 (0 contre les balles) » se lit 2', () => {
+        expect(armureDeVampirePortee(catalogue, sac('cuir'))).toEqual({ nom: 'Vêtements renforcés/cuir épais', valeur: 2 });
+        expect(armureDeVampirePortee(catalogue, sac('cuir', 'kevlar'))).toEqual({ nom: 'Veste en kevlar/gilet pare-balles', valeur: 4 });
+    });
+
+    it('une arme, un objet hors catalogue ou un sac vide ne donnent pas d’armure', () => {
+        expect(armureDeVampirePortee(catalogue, sac('pistolet', 'inconnu'))).toBeNull();
+        expect(armureDeVampirePortee(undefined, sac('kevlar'))).toBeNull();
+        expect(armureDeVampirePortee(catalogue, [])).toBeNull();
     });
 });

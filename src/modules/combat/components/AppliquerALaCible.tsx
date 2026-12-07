@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Shield, Swords } from 'lucide-react';
+import { Shield, Skull, Swords } from 'lucide-react';
 import { useCombatStore } from '../useCombatStore';
 import { useDiceStore } from '../../../stores/useDiceStore';
 import { DiceEngine, type RollResult } from '../../dice/DiceEngine';
@@ -8,6 +8,8 @@ import { regleDesDegats, type RegleDesDegatsDuJeu } from '../logic/jetDuCombatta
 import { CLE_COMBAT_ALIEN, lireLeCombatAlien, type ArmureAlien } from '../../dice/systemes/combatAlien';
 import { estUnAndroide } from '../../dice/systemes/paniqueAlien';
 import { ecrireLaFicheDuCombattant, valeursDuCombattant } from '../ficheDesCombattants';
+import { lireLeTypeDeVampire } from '../logic/pistesDeVampire';
+import { capaciteLueSurLaFiche, direLaBlessureIncapacitante, encaisserEnParts, lireLesMarques, partagerParLArmure } from '../../dice/systemes/degatsDeVampire';
 import type { ProtectionLue } from '../logic/protectionDeLaCible';
 import { typesDeDegats } from '../logic/TypesDeDegats';
 import type { Combatant } from '../types';
@@ -45,7 +47,9 @@ export const AppliquerALaCible: React.FC<{
     noc?: { constitution: number; armure: number };
     /** § 267, T4 : les armes et la Vigueur de l'attaquant de Barbarians of Lemuria, lues sur sa fiche. */
     barbarians?: { armes: readonly ArmeDeBarbarians[]; vigueur: number };
-}> = ({ cible, resultat, driver, armes = [], protectionDeLaCible, perforant = false, regle: regleImposee, barbarians, noc }) => {
+    /** Vampire (06/12/2026) : l'armure du Sac à dos de la cible, préremplie et corrigeable (p. 304). */
+    armureDeLaCible?: { nom: string; valeur: number } | null;
+}> = ({ cible, resultat, driver, armes = [], protectionDeLaCible, perforant = false, regle: regleImposee, barbarians, noc, armureDeLaCible }) => {
     const [refus, setRefus] = useState<string | null>(null);
     /*
       **Alien (T12)** : le coup ne s'applique pas d'un trait. Il se prépare sur la carte de la cible,
@@ -125,6 +129,38 @@ export const AppliquerALaCible: React.FC<{
         montantSaisi: deDeLArme ? lances?.total : nombre(saisi),
         protection: regleAlien || margeEtArme || vdEtNets || armeEtDB || armeMoinsConstitution ? 0 : nombre(protection),
     });
+    /*
+      **Vampire, l'armure et les blessures incapacitantes** (06/12/2026, audit de David : « Partage
+      automatique », « Proposer le jet »). Un coup aggravé de lame ou de balle : chaque point d'armure en
+      change un en superficiel, divisé ensuite par deux (p. 304) — deux envois à la porte des dégâts, les
+      aggravés d'abord. Un coup qui tombe sur une jauge de Santé déjà pleine (la cible est Affaiblie) propose
+      1d10 + ses aggravés au tableau des blessures incapacitantes (p. 303, règle optionnelle) : le meneur
+      applique l'effet.
+    */
+    const typeDeVampire = margeEtArme ? lireLeTypeDeVampire(type) : null;
+    const armurePossible = typeDeVampire?.jauge === 'sante' && typeDeVampire.nature === 'aggrave';
+    const [lameOuBalle, setLameOuBalle] = useState(true);
+    const [armure, setArmure] = useState(String(armureDeLaCible?.valeur ?? 0));
+    const partage = armurePossible && lameOuBalle && (coup.montant ?? 0) > 0 ? partagerParLArmure(coup.montant ?? 0, Number(armure) || 0) : null;
+    const [blessure, setBlessure] = useState<{ pour: object; aggraves: number; texte?: string } | null>(null);
+    const blessureDuJet = blessure?.pour === resultat ? blessure : null;
+    /** Avant le coup : tombera-t-il sur une jauge pleine ? La capacité se lit sur la fiche, comme à la porte. */
+    const blessureAProposer = (montant: number): number | null => {
+        const champs = driver?.jet?.vampire?.degats;
+        if (!typeDeVampire || typeDeVampire.jauge !== 'sante' || !champs) return null;
+        const porteur = useCombatStore.getState().combatants.find(c => c.id === cible.id);
+        if (!porteur) return null;
+        const v = valeursDuCombattant(porteur);
+        const capacite = capaciteLueSurLaFiche(v[champs.sante], v[champs.jaugeDeSante]);
+        if (capacite <= 0) return null;
+        const parts = partage ?? (typeDeVampire.nature === 'aggrave' ? { aggraves: montant, superficiels: 0 } : { aggraves: 0, superficiels: montant });
+        const e = encaisserEnParts(lireLesMarques(v[champs.sante]), capacite, parts, { diviser: partage ? true : typeDeVampire.diviser });
+        return e.debordement > 0 ? e.piste.aggraves : null;
+    };
+    const lancerLaBlessure = () => {
+        if (!blessureDuJet) return;
+        setBlessure({ ...blessureDuJet, texte: direLaBlessureIncapacitante(DiceEngine.roll(10), blessureDuJet.aggraves).texte });
+    };
     const reserve = regle === 'arme-plus-succes' && resultat.compte === 'reussites';
     const parLArme = reserve || margeEtArme || vdEtNets || armeEtDB || armeMoinsConstitution;
     const deja = appliquePour?.resultat === resultat ? appliquePour : null;
@@ -148,7 +184,13 @@ export const AppliquerALaCible: React.FC<{
             setAppliquePour({ resultat, montant: coup.montant });
             return;
         }
-        useCombatStore.getState().applyDamage(coup.montant, type, [cible.id]);
+        const aggravesApres = margeEtArme ? blessureAProposer(coup.montant) : null;
+        if (partage && partage.superficiels > 0) {
+            const superficiels = types.find(t => { const l = lireLeTypeDeVampire(t); return l.jauge === 'sante' && l.nature === 'superficiel' && l.diviser; }) ?? 'Superficiels';
+            if (partage.aggraves > 0) useCombatStore.getState().applyDamage(partage.aggraves, type, [cible.id]);
+            useCombatStore.getState().applyDamage(partage.superficiels, superficiels, [cible.id]);
+        } else useCombatStore.getState().applyDamage(coup.montant, type, [cible.id]);
+        setBlessure(aggravesApres === null ? null : { pour: resultat, aggraves: aggravesApres });
         setAppliquePour({ resultat, montant: coup.montant });
     };
 
@@ -269,6 +311,24 @@ export const AppliquerALaCible: React.FC<{
                     </label>
                 )}
             </div>
+            {armurePossible && (
+                <div data-armure-de-vampire className="flex flex-wrap items-center gap-3">
+                    <label className="flex items-center gap-1" title="L’armure n’agit que contre les armes tranchantes ou perforantes ; décocher pour le feu, le soleil, les crocs (p. 304).">
+                        <input type="checkbox" checked={lameOuBalle} onChange={e => setLameOuBalle(e.target.checked)} /> Lame ou balle
+                    </label>
+                    {lameOuBalle && (
+                        <label className="flex items-center gap-1" title="Vêtements renforcés ou cuir épais 2 (0 contre les balles), nylon balistique 2, kevlar 4, RAID 6 (p. 304).">Armure de {cible.name}
+                            <input aria-label="Armure de la cible" className={champ} type="number" min={0} value={armure} onChange={e => setArmure(e.target.value)} />
+                        </label>
+                    )}
+                    {lameOuBalle && armureDeLaCible && <span className="text-app-muted">{armureDeLaCible.nom} ({armureDeLaCible.valeur}), lue dans son Sac à dos</span>}
+                </div>
+            )}
+            {partage && partage.superficiels > 0 && (
+                <p data-partage-par-l-armure className="text-app-muted">
+                    Armure {Math.min(Number(armure) || 0, coup.montant ?? 0)} : {partage.aggraves} aggravé{partage.aggraves > 1 ? 's' : ''} et {partage.superficiels} superficiel{partage.superficiels > 1 ? 's' : ''}, divisé{partage.superficiels > 1 ? 's' : ''} par deux (p. 304).
+                </p>
+            )}
             {protectionLancee && <p data-protection-lancee className="text-app-muted">{protectionLancee}</p>}
             {margeEtArme && (
                 <p data-types-de-vampire className="text-app-muted">
@@ -307,6 +367,19 @@ export const AppliquerALaCible: React.FC<{
                 {coup.raison === 'montant-a-saisir' && ' — saisir les dégâts.'}
             </p>
             {refus && <p data-refus-du-coup className="text-etat-alerte">{refus}</p>}
+            {deja && blessureDuJet && (
+                <div data-blessure-incapacitante className="space-y-1 rounded border border-etat-alerte/40 p-1.5">
+                    {blessureDuJet.texte ? (
+                        <p className="font-black text-etat-alerte">Blessure incapacitante : {blessureDuJet.texte}</p>
+                    ) : (
+                        <button type="button" onClick={lancerLaBlessure}
+                            className="flex items-center gap-1 rounded border border-etat-alerte/60 px-2 py-0.5 text-etat-alerte hover:bg-etat-alerte/10">
+                            <Skull size={11} /> Blessure incapacitante : 1d10 + {blessureDuJet.aggraves}
+                        </button>
+                    )}
+                    <p className="text-app-muted">{cible.name} est blessé en étant Affaibli : règle optionnelle du tableau p. 303 ; le meneur applique l’effet.</p>
+                </div>
+            )}
             {deja ? (
                 regleAlien ? (
                     <p data-coup-prepare className="font-black text-etat-succes">

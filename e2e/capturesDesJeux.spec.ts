@@ -570,7 +570,7 @@ for (const { mise, pilote } of JEUX) {
         // SR-A4/A5/A6 ajoutent trois cartes à photographier avant l’ouverture de la fiche HTML.
         if (['shadowrun-anarchy', 'coc', 'delta-green'].includes(mise.corpusId)) test.setTimeout(120_000);
         // Vampire 2.2.0 (17/11) : le bestiaire au combat et le jet d'un adversaire suivent la fiche HTML.
-        if (mise.corpusId === 'vampire') test.setTimeout(120_000);
+        if (mise.corpusId === 'vampire') test.setTimeout(240_000);
         // Traveller joue la santé, l'initiative, les radiations, les dégâts et les munitions (TRV-A6, 27/11).
         if (mise.corpusId === 'traveller') test.setTimeout(120_000);
         // Pendragon (03/12) : le tour de combat, le tir, la fiche HTML (un moteur de 53 Mo) et l'écurie.
@@ -903,10 +903,11 @@ async function scenesDeVampire(c: ContexteDeScene): Promise<void> {
 
     await ongletDeLaFiche(f, 'Fiche du jeu');
     const creerLaFiche = f.getByRole('button', { name: /Créer une fiche pour/ });
-    await expect(creerLaFiche).toBeEnabled({ timeout: 15_000 });
+    // Le moteur des fiches pèse 56 Mo depuis le 02/12 (41 Mo le 17/11) : sa lecture dépasse 15 s.
+    await expect(creerLaFiche).toBeEnabled({ timeout: 90_000 });
     await creerLaFiche.click();
     const ficheHtml = f.frameLocator('iframe').first();
-    await expect(ficheHtml.locator('[data-key="identity.name"]')).toHaveValue('Nadia', { timeout: 30_000 });
+    await expect(ficheHtml.locator('[data-key="identity.name"]')).toHaveValue('Nadia', { timeout: 60_000 });
     await expect(ficheHtml.locator('[data-key="identity.clan"]')).toHaveValue('Brujah');
     await expect(ficheHtml.locator('[data-key="specialties.melee"]')).toHaveValue('Couteaux');
     await f.waitForTimeout(1_000);
@@ -952,6 +953,46 @@ async function scenesDeVampire(c: ContexteDeScene): Promise<void> {
     // Le nom d'un groupement n'est pas un texte de spécialités.
     await expect(jet.locator('[data-preparation-vampire]')).not.toContainText('— Armes à feu');
     await photographier(panneauDuLieutenant, 'jeu-vampire-jet-adversaire');
+
+    // 06/12/2026 (registre § 329) — le lieutenant tire sur Nadia, Affaiblie (« XX//// »), qui porte une
+    // veste en kevlar dans son Sac à dos : l'armure 4 se préremplit et partage le coup aggravé (p. 304) ;
+    // le coup tombe sur une Santé pleine, la blessure incapacitante se propose (p. 303).
+    await f.keyboard.press('Escape');
+    await expect(jet).toBeHidden({ timeout: 10_000 });
+    await f.evaluate(({ id, lieutenant }) => {
+        const w = window as unknown as Fenetre;
+        const kevlar = w.useSessionOSStore.getState().getActiveDriver?.()?.catalogue?.objets
+            .find(o => o.famille === 'protection' && /kevlar/i.test(o.nom));
+        if (!kevlar) throw new Error('pas de kevlar au catalogue du pilote');
+        w.useSessionOSStore.setState(s => ({
+            players: s.players.map(p => ({ ...p, characters: p.characters.map(ch => ch.id !== id ? ch : {
+                ...ch, inventoryItems: [{ id: 'kevlar-de-nadia', name: kevlar.nom, type: 'protection' as const, rarity: 'commun' as const, quantity: 1, weight: 0,
+                    description: '', properties: { catalogueId: kevlar.id } }],
+            }) })),
+        }));
+        const combat = w.useCombatStore.getState();
+        combat.addCombatant({ name: 'Nadia', init: 0, isPlayer: true, faction: 'player', statuses: [], sourcePlayerId: id } as never);
+        const nadia = w.useCombatStore.getState().combatants.find(x => x.name === 'Nadia')!;
+        w.useCombatStore.getState().setTarget(lieutenant, nadia.id);
+    }, { id: c.personnage, lieutenant: idDuLieutenant });
+    await f.locator(`[data-combattant="${idDuLieutenant}"]`).locator('[data-attaquer]').click();
+    const attaque = f.locator('[data-ouvert-sur-le-jet]');
+    await expect(attaque).toBeVisible({ timeout: 10_000 });
+    // Cinq dés : une paire de 10, un 9, un 8, un 7 — sept réussites.
+    await desImposes([10, 10, 9, 8, 7], () => attaque.getByRole('button', { name: 'Lancer', exact: true }).click());
+    const appliquer = attaque.locator('[data-appliquer-a-la-cible]');
+    await expect(appliquer).toBeVisible({ timeout: 10_000 });
+    await appliquer.locator('select[aria-label="Type de dégâts"]').selectOption('Aggravés');
+    await expect(appliquer.getByLabel('Armure de la cible')).toHaveValue('4');
+    await expect(appliquer.locator('[data-partage-par-l-armure]')).toContainText('superficiel');
+    await appliquer.scrollIntoViewIfNeeded();
+    await photographier(appliquer, 'jeu-vampire-armure');
+    await appliquer.getByRole('button', { name: /^Appliquer \d+ à Nadia/ }).click();
+    const blessure = appliquer.locator('[data-blessure-incapacitante]');
+    await expect(blessure).toBeVisible();
+    await desImposes([5], () => blessure.getByRole('button', { name: /^Blessure incapacitante : 1d10 \+ \d+/ }).click());
+    await expect(blessure).toContainText('1d10 5 +');
+    await photographier(appliquer, 'jeu-vampire-blessure-incapacitante');
 }
 
 /** NOC : le moment de calme, les effets du Fiel, le jet d'un Rouage au pupitre. */

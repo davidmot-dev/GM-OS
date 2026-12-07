@@ -23,7 +23,8 @@ import { RiposteDeCthulhuHack } from './RiposteDeCthulhuHack';
 import { RiposteDeSymbaroum } from './RiposteDeSymbaroum';
 import { armesDeLAdversaire, armesDeLaFicheAlien, armesDuCatalogue, attaqueDeVampire, attaqueParDefaut } from '../logic/attaqueDeLAdversaire';
 import { protectionLue } from '../logic/protectionDeLaCible';
-import { valeursDuCombattant } from '../ficheDesCombattants';
+import { sacDuCombattant, valeursDuCombattant } from '../ficheDesCombattants';
+import { armureDeVampirePortee } from '../logic/pistesDeVampire';
 import { IconeDuChamp } from '../../../components/socle/IconeDuChamp';
 
 /**
@@ -213,7 +214,9 @@ export const FicheDuCombattant: React.FC = () => {
                     // T9 (§ 263) : l'arme lue au catalogue, la protection que porte la cible.
                     armes={armes}
                     attaqueProposee={ouvrirSur === 'jet' ? attaqueParDefaut(driver, armes ?? [], valeurs) : null}
-                    protectionDeLaCible={cible ? protectionLue(driver.combat?.protection, valeursDuCombattant(cible)) : null} />
+                    protectionDeLaCible={cible ? protectionLue(driver.combat?.protection, valeursDuCombattant(cible)) : null}
+                    // Vampire (06/12/2026, p. 304) : l'armure du Sac à dos de la cible, préremplie.
+                    armureDeLaCible={cible && driver.jet?.vampire ? armureDeVampirePortee(driver.catalogue, sacDuCombattant(cible)) : null} />
             ) : ouvrirSur === 'jet' && (
                 /* Un geste qui ne fait rien doit le dire (skill auditer-un-parcours). */
                 <p data-aucun-jet className="rounded-xl border border-etat-alerte/40 p-3 text-sm text-app-muted">
