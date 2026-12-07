@@ -18,7 +18,10 @@ import { verifierLaCorrespondance, type CorrespondanceDeFiche } from './correspo
  * fichiers vit dans `scripts/fiche-valider.mjs`.
  */
 
-export const VERSION_DU_CAHIER = '1.0';
+export const VERSION_DU_CAHIER = '1.1';
+
+/** § 3 (v1.1, 07/12/2026) : au-delà, le validateur avertit qu'un fond de page est trop lourd. */
+export const POIDS_MAXIMAL_D_UN_FOND = 1024 * 1024;
 
 /** Les types que le moteur rend (`renderField`), et les alias que l'import normalise. */
 export const TYPES_DE_CHAMP = ['text', 'textarea', 'number', 'checkbox', 'select', 'tracker', 'portrait', 'hotspot'] as const;
@@ -177,6 +180,16 @@ export function validerLaFiche(entree: EntreeDeFiche): RapportDeFiche {
         }
         if (!/^data:image\/(png|jpeg|webp);base64,/.test(page.backgroundData ?? '')) {
             erreur('§ 3', `${ou} : « backgroundData » doit intégrer l'image de la page (data:image/png|jpeg|webp;base64,…). Une image référencée par un chemin ne voyage pas avec la fiche.`);
+        } else {
+            /*
+              Le poids du fond (07/12/2026, registre § 330) : le moteur pesait 56 Mo, dont deux
+              fonds de 4 Mo pour Pendragon ; chaque tablette les tire par le Wi-Fi. Avertir
+              seulement : `outils/fiches/alleger_les_fonds.mjs` les allège à l'intégration.
+            */
+            const octets = Math.floor((page.backgroundData!.length - page.backgroundData!.indexOf(',') - 1) * 3 / 4);
+            if (octets > POIDS_MAXIMAL_D_UN_FOND) {
+                avertir('§ 3', `${ou} : le fond pèse ${(octets / 1024 / 1024).toFixed(1)} Mo. Livrer au plus trois fois la largeur de la page (${Math.round(Number(page.width) * 3)} px), en WebP ou JPEG : chaque tablette tire le moteur par le Wi-Fi. GM-OS l'allégera à l'intégration.`);
+            }
         }
         if (!Array.isArray(page.fields)) erreur('§ 3', `${ou} : « fields » doit être un tableau.`);
     });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { extraireLeManifeste, gabaritsDuMoteur, rapportEnTexte, validerLaFiche, type GabaritDeFiche } from './validationDeLaFiche';
+import { extraireLeManifeste, gabaritsDuMoteur, POIDS_MAXIMAL_D_UN_FOND, rapportEnTexte, validerLaFiche, type GabaritDeFiche } from './validationDeLaFiche';
 import type { CorrespondanceDeFiche } from './correspondanceDeFiche';
 
 /*
@@ -50,6 +50,16 @@ describe('validerLaFiche — le manifeste (§ 2) et les pages (§ 3)', () => {
         const t = gabarit([champ('a')]);
         t.pages[0].backgroundData = 'page-1.png';
         expect(regles(valider(html(t)))).toEqual(['§ 3']);
+    });
+
+    it('avertit qu’un fond de page dépasse 1 Mo, sans refuser la fiche (v1.1, 07/12/2026)', () => {
+        const t = gabarit([champ('a')]);
+        t.pages[0].backgroundData = 'data:image/png;base64,' + 'A'.repeat(Math.ceil(POIDS_MAXIMAL_D_UN_FOND * 4 / 3) + 8);
+        const r = valider(html(t));
+        expect(r.accepte).toBe(true);
+        expect(r.avertissements.map(a => a.message).join(' ')).toMatch(/le fond pèse 1\.0 Mo\. Livrer au plus trois fois la largeur de la page \(1800 px\)/);
+        t.pages[0].backgroundData = FOND;
+        expect(valider(html(t)).avertissements.some(a => /le fond pèse/.test(a.message))).toBe(false);
     });
 });
 
