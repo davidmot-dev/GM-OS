@@ -12,7 +12,7 @@ minuteur côte à côte**, et dessous la **grille des jauges**.
 
 Chaque jauge montre son pourcentage, son nom, ses segments, le **pas par scène**, et **−** / **+**.
 Tout le reste vit dans son menu **⋮ — Réglages de la jauge** : la **forme**, le **sens**, le
-**rappel au bout**, **Remplir**, **Sur l'afficheur de table**, **Vue par les joueurs**, la couleur sur
+**rappel au bout**, **Remplir**, **Sur l'Ulanzi**, **Vue par les joueurs**, la couleur sur
 l'afficheur, et la suppression. *Une rangée de dix icônes sans nom sous chaque carte a laissé la place à un menu
 (refonte, 2026-10-02).*
 
@@ -374,7 +374,7 @@ Et au survol de la carte, les commandes discrètes apparaissent :
 - une **couleur** — ⚠️ elle ne change **que** l'apparence sur l'afficheur Ulanzi, pas sur vos
   écrans, qui gardent l'habillage du thème ;
 - ⏫ **Remplir d'un coup** — pour un instrument qui *se vide*, et qui part donc de son maximum ;
-- 📱 **Sur l'afficheur de table** — voir juste en dessous.
+- 📱 **Sur l'Ulanzi** (s'appelait « Sur l'afficheur de table » avant le 2026-12-08) — voir juste en dessous.
 
 Une croix en haut de la carte supprime la jauge.
 
@@ -475,7 +475,7 @@ C'est la subtilité du module.
 | Réglage | Portée |
 | :--- | :--- |
 | L'œil de la jauge (**Vue par les joueurs**) | Décide si **cette** jauge part chez les joueurs : Player Hub, tablettes **et** afficheur Ulanzi. |
-| **Sur l'afficheur de table** | Décide si **cette** jauge va sur les 32 pixels de l'Ulanzi — et seulement lui. |
+| **Sur l'Ulanzi** | Décide si **cette** jauge va sur les 32 pixels de l'Ulanzi — et seulement lui. L'**Écran de table** (la Fire) n'en tient pas compte : il suit **Vue par les joueurs**. Renommé le 2026-12-08 : « Sur l'afficheur de table » faisait croire qu'il commandait l'Écran de table. |
 
 L'œil l'emporte toujours : une jauge cachée aux joueurs ne va pas non plus sur l'afficheur, qui est
 posé au milieu de la table. Une jauge sans le second réglage y va : *on retire une jauge de
@@ -503,7 +503,7 @@ l'afficheur, on ne l'y ajoute pas.*
 | **Ma fête ne tombe jamais** | Son premier jour dépasse la durée du mois — l'Atelier le signale en bas. |
 | **Le jour de semaine a changé sur Harptos** | C'est le correctif du 15/09 : les fêtes hors calendrier ne décalent plus la semaine. L'ancien affichage était faux. |
 | **Une fête n'apparaît pas au journal** | Le journal doit être en cours d'enregistrement, et l'entrée n'est écrite qu'à l'ENTRÉE dans la fête. |
-| **L'afficheur Ulanzi ne montre plus une jauge** | Son œil est fermé, ou **Sur l'afficheur de table** est décoché. Le bouton de l'horloge n'y est plus pour rien depuis le 07/12. |
+| **L'afficheur Ulanzi ne montre plus une jauge** | Son œil est fermé, ou **Sur l'Ulanzi** est décoché. Le bouton de l'horloge n'y est plus pour rien depuis le 07/12. |
 | **L'horloge a changé d'allure en changeant de campagne** | Elle est sur **Automatique** : elle prend l'instrument du jeu ouvert. Choisissez une famille dans la galerie pour la garder. |
 | **Ma roue de Rêve de Dragon n'a pas les noms des heures** | Choisissez l'**Astrolabe**, en mode **Fantastique** sur le calendrier de Rêve de Dragon. Sur une tablette distante, la roue porte des chiffres (voir plus haut). |
 | **Je ne vois pas les variantes de Torg** | Elles ne paraissent que si la campagne ouverte est une partie de *Torg*, galerie ouverte. |
