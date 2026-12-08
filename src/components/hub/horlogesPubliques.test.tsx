@@ -47,6 +47,18 @@ describe('la tablette montre ensemble l’horloge, le minuteur et les jauges', (
         expect(jamaisRegle.queryByText('Minuteur')).toBeNull();
     });
 
+    /* David, 08/12/2026, sur la Fire : une jauge s'étirait à la hauteur de l'astrolabe. */
+    it('les jauges ont leur ligne, sous l’horloge et le minuteur', () => {
+        const vue = render(<HubHorlogesPubliques {...BASE} horlogeVueParLesJoueurs minuteurVuParLesJoueurs minuteurPose
+            tensions={[JAUGE, { ...JAUGE, id: 'air', name: 'Air' }]} familleDeLHorloge="astrolabe" familleDuMinuteur="sablier" />);
+        const instruments = vue.container.querySelector('[data-instruments-publics]');
+        const jauges = vue.container.querySelector('[data-jauges-publiques]');
+        expect(instruments?.children).toHaveLength(2);
+        expect(jauges?.children).toHaveLength(2);
+        expect(instruments?.compareDocumentPosition(jauges!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+        expect(jauges?.querySelector('svg[data-forme]')?.getAttribute('width')).toBe('72');
+    });
+
     it('rien à montrer : rien du tout', () => {
         const vue = render(<HubHorlogesPubliques {...BASE} horlogeVueParLesJoueurs={false} minuteurVuParLesJoueurs={false} minuteurPose tensions={[]} />);
         expect(vue.container.innerHTML).toBe('');
