@@ -271,8 +271,14 @@ seulement** : l'horloge peut passer en Aysle pendant que le minuteur reste sur T
 | Cyberpapauté, Pan-Pacifica | Terminal |
 | Terre Vivante | Cadran solaire |
 
-Deux Cosms d'une même famille s'allument ensemble. *Ce rattachement est une proposition, à
-confirmer à la table.*
+Deux Cosms d'une même famille s'allument ensemble. *Rattachement approuvé par David le 2026-12-08.*
+
+**« Automatique » suit le Cosm en cours** (*depuis le 2026-12-08*). Sous Torg, un instrument
+laissé en automatique prend la famille du Cosm de la **scène en cours**, sinon celle du Cosm
+choisi pour la campagne dans le cockpit — la règle des Lois du Monde. Une zone mixte prend le
+**premier** Cosm de la scène. La scène change de Cosm : l'horloge change d'instrument, chez vous,
+sur les tablettes, au Player Hub et sur l'Écran de table. Un instrument choisi à la main (une
+famille, ou un bouton de Cosm) garde votre choix ; « Automatique » le rend au Cosm.
 
 ![Clock-OS sous Torg : la rangée des Cosms, Aysle choisie pose le sablier sur l'horloge ; le minuteur reste automatique](captures/module-horloge-torg.png)
 

@@ -5,7 +5,7 @@ import { GalerieDesInstruments } from './components/GalerieDesInstruments';
 import ChoixDeLaForme from './components/ChoixDeLaForme';
 import { CarteDeJauge } from './components/CarteDeJauge';
 import { useClockStore, type TensionClock } from '../../store/useClockStore';
-import { estTorg, VARIANTES_DE_TORG } from './instruments/variantesDeTorg';
+import { estTorg, familleDuCosm, familleDuJeuEtDuCosm, VARIANTES_DE_TORG } from './instruments/variantesDeTorg';
 import { FAMILLES_D_INSTRUMENTS } from './instruments/familles';
 import { familleDuJeu } from './instruments/familleDuJeu';
 
@@ -121,6 +121,23 @@ describe('les variantes de Torg', () => {
         // Empire du Nil et Orrorsh partagent le gousset : allumées ensemble.
         const allumees = [...cosms].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.getAttribute('data-cosm'));
         expect(allumees).toEqual(['empire-du-nil', 'orrorsh']);
+    });
+
+    /* David, 08/12/2026 : « oui vas-y » — « Automatique » suit le Cosm en cours. */
+    it('chaque Cosm du pilote Torg a sa famille, Prime Terre comprise', () => {
+        const DU_PILOTE = ['prime-terre', 'terre-vivante', 'aysle', 'cyberpapaute', 'empire-du-nil', 'orrorsh', 'pan-pacifica', 'tharkold'];
+        for (const id of DU_PILOTE) expect(familleDuCosm(id)).not.toBeNull();
+        expect(familleDuCosm('prime-terre')).toBe('mecanique-moderne');
+        expect(familleDuCosm('inconnu')).toBeNull();
+        expect(familleDuCosm(null)).toBeNull();
+    });
+
+    it('sous Torg, la famille du jeu suit le Cosm ; ailleurs, ou sans Cosm, la table du jeu', () => {
+        expect(familleDuJeuEtDuCosm('torg', 'aysle')).toBe('sablier');
+        expect(familleDuJeuEtDuCosm('torg', 'terre-vivante')).toBe('solaire');
+        expect(familleDuJeuEtDuCosm('torg', null)).toBe(familleDuJeu('torg'));
+        expect(familleDuJeuEtDuCosm('torg', 'inconnu')).toBe(familleDuJeu('torg'));
+        expect(familleDuJeuEtDuCosm('alien', 'aysle')).toBe(familleDuJeu('alien'));
     });
 
     it('n’apparaissent pas hors de Torg', () => {

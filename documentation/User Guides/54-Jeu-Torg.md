@@ -323,7 +323,9 @@ est alors comptée comme jouée pour l'Acte. Ce qu'elle fait reste à la table.
 — horloge, minuteur — porte une rangée **Variantes de Torg, par Cosm** : Aysle pose le sablier, Empire
 du Nil et Orrorsh la montre de gousset, Cyberpapauté et Pan-Pacifica le terminal, Terre Vivante le
 cadran solaire, Terre Prime et Tharkold la mécanique moderne (celle du jeu). Un clic règle **cet
-instrument seulement**. ⚠️ Le cosm de la scène ne le change pas : c'est vous qui cliquez. Voir
+instrument seulement**. Laissé en **Automatique**, l'instrument **suit le cosm en cours** — celui de
+la scène en cours, sinon celui de la campagne, le premier d'une zone mixte — chez vous comme sur les
+tablettes, au Player Hub et sur l'Écran de table. Voir
 [Clock-OS, les instruments](./36-Clock-OS-horloges-et-jauges.md).
 
 ---

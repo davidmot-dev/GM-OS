@@ -39,7 +39,8 @@ import { useLumiereQuiSuitLaVoix } from '../modules/light/hooks/useLumiereQuiSui
 import { useSonDeLaVideoProjetee } from '../modules/image/useSonDeLaVideoProjetee';
 import { useCorpusDeLaCampagne } from '../modules/session/hooks/useCorpusDeLaCampagne';
 import { useBattementDuMinuteur } from '../modules/clock/useBattementDuMinuteur';
-import { familleDuJeu } from '../modules/clock/instruments/familleDuJeu';
+import { familleDuJeuEtDuCosm } from '../modules/clock/instruments/variantesDeTorg';
+import { idsDesCosmsCourants } from '../modules/session/logic/cosmsCourants';
 import { useClockStore } from '../store/useClockStore';
 import { uneSeanceEstOuverte } from '../modules/session/logic/seanceOuverte';
 import type { ThemeID } from '../store/useSessionStore';
@@ -133,9 +134,17 @@ const Shell: React.FC<ShellProps> = ({ children }) => {
       tablettes et le Player Hub, qui ne connaissent pas le corpus. Ici pour la
       même raison que l'afficheur : Clock-OS fermé, elle doit encore voyager.
     */
+    /*
+      **Sous Torg, le Cosm en cours** (David, 08/12/2026 : « oui vas-y ») : celui
+      de la scène en cours, sinon celui de la campagne — la règle des Lois du
+      Monde. Le premier seulement, une chaîne : un tableau neuf à chaque lecture
+      ferait boucler le sélecteur.
+    */
+    const premierCosm = useSessionOSStore(s =>
+        idsDesCosmsCourants(s.campaigns.find(c => c.id === s.activeCampaignId), s.scenes)[0] ?? null);
     React.useEffect(() => {
-        useClockStore.setState({ familleDeLaCampagne: familleDuJeu(jeuDeLaCampagne), jeuDeLaCampagne });
-    }, [jeuDeLaCampagne]);
+        useClockStore.setState({ familleDeLaCampagne: familleDuJeuEtDuCosm(jeuDeLaCampagne, premierCosm), jeuDeLaCampagne });
+    }, [jeuDeLaCampagne, premierCosm]);
 
     /*
       **Et le minuteur bat ici pour exactement la même raison.** Il descendait
