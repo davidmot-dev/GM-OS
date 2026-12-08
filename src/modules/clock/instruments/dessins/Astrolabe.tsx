@@ -1,7 +1,8 @@
 import React from 'react';
-import type { LectureDeLHeure } from '../lectures';
-import { aspectsDuDisque, nomPourLaRoue, roueDesHeures, type AspectDuDisque } from '../lectures';
-import { cheminDeTexte, point, secteur } from './geometrie';
+import type { LectureDeLHeure, LectureDuMinuteur } from '../lectures';
+import { aspectsDuDisque, enMinutes, graduationsDuMinuteur, nomPourLaRoue, roueDesHeures, type AspectDuDisque } from '../lectures';
+import { CadreDAlarme } from './communs';
+import { arc, cheminDeTexte, point, secteur } from './geometrie';
 import { symbolesDesHeures, type SymboleDHeure } from '../symboles/heuresDraconiques';
 
 /**
@@ -9,7 +10,18 @@ import { symbolesDesHeures, type SymboleDHeure } from '../symboles/heuresDraconi
  * T6). Planche Stitch « Rêve de Dragon » gardée par David le 07/12 : une roue
  * des heures où **chaque heure nommée a son secteur**, dans l'ordre du
  * calendrier, une alidade qui montre l'heure en cours, l'araignée de l'astrolabe
- * au centre. Le minuteur est le sablier de la famille Sablier (§ 3 bis).
+ * au centre.
+ *
+ * **Un vrai astrolabe, horloge et minuteur** (David, 08/12, sur la galerie :
+ * « l'astrolab ne ressemble pas vraiment à un astrolab » ; planche Stitch
+ * `stitch/horloge/astrolabe-2026-12-08.png` gardée « avec ces corrections »).
+ * Le minuteur prenait le sablier de la famille Sablier (§ 3 bis) et la roue
+ * n'était qu'un cadran de secteurs. Les deux portent désormais les pièces de
+ * l'instrument : le **trône et l'anneau** de suspension, le **limbe gradué**,
+ * le **tympan** et ses almucantarats, l'**araignée** ajourée à pointes
+ * d'étoiles, l'**alidade**. Sur la roue de Rêve de Dragon, le disque des
+ * aspects tient la place de l'araignée, comme le disque de carton posé sur la
+ * roue imprimable ; le tympan reste dessous.
  *
  * **Rêve de Dragon : les vrais symboles du livre** (David, 07/12 : « utiliser
  * les vrais symboles que tu peux trouver dans le livre de base »), sur un
@@ -35,6 +47,93 @@ const R_EXTERIEUR = 144;
 const R_SYMBOLES = 176;
 /** Le cercle où le disque des aspects pose ses pastilles. */
 const R_DISQUE = 72;
+/** La bande graduée du limbe, autour de la roue. */
+const LARGEUR_DU_LIMBE = 10;
+
+/**
+ * **Le trône et l'anneau de suspension**, posés sur le haut du limbe (`haut` :
+ * l'ordonnée du bord). Ce sont eux qui font reconnaître l'astrolabe d'un coup
+ * d'œil, même réduit à une tuile.
+ */
+const Suspension: React.FC<{ cx: number; haut: number }> = ({ cx, haut }) => (
+    <g data-suspension="" className="text-app-text" strokeWidth={2}>
+        <circle cx={cx} cy={haut - 28} r={10} strokeWidth={3} />
+        <path fill="var(--app-surface)"
+            d={`M ${cx - 26} ${haut + 2} C ${cx - 25} ${haut - 9} ${cx - 13} ${haut - 9} ${cx - 9} ${haut - 18} L ${cx + 9} ${haut - 18} C ${cx + 13} ${haut - 9} ${cx + 25} ${haut - 9} ${cx + 26} ${haut + 2}`} />
+        <circle cx={cx} cy={haut - 8} r={3} />
+    </g>
+);
+
+/** Les traits du limbe, entre `r1` et `r2` : `nombre` traits, un sur `tousLes` plus long. */
+const Graduations: React.FC<{ cx: number; r1: number; r2: number; nombre: number; tousLes: number }> = ({ cx, r1, r2, nombre, tousLes }) => (
+    <g data-limbe={nombre} className="text-app-muted">
+        {Array.from({ length: nombre }, (_, i) => {
+            const majeur = i % tousLes === 0;
+            const a = point(cx, cx, majeur ? r1 : (r1 + r2) / 2, (i * 360) / nombre);
+            const b = point(cx, cx, r2, (i * 360) / nombre);
+            return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} strokeWidth={majeur ? 1.25 : 0.75} />;
+        })}
+    </g>
+);
+
+/**
+ * **Le tympan** : la plaque fixe gravée des almucantarats — des cercles de
+ * hauteur, emboîtés vers le zénith — avec l'horizon et la méridienne. Tracés
+ * fins : c'est le fond, l'heure se lit ailleurs.
+ */
+const Tympan: React.FC<{ cx: number; r: number; id: string }> = ({ cx, r, id }) => (
+    <g data-tympan="" className="text-app-muted" strokeWidth={0.75} opacity={0.75}>
+        <defs><clipPath id={`tympan-${id}`}><circle cx={cx} cy={cx} r={r} /></clipPath></defs>
+        <g clipPath={`url(#tympan-${id})`}>
+            {[0, 1, 2, 3, 4, 5].map(k => (
+                <circle key={k} cx={cx} cy={cx - r * (0.12 + k * 0.09)} r={r * (0.86 - k * 0.14)} />
+            ))}
+            <line x1={cx - r} y1={cx + r * 0.1} x2={cx + r} y2={cx + r * 0.1} />
+            <line x1={cx} y1={cx - r} x2={cx} y2={cx + r} />
+        </g>
+        <circle cx={cx} cy={cx} r={r} strokeWidth={1} />
+    </g>
+);
+
+/** Les étoiles de l'araignée : leur angle et leur distance au centre, en fraction du rayon. */
+const ETOILES: readonly [number, number][] = [[28, 0.8], [104, 0.56], [158, 0.84], [212, 0.66], [262, 0.42], [312, 0.82]];
+
+/**
+ * **L'araignée** (le *rete*) : la pièce ajourée qui tourne sur le tympan — son
+ * anneau, l'écliptique excentrée, les barres et des branches courbes qui
+ * finissent en pointes de flamme, une par étoile. Défaut de la planche
+ * corrigé : un vrai réseau, pas un cercle décentré à crochets. Elle tourne avec
+ * `angle`, d'un bloc.
+ */
+const Araignee: React.FC<{ cx: number; r: number; angle: number }> = ({ cx, r, angle }) => {
+    const pointe = (rr: number, a: number) => {
+        const g = point(cx, cx, rr - 2, a - 5);
+        const d = point(cx, cx, rr - 2, a + 5);
+        const bout = point(cx, cx, rr + 11, a + 3);
+        const cg = point(cx, cx, rr + 5, a - 4);
+        const cd = point(cx, cx, rr + 6, a + 7);
+        return `M ${g.x} ${g.y} Q ${cg.x} ${cg.y} ${bout.x} ${bout.y} Q ${cd.x} ${cd.y} ${d.x} ${d.y} Z`;
+    };
+    return (
+        <g data-araignee={angle.toFixed(2)} transform={`rotate(${angle} ${cx} ${cx})`} className="text-accent">
+            <circle cx={cx} cy={cx} r={r * 0.97} strokeWidth={1.5} />
+            <circle data-ecliptique="" cx={cx} cy={cx - r * 0.27} r={r * 0.62} strokeWidth={2.5} />
+            <line x1={cx - r * 0.97} y1={cx} x2={cx + r * 0.97} y2={cx} strokeWidth={1.25} />
+            <line x1={cx} y1={cx - r * 0.97} x2={cx} y2={cx + r * 0.97} strokeWidth={1.25} />
+            {ETOILES.map(([a, f]) => {
+                const depart = point(cx, cx, r * 0.97, a - 16);
+                const pli = point(cx, cx, r * (0.97 + f) / 2, a - 11);
+                const pied = point(cx, cx, r * f - 2, a);
+                return (
+                    <g key={a} data-etoile={a}>
+                        <path d={`M ${depart.x} ${depart.y} Q ${pli.x} ${pli.y} ${pied.x} ${pied.y}`} strokeWidth={1.25} />
+                        <path d={pointe(r * f, a)} fill="currentColor" strokeWidth={0.5} />
+                    </g>
+                );
+            })}
+        </g>
+    );
+};
 
 /** Le trait de chaque aspect : épais pour l'opposition, en tirets pour les carrés (pas la couleur seule, C11). */
 const TRAIT: Record<AspectDuDisque['valeur'], { epaisseur: number; tirets?: string; teinte: string }> = {
@@ -61,16 +160,22 @@ export const HeureAstrolabe: React.FC<{ lecture: LectureDeLHeure }> = ({ lecture
     const nomme = Boolean(lecture.nomsDesHeures);
     const bout = point(C, C, R_INTERIEUR - 6, roue.aiguille);
     const symboles = symbolesDesHeures(lecture.nomsDesHeures);
-    const bord = symboles ? R_SYMBOLES : R_EXTERIEUR + 6;
+    const anneau = symboles ? R_SYMBOLES : R_EXTERIEUR;
+    const bord = anneau + LARGEUR_DU_LIMBE;
     const cadre = bord + 4;
+    /* Le haut du dessin laisse la place du trône et de l'anneau. */
+    const haut = C - bord - 42;
     const reglage = lecture.disque ?? 'heure';
     const plus4 = symboles && reglage !== 'aucun' ? (reglage === 'heure' ? roue.rang : reglage) : null;
     const aspects = plus4 === null ? [] : aspectsDuDisque(plus4);
     const surLeDisque = (heure: number) => point(C, C, R_DISQUE, (heure + 0.5) * pas);
     return (
         <div className="flex items-center gap-8">
-            <svg viewBox={`${C - cadre} ${C - cadre} ${cadre * 2} ${cadre * 2}`} className="size-80 shrink-0" aria-hidden="true" stroke="currentColor" fill="none">
+            <svg viewBox={`${C - cadre} ${haut} ${cadre * 2} ${C + cadre - haut}`} className="w-80 shrink-0" aria-hidden="true" stroke="currentColor" fill="none">
+                <Suspension cx={C} haut={C - bord} />
                 <circle cx={C} cy={C} r={bord} strokeWidth={2.5} className="text-app-text" />
+                <circle cx={C} cy={C} r={anneau} strokeWidth={1} className="text-app-muted" />
+                <Graduations cx={C} r1={anneau} r2={bord} nombre={n * 5} tousLes={5} />
                 <circle cx={C} cy={C} r={R_EXTERIEUR} strokeWidth={1} className="text-app-muted" />
                 {symboles && (
                     <g>
@@ -86,6 +191,7 @@ export const HeureAstrolabe: React.FC<{ lecture: LectureDeLHeure }> = ({ lecture
                         })}
                     </g>
                 )}
+                <Tympan cx={C} r={R_INTERIEUR - 4} id={id} />
                 <circle cx={C} cy={C} r={R_INTERIEUR} strokeWidth={1} className="text-app-muted" />
                 <path data-secteur-allume={roue.rang} d={secteur(C, C, R_INTERIEUR, bord, roue.debut, roue.fin)}
                     fill="currentColor" fillOpacity={0.22} strokeWidth={2} className="text-accent" />
@@ -125,15 +231,8 @@ export const HeureAstrolabe: React.FC<{ lecture: LectureDeLHeure }> = ({ lecture
                     })}
                 </g>
                 {plus4 === null ? (
-                    /* L'araignée : cercles et étoiles fixes. */
-                    <g>
-                        <circle cx={C} cy={C} r={70} strokeWidth={1} className="text-app-border" />
-                        <circle cx={C} cy={C - 18} r={44} strokeWidth={0.75} strokeDasharray="3 3" className="text-app-muted" />
-                        {[30, 110, 200, 290].map(a => {
-                            const p = point(C, C, 58, a);
-                            return <circle key={a} cx={p.x} cy={p.y} r={2.5} fill="currentColor" className="text-app-muted" />;
-                        })}
-                    </g>
+                    /* L'araignée tourne avec l'heure. */
+                    <Araignee cx={C} r={R_INTERIEUR - 8} angle={roue.aiguille} />
                 ) : (
                     /* Le disque des aspects : ses lignes partent du +4. */
                     <g data-disque={plus4}>
@@ -147,9 +246,9 @@ export const HeureAstrolabe: React.FC<{ lecture: LectureDeLHeure }> = ({ lecture
                         })}
                     </g>
                 )}
-                {/* L'alidade : une règle qui traverse la roue, la pointe vers l'heure. */}
+                {/* L'alidade : une règle qui traverse toute la roue, la pointe vers l'heure. */}
                 <g data-aiguille="heures" transform={`rotate(${roue.aiguille} ${C} ${C})`} className="text-accent">
-                    <line x1={C} y1={C + 30} x2={C} y2={C - (R_INTERIEUR - 6)} strokeWidth={3} strokeLinecap="round" />
+                    <line x1={C} y1={C + (R_INTERIEUR - 6)} x2={C} y2={C - (R_INTERIEUR - 6)} strokeWidth={3} strokeLinecap="round" />
                 </g>
                 <path d={`M ${bout.x} ${bout.y} m -5 0 l 5 -5 l 5 5 l -5 5 Z`} fill="currentColor" className="text-accent" />
                 {/* Les pastilles du disque, par-dessus l'alidade : la valeur s'y lit en chiffres. */}
@@ -183,5 +282,63 @@ export const HeureAstrolabe: React.FC<{ lecture: LectureDeLHeure }> = ({ lecture
                 <p className="text-sm text-app-muted">{lecture.date}</p>
             </div>
         </div>
+    );
+};
+
+/* ── Le minuteur ─────────────────────────────────────────────────────────── */
+
+const CM = 150;
+const R_BORD_M = 134;
+const R_TRAITS_M = 124;
+const R_ARC_M = 115;
+const R_CHIFFRES_M = 102;
+const R_TYMPAN_M = 92;
+
+/**
+ * **Le minuteur de l'astrolabe** — le même instrument : le limbe porte la
+ * durée, 0 en haut, dans le sens des aiguilles (`graduationsDuMinuteur`) ; le
+ * temps qui reste est un **arc épais le long du limbe**, de 0 jusqu'à
+ * l'alidade ; l'araignée tourne avec elle. Le temps se lit aussi en chiffres
+ * (`role="timer"`), et l'alarme par le cadre, pas par la couleur seule (C11).
+ */
+export const MinuteurAstrolabe: React.FC<{ lecture: LectureDuMinuteur }> = ({ lecture }) => {
+    const id = React.useId().replace(/:/g, '');
+    const fraction = Math.max(0, Math.min(1, lecture.fraction));
+    const angle = fraction * 360;
+    const reperes = graduationsDuMinuteur(lecture.duree);
+    const bout = point(CM, CM, R_TYMPAN_M - 4, angle);
+    const haut = CM - R_BORD_M - 42;
+    return (
+        <CadreDAlarme alarme={lecture.alarme} className="flex flex-col items-center gap-3 px-6 py-3">
+            <p className="text-lg font-semibold uppercase tracking-[0.2em] text-app-text">{lecture.libelle}</p>
+            <svg viewBox={`${CM - R_BORD_M - 4} ${haut} ${(R_BORD_M + 4) * 2} ${CM + R_BORD_M + 4 - haut}`} className="w-60 shrink-0"
+                aria-hidden="true" stroke="currentColor" fill="none">
+                <Suspension cx={CM} haut={CM - R_BORD_M} />
+                <circle cx={CM} cy={CM} r={R_BORD_M} strokeWidth={2.5} className="text-app-text" />
+                <Graduations cx={CM} r1={R_TRAITS_M} r2={R_BORD_M} nombre={60} tousLes={5} />
+                <circle cx={CM} cy={CM} r={R_TRAITS_M} strokeWidth={0.75} className="text-app-muted" />
+                <path data-reste={fraction.toFixed(3)} d={arc(CM, CM, R_ARC_M, 0, angle)} strokeWidth={8} strokeLinecap="butt"
+                    className={lecture.alarme ? 'text-etat-danger' : 'text-accent'} />
+                <g stroke="none" fill="currentColor" fontSize={13} fontWeight={600} textAnchor="middle" className="text-app-text">
+                    {reperes.map(({ secondes, libelle }) => {
+                        const p = point(CM, CM, R_CHIFFRES_M, lecture.duree > 0 ? (secondes / lecture.duree) * 360 : 0);
+                        return <text key={secondes} data-repere={libelle} x={p.x} y={p.y} dominantBaseline="central">{libelle}</text>;
+                    })}
+                </g>
+                <Tympan cx={CM} r={R_TYMPAN_M} id={id} />
+                <Araignee cx={CM} r={R_TYMPAN_M - 4} angle={angle} />
+                <g data-aiguille="minuteur" data-angle={angle.toFixed(2)} transform={`rotate(${angle} ${CM} ${CM})`}
+                    className={lecture.alarme ? 'text-etat-danger' : 'text-accent'}>
+                    <line x1={CM} y1={CM + R_TYMPAN_M - 4} x2={CM} y2={CM - (R_TRAITS_M - 2)} strokeWidth={3} strokeLinecap="round" />
+                </g>
+                <path d={`M ${bout.x} ${bout.y} m -5 0 l 5 -5 l 5 5 l -5 5 Z`} fill="currentColor"
+                    className={lecture.alarme ? 'text-etat-danger' : 'text-accent'} />
+                <circle cx={CM} cy={CM} r={6} fill="var(--app-surface)" strokeWidth={2} className="text-accent" />
+            </svg>
+            <p className="tabular-nums">
+                <span role="timer" className={`text-4xl font-semibold ${lecture.alarme ? 'text-etat-danger' : 'text-app-text'}`}>{enMinutes(lecture.restant)}</span>
+                <span className="text-xl text-app-muted"> / {enMinutes(lecture.duree)}</span>
+            </p>
+        </CadreDAlarme>
     );
 };

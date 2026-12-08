@@ -173,3 +173,27 @@ export function aspectsDuDisque(plus4: number): AspectDuDisque[] {
         { valeur: '-2', heure: h(9) },
     ];
 }
+
+/**
+ * **Le limbe gradué du minuteur de l'astrolabe** — § 331, 08/12/2026 (David,
+ * sur la galerie : « l'astrolab ne ressemble pas vraiment à un astrolab » ;
+ * planche Stitch gardée « avec ces corrections »).
+ *
+ * Le limbe porte toute la durée, de 0 en haut, dans le sens des aiguilles —
+ * la planche chiffrait un côté à rebours. Au plus douze repères : en minutes
+ * dès deux minutes de durée, en minutes et secondes en dessous. Le repère de
+ * la durée entière tomberait sur le 0 : il n'est pas répété.
+ */
+export function graduationsDuMinuteur(duree: number): { secondes: number; libelle: string }[] {
+    const total = Math.max(0, Math.round(duree));
+    if (total === 0) return [{ secondes: 0, libelle: '0' }];
+    const pas = (total >= 120
+        ? [60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200]
+        : [5, 10, 15, 30, 60]
+    ).find(p => total / p <= 12) ?? 86400;
+    const reperes: { secondes: number; libelle: string }[] = [];
+    for (let t = 0; t < total; t += pas) {
+        reperes.push({ secondes: t, libelle: t % 60 === 0 ? String(t / 60) : `${Math.floor(t / 60)}:${deux(t % 60)}` });
+    }
+    return reperes;
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { anglesDesAiguilles, aspectsDuDisque, casesAllumees, enMinutes, heuresParTour, lireLeMinuteur, nomPourLaRoue, roueDesHeures } from './lectures';
+import { anglesDesAiguilles, aspectsDuDisque, casesAllumees, enMinutes, graduationsDuMinuteur, heuresParTour, lireLeMinuteur, nomPourLaRoue, roueDesHeures } from './lectures';
 import { ajustementAstral } from '../../session/logic/astrologieDuVoyageur';
 
 /** § 331, T5 — ce que reçoivent les dessins (C4, C9, C11). */
@@ -101,5 +101,23 @@ describe('le disque des aspects (roue draconique imprimable, livre p. 155)', () 
                 expect(valeurs.get(heure) ?? 0, `${plus4} → ${heure}`).toBe(ajustementAstral(plus4 + 1, 12, heure + 1));
             }
         }
+    });
+});
+
+/** Le limbe du minuteur de l'astrolabe (08/12/2026) : au plus douze repères, dans le sens des aiguilles. */
+describe('graduationsDuMinuteur', () => {
+    const libelles = (duree: number) => graduationsDuMinuteur(duree).map(r => r.libelle);
+    it('en minutes dès deux minutes, la durée entière jamais répétée sur le 0', () => {
+        expect(libelles(600)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
+        expect(libelles(300)).toEqual(['0', '1', '2', '3', '4']);
+        expect(libelles(3600)).toEqual(['0', '5', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55']);
+    });
+    it('en minutes et secondes sous deux minutes', () => {
+        expect(libelles(90)).toEqual(['0', '0:10', '0:20', '0:30', '0:40', '0:50', '1', '1:10', '1:20']);
+    });
+    it('jamais plus de douze repères, et rien de cassé à zéro', () => {
+        for (const duree of [1, 59, 119, 121, 7200, 86400, 400000]) expect(graduationsDuMinuteur(duree).length).toBeLessThanOrEqual(12);
+        expect(libelles(0)).toEqual(['0']);
+        expect(libelles(-5)).toEqual(['0']);
     });
 });

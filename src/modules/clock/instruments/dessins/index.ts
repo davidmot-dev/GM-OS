@@ -7,7 +7,7 @@ import { HeureMecaniqueModerne, MinuteurMecaniqueModerne } from './MecaniqueMode
 import { HeureGousset, MinuteurGousset } from './Gousset';
 import { HeureSolaire, MinuteurClepsydre } from './Solaire';
 import { HeureSablier, MinuteurSablier } from './Sablier';
-import { HeureAstrolabe } from './Astrolabe';
+import { HeureAstrolabe, MinuteurAstrolabe } from './Astrolabe';
 
 export interface DessinDeFamille {
     Heure: React.FC<{ lecture: LectureDeLHeure }>;
@@ -26,6 +26,7 @@ export const DESSINS: Partial<Record<FamilleDInstrument, DessinDeFamille>> = {
     'gousset': { Heure: HeureGousset, Minuteur: MinuteurGousset },
     'solaire': { Heure: HeureSolaire, Minuteur: MinuteurClepsydre },
     'sablier': { Heure: HeureSablier, Minuteur: MinuteurSablier },
-    // Le minuteur de l'astrolabe est le sablier (§ 3 bis du dossier).
-    'astrolabe': { Heure: HeureAstrolabe, Minuteur: MinuteurSablier },
+    // Son propre minuteur depuis le 08/12 (David : « l'astrolab ne ressemble pas vraiment à un astrolab ») ;
+    // il reprenait le sablier de la famille Sablier (§ 3 bis du dossier).
+    'astrolabe': { Heure: HeureAstrolabe, Minuteur: MinuteurAstrolabe },
 };

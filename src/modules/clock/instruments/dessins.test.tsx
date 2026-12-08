@@ -3,7 +3,7 @@ import { render, cleanup } from '@testing-library/react';
 import { useClockStore } from '../../../store/useClockStore';
 import ClockVisualizer from '../components/ClockVisualizer';
 import { DESSINS } from './dessins';
-import { HeureAstrolabe } from './dessins/Astrolabe';
+import { HeureAstrolabe, MinuteurAstrolabe } from './dessins/Astrolabe';
 import { Sablier } from './dessins/Sablier';
 import { Clepsydre } from './dessins/Solaire';
 import type { LectureDeLHeure } from './lectures';
@@ -195,5 +195,50 @@ describe('changer de famille ne touche à rien d’autre (C3)', () => {
         }
         useClockStore.getState().choisirLaFamille('horloge', null);
         expect(useClockStore.getState().instruments.horloge).toBeNull();
+    });
+});
+
+/**
+ * **Un vrai astrolabe** (08/12/2026, David : « l'astrolab ne ressemble pas
+ * vraiment à un astrolab » ; planche Stitch gardée « avec ces corrections »).
+ */
+describe('l’astrolabe, horloge et minuteur', () => {
+    it('l’horloge porte la suspension, le limbe gradué, le tympan et l’araignée qui tourne avec l’heure', () => {
+        const vue = render(<HeureAstrolabe lecture={{ ...SERPENT, disque: 'aucun' }} />);
+        const c = vue.container;
+        expect(c.querySelector('[data-suspension]')).not.toBeNull();
+        expect(c.querySelector('[data-limbe]')?.getAttribute('data-limbe')).toBe('60');
+        expect(c.querySelector('[data-tympan]')).not.toBeNull();
+        expect(c.querySelectorAll('[data-etoile]')).toHaveLength(6);
+        expect(Number(c.querySelector('[data-araignee]')?.getAttribute('data-araignee'))).toBeCloseTo(7 * 30 + 22.5, 2);
+    });
+
+    it('sur la roue de Rêve de Dragon, le disque des aspects tient la place de l’araignée ; le tympan reste', () => {
+        const vue = render(<HeureAstrolabe lecture={SERPENT} />);
+        expect(vue.container.querySelector('[data-disque]')).not.toBeNull();
+        expect(vue.container.querySelector('[data-araignee]')).toBeNull();
+        expect(vue.container.querySelector('[data-tympan]')).not.toBeNull();
+    });
+
+    it('le minuteur n’est plus le sablier : le reste est un arc du limbe jusqu’à l’alidade', () => {
+        const vue = render(<ClockVisualizer famille="astrolabe" affichage="minuteur" theme="modern" mode="static" timestamp={HEURE} />);
+        const c = vue.container;
+        expect(c.querySelector('[data-sable]')).toBeNull();
+        expect(c.querySelector('[data-suspension]')).not.toBeNull();
+        expect(c.querySelector('[data-reste]')?.getAttribute('data-reste')).toBe('0.570');
+        expect(Number(c.querySelector('[data-aiguille="minuteur"]')?.getAttribute('data-angle'))).toBeCloseTo(0.57 * 360, 1);
+        expect([...c.querySelectorAll('[data-repere]')].map(r => r.getAttribute('data-repere'))).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
+    });
+
+    it.each([[1, '1.000'], [0.5, '0.500'], [0, '0.000'], [1.4, '1.000'], [-0.2, '0.000']])('à %s, l’arc reste dans le limbe', (fraction, attendu) => {
+        const vue = render(<MinuteurAstrolabe lecture={{ restant: 0, duree: 600, enMarche: true, libelle: '', fraction, epuise: false, alarme: false }} />);
+        expect(vue.container.querySelector('[data-reste]')?.getAttribute('data-reste')).toBe(attendu);
+    });
+
+    it('en alarme, le reste passe au rouge et le cadre le dit sans la couleur', () => {
+        useClockStore.setState({ timerRemaining: 30 });
+        const vue = render(<ClockVisualizer famille="astrolabe" affichage="minuteur" theme="modern" mode="static" timestamp={HEURE} />);
+        expect(vue.container.querySelector('[data-reste]')?.getAttribute('class')).toContain('text-etat-danger');
+        expect(vue.getByRole('img', { name: 'Alarme' })).toBeTruthy();
     });
 });
