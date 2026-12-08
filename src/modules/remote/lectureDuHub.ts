@@ -4,6 +4,7 @@ import type { DonneesDuHub, HorlogesDuHub, CombatDuHub, CarteDuHub, TableauDuHub
 import type { ProjectedEntity } from '../image/types';
 import type { ApparenceTablettes } from '../../theme/apparenceTablettes';
 import type { EtatsDuHub } from '../../utils/magasinsDuHub';
+import { FAMILLES_D_INSTRUMENTS } from '../clock/instruments/familles';
 
 const texte = (v: unknown) => typeof v === 'string';
 const nombre = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
@@ -42,12 +43,17 @@ export function lireChamps<T>(valeur: unknown, regles: Regles<T>): Partial<T> | 
     return lus as Partial<T>;
 }
 
+/* § 331, T9 : une famille inconnue est refusée, comme un mode inconnu. */
+const famille = choix(...FAMILLES_D_INSTRUMENTS);
 const horloges: Regles<HorlogesDuHub> = {
     timestamp: nombre, mode: choix('realtime', 'static', 'fantasy'),
     theme: choix('cyberpunk', 'oldstyle', 'modern'),
     tensions: tableau(v => nomme(v) && estObjet(v) && nombre(v.totalSegments) && nombre(v.filledSegments)),
     timerRemaining: nombre, timerIsRunning: booleen, timerLabel: texte,
     timerDuration: nombre, horlogeVueParLesJoueurs: booleen, minuteurVuParLesJoueurs: booleen,
+    instruments: v => estObjet(v) && nullable(famille)(v.horloge) && nullable(famille)(v.minuteur),
+    familleDeLaCampagne: nullable(famille),
+    disqueDesAspects: v => v === 'heure' || v === 'aucun' || (Number.isInteger(v) && (v as number) >= 0 && (v as number) < 12),
 };
 const combat: Regles<CombatDuHub> = {
     combatants: tableau(v => nomme(v) && estObjet(v) && nombre(v.init) && booleen(v.isPlayer)

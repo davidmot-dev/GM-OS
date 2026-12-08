@@ -4,6 +4,7 @@ import { CanalDesModulesJoueur } from '../../modulesDuJeu/canalJoueur';
 import { useModulesDuJeuJoueur } from '../../modulesDuJeu/magasins';
 import { portDeSynchronisation } from '../../../utils/portsDuRenderer';
 import { jaugesVuesParLesJoueurs } from '../../../store/useClockStore';
+import { resoudreLInstrument } from '../../clock/instruments/familles';
 import type { TensionClock } from '../../../store/useClockStore';
 import { openDB } from 'idb';
 import { useAffichageDuJet } from '../../dice/useDerouleDuJet';
@@ -171,6 +172,17 @@ export const useHubSync = () => {
     const minuteurVuParLesJoueurs = useMagasin('useClockStore', s => s.minuteurVuParLesJoueurs, false);
     /* Un minuteur jamais réglé n'a rien à montrer : `00:00` au repos n'est pas une information. */
     const minuteurPose = useMagasin('useClockStore', s => (s.timerDuration ?? 0) > 0, false);
+    /*
+      **L'instrument, résolu comme chez le meneur** (§ 331, T9) : son choix,
+      sinon la famille du jeu, sinon le neutre et son thème historique. Trois
+      valeurs simples, pour qu'un message reçu ne fabrique pas un objet neuf à
+      chaque lecture.
+    */
+    const choixDeLHorloge = useMagasin('useClockStore', s => s.instruments?.horloge ?? null, null);
+    const choixDuMinuteur = useMagasin('useClockStore', s => s.instruments?.minuteur ?? null, null);
+    const familleDeLaCampagne = useMagasin('useClockStore', s => s.familleDeLaCampagne ?? null, null);
+    const familleDeLHorloge = resoudreLInstrument({ choix: choixDeLHorloge, familleDuJeu: familleDeLaCampagne, theme }).famille;
+    const familleDuMinuteur = resoudreLInstrument({ choix: choixDuMinuteur, familleDuJeu: familleDeLaCampagne, theme }).famille;
 
     const favorites = useMagasin('useFavoriteStore', s => s.favorites, EMPTY_ARR);
     
@@ -841,6 +853,8 @@ export const useHubSync = () => {
         horlogeVueParLesJoueurs,
         minuteurVuParLesJoueurs,
         minuteurPose,
+        familleDeLHorloge,
+        familleDuMinuteur,
         combatants,
         currentTurnIdx,
         round,

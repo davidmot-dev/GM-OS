@@ -29,4 +29,22 @@ describe('la première connexion reçoit la même horloge que les changements', 
             .toMatchObject({ horlogeVueParLesJoueurs: false, minuteurVuParLesJoueurs: true });
         expect(lireDonneesDuHub({ clock: { mode: 'timer' } })).toBeNull();
     });
+
+    /*
+      § 331, T9 (08/12/2026) : le choix du meneur tel qu'il est, la famille du
+      jeu et le disque des aspects ; la tablette résout l'instrument elle-même.
+    */
+    it('porte le choix des instruments, la famille du jeu et le disque', () => {
+        const segment = segmentDesHorloges({ ...useClockStore.getState(),
+            instruments: { horloge: null, minuteur: 'solaire' }, familleDeLaCampagne: 'sablier', disqueDesAspects: 6 });
+        const lu = lireDonneesDuHub({ clock: JSON.parse(JSON.stringify(segment)) })?.clock;
+        expect(lu).toMatchObject({ instruments: { horloge: null, minuteur: 'solaire' }, familleDeLaCampagne: 'sablier', disqueDesAspects: 6 });
+    });
+    it('refuse une famille inconnue ou un disque hors de la roue', () => {
+        expect(lireDonneesDuHub({ clock: { instruments: { horloge: 'rouleaux', minuteur: null } } })).toBeNull();
+        expect(lireDonneesDuHub({ clock: { familleDeLaCampagne: 'pixi' } })).toBeNull();
+        expect(lireDonneesDuHub({ clock: { disqueDesAspects: 12 } })).toBeNull();
+        expect(lireDonneesDuHub({ clock: { disqueDesAspects: 'aucun', familleDeLaCampagne: null } })?.clock)
+            .toEqual({ disqueDesAspects: 'aucun', familleDeLaCampagne: null });
+    });
 });

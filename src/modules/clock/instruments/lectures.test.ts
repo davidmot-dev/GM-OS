@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { anglesDesAiguilles, casesAllumees, enMinutes, heuresParTour, lireLeMinuteur } from './lectures';
+import { anglesDesAiguilles, aspectsDuDisque, casesAllumees, enMinutes, heuresParTour, lireLeMinuteur, nomPourLaRoue, roueDesHeures } from './lectures';
+import { ajustementAstral } from '../../session/logic/astrologieDuVoyageur';
 
 /** § 331, T5 — ce que reçoivent les dessins (C4, C9, C11). */
 describe('les aiguilles sont calculées, pas approximées', () => {
@@ -55,5 +56,50 @@ describe('le minuteur que lisent les dessins', () => {
         expect(casesAllumees(0.01, 10)).toBe(1);
         expect(casesAllumees(0, 10)).toBe(0);
         expect(casesAllumees(1, 10)).toBe(10);
+    });
+});
+
+describe('la roue des heures (T6)', () => {
+    it('douze heures nommées : le Serpent est la huitième, et l’aiguille reste dans son secteur', () => {
+        const noms = Array.from({ length: 12 }, (_, i) => `H${i}`);
+        const roue = roueDesHeures({ h: 7, m: 119, s: 59, minutesParHeure: 120, heuresParTour: 12, nomsDesHeures: noms });
+        expect(roue).toMatchObject({ secteurs: 12, rang: 7, debut: 210, fin: 240 });
+        expect(roue.aiguille).toBeLessThan(roue.fin);
+        expect(roue.libelle(7)).toBe('H7');
+    });
+
+    it('sans noms, le tour du cadran ; le haut porte le dernier chiffre', () => {
+        const roue = roueDesHeures({ h: 21, m: 0, s: 0, minutesParHeure: 60, heuresParTour: 12 });
+        expect(roue).toMatchObject({ secteurs: 12, rang: 9, aiguille: 270 });
+        expect(roue.libelle(0)).toBe('12');
+        expect(roue.libelle(3)).toBe('3');
+    });
+
+    it('un nom se coupe sans son article, en deux lignes s’il est long', () => {
+        expect(nomPourLaRoue('Le Vaisseau')).toEqual(['Vaisseau']);
+        expect(nomPourLaRoue('L’Araignée')).toEqual(['Araignée']);
+        expect(nomPourLaRoue('Le Poisson Acrobate')).toEqual(['Poisson', 'Acrobate']);
+        expect(nomPourLaRoue('Le Château Dormant')).toEqual(['Château', 'Dormant']);
+        expect(nomPourLaRoue('Les Épées')).toEqual(['Épées']);
+    });
+});
+
+describe('le disque des aspects (roue draconique imprimable, livre p. 155)', () => {
+    it('le +4 sur le Serpent : −4 sur la Sirène, +2 sur la Couronne et le Château Dormant, −2 sur les Épées et le Roseau', () => {
+        expect(aspectsDuDisque(7)).toEqual([
+            { valeur: '+4', heure: 7 }, { valeur: '-4', heure: 1 },
+            { valeur: '+2', heure: 11 }, { valeur: '+2', heure: 3 },
+            { valeur: '-2', heure: 10 }, { valeur: '-2', heure: 4 },
+        ]);
+    });
+
+    it('dit la même chose que l’ajustement astral du Voyageur, pour les 144 cas', () => {
+        for (let plus4 = 0; plus4 < 12; plus4++) {
+            const valeurs = new Map(aspectsDuDisque(plus4).map(a => [a.heure, Number(a.valeur)]));
+            for (let heure = 0; heure < 12; heure++) {
+                // Signe plus4 + 1 et nombre astral 12 : l'heure très favorable est l'heure plus4.
+                expect(valeurs.get(heure) ?? 0, `${plus4} → ${heure}`).toBe(ajustementAstral(plus4 + 1, 12, heure + 1));
+            }
+        }
     });
 });

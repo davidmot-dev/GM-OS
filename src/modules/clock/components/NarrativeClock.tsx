@@ -12,16 +12,37 @@ import {
     boiteDeLaForme,
     casesDeLaBarre,
     fractionRemplie,
+    niveauDuReservoir,
+    partsDuDisque,
     pastillesDeLaJauge,
+    SILHOUETTES_DU_RESERVOIR,
     traitsDuCadran,
+    traitsDuReservoir,
 } from './formesDeJauge';
 import { elleSeVide, graviteDeLaJauge, type GraviteDeLaJauge } from '../logic/sensDeLaJauge';
+import type { FamilleDInstrument } from '../instruments/familles';
+import { silhouettePourLaFamille } from '../instruments/jaugesDesFamilles';
 
 interface NarrativeClockProps {
     clock: TensionClock;
     theme?: ClockTheme;
     size?: number;
+    /**
+     * La famille d'instruments de Clock-OS (§ 331, T7). Une famille dessinée
+     * prend les couleurs **du thème du jeu**, comme l'horloge à côté, au lieu
+     * de la palette historique ; elle donne aussi sa silhouette au réservoir.
+     * Absente, ou `neutre` : le rendu d'hier, à l'identique (tablettes, Hub).
+     */
+    famille?: FamilleDInstrument;
 }
+
+/**
+ * **Le signe d'alerte, pour qui ne distingue pas le rouge** (C11, T7). Les
+ * crans d'alerte se lisaient à la couleur seule ; un triangle marqué « ! » se
+ * pose au coin de la forme dès l'urgence. Pas à la tension : un signe partout
+ * ne signale plus rien.
+ */
+const SIGNE_A_PARTIR_DE: ReadonlySet<GraviteDeLaJauge> = new Set(['urgence', 'critique']);
 
 interface CouleursDeJauge {
     plein: string;
@@ -110,7 +131,7 @@ function couleursDeLaJauge(theme: ClockTheme): CouleursDeJauge {
 }
 
 /**
- * **Une jauge de tension, dans l'une de ses quatre formes.**
+ * **Une jauge de tension, dans l'une de ses six formes.**
  *
  * La forme se choisit **par jauge** — décidé par David le 2026-08-30 : une
  * alerte des gardes n'a pas la même voix que des provisions qui s'épuisent. Une
@@ -125,10 +146,13 @@ function couleursDeLaJauge(theme: ClockTheme): CouleursDeJauge {
  * quart de la hauteur — sur le Player Hub, il n'en restait qu'un trait perdu au
  * milieu d'un vide. *Un carré n'est la bonne boîte que pour ce qui est rond.*
  */
-const NarrativeClock: React.FC<NarrativeClockProps> = ({ clock, theme = 'modern', size = 120 }) => {
+const NarrativeClock: React.FC<NarrativeClockProps> = ({ clock, theme = 'modern', size = 120, famille }) => {
+    const id = React.useId().replace(/:/g, '');
     const { totalSegments, filledSegments } = clock;
     const forme = clock.forme ?? FORME_PAR_DEFAUT;
-    const couleurs = couleursDeLaJauge(theme);
+    /* Une famille dessinée parle avec les jetons du thème du jeu (§ 331, T7). */
+    const dessinee = famille !== undefined && famille !== 'neutre';
+    const couleurs = couleursDeLaJauge(dessinee ? 'modern' : theme);
 
     /*
       **Le bout de la course qui fait mal — et il n'est pas le même dans les
@@ -291,6 +315,68 @@ const NarrativeClock: React.FC<NarrativeClockProps> = ({ clock, theme = 'modern'
                     </>
                 );
 
+            /*
+              **Le réservoir** (§ 331, T7) : un vase dont le liquide est le
+              compte. Sa silhouette suit la famille — la jarre de RuneQuest, la
+              colonne de Dune, la fiole ailleurs — et ses graduations, une par
+              segment, se comptent à l'œil.
+            */
+            case 'reservoir': {
+                const vase = SILHOUETTES_DU_RESERVOIR[silhouettePourLaFamille(famille)];
+                const niveau = niveauDuReservoir(fraction);
+                return (
+                    <>
+                        {compte(Y_DU_COMPTE_PLAT, 'text-[calc(15px*var(--echelle-corps,1))]')}
+                        <defs><clipPath id={`vase-${id}`}><path d={vase} /></clipPath></defs>
+                        <path d={vase} fill={teinte(false)} fillOpacity={0.6} />
+                        {fraction > 0 && (
+                            <g clipPath={`url(#vase-${id})`}>
+                                <rect
+                                    data-niveau={niveau.toFixed(1)}
+                                    x={0}
+                                    y={niveau}
+                                    width={REPERE}
+                                    height={REPERE - niveau}
+                                    fill={teinte(true)}
+                                    className="transition-all duration-300 ease-out"
+                                    style={{ filter: halo(true) }}
+                                />
+                            </g>
+                        )}
+                        <path d={vase} fill="none" stroke={couleurs.texte} strokeOpacity={0.7} strokeWidth="2" strokeLinejoin="round" />
+                        {traitsDuReservoir(totalSegments).map((trait, i) => (
+                            <line key={i} x1={trait.x1} y1={trait.y1} x2={trait.x2} y2={trait.y2}
+                                stroke={couleurs.texte} strokeOpacity={0.5} strokeWidth="1.5" strokeLinecap="round" />
+                        ))}
+                    </>
+                );
+            }
+
+            /*
+              **Les secteurs** (§ 331, T7) : un disque en parts, chacune pleine
+              ou vide, le compte au moyeu. Les secteurs hachurés d'Argyropée,
+              le disque illustré de Rêve de Dragon.
+            */
+            case 'secteurs':
+                return (
+                    <>
+                        {partsDuDisque(totalSegments).map((trace, i) => (
+                            <path
+                                key={i}
+                                d={trace}
+                                fill={teinte(i < filledSegments)}
+                                stroke="var(--app-bg)"
+                                strokeWidth="2"
+                                strokeLinejoin="round"
+                                className="transition-all duration-300 ease-out"
+                                style={{ filter: halo(i < filledSegments) }}
+                            />
+                        ))}
+                        <circle cx={REPERE / 2} cy={REPERE / 2} r={15} fill="var(--app-bg)" stroke={couleurs.contour} strokeWidth="1" />
+                        {compte(REPERE / 2, 'text-sm')}
+                    </>
+                );
+
             case 'anneau':
             default:
                 return (
@@ -351,6 +437,14 @@ const NarrativeClock: React.FC<NarrativeClockProps> = ({ clock, theme = 'modern'
             className="transform transition-transform active:scale-95 select-none"
         >
             {dessin()}
+            {SIGNE_A_PARTIR_DE.has(gravite) && (
+                <g data-alerte={gravite} transform={`translate(${boite.x + boite.largeur - 15} ${boite.y + 1})`}>
+                    <title>{gravite === 'critique' ? 'Au bout' : 'Alerte'}</title>
+                    <path d="M7 0.5 L13.5 12.5 L0.5 12.5 Z" fill={TEINTES_D_ALERTE[gravite]} stroke="var(--app-bg)" strokeWidth="1" strokeLinejoin="round" />
+                    <rect x={6.2} y={4} width={1.6} height={4.6} rx={0.8} fill="var(--app-bg)" />
+                    <circle cx={7} cy={10.4} r={0.95} fill="var(--app-bg)" />
+                </g>
+            )}
         </svg>
     );
 };

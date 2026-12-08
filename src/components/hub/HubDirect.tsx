@@ -8,13 +8,13 @@ import { HubHorlogesPubliques } from './HubHorlogesPubliques';
 type HubDirectProps = Pick<ReturnType<typeof useHubSync>,
     'activeCampaignName' | 'activeCampaignWallpaper' | 'liveImagePath' | 'liveMediaEstUneVideo' |
     'liveEntity' | 'resolvedFavorites' | 'horlogeVueParLesJoueurs' | 'minuteurVuParLesJoueurs' | 'minuteurPose' | 'timestamp' | 'mode' | 'theme' |
-    'tensions' | 'sessionSummary'> & { commandes: React.ReactNode };
+    'tensions' | 'sessionSummary' | 'familleDeLHorloge' | 'familleDuMinuteur'> & { commandes: React.ReactNode };
 
 /** T4 J1 : la projection et les informations publiques occupent des zones distinctes. */
 export const HubDirect: React.FC<HubDirectProps> = ({
     activeCampaignName, activeCampaignWallpaper, liveImagePath, liveMediaEstUneVideo,
     liveEntity, resolvedFavorites, horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme,
-    tensions, sessionSummary, commandes,
+    tensions, sessionSummary, commandes, familleDeLHorloge, familleDuMinuteur,
 }) => {
     // Même dédoublonnage que le Direct historique, quel que soit le format.
     const favoris = resolvedFavorites.filter(fav =>
@@ -47,7 +47,7 @@ export const HubDirect: React.FC<HubDirectProps> = ({
                         </div>
                     </Panneau>
                     <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
-                        <HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions }} colonneEnPaysage />
+                        <HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, familleDeLHorloge, familleDuMinuteur }} colonneEnPaysage />
                         <Panneau aria-label="Chroniques de séance" className="order-3 min-w-0 p-3 lg:flex-1">
                             <h2 className="mb-3 flex items-center gap-2 text-[14px] font-bold text-app-text"><BookOpen aria-hidden="true" size={16} />Chroniques de séance</h2>
                             <div className="max-h-[240px] overflow-auto">

@@ -6,6 +6,7 @@ import { heureNommee, mentionDeLaFete } from '../logic/formeDuCalendrier';
 import type { FamilleDInstrument } from '../instruments/familles';
 import { DESSINS } from '../instruments/dessins';
 import { heuresParTour, lireLeMinuteur } from '../instruments/lectures';
+import { AjusteALaPlace } from './AjusteALaPlace';
 
 interface ClockVisualizerProps {
     theme: ClockTheme;
@@ -26,6 +27,12 @@ interface ClockVisualizerProps {
      * des tablettes garde le sien jusqu'à T9.
      */
     famille?: FamilleDInstrument;
+    /**
+     * **Réduire le dessin à la place offerte** (§ 331, T9) — la tablette et le
+     * Player Hub, dont le panneau a une largeur à lui. La présentation compacte
+     * l'implique. Jamais dans le panneau du meneur (`AjusteALaPlace`).
+     */
+    ajuste?: boolean;
 }
 
 /**
@@ -161,8 +168,8 @@ function habillageDuMinuteur(theme: ClockTheme, epuise: boolean): HabillageDuMin
     }
 }
 
-const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mode, compact = false, affichage = 'heure', famille }) => {
-    const { timerRemaining, timerDuration, timerIsRunning, timerLabel, calendars, activeCalendarId, getFantasyDate } = useClockStore();
+const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mode, compact = false, affichage = 'heure', famille, ajuste = false }) => {
+    const { timerRemaining, timerDuration, timerIsRunning, timerLabel, calendars, activeCalendarId, getFantasyDate, disqueDesAspects } = useClockStore();
     const [realtimeDate, setRealtimeDate] = useState(new Date());
     const { t, i18n } = useTranslation('modules');
 
@@ -437,13 +444,21 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
                           chiffres débordaient de l'anneau dès que la racine
                           n'était pas à 100 %.
                         */}
+                        {/*
+                          La taille sur l'enveloppe, la famille sur les chiffres :
+                          `.font-mono` d'`index.css` fixe `1em` et l'emportait sur
+                          `text-[5.5rem]` posé sur le même élément — les chiffres
+                          cyberpunk minuscules de la capture du 07/12 (§ 331, T5).
+                        */}
                         <div
                             role="timer"
-                            className={`relative text-[5.5rem] leading-none ${habillage.chiffres} ${epuise ? 'animate-bounce' : ''}`}
+                            className={`relative text-[5.5rem] leading-none ${epuise ? 'animate-bounce' : ''}`}
                             style={{ color: habillage.couleurDesChiffres }}
                         >
-                            {Math.floor(timerRemaining / 60).toString().padStart(2, '0')}:
-                            {(timerRemaining % 60).toString().padStart(2, '0')}
+                            <span className={habillage.chiffres}>
+                                {Math.floor(timerRemaining / 60).toString().padStart(2, '0')}:
+                                {(timerRemaining % 60).toString().padStart(2, '0')}
+                            </span>
                             {theme === 'cyberpunk' && (
                                 <div className="absolute -inset-1 bg-accent/20 skew-x-12 opacity-30 animate-pulse pointer-events-none" />
                             )}
@@ -480,7 +495,8 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
         );
     };
 
-    if (compact) {
+    /* Une famille dessinée garde son dessin en compact, réduit à sa place (T9) ; le neutre garde ce rendu. */
+    if (compact && !(famille && DESSINS[famille])) {
         const { hh, mm, ss } = morceaux();
         const minuteur = affichage === 'minuteur';
         const epuise = minuteur && timerDuration > 0 && timerRemaining === 0;
@@ -507,19 +523,24 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
     */
     const dessin = famille ? DESSINS[famille] : undefined;
     if (dessin) {
+        /* T9 : sur la tablette et au Player Hub, le même dessin, réduit à sa place. */
+        const place = (rendu: React.ReactElement) => (compact || ajuste ? <AjusteALaPlace>{rendu}</AjusteALaPlace> : rendu);
         if (affichage === 'minuteur') {
-            return <dessin.Minuteur lecture={lireLeMinuteur({
+            return place(<dessin.Minuteur lecture={lireLeMinuteur({
                 restant: timerRemaining, duree: timerDuration, enMarche: timerIsRunning,
                 libelle: timerLabel || t('clock.timerLabel', 'Minuteur'),
-            })} />;
+            })} />);
         }
         const morceau = morceaux();
         const calendrier = mode === 'fantasy' && activeCalendarId ? calendars[activeCalendarId] : undefined;
-        return <dessin.Heure lecture={{
+        return place(<dessin.Heure lecture={{
             ...morceau,
             heuresParTour: calendrier ? heuresParTour(calendrier.hoursPerDay) : 12,
             date: formatDate(date),
-        }} />;
+            // T6 : seulement un calendrier qui nomme chacune de ses heures (`heureNommee` le vérifie).
+            ...(calendrier && heureNommee(calendrier, 0) ? { nomsDesHeures: calendrier.nomsDesHeures } : {}),
+            disque: disqueDesAspects,
+        }} />);
     }
 
     if (affichage === 'minuteur') return renderTimer();

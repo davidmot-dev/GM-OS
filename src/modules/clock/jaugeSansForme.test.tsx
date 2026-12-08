@@ -54,10 +54,18 @@ describe('les quatre formes', () => {
 
         // L'anneau est la seule faite d'arcs.
         expect(dessiner(jauge({ forme: 'anneau' })).querySelectorAll('path')).toHaveLength(6);
+
+        // Le réservoir est le seul à poser un niveau de liquide (§ 331, T7).
+        expect(dessiner(jauge({ forme: 'reservoir' })).querySelector('[data-niveau]')).not.toBeNull();
+
+        // Les secteurs : des parts pleines, une par segment, et le moyeu du compte.
+        const disque = dessiner(jauge({ forme: 'secteurs' }));
+        expect(disque.querySelectorAll('path')).toHaveLength(6);
+        expect(disque.querySelectorAll('circle')).toHaveLength(1);
     });
 
     it('annoncent la forme qu’elles portent', () => {
-        for (const forme of ['anneau', 'barre', 'points', 'aiguille'] as const) {
+        for (const forme of ['anneau', 'barre', 'points', 'aiguille', 'reservoir', 'secteurs'] as const) {
             expect(dessiner(jauge({ forme })).querySelector('svg')?.getAttribute('data-forme')).toBe(forme);
         }
     });
@@ -72,11 +80,13 @@ describe('les quatre formes', () => {
      * du milieu alors que les segments restaient bleus — *vert pour la mauvaise
      * raison.* Il ne regarde donc que les formes elles-mêmes.
      */
-    it.each(['anneau', 'barre', 'points', 'aiguille'] as const)(
+    it.each(['anneau', 'barre', 'points', 'aiguille', 'reservoir', 'secteurs'] as const)(
         'signalent le remplissage complet dans la forme, en %s',
         (forme) => {
             const conteneur = dessiner(jauge({ forme, filledSegments: 6 }));
-            const formes = [...conteneur.querySelectorAll('path, rect, circle, line')];
+            // Le signe d'alerte est rouge lui aussi : on ne regarde que la forme.
+            const formes = [...conteneur.querySelectorAll('path, rect, circle, line')]
+                .filter(f => !f.closest('[data-alerte]'));
             const rouges = formes.filter(f =>
                 (f.getAttribute('fill') ?? '').includes('#ef4444')
                 || (f.getAttribute('stroke') ?? '').includes('#ef4444'));
@@ -84,4 +94,48 @@ describe('les quatre formes', () => {
             expect(rouges.length, `aucune forme rouge en ${forme}`).toBeGreaterThan(0);
         },
     );
+});
+
+/**
+ * **Le danger se lit sans la couleur** (§ 331, T7, C11) : dès l'urgence, un
+ * triangle marqué se pose au coin de chaque forme ; au calme et à la tension,
+ * rien — un signe partout ne signale plus rien.
+ */
+describe('le signe d’alerte', () => {
+    const FORMES = ['anneau', 'barre', 'points', 'aiguille', 'reservoir', 'secteurs'] as const;
+
+    it.each(FORMES)('se pose sur une jauge pleine, en %s', (forme) => {
+        const signe = dessiner(jauge({ forme, filledSegments: 6 })).querySelector('[data-alerte]');
+        expect(signe?.getAttribute('data-alerte')).toBe('critique');
+        expect(signe?.querySelector('title')?.textContent).toBeTruthy();
+    });
+
+    it.each(FORMES)('reste absent au calme, en %s', (forme) => {
+        expect(dessiner(jauge({ forme, filledSegments: 1 })).querySelector('[data-alerte]')).toBeNull();
+    });
+
+    /** C5 : une jauge qui se vide alerte vers le vide, pas vers le plein. */
+    it('suit le sens : une réserve vide alerte, une réserve pleine non', () => {
+        expect(dessiner(jauge({ forme: 'reservoir', sens: 'epuisement', filledSegments: 0 })).querySelector('[data-alerte]')).not.toBeNull();
+        expect(dessiner(jauge({ forme: 'reservoir', sens: 'epuisement', filledSegments: 6 })).querySelector('[data-alerte]')).toBeNull();
+    });
+});
+
+describe('une jauge sous une famille dessinée', () => {
+    /** Les couleurs du thème du jeu, comme l'horloge à côté — pas le cyan du cyberpunk. */
+    it('prend les jetons du thème plutôt que la palette historique', () => {
+        const rendu = (famille?: 'sablier') => render(
+            <NarrativeClock clock={jauge({ forme: 'barre', filledSegments: 1 })} theme="cyberpunk" size={100} famille={famille} />,
+        ).container.querySelector('rect')?.getAttribute('fill');
+        expect(rendu()).toBe('#22d3ee');
+        expect(rendu('sablier')).toBe('var(--app-accent)');
+    });
+
+    it('garde la valeur : seule la silhouette du réservoir change', () => {
+        const niveau = (famille?: 'solaire' | 'sablier') => render(
+            <NarrativeClock clock={jauge({ forme: 'reservoir' })} theme="modern" size={100} famille={famille} />,
+        ).container.querySelector('[data-niveau]')?.getAttribute('data-niveau');
+        expect(niveau('solaire')).toBe(niveau('sablier'));
+        expect(niveau()).toBe(niveau('solaire'));
+    });
 });

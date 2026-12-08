@@ -58,8 +58,8 @@ export const HeureGousset: React.FC<{ lecture: LectureDeLHeure }> = ({ lecture }
                 </g>
                 <circle cx={petit.x} cy={petit.y} r={15} strokeWidth={1} className="text-app-muted" />
                 <Aiguille angle={angles.secondes} longueur={12} centre={petit} className="text-accent" />
-                <g data-aiguille="heures"><Aiguille angle={angles.heures} longueur={46} /></g>
-                <g data-aiguille="minutes"><Aiguille angle={angles.minutes} longueur={68} /></g>
+                <g data-aiguille="heures" data-angle={angles.heures}><Aiguille angle={angles.heures} longueur={46} /></g>
+                <g data-aiguille="minutes" data-angle={angles.minutes}><Aiguille angle={angles.minutes} longueur={68} /></g>
                 <circle cx={C.x} cy={C.y} r={3.5} fill="currentColor" className="text-app-text" />
             </Boitier>
             <div className="flex min-w-0 flex-col gap-2">

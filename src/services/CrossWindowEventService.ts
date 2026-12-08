@@ -564,7 +564,11 @@ class CrossWindowEventService {
                 timerLabel: state.timerLabel,
                 timerDuration: state.timerDuration,
                 horlogeVueParLesJoueurs: state.horlogeVueParLesJoueurs,
-                minuteurVuParLesJoueurs: state.minuteurVuParLesJoueurs
+                minuteurVuParLesJoueurs: state.minuteurVuParLesJoueurs,
+                /* § 331, T9 : le Player Hub dessine l'instrument que voit le meneur. */
+                instruments: state.instruments,
+                familleDeLaCampagne: state.familleDeLaCampagne,
+                disqueDesAspects: state.disqueDesAspects,
             });
         });
     }

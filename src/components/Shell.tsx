@@ -39,6 +39,8 @@ import { useLumiereQuiSuitLaVoix } from '../modules/light/hooks/useLumiereQuiSui
 import { useSonDeLaVideoProjetee } from '../modules/image/useSonDeLaVideoProjetee';
 import { useCorpusDeLaCampagne } from '../modules/session/hooks/useCorpusDeLaCampagne';
 import { useBattementDuMinuteur } from '../modules/clock/useBattementDuMinuteur';
+import { familleDuJeu } from '../modules/clock/instruments/familleDuJeu';
+import { useClockStore } from '../store/useClockStore';
 import { uneSeanceEstOuverte } from '../modules/session/logic/seanceOuverte';
 import type { ThemeID } from '../store/useSessionStore';
 import { useModalStore } from '../stores/useModalStore';
@@ -125,6 +127,15 @@ const Shell: React.FC<ShellProps> = ({ children }) => {
     */
     const jeuDeLaCampagne = useCorpusDeLaCampagne();
     useBattementUlanzi(seanceOuverte, jeuDeLaCampagne);
+    /*
+      **La famille d'instruments du jeu, posée ici une fois** (§ 331, T9,
+      08/12/2026) : Clock-OS la lit, et elle part avec les horloges vers les
+      tablettes et le Player Hub, qui ne connaissent pas le corpus. Ici pour la
+      même raison que l'afficheur : Clock-OS fermé, elle doit encore voyager.
+    */
+    React.useEffect(() => {
+        useClockStore.setState({ familleDeLaCampagne: familleDuJeu(jeuDeLaCampagne), jeuDeLaCampagne });
+    }, [jeuDeLaCampagne]);
 
     /*
       **Et le minuteur bat ici pour exactement la même raison.** Il descendait

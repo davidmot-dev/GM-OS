@@ -36,6 +36,7 @@ const PlayerHub: React.FC = React.memo(() => {
         liveImagePath, liveMediaEstUneVideo, liveVideoBoucle, niveauSonVideo,
         liveEntity, showDice, signalerLesDesPoses, resolvedFavorites,
         horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions,
+        familleDeLHorloge, familleDuMinuteur,
         combatants, currentTurnIdx, round, isCombatProjected,
         activeCampaignWallpaper, voiceLevel
     } = hubSync;
@@ -236,6 +237,8 @@ const PlayerHub: React.FC = React.memo(() => {
                     mode={mode}
                     theme={theme}
                     tensions={tensions}
+                    familleDeLHorloge={familleDeLHorloge}
+                    familleDuMinuteur={familleDuMinuteur}
                 />
 
                 {/* Main Projections Grid */}

@@ -1,3 +1,5 @@
+import type { DisqueDesAspects } from '../logic/migrationDeLHorloge';
+
 /**
  * **Ce que les dessins de Clock-OS reçoivent** — chantier § 331, T5.
  *
@@ -24,6 +26,14 @@ export interface LectureDeLHeure {
     ss: string;
     /** La date telle qu'elle se lit, fête et heure nommée comprises. */
     date: string;
+    /**
+     * Les noms des heures du calendrier du jeu — **seulement** quand il en
+     * nomme chacune (Rêve de Dragon : le Vaisseau… le Château Dormant). T6 : la
+     * roue de l'Astrolabe les écrit dans ses secteurs.
+     */
+    nomsDesHeures?: string[];
+    /** Le disque des aspects de la roue draconique : où poser son +4 (T6, réglage du meneur). */
+    disque?: DisqueDesAspects;
 }
 
 export interface LectureDuMinuteur {
@@ -94,4 +104,72 @@ export function enMinutes(secondes: number): string {
 export function casesAllumees(fraction: number, cases: number): number {
     if (fraction <= 0) return 0;
     return Math.min(cases, Math.max(1, Math.ceil(fraction * cases)));
+}
+
+/**
+ * **La roue des heures** (§ 331, T6 — familles Astrolabe et Solaire). Un secteur
+ * par heure : douze heures nommées pour Rêve de Dragon, sinon le tour du
+ * cadran. Le secteur allumé et l'aiguille se calculent **ensemble**, depuis la
+ * même heure : sur la planche Stitch, le secteur surligné était le voisin de
+ * celui que montrait l'aiguille.
+ */
+export function roueDesHeures(l: Pick<LectureDeLHeure, 'h' | 'm' | 's' | 'minutesParHeure' | 'heuresParTour' | 'nomsDesHeures'>) {
+    const n = l.nomsDesHeures?.length || l.heuresParTour;
+    const rang = ((Math.floor(l.h) % n) + n) % n;
+    const minutes = l.m + l.s / 60;
+    const pas = 360 / n;
+    return {
+        secteurs: n,
+        /** L'heure en cours, de 0 à `secteurs − 1`. */
+        rang,
+        debut: rang * pas,
+        fin: (rang + 1) * pas,
+        aiguille: (rang + minutes / l.minutesParHeure) * pas,
+        /** Le nom écrit dans le secteur `i` : son nom, ou son chiffre (le haut porte le dernier, comme un cadran). */
+        libelle: (i: number) => l.nomsDesHeures?.[i] ?? String(i === 0 ? n : i),
+    };
+}
+
+/**
+ * **Un nom d'heure coupé pour un secteur étroit** : sans son article (« Le
+ * Poisson Acrobate » → « Poisson Acrobate »), puis en deux lignes s'il est
+ * encore long. Le nom entier reste écrit à côté de la roue.
+ */
+export function nomPourLaRoue(nom: string, largeur = 9): string[] {
+    const court = nom.replace(/^(le|la|les)\s+|^l['’]\s*/i, '').trim() || nom;
+    if (court.length <= largeur || !court.includes(' ')) return [court];
+    const mots = court.split(/\s+/);
+    let meilleure: string[] = [court];
+    let ecart = Infinity;
+    for (let i = 1; i < mots.length; i++) {
+        const a = mots.slice(0, i).join(' ');
+        const b = mots.slice(i).join(' ');
+        const e = Math.max(a.length, b.length);
+        if (e < ecart) { ecart = e; meilleure = [a, b]; }
+    }
+    return meilleure;
+}
+
+export interface AspectDuDisque {
+    valeur: '+4' | '+2' | '-2' | '-4';
+    /** L'heure en regard, de 0 à 11. */
+    heure: number;
+}
+
+/**
+ * **Le disque des aspects** de la roue draconique imprimable : le +4 sur une
+ * heure, le −4 à l'opposé (180°), les deux +2 à 120°, les deux −2 à 90° (livre
+ * 2.3.1, p. 155). Mêmes écarts que `ajustementAstral` du Voyageur
+ * (`astrologieDuVoyageur.ts`) : 0 → +4, 4 et 8 → +2, 6 → −4, 3 et 9 → −2.
+ */
+export function aspectsDuDisque(plus4: number): AspectDuDisque[] {
+    const h = (ecart: number) => (((plus4 + ecart) % 12) + 12) % 12;
+    return [
+        { valeur: '+4', heure: h(0) },
+        { valeur: '-4', heure: h(6) },
+        { valeur: '+2', heure: h(4) },
+        { valeur: '+2', heure: h(8) },
+        { valeur: '-2', heure: h(3) },
+        { valeur: '-2', heure: h(9) },
+    ];
 }

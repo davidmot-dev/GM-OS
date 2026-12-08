@@ -70,6 +70,8 @@ const TabletHub: React.FC = () => {
         horlogeVueParLesJoueurs,
         minuteurVuParLesJoueurs,
         minuteurPose,
+        familleDeLHorloge,
+        familleDuMinuteur,
         clues,
         activeCampaignId,
         activeCampaignName,
@@ -328,7 +330,7 @@ const TabletHub: React.FC = () => {
             )}
 
             {estDirect ? (
-                <HubDirect {...{ activeCampaignName, activeCampaignWallpaper, liveImagePath, liveMediaEstUneVideo, liveEntity, resolvedFavorites, horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, sessionSummary }} commandes={commandesDeConnexion} />
+                <HubDirect {...{ activeCampaignName, activeCampaignWallpaper, liveImagePath, liveMediaEstUneVideo, liveEntity, resolvedFavorites, horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, sessionSummary, familleDeLHorloge, familleDuMinuteur }} commandes={commandesDeConnexion} />
             ) : currentTab === 'inventory' ? (
                 <div className="relative z-40 min-h-0 flex-1 overflow-hidden">
                     <HubInventory
@@ -339,24 +341,24 @@ const TabletHub: React.FC = () => {
                         currentCharacterId={characterId ?? undefined}
                         onSelectItem={setSelectedItem}
                         commandes={commandesDeConnexion}
-                        informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions }} />}
+                        informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, familleDeLHorloge, familleDuMinuteur }} />}
                     />
                 </div>
             ) : currentTab === 'cartes' ? (
                 <div className="relative z-40 min-h-0 flex-1 overflow-hidden">
                     <HubMainDeCartes characterId={characterId} commandes={commandesDeConnexion}
-                        informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions }} />} />
+                        informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, familleDeLHorloge, familleDuMinuteur }} />} />
                 </div>
             ) : (
             <div className="relative z-40 min-h-0 flex-1 overflow-hidden">
                 {currentTab === 'modules-du-jeu' && <HubModulesDuJeu commandes={commandesDeConnexion}
-                    informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions }} />} />}
+                    informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, familleDeLHorloge, familleDuMinuteur }} />} />}
                 {currentTab === 'archives' && <HubArchives clues={clues} activeCampaignId={activeCampaignId} onSelectClue={setSelectedClue} commandes={commandesDeConnexion}
-                    informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions }} />} />}
+                    informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, familleDeLHorloge, familleDuMinuteur }} />} />}
                 {currentTab === 'trombinoscope' && <HubTrombinoscope npcs={resolvedNpcs} onSelectNpc={setSelectedNpc} commandes={commandesDeConnexion}
-                    informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions }} />} />}
+                    informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, familleDeLHorloge, familleDuMinuteur }} />} />}
                 {currentTab === 'atlas' && <HubAtlas atlasMaps={resolvedAtlasMaps} onSelectMap={setSelectedAtlasMap} commandes={commandesDeConnexion}
-                    informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions }} />} />}
+                    informations={<HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, familleDeLHorloge, familleDuMinuteur }} />} />}
             </div>
             )}
 

@@ -12,6 +12,8 @@ import { COULEURS_DU_COMPTE } from '../../ulanzi/widgets/compteARebours';
 import { useFermetureParEchap } from '../../../hooks/useFermetureParEchap';
 import { LONGUEUR_DU_RAPPEL, rappelsEnAttente, texteDuRappel } from '../logic/rappelDeLaJauge';
 import BoutonsDuRappel from './BoutonsDuRappel';
+import type { FamilleDInstrument } from '../instruments/familles';
+import { JAUGES_SUGGEREES } from '../instruments/jaugesDesFamilles';
 
 /**
  * **Ce qu'il faudra lancer au bout** — lot 2 (`2026-11-11-rappel-de-jet-du.md`,
@@ -60,7 +62,12 @@ type Jauge = ReturnType<typeof useClockStore.getState>['tensions'][number];
  * recopiée dans un écran est une règle que les trois autres ne connaîtront
  * jamais.*
  */
-export const CarteDeJauge: React.FC<{ clock: Jauge; theme: ClockTheme }> = ({ clock, theme }) => {
+/**
+ * `famille` : celle qui dessine l'horloge (§ 331, T7-T8). La jauge en prend les
+ * couleurs et la silhouette du réservoir ; le choix de la forme marque celles
+ * que la famille suggère, sans en imposer aucune.
+ */
+export const CarteDeJauge: React.FC<{ clock: Jauge; theme: ClockTheme; famille?: FamilleDInstrument }> = ({ clock, theme, famille }) => {
     const { t } = useTranslation('modules');
     const {
         removeTensionClock, updateTensionSegments, changerLaFormeDeLaJauge, changerLaCouleurDeLaJauge,
@@ -143,7 +150,7 @@ export const CarteDeJauge: React.FC<{ clock: Jauge; theme: ClockTheme }> = ({ cl
                     updateTensionSegments(clock.id, -pasDuClicPrincipal(clock));
                 }}
             >
-                <NarrativeClock clock={clock} theme={theme} size={120} />
+                <NarrativeClock clock={clock} theme={theme} size={120} famille={famille} />
             </div>
 
             {/*
@@ -231,6 +238,8 @@ export const CarteDeJauge: React.FC<{ clock: Jauge; theme: ClockTheme }> = ({ cl
                             <span className={etiquette}>{t('clock.agencement.forme')}</span>
                             <ChoixDeLaForme
                                 compact
+                                suggerees={famille ? JAUGES_SUGGEREES[famille] : []}
+                                nomDeLaFamille={famille ? t(`clock.instrument.familles.${famille}`) : undefined}
                                 valeur={clock.forme ?? FORME_PAR_DEFAUT}
                                 onChoisir={(f) => changerLaFormeDeLaJauge(clock.id, f)}
                             />

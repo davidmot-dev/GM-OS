@@ -60,3 +60,32 @@ describe('le Player Hub suit la même règle', () => {
         expect(vue.getByText('Alerte de la station')).toBeTruthy();
     });
 });
+
+/**
+ * § 331, T9 (08/12/2026) : la tablette et le Player Hub dessinent l'instrument
+ * que voit le meneur, réduit à leur place ; sans famille, le rendu d'avant.
+ */
+describe('les instruments du jeu chez les joueurs', () => {
+    it('la tablette dessine la famille de l’horloge et celle du minuteur', () => {
+        const vue = render(<HubHorlogesPubliques {...BASE} horlogeVueParLesJoueurs minuteurVuParLesJoueurs minuteurPose
+            tensions={[{ ...JAUGE, forme: 'reservoir' }]} familleDeLHorloge="solaire" familleDuMinuteur="sablier" />);
+        expect(vue.container.querySelector('[data-aiguille="heures"]')).not.toBeNull();
+        expect(vue.container.querySelector('[data-sable]')).not.toBeNull();
+        expect(vue.getByRole('timer').textContent).toBe('05:42');
+        // La jauge prend la jarre du solaire et les couleurs du thème.
+        expect(vue.container.querySelector('svg[data-forme="reservoir"] [data-niveau]')).not.toBeNull();
+    });
+
+    it('le Player Hub aussi, réduit à son panneau', () => {
+        const vue = render(<HubClockWidgets {...BASE} horlogeVueParLesJoueurs minuteurVuParLesJoueurs minuteurPose
+            tensions={[]} familleDeLHorloge="astrolabe" familleDuMinuteur="solaire" />);
+        expect(vue.container.querySelector('[data-secteur-allume]')).not.toBeNull();
+        expect(vue.container.querySelector('[data-eau]')).not.toBeNull();
+    });
+
+    it('sans famille, le rendu compact d’avant', () => {
+        const vue = render(<HubHorlogesPubliques {...BASE} horlogeVueParLesJoueurs minuteurVuParLesJoueurs={false} minuteurPose tensions={[]} />);
+        expect(vue.container.querySelector('[data-aiguille]')).toBeNull();
+        expect(vue.getByText(/^\d\d:42$/)).toBeTruthy();
+    });
+});

@@ -169,7 +169,32 @@
       "titre": "Instrument",
       "auto": "Automatique — celui du jeu : {{famille}}",
       "a_venir": "(dessin à venir)",
+      "horloge": "Horloge",
+      "minuteur": "Minuteur",
+      "automatique": "Automatique",
+      "du_jeu": "celui du jeu",
+      "compatibilite": "Ce calendrier nomme ses heures : seule la roue de l'Astrolabe les écrit ; ici, le nom se lit dans la date.",
+      "prendre_la_roue": "Prendre l'Astrolabe",
+      "torg": {
+        "titre": "Variantes de Torg, par Cosm",
+        "cosms": {
+          "terre-prime": "Terre Prime",
+          "aysle": "Aysle",
+          "empire-du-nil": "Empire du Nil",
+          "cyberpapaute": "Cyberpapauté",
+          "pan-pacifica": "Pan-Pacifica",
+          "tharkold": "Tharkold",
+          "terre-vivante": "Terre Vivante",
+          "orrorsh": "Orrorsh"
+        }
+      },
       "theme_du_neutre": "— pour l'instrument neutre",
+      "disque": {
+        "titre": "Disque des aspects (+4)",
+        "heure": "+4 sur l'heure en cours",
+        "sur": "+4 sur {{heure}}",
+        "aucun": "Aucun disque"
+      },
       "familles": {
         "terminal": "Terminal",
         "console": "Console de bord",

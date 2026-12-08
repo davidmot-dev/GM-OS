@@ -20,6 +20,7 @@ import {
 import ClockVisualizer from './components/ClockVisualizer';
 import CarteDeJauge from './components/CarteDeJauge';
 import ChoixDeLaForme from './components/ChoixDeLaForme';
+import GalerieDesInstruments from './components/GalerieDesInstruments';
 import ChoixDuSens from './components/ChoixDuSens';
 import { FORME_PAR_DEFAUT, type FormeDeJauge } from './components/formesDeJauge';
 import {
@@ -29,10 +30,11 @@ import { nomDeLaJauge, SEGMENTS_PROPOSES, SEGMENTS_PAR_DEFAUT } from './logic/no
 import { estBissextile, heureNommee } from './logic/formeDuCalendrier';
 import { AtelierDesCalendriers } from './atelier/AtelierDesCalendriers';
 import { useTranslation } from 'react-i18next';
-import { FAMILLES_D_INSTRUMENTS, resoudreLInstrument, type FamilleDInstrument } from './instruments/familles';
-import { familleDuJeu } from './instruments/familleDuJeu';
+import { resoudreLInstrument } from './instruments/familles';
+import { JAUGES_SUGGEREES } from './instruments/jaugesDesFamilles';
+import { estTorg, VARIANTES_DE_TORG } from './instruments/variantesDeTorg';
 import { DESSINS } from './instruments/dessins';
-import { useCorpusDeLaCampagne } from '../session/hooks/useCorpusDeLaCampagne';
+import { symbolesDesHeures } from './instruments/symboles/heuresDraconiques';
 
 
 const ClockDashboard: React.FC = () => {
@@ -46,6 +48,7 @@ const ClockDashboard: React.FC = () => {
     const [sensDesNouvelles, setSensDesNouvelles] = React.useState<SensDeLaJauge>(SENS_PAR_DEFAUT);
     const [nomDeLaNouvelle, setNomDeLaNouvelle] = React.useState('');
     const [atelierOuvert, setAtelierOuvert] = React.useState(false);
+    const [galerieOuverte, setGalerieOuverte] = React.useState<'horloge' | 'minuteur' | null>(null);
 
     /**
      * **Le seul chemin de création d'une jauge**, quel que soit le geste.
@@ -89,6 +92,8 @@ const ClockDashboard: React.FC = () => {
         minuteurVuParLesJoueurs,
         instruments,
         choisirLaFamille,
+        disqueDesAspects,
+        poserLeDisque,
         montrerLHorlogeAuxJoueurs,
         montrerLeMinuteurAuxJoueurs,
         availableCalendars,
@@ -109,12 +114,11 @@ const ClockDashboard: React.FC = () => {
       `familleDuJeu`, demandée par David le 07/12 : « Table jeu → famille
       aussi »), sinon le neutre et ses trois thèmes historiques.
     */
-    const corpus = useCorpusDeLaCampagne();
-    const familleDeCeJeu = familleDuJeu(corpus);
+    /* Posée par le Shell depuis le corpus (T9) : la même valeur part aux tablettes. */
+    const familleDeCeJeu = useClockStore(s => s.familleDeLaCampagne);
+    const jeuDeCeJeu = useClockStore(s => s.jeuDeLaCampagne);
     const familleDeLHorloge = resoudreLInstrument({ choix: instruments.horloge, familleDuJeu: familleDeCeJeu, theme }).famille;
     const familleDuMinuteur = resoudreLInstrument({ choix: instruments.minuteur, familleDuJeu: familleDeCeJeu, theme }).famille;
-    const nomDeFamille = (f: FamilleDInstrument) => t(`clock.instrument.familles.${f}`)
-        + (f !== 'neutre' && !DESSINS[f] ? ` ${t('clock.instrument.a_venir')}` : '');
 
 
     // Fetch calendars on mount
@@ -191,26 +195,71 @@ const ClockDashboard: React.FC = () => {
                         </div>
 
                         {/*
-                          **L'instrument** — une liste simple, que T8 enrichira
-                          (aperçu, choix séparé de l'horloge et du minuteur).
-                          Elle règle les deux à la fois.
+                          **L'instrument** (§ 331, T8 ; David, 08/12 : « fait T7
+                          T8 ») : l'horloge et le minuteur se choisissent chacun,
+                          dans une galerie qui montre chaque famille en petit.
+                          « Automatique » suit le jeu ; rien ne bascule seul.
                         */}
-                        <div>
-                            <label htmlFor="clock-instrument" className="text-xs text-app-text/50 mb-2 block uppercase font-medium">{t('clock.instrument.titre')}</label>
-                            <select
-                                id="clock-instrument"
-                                value={instruments.horloge ?? ''}
-                                onChange={(e) => {
-                                    const famille = (e.target.value || null) as FamilleDInstrument | null;
-                                    choisirLaFamille('horloge', famille);
-                                    choisirLaFamille('minuteur', famille);
-                                }}
-                                className="w-full bg-app-surface/80 border border-app-border rounded-lg p-2 text-xs text-app-text focus:outline-none focus:border-accent"
-                            >
-                                <option value="">{t('clock.instrument.auto', { famille: nomDeFamille(familleDeCeJeu ?? 'neutre') })}</option>
-                                {FAMILLES_D_INSTRUMENTS.map(f => <option key={f} value={f}>{nomDeFamille(f)}</option>)}
-                            </select>
+                        <div className="flex flex-col gap-2">
+                            <span className="text-xs text-app-text/50 block uppercase font-medium">{t('clock.instrument.titre')}</span>
+                            {(['horloge', 'minuteur'] as const).map(instrument => (
+                                <GalerieDesInstruments
+                                    key={instrument}
+                                    instrument={instrument}
+                                    choix={instruments[instrument]}
+                                    familleDuJeu={familleDeCeJeu}
+                                    onChoisir={(famille) => choisirLaFamille(instrument, famille)}
+                                    ouverte={galerieOuverte === instrument}
+                                    onBasculer={() => setGalerieOuverte(o => (o === instrument ? null : instrument))}
+                                    variantes={estTorg(jeuDeCeJeu) ? VARIANTES_DE_TORG : undefined}
+                                />
+                            ))}
+                            {/*
+                              **Un calendrier qui nomme ses heures** : seule la
+                              roue de l'Astrolabe les écrit. On le dit, et on
+                              propose la roue — sans la poser d'office (§ 1 :
+                              « une forme incompatible doit proposer une
+                              alternative, sans conversion silencieuse »).
+                            */}
+                            {mode === 'fantasy' && activeCalendarId && calendars[activeCalendarId]
+                                && heureNommee(calendars[activeCalendarId], 0) && familleDeLHorloge !== 'astrolabe' && (
+                                <p data-compatibilite="heures-nommees" className="rounded-lg border border-app-border bg-app-bg/50 p-2 text-ui-10 leading-snug text-app-text/70">
+                                    {t('clock.instrument.compatibilite')}{' '}
+                                    <button type="button" onClick={() => choisirLaFamille('horloge', 'astrolabe')}
+                                        className="font-semibold text-accent underline underline-offset-2 hover:text-accent/80">
+                                        {t('clock.instrument.prendre_la_roue')}
+                                    </button>
+                                </p>
+                            )}
                         </div>
+
+                        {/*
+                          **Le disque des aspects** de la roue draconique (§ 331,
+                          T6 ; David, 08/12 : « Un choix, l'heure en cours
+                          d'office »). Seulement quand la roue le dessine :
+                          astrolabe, calendrier fantastique aux heures draconiques.
+                        */}
+                        {familleDeLHorloge === 'astrolabe' && mode === 'fantasy' && activeCalendarId
+                            && symbolesDesHeures(calendars[activeCalendarId]?.nomsDesHeures) && (
+                            <div>
+                                <label htmlFor="clock-disque" className="text-xs text-app-text/50 mb-2 block uppercase font-medium">{t('clock.instrument.disque.titre')}</label>
+                                <select
+                                    id="clock-disque"
+                                    value={String(disqueDesAspects)}
+                                    onChange={(e) => {
+                                        const v = e.target.value;
+                                        poserLeDisque(v === 'heure' || v === 'aucun' ? v : Number(v));
+                                    }}
+                                    className="w-full bg-app-surface/80 border border-app-border rounded-lg p-2 text-xs text-app-text focus:outline-none focus:border-accent"
+                                >
+                                    <option value="heure">{t('clock.instrument.disque.heure')}</option>
+                                    {(calendars[activeCalendarId]?.nomsDesHeures ?? []).map((nom, i) => (
+                                        <option key={nom} value={i}>{t('clock.instrument.disque.sur', { heure: nom })}</option>
+                                    ))}
+                                    <option value="aucun">{t('clock.instrument.disque.aucun')}</option>
+                                </select>
+                            </div>
+                        )}
 
                         <div>
                             <label className="text-xs text-app-text/50 mb-2 block uppercase font-medium">
@@ -528,7 +577,8 @@ const ClockDashboard: React.FC = () => {
                             className="bg-app-surface/80 border border-app-border rounded-lg p-2 text-xs text-app-text placeholder:text-app-text/30 focus:outline-none focus:border-accent"
                             onKeyDown={(e) => { if (e.key === 'Enter') creerLaJauge(SEGMENTS_PAR_DEFAUT); }}
                         />
-                        <ChoixDeLaForme valeur={formeDesNouvelles} onChoisir={setFormeDesNouvelles} />
+                        <ChoixDeLaForme valeur={formeDesNouvelles} onChoisir={setFormeDesNouvelles}
+                            suggerees={JAUGES_SUGGEREES[familleDeLHorloge]} nomDeLaFamille={t(`clock.instrument.familles.${familleDeLHorloge}`)} />
                         {/*
                           **Le sens se choisit AVANT la création, pas après.**
                           Un consommable naît plein : le décider après coup
@@ -594,7 +644,7 @@ const ClockDashboard: React.FC = () => {
                       minuteur chevauchait la carte de l'horloge (capture du
                       07/12). `zoom` réduit aussi la place qu'il occupe.
                     */}
-                    <div className={`w-full h-full flex items-center justify-center gap-6 ${timerDuration > 0 ? 'p-6' : 'p-12'}`}>
+                    <div data-instruments="" className={`w-full h-full flex items-center justify-center gap-6 ${timerDuration > 0 ? 'p-6' : 'p-12'}`}>
                         <div className={`flex-1 min-w-0 flex items-center justify-center ${timerDuration > 0 ? '[zoom:0.85]' : ''}`}>
                             <ClockVisualizer theme={theme} timestamp={timestamp} mode={mode} famille={familleDeLHorloge} />
                         </div>
@@ -618,7 +668,7 @@ const ClockDashboard: React.FC = () => {
                     </h3>
                     <div className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-5 pt-2">
                         {tensions.map((clock) => (
-                            <CarteDeJauge key={clock.id} clock={clock} theme={theme} />
+                            <CarteDeJauge key={clock.id} clock={clock} theme={theme} famille={familleDeLHorloge} />
                         ))}
 
                         {tensions.length === 0 && (

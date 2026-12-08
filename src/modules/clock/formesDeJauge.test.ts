@@ -9,9 +9,17 @@ import {
     boiteDeLaForme,
     casesDeLaBarre,
     fractionRemplie,
+    BAS_DU_RESERVOIR,
+    HAUT_DU_RESERVOIR,
+    niveauDuReservoir,
+    partsDuDisque,
     pastillesDeLaJauge,
+    SILHOUETTES_DU_RESERVOIR,
     traitsDuCadran,
+    traitsDuReservoir,
 } from './components/formesDeJauge';
+import { JAUGES_SUGGEREES, silhouettePourLaFamille } from './instruments/jaugesDesFamilles';
+import { FAMILLES_D_INSTRUMENTS } from './instruments/familles';
 
 /**
  * **Les quatre formes de jauge — demandées par David le 2026-08-30.**
@@ -33,8 +41,9 @@ const ABSURDES = [0, -3, Number.NaN, Number.POSITIVE_INFINITY];
 const dansLeRepere = (v: number) => v >= 0 && v <= REPERE;
 
 describe('le catalogue des formes', () => {
-    it('propose les quatre formes, l’anneau en tête', () => {
-        expect(FORMES_DE_JAUGE).toEqual(['anneau', 'barre', 'points', 'aiguille']);
+    /** Le réservoir et les secteurs s'ajoutent après les quatre d'origine (§ 331, T7). */
+    it('propose les six formes, l’anneau en tête', () => {
+        expect(FORMES_DE_JAUGE).toEqual(['anneau', 'barre', 'points', 'aiguille', 'reservoir', 'secteurs']);
     });
 
     /** *Un choix ajouté ne redessine pas ce qui existait.* */
@@ -276,5 +285,90 @@ describe('la fraction remplie', () => {
     it('borne à un même si le compte a débordé', () => {
         expect(fractionRemplie(9, 6)).toBe(1);
         expect(fractionRemplie(-2, 6)).toBe(0);
+    });
+});
+
+/* ───────────────────── Le réservoir et les secteurs (§ 331, T7) ───────────────────── */
+
+describe('le réservoir', () => {
+    /** C4 : le liquide ne sort jamais du vase, même sur une fraction absurde. */
+    it('va du fond au haut, borné', () => {
+        expect(niveauDuReservoir(0)).toBe(BAS_DU_RESERVOIR);
+        expect(niveauDuReservoir(1)).toBe(HAUT_DU_RESERVOIR);
+        expect(niveauDuReservoir(0.5)).toBe((BAS_DU_RESERVOIR + HAUT_DU_RESERVOIR) / 2);
+        expect(niveauDuReservoir(4)).toBe(HAUT_DU_RESERVOIR);
+        expect(niveauDuReservoir(-1)).toBe(BAS_DU_RESERVOIR);
+        expect(niveauDuReservoir(Number.NaN)).toBe(BAS_DU_RESERVOIR);
+    });
+
+    it('porte une graduation par segment, bouts compris', () => {
+        const traits = traitsDuReservoir(6);
+        expect(traits).toHaveLength(7);
+        expect(traits[0].y1).toBe(BAS_DU_RESERVOIR);
+        expect(traits[6].y1).toBe(HAUT_DU_RESERVOIR);
+    });
+
+    it.each(ABSURDES)('ne gradue rien sur %s', (total) => {
+        expect(traitsDuReservoir(total)).toEqual([]);
+    });
+
+    /** Les trois vases tiennent dans le cadre de la forme : rien ne se coupe. */
+    it('loge chaque silhouette dans sa boîte', () => {
+        const boite = boiteDeLaForme('reservoir', 6);
+        for (const d of Object.values(SILHOUETTES_DU_RESERVOIR)) {
+            const nombres = d.match(/-?\d+(\.\d+)?/g)!.map(Number);
+            const xs = nombres.filter((_, i) => i % 2 === 0);
+            const ys = nombres.filter((_, i) => i % 2 === 1);
+            expect(Math.min(...xs)).toBeGreaterThanOrEqual(boite.x);
+            expect(Math.max(...xs)).toBeLessThanOrEqual(boite.x + boite.largeur);
+            expect(Math.min(...ys)).toBeGreaterThanOrEqual(boite.y);
+            expect(Math.max(...ys)).toBeLessThanOrEqual(boite.y + boite.hauteur);
+        }
+    });
+
+    it('prend la jarre au solaire, la colonne au sablier, la fiole ailleurs', () => {
+        expect(silhouettePourLaFamille('solaire')).toBe('jarre');
+        expect(silhouettePourLaFamille('sablier')).toBe('colonne');
+        expect(silhouettePourLaFamille('terminal')).toBe('tube');
+        expect(silhouettePourLaFamille(undefined)).toBe('tube');
+    });
+});
+
+describe('les secteurs', () => {
+    it('découpe une part par segment', () => {
+        expect(partsDuDisque(6)).toHaveLength(6);
+        expect(partsDuDisque(12)).toHaveLength(12);
+    });
+
+    /** Un arc de 360° ne s'écrit pas en une commande : il disparaîtrait. */
+    it('dessine le disque entier pour un seul segment', () => {
+        const [disque] = partsDuDisque(1);
+        expect(disque.match(/A /g)).toHaveLength(2);
+    });
+
+    it('ne pose aucune coordonnée invalide', () => {
+        for (const total of [1, 2, 3, 7, 12, 20]) {
+            for (const d of partsDuDisque(total)) expect(d).not.toMatch(/NaN|Infinity/);
+        }
+    });
+
+    it.each(ABSURDES)('ne découpe rien sur %s', (total) => {
+        expect(partsDuDisque(total)).toEqual([]);
+    });
+});
+
+describe('les jauges que suggère chaque famille', () => {
+    it('couvre les huit familles avec des formes qui existent', () => {
+        for (const famille of FAMILLES_D_INSTRUMENTS) {
+            expect(JAUGES_SUGGEREES[famille].length).toBeGreaterThan(0);
+            for (const forme of JAUGES_SUGGEREES[famille]) expect(FORMES_DE_JAUGE).toContain(forme);
+        }
+    });
+
+    /** Le catalogue du § 3 : colonne de Dune, jarre de RuneQuest, secteurs d'Argyropée. */
+    it('suit le catalogue du dossier', () => {
+        expect(JAUGES_SUGGEREES.sablier).toEqual(expect.arrayContaining(['secteurs', 'reservoir']));
+        expect(JAUGES_SUGGEREES.solaire).toContain('reservoir');
+        expect(JAUGES_SUGGEREES.neutre).toEqual(['anneau', 'barre', 'points']);
     });
 });

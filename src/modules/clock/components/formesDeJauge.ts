@@ -1,5 +1,5 @@
 /**
- * **Les quatre formes d'une jauge de tension — la géométrie, et rien d'autre.**
+ * **Les formes d'une jauge de tension — la géométrie, et rien d'autre.**
  *
  * Demandé par David le 2026-08-30 : *« pouvoir choisir entre 3-4 types de
  * représentations »*. Il n'en existait qu'une, l'anneau segmenté à la *Blades
@@ -18,9 +18,17 @@
  * se reproduire ici.
  */
 
-export type FormeDeJauge = 'anneau' | 'barre' | 'points' | 'aiguille';
+/*
+  **Le réservoir et les secteurs** — chantier § 331, T7 (08/12/2026, David :
+  « fait T7 T8 »). Les planches Stitch gardées le 07/12 les dessinaient : la
+  colonne minérale de Dune, la jarre de RuneQuest (« jarre ou amphore pour
+  l'Oxygène », correction de David), les secteurs hachurés d'Argyropée. Une
+  forme de plus ne change ni le compte, ni le sens, ni la gravité : la règle
+  reste dans `sensDeLaJauge.ts`.
+*/
+export type FormeDeJauge = 'anneau' | 'barre' | 'points' | 'aiguille' | 'reservoir' | 'secteurs';
 
-export const FORMES_DE_JAUGE: readonly FormeDeJauge[] = ['anneau', 'barre', 'points', 'aiguille'];
+export const FORMES_DE_JAUGE: readonly FormeDeJauge[] = ['anneau', 'barre', 'points', 'aiguille', 'reservoir', 'secteurs'];
 
 /**
  * L'anneau reste le défaut, et c'est la migration : les jauges créées avant ce
@@ -231,6 +239,68 @@ export function aiguilleDuCadran(fraction: number): Aiguille {
     };
 }
 
+/* ───────────────────────────── Le réservoir ───────────────────────────── */
+
+/** La silhouette du réservoir : elle suit la famille d'instruments (T7), pas le compte. */
+export type SilhouetteDuReservoir = 'tube' | 'jarre' | 'colonne';
+
+/** Le haut et le bas du liquide : le niveau va de l'un à l'autre. */
+export const HAUT_DU_RESERVOIR = 30;
+export const BAS_DU_RESERVOIR = 92;
+
+/**
+ * Les silhouettes, toutes entre `HAUT_DU_RESERVOIR − 4` et `BAS_DU_RESERVOIR + 2`,
+ * larges de 60 au plus : les graduations tiennent à droite, de 84 à 92.
+ */
+export const SILHOUETTES_DU_RESERVOIR: Record<SilhouetteDuReservoir, string> = {
+    tube: 'M38 27 L62 27 L62 84 Q62 94 50 94 Q38 94 38 84 Z',
+    jarre: 'M42 26 L58 26 L57 33 C74 40 80 56 74 72 C70 84 62 92 56 94 L44 94 C38 92 30 84 26 72 C20 56 26 40 43 33 Z',
+    colonne: 'M36 26 L64 26 L64 30 L60 30 L60 90 L64 90 L64 94 L36 94 L36 90 L40 90 L40 30 L36 30 Z',
+};
+
+/**
+ * **Le niveau du liquide**, en `y` : `BAS` vide, `HAUT` plein. La fraction est
+ * bornée — un niveau hors du vase ne peut pas s'écrire (C4).
+ */
+export function niveauDuReservoir(fraction: number): number {
+    const f = Math.min(1, Math.max(0, Number.isFinite(fraction) ? fraction : 0));
+    return BAS_DU_RESERVOIR - (BAS_DU_RESERVOIR - HAUT_DU_RESERVOIR) * f;
+}
+
+/** Les graduations, une par segment, bouts compris, sur le flanc droit. */
+export function traitsDuReservoir(total: number): TraitDuCadran[] {
+    if (!Number.isFinite(total) || total < 1) return [];
+    return Array.from({ length: total + 1 }, (_, i) => {
+        const y = BAS_DU_RESERVOIR - ((BAS_DU_RESERVOIR - HAUT_DU_RESERVOIR) * i) / total;
+        return { x1: i === 0 || i === total ? 82 : 86, y1: y, x2: 92, y2: y };
+    });
+}
+
+/* ───────────────────────────── Les secteurs ───────────────────────────── */
+
+export const RAYON_DES_SECTEURS = 44;
+
+/**
+ * **Un disque découpé en parts**, une par segment, dans le sens horaire depuis
+ * midi. À la différence de l'anneau, la part se remplit tout entière : le
+ * disque se lit de loin comme une tarte qui se mange.
+ *
+ * Un seul segment est le disque entier — un arc de 360° ne s'écrit pas en une
+ * commande `A`, le tracé disparaîtrait.
+ */
+export function partsDuDisque(total: number): string[] {
+    if (!Number.isFinite(total) || total < 1) return [];
+    const c = CENTRE;
+    const r = RAYON_DES_SECTEURS;
+    if (total === 1) return [`M ${c} ${c - r} A ${r} ${r} 0 1 1 ${c} ${c + r} A ${r} ${r} 0 1 1 ${c} ${c - r} Z`];
+    const pas = (2 * Math.PI) / total;
+    return Array.from({ length: total }, (_, i) => {
+        const a = pointSurLeCercle(r, i * pas - Math.PI / 2);
+        const b = pointSurLeCercle(r, (i + 1) * pas - Math.PI / 2);
+        return `M ${c} ${c} L ${a.x} ${a.y} A ${r} ${r} 0 ${pas > Math.PI ? 1 : 0} 1 ${b.x} ${b.y} Z`;
+    });
+}
+
 /* ──────────────────────── Le cadre de chaque forme ──────────────────────── */
 
 /** La ligne du compte, pour les formes plates. Le cadre s'y appuie. */
@@ -283,6 +353,10 @@ export function boiteDeLaForme(forme: FormeDeJauge, total: number): BoiteDeLaFor
             if (pastilles.length === 0) return carre;
             return platJusquA(Math.max(...pastilles.map(p => p.cy + p.r)));
         }
+
+        // Le compte en tête, le vase dessous.
+        case 'reservoir':
+            return platJusquA(BAS_DU_RESERVOIR + 2);
 
         // Le demi-cadran ne descend pas sous son pivot ; seul le compte le suit.
         case 'aiguille':

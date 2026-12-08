@@ -24,7 +24,7 @@ import {
     type SensDeLaJauge,
     type UsureDUneJauge,
 } from '../modules/clock/logic/sensDeLaJauge';
-import { famillesLisibles, migrerLHorloge, VERSION_DE_L_HORLOGE, type FamillesChoisies } from '../modules/clock/logic/migrationDeLHorloge';
+import { disqueLisible, famillesLisibles, migrerLHorloge, VERSION_DE_L_HORLOGE, type DisqueDesAspects, type FamillesChoisies } from '../modules/clock/logic/migrationDeLHorloge';
 import type { FamilleDInstrument } from '../modules/clock/instruments/familles';
 
 /**
@@ -331,6 +331,28 @@ interface ClockState {
      */
     instruments: FamillesChoisies;
     /**
+     * **Le disque des aspects de la roue de Rêve de Dragon** (§ 331, T6) : où
+     * poser son +4 — l'heure en cours, une heure fixée, ou aucun disque.
+     * Affichage seulement, comme `instruments`.
+     */
+    disqueDesAspects: DisqueDesAspects;
+    /**
+     * **La famille du jeu de la campagne ouverte** (§ 331, T9), posée par le
+     * Shell du meneur depuis le corpus (`familleDuJeu`) ; `null` sans jeu
+     * reconnu. Elle part avec les horloges : la tablette et le Player Hub
+     * résolvent l'instrument comme le meneur (`resoudreLInstrument`), sans
+     * connaître le corpus. **Pas enregistrée** : elle se recalcule à chaque
+     * ouverture, et une campagne fermée ne doit pas laisser la sienne.
+     */
+    familleDeLaCampagne: FamilleDInstrument | null;
+    /**
+     * **Le corpus du jeu de la campagne ouverte** (`torg`, `dune`…), posé avec
+     * `familleDeLaCampagne` par le Shell (§ 331, T12). Clock-OS le lit pour
+     * proposer les variantes de Torg par Cosm. Ni enregistré ni envoyé : seul
+     * l'écran du meneur choisit.
+     */
+    jeuDeLaCampagne: string | null;
+    /**
      * **La cloche sonne-t-elle quand le minuteur atteint zéro ?**
      *
      * *Point C3 du § 12d, tranché par David le 2026-09-05.* `ChimeEngine` —
@@ -440,6 +462,8 @@ interface ClockState {
     montrerLeMinuteurAuxJoueurs: (vu: boolean) => void;
     /** Choisit la famille d'un instrument ; `null` le rend à la famille du jeu. */
     choisirLaFamille: (instrument: keyof FamillesChoisies, famille: FamilleDInstrument | null) => void;
+    /** Pose le +4 du disque des aspects : `'heure'`, une heure de 0 à 11, ou `'aucun'`. */
+    poserLeDisque: (disque: DisqueDesAspects) => void;
     /** Allume ou éteint la cloche de fin de minuteur. */
     basculerLaSonnerie: () => void;
     /** Écrit (ou efface, texte vide ou `null`) ce qu'il faudra lancer au bout de la jauge (lot 2). */
@@ -514,6 +538,9 @@ export const useClockStore = create<ClockState>()(
             horlogeVueParLesJoueurs: true,
             minuteurVuParLesJoueurs: true,
             instruments: { horloge: null, minuteur: null },
+            disqueDesAspects: 'heure',
+            familleDeLaCampagne: null,
+            jeuDeLaCampagne: null,
             sonnerieDuMinuteur: true,
 
             setMode: (mode) => set({ mode }),
@@ -783,6 +810,7 @@ export const useClockStore = create<ClockState>()(
             choisirLaFamille: (instrument, famille) => set((etat) => ({
                 instruments: famillesLisibles({ ...etat.instruments, [instrument]: famille }),
             })),
+            poserLeDisque: (disque) => set({ disqueDesAspects: disqueLisible(disque) }),
 
             basculerLaSonnerie: () => set((etat) => ({ sonnerieDuMinuteur: !etat.sonnerieDuMinuteur })),
 
@@ -983,6 +1011,7 @@ export const useClockStore = create<ClockState>()(
                 horlogeVueParLesJoueurs: state.horlogeVueParLesJoueurs,
                 minuteurVuParLesJoueurs: state.minuteurVuParLesJoueurs,
                 instruments: state.instruments,
+                disqueDesAspects: state.disqueDesAspects,
                 sonnerieDuMinuteur: state.sonnerieDuMinuteur
             }),
             /*
@@ -1015,6 +1044,7 @@ export const useClockStore = create<ClockState>()(
             onRehydrateStorage: () => (etat) => {
                 /* Un choix de famille abîmé dans le stockage, même à la bonne version, vaut « automatique ». */
                 if (etat) etat.instruments = famillesLisibles(etat.instruments);
+                if (etat) etat.disqueDesAspects = disqueLisible(etat.disqueDesAspects);
                 if (etat && !horodatageValide(etat.timestamp)) {
                     console.warn(
                         `[Clock-OS] Horodatage persisté inutilisable (${String(etat.timestamp)}) — `

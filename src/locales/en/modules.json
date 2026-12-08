@@ -169,7 +169,32 @@
       "titre": "Instrument",
       "auto": "Automatic — the game's: {{famille}}",
       "a_venir": "(drawing to come)",
+      "horloge": "Clock",
+      "minuteur": "Timer",
+      "automatique": "Automatic",
+      "du_jeu": "the game's",
+      "compatibilite": "This calendar names its hours: only the Astrolabe wheel writes them; here, the name reads in the date.",
+      "prendre_la_roue": "Use the Astrolabe",
+      "torg": {
+        "titre": "Torg variants, by cosm",
+        "cosms": {
+          "terre-prime": "Core Earth",
+          "aysle": "Aysle",
+          "empire-du-nil": "Nile Empire",
+          "cyberpapaute": "Cyberpapacy",
+          "pan-pacifica": "Pan-Pacifica",
+          "tharkold": "Tharkold",
+          "terre-vivante": "Living Land",
+          "orrorsh": "Orrorsh"
+        }
+      },
       "theme_du_neutre": "— for the neutral instrument",
+      "disque": {
+        "titre": "Aspect disc (+4)",
+        "heure": "+4 on the current hour",
+        "sur": "+4 on {{heure}}",
+        "aucun": "No disc"
+      },
       "familles": {
         "terminal": "Terminal",
         "console": "Ship console",

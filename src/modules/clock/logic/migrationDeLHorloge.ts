@@ -26,8 +26,9 @@ import { estUneFamille, type FamilleDInstrument } from '../instruments/familles'
 /**
  * 1 — 07/12/2026 : l'horloge et le minuteur se séparent (T3).
  * 2 — 07/12/2026 : le meneur peut choisir la famille de chaque instrument (T4).
+ * 3 — 08/12/2026 : le disque des aspects de la roue de Rêve de Dragon (T6).
  */
-export const VERSION_DE_L_HORLOGE = 2;
+export const VERSION_DE_L_HORLOGE = 3;
 
 /** Le choix du meneur pour chaque instrument ; `null` = automatique, la famille du jeu. */
 export interface FamillesChoisies {
@@ -48,6 +49,24 @@ export function famillesLisibles(valeur: unknown): FamillesChoisies {
     };
 }
 
+/**
+ * **Où le meneur pose le +4 du disque des aspects** — la roue draconique
+ * imprimable (`Roue draconique imprimable.pdf`, dossier Rêve de Dragon du NAS) :
+ * un disque qui tourne sur la roue des heures, le +4 sur une heure, et ses
+ * lignes vers le −4, les deux +2 et les deux −2 (livre 2.3.1, p. 155).
+ * David, 08/12/2026 : « Un choix, l'heure en cours d'office » — `'heure'` suit
+ * l'alidade, un nombre de 0 à 11 fixe le +4 sur cette heure, `'aucun'` retire
+ * le disque.
+ */
+export type DisqueDesAspects = 'heure' | 'aucun' | number;
+
+/** Un réglage illisible revient au défaut, l'heure en cours. */
+export function disqueLisible(valeur: unknown): DisqueDesAspects {
+    if (valeur === 'aucun') return 'aucun';
+    if (typeof valeur === 'number' && Number.isInteger(valeur) && valeur >= 0 && valeur < 12) return valeur;
+    return 'heure';
+}
+
 const MODES_DE_L_HEURE = ['realtime', 'static', 'fantasy'] as const;
 
 type Enregistre = Record<string, unknown>;
@@ -57,6 +76,8 @@ export function migrerLHorloge(enregistre: unknown, version: number): Enregistre
     if (version < 1) reprendreLaVersion0(etat);
     /* Version 2 : aucun choix enregistré avant elle — tout reste automatique ; un choix abîmé aussi. */
     etat.instruments = famillesLisibles(etat.instruments);
+    /* Version 3 : pas de disque avant elle — il suit l'heure en cours. */
+    etat.disqueDesAspects = disqueLisible(etat.disqueDesAspects);
     return etat;
 }
 
