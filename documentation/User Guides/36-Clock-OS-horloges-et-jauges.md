@@ -229,7 +229,7 @@ solaire pour l'heure et un terminal pour le décompte, si la scène le veut.
 | **Montre de gousset** | Chiffres romains, petite trotteuse | Chronographe | Crimes |
 | **Cadran solaire** | L'ombre du gnomon pointe l'heure | **Clepsydre** : l'eau est le temps qui reste | RuneQuest, Barbarians of Lemuria |
 | **Sablier** | L'heure au cœur d'anneaux gravés | Sablier | Dune, Symbaroum, Argyropée, Pénombre |
-| **Astrolabe et roue des heures** | Une roue, un secteur par heure | Sablier | Nephilim, Pendragon, Rêve de Dragon |
+| **Astrolabe et roue des heures** | Un astrolabe : anneau de suspension, limbe aux heures, tympan, araignée qui tourne avec l'heure, alidade | Le même astrolabe : la durée sur le limbe, le temps qui reste en arc jusqu'à l'alidade | Nephilim, Pendragon, Rêve de Dragon |
 | **Neutre** | Le rendu d'avant, en trois thèmes | Le rendu d'avant | BRP, Within, un jeu sans thème |
 
 - **Les couleurs sont celles du thème du jeu** : la famille ne donne que la forme. Le même terminal

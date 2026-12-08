@@ -70,3 +70,13 @@ David : « On passe en revue les choix ? », puis, famille par famille : Alien �
 | Neutre (thème de base) | `12988130184342695573` | GM-OS tel qu'on le connaît, mais mis en ordre : 21:42 avec les secondes, minuteur sur barre, jauges en anneau, barre et points, cyan. Le Hub agrandit l'heure et le minuteur, mais ses jauges restent petites pour une lecture à quatre mètres. || **Gardée** ; défauts corrigés à l'intégration. |
 
 David, 07/12 : « **Oui je garde** » — les huit planches, avec les corrections relevées (jarre ou amphore pour l'« Oxygène » de RuneQuest, texte du minuteur de la console, secteur et icône de la roue de Rêve de Dragon, jauges plus grandes sur le Hub). Le même « Oui » valide la règle de visibilité proposée avec les planches : **une jauge vue par les joueurs reste visible quand l'horloge est cachée** (C16). T2 est close.
+
+## L'astrolabe redessiné — 08/12/2026
+
+David, 08/12, sur une capture de la galerie du minuteur : « l'astrolab ne ressemble pas vraiment à un astrolab ». La famille reprenait le sablier de la famille Sablier pour son minuteur (§ 3 bis), et son horloge n'était qu'une roue de secteurs. À la question « quoi refaire » : **« Les deux »** ; pour le dessin : **« Planche Stitch d'abord »**.
+
+Projet Stitch `2480353911491932198` (« Clock-OS — Astrolabe, horloge et minuteur (08/12) »), couleurs et polices de Rêve de Dragon comme la planche du 07/12. Prompt : un astrolabe planisphérique vu de face — trône et anneau de suspension, mère au **limbe gradué** portant les douze heures nommées, **tympan** aux almucantarats, **araignée** ajourée à pointes d'étoiles, **alidade** sur l'heure (le Serpent) ; le **minuteur** est le même instrument, limbe gradué de 0 à 10 minutes, le temps restant en **arc épais le long du limbe** jusqu'à l'alidade ; une rangée à 160 px pour la tablette. Image : [astrolabe-2026-12-08.png](stitch/horloge/astrolabe-2026-12-08.png).
+
+Relecture (08/12) : l'instrument se reconnaît, même à 160 px. Défauts à corriger à l'intégration : l'araignée est un cercle décentré à crochets, pas un vrai réseau (écliptique excentrée, pointes d'étoiles) ; le limbe du minuteur est chiffré à rebours d'un côté (9, 8, 7, 6 à gauche) ; la planche ne montre ni l'anneau des symboles du livre ni le disque des aspects, qui restent sur la roue de Rêve de Dragon.
+
+David, 08/12 : **« Garder, avec ces corrections »** — araignée en vrai réseau, graduation du minuteur dans le sens des aiguilles, anneau des symboles et disque des aspects gardés pour Rêve de Dragon.
