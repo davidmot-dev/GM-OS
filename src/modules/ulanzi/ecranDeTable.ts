@@ -4,6 +4,8 @@ import {
 } from './widgets/librairie';
 import type { MinuteurAAfficher } from './widgets/minuteur';
 import type { TempsAAfficher } from './widgets/heureDuMonde';
+import type { FamilleDInstrument } from '../clock/instruments/familles';
+import type { LectureDeLHeure } from '../clock/instruments/lectures';
 
 /**
  * **L'écran de table** — Fire HD 8, registre § 256, T12.
@@ -38,8 +40,12 @@ export interface OrdreAAfficher { round: number; actif: string; suivants: string
 
 export type TuileDeLEcran =
     | { forme: 'jauge'; id: string; nom: string; valeur: number; max?: number; min?: number; couleur?: string; seVide?: boolean }
-    | { forme: 'compte-a-rebours'; id: string; nom: string; restant: number; duree: number; couleur?: string }
-    | { forme: 'temps'; id: string; nom: string; temps: TempsAAfficher; maintenant: number; couleur?: string }
+    | { forme: 'compte-a-rebours'; id: string; nom: string; restant: number; duree: number; couleur?: string
+        /** L'instrument qui le dessine (§ 331), absent pour le neutre ; et s'il court, que le sablier coule. */
+        famille?: FamilleDInstrument; enMarche?: boolean; libelle?: string }
+    | { forme: 'temps'; id: string; nom: string; temps: TempsAAfficher; maintenant: number; couleur?: string
+        /** L'instrument qui la dessine (§ 331), absent pour le neutre ; le tour du cadran selon le calendrier. */
+        famille?: FamilleDInstrument; minutesParHeure?: number; heuresParTour?: number }
     | { forme: 'rang'; id: string; nom: string; ordre: OrdreAAfficher };
 
 export interface EtatDeLEcran {
@@ -82,11 +88,31 @@ export function horlogesPourLEcran(etat: Parameters<typeof horlogesPourLaTable>[
     return horlogesPourLaTable({ ...etat, tensions: (etat.tensions ?? []).map(t => ({ ...t, surLAfficheur: true })) });
 }
 
+/**
+ * **Les instruments de Clock-OS sur l'écran** (David, 08/12/2026 : « l'écran de table n'affiche
+ * pas bien », les modèles choisis pour l'horloge et le minuteur n'y paraissaient pas ; § 331).
+ * Résolus chez le meneur comme pour les tablettes (choix → jeu → neutre) ; le neutre garde les
+ * grands chiffres de l'écran, et ne voyage donc pas.
+ */
+export interface DessinsDeLEcran {
+    horloge?: FamilleDInstrument;
+    minuteur?: FamilleDInstrument;
+    minuteurEnMarche?: boolean;
+    /** Le nom du minuteur, déjà montré aux tablettes ; le dessin l'écrit sous le cadran. */
+    libelleDuMinuteur?: string;
+    minutesParHeure?: number;
+    heuresParTour?: number;
+}
+
 export function composerLEcranDeTable(
     systemId: string | null | undefined,
     selection: SelectionParJeu | undefined,
-    monde: Omit<MondeDesWidgets, 'instruments'> & { ordre: OrdreAAfficher | null },
+    monde: Omit<MondeDesWidgets, 'instruments'> & { ordre: OrdreAAfficher | null; dessins?: DessinsDeLEcran },
 ): EtatDeLEcran {
+    const d = monde.dessins ?? {};
+    const dessine = (f?: FamilleDInstrument) => (f && f !== 'neutre' ? f : undefined);
+    const familleDuMinuteur = dessine(d.minuteur);
+    const familleDeLHorloge = dessine(d.horloge);
     const choisi = !!(systemId && selection?.[systemId]?.length);
     const tuiles = widgetsActifs(systemId, selection, CATALOGUE_DE_L_ECRAN).flatMap(({ widget, couleur }): TuileDeLEcran[] => {
         switch (widget.id) {
@@ -96,9 +122,11 @@ export function composerLEcranDeTable(
                 return monde.horloges.map(h => ({ forme: 'jauge', id: `horloge:${h.id}`, nom: h.nom, valeur: h.remplis, max: h.total,
                     couleur: h.couleur ?? couleur, seVide: h.seVide }));
             case 'minuteur':
-                return monde.minuteur ? [{ forme: 'compte-a-rebours', id: 'minuteur', nom: widget.nom, ...(monde.minuteur as MinuteurAAfficher), couleur }] : [];
+                return monde.minuteur ? [{ forme: 'compte-a-rebours', id: 'minuteur', nom: widget.nom, ...(monde.minuteur as MinuteurAAfficher), couleur,
+                    ...(familleDuMinuteur ? { famille: familleDuMinuteur, enMarche: !!d.minuteurEnMarche, ...(d.libelleDuMinuteur ? { libelle: d.libelleDuMinuteur } : {}) } : {}) }] : [];
             case 'heure':
-                return monde.temps ? [{ forme: 'temps', id: 'heure', nom: widget.nom, temps: monde.temps, maintenant: monde.maintenant, couleur }] : [];
+                return monde.temps ? [{ forme: 'temps', id: 'heure', nom: widget.nom, temps: monde.temps, maintenant: monde.maintenant, couleur,
+                    ...(familleDeLHorloge ? { famille: familleDeLHorloge, minutesParHeure: d.minutesParHeure ?? 60, heuresParTour: d.heuresParTour ?? 12 } : {}) }] : [];
             case 'reserves':
                 return monde.reserves.map(r => ({ forme: 'jauge', id: `reserve:${r.id}`, nom: r.nom, valeur: r.valeur, min: r.min, max: r.max, couleur }));
             default:
@@ -123,6 +151,30 @@ export function lireLeTemps(temps: TempsAAfficher, maintenant: number): { haut?:
     }
     const date = new Date(temps.mode === 'realtime' ? maintenant : temps.timestamp);
     return { heure: `${deuxChiffres(date.getHours())}:${deuxChiffres(date.getMinutes())}` };
+}
+
+/**
+ * **L'heure de l'écran, lue pour un instrument** (§ 331) : la même lecture que Clock-OS donne à
+ * ses dessins, depuis ce que la Fire reçoit. Sans les noms des heures, qui ne voyagent pas (la
+ * roue de Rêve de Dragon porte des chiffres, comme sur les tablettes) ; une date fantastique n'a
+ * pas de secondes.
+ */
+export function lectureDeLHeureDeLEcran(
+    tuile: Extract<TuileDeLEcran, { forme: 'temps' }>, maintenant: number,
+): LectureDeLHeure {
+    const f = tuile.temps.dateFantastique;
+    const fantastique = tuile.temps.mode === 'fantasy' && f;
+    const date = new Date(tuile.temps.mode === 'realtime' ? maintenant : tuile.temps.timestamp);
+    const h = fantastique ? f.heure : date.getHours();
+    const m = fantastique ? f.minute : date.getMinutes();
+    const s = fantastique ? 0 : date.getSeconds();
+    return {
+        h, m, s,
+        minutesParHeure: tuile.minutesParHeure ?? 60,
+        heuresParTour: tuile.heuresParTour ?? 12,
+        hh: deuxChiffres(h), mm: deuxChiffres(m), ss: deuxChiffres(s),
+        date: fantastique ? `${f.jour} ${f.mois}` : date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }),
+    };
 }
 
 const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;

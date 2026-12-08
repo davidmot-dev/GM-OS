@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { composerLEcranDeTable, horlogesPourLEcran, ordreDuTourPourLaTable, CATALOGUE_DE_L_ECRAN, etatDuWidgetDeLEcran } from './ecranDeTable';
+import { composerLEcranDeTable, horlogesPourLEcran, ordreDuTourPourLaTable, CATALOGUE_DE_L_ECRAN, etatDuWidgetDeLEcran, lectureDeLHeureDeLEcran } from './ecranDeTable';
 import { useUlanziStore } from './useUlanziStore';
 
 /**
@@ -65,6 +65,35 @@ describe('composer l’écran', () => {
     });
     it('les widgets de Blade Runner ne sont pas encore au catalogue de l’écran', () => {
         expect(CATALOGUE_DE_L_ECRAN.map(w => w.id)).toEqual(['ordre', 'horloges', 'minuteur', 'heure', 'reserves']);
+    });
+});
+
+/**
+ * **Les instruments de Clock-OS sur l'écran** (David, 08/12/2026, sur la Fire : les modèles choisis
+ * pour l'horloge et le minuteur n'y paraissaient pas ; § 331).
+ */
+describe('les instruments sur l’écran', () => {
+    const monde = { ...MONDE, minuteur: { restant: 0, duree: 60 }, temps: { mode: 'static' as const, timestamp: new Date(2026, 11, 8, 21, 7, 30).getTime() } };
+
+    it('la tuile porte l’instrument résolu, le minuteur sa marche et son nom', () => {
+        const ecran = composerLEcranDeTable(JEU, sel('minuteur', 'heure'), { ...monde,
+            dessins: { horloge: 'astrolabe', minuteur: 'sablier', minuteurEnMarche: true, libelleDuMinuteur: 'TEST', minutesParHeure: 120, heuresParTour: 12 } });
+        expect(ecran.tuiles[0]).toMatchObject({ forme: 'compte-a-rebours', famille: 'sablier', enMarche: true, libelle: 'TEST' });
+        expect(ecran.tuiles[1]).toMatchObject({ forme: 'temps', famille: 'astrolabe', minutesParHeure: 120, heuresParTour: 12 });
+    });
+
+    it('le neutre ne voyage pas : l’écran garde ses grands chiffres', () => {
+        const ecran = composerLEcranDeTable(JEU, sel('minuteur', 'heure'), { ...monde, dessins: { horloge: 'neutre', minuteur: 'neutre' } });
+        for (const tuile of ecran.tuiles) expect(tuile).not.toHaveProperty('famille');
+        expect(composerLEcranDeTable(JEU, sel('heure'), monde).tuiles[0]).not.toHaveProperty('famille');
+    });
+
+    it('lit l’heure pour le dessin : secondes du temps réel, pas de secondes en date fantastique', () => {
+        const [tuile] = composerLEcranDeTable(JEU, sel('heure'), { ...monde, dessins: { horloge: 'gousset' } }).tuiles;
+        if (tuile.forme !== 'temps') throw new Error('tuile temps attendue');
+        expect(lectureDeLHeureDeLEcran(tuile, 0)).toMatchObject({ h: 21, m: 7, s: 30, hh: '21', mm: '07', ss: '30', minutesParHeure: 60, heuresParTour: 12 });
+        const fantastique = { ...tuile, temps: { mode: 'fantasy' as const, timestamp: 0, dateFantastique: { jour: 14, mois: 'Vaisseau', annee: 1, heure: 3, minute: 95 } }, minutesParHeure: 120 };
+        expect(lectureDeLHeureDeLEcran(fantastique, 0)).toMatchObject({ h: 3, m: 95, s: 0, minutesParHeure: 120, date: '14 Vaisseau' });
     });
 });
 

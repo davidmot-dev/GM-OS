@@ -5,7 +5,10 @@ import { usePleinEcranAuToucher } from '../hooks/usePleinEcranAuToucher';
 import { BoutonChangerDeRole } from './BoutonChangerDeRole';
 import { useEcranDeTable } from '../modules/ulanzi/useEcranDeTable';
 import { enMinutesSecondes } from '../modules/ulanzi/widgets/minuteur';
-import { lireLeTemps, type TuileDeLEcran } from '../modules/ulanzi/ecranDeTable';
+import { lectureDeLHeureDeLEcran, lireLeTemps, type TuileDeLEcran } from '../modules/ulanzi/ecranDeTable';
+import { DESSINS } from '../modules/clock/instruments/dessins';
+import { lireLeMinuteur } from '../modules/clock/instruments/lectures';
+import { AjusteALaPlace } from '../modules/clock/components/AjusteALaPlace';
 
 /**
  * **L'écran de table** (`?window=ecran-de-table`) — Fire HD 8, registre § 256, T13.
@@ -65,7 +68,38 @@ const Etiquette = ({ children }: { children: React.ReactNode }) => (
     </span>
 );
 
+/**
+ * **L'instrument choisi dans Clock-OS, en grand** (David, 08/12/2026 : « l'écran de table n'affiche
+ * pas bien » — les modèles choisis pour l'horloge et le minuteur n'y paraissaient pas ; § 331). Le
+ * dessin des tablettes, agrandi pour remplir la tuile ; posé hors du flux pour que sa taille
+ * naturelle, mesurée avant l'agrandissement, ne pousse jamais la grille.
+ */
+function Instrument({ children }: { children: React.ReactNode }) {
+    return (
+        <div className="relative min-h-0 flex-1">
+            <div className="absolute inset-0"><AjusteALaPlace remplir>{children}</AjusteALaPlace></div>
+        </div>
+    );
+}
+
 function Tuile({ tuile, maintenant }: { tuile: TuileDeLEcran; maintenant: number }) {
+    const dessin = (tuile.forme === 'temps' || tuile.forme === 'compte-a-rebours') && tuile.famille ? DESSINS[tuile.famille] : undefined;
+    if (dessin && tuile.forme === 'compte-a-rebours') {
+        return (
+            <Cadre nom={tuile.nom} teinte="text-accent">
+                <Instrument><dessin.Minuteur lecture={lireLeMinuteur({
+                    restant: tuile.restant, duree: tuile.duree, enMarche: !!tuile.enMarche, libelle: tuile.libelle ?? '',
+                })} /></Instrument>
+            </Cadre>
+        );
+    }
+    if (dessin && tuile.forme === 'temps') {
+        return (
+            <Cadre nom={tuile.nom} teinte="text-accent">
+                <Instrument><dessin.Heure lecture={lectureDeLHeureDeLEcran(tuile, maintenant)} /></Instrument>
+            </Cadre>
+        );
+    }
     if (tuile.forme === 'rang') {
         return (
             <Cadre nom={tuile.nom} teinte="text-accent" droite={<Etiquette>Tour {tuile.ordre.round}</Etiquette>}>
@@ -154,13 +188,19 @@ function Tuile({ tuile, maintenant }: { tuile: TuileDeLEcran; maintenant: number
 const EcranDeTable: React.FC = () => {
     const { connexion, ecran } = useEcranDeTable();
     // L'heure réelle avance seule ; le reste ne bouge que quand le poste renvoie l'écran.
+    // Une horloge dessinée a une trotteuse : la seconde, au lieu du quart de minute des chiffres.
+    const tuilesRecues = ecran?.tuiles;
+    const trotteuse = !!tuilesRecues?.some(t => t.forme === 'temps' && t.famille && DESSINS[t.famille]);
     const [maintenant, setMaintenant] = useState(() => Date.now());
-    useEffect(() => { const id = setInterval(() => setMaintenant(Date.now()), 15_000); return () => clearInterval(id); }, []);
+    useEffect(() => {
+        const id = setInterval(() => setMaintenant(Date.now()), trotteuse ? 1_000 : 15_000);
+        return () => clearInterval(id);
+    }, [trotteuse]);
 
     // Plein écran au premier toucher : la barre d'adresse de Firefox mangeait un sixième de la Fire.
     const { pleinEcran, demander: passerEnPleinEcran } = usePleinEcranAuToucher();
 
-    const tuiles = ecran?.tuiles ?? [];
+    const tuiles = tuilesRecues ?? [];
     const message = connexion !== 'connecte' ? 'Connexion au poste du meneur…'
         : !ecran?.choisi ? 'Aucun widget choisi pour l’écran de table.'
         : 'Rien à montrer pour l’instant.';

@@ -92,9 +92,10 @@ for (const taille of [
     const projection = direct.getByRole('region', { name: 'Projection du meneur' });
     const chroniques = direct.getByRole('region', { name: 'Chroniques de séance' });
     await expect(chroniques.getByText('Aucun résumé public.', { exact: true })).toBeVisible();
-    const p = await projection.boundingBox(), c = await chroniques.boundingBox();
-    if (taille.nom === 'paysage') expect(p!.x + p!.width).toBeLessThanOrEqual(c!.x);
-    else expect(p!.y + p!.height).toBeLessThanOrEqual(c!.y);
+    /* Rien de projeté, pas de cadre vide (David, 08/12/2026, sur la Fire) : les horloges prennent la largeur. */
+    await expect(projection).toHaveCount(0);
+    const horloges = await direct.getByLabel('Horloges publiques').boundingBox();
+    expect(horloges!.width).toBeGreaterThan(page.viewportSize()!.width * 0.6);
     await capturer(page, taille.nom);
 
     // Le choix, la surcouche de fiche et son retour gardent leurs gestes existants.
@@ -110,6 +111,9 @@ for (const taille of [
     await gmos.fenetre.evaluate(plan => (window as unknown as Magasins).useImageStore.getState().projectUrl(plan), PLAN);
     await expect(projection.locator('img').first()).toBeVisible({ timeout: 15_000 });
     await expect.poll(() => projection.locator('img').first().evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const p = await projection.boundingBox(), c = await chroniques.boundingBox();
+    if (taille.nom === 'paysage') expect(p!.x + p!.width).toBeLessThanOrEqual(c!.x);
+    else expect(p!.y + p!.height).toBeLessThanOrEqual(c!.y);
     await chroniques.locator('div.overflow-auto').evaluate(element => { element.scrollTop = element.scrollHeight; });
     await verifierLaNavigation(page);
     await capturer(page, taille.nom + '-projection');

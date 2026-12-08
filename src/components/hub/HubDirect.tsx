@@ -38,16 +38,22 @@ export const HubDirect: React.FC<HubDirectProps> = ({
                 barreDOutils={commandes}
                 className="mx-auto max-w-7xl"
             >
-                <div className="flex min-h-full flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-                    <Panneau aria-label="Projection du meneur" habillage="libre" className="order-2 min-h-[220px] min-w-0 flex-1 border border-app-border bg-app-surface/30 p-3 lg:order-1">
+                {/*
+                  **Rien de projeté, pas de cadre** (David, 08/12/2026, sur la Fire : « la
+                  tablette Joueur affiche un cadre en plus vide »). La zone de projection
+                  occupait les deux tiers du paysage même vide ; elle ne paraît plus
+                  qu'avec une image ou une fiche, et les horloges prennent alors la largeur.
+                */}
+                <div className={`flex min-h-full flex-col gap-4 ${nombre > 0 ? 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}`}>
+                    {nombre > 0 && <Panneau aria-label="Projection du meneur" habillage="libre" className="order-2 min-h-[220px] min-w-0 flex-1 border border-app-border bg-app-surface/30 p-3 lg:order-1">
                         <div className={`grid w-full grid-cols-1 gap-4 ${nombre > 1 ? 'sm:grid-cols-2' : ''}`}>
                             {imageProjetee && <HubProjectionCard src={liveImagePath!} count={nombre} />}
                             {liveEntity && <HubProjectionCard entity={liveEntity} count={nombre} />}
                             {favoris.map(fav => <HubProjectionCard key={fav.id} entity={fav} count={nombre} />)}
                         </div>
-                    </Panneau>
+                    </Panneau>}
                     <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
-                        <HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, familleDeLHorloge, familleDuMinuteur }} colonneEnPaysage />
+                        <HubHorlogesPubliques {...{ horlogeVueParLesJoueurs, minuteurVuParLesJoueurs, minuteurPose, timestamp, mode, theme, tensions, familleDeLHorloge, familleDuMinuteur }} colonneEnPaysage={nombre > 0} />
                         <Panneau aria-label="Chroniques de séance" className="order-3 min-w-0 p-3 lg:flex-1">
                             <h2 className="mb-3 flex items-center gap-2 text-[14px] font-bold text-app-text"><BookOpen aria-hidden="true" size={16} />Chroniques de séance</h2>
                             <div className="max-h-[240px] overflow-auto">

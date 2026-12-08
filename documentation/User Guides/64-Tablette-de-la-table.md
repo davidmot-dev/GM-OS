@@ -158,10 +158,16 @@ réglable même si l'Ulanzi est éteint, et **distincte** de la sélection de l'
 | Widget | Ce qu'il montre | Il faut |
 | --- | --- | --- |
 | **Ordre du tour** | qui joue, en grand, le tour, et les deux suivants | le **combat projeté** |
-| **Horloges de tension** | chaque jauge, en chiffres et en segments | l'**horloge projetée**, et la jauge **Vue par les joueurs** |
-| **Minuteur** | le compte à rebours | l'horloge projetée, un minuteur lancé |
-| **Heure du monde** | la date et l'heure (et le nom de l'heure du calendrier, s'il en a) | l'horloge projetée |
+| **Horloges de tension** | chaque jauge, en chiffres et en segments | la jauge **Vue par les joueurs** (son œil) |
+| **Minuteur** | le compte à rebours | le **minuteur montré aux joueurs** (bouton 🖥️ de la section Minuteur), un minuteur réglé |
+| **Heure du monde** | la date et l'heure (et le nom de l'heure du calendrier, s'il en a) | l'**horloge montrée aux joueurs** (bouton 🖥️ du visualiseur) |
 | **Réserves de table** | les réserves du jeu visibles des joueurs | un jeu qui en déclare |
+
+> 🔎 **Depuis le 2026-12-07, l'horloge, le minuteur et chaque jauge se montrent chacun** (Clock-OS,
+> § 331) : il n'y a plus d'« horloge projetée » qui commandait tout. **Depuis le 2026-12-08,
+> l'Heure du monde et le Minuteur prennent l'instrument choisi dans Clock-OS** (terminal, sablier,
+> astrolabe…), agrandi pour remplir leur tuile ; avec l'instrument neutre, l'écran garde ses grands
+> chiffres. Les jauges, l'ordre du tour et les réserves gardent leur rendu.
 
 > ⚠️ **Une jauge que vous venez de créer naît secrète.** Dans sa carte de Clock-OS, activez **Vue par
 > les joueurs** (l'œil) pour qu'elle apparaisse — sur les tablettes, l'Ulanzi et l'écran de table.

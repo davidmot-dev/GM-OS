@@ -147,7 +147,8 @@ donne les gestes et résultats à relever avec le meneur, y compris le transfert
 ### L'horloge et les jauges de tension
 
 Sur **Direct**, elles apparaissent au-dessus de la projection en portrait, à sa droite en
-paysage. **Chacune suit son réglage dans Clock-OS** (depuis le 2026-12-07) : l'horloge, le minuteur
+paysage ; **quand rien n'est projeté, elles prennent toute la largeur** (depuis le 2026-12-08 : la
+zone de projection restait affichée, vide). **Chacune suit son réglage dans Clock-OS** (depuis le 2026-12-07) : l'horloge, le minuteur
 et chaque jauge se montrent ou se cachent séparément. L'horloge et le minuteur sont montrés par
 défaut ; une jauge neuve naît cachée.
 
@@ -162,7 +163,7 @@ roue de Rêve de Dragon porte des chiffres, pas les noms des heures : le calendr
 ### Ce que le meneur projette
 
 Dès qu'il projette un PNJ, un lieu ou une image, l'onglet **Direct** l'affiche — sans aucune action
-du joueur. Plusieurs éléments s'organisent en grille, et un même personnage projeté par deux
+du joueur. Sans projection, la zone n'apparaît pas. Plusieurs éléments s'organisent en grille, et un même personnage projeté par deux
 chemins n'apparaît qu'une fois.
 
 Les **Chroniques de séance** montrent le résumé public du meneur. Un texte long se lit en

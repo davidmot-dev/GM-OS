@@ -7,7 +7,27 @@ import { useRessourcesDeTableStore } from '../table/useRessourcesDeTableStore';
 import { useCorpusDeLaCampagne } from '../session/hooks/useCorpusDeLaCampagne';
 import { minuteurPourLaTable, tempsPourLaTable } from './widgets/librairie';
 import { reservesDeLaCampagne } from './useBattementUlanzi';
-import { composerLEcranDeTable, horlogesPourLEcran, ordreDuTourPourLaTable, type EtatDeLEcran } from './ecranDeTable';
+import { composerLEcranDeTable, horlogesPourLEcran, ordreDuTourPourLaTable, type DessinsDeLEcran, type EtatDeLEcran } from './ecranDeTable';
+import { resoudreLInstrument } from '../clock/instruments/familles';
+import { heuresParTour } from '../clock/instruments/lectures';
+
+/**
+ * **Les instruments, résolus comme pour les tablettes** (`useHubSync`, § 331 T9) : le choix du
+ * meneur, sinon la famille du jeu, sinon le neutre (David, 08/12/2026 : les modèles choisis
+ * n'apparaissaient pas sur l'écran de table).
+ */
+export function dessinsDepuisLHorloge(horloge: ReturnType<typeof useClockStore.getState>): DessinsDeLEcran {
+    const famille = (choix: unknown) => resoudreLInstrument({ choix, familleDuJeu: horloge.familleDeLaCampagne, theme: horloge.theme }).famille;
+    const calendrier = horloge.mode === 'fantasy' && horloge.activeCalendarId ? horloge.calendars?.[horloge.activeCalendarId] : undefined;
+    return {
+        horloge: famille(horloge.instruments?.horloge),
+        minuteur: famille(horloge.instruments?.minuteur),
+        minuteurEnMarche: !!horloge.timerIsRunning,
+        libelleDuMinuteur: horloge.timerLabel || undefined,
+        minutesParHeure: calendrier?.minutesPerHour && calendrier.minutesPerHour > 0 ? calendrier.minutesPerHour : 60,
+        heuresParTour: calendrier ? heuresParTour(calendrier.hoursPerDay) : 12,
+    };
+}
 
 /**
  * **Le poste diffuse l'écran de table** — Fire HD 8, registre § 256, T12.
@@ -25,6 +45,7 @@ export function composerDepuisLesMagasins(systemId: string | null): EtatDeLEcran
         temps: tempsPourLaTable(horloge),
         reserves: reservesDeLaCampagne(),
         ordre: ordreDuTourPourLaTable(useCombatStore.getState()),
+        dessins: dessinsDepuisLHorloge(horloge),
         maintenant: Date.now(),
     });
 }

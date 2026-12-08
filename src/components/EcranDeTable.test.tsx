@@ -47,6 +47,27 @@ describe("l'écran de table", () => {
     });
 });
 
+/** L'instrument choisi dans Clock-OS, dessiné en grand (David, 08/12/2026 ; § 331). */
+describe("l'écran de table et les instruments", () => {
+    it('dessine le minuteur et l’horloge avec l’instrument reçu', () => {
+        etat.connexion = 'connecte';
+        etat.ecran = { choisi: true, tuiles: [
+            { forme: 'compte-a-rebours', id: 'minuteur', nom: 'Minuteur', restant: 30, duree: 60, famille: 'sablier', enMarche: true, libelle: 'TEST' },
+            { forme: 'temps', id: 'heure', nom: 'Heure du monde', maintenant: 0, famille: 'astrolabe', minutesParHeure: 60, heuresParTour: 12,
+                temps: { mode: 'static', timestamp: new Date(2026, 11, 8, 21, 7).getTime() } },
+        ] };
+        render(<EcranDeTable />);
+        const minuteur = screen.getByRole('region', { name: 'Minuteur' });
+        expect(minuteur.querySelector('[data-sable="0.500"]')).not.toBeNull();
+        expect(minuteur.textContent).toContain('TEST');
+        const heure = screen.getByRole('region', { name: 'Heure du monde' });
+        expect(heure.querySelector('[data-araignee]')).not.toBeNull();
+        // Les grands chiffres de l'écran ne doublent pas le dessin.
+        expect(heure.querySelector('.ecran-anime')).toBeNull();
+        expect(minuteur.querySelector('.ecran-anime')).toBeNull();
+    });
+});
+
 describe('lireLeTemps', () => {
     it('lit une date fantastique, son heure nommée, et l’heure réelle', () => {
         expect(lireLeTemps({ mode: 'fantasy', timestamp: 0, dateFantastique: { jour: 1, mois: 'Givre', annee: 2, heure: 5, minute: 7 } }, 0))
