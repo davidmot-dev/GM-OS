@@ -68,6 +68,22 @@ describe("l'écran de table et les instruments", () => {
     });
 });
 
+describe("l'écran de table et les horloges de tension", () => {
+    it('dessine la jauge sous sa forme, le compte en haut ; une réserve garde chiffres et barre', () => {
+        etat.connexion = 'connecte';
+        etat.ecran = { choisi: true, tuiles: [
+            { forme: 'jauge', id: 'horloge:air', nom: 'Air disponible', valeur: 2, max: 8, seVide: true, dessin: { forme: 'reservoir', famille: 'sablier' } },
+            { forme: 'jauge', id: 'reserve:menace', nom: 'Menace', valeur: 4 },
+        ] };
+        render(<EcranDeTable />);
+        const air = screen.getByRole('region', { name: 'Air disponible' });
+        expect(air.querySelector('svg[data-forme="reservoir"]')).not.toBeNull();
+        // Le compte une seule fois : celui de la forme.
+        expect(air.textContent?.match(/2\/8/g)).toHaveLength(1);
+        expect(screen.getByRole('region', { name: 'Menace' }).querySelector('svg[data-forme]')).toBeNull();
+    });
+});
+
 describe('lireLeTemps', () => {
     it('lit une date fantastique, son heure nommée, et l’heure réelle', () => {
         expect(lireLeTemps({ mode: 'fantasy', timestamp: 0, dateFantastique: { jour: 1, mois: 'Givre', annee: 2, heure: 5, minute: 7 } }, 0))

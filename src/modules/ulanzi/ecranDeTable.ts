@@ -6,6 +6,7 @@ import type { MinuteurAAfficher } from './widgets/minuteur';
 import type { TempsAAfficher } from './widgets/heureDuMonde';
 import type { FamilleDInstrument } from '../clock/instruments/familles';
 import type { LectureDeLHeure } from '../clock/instruments/lectures';
+import type { FormeDeJauge } from '../clock/components/formesDeJauge';
 
 /**
  * **L'écran de table** — Fire HD 8, registre § 256, T12.
@@ -39,7 +40,13 @@ export const CATALOGUE_DE_L_ECRAN: readonly WidgetDeTable[] = [
 export interface OrdreAAfficher { round: number; actif: string; suivants: string[] }
 
 export type TuileDeLEcran =
-    | { forme: 'jauge'; id: string; nom: string; valeur: number; max?: number; min?: number; couleur?: string; seVide?: boolean }
+    | { forme: 'jauge'; id: string; nom: string; valeur: number; max?: number; min?: number; couleur?: string; seVide?: boolean
+        /**
+         * Une horloge de tension : sa forme de Clock-OS et l'instrument de l'horloge, pour la dessiner
+         * comme le meneur la voit (David, 08/12/2026, sur la Fire : « l'horloge de tension ne suit pas
+         * les jauges »). Absente : une réserve, en chiffres et en barre.
+         */
+        dessin?: { forme: FormeDeJauge; famille?: FamilleDInstrument; couleur?: string } }
     | { forme: 'compte-a-rebours'; id: string; nom: string; restant: number; duree: number; couleur?: string
         /** L'instrument qui le dessine (§ 331), absent pour le neutre ; et s'il court, que le sablier coule. */
         famille?: FamilleDInstrument; enMarche?: boolean; libelle?: string }
@@ -84,8 +91,11 @@ export function ordreDuTourPourLaTable(combat: {
  * drapeau `surLAfficheur` ne vaut que pour les 32 pixels de l'Ulanzi ; `vueParLesJoueurs` l'emporte
  * toujours, comme sur l'afficheur.
  */
-export function horlogesPourLEcran(etat: Parameters<typeof horlogesPourLaTable>[0]) {
-    return horlogesPourLaTable({ ...etat, tensions: (etat.tensions ?? []).map(t => ({ ...t, surLAfficheur: true })) });
+export function horlogesPourLEcran(etat: { tensions?: (NonNullable<Parameters<typeof horlogesPourLaTable>[0]['tensions']>[number] & { forme?: FormeDeJauge })[] }) {
+    const formes = new Map((etat.tensions ?? []).map(t => [t.id, t.forme]));
+    /* La forme ne regarde que l'écran : l'Ulanzi n'a que 32 pixels, `horlogesPourLaTable` ne la porte pas. */
+    return horlogesPourLaTable({ ...etat, tensions: (etat.tensions ?? []).map(t => ({ ...t, surLAfficheur: true })) })
+        .map(h => ({ ...h, forme: formes.get(h.id) ?? 'anneau' as FormeDeJauge }));
 }
 
 /**
@@ -107,7 +117,10 @@ export interface DessinsDeLEcran {
 export function composerLEcranDeTable(
     systemId: string | null | undefined,
     selection: SelectionParJeu | undefined,
-    monde: Omit<MondeDesWidgets, 'instruments'> & { ordre: OrdreAAfficher | null; dessins?: DessinsDeLEcran },
+    monde: Omit<MondeDesWidgets, 'instruments' | 'horloges'> & {
+        horloges: (MondeDesWidgets['horloges'][number] & { forme?: FormeDeJauge })[];
+        ordre: OrdreAAfficher | null; dessins?: DessinsDeLEcran;
+    },
 ): EtatDeLEcran {
     const d = monde.dessins ?? {};
     const dessine = (f?: FamilleDInstrument) => (f && f !== 'neutre' ? f : undefined);
@@ -120,7 +133,8 @@ export function composerLEcranDeTable(
                 return monde.ordre ? [{ forme: 'rang', id: 'ordre', nom: widget.nom, ordre: monde.ordre }] : [];
             case 'horloges':
                 return monde.horloges.map(h => ({ forme: 'jauge', id: `horloge:${h.id}`, nom: h.nom, valeur: h.remplis, max: h.total,
-                    couleur: h.couleur ?? couleur, seVide: h.seVide }));
+                    couleur: h.couleur ?? couleur, seVide: h.seVide,
+                    ...(h.forme ? { dessin: { forme: h.forme, ...(familleDeLHorloge ? { famille: familleDeLHorloge } : {}), ...(h.couleur ? { couleur: h.couleur } : {}) } } : {}) }));
             case 'minuteur':
                 return monde.minuteur ? [{ forme: 'compte-a-rebours', id: 'minuteur', nom: widget.nom, ...(monde.minuteur as MinuteurAAfficher), couleur,
                     ...(familleDuMinuteur ? { famille: familleDuMinuteur, enMarche: !!d.minuteurEnMarche, ...(d.libelleDuMinuteur ? { libelle: d.libelleDuMinuteur } : {}) } : {}) }] : [];

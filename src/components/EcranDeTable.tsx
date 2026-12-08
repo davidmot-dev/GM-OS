@@ -9,6 +9,7 @@ import { lectureDeLHeureDeLEcran, lireLeTemps, type TuileDeLEcran } from '../mod
 import { DESSINS } from '../modules/clock/instruments/dessins';
 import { lireLeMinuteur } from '../modules/clock/instruments/lectures';
 import { AjusteALaPlace } from '../modules/clock/components/AjusteALaPlace';
+import NarrativeClock from '../modules/clock/components/NarrativeClock';
 
 /**
  * **L'écran de table** (`?window=ecran-de-table`) — Fire HD 8, registre § 256, T13.
@@ -74,9 +75,9 @@ const Etiquette = ({ children }: { children: React.ReactNode }) => (
  * dessin des tablettes, agrandi pour remplir la tuile ; posé hors du flux pour que sa taille
  * naturelle, mesurée avant l'agrandissement, ne pousse jamais la grille.
  */
-function Instrument({ children }: { children: React.ReactNode }) {
+function Instrument({ children, jauge = false }: { children: React.ReactNode; jauge?: boolean }) {
     return (
-        <div className="relative min-h-0 flex-1">
+        <div className={`relative min-h-0 flex-1 ${jauge ? '[&_svg[data-forme]]:overflow-visible' : ''}`}>
             <div className="absolute inset-0"><AjusteALaPlace remplir>{children}</AjusteALaPlace></div>
         </div>
     );
@@ -119,6 +120,28 @@ function Tuile({ tuile, maintenant }: { tuile: TuileDeLEcran; maintenant: number
                         ))}
                     </p>
                 )}
+            </Cadre>
+        );
+    }
+
+    /*
+      **Une horloge de tension, dessinée comme dans Clock-OS** (David, 08/12/2026, sur la Fire :
+      « l'horloge de tension ne suit pas les jauges ») : sa forme — anneau, barre, points, aiguille,
+      réservoir, secteurs —, aux couleurs de l'instrument de l'horloge, son signe ⚠ dès l'urgence.
+      Chaque forme écrit déjà son compte : il n'est pas répété dans l'en-tête. Agrandi jusqu'à trois
+      fois, le halo de l'anneau était coupé net au bord du dessin : le SVG le laisse dépasser.
+    */
+    if (tuile.forme === 'jauge' && tuile.dessin) {
+        const max = tuile.max ?? Math.max(tuile.valeur, 1);
+        return (
+            <Cadre nom={tuile.nom} teinte="text-accent" droite={<Gauge size={22} aria-hidden />}>
+                <Instrument jauge>
+                    <NarrativeClock size={160} famille={tuile.dessin.famille} clock={{
+                        id: tuile.id, name: tuile.nom, totalSegments: max, filledSegments: tuile.valeur,
+                        forme: tuile.dessin.forme, sens: tuile.seVide ? 'epuisement' : 'remplissage',
+                        ...(tuile.dessin.couleur ? { color: tuile.dessin.couleur } : {}),
+                    }} />
+                </Instrument>
             </Cadre>
         );
     }

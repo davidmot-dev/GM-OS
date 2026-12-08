@@ -82,6 +82,21 @@ describe('les instruments sur l’écran', () => {
         expect(ecran.tuiles[1]).toMatchObject({ forme: 'temps', famille: 'astrolabe', minutesParHeure: 120, heuresParTour: 12 });
     });
 
+    it('une horloge de tension garde sa forme de Clock-OS et prend l’instrument de l’horloge', () => {
+        const horloges = horlogesPourLEcran({ tensions: [
+            { id: 'air', name: 'Air', totalSegments: 8, filledSegments: 2, forme: 'reservoir', sens: 'epuisement', vueParLesJoueurs: true },
+            { id: 'alerte', name: 'Alerte', totalSegments: 6, filledSegments: 1, vueParLesJoueurs: true },
+            { id: 'secret', name: 'Secret', totalSegments: 4, filledSegments: 1, forme: 'barre', vueParLesJoueurs: false },
+        ] });
+        const ecran = composerLEcranDeTable(JEU, sel('horloges'), { ...MONDE, horloges, dessins: { horloge: 'solaire' } });
+        expect(ecran.tuiles).toHaveLength(2);
+        expect(ecran.tuiles[0]).toMatchObject({ id: 'horloge:air', seVide: true, dessin: { forme: 'reservoir', famille: 'solaire' } });
+        // Sans forme choisie, l'anneau, comme dans Clock-OS ; sous le neutre, pas de famille.
+        const neutre = composerLEcranDeTable(JEU, sel('horloges'), { ...MONDE, horloges, dessins: { horloge: 'neutre' } });
+        expect(neutre.tuiles[1]).toMatchObject({ dessin: { forme: 'anneau' } });
+        expect(neutre.tuiles[1]).not.toHaveProperty('dessin.famille');
+    });
+
     it('le neutre ne voyage pas : l’écran garde ses grands chiffres', () => {
         const ecran = composerLEcranDeTable(JEU, sel('minuteur', 'heure'), { ...monde, dessins: { horloge: 'neutre', minuteur: 'neutre' } });
         for (const tuile of ecran.tuiles) expect(tuile).not.toHaveProperty('famille');
