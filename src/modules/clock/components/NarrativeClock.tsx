@@ -212,7 +212,7 @@ const NarrativeClock: React.FC<NarrativeClockProps> = ({ clock, theme = 'modern'
             textAnchor="middle"
             dominantBaseline="central"
             fill={alerte ?? couleurs.texte}
-            className={`${taille} font-bold font-mono transition-colors ${pleine ? 'animate-pulse' : ''} ${theme === 'oldstyle' ? 'font-serif' : ''}`}
+            className={`${taille} font-bold font-mono transition-colors ${pleine ? 'motion-safe:animate-pulse' : ''} ${theme === 'oldstyle' ? 'font-serif' : ''}`}
         >
             {filledSegments}/{totalSegments}
         </text>
@@ -410,7 +410,7 @@ const NarrativeClock: React.FC<NarrativeClockProps> = ({ clock, theme = 'modern'
                                 fill="none"
                                 stroke="#ef4444"
                                 strokeWidth="2"
-                                className="animate-ping"
+                                className="motion-safe:animate-ping"
                                 opacity="0.5"
                             />
                         )}

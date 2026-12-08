@@ -95,7 +95,7 @@ describe('le halo de l’anneau', () => {
 
 describe('un minuteur qu’on n’a jamais lancé', () => {
     it('ne sautille pas', () => {
-        expect(afficher().querySelector('.animate-bounce')).toBe(null);
+        expect(afficher().querySelector('.motion-safe\\:animate-bounce')).toBe(null);
     });
 
     it('n’annonce pas une fin qui n’a pas eu lieu', () => {
@@ -104,7 +104,7 @@ describe('un minuteur qu’on n’a jamais lancé', () => {
 
     /** Une animation d'activité sur un décompte à l'arrêt ment de la même façon. */
     it('ne fait pas filer les barres du thème cyberpunk', () => {
-        expect(afficher('cyberpunk').querySelector('.animate-shimmer')).toBe(null);
+        expect(afficher('cyberpunk').querySelector('.motion-safe\\:animate-shimmer')).toBe(null);
     });
 });
 
@@ -115,7 +115,7 @@ describe('un minuteur arrivé au bout', () => {
 
     it('sautille et passe au rouge', () => {
         const conteneur = afficher();
-        expect(conteneur.querySelector('.animate-bounce')).not.toBe(null);
+        expect(conteneur.querySelector('.motion-safe\\:animate-bounce')).not.toBe(null);
         expect(styleDesChiffres(conteneur)).toContain(ROUGE_DE_FIN);
     });
 });
@@ -126,11 +126,11 @@ describe('un minuteur qui tourne', () => {
     });
 
     it('fait filer les barres en cyberpunk', () => {
-        expect(afficher('cyberpunk').querySelector('.animate-shimmer')).not.toBe(null);
+        expect(afficher('cyberpunk').querySelector('.motion-safe\\:animate-shimmer')).not.toBe(null);
     });
 
     /** *Le vide est la signature de « moderne » : lui coller un décor le nierait.* */
     it('ne les emprunte pas pour le thème moderne', () => {
-        expect(afficher('modern').querySelector('.animate-shimmer')).toBe(null);
+        expect(afficher('modern').querySelector('.motion-safe\\:animate-shimmer')).toBe(null);
     });
 });

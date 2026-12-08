@@ -108,7 +108,7 @@ function habillageDuMinuteur(theme: ClockTheme, epuise: boolean): HabillageDuMin
                 separateur: null,
                 // Le badge rose qui porte la date dans l'horloge cyberpunk.
                 libelle: 'text-xs font-bold uppercase tracking-[0.4em] text-pink-500'
-                    + ' bg-pink-500/10 px-3 py-1 rounded border border-pink-500/30 animate-glitch',
+                    + ' bg-pink-500/10 px-3 py-1 rounded border border-pink-500/30 motion-safe:animate-glitch',
             };
 
         case 'oldstyle':
@@ -118,7 +118,7 @@ function habillageDuMinuteur(theme: ClockTheme, epuise: boolean): HabillageDuMin
                         <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(67,20,7,0.4)_0%,rgba(20,10,5,0.8)_100%)] shadow-[0_0_50px_rgba(0,0,0,0.8)]" />
                         <div className="absolute inset-0 rounded-full border-[12px] border-amber-900/60 shadow-[inset_0_0_30px_rgba(0,0,0,0.6)]" />
                         <div className="absolute inset-2 rounded-full border-2 border-amber-600/20" />
-                        <div className="absolute inset-8 rounded-full border border-dashed border-amber-500/10 animate-spin-slow opacity-40" />
+                        <div className="absolute inset-8 rounded-full border border-dashed border-amber-500/10 motion-safe:animate-spin-slow opacity-40" />
                         {[...Array(12)].map((_, i) => (
                             <div
                                 key={i}
@@ -257,18 +257,18 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
                 <div className="absolute inset-0 bg-accent/10 blur-3xl rounded-full" />
                 <div className="relative flex items-baseline gap-3 tabular-nums">
                     <span className="text-8xl font-black tracking-tighter text-accent drop-shadow-glow-accent">
-                        {hh}<span className="animate-pulse opacity-70">:</span>{mm}
+                        {hh}<span className="motion-safe:animate-pulse opacity-70">:</span>{mm}
                     </span>
                     <span className="text-4xl font-black text-gm-gold drop-shadow-[0_0_12px_rgba(250,204,21,0.45)]">{ss}</span>
-                    <div className="absolute -inset-1 bg-accent/20 skew-x-12 opacity-30 animate-pulse pointer-events-none" />
+                    <div className="absolute -inset-1 bg-accent/20 skew-x-12 opacity-30 motion-safe:animate-pulse pointer-events-none" />
                 </div>
-                <div className="text-xs uppercase tracking-[0.4em] text-pink-500 font-bold bg-pink-500/10 px-3 py-1 rounded border border-pink-500/30 animate-glitch mt-6">
+                <div className="text-xs uppercase tracking-[0.4em] text-pink-500 font-bold bg-pink-500/10 px-3 py-1 rounded border border-pink-500/30 motion-safe:animate-glitch mt-6">
                     {formatDate(date)}
                 </div>
                 <div className="mt-6 grid grid-cols-4 gap-4 w-full max-w-md">
                     {[...Array(4)].map((_, i) => (
                         <div key={i} className="h-1 bg-accent/20 relative overflow-hidden rounded-full">
-                            <div className="absolute inset-y-0 left-0 bg-accent animate-shimmer" style={{ width: '40%', animationDelay: `${i * 0.5}s` }} />
+                            <div className="absolute inset-y-0 left-0 bg-accent motion-safe:animate-shimmer" style={{ width: '40%', animationDelay: `${i * 0.5}s` }} />
                         </div>
                     ))}
                 </div>
@@ -357,7 +357,7 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
             <div className="flex flex-col items-center">
                 <div className="text-9xl font-black text-app-text tracking-tighter tabular-nums flex items-baseline">
                     {hh}
-                    <span className="text-app-text/30 mx-1 animate-pulse">:</span>
+                    <span className="text-app-text/30 mx-1 motion-safe:animate-pulse">:</span>
                     {mm}
                     <span className="text-5xl text-accent ml-4 font-bold">
                         {ss}
@@ -452,7 +452,7 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
                         */}
                         <div
                             role="timer"
-                            className={`relative text-[5.5rem] leading-none ${epuise ? 'animate-bounce' : ''}`}
+                            className={`relative text-[5.5rem] leading-none ${epuise ? 'motion-safe:animate-bounce' : ''}`}
                             style={{ color: habillage.couleurDesChiffres }}
                         >
                             <span className={habillage.chiffres}>
@@ -460,7 +460,7 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
                                 {(timerRemaining % 60).toString().padStart(2, '0')}
                             </span>
                             {theme === 'cyberpunk' && (
-                                <div className="absolute -inset-1 bg-accent/20 skew-x-12 opacity-30 animate-pulse pointer-events-none" />
+                                <div className="absolute -inset-1 bg-accent/20 skew-x-12 opacity-30 motion-safe:animate-pulse pointer-events-none" />
                             )}
                         </div>
 
@@ -484,7 +484,7 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
                         {[...Array(4)].map((_, i) => (
                             <div key={i} className="h-1 bg-accent/20 relative overflow-hidden rounded-full">
                                 <div
-                                    className="absolute inset-y-0 left-0 bg-accent animate-shimmer"
+                                    className="absolute inset-y-0 left-0 bg-accent motion-safe:animate-shimmer"
                                     style={{ width: '40%', animationDelay: `${i * 0.5}s` }}
                                 />
                             </div>
