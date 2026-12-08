@@ -147,11 +147,16 @@ donne les gestes et résultats à relever avec le meneur, y compris le transfert
 ### L'horloge et les jauges de tension
 
 Sur **Direct**, elles apparaissent au-dessus de la projection en portrait, à sa droite en
-paysage, **si le meneur a laissé la projection allumée dans Clock-OS**,
-ce qui est le cas par défaut. Le Hub adopte le thème choisi par le meneur — Moderne, Cyberpunk ou
-Old Style.
+paysage. **Chacune suit son réglage dans Clock-OS** (depuis le 2026-12-07) : l'horloge, le minuteur
+et chaque jauge se montrent ou se cachent séparément. L'horloge et le minuteur sont montrés par
+défaut ; une jauge neuve naît cachée.
 
-⚠️ **Les jauges de tension sont donc publiques par défaut**, avec leur nom et leur compte. Voir le
+La tablette dessine **le même instrument que le meneur** — terminal, cadran solaire, sablier, roue
+des heures… —, réduit à la place qu'il a, aux couleurs du thème du jeu ; avec l'instrument neutre,
+elle adopte le thème choisi par le meneur — Moderne, Cyberpunk ou Old Style. *Sur une tablette, la
+roue de Rêve de Dragon porte des chiffres, pas les noms des heures : le calendrier n'y voyage pas.*
+
+⚠️ **Une jauge ouverte aux joueurs** l'est avec son nom et son compte. Voir le
 [guide de Clock-OS](./36-Clock-OS-horloges-et-jauges.md).
 
 ### Ce que le meneur projette
@@ -239,7 +244,7 @@ qualité du signal.
 | **« Accès refusé : personnage déjà connecté »** | Une autre tablette le tient. Le meneur libère depuis le lobby (*Éjecter tout*), ou le joueur d'avant clique sur *Quitter*. |
 | **« Accès refusé : cet appareil est déjà enregistré »** | La tablette porte l'identifiant d'un appareil déjà inscrit, mais pas son jeton de reprise (stockage du navigateur effacé, ou copié d'un autre appareil) : le serveur la refuse, pour qu'aucune tablette ne se fasse passer pour une autre. Touchez **« Se présenter comme une nouvelle tablette »** : elle prend un nouvel identifiant et se réinscrit. Avant le 2026-10-22, ce refus ne s'affichait pas : la tablette restait sur « Aucun PJ détecté ». |
 | **Le QR code ne mène nulle part** | Les deux appareils ne sont pas sur le même Wi-Fi. Vérifiez l'adresse affichée sous le code. |
-| **Pas d'horloge sur la tablette** | Le meneur a éteint la projection dans Clock-OS. C'est un interrupteur unique pour l'horloge, les jauges **et** l'afficheur de table. |
+| **Pas d'horloge sur la tablette** | Le meneur l'a cachée dans Clock-OS (le bouton 🖥️ du visualiseur). Depuis le 2026-12-07, ce bouton ne cache plus que l'horloge : le minuteur et chaque jauge ont leur propre réglage. |
 | **Les images n'arrivent pas** | Elles passent par le port 3001. Une tablette connectée sur le port du serveur de développement ne les verra pas. |
 | **L'onglet Cartes clignote** | On vous tend une carte : ouvrez-le pour l'accepter ou la refuser. |
 | **« Saisie du signal » tourne longtemps après « Éjecter tout »** | Corrigé le 2026-10-12 : l'écran attendait 1,5 s de calme, et chaque tablette qui se reconnectait relançait l'attente des autres. Si ça recommence, notez la ligne **Active Session** du panneau « HUB SYNC DEBUG », en bas à gauche, et dites-la au développeur. |

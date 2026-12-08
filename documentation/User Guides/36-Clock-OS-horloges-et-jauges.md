@@ -4,8 +4,9 @@ Clock-OS fait deux choses qui n'ont l'air d'en être qu'une : il **affiche le te
 compté à rebours, ou celui d'un calendrier inventé — et il tient vos **jauges de tension**, ces
 horloges de *Blades in the Dark* qui montent pendant que les joueurs hésitent.
 
-L'écran est en deux colonnes : à gauche la **configuration**, le **minuteur** et la création d'une
-**nouvelle jauge** ; à droite le **visualiseur**, et dessous la **grille des jauges**.
+L'écran est en deux colonnes : à gauche la **configuration** (le mode de temps, les **instruments**,
+le thème), le **minuteur** et la création d'une **nouvelle jauge** ; à droite **l'heure et le
+minuteur côte à côte**, et dessous la **grille des jauges**.
 
 ![Clock-OS : à gauche la configuration, le minuteur et la nouvelle jauge ; à droite l'heure et trois jauges de tension](captures/module-horloge-temps.jpg)
 
@@ -21,10 +22,15 @@ l'afficheur, et la suppression. *Une rangée de dix icônes sans nom sous chaque
 
 **Chaque jauge décide si les joueurs la voient — et une jauge neuve naît fermée.**
 
-Le bouton **Monitor**, en haut à droite du visualiseur, est l'interrupteur général : allumé au
-démarrage, il décide **si** les joueurs voient des jauges. Puis, sur chaque jauge, la ligne **Vue
-par les joueurs** de son menu **⋮** — l'œil — décide **laquelle**. Ce qui est ouvert part sur le Player Hub, sur les tablettes et sur l'afficheur de
-table ; ce qui est fermé ne quitte pas votre écran.
+Sur chaque jauge, la ligne **Vue par les joueurs** de son menu **⋮** — l'œil — décide si elle part
+sur le Player Hub, sur les tablettes et sur l'afficheur de table ; ce qui est fermé ne quitte pas
+votre écran.
+
+> ⭐ **Trois choses se montrent chacune, depuis le 2026-12-07** : l'**horloge** (le bouton 🖥️ en
+> haut à droite du visualiseur), le **minuteur** (le bouton 🖥️ du titre de la section Minuteur) et
+> **chaque jauge** (son œil). Cacher l'horloge ne cache plus ni le minuteur ni les jauges. *Avant,
+> le bouton de l'horloge était un interrupteur général : l'éteindre pour garder l'heure pour soi
+> éteignait aussi toutes les jauges, sur tous les écrans.*
 
 | L'œil | Ce que ça veut dire |
 | :--- | :--- |
@@ -42,21 +48,27 @@ table ; ce qui est fermé ne quitte pas votre écran.
 
 ---
 
-## 🖥️ Les quatre modes de temps
+## 🖥️ Les trois modes de temps, et le minuteur à côté
 
 | Mode | Ce qu'il fait |
 | :--- | :--- |
 | **Temps Réel** | L'heure de votre ordinateur. Le mode par défaut, pour garder un œil sur l'heure de la pause. |
 | **Statique** | Une date et une heure que vous fixez à la main, et qui ne bougent plus. Pour figer un moment. |
-| **Minuteur** | Un compte à rebours, avec un message. |
 | **Fantastique** | Une date dans un calendrier inventé. |
+
+> ⭐ **Le minuteur n'est plus un mode, depuis le 2026-12-07.** Il était le quatrième, et le prendre
+> faisait disparaître l'heure. Il décompte maintenant **à côté** de l'heure — réelle, figée ou
+> fantastique —, chez vous comme chez les joueurs, et paraît dès qu'une durée est réglée.
 
 ### Le minuteur
 
 - Six raccourcis de durée : **1, 5, 10, 15, 30 et 60 minutes**.
 - Un **message** libre — « Auto-destruction », « Arrivée des renforts » — affiché avec le décompte.
 - **Départ**, **Pause**, et une remise à zéro.
-- Sous dix secondes, l'affichage passe en urgence ; à zéro, il devient rouge et sautille.
+- **Montré aux joueurs** par le bouton 🖥️ du titre de la section, indépendamment de l'horloge.
+- Dans le dernier dixième de la durée (dix secondes au moins), l'affichage passe en alarme : un
+  **⚠ « Alarme »** au coin et un contour en tirets, pour que l'alarme se voie sans la couleur ; à
+  zéro, il devient rouge et sautille.
 - **Une cloche sonne à zéro** — cinq harmoniques, quatre secondes. La clochette en haut de la
   section l'éteint et la rallume.
 
@@ -190,9 +202,87 @@ relit, et c'est vous qui montrez.*
 
 ---
 
-## 🎨 Les trois thèmes
+## ⭐ Les instruments — un cadran par famille de jeu
 
-Le thème habille le visualiseur **et les jauges**, chez vous comme chez les joueurs.
+*Ajouté du 2026-12-07 au 2026-12-08 (chantier § 331).* L'heure et le minuteur ne sont plus le même
+cadran pour tous les jeux : une partie d'*Alien* lit un terminal, une partie de *RuneQuest* un
+cadran solaire et une clepsydre, une partie de *Rêve de Dragon* la roue des douze heures.
+
+![Clock-OS : la galerie de l'horloge ouverte, les neuf tuiles avec leur aperçu ; à droite, la roue du sablier et le minuteur](captures/module-horloge-galerie.png)
+
+### Choisir l'instrument
+
+Dans la configuration, section **Instrument**, deux lignes : **Horloge** et **Minuteur**. Chacune
+ouvre sa galerie, avec un aperçu de chaque instrument. **Ils se choisissent chacun** : un cadran
+solaire pour l'heure et un terminal pour le décompte, si la scène le veut.
+
+| Tuile | Ce qu'elle fait |
+| :--- | :--- |
+| **Automatique** | L'instrument **du jeu de la campagne ouverte**, nommé sous la tuile. C'est le défaut. |
+| Les huit familles | Celle que vous prenez, quel que soit le jeu. La famille du jeu porte la mention « celui du jeu ». |
+
+| Famille | Horloge | Minuteur | Jeux qui la prennent d'office |
+| :--- | :--- | :--- | :--- |
+| **Terminal** | Chiffres à segments | Décompte sur dix cases | Alien, Blade Runner, Shadowrun, Traveller, Delta Green |
+| **Console de bord** | Coude et bandeau, à la manière des modules Star Trek | Décompte intégré | Star Trek |
+| **Mécanique moderne** | Aiguilles et heure en chiffres | Chronomètre | L'Appel de Cthulhu, Vampire, Cthulhu Hack, Degenesis, NOC, Torg |
+| **Montre de gousset** | Chiffres romains, petite trotteuse | Chronographe | Crimes |
+| **Cadran solaire** | L'ombre du gnomon pointe l'heure | **Clepsydre** : l'eau est le temps qui reste | RuneQuest, Barbarians of Lemuria |
+| **Sablier** | L'heure au cœur d'anneaux gravés | Sablier | Dune, Symbaroum, Argyropée, Pénombre |
+| **Astrolabe et roue des heures** | Une roue, un secteur par heure | Sablier | Nephilim, Pendragon, Rêve de Dragon |
+| **Neutre** | Le rendu d'avant, en trois thèmes | Le rendu d'avant | BRP, Within, un jeu sans thème |
+
+- **Les couleurs sont celles du thème du jeu** : la famille ne donne que la forme. Le même terminal
+  est vert phosphore sous *Alien* et bleu pétrole sous *Blade Runner*.
+- **Votre choix est gardé** au redémarrage. Il ne touche ni l'heure, ni le minuteur en marche, ni
+  ce que les joueurs voient, ni les jauges.
+- **Rien ne bascule seul** : ouvrir une autre campagne change ce que vaut « Automatique », jamais un
+  instrument que vous avez pris vous-même.
+- **Les joueurs voient le même instrument**, sur le Player Hub et sur les tablettes, réduit à la
+  place qu'il a.
+
+### Les heures nommées
+
+Un calendrier qui **nomme ses heures** (Rêve de Dragon) ne les écrit que sur la roue de l'Astrolabe.
+Sous un autre instrument, Clock-OS le dit dans la configuration et propose **« Prendre
+l'Astrolabe »** — il ne le prend pas pour vous. Le nom de l'heure reste lisible dans la date.
+
+Sur la roue de *Rêve de Dragon* : les **douze symboles du livre** (p. 78), celui de l'heure en cours
+allumé, et le **disque des aspects** (p. 155) — le +4 posé sur une heure, le −4 opposé, les +2 et
+les −2, comme le disque de carton. La liste **Disque des aspects (+4)**, qui ne paraît que pour
+cette roue, le pose **sur l'heure en cours** (le défaut), sur une heure fixe, ou le retire. Voir le
+[guide Rêves de Dragons](54-Jeu-Reves-de-Dragons.md).
+
+> ⚠️ **Sur une tablette distante, la roue porte des chiffres**, pas les noms des heures : la
+> tablette ne reçoit pas le calendrier, seulement l'heure. Le Player Hub, sur votre ordinateur, a
+> les noms. *Relevé le 2026-12-08, à traiter.*
+
+### Torg : une famille par Cosm
+
+Quand la campagne ouverte est une partie de *Torg*, chaque galerie porte une rangée de plus,
+**Variantes de Torg, par Cosm**. Un clic pose la famille de la Cosm **pour cet instrument
+seulement** : l'horloge peut passer en Aysle pendant que le minuteur reste sur Terre Prime.
+
+| Cosm | Famille |
+| :--- | :--- |
+| Terre Prime, Tharkold | Mécanique moderne |
+| Aysle | Sablier |
+| Empire du Nil, Orrorsh | Montre de gousset |
+| Cyberpapauté, Pan-Pacifica | Terminal |
+| Terre Vivante | Cadran solaire |
+
+Deux Cosms d'une même famille s'allument ensemble. *Ce rattachement est une proposition, à
+confirmer à la table.*
+
+![Clock-OS sous Torg : la rangée des Cosms, Aysle choisie pose le sablier sur l'horloge ; le minuteur reste automatique](captures/module-horloge-torg.png)
+
+---
+
+## 🎨 Les trois thèmes — pour l'instrument neutre
+
+Le thème habille le visualiseur **et les jauges**, chez vous comme chez les joueurs, **quand
+l'instrument est le neutre**. Sous une famille dessinée, ce sont les couleurs du thème du jeu qui
+habillent l'instrument et les jauges ; la configuration le rappelle à côté du titre.
 
 | Thème | Allure |
 | :--- | :--- |
@@ -239,7 +329,7 @@ quelque chose, votre compte est gardé.
 
 Une jauge créée avant ce réglage **monte**, et rien ne change pour elle.
 
-### Les quatre formes
+### Les six formes
 
 Chaque jauge a la sienne — une alerte des gardes n'a pas la même voix que des provisions qui
 s'épuisent.
@@ -250,6 +340,15 @@ s'épuisent.
 | **Barre** | La seule qui reste lisible à dix ou douze segments. |
 | **Points** | Le plus net à petite taille — pensé pour la tablette. |
 | **Aiguille** | Un cadran : une pression qui monte, plutôt qu'un compte de coups. |
+| **Réservoir** | Un liquide qui baisse ou monte, une graduation par segment : l'eau, l'air, le sang. *Depuis le 2026-12-08.* |
+| **Secteurs** | Un disque en parts, une par segment : le rituel, le cercle qui se referme. *Depuis le 2026-12-08.* |
+
+Le réservoir prend la silhouette de l'instrument : une **jarre** sous le cadran solaire, une
+**colonne** sous le sablier, une fiole ailleurs.
+
+> 💡 **Un point marque les formes que l'instrument suggère** (le réservoir et les secteurs sous le
+> sablier, par exemple), à la création comme dans le menu de la jauge. C'est une suggestion : la
+> forme reste celle que vous cliquez, et une jauge existante garde la sienne.
 
 Une jauge créée avant l'arrivée de ce réglage est un anneau, et le reste.
 
@@ -290,6 +389,10 @@ plein pour une jauge qui monte, le vide pour un consommable.
 | **Tension** | **orange** | à partir de la mi-course |
 | **Urgence** | **rouge** | dans le dernier quart |
 | Au bout | rouge **qui pulse** | c'est arrivé |
+
+> ⭐ **Le rouge ne se lit pas qu'à la couleur**, depuis le 2026-12-08 : dès le dernier quart, un
+> petit **triangle ⚠** se pose au coin de la jauge, chez vous comme chez les joueurs. *Un joueur qui
+> distingue mal le rouge de l'orange doit voir le danger aussi.*
 
 **Les seuils sont des fractions, pas des segments comptés** — pour qu'une jauge de 4 et une jauge de
 12 s'alarment au même endroit de leur course :
@@ -367,22 +470,20 @@ sous ses segments (⏰).
 
 ## 📡 Où part une jauge — deux réglages, pas un
 
-C'est la subtilité du module, et elle n'était écrite nulle part.
+C'est la subtilité du module.
 
 | Réglage | Portée |
 | :--- | :--- |
-| Le bouton **Monitor** du visualiseur | L'**interrupteur général**. Éteint : ni horloge ni jauges, nulle part. |
-| L'icône 📱 sur une jauge | Décide si **cette** jauge part sur l'**afficheur Ulanzi** — et seulement lui. |
+| L'œil de la jauge (**Vue par les joueurs**) | Décide si **cette** jauge part chez les joueurs : Player Hub, tablettes **et** afficheur Ulanzi. |
+| **Sur l'afficheur de table** | Décide si **cette** jauge va sur les 32 pixels de l'Ulanzi — et seulement lui. |
 
-> ⛔ **Le bouton Monitor ne parle pas qu'au Player Hub**, contrairement à ce que dit son
-> infobulle (« Affiché sur le Player Hub ») et à ce que ce guide affirmait. Il commande **trois**
-> destinations d'un coup : le Player Hub, **les tablettes des joueurs**, et **les jauges de
-> l'afficheur Ulanzi**. Éteindre l'horloge pour vous concentrer éteint donc aussi l'instrument posé
-> au milieu de la table. Relevé le 2026-09-04.
+L'œil l'emporte toujours : une jauge cachée aux joueurs ne va pas non plus sur l'afficheur, qui est
+posé au milieu de la table. Une jauge sans le second réglage y va : *on retire une jauge de
+l'afficheur, on ne l'y ajoute pas.*
 
-Le drapeau par jauge choisit **lesquelles** vont sur les 32 pixels de l'Ulanzi ; l'interrupteur
-décide **si**. Une jauge sans ce réglage y va : *on retire une jauge de l'afficheur, on ne l'y
-ajoute pas.*
+> 🔎 **Le bouton 🖥️ du visualiseur ne commande plus que l'horloge**, depuis le 2026-12-07. Il était
+> un interrupteur général — Player Hub, tablettes et jauges de l'Ulanzi d'un coup —, ce que ce guide
+> avait relevé le 2026-09-04.
 
 ---
 
@@ -402,7 +503,10 @@ ajoute pas.*
 | **Ma fête ne tombe jamais** | Son premier jour dépasse la durée du mois — l'Atelier le signale en bas. |
 | **Le jour de semaine a changé sur Harptos** | C'est le correctif du 15/09 : les fêtes hors calendrier ne décalent plus la semaine. L'ancien affichage était faux. |
 | **Une fête n'apparaît pas au journal** | Le journal doit être en cours d'enregistrement, et l'entrée n'est écrite qu'à l'ENTRÉE dans la fête. |
-| **L'afficheur Ulanzi ne montre plus les jauges** | Le bouton **Monitor** est éteint : c'est le même interrupteur. |
+| **L'afficheur Ulanzi ne montre plus une jauge** | Son œil est fermé, ou **Sur l'afficheur de table** est décoché. Le bouton de l'horloge n'y est plus pour rien depuis le 07/12. |
+| **L'horloge a changé d'allure en changeant de campagne** | Elle est sur **Automatique** : elle prend l'instrument du jeu ouvert. Choisissez une famille dans la galerie pour la garder. |
+| **Ma roue de Rêve de Dragon n'a pas les noms des heures** | Choisissez l'**Astrolabe**, en mode **Fantastique** sur le calendrier de Rêve de Dragon. Sur une tablette distante, la roue porte des chiffres (voir plus haut). |
+| **Je ne vois pas les variantes de Torg** | Elles ne paraissent que si la campagne ouverte est une partie de *Torg*, galerie ouverte. |
 | **Le minuteur affiche `00:00` en rouge alors que je ne l'ai pas lancé** | Il a été configuré puis vidé. Un minuteur jamais configuré reste neutre. |
 | **Aucun calendrier dans la liste** | Le mode fantastique lit `databases/calendars/`. Un seul y est livré. |
 | **Ma jauge s'appelle « Jauge 6 seg »** | Le nom se saisit **avant** de cliquer `+N`. |
@@ -427,3 +531,8 @@ le bouton de projection ne commande pas que le Player Hub.*
 
 *Relu le 2026-10-03 contre l'écran refondu (le menu ⋮ de chaque jauge). Capture de la campagne de
 démonstration.*
+
+*Mis à jour le 2026-12-08 (chantier § 331) : l'horloge, le minuteur et chaque jauge se montrent
+chacun ; le minuteur n'est plus un mode ; les instruments par famille de jeu, leurs galeries, les
+variantes de Torg ; deux formes de jauge et le triangle d'alerte. Captures prises sur des données
+fictives.*

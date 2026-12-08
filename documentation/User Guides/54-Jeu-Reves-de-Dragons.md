@@ -495,6 +495,15 @@ lune le 28) sont des fêtes : elles s'annoncent au journal.
 
 ![Le 14 du Vaisseau, pleine lune, à l'heure du Faucon](captures/jeu-reves-de-dragons-calendrier.jpg)
 
+**La roue des heures** (*depuis le 2026-12-07*). L'instrument de Rêve de Dragon est l'**Astrolabe** :
+une roue de douze secteurs, un par heure draconique, avec les **symboles du livre** (p. 78) ; celui
+de l'heure en cours est allumé et répété à côté de son nom. Le **disque des aspects** (p. 155) s'y
+pose comme le disque de carton : le +4 sur une heure, le −4 opposé, les +2 et les −2 ; mêmes
+valeurs que l'ajustement astral de la carte d'astrologie. Dans Clock-OS, **Disque des aspects
+(+4)** le pose sur l'heure en cours (le défaut), sur une heure fixe, ou le retire. Les noms et les
+symboles ne paraissent qu'avec le calendrier **reve-de-dragon** ; sur une tablette, la roue porte
+des chiffres. Voir [Clock-OS, les instruments](./36-Clock-OS-horloges-et-jauges.md).
+
 Avec ce calendrier, **Caler le repère sur le calendrier** remplace le choix de l'heure dans la carte
 d'astrologie : l'heure affichée est l'heure draconique, et aujourd'hui devient le jour de jeu zéro.
 

@@ -319,6 +319,13 @@ La carte de Cosm n'est **pas** une Carte du Destin : elle ne compte pas dans la 
 Réserve, et se joue selon ce qu'elle dit — **« Jouer »** sur la tablette, ou depuis Deck-OS. Elle
 est alors comptée comme jouée pour l'Acte. Ce qu'elle fait reste à la table.
 
+**L'horloge selon le cosm** (*depuis le 2026-12-08*). Dans Clock-OS, chaque galerie d'instrument
+— horloge, minuteur — porte une rangée **Variantes de Torg, par Cosm** : Aysle pose le sablier, Empire
+du Nil et Orrorsh la montre de gousset, Cyberpapauté et Pan-Pacifica le terminal, Terre Vivante le
+cadran solaire, Terre Prime et Tharkold la mécanique moderne (celle du jeu). Un clic règle **cet
+instrument seulement**. ⚠️ Le cosm de la scène ne le change pas : c'est vous qui cliquez. Voir
+[Clock-OS, les instruments](./36-Clock-OS-horloges-et-jauges.md).
+
 ---
 
 ## Sbires, hordes, attaques à plusieurs

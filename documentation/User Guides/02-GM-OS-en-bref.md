@@ -159,6 +159,8 @@ degrés de réussite. Un jet peut être projeté pour que toute la table le voie
 **Clock-OS**
 Le temps sous trois formes — l'heure réelle, le temps de fiction, les minuteurs — et les **jauges de
 tension**. Ces jauges sont faites pour être vues des joueurs : c'est ce qui les rend angoissantes.
+L'horloge et le minuteur prennent l'**instrument du jeu** — un terminal pour *Alien*, un cadran
+solaire pour *RuneQuest*, la roue des heures pour *Rêve de Dragon* —, ou celui que vous choisissez.
 
 **Deck-OS**
 Les paquets de cartes : tirer, défausser, remélanger. Une carte peut être **donnée à un joueur**,
