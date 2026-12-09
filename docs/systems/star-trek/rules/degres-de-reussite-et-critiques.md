@@ -27,12 +27,12 @@ Les complications surgissent indépendamment du succès (section « Entreprendre
 - Valeur d'une réussite critique: deux réussites (section « Entreprendre une tâche »).
 - Valeur d'une réussite simple: une réussite (section « Entreprendre une tâche »).
 - Seuil de complication standard: vingt naturel sur un dé (section « Complications »).
-- Marge de complication étendue: de un (vingt uniquement) à fiv/cinq (de seize à vingt) (section « Marge de complication »).
+- Marge de complication étendue: de un (vingt uniquement) à cinq (de seize à vingt) (section « Marge de complication »).
   1. Niveau un: vingt naturel.
   2. Niveau deux: dix-neuf ou vingt.
   3. Niveau trois: de dix-huit à vingt.
   4. Niveau quatre: de dix-sept à vingt.
-  5. Niveau fiv/cinq: de seize à vingt.
+  5. Niveau cinq: de seize à vingt.
 - Rachat de complication: deux points de Menace (section « Complications »).
 - Limite de la réserve d'Impulsion: six points (section « reserve d’Impulsion »).
 

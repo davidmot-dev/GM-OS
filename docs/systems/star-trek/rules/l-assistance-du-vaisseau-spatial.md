@@ -7,7 +7,7 @@ sources: "star_trek_deuxieme_edition__livre_de_base_pdf.pdf"
 sections: "« BASES DES VAISSEAUX SPATIAUX » ; « Systèmes de Vaisseaux Spatiaux » ; « Fonctions de vaisseau spatial » ; « Spécialisations de Vaisseau Spatial » ; « Soutien de l’équipage » ; « Réserves d’énergie »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # L'Assistance du Vaisseau Spatial
@@ -19,17 +19,17 @@ Le vaisseau fonctionne comme un **allié** en apportant un **dé d'aide** automa
 - **Mesure**: Personnel disponible (section « Soutien de l’équipage »).
 - **Départ**: Égale à l'**Envergure**.
 - **Bornes**: Zéro et Envergure.
-- **Variation**: Descend quand la situation empire.
-- **Mouvements**: Descend par la dépense d'équipage.
+- **Variation**: Plafonne les personnages secondaires d'une aventure : leur total ne dépasse pas le Soutien (p. 146).
+- **Mouvements**: Descend d'un point par personnage secondaire introduit, de deux pour un personnage d'encadrement (p. 147, 194).
 - **Seuils**: À zéro, l'introduction de personnel est bloquée.
 - **Nature**: Se dépense (section « Soutien de l’équipage »).
 
 ### Réserves d'énergie
 - **Mesure**: Surplus d'énergie (section « Réserves d’énergie »).
-- **Départ**: Pleine.
-- **Bornes**: Vide (zéro) ou Pleine (un).
-- **Variation**: Descend quand la situation empire.
-- **Mouvements**: Descend par dépenses; monte par récupération (section « Récupérer de l’énergie »).
+- **Départ**: Pleine au début de chaque scène (p. 185).
+- **Bornes**: Vide (zéro) ou Pleine (un) : la quantité n'est pas chiffrée.
+- **Variation**: Ne sert qu'une fois par scène (p. 185).
+- **Mouvements**: Se vide pour rediriger l'énergie, recharger les boucliers ou passer en distorsion ; se remplit par l'action majeure récupérer l'énergie (p. 185, 302-303).
 - **Seuils**: À vide, toute surcharge est impossible.
 - **Nature**: Se dépense (section « Réserves d’énergie »).
 
@@ -47,7 +47,7 @@ Lors d'une tâche spatiale, le joueur lance ses propres dés, et le navire inter
 
 Ce dé se compare au seuil (système plus fonction, comme Détecteurs plus Science) (section « BASES DES VAISSEAUX SPATIAUX »). S'il est inférieur ou égal à la fonction, l'action obtient deux réussites car le navire dispose de la spécialisation appropriée (section « Spécialisations de Vaisseau Spatial »). Un seul autre joueur peut aider en plus (section « BASES DES VAISSEAUX SPATIAUX »).
 
-Si l'équipage a redirigé l'énergie, le dé d'aide affiche d'office un succès de un, mais toute complication sur les autres dés compte double (section « Réserves d’énergie »). Pour introduire un équipier secondaire, le groupe dépense un point de Soutien de l'équipage (section « Soutien de l’équipage »).
+Si l'équipage a redirigé l'énergie vers un système, le dé de ce système affiche d'office 1 à la prochaine tâche qu'il aide, mais chaque complication des autres dés compte double (p. 185). Pour introduire un équipier secondaire, le groupe dépense un point de Soutien de l'équipage (section « Soutien de l’équipage »).
 
 ## Cas limites
 Le livre résout plusieurs situations ambiguës:
@@ -61,3 +61,5 @@ Les sources ne précisent pas:
 - Si la baisse de difficulté des consoles de la passerelle se cumule avec celle de la salle des machines (section « Salle des Machines »).
 - Si un personnage secondaire amené via Soutien de l'équipage peut agir immédiatement (section « Soutien de l’équipage »).
 - L'assistance des senseurs si l'équipage se trouve hors de portée de communication (section « DISTANCES ET DÉTECTEURS »).
+
+*Relu le 2026-12-09 contre le livre (PDF = imprimée + 4) ; corrigé : Soutien (plafond et coût par personnage), réserves d'énergie (une fois par scène, ce qui les vide) ; conforme pour le dé d'aide, la spécialisation et les consoles (p. 146-147, 178-189, 194, 302-303).*

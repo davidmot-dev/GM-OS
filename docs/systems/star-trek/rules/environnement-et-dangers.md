@@ -7,7 +7,7 @@ sources: "star_trek_deuxieme_edition__livre_de_base_pdf.pdf"
 sections: "« Dangers de l’espace » ; « MENACES TRANSITOIRES » ; « MENACES CONTINUES » ; « EFFETS DE L’ENVIRONNEMENT ET CHANGEMENTS NARRATIFS » ; « Actions environnementales »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Environnement et dangers
@@ -40,19 +40,20 @@ Le MJ peut accorder un tour de round au décor via une action environnementale p
   - Persistant / Plusieurs zones / Hors adversaires: plus trois points par effet.
   - Perforant: plus deux points.
 - Hésitations (section « Menace »): deux points si inaction.
-- Propagation (section « Actions environnementales »): exemple de deux points par round.
+- Propagation (section « Actions environnementales »): dans l'exemple du livre, un bâtiment en feu ajoute deux points à la réserve de Menace à chaque round (p. 328).
+- Diviser le groupe: autant de points que de personnages joueurs dans la plus grande partie (p. 327).
 
 ## À la table
 Lorsqu'un danger se déclenche, comme un incendie ou une fuite de gaz, le meneur de jeu dépense des points de sa réserve de Menace (section « EFFETS DE L’ENVIRONNEMENT ET CHANGEMENTS NARRATIFS »). Le danger s'intègre alors dans l'ordre du round en bénéficiant de sa propre action environnementale (section « Actions environnementales »).
 
-À son tour, si un personnage commence ses actions dans une zone affectée par une menace tenace, il subit immédiatement du Stress ou une blessure (section « EFFETS DE L’ENVIRONNEMENT ET CHANGEMENTS NARRATIFS »). Le joueur peut effectuer une tâche pour y résister ou utiliser son action majeure pour évacuer la zone sinistrée (section « EFFETS DE L’ENVIRONNEMENT ET CHANGEMENTS NARRATIFS »).
+Au début du round, quiconque se trouve dans la zone d'un danger tenace subit une blessure (en bataille spatiale, des dégâts), qu'un personnage joueur peut éviter en subissant du Stress ; mieux vaut quitter la zone. Un danger immédiat, lui, frappe un seul personnage, qui peut entreprendre une tâche pour y résister (p. 326-327).
 
 Si l'officier tente d'accomplir une tâche complexe au milieu des flammes, le meneur de jeu peut augmenter sa marge de complication, provoquant des complications sur un dix-neuf ou un vingt naturel (section « Complications »).
 
 ## Cas limites
 Le livre de base résout plusieurs situations ambiguës:
-1. Échelle planétaire ou spatiale: Les menaces transitoires comme les sursauts gamma ou les éruptions solaires ciblent directement les systèmes des vaisseaux (section « MENACES TRANSITOIRES »). L'équipage sur la passerelle doit conjuguer ses efforts pour dissiper les surcharges (section « TOUT LE MONDE SUR LE PONT! »).
-2. Propagation: Un danger tenace comme une fuite de plasma peut s'étendre aux zones adjacentes lors de son action environnementale en fin de round, augmentant le coût en Menace pour chaque zone affectée (section « Actions environnementales »).
+1. Échelle planétaire ou spatiale: Les menaces transitoires comme les sursauts gamma ou les éruptions solaires ciblent directement les systèmes des vaisseaux (section « MENACES TRANSITOIRES »). Une éjection de masse coronale neutralise boucliers et équipements électriques et expose l'équipage aux radiations (p. 75).
+2. Propagation: Un danger tenace qui s'applique à plus d'une zone coûte trois points de Menace de plus ; le MJ peut l'étendre au tour qu'il réserve à l'environnement dans l'ordre du round (p. 328).
 3. Rayonnements continus: Le vent solaire irradie également les personnages au sol dépourvus de combinaison protectrice ou de champ magnétique (section « MENACES CONTINUES »).
 
 ## Non couvert
@@ -60,3 +61,5 @@ Les sources ne mentionnent pas:
 - Les pénalités appliquées par la gravité extrême (haute ou basse) sur le déplacement et les tâches physiques (section « LE CHAMP DE BATAILLE »).
 - Le temps de survie exact ou la progression du Stress d'un personnage exposé directement au vide spatial sans combinaison (section « MENACES CONTINUES »).
 - Une table d'effets chiffrés pour des périls physiques comme une chute de grande hauteur ou une noyade (section « Actions environnementales »).
+
+*Relu le 2026-12-09 contre le livre (PDF = imprimée + 4) ; corrigé : le danger tenace frappe au début du round, propagation ; retiré : un encadré de passerelle cité à tort ; ajouté : diviser le groupe ; conforme pour les coûts de Menace (p. 75-76, 325-328).*

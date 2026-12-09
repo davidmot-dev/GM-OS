@@ -7,7 +7,7 @@ sources: "star_trek_deuxieme_edition__livre_de_base_pdf.pdf"
 sections: "« STRUCTURE DES CONFLITS » ; « Conserver l’initiative » ; « ACTIONS DE COMBAT » ; « Actions mineures » ; « Actions majeures »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Initiative et déroulement du tour
@@ -27,7 +27,7 @@ Pendant son tour, un personnage peut accomplir une action majeure et une action 
 - Action majeure supplémentaire: deux points d'Impulsion, augmentant de un point la difficulté du jet (section « Actions majeures »).
 - Action mineure supplémentaire: un point d'Impulsion immédiate (section « Actions mineures »).
 - Priorité initiale: premier tour attribué à un joueur, départagé par l'Audace la plus élevée (section « STRUCTURE DES CONFLITS »).
-- Priorité ennemie: un point de Menace dépensé par le MJ pour faire agir un PNJ en premier (section « VAISSEAUX NON-JOUEURS (VNJ) »).
+- Priorité ennemie: en cas de doute sur le premier tour, un point de Menace le donne à un PNJ ; une embuscade le lui donne d'office (p. 277).
 
 ## À la table
 Au début du combat, le MJ désigne un personnage joueur pour entamer le round (section « STRUCTURE DES CONFLITS »). Le joueur actif annonce son action mineure et son action majeure (section « ACTIONS DE COMBAT »).
@@ -38,13 +38,15 @@ S'il choisit de dépenser deux points d'Impulsion de la réserve collective, il 
 
 ## Cas limites
 Le livre précise plusieurs cas pour les situations ambiguës:
-1. Difficulté de zéro en combat: Une action majeure de difficulté de zéro réussit automatiquement (section « Difficulté des tâches »). Pour tenter de générer de l'Impulsion, le joueur peut lancer les dés normalement, s'exposant alors à des complications durant son tour (section « Difficulté des tâches »).
-2. Interruption par la Menace: Le MJ peut dépenser de la Menace pour faire agir un personnage non-joueur immédiatement, rompant l'alternance classique des tours (section « Dépenser de la Menace »).
+1. Difficulté de zéro en combat: Une action majeure de difficulté de zéro réussit automatiquement (section « Difficulté des tâches »). Avec l'accord du MJ, le joueur peut lancer les dés pour générer de l'Impulsion, s'exposant alors à des complications (p. 254).
+2. Initiative adverse: les PNJ dépensent la Menace comme les PJ l'Impulsion ; deux points de Menace leur font conserver l'initiative (p. 277, 326).
 3. Actions hors console: En bataille spatiale, un personnage joueur qui quitte physiquement sa console de passerelle perd l'accès aux actions de son poste (section « Actions de postes en bataille spatiale »).
-4. Actions gratuites: Les personnages peuvent parler brièvement ou lâcher un objet à tout moment durant leur tour sans consommer d'action mineure ou majeure (section « Parler est une action gratuite »).
+4. Parler: en bataille spatiale, des personnages au même endroit du vaisseau se parlent sans action, sauf si leurs propos font partie d'une tâche (p. 298).
 
 ## Non couvert
 Les sources ne mentionnent pas:
 - Le nombre maximal d'actions mineures supplémentaires qu'un personnage peut acheter durant un unique tour (section « Actions mineures »).
 - La résolution si deux alliés possèdent la même valeur d'Audace au début d'un combat sans consensus de la table (section « STRUCTURE DES CONFLITS »).
 - Si les personnages non-joueurs mineurs peuvent utiliser l'action mineure viser de façon autonome (section « Actions mineures »).
+
+*Relu le 2026-12-09 contre le livre (PDF = imprimée + 4) ; corrigé : priorité du PNJ (premier tour seulement), initiative adverse par la Menace ; retiré : lâcher un objet sans action ; conforme pour le tour et les actions (p. 254, 277, 288-289, 298-299, 326).*

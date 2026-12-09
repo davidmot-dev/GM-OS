@@ -4,52 +4,35 @@ systeme: star-trek
 couverture: complète
 hors_canevas: true
 sources: "star_trek_deuxieme_edition__livre_de_base_pdf.pdf"
-sections: "« L'Innovation et le Treknobabillage » ; « Générateur de Treknobabillage (Invention technologique) »"
+sections: "« Treknobabillage » ; « Générateur de Treknobabillage » ; « Générateur de MédicoBabillage »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Les Générateurs de Treknobabillage et Médicobabillage
 
 ## Règle
-Pour surmonter une anomalie spatiale ou une maladie inconnue, l'équipage peut concevoir une solution scientifique sur mesure en plusieurs étapes distinctes (section « L'Innovation et le Treknobabillage »):
+Le treknobabillage est la terminologie pseudoscientifique qui donne un air futuriste à la technologie : elle sert à créer ou à résoudre un problème, ou à étoffer les dialogues (encadré « Treknobabillage », p. 252). Le livre ne lui donne pas de mécanique propre : elle passe par les **traits**. Un souci technologique se présente comme un trait de scène ; sa solution compliquée, le plus souvent accompagnée d'une analogie simpliste, est un trait inventé par la table (p. 252). On note ces traits pour y faire référence plus tard (p. 252).
 
-1. **Conception**: Les joueurs formulent une hypothèse scientifique en employant du jargon technique approprié, qu'il s'agisse de Treknobabillage pour les phénomènes physiques et d'ingénierie, ou de Médicobabillage pour les aspects médicaux ou biologiques (section « L'Innovation et le Treknobabillage »).
-
-2. **Développement**: Le meneur de jeu fixe la difficulté ou les paramètres d'une tâche d'ingénierie ou de science (section « L'Innovation et le Treknobabillage »). Cette phase s'appuie sur une jauge d'effort de tâche étendue, qui fait l'objet d'un sujet dédié auquel il convient de se reporter (section « TÂCHES ÉTENDUES », voir la fiche « Les Tâches Étendues et Conséquences Étendues »).
-
-3. **Prototype**: L'objet créé devient un Trait temporaire utile pour résoudre la crise (section « L'Innovation et le Treknobabillage »). Toutefois, chaque complication obtenue lors du jet engendre un Défaut persistant sur le matériel ainsi créé (section « L'Innovation et le Treknobabillage »).
-
-Pour faciliter la formulation de l'hypothèse, les joueurs peuvent combiner quatre colonnes (action, appareil, source et description) en lançant des dés à vingt faces ou en choisissant parmi les options disponibles (section « Générateur de Treknobabillage (Invention technologique) »).
+Deux tableaux aident à trouver les mots : le générateur de treknobabillage (p. 266) et le générateur de médicobabillage (p. 267). On lance un d20 par colonne et l'on relance, ou l'on ajuste librement, jusqu'à obtenir une combinaison qui convient (p. 266-267).
 
 ## Valeurs
-- **Défauts du prototype**: un défaut créé par complication obtenue lors du développement (section « L'Innovation et le Treknobabillage »).
-- **Générateur de jargon** (section « Générateur de Treknobabillage (Invention technologique) »):
-  - Combinaison de quatre termes obtenus sur des dés à vingt faces.
-  - Options de un à six:
-    1. Reconfigurer / Discriminateur / Thermal / Gravitique.
-    2. Recalibrer / Collecteur / Nadions / Magnatomique.
-    3. Inverser / Atténuateur / Baryons / Duotronique.
-    4. Synchroniser / Séquenceur / Verterons / Isolinéaire.
-    5. Moduler / Injecteur / Tachyons / Harmonic.
-    6. Stabiliser / Conduit / Neutrinos / Subspatial.
+- **Treknobabillage** (p. 266) : cinq colonnes, un d20 chacune — action, appareil, source, description, effet. Par exemple 1 : (ré)initialiser, discriminateur, thermal, multiphase, gravitique ; 13 : convertir, stabilisateur, tachyons, modulaire, distorsion ; 20 : (dé/re)construire, émetteur, tétryonique, cyclique, rayon.
+- **Médicobabillage** (p. 267) : quatre colonnes, un d20 chacune — maladie ou blessure, cause, traitement principal, traitement secondaire. Par exemple 3 : ossification dermale, radiations de chronitons, radiations delta, dérivé de trellium-d.
+- **Créer le trait** : une dépense de deux points d'Impulsion après une tâche réussie, ou l'action majeure « créer un trait » en combat (attribut + fonction, difficulté 2) (p. 260, 289).
 
 ## À la table
-Lors d'une crise scientifique, comme une maladie spatiale, les joueurs agissent à tour de rôle (section « L'Innovation et le Treknobabillage »). L'**Officier médical** utilise son **tricordeur** pour analyser la menace (section « MÉDECIN EN CHEF »).
+L'équipage fait face à un champ de distorsion qui empêche la téléportation : le MJ le pose comme trait de scène. L'ingénieur réussit une tâche de Raison + Ingénierie et dépense deux points d'Impulsion pour créer le trait de la solution. Le joueur lance le générateur et annonce : « Je convertis le stabilisateur à tachyons en mode modulaire pour compenser la distorsion — c'est comme éteindre une bougie en soufflant dessus ». La table note le trait ; il facilite la suite ou rend possible une tâche qui ne l'était pas (p. 252, 260).
 
-Pour formuler sa théorie, le joueur combine les termes du **générateur** (section « Générateur de Treknobabillage (Invention technologique) »). Il annonce: « Je propose de moduler le discriminateur de nadions subspatial pour endiguer la contagion » (section « Générateur de Treknobabillage (Invention technologique) »). Le meneur de jeu valide l'hypothèse et fixe les paramètres du jet de Science ou de Médecine (section « L'Innovation et le Treknobabillage »).
-
-Si le jet réussit, l'effet s'applique (section « L'Innovation et le Treknobabillage »). S'il obtient une **complication**, le prototype fonctionne mais écope d'un **Défaut**, comme une surchauffe (section « L'Innovation et le Treknobabillage »). L'appareil devient un **Trait temporaire** utile pour surmonter le péril (section « L'Innovation et le Treknobabillage »).
+Pour une épidémie à bord, le MJ tire une maladie, sa cause et son traitement au générateur de médicobabillage, puis en fait des traits et des tâches de Médecine (p. 267).
 
 ## Cas limites
-Le livre de base résout ces situations:
-1. Type de babillage: Le **Treknobabillage** concerne le physique, géré par l'Ingénierie ou la Science (section « L'Innovation et le Treknobabillage »). Le **Médicobabillage** s'applique à la biologie, gérée par la Médecine (section « L'Innovation et le Treknobabillage »).
-2. Tâches étendues: Le développement d'une formule complexe utilise une **jauge d'effort de tâche étendue** qui fait l'objet d'un sujet dédié auquel il convient de se reporter (section « TÂCHES ÉTENDUES », voir la fiche « Les Tâches Étendues et Conséquences Étendues »).
-3. Cumul de Défauts: Un prototype accumule plusieurs **Défauts** si le joueur obtient plusieurs complications lors du développement (section « L'Innovation et le Treknobabillage »). Chaque complication engendre un Défaut persistant (section « L'Innovation et le Treknobabillage »).
+1. Les tableaux ne décident de rien : ils fournissent des mots. Ce qui change le jeu est le trait créé, avec ses règles ordinaires (p. 252, 266).
+2. Un trait qui permet l'ordinairement impossible : le livre conseille au MJ d'augmenter la difficulté de 1 ou d'élargir la marge de complication (p. 191, à propos des téléporteurs).
+3. Un problème complexe peut devenir une tâche étendue ou un défi, avec ses propres règles (p. 271).
 
 ## Non couvert
-Les sources ne mentionnent pas:
-- Si la **Détermination** permet de supprimer définitivement un Défaut du prototype en cours de conception (section « DÉTERMINATION »).
-- Comment stabiliser un prototype défaillant et transformer son Trait temporaire en **équipement permanent** (section « L'Innovation et le Treknobabillage »).
-- Un générateur pour le Médicobabillage, le tableau fourni se limitant au domaine technologique (section « Générateur de Treknobabillage (Invention technologique) »).
+Le livre ne fixe ni le nombre de traits qu'une solution peut créer, ni de durée à un trait de treknobabillage au-delà de la scène.
+
+*Relu le 2026-12-09 contre le livre (PDF = imprimée + 4) ; réécrite : le livre ne donne au treknobabillage que l'encadré des traits et deux générateurs de mots ; retiré : étapes de conception, défauts par complication, section « L'Innovation » introuvables ; corrigé : cinq colonnes au treknobabillage, quatre au médicobabillage (p. 252, 260, 266-267).*

@@ -53,7 +53,7 @@ En combat, un joueur qui finit son tour peut dépenser deux points d'Impulsion p
 ## Cas limites
 Le livre précise plusieurs cas particuliers:
 1. Débordement d'Impulsion: Si la réserve d'Impulsion est déjà à six points, toute réussite excédentaire est perdue, sauf si le joueur la dépense immédiatement pour des effets de sa tâche, comme obtenir des informations ou augmenter les dégâts (section « reserve d’Impulsion »).
-2. Cumul d'achats de dés: Un joueur ne peut pas lancer plus de fiv/cinq dés à vingt faces sur une tâche (section « Entreprendre une tâche »). Il peut combiner Impulsion et Menace pour acheter trois dés bonus maximum (section « Entreprendre une tâche »).
+2. Cumul d'achats de dés: Un joueur ne peut pas lancer plus de cinq dés à vingt faces sur une tâche (section « Entreprendre une tâche »). Il peut combiner Impulsion et Menace pour acheter trois dés bonus maximum (section « Entreprendre une tâche »).
 3. ⚠️ *Retiré le 2026-10-23* : « la Menace doit rester visible de tous » — le livre dit au contraire que les personnages en ignorent l'existence (p. 264) ; la montrer est un choix de table.
 4. Garder l'initiative côté PNJ : 2 points de Menace (p. 260, 264). Au début d'un conflit, 1 point de Menace donne le premier tour à un PNJ (p. 277).
 5. Départ : 2 points de Menace par personnage joueur présent, à ajuster au ton de la mission ; aucune Impulsion en début de mission (p. 259, 264).

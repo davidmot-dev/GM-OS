@@ -7,7 +7,7 @@ sources: "star_trek_deuxieme_edition__livre_de_base_pdf.pdf"
 sections: "« LE CHAMP DE BATAILLE » ; « DISTANCES ET PERCEPTION » ; « DISTANCES ET PORTÉE » ; « Actions mineures »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Distances et portées
@@ -17,7 +17,7 @@ Le champ de bataille est découpé en zones selon l'environnement (section « LE
 
 Le contact désigne l'état où une cible est immédiatement accessible; y effectuer une tâche hors corps à corps est plus difficile (section « DISTANCES ET PORTÉE »).
 
-Se déplacer dans une zone jusqu'à portée moyenne requiert une action mineure, tandis qu'aller plus loin exige une action majeure (section « Actions mineures »). Franchir un terrain difficile ou un obstacle exige de dépenser de l'Impulsion collective (section « DISTANCES ET PORTÉE »). Sans Impulsion, le joueur peut sprinter en action majeure pour générer cette ressource (section « Actions mineures »).
+Se déplacer dans une zone jusqu'à portée moyenne requiert une action mineure, tandis qu'aller plus loin exige une action majeure (section « Actions mineures »). Franchir un terrain difficile ou un obstacle exige de dépenser de l'Impulsion collective (section « DISTANCES ET PORTÉE »). Sans Impulsion (et sans vouloir ajouter de Menace), le joueur peut sprinter en action majeure, une tâche de Forme + Sécurité de difficulté 0 dont chaque réussite donne un point d'Impulsion (p. 287).
 
 La distance altère les sens: repérer un élément éloigné augmente la difficulté de perception, et l'odorat des espèces concernées perd en efficacité par zone de distance (section « DISTANCES ET PERCEPTION »).
 
@@ -43,11 +43,11 @@ La distance altère les sens: repérer un élément éloigné augmente la diffic
 - Odorat: plus un de difficulté par zone après la portée courte (section « DISTANCES ET PERCEPTION »).
 
 ## À la table
-Lors d'une rencontre, le meneur de jeu découpe le décor en zones (section « LE CHAMP DE BATAILLE »). À son tour, un officier peut utiliser son action mineure pour se déplacer dans une zone adjacente à portée moyenne (section « Actions mineures »). Devant un terrain difficile comme des décombres, il doit dépenser un point d'Impulsion collective pour poursuivre son déplacement (section « DISTANCES ET PORTÉE »).
+Lors d'une rencontre, le meneur de jeu découpe le décor en zones (section « LE CHAMP DE BATAILLE »). À son tour, un officier peut utiliser son action mineure pour se déplacer dans une zone adjacente à portée moyenne (section « Actions mineures »). Pour sortir d'un terrain difficile, il dépense de un à trois points d'Impulsion selon le terrain, deux pour des gravats instables (p. 287).
 
 Pour engager un ennemi au corps à corps, l'officier doit se déplacer jusqu'à être au contact (section « DISTANCES ET PORTÉE »). S'il tente une tâche technique sur une console tout en restant au contact d'un agresseur, il applique une pénalité de plus un à la difficulté de son jet (section « DISTANCES ET PORTÉE »).
 
-Pour cibler un adversaire éloigné de deux zones, l'officier effectue une attaque à distance à portée longue (section « Actions majeures »). Le meneur de jeu applique alors les modificateurs de portée et d'obstacles éventuels pour définir la difficulté finale (section « DISTANCES ET PORTÉE »).
+Pour cibler un adversaire éloigné de deux zones, l'officier effectue une attaque à distance : Maîtrise + Sécurité, difficulté 2, contre toute cible qu'il voit. La portée ne modifie pas la difficulté ; une cible à couvert en fait une tâche en opposition (p. 287, 290).
 
 ## Cas limites
 Le livre précise plusieurs cas particuliers:
@@ -61,3 +61,5 @@ Les sources ne mentionnent pas:
 - Une équivalence chiffrée précise en mètres ou kilomètres pour définir la taille d'une zone ou les limites des portées (section « LE CHAMP DE BATAILLE »).
 - Si les complications obtenues lors d'un déplacement peuvent créer de nouveaux obstacles ou du terrain difficile dans la zone (section « Complications »).
 - Des modificateurs de portée spécifiques pour les lancers d'objets ou de grenades (section « DISTANCES ET PORTÉE »).
+
+*Relu le 2026-12-09 contre le livre (PDF = imprimée + 4) ; retiré : un modificateur de portée aux attaques, que le livre n'a pas ; corrigé : coût des gravats ; ajouté : la tâche sprinter ; conforme pour les portées, le terrain et la perception (p. 284-287, 290, 302).*
