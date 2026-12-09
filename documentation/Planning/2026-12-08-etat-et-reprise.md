@@ -20,8 +20,7 @@
   - `39cbd3a0` : les horloges de tension de l'Écran de table sous leur forme (`NarrativeClock`) ;
   - `73504a64` : l'interrupteur « Sur l'afficheur de table » devient « Sur l'Ulanzi » ;
   - `f315f225` : sur la tablette, les jauges ont leur ligne sous les instruments, à 72 px.
-- **Clock-OS suit le Cosm en cours de Torg** (registre § 332, non commité à l'écriture de cette
-  note) : `familleDuJeuEtDuCosm`, posé par le `Shell` ; e2e `clockSuitLeCosm.spec.ts`. Le pilote
+- **Clock-OS suit le Cosm en cours de Torg** (registre § 332, commit `724e4631`, poussé) : `familleDuJeuEtDuCosm`, posé par le `Shell` ; e2e `clockSuitLeCosm.spec.ts`. Le pilote
   écrit Terre Prime `prime-terre` : alias côté Clock-OS.
 
 ## Par quoi reprendre
@@ -45,3 +44,78 @@
   (préparer la modification dans un script, l'appliquer après).
 - En `npm run dev`, la Fire s'ouvre sur `http://192.168.0.211:5173/?window=tablet&sync=3001` ;
   le port 4100 est celui des instances jetables des essais.
+
+## Suite du 08/12 — le corpus de Nephilim
+
+- **Relu 21 sur 21** contre *Quintessence* et l'errata V1.3 (registre § 333) : 17 fiches corrigées,
+  4 conformes. Non commité à l'écriture de cette note.
+- **Par quoi reprendre** : porter au skill `finir-un-pilote` les deux écarts du pilote Nephilim
+  relevés au § 333 (description de la jauge de Traque ; Point de Sapience d'une critique sur une
+  approche). Puis le corpus suivant : Rêve de Dragon (16), Cthulhu Hack (18), NOC (18),
+  Star Trek (15) ; 2d20 et SRD YZE n'ont pas de `livres.json`.
+- **Ne pas repayer** : la validation du push lit tout le dossier de travail, `docs/` compris —
+  une note de relecture qui fait déborder un groupe de l'invite de la Forge fait échouer le push
+  d'un commit sans rapport. Relancer `corpusDerivable.test.ts` **avant** de pousser.
+
+## Suite du 08/12 — le corpus de Rêve de Dragon
+
+- **Relu 16 sur 16** contre le livre 2.3.1 (registre § 334) : 13 fiches corrigées, 3 conformes.
+  Non commité à l'écriture de cette note, comme les 21 fiches de Nephilim.
+- **Le jet du pilote était déjà juste** (`revesDeDragons.ts`) ; deux écarts mineurs du pilote
+  sont au § 334 (`aiInstructions`, bornes de la destinée et du moral).
+- **Par quoi reprendre** : le corpus de Cthulhu Hack (18 fiches), puis NOC (18) et Star Trek (15).
+- **Ne pas repayer** : le livre de Rêve de Dragon range souvent la règle dans l'**exemple**
+  (le fuyard rattrapé est en demi-surprise, p. 131 ; la Fraternité de Nephilim l'était aussi) ;
+  et le carnet confond un **seuil au dé** avec une **probabilité** (échec total sous −10). Lire
+  l'exemple chiffré avant de croire la phrase qui le résume.
+
+## Suite du 08/12, finie le 09/12 — le corpus de Cthulhu Hack
+
+- **Relu 18 sur 18** contre la réédition v1v3 (registre § 335) : 13 fiches corrigées, 5 précisées.
+  Les 20 fiches du dossier sont relues. Non commité, comme Nephilim et Rêve de Dragon.
+- **Le pilote est conforme au livre** ; un écart mineur des `aiInstructions` est au § 335.
+- **Par quoi reprendre** : demander à David s'il garde les deux fiches de déclin des Ressources
+  (doublon) ; puis le corpus de NOC (18), puis Star Trek (15).
+- **Ne pas repayer** : (1) une fiche peut prendre l'encadré d'un **scénario** pour une règle
+  (« Les dangers du temple », p. 148) ; chercher d'où vient une section avant de la croire
+  générale. (2) Le carnet inverse le **sens d'un compteur** (les jetons de Fortune « se
+  dépensent » alors qu'ils se posent) : relire qui ajoute et qui retire. (3) Le livre met des
+  **espaces insécables** avant « : » et « ; » : une phrase copiée à la main ne se retrouve pas,
+  il faut la relire dans le fichier. (4) Deux fiches corrigées dans le même groupe de la Forge
+  peuvent faire déborder sa borne : lancer `corpusDerivable.test.ts` avant d'annoncer.
+
+## Suite du 09/12 — le corpus de NOC
+
+- **18 fiches sur 18 relues** contre le livre de base (registre § 336) : 17 corrigées, 1 conforme. La Cabale a été relue contre *Gangs du Karst*, du recueil *Diffractions obsidionales* rangé sur le NAS. Rien n'est commité : Nephilim, Rêve de Dragon et Cthulhu Hack attendent aussi.
+- **Le pilote a deux écarts** (§ 336) : un malus de Talent à Recherché et à Possédé, absent du livre, et des `aiInstructions` « désespérées ». Ils sont pour `finir-un-pilote`.
+- **Par quoi reprendre** :
+  1. décider du doublon des fiches de déclin de Cthulhu Hack ;
+  2. relire le corpus de Star Trek (15 fiches) ;
+  3. ajouter *Gangs du Karst* au `livres.json` de NOC.
+- **Ne pas repayer** :
+  1. Le carnet généralise un seuil d'une jauge à toutes les autres. Le −1 aux Talents du seuil de huit des Blessures et du Trauma s'était propagé à la Traque et à la Noirceur, dans quatre fiches **et dans le pilote**. Relire chaque jauge à son seuil.
+  2. Une table dont la colonne s'intitule « Niveau requis et modificateur » mêle les deux : les quatre premières lignes donnent un niveau, les suivantes un modificateur.
+  3. Une fiche qui cite un supplément se relit dans le supplément. Le livre de base renvoie la Cabale à *Lueurs obsidionales*, mais *Gangs du Karst* en porte une version condensée. Lister le dossier du NAS avant de déclarer une règle introuvable.
+  4. Le PDF de *Diffractions* porte un filigrane personnel en pied de page : ne jamais le recopier dans une fiche.
+
+## Suite du 09/12 — pilotes finis, Gangs du Karst, corpus de Star Trek
+
+Demande de David : « Nettoies les fiches cthulhu hack, ajoute le gang du karaté, fini les pilotes, relis le corpus star trek ».
+
+- **Produit** (registre § 337 et § 338, rien n'est commité) :
+  - quatre pilotes corrigés dans `Export Dirvers/corriges/` : `NOC-2.5.0`, `Cthulhu-Hack-1.4.0`, `Nephilim-2.1.0` et `Reve-de-Dragon-2.1.0`. Leurs scripts sont `outils/<jeu>/corriger_pilote_2026-12-09.py` ; la vérification, `outils/campagnes-de-recette/verifier_pilotes_2026-12-09.mjs`, donne 0 constat ;
+  - les pages 54 du manuel de ces quatre jeux mises à jour ;
+  - le doublon du déclin de Cthulhu Hack retiré ;
+  - *Gangs du Karst* (recueil *Diffractions obsidionales*) ajouté au `livres.json` de NOC ;
+  - 15 fiches sur 15 de Star Trek relues, toutes corrigées. Le pilote Star Trek est conforme ;
+  - la synthèse `2026-10-20-ameliorations-tous-les-pilotes.md` mise à jour à la demande de David (cinq lignes, cinq sections, ligne du corpus) ;
+  - les bornes d'un champ nombre (`SheetField.bornes`, `bornesDuChamp.ts`), GM-OS éteint confirmé : la Destinée et le Moral de Rêve de Dragon 2.1.0 sont bornés.
+- **Par quoi reprendre** :
+  1. David réimporte les quatre pilotes avec « Remplacer » et fait un jet par jeu ;
+  2. Dans Rêve de Dragon, taper un Moral de 5 dans le formulaire : il doit revenir à 3.
+- **Ne pas repayer** :
+  1. Un champ `number` de la fiche n'honore pas son `max` : 17 pilotes forgés en posent un, jamais vérifié au livre. Pour borner une valeur, le pilote déclare `bornes: { min, max }` (clé neuve du 09/12, choix de David « sur demande du pilote ») ; ne pas rendre `max` effectif sans lui en reparler.
+  2. Le livre de Star Trek porte lui aussi un filigrane personnel en pied de page : ne jamais le recopier.
+  3. Le carnet fige en règles ce que le livre laisse au MJ : taille de la jauge, difficulté, effet des avancées. Avant de recopier une valeur, chercher si le livre dit « au choix du MJ ».
+  4. `Test-Path` lancé depuis Bash se trompe sur un chemin accentué. Il faut passer par l'outil PowerShell.
+  5. `npx vitest` lancé hors de la racine du dépôt ne trouve aucun essai.

@@ -16457,11 +16457,142 @@ David, après la clôture du § 331 : « tu as le lien entre les cosm et Clock O
 - **Vérifié** : `galerieDesInstruments.test.tsx` (les huit Cosms du pilote, Prime Terre comprise ; Torg, autre jeu, sans Cosm) ; vitest `src/modules/clock`, `src/components`, `src/modules/session` (297 fichiers, 2 890 essais) ; `npx tsc -b` ; eslint ; `npm run build` ; e2e neuf `e2e/clockSuitLeCosm.spec.ts` (vrai pilote importé : Cosm de la campagne Aysle → sablier, scène mixte Empire du Nil + Orrorsh → gousset, `prime-terre` → mécanique moderne, scène close → retour au sablier, choix à la main gardé). Manuel : pages 36, 53 et 54-Torg.
 - **Reste** : l'essai de David — une campagne Torg, un Cosm choisi au cockpit, puis une scène en cours d'un autre Cosm : l'horloge change chez lui et sur la Fire.
 
+### 333 · Relecture du corpus de Nephilim contre le livre et l'errata (21 sur 21) — 08/12/2026
+
+David, après « est-ce que tu as testé tout les corpus avec les livres » : « commit et push, puis commence par Nephilim ». Skill `relire-un-corpus`.
+
+- **Fait** : les 21 fiches `relu: false` de `docs/systems/nephilim/rules/` relues contre *Quintessence* (PDF = imprimée + 1, chemin dans `livres.json`) et l'errata V1.3 (18 pages, l'arbre de Kabbale lu en image) ; `relu: true`, une note datée et paginée en pied, `empreinte` intacte. **17 corrigées sur le fond, 4 conformes** (errata, ton, distances, initiative : précisions seulement).
+- **Ce que le carnet faisait dire au livre à tort** : le bonus de dommages du Ka-Feu sur les armes à feu (mêlée, jet et sans arme seulement, p. 132) ; les rafales ajoutées avant la protection (après, p. 133) ; l'orichalque (vainqueur, il perd lui aussi un degré ; vaincu, il inflige quand même un degré de dommages magiques, p. 137) ; la mise en jeu d'une Chute qui l'aggraverait (elle ne monte pas, le MJ la retourne contre le Nephilim, p. 152) ; la guérison des Chutes « sur critique » (quatre voies précises, p. 149) ; le Khaïba 5-7 « magie bloquée » (une pratique selon la forme, p. 150-151) ; la Traque (jetons par scène et non par action, Science occulte quel que soit le seuil, Intensités 3 à 5, baisse, p. 144-147) ; le pacte de Kabbale à chaque invocation (seulement sans pacte préalable, p. 198) ; l'échec contre la maladresse (l'échec l'emporte, p. 123) ; la Fraternité en enquête (1 à 4 degrés selon son degré, p. 143). **Inventé, retiré** : des dommages « tous magiques » dans les Anti-Terres (c'est dans les Akasha, p. 166), une règle de l'Hadès, des Effets Mnémos spontanés sans dépense, le « meilleur élément et le Ka-Air le plus rapide » d'une enquête en équipe, une Narcose qui finirait en « stase végétale ».
+- **Payé en chemin** : la relecture a fait **échouer le push** de `724e4631` — la validation lit le dossier de travail, et les notes ajoutées poussaient le groupe « Dés et composition du jet » de Nephilim à 22 240 caractères (borne 21 024). Redites retirées de `resolution-des-jets.md` et `degres-de-reussite-et-critiques.md` ; push relancé, réussi. **Ne rien écrire dans `docs/systems/` non plus pendant un push.**
+- **Vérifié** : `npx vitest run src/modules/forge/rules --maxWorkers=4` (44 fichiers, 753 essais, borne de l'invite comprise). Copies du livre et de l'errata effacées du dossier temporaire.
+- **Reste — deux écarts du pilote, pour `finir-un-pilote`** (export `Export Dirvers/Nephilim_driver_gmos_1794393288744.gmos-driver`, non corrigés en passant) : (1) la description de la ressource `jaugeDeTraque` dit « Au Seuil RK, elle se vide et l'Intensité monte » (errata p. 146 : à l'aube) et compte la Science occulte « au-delà du Seuil RK » (p. 145 : quel que soit le seuil) ; (2) `suitesDesCritiques` ne donne le Point de Sapience d'une réussite critique qu'en Science occulte, alors que le livre le donne pour tout test de Ka ou de Ka-élément, approche comprise (p. 154). Corpus encore à relire : Rêve de Dragon, Cthulhu Hack, NOC, Star Trek, 2d20 et SRD YZE.
+
+### 334 · Relecture du corpus de Rêve de Dragon contre le livre (16 sur 16) — 08/12/2026
+
+David : « continue avec Rêve de Dragon ». Skill `relire-un-corpus`.
+
+- **Fait** : les 16 fiches `relu: false` de `docs/systems/reves de dragons/rules/` relues contre le livre 2.3.1 (PDF = imprimée + 1, chemin dans `livres.json` ; les fiches citent encore la 2.2) ; `relu: true`, une note datée et paginée en pied, `empreinte` intacte. **13 corrigées sur le fond, 3 conformes** (degrés de réussite, éthylisme, points de tâche : précisions seulement).
+- **Ce que le carnet faisait dire au livre à tort** : l'échec total sous −10 « de 90 % à 98 % » (ce sont des seuils au dé, 90 à −11 jusqu'à 02 à −16, p. 34) ; « très facile » à +7 (+3, p. 30) ; le jet d'éthylisme sous la Constitution (sous la Vie, p. 162) ; le sommeil éthylique « au degré 4 » et son point de vie « irréversible » (endurance à zéro par l'alcool ; le point se regagne, p. 162-164) ; l'appel à la chance qui coûte un point puis relance (un jet de points de chance d'abord, p. 150) ; la destinée en « réussite normale » (significative, p. 154) ; le stress plafonné à vingt (vingt **par situation**, p. 146) et son jet sous la caractéristique RÊVE (sous les points de rêve actuels, p. 147) ; le JR qui ne renvoie le sort que sur une particulière (toute réussite, p. 190) ; à la mort, les caractéristiques « réécrites » (elles restent, les compétences s'effacent, p. 148) ; le fuyard rattrapé « en complète surprise » (demi-surprise, p. 131) ; le désengagement raté par une blessure (blessé, on se désengage ; sonné, non). **Inventé, retiré** : un malus de main non directrice, un recalcul de l'encombrement après une critique, l'heure de naissance ignorée et les astrologues réunis, les réactions des PNJ selon la Beauté, l'« onirique fantaisie » ; le d100 « non couvert » (deux d10, p. 13).
+- **Vérifié** : `npx vitest run src/modules/forge/rules --maxWorkers=4` (44 fichiers, 753 essais, borne de l'invite comprise). Copie du livre effacée du dossier temporaire.
+- **Le pilote** (export `Export Dirvers/RDD_driver_gmos_1794393337650.gmos-driver`, lu sans le toucher) : le jet passe par `revesDeDragons.ts`, qui suit déjà le livre — son commentaire relevait même l'erreur de la fiche sur l'échec total sous −10 (le commentaire cite l'ancienne phrase, désormais corrigée). **Deux écarts mineurs, pour `finir-un-pilote`** : (1) `aiInstructions` place « très facile » à +4 et plus (livre : +3 très facile, +4 encore plus facile, p. 30) et oublie l'état général dans l'ajustement final (p. 31-32) ; (2) les champs `points_de_destinee` et `moral` n'ont pas de bornes (livre : 0 à 7, −3 à +3, p. 153, 158).
+- **Reste** : corpus encore à relire — Cthulhu Hack (18), NOC (18), Star Trek (15) ; 2d20 et SRD YZE n'ont pas de `livres.json`.
+
+### 335 · Relecture du corpus de Cthulhu Hack contre le livre (18 sur 18) — 09/12/2026
+
+David : « continue avec Cthulhu Hack ». Skill `relire-un-corpus`.
+
+- **Fait** : les 18 fiches `relu: false` de `docs/systems/cthulhu hack/rules/` relues contre la réédition v1v3 (PDF = imprimée + 1, chemin dans `livres.json` ; les fiches citent la v1v2) ; `relu: true`, une note datée et paginée en pied, `empreinte` intacte. Le dossier compte 20 fiches, toutes relues désormais. **13 corrigées sur le fond, 5 précisées** (degrés et critiques, distances, initiative, jets opposés, Avantages).
+- **Ce que le carnet faisait dire au livre à tort** : la Fortune à l'envers dans trois fiches — les jetons « se dépensent » et « s'accumulent par complications », alors que le joueur les **pose** sur sa fiche pour s'aider (un s'il en porte zéro ou un, deux s'il n'en porte aucun) et que le meneur les **retire** pour une complication (p. 42-43) ; le d6 des Chocs qui donnerait le nombre de jetons (il choisit l'effet, les jetons comptent sa durée, p. 31-32) ; le Hors Jeu héroïque à « −1 de malus au personnage » (−1 cumulatif au **résultat de la table**, minimum 1, p. 50) ; Torche et Bagou « remontent par le repos » (en entier à la fin du scénario, p. 29) ; l'Armure usée « définitivement » (jusqu'à réparation, p. 52) ; un arrondi au supérieur pour le feu et la chute (seul le poison arrondit, p. 48-49) ; la moisissure « jusqu'à la fin de la session » (du scénario). **Une règle de scénario prise pour une règle générale** : les pièges de « Les dangers du temple » (campagne, p. 148) étaient la règle des dangers ; la fiche les donne désormais comme un modèle optionnel.
+- **Doublon signalé** : `la-mecanique-de-declin-des-ressources.md` et `mecanique-de-declin-des-ressources.md` disent la même chose ; les deux sont corrigées pareil. **Retiré le 09/12 à la demande de David** (« Nettoies les fiches cthulhu hack ») : seule `mecanique-de-declin-des-ressources.md` reste (§ 337).
+- **Vérifié** : `npx vitest run src/modules/forge/rules --maxWorkers=4` (44 fichiers, 753 essais). Le groupe « Dés et composition du jet » a d'abord dépassé la borne de 187 caractères (21 211 pour 21 024) : `resolution-des-jets.md` et `degres-de-reussite-et-critiques.md` raccourcies, puis vert. Copie du livre effacée du dossier temporaire.
+- **Le pilote** (export `Export Dirvers/CH_driver_gmos_1794393275061.gmos-driver`, version 1.2.0, lu sans le toucher) : **conforme au livre** — d20 sous ou égal à la Sauvegarde, 1 critique, 20 complication, Fortune à deux jetons (relance 1, réussite 2), dés d'usure de la Santé mentale à la Richesse et du Matériel au d20, Folie passagère ou Choc au déclin, Hors Jeu Pulp à −1 par conséquence précédente (`tirerConsequenceCH`, `src/modules/dice/systemes/cthulhuHack.ts`). **Un écart mineur, pour `finir-un-pilote`** : `aiInstructions` ne dit rien de la Fortune, des Avantages, du « Oui, mais » ni du Matériel.
+- **Reste** : corpus encore à relire — NOC (18), Star Trek (15).
+
+### 336 · Relecture du corpus de NOC contre le livre (18 sur 18) — 09/12/2026
+
+David : « continue avec NOC ». Skill `relire-un-corpus`.
+
+- **Fait** : les 18 fiches `relu: false` de `docs/systems/noc/rules/` relues contre le livre de base (PDF = imprimée + 2, chemin dans `livres.json`) ; `relu: true`, une note datée et paginée en pied, `empreinte` intacte. Les 19 fiches du dossier sont relues. **17 corrigées sur le fond, 1 conforme** (`la-jauge-de-soupcon.md`, précisée « règle facultative »).
+- **La Cabale relue contre un supplément** : `la-cabale.md` cite *Diffractions obsidionales / Gangs du Karst* ; le recueil est sur le NAS (`00__noc__diffractions__innerpageweb.pdf`, pages imprimées = PDF), chapitre « Baptême de sang », p. 128-135, avec la feuille vierge `NOC_fiche_cabale_vierge.jpg`. La fiche disait seize Atouts « sans règle » : le supplément en décrit douze de plus, il n'en reste que quatre (Légendes, Unité, Musée, Sociétés écrans). La Cabale du Karst tient **huit** pistes de Traque **au lieu** d'une, pas en plus. Les règles complètes sont dans *Les Lueurs obsidionales – tome 1*, absent du dossier de David. Ces deux sources ne sont pas encore dans `livres.json`.
+- **Ce que le carnet faisait dire au livre à tort** :
+  - les seuils de huit de la Traque (Recherché) et de la Noirceur (Possédé) donnaient −1 aux Talents, et Signalé ou Teinté −1 aux Domaines. Seuls les Blessures et le Trauma ont ces malus ; Recherché donne le trait Criminel, et Possédé un trait de Noirceur (p. 252-255). L'erreur était dans quatre fiches ;
+  - la table des portées était lue comme des modificateurs ; elle donne le **niveau requis** (p. 250) ;
+  - Perforant et Tranchant donnaient un minimum de dégâts « même sous armure », alors qu'ils ne valent que contre une cible **sans** armure (p. 251) ; Choc était présenté comme un test, alors que c'est une comparaison ;
+  - l'initiative était une opposition « passive », alors que c'est une action en opposition (p. 249) ; « réserver son action » était dit absent, il existe ;
+  - l'action préparée prenait « 30 minutes » : ce délai ne vaut que pour un Talent de ressources (p. 235) ;
+  - les effets de Bureau des formulaires se dépensaient « sans jet », alors que Bureau se **confronte** (p. 289).
+- **Inventions retirées** :
+  - en Transcendance : le gène « un sur mille », la jauge de Trauma vidée au retour de la Matrice, l'éclair d'un Prodige qui ignorerait la Constitution ;
+  - pour les blessures et les réserves : la récupération « annulée par l'oppression », la Singularité limitée à ses propres dés, la Faveur qui efface une séquelle ;
+  - en environnement : la chute amortie de moitié, le silence électrique qui ajouterait du Fiel ;
+  - en formulaires : la fraude du document périmé ;
+  - la « clé citoyenne » ;
+  - en cladogrammes : l'immunité des recrues de la PoliSec. Le conditionnement les rend au contraire **vulnérables** aux schémas (p. 214) ;
+  - en fin d'inventaire, deux questions de conversation laissées par le carnet.
+- **Ajouté** :
+  - le Flux des Seuils, qui fixe un minimum et un maximum de dés de destin (p. 205) ;
+  - les nuées et les essaims (p. 277) ;
+  - les quatre formulaires manquants (p. 289-290) ;
+  - les récompenses en réserves, un point par Héros et par séance (p. 272) ;
+  - Perdre Espoir, interdit à Ferveur −1 (p. 252).
+- **Vérifié** : `npx vitest run src/modules/forge/rules --maxWorkers=4` (44 fichiers, 753 essais). Le groupe « Dés et composition du jet » dépassait d'abord la borne de 529 caractères (21 553 pour 21 024). Le paragraphe « À la table » de `degres-de-reussite-et-critiques.md` a été raccourci, puis les essais sont passés. Les copies du livre et du supplément ont été effacées du dossier temporaire.
+- **Le pilote** (export `Export Dirvers/NOC_driver_gmos_1794393381190.gmos-driver`, lu sans y toucher) : le jet est conforme. Il fait la somme du Talent et des dés de destin, succès sur 8 à 10, 1 = Fiel, Vécu limité à un par jet, Espoir à trois dés, Singularité qui annule les 1, Fatigue et Bouleversement administratif. **Deux écarts pour `finir-un-pilote`** :
+  1. `jet.destin.peril` met `talents: -1` à « Recherché » (Traque 8) et à « Possédé » (Noirceur 8), alors que le livre n'y met pas de malus (p. 253-255) ;
+  2. `aiInstructions` parle d'une « quête désespérée » et ne dit rien du Fiel ni du destin, alors que le livre veut « un drame baigné d'espoir » (p. 266).
+- **Reste** : corpus de Star Trek (15) ; ajouter *Gangs du Karst* au `livres.json` de NOC.
+
+### 337 · Les écarts des pilotes portés aux pilotes ; doublon de Cthulhu Hack ; *Gangs du Karst* — 09/12/2026
+
+David : « Nettoies les fiches cthulhu hack, ajoute le gang du karaté, fini les pilotes, relis le corpus star trek ». Skill `finir-un-pilote` pour les pilotes (le corpus Star Trek est au § 338).
+
+- **Doublon de Cthulhu Hack retiré** : `docs/systems/cthulhu hack/rules/la-mecanique-de-declin-des-ressources.md` supprimée ; `mecanique-de-declin-des-ressources.md` reste, sa note le dit. Aucun code ne citait l'une ou l'autre (recherche faite).
+- ***Gangs du Karst* au registre des livres** : seconde entrée du `docs/systems/noc/livres.json`, clé `jeu`, « NOC — Diffractions obsidionales (recueil, dont Gangs du Karst) », `\\CLOUDDAVID\…\NOC\00__noc__diffractions__innerpageweb.pdf`, décalage 0 ; les notes citent la Cabale p. 128-135. `la-cabale.md` nomme le fichier dans `sources:`, pour que `livreDeLaCle` choisisse ce livre. Les deux chemins répondent (`Test-Path`, PowerShell). *Les Lueurs obsidionales – tome 1* reste absent du dossier de David.
+- **Les quatre pilotes corrigés**, chacun par un script qui vérifie l'identifiant et la version de sa base, garde les identifiants et ne touche pas la fiche :
+  - **NOC 2.4.0 → 2.5.0** (`outils/noc/corriger_pilote_2026-12-09.py`, base : le corrigé du 29/11) : `talents` retiré des seuils de huit de la Traque et de la Noirceur (p. 253-255) ; `aiInstructions` réécrites, « drame baigné d'espoir », le jet, Vécu, Espoir, Singularité, Fiel et Menace (p. 266).
+  - **Cthulhu Hack 1.3.0 → 1.4.0** (`outils/cthulhu-hack/corriger_pilote_2026-12-09.py`, base : le corrigé du 06/12) : `aiInstructions` sur les Sauvegardes, les Avantages, les dés d'usure, le « Oui, mais », la Fortune et le combat.
+  - **Nephilim 2.0.0 → 2.1.0** (`outils/nephilim-vecus/corriger_pilote_2026-12-09.py`, base : l'export du 21/11) : description de `jaugeDeTraque` (la Science occulte compte quel que soit le seuil ; le livre vide la jauge à l'aube, GM-OS dès le seuil, choix de David du 18/10 gardé) ; la suite « Critique en Science occulte » devient « Critique sur un test de Ka », limitée aux sections des Arts, du pentacle et des constructs (Quintessence p. 154-155).
+  - **Rêve de Dragon 2.0.0 → 2.1.0** (`outils/reve-de-dragon/corriger_pilote_2026-12-09.py`, base : l'export du 21/11) : `aiInstructions` (difficultés, état général, −17, plus de 100 %, Destinée 0-7, Moral −3 à +3) et **bornes de la Destinée (0 à 7) et du Moral (−3 à +3) posées sur la fiche**.
+- **Les bornes d'un champ nombre** (code, `src/`, GM-OS éteint confirmé par David le 09/12) : un champ nombre n'honorait que `maxSur` ; `max` y était ignoré et `min` n'existait pas. Or 17 pilotes forgés posent un `max` sur des champs nombre (attributs à 5, compétences Delta Green à 99, Ka à 15…), jamais vérifié au livre. **David a choisi « sur demande du pilote »** : clé neuve `SheetField.bornes` (`{ min?, max? }`), distincte de `max`. `src/modules/session/logic/bornesDuChamp.ts` (`bornesDuChamp`, `borner`, `horsBornes` ; le plafond `maxSur` s'y ajoute, le plus bas l'emporte) ; lue par `FieldNumber` (`SheetFields.tsx`, fiche du PJ, saisie ramenée et valeur hors bornes en rouge) et par le champ nombre de la fiche du PNJ (`NpcDetail.tsx`) ; `controlerLePilote` refuse des bornes inversées ou illisibles et avertit d'une valeur de départ hors bornes ou de bornes sur un champ qui n'est pas un nombre. **Lecteurs non touchés, exprès** : la tablette (`HubCharacterSheet.tsx`) n'affiche les nombres qu'en lecture ; les opérations du Voyageur bornaient déjà la Destinée (0 à 70 dixièmes) et le Moral. Le Moral tapé hors bornes faisait échouer `entierVoyageur(d.moral, -3, 3)` au jet de Volonté. La fiche HTML du jeu (« Fiche du jeu ») n'est pas bornée par cette clé.
+  - Sorties : `Export Dirvers/corriges/NOC-2.5.0.gmos-driver`, `Cthulhu-Hack-1.4.0.gmos-driver`, `Nephilim-2.1.0.gmos-driver`, `Reve-de-Dragon-2.1.0.gmos-driver`.
+- **Manuel** : `54-Jeu-NOC.md` (2.5.0 ; Recherché et Possédé « sans malus au jet »), `54-Jeu-Cthulhu-Hack.md` (1.4.0), `54-Jeu-Nephilim.md` (2.1.0 ; critique sur sort, invocation ou formule ; phrase de la Traque), `54-Jeu-Reves-de-Dragons.md` (2.1.0).
+- **Vérifié** :
+  - `node outils/campagnes-de-recette/verifier_pilotes_2026-12-09.mjs` : `controlerLePilote` donne **0 constat pour les quatre** ; identifiants gardés, fiche inchangée ; péril NOC sans `talents` ; `suitesDuJet` de Nephilim (approche `ka_fire` → la suite ; Vécu passé seul → rien) ; consignes de l'IA contrôlées par motifs.
+  - `npx vitest run electron/manuelDesJeux.test.ts --maxWorkers=4` (32) ; `livres.test.ts`, `cheminsDesLivres.test.ts` et `corpusDerivable.test.ts` (221).
+  - Bornes : `bornesDuChamp.test.ts` (six cas), `iconeDesChamps.test.tsx` et `controlesDuPilote.test.ts` (cas neufs) ; `npx vitest run src/modules/session src/components/hub src/modules/forge --maxWorkers=4` (308 fichiers, 3 174 essais) ; `npx tsc -b` ; eslint des fichiers touchés ; la vérification des quatre pilotes contrôle les deux bornes de Rêve de Dragon.
+- **Reste** :
+  - essai de David : réimporter les quatre pilotes avec **« Remplacer »** ; un personnage créé sur l'ancienne fiche garde ses anciennes valeurs ;
+  - Rêve de Dragon : taper un Moral de 5 dans le formulaire, il revient à 3 ;
+  - les lignes de ces quatre jeux dans `2026-10-20-ameliorations-tous-les-pilotes.md` (fichier tenu par un autre écrivain, pas touché).
+
+### 338 · Relecture du corpus de Star Trek contre le livre (15 sur 15) — 09/12/2026
+
+David : « relis le corpus star trek ». Skill `relire-un-corpus`.
+
+- **Fait** : les 15 fiches `relu: false` de `docs/systems/star-trek/rules/` relues contre le livre de base de la deuxième édition (PDF = imprimée + 4, chemin dans `livres.json`) ; `relu: true`, une note datée et paginée en pied, `empreinte` intacte. Les 19 fiches du dossier sont relues. **Toutes les 15 corrigées, 13 sur le fond**, `poursuites.md` et `ton-registre-et-ambiance.md` seulement précisées. Le bégaiement « fiv/cinq » a été réparé dans quatre fiches, dont deux déjà relues.
+- **Ce que le carnet faisait dire au livre à tort** :
+  - l'**échelle de Réputation** allait jusqu'à 6 : elle va de 0 à 5 (p. 170) ; elle ne bouge que par la Gloire et les Réprimandes du jet de fin de mission (p. 171-175) ;
+  - les **avantages de rôle** : le commandant donne **sa propre** Détermination (p. 135) ; le second la fait regagner quand un allié en dépense (p. 136) ; les avantages du contrôleur de vol, de l'officier scientifique et de l'officier des communications valent pour les tâches **aidées** du vaisseau (p. 137-138) ;
+  - l'**aide** tombait si le principal échouait : elle ne tombe que s'il n'obtient **aucune** réussite (p. 256) ;
+  - le **Soutien** et les **réserves d'énergie** : le Soutien plafonne les personnages secondaires (p. 146-147) ; les réserves ne servent qu'une fois par scène (p. 185) ;
+  - les **tâches étendues** : une jauge « de dix à vingt cases » et une difficulté « d'un à trois », alors que les deux sont fixées par le MJ ; des avancées à effet fixe, alors que le MJ le choisit (p. 272, 330) ; un 20 naturel qui cocherait l'achoppement ; la Menace qui ajouterait un d'achoppement, alors qu'elle ajoute un d'**impact** à la conséquence (p. 331).
+- **Inventions retirées** :
+  - un modificateur de portée aux attaques, que le livre n'a pas ;
+  - la « tenue protectrice » ;
+  - lâcher un objet sans action ;
+  - le journal de bord comme source de Détermination ;
+  - une section « Efforts conjugués » ;
+  - le « round par round » des tâches étendues ;
+  - dans le **treknobabillage**, réécrit en entier : les étapes de « L'Innovation » et les défauts par complication. Le livre ne donne que l'encadré des traits (p. 252) et deux générateurs de mots (p. 266-267).
+- **Ajouté** :
+  - la réduction du Stress et les premiers secours ;
+  - le navigateur et les rôles hors Starfleet (p. 137-141) ;
+  - la tâche sprinter ;
+  - diviser le groupe ;
+  - la Menace des torpilles (p. 229).
+- **Vérifié** : `npx vitest run src/modules/forge/rules --maxWorkers=4` (44 fichiers, 753 essais) : la borne de l'invite de la Forge tient du premier coup. La copie du livre a été effacée du dossier temporaire.
+- **Le pilote** (export `Export Dirvers/Star Trek_driver_gmos_1794393318614.gmos-driver`, 2.0.0, lu sans y toucher) est **conforme** sur les points que la relecture a établis :
+  - Impulsion de 0 à 6, −1 par fin de scène, report sur la Menace ;
+  - Menace à 2 par joueur ;
+  - réserve de 2 à 5 d20, aux coûts 1, 2, 3 ;
+  - 1 critique, 20 complication ;
+  - Détermination au plus 3, au moins 1 en début de séance ;
+  - Réputation au plus 5 ;
+  - portées sans modificateur.
+
+  Aucun écart à porter à `finir-un-pilote`.
+- **Reste** : aucun corpus à relire parmi ceux de la série commencée le 08/12 (Nephilim, Rêve de Dragon, Cthulhu Hack, NOC, Star Trek). Le compte des fiches `relu: false` par jeu se tient dans `2026-10-20-ameliorations-tous-les-pilotes.md`, que je n'ai pas touché.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 267 | **Clock-OS suit le Cosm en cours de Torg** | § 332 ; livré le 08/12 : « Automatique » prend la famille du Cosm de la scène en cours, sinon de la campagne, chez le meneur, sur les tablettes, au Player Hub et sur l'Écran de table | Essai de David : un Cosm au cockpit, puis une scène en cours d'un autre Cosm | — |
+| 273 | **Relecture du corpus de Star Trek** | § 338 ; 15 fiches sur 15 relues le 09/12 contre le livre de base (+ 4), toutes corrigées, 13 sur le fond (Réputation 0-5, avantages de rôle, aide, tâches étendues, treknobabillage réécrit) ; borne de la Forge tenue ; pilote conforme | — | — |
+| 272 | **Pilotes finis : NOC 2.5.0, Cthulhu Hack 1.4.0, Nephilim 2.1.0, Rêve de Dragon 2.1.0** | § 337 ; livrés le 09/12 dans `Export Dirvers/corriges/`, 0 constat ; doublon du déclin de Cthulhu Hack retiré ; *Gangs du Karst* au `livres.json` de NOC ; champ nombre borné sur demande du pilote (`bornes`, Destinée et Moral) | Essai de David : réimporter les quatre avec « Remplacer », un jet par jeu ; un Moral de 5 tapé revient à 3 | — |
+| 271 | **Relecture du corpus de NOC** | § 336 ; 18 fiches sur 18 relues le 09/12 contre le livre de base (la Cabale contre *Gangs du Karst*), 17 corrigées ; borne de la Forge tenue ; deux écarts du pilote relevés | Porter les deux écarts du pilote à `finir-un-pilote` ; puis le corpus de Star Trek | — |
+| 270 | **Relecture du corpus de Cthulhu Hack** | § 335 ; 18 fiches sur 18 relues le 09/12 contre la réédition v1v3, 13 corrigées ; borne de l'invite de la Forge tenue après raccourci ; le pilote est conforme | Décider du doublon des deux fiches de déclin ; puis le corpus de NOC | — |
+| 269 | **Relecture du corpus de Rêve de Dragon** | § 334 ; 16 fiches sur 16 relues le 08/12 contre le livre 2.3.1, 13 corrigées ; borne de l'invite de la Forge tenue ; le jet du pilote était déjà juste | Porter au skill `finir-un-pilote` les deux écarts mineurs du pilote (`aiInstructions`, bornes de la destinée et du moral) ; puis le corpus de Cthulhu Hack | — |
+| 268 | **Relecture du corpus de Nephilim** | § 333 ; 21 fiches sur 21 relues le 08/12 contre le livre et l'errata, 17 corrigées ; borne de l'invite de la Forge tenue | Porter au skill `finir-un-pilote` les deux écarts du pilote (description de la jauge de Traque, PS d'une critique sur une approche) | — |
+| 267 | **Clock-OS suit le Cosm en cours de Torg** | § 332 ; livré et poussé le 08/12 (`724e4631`) : « Automatique » prend la famille du Cosm de la scène en cours, sinon de la campagne, chez le meneur, sur les tablettes, au Player Hub et sur l'Écran de table | Essai de David : un Cosm au cockpit, puis une scène en cours d'un autre Cosm | — |
 | 266 | **Clock-OS — instruments visuels par famille de jeu** | § 331 ; **clos le 08/12**, essayé et approuvé par David sur la Fire, planches et Cosms de Torg compris ; T1 à T14 (07 et 08/12), dont les variantes de Torg par Cosm : horloge et minuteur séparés, choisis chacun dans une galerie à aperçus ; sept familles dessinées et suivies selon le jeu, **jusqu'aux tablettes, au Player Hub et, depuis l'essai sur la Fire du 08/12, à l'Écran de table** ; la roue de Rêve de Dragon porte les symboles du livre et le disque des aspects ; jauges réservoir et secteurs, signe ⚠ dès l'urgence ; une planche par famille sur deux thèmes ; mesuré hors ligne, sous mouvement réduit et dix minutes d'endurance sur PC ; manuel à jour | — (hors chantier : la ligne de la synthèse des pilotes ; le calendrier aux tablettes, § 1 bis) | — |
 | 265 | **Le poids du moteur des fiches** | § 330 ; livré le 07/12 (56 → 13,6 Mo, cahier v1.1, greffon GM-OS Studio 0.1.1) ; ✅ **testé et approuvé par David le 07/12** | — | — |
 | 264 | **Vampire — l'armure et les blessures incapacitantes** | § 329 ; livré le 06/12, fini le 07/12 (e2e et captures du manuel) ; ✅ **testé et approuvé par David le 07/12** | — | — |
