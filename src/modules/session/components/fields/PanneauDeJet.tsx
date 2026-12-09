@@ -3900,7 +3900,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     {/* La confrontation et le Grand Art (M5, M6, 09/12) : chez le meneur seul, le Fluide est secret (p. 239, 245). */}
                     {regleMalefices && !pourLesJoueurs && (
                         <MaleficesDuMeneur regle={regleMalefices} valeurs={valeursMalefices}
-                            {...(ecrireSurLaFiche ? { ecrire: ecrireMalefices } : {})} consigner={redire} />
+                            {...(ecrireSurLaFiche ? { ecrire: ecrireMalefices } : {})} consigner={redire}
+                            // Les disciples d'un rituel : les PJ de la campagne sur ce gabarit (09/12/2026).
+                            {...(personnageId ? { personnageId } : {})} {...(campaignId ? { campagneId: campaignId } : {})} gabaritId={template.id} />
                     )}
                     {reglePendragon && reglePendragon.passions?.includes(champPendragon ?? '') && choixPendragon.opposition === 'aucune' && lireSuiviPassions(valeurs) && (
                         <label className="flex items-center gap-2 min-h-11 text-sm text-app-text"><input type="checkbox" checked={decisionPassionPendragon} onChange={e => setDecisionPassionPendragon(e.target.checked)} />Test de décision (sans invocation)</label>

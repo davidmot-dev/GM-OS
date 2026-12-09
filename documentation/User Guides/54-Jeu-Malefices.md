@@ -111,18 +111,26 @@ Livre est parmi ses lames, son Fluide monte de 1 sans qu'elle le sache.
 
 La carte **Grand Art** fait le compte, sans jet : le **Fluide** de la fiche, plus le **modificateur
 de pratique** de la magie (blanche ou noire ; un acte neutre n'en prend aucun), plus le bonus de
-chaque **participant** selon son Fluide (5-8 +1 … 21 et plus +6), plus les **supports et conditions
+chaque **disciple** selon son Fluide (5-8 +1 … 21 et plus +6), plus les **supports et conditions
 optionnelles**, contre le **Seuil de pratique**. Sans les **conditions matérielles**, l'acte échoue.
 
-- **Effets secondaires** : une lame par participant, tirée ou saisie. Lame de Métier : rien ; arcane
+- **Disciples** (un rituel, p. 244-245) : « Ajouter un PJ… » propose les personnages de la campagne
+  sur la fiche de Maléfices, leur Fluide lu sur leur fiche ; un PNJ s'ajoute avec le Fluide que le
+  meneur saisit. Sans disciple, c'est un sortilège.
+- **Effets secondaires** : une lame **par participant** — le meneur du rituel et chaque disciple —,
+  tirée ou saisie. Le Fluide qu'elle donne s'écrit **sur la fiche de celui qui l'a tirée** (un PNJ :
+  « à noter »). Lame de Métier : rien ; arcane
   de la même magie (Archange, Vicaire, Grand Livre pour la blanche ; Diable, Sorcier, Lune Noire
   pour la noire) sur un acte réussi : +1 Fluide ; arcane opposé : l'effet secondaire de l'acte se
   produit ; la Mort : crise cardiaque, évanouissement ou syncope ; la Chance : +1 Fluide. Le livre ne
   dit rien des arcanes mineurs.
-- **« Préparer la confrontation »** règle la carte de confrontation : la Spiritualité pour la
+- **« Préparer la confrontation »** règle la carte de confrontation pour le meneur du rituel, et
+  **« Préparer sa confrontation »** pour un PJ disciple : chaque participant passe la sienne (p. 246),
+  la carte écrit alors sur **sa** fiche (menu « Pour »). La Spiritualité pour la
   magie blanche, la Rationalité pour la noire, et le degré selon le Seuil de pratique (12-13 → 2 …
   18 et plus → 5 ; sous 12, degré 1, décision de David pour les seuils sous 10).
-- **Jet de Fluide** après un acte réussi : un d20 au-dessus du Fluide le fait monter de 1.
+- **Jet de Fluide** après un acte réussi, pour le **meneur du rituel seul** : un d20 au-dessus de
+  son Fluide le fait monter de 1.
 
 *Exemple du livre* : Bastien et l'amulette, magie blanche, Seuil 11 : Fluide 6, Toussaint manquée
 −2, nom de l'adversaire +1, modificateur +2 → 7 ; l'acte échoue. Il tire le Diable, opposé à la

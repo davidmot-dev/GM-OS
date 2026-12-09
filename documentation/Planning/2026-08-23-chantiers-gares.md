@@ -16711,10 +16711,23 @@ David réimporte la 2.2.0 et essaie M5 à M8 (« M5 à M8 sont testé ») ; il s
 - **Correction, pour tous les jeux** : les deux rétrécissent (`min-w-0`, bases `basis-24` et `basis-28`) et passent l'un sous l'autre s'ils ne tiennent pas côte à côte (`flex-wrap`).
 - ✅ **Essayé par David le 09/12** : « c'est aligné, PRV-02 testé aussi ». Plus rien ne reste de ce § ni du § 345.
 
+### 347 · Maléfices : le Grand Art à plusieurs participants — 09/12/2026
+
+David : « corrige le Grand Art à plusieurs participants » (sujet à auditer de la synthèse). La carte n'écrivait le Fluide que sur la fiche du panneau, et les participants n'étaient que des nombres saisis. Le livre (p. 246) : chaque participant tire sa lame d'effets, le Fluide va au « sorcier ou participant » qui l'a tirée, chaque participant passe sa confrontation ; le jet de Fluide ne concerne que le sorcier.
+
+- **Disciples** (`MaleficesDuMeneur.tsx`) : « Ajouter un PJ… » propose les personnages de la campagne sur le même gabarit (Fluide lu sur leur fiche, magasin de session, sélecteur sur `players`), « Ajouter le PNJ » avec un Fluide saisi ; chacun retirable. `PanneauDeJet` passe `personnageId`, `campagneId` et `gabaritId`.
+- **Effets secondaires** : une lame par participant (meneur du rituel et chaque disciple), l'effet calculé au rendu ; « +N Fluide sur la fiche de X » écrit par `updateCharacterSheetData` sous `avecOrigine('jet')`, une seule fois ; un PNJ : « à noter ».
+- **Confrontation** : menu « Pour » (cette fiche ou un PJ de la campagne), « Préparer sa confrontation » sur la ligne d'un PJ disciple ; Spiritualité, Rationalité, lames du Destin lues et écrites sur **sa** fiche ; l'historique nomme le disciple.
+- **Manuel** : `54-Jeu-Malefices.md`, section du Grand Art.
+- **Vérifié** : `npx tsc -b` et eslint propres ; `MaleficesDuMeneur` 7 essais (3 neufs : disciple du même jeu et bonus, Chance écrite sur la fiche d'Odette une seule fois, confrontation visant Odette) ; recette de Maléfices 123 essais ; `session/components/fields` et `dice/systemes` (118 fichiers, 1 480 essais).
+- **Note** : le push de `02628990` avait échoué, la validation ayant tourné pendant que `src/` changeait ; relancé avec ce lot.
+- **Reste** : l'essai de David — un rituel avec un PJ disciple et un PNJ ; la Chance tirée par le disciple, écrite sur sa fiche ; « Préparer sa confrontation ».
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 282 | **Maléfices : le Grand Art à plusieurs participants** | § 347 ; livré le 09/12 : disciples PJ ou PNJ, une lame d'effets par participant écrite sur la fiche de celui qui l'a tirée, confrontation de chaque PJ disciple sur sa fiche | Un rituel avec un PJ disciple et un PNJ | L'essai de David |
 | 281 | **Maléfices M5 à M8 essayés ; initiative de Combat-OS alignée** | § 346 ; ✅ 2.2.0 réimportée et M5 à M8 essayés par David le 09/12 ; rangée « d20 / Standard » qui débordait de la carte corrigée pour tous les jeux, ✅ alignement essayé par David le 09/12 | — | Rien |
 | 280 | **PRV-02 : champs réservés au meneur retirés de ce qui part vers les tablettes** | § 345 ; livré le 09/12 : `caviarderPourLesJoueurs` retire les champs des sections `reserveeAuMJ`, gabarit par gabarit ; synchronisation, voie rapide et diffusion du combat ; recette de Maléfices verte, ✅ **essayé à la table par David le 09/12** (une tablette ne reçoit plus le Fluide) | — | Rien |
 | 279 | **Maléfices M5 à M8 : confrontation, Grand Art, affrontement, bestiaire (pilote 2.2.0)** | § 344 ; livré le 09/12, 0 constat, ✅ **réimporté et essayé par David le 09/12** (§ 346) : confrontation par tirage d'une lame (image du paquet) et Grand Art chez le meneur seul, attaque au contact et défense, départage au d20, treize PNJ au bestiaire | Réimporter la 2.2.0 (« Remplacer ») et l'essayer | L'essai de David |
