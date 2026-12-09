@@ -7,7 +7,7 @@ sources: "1_Livre_du_Voyageur_2.2.pdf"
 sections: "« Résultats spéciaux » ; « Qualité des actions »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Degrés de réussite et critiques
@@ -40,6 +40,7 @@ Valeurs et échelles des résultats spéciaux:
   - Échec normal: de trente et un à quatre-vingt-cinq pour cent.
   - Échec particulier: de quatre-vingt-six à quatre-vingt-treize pour cent.
   - Échec total: de quatre-vingt-quatorze à cent pour cent.
+* Points de qualité, quand la qualité d'une œuvre compte (section « Les points de qualité »): Éch.T. −6, Éch.P. −4, échec −2, normale 0, significative +1, particulière +2.
 
 ## À la table
 Le joueur effectue un jet en lançant un dé à cent faces (section « Résultats spéciaux »). Pour savoir s'il réussit, il compare le résultat obtenu à son pourcentage de chances de succès (section « Résultats spéciaux »).
@@ -59,4 +60,6 @@ Si les chances de succès dépassent cent pour cent, un échec est impossible, s
 À l'inverse, si l'ajustement est inférieur à moins dix (à partir de moins onze), les chances de succès tombent uniformément à un pour cent (section « Ajustement inférieur »). Les réussites particulières et significatives n'existent plus et tout succès est une réussite normale (section « Ajustement inférieur »). De plus, tout échec devient un échec particulier, et les chances d'échec total augmentent rapidement (section « Ajustement inférieur »). À moins dix-sept et au-delà, toute réussite est impossible et tout jet se solde automatiquement par un échec total (section « Ajustement inférieur »).
 
 ## Non couvert
-Les sources ne précisent pas la méthode physique pour jeter un dé à cent faces ni comment lire un résultat de double zéro sur les faces des dés. Elles ne détaillent pas non plus d'autres degrés de réussite ou d'échec en dehors des six résultats spéciaux définis sur la table.
+Le jet de pourcentage se fait avec deux d10, dizaines et unités ; deux zéros valent 100 (p. 13). Les sources ne détaillent pas d'autres degrés de réussite ou d'échec en dehors des six résultats spéciaux.
+
+*Relu le 2026-12-08 contre le livre 2.3.1 (PDF = imprimée + 1) ; conforme ; ajouté : points de qualité, lecture du d100 (p. 13, 33-35).*

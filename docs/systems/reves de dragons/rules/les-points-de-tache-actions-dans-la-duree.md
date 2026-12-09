@@ -7,7 +7,7 @@ sources: "1_Livre_du_Voyageur_2.2.pdf"
 sections: "« Les  points de tâche » ; « Comment choisir les paramètres? »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Les points de tâche (actions dans la durée)
@@ -35,13 +35,14 @@ Les soins de blessures et réanimations physiques font l'objet d'autres règles 
 * Échelle des estimations de base (section « Comment choisir les paramètres? »):
   - Travail moyen: quatre points de tâche.
   - Périodicité par défaut: le quart du temps total estimé nécessaire pour l'ouvrage.
+  - Les points ne dépendent pas de la longueur de la période ; des jets plus nombreux favorisent les points positifs (p. 85).
 * Travail de groupe (section « Tâche accomplie à plusieurs »): somme algébrique des points des participants par période.
 
 ## À la table
 Le Gardien des Rêves utilise cette mécanique lors d'activités s'étirant dans la durée (section « Les  points de tâche »). Il définit le total requis, la difficulté et la périodicité de chaque jet (section « Les  points de tâche »).
 Chaque période représente un round, dix minutes ou plusieurs heures (section « Les  points de tâche »). À la fin de chaque intervalle, le joueur effectue son jet sous la caractéristique et la compétence appropriées (section « Les  points de tâche »). Selon son niveau de réussite, il ajoute ou soustrait des points à sa jauge (section « Les  points de tâche »).
 Si la tâche est collective, tous les Voyageurs qui participent à l'ouvrage lancent les dés au terme de la même période (section « Tâche accomplie à plusieurs »). Ils additionnent leurs points dans un fonds commun (section « Tâche accomplie à plusieurs »). L'ouvrage se termine dès que le total cumulé atteint ou dépasse le seuil requis (section « Tâche accomplie à plusieurs »).
-Pour un ouvrage limité dans le temps, comme dresser un abri de fortune, le Gardien fixe également une durée maximale (section « Tâche en un temps donné »). Les Voyageurs accumulent alors leurs points avant l'expiration du temps imparti (section « Tâche en un temps donné »).
+Pour un ouvrage limité dans le temps, le Gardien fixe également une durée maximale (section « Tâche en un temps donné »). Construire un abri à deux est l'exemple du livre pour la tâche collective (Dextérité/Survie en extérieur à zéro, dix minutes, quatre points). Les Voyageurs accumulent alors leurs points avant l'expiration du temps imparti (section « Tâche en un temps donné »).
 
 ## Cas limites
 En cas d'échec total, le travail subit un revers de moins quatre points de tâche, et une pénalité définitive de moins un s'applique à la difficulté de tous les jets ultérieurs sur cet ouvrage (section « Les  points de tâche »). Le Gardien des Rêves peut décider qu'une maladresse détruit l'ensemble ou fixer un seuil négatif d'échec éliminatoire qui interrompt définitivement l'entreprise (section « Les  points de tâche »).
@@ -50,3 +51,5 @@ Pour l'apprentissage ou l'entraînement, d'autres règles prévalent sur le calc
 
 ## Non couvert
 Les sources ne précisent pas comment se gère l'interruption prolongée d'une tâche si celle-ci est mise en pause pendant plusieurs jours de voyage. Elles ne décrivent pas si plusieurs personnages travaillant de concert sur une même œuvre collective peuvent appliquer des périodicités différentes, ni comment s'ajustent les points de tâche si les Voyageurs emploient un matériel de qualité exceptionnelle ou magiquement enchanté.
+
+*Relu le 2026-12-08 contre le livre 2.3.1 (PDF = imprimée + 1) ; conforme ; précisé : nombre de jets, exemple de l'abri (p. 84-85).*

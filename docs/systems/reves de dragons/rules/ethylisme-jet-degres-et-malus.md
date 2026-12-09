@@ -7,13 +7,13 @@ sources: "1_Livre_du_Voyageur_2.2.pdf"
 sections: "« L'éthylisme » ; « Fatigue » ; « Sommeil éthylique » ; « Ivre mort » ; « Moral » ; « Qui a bu boira » ; « Récupération »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Éthylisme (jet, degrés et malus)
 
 ## Règle
-Chaque dose d'alcool bue impose un jet d'éthylisme sous la Vie (moyenne de Taille et Constitution), ajusté par la force et les doses sans effet (section « L'éthylisme »). Un échec augmente cette jauge d'ébriété (qui monte quand la situation empire), de valeur de départ zéro à la borne maximale de sept (section « Éthylisme »). Elle s'accumule sans consommation volontaire et diminue d'un degré par heure, une heure après la dernière dose (section « Récupération »).
+Chaque dose d'alcool bue impose un jet d'éthylisme sous la Vie (moyenne de Taille et Constitution), ajusté par la force et les doses sans effet (section « L'éthylisme »). Un échec augmente cette jauge d'ébriété (qui monte quand la situation empire), de valeur de départ zéro à la borne maximale de sept (section « Éthylisme »). Elle diminue d'un degré par heure, à partir d'une heure après la dernière dose, sans jet ni sommeil (section « Récupération »).
 Chaque degré inflige un malus de moins un aux actions (sauf l'éthylisme) et retire un dé à six d'endurance (section « L'éthylisme »). Dès le degré un (gris), le buveur doit tester sa Volonté sous peine d'obligation de continuer à boire (section « Qui a bu boira »). Au degré ivre (degré quatre), l'endurance perdue est convertie en fatigue (section « Fatigue »).
 
 ## Valeurs
@@ -24,7 +24,9 @@ Chaque degré inflige un malus de moins un aux actions (sauf l'éthylisme) et re
   - Gris à Pas frais (degrés un à trois): malus de moins un à moins trois aux actions, moins un dé à six d'endurance par degré. Au degré un, jet de moral éthylique (moins un si échec) (section « Moral »). Jet de Volonté de moins un à moins trois pour s'arrêter (section « Qui a bu boira »).
   - Ivre à Ivre mort (degrés quatre à sept): malus de moins quatre à moins sept aux actions, moins un dé à six d'endurance par degré. Au degré quatre, l'endurance perdue devient de la fatigue (section « Fatigue »). Tout jet échoué au degré sept inflige un dé à six d'endurance de plus (section « Ivre mort »). Jet de Volonté de moins quatre à moins sept pour s'arrêter.
 * Sommeil éthylique (section « Sommeil éthylique »): endurance à zéro. Inconscience et perte de un point de vie.
-* Récupération (section « Récupération »): chaque degré restant bloque deux points d'endurance et deux cases de fatigue.
+* Récupération (section « Récupération »): l'endurance et la fatigue ne reviennent qu'en dormant ; chaque degré restant en bloque deux points et deux cases.
+* Breuvage enchanté (section « Enchantement »): autant de jets d'éthylisme que de points de rêve, résultats additionnés.
+* Le moral ne peut monter qu'une fois par jour pour une même cause ; l'éthylisme ne le modifie plus de la journée après une hausse ou une baisse (p. 162-164).
 
 ## À la table
 Lorsqu'un Voyageur consomme une dose d'alcool, le joueur joue un jet d'éthylisme sous sa Vie (section « L'éthylisme »). S'il réussit, ses doses sans effet augmentent de un (section « L'éthylisme »). S'il échoue, son degré d'éthylisme augmente de un et ses doses sans effet retombent à zéro (section « L'éthylisme »).
@@ -38,4 +40,6 @@ Au degré sept (ivre mort), si le Voyageur boit encore et rate son jet, son degr
 Lors de la récupération automatique, qui débute une heure après la dernière dose, chaque degré restant bloque deux points d'endurance maximale et deux cases de fatigue, empêchant leur récupération normale (section « Récupération »).
 
 ## Non couvert
-Les sources ne précisent pas si la corpulence physique ou le poids du Voyageur modifient l'absorption ou l'élimination de l'alcool. Elles n'indiquent pas non plus de règles pour mélanger les alcools, ni les effets de l'éthylisme sur les créatures ou animaux du multirêve.
+La corpulence ne compte qu'à travers la Vie, moyenne de Taille et Constitution. Les sources n'indiquent pas de règles pour mélanger les alcools, ni les effets de l'éthylisme sur les créatures ou animaux du multirêve.
+
+*Relu le 2026-12-08 contre le livre 2.3.1 (PDF = imprimée + 1) ; conforme ; précisé : récupération en dormant, breuvage enchanté, moral une fois par jour (p. 162-164).*
