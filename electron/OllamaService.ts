@@ -3,6 +3,7 @@ import { net, ipcMain } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import { retirerLaReflexion, filtreDeReflexion } from './retirerLaReflexion';
+import { estUnRefusDeRepetition, lireLeFluxJusquAuJson } from './repriseDuJsonEnFlux';
 
 /**
  * Le journal du processus principal, **sur le disque**.
@@ -534,11 +535,53 @@ export class OllamaService {
               refuse. Le refus est nommé dans le journal : un repli silencieux
               rendrait le prochain diagnostic impossible.
             */
+            /*
+              **« token repeat limit » sur une réponse JSON — 2026-12-09.** Le
+              modèle a écrit un objet complet, puis des blancs sans fin, et
+              Ollama refuse le tout : la Forge du pilote de Maléfices a perdu
+              son groupe `jet` ainsi. On relance la même requête en flux et on
+              coupe à la fin du JSON — voir `repriseDuJsonEnFlux.ts`.
+            */
+            const avecJson = !!(options?.json || options?.schema);
+            let avecThink = true;
+            const reprendreEnFlux = async (refus: string): Promise<string> => {
+                journaliser(
+                    `[Ollama] ↻ ${model} — refus « ${refus.slice(0, 120)} » ; reprise en flux, coupée à la fin du JSON`,
+                );
+                const enFlux = await net.fetch(`${url}/api/chat`, {
+                    method: 'POST',
+                    body: JSON.stringify(corpsDeChat(model, messages, options, avecThink, true)),
+                    headers: { 'Content-Type': 'application/json' },
+                    signal,
+                });
+                const lecteur = enFlux.ok ? enFlux.body?.getReader() : undefined;
+                if (!lecteur) {
+                    const second = await enFlux.text().catch(() => enFlux.statusText);
+                    throw new Error(`Ollama error (${enFlux.status}): ${second || refus}`);
+                }
+                const lu = await lireLeFluxJusquAuJson(lecteur);
+                journaliser(
+                    `[Ollama] ← reprise — ${lu.contenu.length} car., `
+                    + (lu.complet
+                        ? `JSON complet${lu.fermetures ? `, ${lu.fermetures} fermeture(s) ajoutée(s)` : ''}`
+                        : 'JSON NON FERMÉ'),
+                );
+                if (!lu.complet) {
+                    throw new Error(
+                        `Ollama a refusé la réponse (${refus}) et la reprise en flux n'a pas rendu de JSON complet.`,
+                    );
+                }
+                return retirerLaReflexion(lu.contenu);
+            };
+
             if (!response.ok) {
                 const refus = await response.text().catch(() => '');
                 if (/think/i.test(refus)) {
                     console.warn(`[Ollama] « ${model} » refuse le champ « think » ; reprise sans lui.`);
+                    avecThink = false;
                     response = await envoyer(false);
+                } else if (avecJson && estUnRefusDeRepetition(refus)) {
+                    return await reprendreEnFlux(refus);
                 } else {
                     throw new Error(`Ollama error (${response.status}): ${refus || response.statusText}`);
                 }
@@ -546,6 +589,7 @@ export class OllamaService {
 
             if (!response.ok) {
                 const errorText = await response.text().catch(() => response.statusText);
+                if (avecJson && estUnRefusDeRepetition(errorText)) return await reprendreEnFlux(errorText);
                 throw new Error(`Ollama error (${response.status}): ${errorText}`);
             }
 
