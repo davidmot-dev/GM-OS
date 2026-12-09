@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import {
-    NIVEAU_ET_DE, LIGNES, SERIE, cheminDeLaCorrespondance, lireLaCorrespondance,
+    NIVEAU_ET_DE, LIGNES, SERIE, APTITUDES_PAR_CONSTITUTION, cheminDeLaCorrespondance, lireLaCorrespondance,
     verifierLaCorrespondance, versLaFiche, versGmOs,
     type CorrespondanceDeFiche,
 } from './correspondanceDeFiche';
@@ -400,5 +400,22 @@ describe('la transformation « serie »', () => {
         const lot = versLaFiche({ sheetData: { stress: 2 } }, table);
         expect(lot).toEqual({ 'stress.1': true, 'stress.2': true, 'stress.3': false });
         expect(versGmOs(lot, table).sheetData.stress).toBe(2);
+    });
+});
+
+/** Maléfices, 09/12 : les vingt cases « Aptitudes physiques à Constitution N » (p. 230). */
+describe('aptitudesParConstitution', () => {
+    it('vers la fiche : la base de 9 à 20, baissée de 1 à 8 en dessous, jamais sous zéro', () => {
+        const cases = APTITUDES_PAR_CONSTITUTION.decomposer(14, 20);
+        expect(cases.slice(0, 9)).toEqual([6, 7, 8, 9, 10, 11, 12, 13, 14]);
+        expect(cases.slice(9)).toEqual(Array(11).fill(14));
+        expect(APTITUDES_PAR_CONSTITUTION.decomposer(5, 20).slice(0, 5)).toEqual([0, 0, 0, 0, 1]);
+    });
+
+    it('vers GM-OS : la plus haute case est la base ; une colonne vide reste vide', () => {
+        expect(APTITUDES_PAR_CONSTITUTION.composer(APTITUDES_PAR_CONSTITUTION.decomposer(14, 20))).toBe(14);
+        expect(APTITUDES_PAR_CONSTITUTION.composer(['', '12', 11])).toBe(12);
+        expect(APTITUDES_PAR_CONSTITUTION.composer(Array(20).fill(''))).toBe('');
+        expect(APTITUDES_PAR_CONSTITUTION.decomposer('', 20)).toEqual(Array(20).fill(''));
     });
 });

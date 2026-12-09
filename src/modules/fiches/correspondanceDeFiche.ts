@@ -1,4 +1,5 @@
 import type { InventoryItem } from '../../types/player.types';
+import { aptitudesPhysiquesEffectives } from '../dice/systemes/malefices';
 
 /**
  * **La table de correspondance entre le gabarit de GM-OS et celui de la fiche.**
@@ -231,6 +232,30 @@ export const MARQUES_DE_VAMPIRE: Transformation = {
     },
 };
 
+/**
+ * **Les Aptitudes physiques de Maléfices ↔ leur colonne par Constitution** —
+ * 09/12/2026, fiche `malefices-fr` (« oui aux deux, relie », David).
+ *
+ * La fiche imprime vingt cases, « Aptitudes physiques à Constitution 1 » … « à
+ * Constitution 20 » ; GM-OS tient la valeur de base et la baisse au jet (p. 230 :
+ * −1 à 8, jusqu'à −8 à 1). Vers la fiche, chaque case reçoit la valeur que laisse
+ * sa Constitution ; vers GM-OS, la plus haute des cases est la base — celle des
+ * Constitutions de 9 et plus, que la baisse n'atteint pas.
+ */
+export const APTITUDES_PAR_CONSTITUTION: Transformation = {
+    cles: 20,
+    decomposer(valeur, nombreDeCles) {
+        const base = valeur === '' || valeur === null || valeur === undefined ? NaN : Number(valeur);
+        return Array.from({ length: nombreDeCles }, (_, i) =>
+            Number.isFinite(base) ? aptitudesPhysiquesEffectives(base, i + 1) : '');
+    },
+    composer(valeurs) {
+        const nombres = valeurs.filter(v => v !== '' && v !== null && v !== undefined)
+            .map(Number).filter(Number.isFinite);
+        return nombres.length ? Math.max(...nombres) : '';
+    },
+};
+
 /** Les transformations que le format connaît, par le nom qu'une table emploie. */
 export const TRANSFORMATIONS: Record<string, Transformation> = {
     niveauEtDe: NIVEAU_ET_DE,
@@ -238,6 +263,7 @@ export const TRANSFORMATIONS: Record<string, Transformation> = {
     serie: SERIE,
     specialisationsDeDune: SPECIALISATIONS_DE_DUNE,
     marquesDeVampire: MARQUES_DE_VAMPIRE,
+    aptitudesParConstitution: APTITUDES_PAR_CONSTITUTION,
 };
 
 /**

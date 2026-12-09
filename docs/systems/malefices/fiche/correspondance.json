@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "gabaritDeLaFiche": "malefices-fr",
+  "commentaire": "Correspondance entre la fiche GM-OS de Maléfices (pilote 2.1.0, outils/malefices/finir_malefices.py) et le gabarit malefices-fr livré par David le 2026-12-09. Les 49 clés de la fiche sont reliées. GM-OS garde les identifiants du pilote forgé (un personnage déjà saisi les retrouve). Les vingt cases « Aptitudes physiques à Constitution N » se déduisent des Aptitudes physiques de base, baissées de 1 à 8 sous une Constitution de 9 (p. 230) ; dans l’autre sens on reprend la plus haute. La Constitution de départ, la section du meneur (lame secrète, Fluide, magie) et ses notes n’ont pas de case sur la fiche du joueur : elles restent dans GM-OS. La fiche de suivi du meneur (malefices-meneur-fr) est un tableau de trois personnages : elle est au moteur sans être reliée.",
+  "champs": [
+    {
+      "gmos": "nom",
+      "fiche": "identity.name"
+    },
+    {
+      "gmos": "prenom",
+      "fiche": "identity.first_name"
+    },
+    {
+      "gmos": "lieu_date_naissance",
+      "fiche": "identity.birthplace_and_date"
+    },
+    {
+      "gmos": "nationalite",
+      "fiche": "identity.nationality"
+    },
+    {
+      "gmos": "profession",
+      "fiche": "identity.profession"
+    },
+    {
+      "gmos": "residence",
+      "fiche": "identity.residence"
+    },
+    {
+      "gmos": "milieu_social",
+      "fiche": "identity.social_background"
+    },
+    {
+      "gmos": "age",
+      "fiche": "identity.age"
+    },
+    {
+      "gmos": "constitution_score",
+      "fiche": "tracks.constitution"
+    },
+    {
+      "gmos": "aptitudes_physiques",
+      "fiche": [
+        "abilities.physical_by_constitution.1",
+        "abilities.physical_by_constitution.2",
+        "abilities.physical_by_constitution.3",
+        "abilities.physical_by_constitution.4",
+        "abilities.physical_by_constitution.5",
+        "abilities.physical_by_constitution.6",
+        "abilities.physical_by_constitution.7",
+        "abilities.physical_by_constitution.8",
+        "abilities.physical_by_constitution.9",
+        "abilities.physical_by_constitution.10",
+        "abilities.physical_by_constitution.11",
+        "abilities.physical_by_constitution.12",
+        "abilities.physical_by_constitution.13",
+        "abilities.physical_by_constitution.14",
+        "abilities.physical_by_constitution.15",
+        "abilities.physical_by_constitution.16",
+        "abilities.physical_by_constitution.17",
+        "abilities.physical_by_constitution.18",
+        "abilities.physical_by_constitution.19",
+        "abilities.physical_by_constitution.20"
+      ],
+      "transforme": "aptitudesParConstitution"
+    },
+    {
+      "gmos": "perception",
+      "fiche": "abilities.perception"
+    },
+    {
+      "gmos": "habilete",
+      "fiche": "abilities.dexterity"
+    },
+    {
+      "gmos": "culture_generale",
+      "fiche": "abilities.general_knowledge"
+    },
+    {
+      "gmos": "spiritualite",
+      "fiche": "tracks.spirituality"
+    },
+    {
+      "gmos": "rationalite",
+      "fiche": "tracks.rationality"
+    },
+    {
+      "gmos": "lame_destin_1",
+      "fiche": "destiny.cards.0"
+    },
+    {
+      "gmos": "lame_destin_2",
+      "fiche": "destiny.cards.1"
+    },
+    {
+      "gmos": "lame_destin_3",
+      "fiche": "destiny.cards.2"
+    },
+    {
+      "gmos": "lame_destin_4",
+      "fiche": "destiny.cards.3"
+    },
+    {
+      "gmos": "lame_destin_5",
+      "fiche": "destiny.cards.4"
+    },
+    {
+      "gmos": "points_destin",
+      "fiche": "destiny.points"
+    },
+    {
+      "gmos": "enfance",
+      "fiche": "biography.childhood"
+    },
+    {
+      "gmos": "vie_adulte",
+      "fiche": "biography.adult_life"
+    },
+    {
+      "gmos": "loisirs",
+      "fiche": "biography.leisure"
+    },
+    {
+      "gmos": "singularite",
+      "fiche": "biography.singularity"
+    },
+    {
+      "gmos": "orientation_politique",
+      "fiche": "biography.political_orientation"
+    },
+    {
+      "gmos": "orientation_religieuse",
+      "fiche": "biography.religious_orientation"
+    },
+    {
+      "gmos": "position_fantastique",
+      "fiche": "biography.supernatural_position"
+    },
+    {
+      "gmos": "autres_elements",
+      "fiche": "biography.other"
+    },
+    {
+      "gmos": "playerNotes",
+      "fiche": "notes.general",
+      "destination": "personnage"
+    }
+  ]
+}
