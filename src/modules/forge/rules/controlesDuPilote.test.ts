@@ -2075,3 +2075,52 @@ describe('le bloc Star Trek et le départ par personnage', () => {
         expect(constats({ ressourcesDeTable: [{ ...menace, departParPersonnage: 2, remiseAuDepartParScenario: true }] })).toEqual([]);
     });
 });
+
+describe('un pilote forgé sans jet', () => {
+    // Relevé le 2026-12-09 sur Maléfices : le groupe « jet » de la Forge avait
+    // échoué, et la revue ne le disait pas.
+    const fiche = { sections: [{ id: 'capacites', label: 'Capacités', fields: [{ id: 'habilete', label: 'Habileté', type: 'number' as const, defaultValue: 0 }] }] };
+    const ce = (driver: Partial<GameDriver>) =>
+        controlerLePilote(driver, fiche).filter(c => c.ou === 'jet').map(c => c.gravite);
+
+    it('sans « dice » ni « jet » : une erreur', () => {
+        expect(ce({ corpusId: 'malefices' })).toEqual(['erreur']);
+    });
+
+    it('avec « dice » seul : un avertissement', () => {
+        expect(ce({ corpusId: 'malefices', dice: { defaultDice: '1d20', logic: 'count-success', engine: 'standard' } as GameDriver['dice'] })).toEqual(['avertissement']);
+    });
+
+    it('un fragment sans corpus, ou un pilote qui a son jet, ne dit rien', () => {
+        expect(ce({})).toEqual([]);
+        expect(ce({ corpusId: 'malefices', jet: { seuil: [{ id: 'habilete', label: 'Habileté', sectionId: 'capacites' }], reserve: { base: 1, max: 1, faces: 20 }, sens: 'sous-ou-egal' } as GameDriver['jet'] })).toEqual([]);
+    });
+});
+
+describe('le bloc Maléfices', () => {
+    const fiche = { sections: [{ id: 'jeu', label: 'Grand Jeu', fields: [{ id: 'lame_destin_1', label: 'Lame 1', type: 'text' as const, defaultValue: '' }, { id: 'points_destin', label: 'Destin', type: 'number' as const, defaultValue: 1 }] }] };
+    const ce = (malefices: object, sens = 'sous-ou-egal') =>
+        controlerLePilote({ jet: { sens, malefices } } as unknown as Partial<GameDriver>, fiche).filter(c => c.ou.startsWith('jet.malefices')).map(c => [c.ou, c.gravite]);
+
+    it('des champs présents, sous le seuil : rien à dire', () => {
+        expect(ce({ lames: ['lame_destin_1'], destin: 'points_destin' })).toEqual([]);
+    });
+
+    it('nomme une lame ou un Destin absents, et un sens inversé', () => {
+        expect(ce({ lames: ['lame_x'], destin: 'destin_x' })).toEqual([['jet.malefices.lames[0]', 'avertissement'], ['jet.malefices.destin', 'avertissement']]);
+        expect(ce({}, 'superieur-ou-egal')).toEqual([['jet.malefices', 'erreur']]);
+    });
+
+    it('la baisse des Aptitudes physiques : deux champs qui existent (pilote 2.1.0)', () => {
+        expect(ce({ constitution: 'points_destin', aptitudesPhysiques: 'lame_destin_1' })).toEqual([]);
+        expect(ce({ constitution: 'constitution_x', aptitudesPhysiques: 'lame_destin_1' })).toEqual([['jet.malefices.constitution', 'avertissement']]);
+        expect(ce({ constitution: 'points_destin' })).toEqual([['jet.malefices', 'avertissement']]);
+    });
+});
+
+describe('les fonctions d’une formule ne sont pas des champs (Maléfices 2.1.0)', () => {
+    it('min et max ne sont pas invoqués', () => {
+        expect(champsInvoques('(max(0, aptitudes_physiques - min(8, 9 - constitution_score)) + habilete) / 2'))
+            .toEqual(['aptitudes_physiques', 'constitution_score', 'habilete']);
+    });
+});

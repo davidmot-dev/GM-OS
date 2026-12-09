@@ -1,5 +1,6 @@
 import { DiceEngine, type RollResult, type ModificateurDeSauvegarde } from './DiceEngine';
 import { sansCritiqueDeBase } from './systemes/symbaroumRegles';
+import { baisseDuSeuilParLaConstitution, lamesDeLaFiche, lancerMalefices, type RegleDeMalefices } from './systemes/malefices';
 import { estUneSauvegarde, decrireLeJetDuPilote } from './lectureDuPilote';
 import { deCourant, ecrireLeDe, ressourcesDUsure } from './ressourcesDUsure';
 import { CLE_CTHULHU_HACK, memoriserTestCH, modificateursCH, type RegleCthulhuHack } from './systemes/cthulhuHack';
@@ -48,6 +49,7 @@ interface PiloteLu {
     jet?: {
         cthulhuHack?: RegleCthulhuHack;
         symbaroum?: unknown;
+        malefices?: RegleDeMalefices;
         sens?: string;
         reserve?: { max?: number; faces?: number };
         desEchelonnes?: unknown;
@@ -99,6 +101,17 @@ export function resoudreLeJetDeFiche(
         if (!caracteristique) return null;
         const valeur = Number(fiche[demande.champ]) - (ch?.malus ?? 0);
         if (!Number.isFinite(valeur)) return null;
+        /*
+          Maléfices (2026-12-09) : le d20 juge la réussite particulière et les lames de la
+          Chance et de la Mort lues sur la fiche (p. 224). Le jeu n'a ni avantage ni
+          désavantage : la demande est lancée telle quelle, sous la capacité.
+        */
+        if (pilote?.jet?.malefices) {
+            // Pilote 2.1.0 : les Aptitudes physiques baissées par la Constitution (p. 230).
+            const seuil = valeur - baisseDuSeuilParLaConstitution(pilote.jet.malefices, demande.champ, fiche);
+            const resultat = lancerMalefices(seuil, () => DiceEngine.roll(20), lamesDeLaFiche(pilote.jet.malefices, fiche));
+            return { resultat, titre: `${personnage.name} — ${caracteristique.label}` };
+        }
         const modificateur = ch?.desavantage ? (demande.modificateur === 'avantage' ? 'aucun' : 'desavantage') : demande.modificateur ?? 'aucun';
         // Le d20 de Symbaroum n'a pas de critique de base (S8) : la mention du moteur s'efface.
         const lance = DiceEngine.rollSauvegarde(valeur, modificateur);

@@ -815,6 +815,11 @@ const CharacterSheetEditor: React.FC = () => {
                                 <div key={section.id} className="space-y-3">
                                     <h3 className={`text-ui-10 font-black uppercase tracking-[0.2em] text-accent border-b border-accent/20 pb-2 ${avecLeCatalogue ? 'flex items-center justify-between gap-3' : ''}`}>
                                         {section.label}
+                                        {/* Réservée au meneur (Maléfices, 09/12) : la tablette du joueur ne la montre pas. */}
+                                        {section.reserveeAuMJ && (
+                                            <span title="Section réservée au meneur : la tablette du joueur ne l'affiche pas"
+                                                className="ml-2 normal-case tracking-normal font-semibold text-app-text/60">🔒 MJ seul</span>
+                                        )}
                                         {avecLeCatalogue && (
                                             <button type="button" onClick={() => setPrendreDansLeCatalogue(true)}
                                                 className="flex items-center gap-1.5 rounded-lg border border-app-border px-3 py-1.5 text-ui-12 font-semibold normal-case tracking-normal text-app-text hover:border-accent/50 hover:text-accent">

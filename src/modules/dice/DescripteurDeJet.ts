@@ -539,6 +539,14 @@ export interface DescripteurDeJet {
      */
     pendragon?: import('./systemes/pendragon').RegleDePendragon;
     /**
+     * **Maléfices** — 2026-12-09 (`systemes/malefices.ts`) : un d20 sous le seuil ajusté ;
+     * réussite particulière au tiers du seuil (dès 6), 1 critique et 20 échec critique
+     * toujours, sauf la Mort (le 1 devient particulière) et la Chance (le 20 devient un
+     * échec normal) ; relance par un point de Destin (p. 222-224). La biographie se règle
+     * au panneau, en plus de `modificateurDuSeuil` (les circonstances).
+     */
+    malefices?: import('./systemes/malefices').RegleDeMalefices;
+    /**
      * **Pénombre** — 22/11/2026 (`systemes/penombre.ts`) : le dé de l'harmonique retenue (D4 à
      * D12, lu sur la fiche) ou le D20 merveilleux, plus autant de D6 que le niveau d'un atout ;
      * chaque dé donne un succès par tranche de 4, comparés à la difficulté (p. 31). Les
@@ -1799,7 +1807,7 @@ export function preparerLeJet(
         // Pénombre : la difficulté est un nombre de succès, éléments avantageux et effet magique compris (p. 30).
         // Traveller compare une somme au nombre cible (p. 61) : une réussite ou aucune.
         // Pendragon juge un seul d20 contre l'Attribut (p. 28) : de même.
-        reussitesRequises: penombre ? penombre.difficulte : oppositionSR ? succesAdversesShadowrun(oppositionSR) : matriceSR?.seuil ?? (descripteur.cible || descripteur.tableDeBonus || descripteur.destin || descripteur.barbarians || descripteur.pendragon || descripteur.traveller || descripteur.argyropee || descripteur.coc ? 1 : bornes ? difficulte : 1),
+        reussitesRequises: penombre ? penombre.difficulte : oppositionSR ? succesAdversesShadowrun(oppositionSR) : matriceSR?.seuil ?? (descripteur.cible || descripteur.tableDeBonus || descripteur.destin || descripteur.barbarians || descripteur.pendragon || descripteur.malefices || descripteur.traveller || descripteur.argyropee || descripteur.coc ? 1 : bornes ? difficulte : 1),
         /*
           Une poignée échelonnée n'a pas UNE taille. On rend celle du plus gros
           dé, pour que les écrans qui écrivent « 2d10 » disent quelque chose de

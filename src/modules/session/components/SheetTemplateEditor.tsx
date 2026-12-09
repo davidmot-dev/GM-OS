@@ -109,6 +109,13 @@ const SectionEditor: React.FC<{
                     className="flex-1 bg-transparent font-bold text-base text-app-text focus:outline-none"
                     placeholder={t('modules:session.template_manager.editor.section_placeholder')}
                 />
+                {/* Section réservée au meneur (Maléfices, 09/12) : cachée sur la tablette du joueur. */}
+                <label className="flex items-center gap-2 text-ui-12 text-app-text/70 whitespace-nowrap"
+                    title="La tablette du joueur n'affiche pas cette section ; l'écran du meneur la montre avec un cadenas">
+                    <input type="checkbox" checked={!!section.reserveeAuMJ}
+                        onChange={e => onUpdate({ ...section, reserveeAuMJ: e.target.checked || undefined })} />
+                    🔒 MJ seul
+                </label>
                 <button 
                     onClick={() => showConfirm(t('modules:session.template_manager.editor.confirm_delete_section', { name: section.label }), onDelete)} 
                     title={t('modules:session.template_manager.editor.delete_section')}

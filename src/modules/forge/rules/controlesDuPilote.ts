@@ -13,6 +13,7 @@ import { GROUPES } from './GroupesDeChamps';
 import { iconeValide } from '../../../theme/iconesDesChamps';
 import { NOMS_D_ICONES } from '../../../theme/contratDuTheme';
 import { champsDUneFormule, clefDeChamp } from '../../combat/logic/SanteDuCombattant';
+import { FONCTIONS_DES_FORMULES } from '../../combat/logic/CombatRules';
 
 /**
  * Le pilote se vérifie — axe 4 du plan du 2026-08-11.
@@ -150,7 +151,9 @@ const TEXTE_DES_EXEMPLES = GROUPES.map(g => g.exemple).join(' ');
  * foi — l'évaluateur.
  */
 export function champsInvoques(formule: string): string[] {
-    return champsDUneFormule(formule.replace(/\b\d*d\d+\b/gi, ' '));
+    // `min(…)` et `max(…)` sont des fonctions que l'évaluateur connaît, pas des champs (Maléfices, 09/12).
+    return champsDUneFormule(formule.replace(/\b\d*d\d+\b/gi, ' '))
+        .filter(m => !FONCTIONS_DES_FORMULES.includes(m.toLowerCase()));
 }
 
 /**
@@ -477,6 +480,34 @@ export function controlerLePilote(
     }
 
     // ---- Le jet -------------------------------------------------------------
+
+    /*
+      **Un pilote forgé sans jet — relevé le 2026-12-09 sur Maléfices.**
+
+      Le groupe `jet` de la Forge avait échoué (Ollama : « token repeat limit »),
+      et le pilote est sorti sans `dice` ni `jet`. La revue n'en disait rien :
+      chaque contrôle du jet commence par `driver.jet?.`, et une absence ne
+      déclenche aucun d'eux. Le pupitre retombait sur un jet générique — *un
+      pilote qui ne sait pas lancer un dé passait la revue avec un seul
+      avertissement, sur la santé.* Ne vise que les pilotes rattachés à un
+      corpus — ceux que la Forge fabrique : un fragment de pilote, ou un pilote
+      d'essai, n'a pas à porter son jet.
+    */
+    if (!driver.jet && driver.corpusId) {
+        if (!driver.dice) {
+            erreur(
+                'jet',
+                "Ce pilote n'a ni « dice » ni « jet » : le pupitre et la fiche ne savent pas lancer le jet du jeu. "
+                + 'Souvent, le groupe « jet » de la Forge a échoué — son motif est dans le compte rendu de la Forge.',
+            );
+        } else {
+            avertir(
+                'jet',
+                "Ce pilote n'a pas de « jet » : la fiche ne sait pas composer le seuil ni lire les degrés, "
+                + 'seul le pupitre lance « dice ».',
+            );
+        }
+    }
 
     /*
       **Une cible calculée et un compte de réussites ne cohabitent pas.**
@@ -899,6 +930,27 @@ export function controlerLePilote(
       valeur d'une composante du SEUIL. Une composante qui n'y est pas ne borne
       rien, et la case cochée ne changerait aucun dé.
     */
+    // Maléfices (2026-12-09) : les lames et les points de Destin se lisent sur la fiche.
+    const malefices = driver.jet?.malefices;
+    if (malefices) {
+        (malefices.lames ?? []).forEach((champ, i) => {
+            if (!tousLesChamps.has(champ)) avertir(`jet.malefices.lames[${i}]`, `« ${champ} » n'est pas un champ de la fiche : la Chance et la Mort n'y seront jamais lues.`);
+        });
+        if (malefices.destin && !tousLesChamps.has(malefices.destin)) {
+            avertir('jet.malefices.destin', `« ${malefices.destin} » n'est pas un champ de la fiche : la relance par un point de Destin ne s'offrira pas.`);
+        }
+        if (driver.jet?.sens !== 'sous-ou-egal') erreur('jet.malefices', 'Le jet de Maléfices se lance sous le seuil : « jet.sens » doit valoir « sous-ou-egal ».');
+        // Pilote 2.1.0 : la baisse des Aptitudes physiques par la Constitution (p. 230) demande les deux champs.
+        for (const cle of ['constitution', 'aptitudesPhysiques'] as const) {
+            const champ = malefices[cle];
+            if (champ && !tousLesChamps.has(champ)) {
+                avertir(`jet.malefices.${cle}`, `« ${champ} » n'est pas un champ de la fiche : les Aptitudes physiques ne baisseront jamais avec la Constitution.`);
+            }
+        }
+        if (!!malefices.constitution !== !!malefices.aptitudesPhysiques) {
+            avertir('jet.malefices', 'La baisse des Aptitudes physiques demande les deux champs, « constitution » et « aptitudesPhysiques » : un seul ne fait rien.');
+        }
+    }
     const specialisation = driver.jet?.specialisation;
     if (specialisation && !(driver.jet?.seuil ?? []).some(c => c.id === specialisation.composante)) {
         erreur('jet.specialisation.composante', `La spécialisation lit la composante « ${specialisation.composante} », qui n'est pas dans « jet.seuil » : la case ne changerait aucun dé.`);

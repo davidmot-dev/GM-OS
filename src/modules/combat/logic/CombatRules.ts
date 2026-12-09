@@ -102,6 +102,83 @@ export function filterConflictingStatuses(currentStatuses: StatusEffect[], newSt
     return currentStatuses.filter(s => !conflicts.includes(s.name));
 }
 
+/** Les fonctions qu'une formule peut appeler : ce ne sont pas des champs de la fiche. */
+export const FONCTIONS_DES_FORMULES: readonly string[] = ['min', 'max'];
+
+/**
+ * Évalue une formule où des dés côtoient `* / ( )` : chaque dé (`2d6`) est
+ * lancé et remplacé par sa somme, puis l'arithmétique est calculée, **chaque
+ * division arrondie à l'inférieur** — la règle de Maléfices (« moyenne
+ * arrondie à l’inférieur », p. 225) et celle de la plupart des jeux qui
+ * divisent une caractéristique. Lève une erreur sur une formule mal formée.
+ *
+ * `min(a, b, …)` et `max(a, b, …)` aussi — 09/12, Maléfices : les Aptitudes
+ * physiques baissent de 1 à 8 sous une Constitution de 9 (p. 230), et
+ * l'initiative les lit ainsi baissées (« oui aux deux », David) :
+ * `(max(0, aptitudes_physiques - min(8, max(0, 9 - constitution_score))) + habilete) / 2`.
+ */
+export function evaluerUneFormuleDeDes(
+    formule: string,
+    lireLaFace?: (face: number, faces: number) => number,
+): number {
+    const sansDes = formule.replace(/(\d*)d(\d+)/gi, (_, n: string, f: string) => {
+        const faces = parseInt(f, 10);
+        let somme = 0;
+        for (let i = 0; i < (n ? parseInt(n, 10) : 1); i++) {
+            const face = DiceEngine.roll(faces);
+            somme += lireLaFace ? lireLaFace(face, faces) : face;
+        }
+        return `(${somme})`;
+    });
+    const jetons = (sansDes.match(/\d+|min|max|[-+*/(),]/gi) ?? []).map(t => t.toLowerCase());
+    if (jetons.join('') !== sansDes.replace(/\s+/g, '').toLowerCase()) throw new Error(`Formule illisible : ${formule}`);
+    let i = 0;
+    const facteur = (): number => {
+        const t = jetons[i++];
+        if (t === '-') return -facteur();
+        if (t === '+') return facteur();
+        if (t === '(') {
+            const v = somme();
+            if (jetons[i++] !== ')') throw new Error(`Parenthèse non fermée : ${formule}`);
+            return v;
+        }
+        if (t === 'min' || t === 'max') {
+            if (jetons[i++] !== '(') throw new Error(`${t} sans parenthèse : ${formule}`);
+            const valeurs = [somme()];
+            while (jetons[i] === ',') { i++; valeurs.push(somme()); }
+            if (jetons[i++] !== ')') throw new Error(`Parenthèse non fermée : ${formule}`);
+            return t === 'min' ? Math.min(...valeurs) : Math.max(...valeurs);
+        }
+        if (t !== undefined && /^\d+$/.test(t)) return parseInt(t, 10);
+        throw new Error(`Formule illisible : ${formule}`);
+    };
+    const produit = (): number => {
+        let v = facteur();
+        while (jetons[i] === '*' || jetons[i] === '/') {
+            const op = jetons[i++];
+            const d = facteur();
+            if (op === '*') v *= d;
+            else {
+                if (d === 0) throw new Error(`Division par zéro : ${formule}`);
+                v = Math.floor(v / d);
+            }
+        }
+        return v;
+    };
+    const somme = (): number => {
+        let v = produit();
+        while (jetons[i] === '+' || jetons[i] === '-') {
+            const op = jetons[i++];
+            const d = produit();
+            v = op === '+' ? v + d : v - d;
+        }
+        return v;
+    };
+    const resultat = somme();
+    if (i !== jetons.length) throw new Error(`Formule illisible : ${formule}`);
+    return resultat;
+}
+
 /**
  * Résout une formule complexe d'initiative.
  */
@@ -136,6 +213,8 @@ export function resolveInitiativeFormula(params: {
             
             // Ignorer le 'd' des dés (ex: 2d6)
             if (innerVar.toLowerCase() === 'd' && /^\d*d\d+$/i.test(fullMatch)) return;
+            // `min(…)` et `max(…)` sont des fonctions, pas des champs (Maléfices, 09/12).
+            if (!match[1] && FONCTIONS_DES_FORMULES.includes(innerVar.toLowerCase())) return;
             
             const val = resolver(innerVar, combatant);
             if (val !== undefined && !Number.isNaN(val)) {
@@ -145,9 +224,26 @@ export function resolveInitiativeFormula(params: {
     }
 
     // Nettoyage final pour ne garder que ce que DiceEngine comprend
-    evaluatedFormula = evaluatedFormula.replace(/[a-zA-ZÀ-ÿ_]+/g, (match) => 
-        match.toLowerCase() === 'd' ? 'd' : '0'
+    evaluatedFormula = evaluatedFormula.replace(/[a-zA-ZÀ-ÿ_]+/g, (match) =>
+        match.toLowerCase() === 'd' || FONCTIONS_DES_FORMULES.includes(match.toLowerCase()) ? match : '0'
     );
+
+    /*
+      **Division, multiplication, parenthèses — Maléfices, 2026-12-09.**
+      `(aptitudes_physiques + habilete) / 2` (la moyenne arrondie à
+      l'inférieur, livre de base p. 225) rendait 27 au lieu de 13 : les
+      parenthèses étaient effacées ici, et `rollFormula` lit « 13 / 2 » comme
+      « 13 » sans rien dire. Ces formules passent désormais par
+      `evaluerUneFormuleDeDes` ; les autres gardent le chemin d'avant, inchangé.
+    */
+    if (/[*/(),]/.test(evaluatedFormula)) {
+        try {
+            // Il ne reste en lettres que le « d » des dés, `min` et `max` (nettoyage ci-dessus).
+            return evaluerUneFormuleDeDes(evaluatedFormula.replace(/[^0-9a-zA-Z+\-*/(),\s]/g, ''), lireLaFace);
+        } catch {
+            return Math.floor(Math.random() * diceMax) + 1;
+        }
+    }
     evaluatedFormula = evaluatedFormula.replace(/[^0-9dD+\-*/\s]/g, '');
 
     try {

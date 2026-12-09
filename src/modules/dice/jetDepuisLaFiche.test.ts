@@ -82,3 +82,38 @@ describe('la ressource demandée par un joueur', () => {
         expect(resoudreLeJetDeFiche(demande({ genre: 'ressource', champ: 'force' }), DAN, PILOTE, GABARIT)).toBe(null);
     });
 });
+
+describe('Maléfices depuis la tablette (2026-12-09)', () => {
+    const piloteM = {
+        dice: { defaultDice: '1d20', engine: 'standard' },
+        jet: { sens: 'sous-ou-egal', reserve: { max: 1, faces: 20 }, seuil: [{ sectionId: 'capacites' }],
+            malefices: { lames: ['lame_destin_1'], destin: 'points_destin' } },
+    };
+    const gabaritM = { sections: [{ id: 'capacites', fields: [{ id: 'habilete', label: 'Habileté' }] }] };
+    afterEach(() => vi.restoreAllMocks());
+
+    it('juge la réussite particulière au tiers du seuil, sans parler de Sauvegarde', () => {
+        tirer(3);
+        const r = resoudreLeJetDeFiche(demande({ champ: 'habilete' }), { name: 'Annette', sheetData: { habilete: 9 } }, piloteM, gabaritM);
+        expect(r?.resultat.libelleDuDegre).toBe('Réussite particulière');
+        expect(r?.titre).toBe('Annette — Habileté');
+    });
+
+    it('lit la Chance sur la fiche : le 20 devient un échec normal', () => {
+        tirer(20);
+        const r = resoudreLeJetDeFiche(demande({ champ: 'habilete' }), { name: 'Annette', sheetData: { habilete: 9, lame_destin_1: 'La Chance' } }, piloteM, gabaritM);
+        expect(r?.resultat.degre).toBe('echec-normal');
+    });
+
+    it('baisse le seuil des Aptitudes physiques sous une Constitution de 9 (p. 230, pilote 2.1.0)', () => {
+        const pilote21 = { ...piloteM, jet: { ...piloteM.jet, malefices: { ...piloteM.jet.malefices, constitution: 'constitution_score', aptitudesPhysiques: 'aptitudes_physiques' } } };
+        const gabarit21 = { sections: [{ id: 'capacites', fields: [{ id: 'aptitudes_physiques', label: 'Aptitudes physiques' }, { id: 'habilete', label: 'Habileté' }] }] };
+        tirer(11);
+        const ap = resoudreLeJetDeFiche(demande({ champ: 'aptitudes_physiques' }), { name: 'Antonin', sheetData: { aptitudes_physiques: 14, habilete: 14, constitution_score: 6 } }, pilote21, gabarit21);
+        // 14 − 3 = 11 : le 11 réussit encore, sur un seuil de 11.
+        expect((ap?.resultat as { malefices?: { seuil: number } }).malefices?.seuil).toBe(11);
+        tirer(11);
+        const hab = resoudreLeJetDeFiche(demande({ champ: 'habilete' }), { name: 'Antonin', sheetData: { aptitudes_physiques: 14, habilete: 14, constitution_score: 6 } }, pilote21, gabarit21);
+        expect((hab?.resultat as { malefices?: { seuil: number } }).malefices?.seuil).toBe(14);
+    });
+});

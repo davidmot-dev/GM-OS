@@ -72,6 +72,21 @@ export interface SheetSection {
     id: string;
     label: string;
     fields: SheetField[];
+    /**
+     * **Section réservée au meneur — Maléfices, 2026-12-09.** La fiche de
+     * Maléfices porte des valeurs que le joueur ne doit pas voir : le Fluide,
+     * la lame secrète, les modificateurs de magie blanche et noire (livre de
+     * base, « Fiche du meneur »). Demande de David : « section réservée au MJ ».
+     * L'écran du meneur l'affiche avec un cadenas ; la tablette du joueur ne
+     * l'affiche pas (`sectionsDuJoueur`). Les valeurs restent dans la fiche et
+     * se calculent : une formule visible peut les lire.
+     */
+    reserveeAuMJ?: boolean;
+}
+
+/** Les sections que la tablette d'un joueur affiche : toutes, sauf celles du meneur. */
+export function sectionsDuJoueur(sections: readonly SheetSection[]): SheetSection[] {
+    return sections.filter(section => !section.reserveeAuMJ);
 }
 
 export interface SheetTemplate {

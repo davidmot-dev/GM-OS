@@ -82,6 +82,8 @@ import {
 } from './SymbaroumAuJet';
 import { lireSymbaroum, sansCritiqueDeBase, type NatureDuTest } from '../../../dice/systemes/symbaroumRegles';
 import { PreparationBarbarians, SuitesBarbarians } from './BarbariansAuJet';
+import { PreparationMalefices, SuitesMalefices } from './MaleficesAuJet';
+import { baisseDuSeuilParLaConstitution, lamesDeLaFiche, lancerMalefices, relancePossible, relancerMalefices, type JetDeMalefices, type LamesDuJet } from '../../../dice/systemes/malefices';
 import { PreparationPendragon } from './PendragonAuJet';
 import { ACTIONS_A_L_EQUITATION, ACTIONS_A_LA_LANCE, ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, CHAMP_D_EQUITATION, CHAMP_DE_LANCE, CHAMP_DE_RIXE, actionsEffectives, CHOIX_DE_PENDRAGON, LIBELLES_DES_ACTIONS, caseDExperience, issueDuSecondTest, lancerPendragon, traitOpposeATester, valeurDuTestDeGloire, type CaseDExperience, type ChoixDePendragon, type JetDePendragon } from '../../../dice/systemes/pendragon';
 import { CroixDePendragon, IssueDObsession, SecondTestDePendragon, type ObsessionAffichee, type SecondTestAffiche } from './CroixDePendragon';
@@ -632,6 +634,29 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         ecrireSurLaFiche?.(maj);
     };
     const heroismeBarbarians = regleBarbarians?.heroisme ? heroismeDeLaFiche(valeursBarbarians[regleBarbarians.heroisme]) : undefined;
+
+    /**
+     * **Maléfices** (2026-12-09, `systemes/malefices.ts`) : le d20 sous le seuil ajusté,
+     * la réussite particulière au tiers du seuil, la Chance et la Mort, la relance par un
+     * point de Destin (p. 222-224). La biographie s'ajoute au modificateur de circonstances
+     * du panneau ; les lames se lisent sur la fiche, et le meneur peut les corriger.
+     */
+    const regleMalefices = descripteur.sens === 'sous-ou-egal' && !descripteur.cible ? descripteur.malefices : undefined;
+    const [biographieMalefices, setBiographieMalefices] = useState(0);
+    const [lamesChoisiesMalefices, setLamesChoisiesMalefices] = useState<{ personnageId?: string; lames: LamesDuJet } | null>(null);
+    const lamesMalefices = lamesChoisiesMalefices && lamesChoisiesMalefices.personnageId === personnageId
+        ? lamesChoisiesMalefices.lames : lamesDeLaFiche(regleMalefices, valeurs);
+    const [maleficesDuLancer, setMaleficesDuLancer] = useState<{ titre: string; compte: number } | null>(null);
+    const [ecritsMalefices, setEcritsMalefices] = useState({ base: valeurs, personnageId, maj: {} as Record<string, unknown> });
+    const valeursMalefices = useMemo(() => ({ ...valeurs,
+        ...(ecritsMalefices.base === valeurs && ecritsMalefices.personnageId === personnageId ? ecritsMalefices.maj : {}),
+    }), [valeurs, ecritsMalefices, personnageId]);
+    const ecrireMalefices = (maj: Record<string, unknown>) => {
+        setEcritsMalefices(e => ({ base: valeurs, personnageId, maj: { ...(e.base === valeurs && e.personnageId === personnageId ? e.maj : {}), ...maj } }));
+        ecrireSurLaFiche?.(maj);
+    };
+    const destinLuMalefices = regleMalefices?.destin ? Math.trunc(Number(valeursMalefices[regleMalefices.destin])) : NaN;
+    const destinMalefices = Number.isFinite(destinLuMalefices) ? destinLuMalefices : undefined;
 
     /**
      * **Traveller** (26/11/2026) : la difficulté de l'Arbitre, le Coup de pouce ou du sort, la
@@ -1208,8 +1233,12 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         },
         [stimulationDuJet, desDuPotentiel, desDAideDegenesis, aideVersDegenesis, maniabiliteDegenesis, etatDegenesis, bonusDegenesis, descripteur, valeurs, valeursCH, suitesAlien, valeursAlien, choix, desAchetes, difficulte, ajustementDeDifficulte, modificateurDuSeuil, valeurAdverse, avantageTactique, specialisationDeLaGarde, depassementAnnonce, modificateurDeLaGarde, seuilDeBaseImpose, actionHermetique, degresPuises, modificateur, specialisation, template.sections, regleJetAlien, reglagesAlien, equipementAlien, combatAlien, bonusDEquipement, objetsDuBonus, regleNephilim, valeursNephilim, choixNephilim, lieuN, conjonctionN, intensiteN, seuilRKN, regleRuneQuest, choixRuneQuest, auSolRuneQuest, cibleAuSolRuneQuest, valeursRuneQuest, regleDegenesis, choixDegenesis, egoDegenesis, regleVampire, choixVampire, valeursVampire, reglePenombre, choixPenombre, valeursPenombre, regleShadowrun, choixShadowrunDuJet, anarchyShadowrun, soutienDuJet, souvenirRetenu, regleDune, choixDune.opposition, choixDune.ennemi, difficulteDeRepriseDune, valeursDune, regleStarTrek, starTrekDuCombattant?.ennemi],
     );
+    // Maléfices, pilote 2.1.0 : sous une Constitution de 9, les Aptitudes physiques baissent (p. 230).
+    const baisseMalefices = regleMalefices
+        ? jet.composantes.reduce((n, c) => n + baisseDuSeuilParLaConstitution(regleMalefices, c.champ, valeurs), 0)
+        : 0;
     // Pendragon : un test de caractéristique n'a ni effet critique ni croix (p. 28).
-    const caracteristiquePendragon = !!reglePendragon?.caracteristiques?.length
+    const caracteristiquePendragon =!!reglePendragon?.caracteristiques?.length
         && jet.composantes.some(c => reglePendragon.caracteristiques!.includes(c.champ));
     /*
       Traits face aux passions (02/12/2026, « passe aux traits face aux passions ») : le conflit intérieur
@@ -1901,6 +1930,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             ? lancerPenombre(jet.penombre, faces => DiceEngine.roll(faces))
             : regleBarbarians
             ? lancerBarbarians(soldeBarbarians, modificateursBarbarians, () => DiceEngine.roll(6), regleBarbarians.cible ?? 9)
+            // Maléfices : un d20 sous le seuil ajusté (biographie comprise), jugé avec les lames (p. 222-224).
+            : regleMalefices
+            ? lancerMalefices(jet.seuil + biographieMalefices - baisseMalefices, () => DiceEngine.roll(20), lamesMalefices)
             // Pendragon : un d20 contre la valeur modifiée, critique s'il l'égale (p. 28-31).
             : reglePendragon
             ? lancerPendragon(gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon!
@@ -2012,6 +2044,10 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         setSeuilDuLancer(jet.seuil);
         setBonusDuLancer(bonusDuGroupe + bonusPerso);
         setResultat(res);
+        if (regleMalefices) {
+            const biographie = biographieMalefices ? ` · biographie ${biographieMalefices > 0 ? '+' : '−'}${Math.abs(biographieMalefices)}` : '';
+            setMaleficesDuLancer(d => ({ titre: `${jet.composantes.map(c => c.label).join(' + ')}${biographie}`, compte: (d?.compte ?? 0) + 1 }));
+        }
         if (reglePendragon) {
             setComptePendragon(n => n + 1);
             // Un cheval de guerre se calme sur un succès de Contrôler sa monture (p. 181).
@@ -2724,6 +2760,16 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         redire(`${penombreDuLancer.titre} · ${libelle.toLowerCase()}`, apres);
     };
     /** Faveur divine : 1 point d'héroïsme, tous les dés relancés, le second jet gardé (p. 58). */
+    /** Maléfices : un point de Destin relance le jet, une seule fois (p. 224). */
+    const relancerMaleficesAuPanneau = () => {
+        const test = (resultat as JetDeMalefices | null)?.malefices;
+        if (!regleMalefices?.destin || !maleficesDuLancer || !test || destinMalefices === undefined || !relancePossible(test, destinMalefices)) return;
+        ecrireMalefices({ [regleMalefices.destin]: destinMalefices - 1 });
+        const res = relancerMalefices(test, () => DiceEngine.roll(20));
+        setResultat(res);
+        setMaleficesDuLancer(d => d && { ...d, compte: d.compte + 1 });
+        redire(`${maleficesDuLancer.titre} · relancé (1 point de Destin)`, res);
+    };
     const faveurDivineBarbarians = () => {
         if (!regleBarbarians?.heroisme || !barbariansDuLancer || heroismeBarbarians === undefined || heroismeBarbarians < 1) return;
         ecrireBarbarians({ [regleBarbarians.heroisme]: heroismeBarbarians - 1 });
@@ -3823,6 +3869,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     {regleBarbarians && (
                         <PreparationBarbarians choix={choixBarbarians} setChoix={setChoixBarbarians} seuil={jet.seuil} />
                     )}
+                    {regleMalefices && (
+                        <PreparationMalefices biographie={biographieMalefices} setBiographie={setBiographieMalefices}
+                            bornes={regleMalefices.biographie ?? { min: -3, max: 3 }} seuil={jet.seuil} baisse={baisseMalefices}
+                            lames={lamesMalefices} setLames={lames => setLamesChoisiesMalefices({ personnageId, lames })} />
+                    )}
                     {reglePendragon && reglePendragon.passions?.includes(champPendragon ?? '') && choixPendragon.opposition === 'aucune' && lireSuiviPassions(valeurs) && (
                         <label className="flex items-center gap-2 min-h-11 text-sm text-app-text"><input type="checkbox" checked={decisionPassionPendragon} onChange={e => setDecisionPassionPendragon(e.target.checked)} />Test de décision (sans invocation)</label>
                     )}
@@ -4645,6 +4696,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                             <SuitesBarbarians key={barbariansDuLancer.compte} jet={resultat as JetDeBarbarians} reaction={barbariansDuLancer.reaction}
                                 heroisme={ecrireSurLaFiche ? heroismeBarbarians : undefined} pointAccorde={barbariansDuLancer.pointAccorde}
                                 geste={gesteBarbarians} faveurDivine={faveurDivineBarbarians} accorderUnPoint={accorderUnPointBarbarians} />
+                        )}
+                        {regleMalefices && maleficesDuLancer && (resultat as JetDeMalefices | null)?.malefices && (
+                            <SuitesMalefices key={maleficesDuLancer.compte} jet={resultat as JetDeMalefices}
+                                destin={ecrireSurLaFiche && regleMalefices.destin ? destinMalefices ?? 0 : undefined}
+                                relancer={relancerMaleficesAuPanneau} />
                         )}
                         {reglePenombre && penombreDuLancer && jetPenombre && (
                             <SuitesPenombre key={penombreDuLancer.compte} jet={jetPenombre} faits={penombreDuLancer.faits}

@@ -7,7 +7,7 @@ import { useSessionOSStore } from '../../modules/session/useSessionOSStore';
 import { useClientStore } from '../../stores/useClientStore';
 import { DEFAULT_SHEET_TEMPLATES } from '../../data/defaultSheetTemplates';
 import { ResolvedImage } from '../ResolvedImage';
-import type { SheetSection, SheetField } from '../../data/defaultSheetTemplates';
+import { sectionsDuJoueur, type SheetSection, type SheetField } from '../../data/defaultSheetTemplates';
 import FicheHote from '../../modules/fiches/FicheHote';
 import { useCorrespondanceDuJeu } from '../../modules/fiches/useCorrespondanceDuJeu';
 import { useCorrespondanceDuGroupe } from '../../modules/fiches/useCorrespondanceDuGroupe';
@@ -534,7 +534,8 @@ const HubCharacterSheetContent: React.FC<ContentProps> = ({
                                 vieCombat={character.hp} maxVieCombat={character.maxHp}
                                 appliquer={donnees => remoteUpdateCharacterSheetData(playerId, character.id, { sheetData: donnees })} />
                         )}
-                        {template.sections.map((section: SheetSection) => (
+                        {/* Les sections du meneur (Fluide de Maléfices…) ne s'affichent pas ici — 2026-12-09. */}
+                        {sectionsDuJoueur(template.sections).map((section: SheetSection) => (
                             <section key={section.id} className="space-y-4">
                                 <div className="flex items-center gap-4">
                                     <h3 className="text-xs font-black text-accent uppercase tracking-[0.2em]">{section.label}</h3>
