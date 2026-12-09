@@ -1,10 +1,11 @@
 # 🃏 Jeu — Maléfices
 
-> **Pilote décrit :** « Maléfices », forgé par David, exporté le 2026-12-09, **version 2.1.0** — à réimporter
+> **Pilote décrit :** « Maléfices », forgé par David, exporté le 2026-12-09, **version 2.2.0** — à réimporter
 > avec « Remplacer » depuis [Malefices_driver_gmos_finir.gmos-driver](../../Export%20Dirvers/corriges/Malefices_driver_gmos_finir.gmos-driver)
 > (consignes : [AGENTS.md](../../AGENTS.md)). Le pilote garde son identifiant et celui de sa fiche.
 > La 2.0.0, puis la **2.1.0** qui relie la fiche HTML, ont été réimportées et essayées par David le
-> 09/12. Thème `malefices` et fiches HTML livrés le 09/12, acceptés par les validateurs :
+> 09/12. La **2.2.0** (confrontation, Grand Art, affrontement, bestiaire, départage au d20) est
+> livrée le 09/12 ; **l'essai de David reste à faire**. Thème `malefices` et fiches HTML livrés le 09/12, acceptés par les validateurs :
 > la [fiche de PJ](../../docs/fiches/Malefices/malefices-fiche-personnage-interactive.html)
 > (`malefices-fr`, trois pages), **reliée** à GM-OS par
 > [la correspondance](../../docs/systems/malefices/fiche/correspondance.json) (49 clés sur 49), et le
@@ -19,8 +20,9 @@ ajusté**.
 
 > Règles lues dans le livre de base le 2026-12-09 (page du PDF = page imprimée + 1) : 131 et 134
 > (création, Constitution, Spiritualité et Rationalité), 136 (la Chance et la Mort), 144 (le Fluide),
-> 222-224 (le jet d'action), 225 (l'initiative), 227-228 (portées et dommages), 230 (coma et mort),
-> 240-241 (l'équilibre mental). Les seize fiches du corpus `docs/systems/malefices/rules/`, que
+> 222-224 (le jet d'action), 225-227 (l'initiative, l'attaque et la défense), 227-228 (portées et
+> dommages), 230 (coma et mort), 237-239 (la confrontation), 240-241 (l'équilibre mental), 245-247
+> (le Grand Art), 341-346 (les PNJ des scénarios). Les seize fiches du corpus `docs/systems/malefices/rules/`, que
 > lisent l'Oracle et la Forge, sont **relues contre le livre** depuis le 09/12.
 
 ---
@@ -53,8 +55,78 @@ dépense un point de la fiche et relance le même jet ; un jet ne se relance qu'
 *Exemple du livre* : Annette, Culture générale 12, ignare en alchimie (−3), circonstances 0 → seuil
 9. Un 7 est une réussite ; un 3 ou moins aurait été une réussite particulière.
 
+### L'affrontement (p. 225-227)
+
+La carte « Préparer » porte un menu **Affrontement** :
+
+| Choix | Le seuil | Ce qui change |
+| :--- | :--- | :--- |
+| **Action simple** | la capacité cochée | rien |
+| **Attaque au contact** | la **moyenne des Aptitudes physiques et de l'Habileté**, arrondie à l'inférieur, quelle que soit la capacité cochée ; les Aptitudes y sont baissées par la Constitution | la **défense de la cible** s'y reporte : réussie −3, critique −6, échec critique +3 |
+| **Attaque à distance** | la capacité cochée (l'Habileté) ; la portée dans le modificateur | la défense de la cible s'y reporte de même |
+| **Défense** (parer, esquiver) | la capacité cochée (l'Habileté), corrigée selon l'**Habileté de l'attaquant** : 5 et moins +3, 6-7 +2, 8-9 +1, 10 0, 11-12 −1, 13-14 −2, 15 et plus −3 | **pas de réussite particulière** ; sous le résultat, « À reporter sur l'attaque : −3 » |
+
+La défense se jette **avant** l'attaque : le meneur lance la défense de la cible, lit ce qu'il faut
+reporter, puis choisit ce report dans l'attaque.
+
+*Exemple du livre* : l'apache (Habileté 13 ou 14) attaque Antonin (Habileté 15). La défense
+d'Antonin se jette sous 15 − 2 = 13 ; un 10 la réussit. L'attaque d'Antonin, moyenne 13 et
+biographie +1, se jette ensuite sous 13 + 1 − 3 = 11.
+
 Depuis la **tablette**, le joueur lance une capacité telle quelle ; le résultat est jugé de même,
 lames et Constitution comprises.
+
+## La confrontation au surnaturel (p. 237-239) — chez le meneur seul
+
+Le panneau de jet du meneur porte, sous la carte « Préparer », la carte **Confrontation au
+surnaturel**. Elle n'apparaît **pas sur la tablette** : la lame cachée et le Fluide sont secrets.
+
+1. Choisir la **Spiritualité** ou la **Rationalité**, le **degré** de l'événement (0 anodin à 5
+   terrifiant) et l'**ajustement** du meneur (−1 à +1) ; la carte affiche le seuil, score − degré +
+   ajustement.
+2. **Tirer au hasard**, ou choisir la **lame que le joueur a tirée** du vrai paquet et son sens.
+   L'image de la lame s'affiche, retournée quand elle est à l'envers.
+3. La valeur se lit en bas de la lame : son chiffre romain à l'endroit, 23 moins lui à l'envers
+   (la Lune Noire à l'endroit vaut 18, l'Alchimiste à l'envers 4).
+
+| Le tirage | Ce que dit GM-OS |
+| :--- | :--- |
+| valeur au seuil ou dessous | **Réussite** : + degré ÷ 2, arrondi au supérieur |
+| valeur **1** | **Réussite critique** : un point de plus (décision de David, 09/12 : le livre ne la définit pas) |
+| au-dessus | **Échec** : − degré ; au degré 0, le personnage reste **hébété** |
+
+Si l'arcane majeur tiré est **parmi les lames du Destin** du personnage (lame cachée comprise), son
+effet s'ajoute : l'Archange +1 Spiritualité, le Diable +1 Rationalité, la Chance +1 point de Destin,
+la Mort paralyse ; le Vicaire et le Sorcier +1 au modificateur de magie blanche ou noire, la Lune
+Noire et le Grand Livre +1 Fluide — ces quatre-là marqués **Secret**. **« Appliquer à la fiche »**
+écrit le tout une seule fois et consigne le tirage dans l'historique, **sans** ce qui est secret. La
+carte prévient quand la caractéristique atteint 3 ou 19 (le comportement s'altère) ou 0 et 22 (le
+personnage est perdu, p. 240-241).
+
+*Exemples du livre* : Bastien, Spiritualité 12, degré 2, tire la Lune Noire à l'endroit (18) : échec,
+−2. Odette, Spiritualité 8, degré 1, tire le Grand Livre à l'envers (3) : réussite, +1 ; le Grand
+Livre est parmi ses lames, son Fluide monte de 1 sans qu'elle le sache.
+
+## Le Grand Art (p. 245-247) — chez le meneur seul
+
+La carte **Grand Art** fait le compte, sans jet : le **Fluide** de la fiche, plus le **modificateur
+de pratique** de la magie (blanche ou noire ; un acte neutre n'en prend aucun), plus le bonus de
+chaque **participant** selon son Fluide (5-8 +1 … 21 et plus +6), plus les **supports et conditions
+optionnelles**, contre le **Seuil de pratique**. Sans les **conditions matérielles**, l'acte échoue.
+
+- **Effets secondaires** : une lame par participant, tirée ou saisie. Lame de Métier : rien ; arcane
+  de la même magie (Archange, Vicaire, Grand Livre pour la blanche ; Diable, Sorcier, Lune Noire
+  pour la noire) sur un acte réussi : +1 Fluide ; arcane opposé : l'effet secondaire de l'acte se
+  produit ; la Mort : crise cardiaque, évanouissement ou syncope ; la Chance : +1 Fluide. Le livre ne
+  dit rien des arcanes mineurs.
+- **« Préparer la confrontation »** règle la carte de confrontation : la Spiritualité pour la
+  magie blanche, la Rationalité pour la noire, et le degré selon le Seuil de pratique (12-13 → 2 …
+  18 et plus → 5 ; sous 12, degré 1, décision de David pour les seuils sous 10).
+- **Jet de Fluide** après un acte réussi : un d20 au-dessus du Fluide le fait monter de 1.
+
+*Exemple du livre* : Bastien et l'amulette, magie blanche, Seuil 11 : Fluide 6, Toussaint manquée
+−2, nom de l'adversaire +1, modificateur +2 → 7 ; l'acte échoue. Il tire le Diable, opposé à la
+magie blanche : l'effet secondaire se produit.
 
 ## La fiche
 
@@ -79,17 +151,24 @@ lames et Constitution comprises.
 
 - **Initiative** : la moyenne d'Aptitudes physiques et d'Habileté, arrondie à l'inférieur (p. 225) ;
   14 et 13 donnent 13. Les Aptitudes physiques y sont baissées par la Constitution (p. 230) : à
-  Constitution 6, 14 et 13 donnent 12. En cas d'égalité, le livre fait jeter un d20 : à faire à la
-  main.
+  Constitution 6, 14 et 13 donnent 12. En cas d'égalité, **un d20 départage**, relancé tant que
+  l'égalité dure.
 - **Santé** : la Constitution est la jauge principale ; les points de Destin, la Spiritualité et la
   Rationalité sont suivis aussi. Le Fluide n'est pas une jauge de combat.
 - **Portées** (p. 227) : courte +1, moyenne 0, longue −1, décrites arme par arme ; les distances de
   Map-OS sont celles du pistolet.
 - **Catalogue** : les neuf armes du tableau des dommages (p. 228), en points de Constitution perdus
   selon la réussite — fusil de guerre 6 / 8 / mort… mains nues 2 / 4 / 5 + KO.
+- **Bestiaire** : les treize PNJ des deux scénarios du livre (p. 341-346), rangés par scénario — de
+  la baronne de Lariniel à la bande du garage. Posé en jeu, un PNJ reçoit ses capacités, sa
+  Constitution (santé du combat), sa Spiritualité, sa Rationalité, son Fluide, ses modificateurs et
+  ses lames ; la Chance et la Mort jouent donc à ses jets. Les pouvoirs (Hypnose 12, télékinésie 14)
+  et les secrets sont dans ses particularités.
 
 ## Ce qui n'est pas encore dans GM-OS
 
-La **confrontation** par tirage des lames du Grand Jeu, le **Grand Art**, le **bestiaire** des
-treize PNJ du livre (p. 341-346), la défense au contact (le malus selon l'Habileté de l'attaquant)
-et le départage des initiatives égales.
+- Les **séquelles** de l'équilibre mental (p. 240-241) : la carte prévient, le meneur les décide.
+- L'effet secondaire **propre à chaque acte** magique : la carte dit qu'il se produit, la fiche de
+  l'acte dit lequel.
+- Le paquet n'est pas lu dans **Deck-OS** : la confrontation tire sa lame elle-même, ou reçoit celle
+  du vrai paquet.

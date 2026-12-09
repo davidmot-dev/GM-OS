@@ -41,8 +41,18 @@
 #   jet comme à l'initiative. `jet.malefices` nomme les deux champs ; l'initiative le calcule ;
 # - version 2.1.0.
 #
-# Restent hors du pilote (registre § 341) : la confrontation par tirage des lames, le Grand Art, le
-# bestiaire des treize PNJ (p. 341-346) et le départage des initiatives égales par un d20.
+# 2.2.0 — 2026-12-09, M5 à M8 (« fais M5-M6-M7-M8, pour info j'ai chargé le jeu de Tarot — le
+# Grand Jeu de la Connaissance ») :
+# - `jet.malefices` nomme la Spiritualité, la Rationalité, la lame cachée, le Fluide, les deux
+#   modificateurs de pratique, l'Habileté et le dossier des images du paquet : le panneau du meneur
+#   y fait la confrontation par tirage d'une lame (p. 237-239) et le Grand Art (p. 245-247), et le
+#   jet sait l'attaque au contact (moyenne des Aptitudes physiques et de l'Habileté) et la défense
+#   (p. 225-227) ;
+# - `combat.departages` : deux initiatives égales se départagent au d20 (p. 225) ;
+# - `bestiaire` : les treize PNJ des deux scénarios du livre (p. 341-346). La Constitution remplit
+#   la Constitution de départ (la santé du combat) et la courante ; les lames remplissent celles de
+#   la fiche, pour que la Chance et la Mort jouent au jet d'un PNJ ;
+# - version 2.2.0.
 #
 # Usage : python -I -X utf8 outils/malefices/finir_malefices.py <export forgé> <sortie .gmos-driver>
 import json, os, sys, zipfile
@@ -121,6 +131,15 @@ pilote['jet'] = {
         'biographie': {'min': -3, 'max': 3},
         'constitution': 'constitution_score',
         'aptitudesPhysiques': 'aptitudes_physiques',
+        # 2.2.0 : la confrontation, le Grand Art et l'affrontement.
+        'habilete': 'habilete',
+        'spiritualite': 'spiritualite',
+        'rationalite': 'rationalite',
+        'lameSecrete': 'lame_secrete',
+        'fluide': 'fluide',
+        'mpmb': 'modificateur_magie_blanche',
+        'mpmn': 'modificateur_magie_noire',
+        'grandJeu': 'assets/decks/malefice/grand-jeu-de-la-connaissance',
     },
 }
 
@@ -133,6 +152,8 @@ combat = pilote['combat']
 combat['initiativeFormula'] = ('(max(0, aptitudes_physiques - min(8, max(0, 9 - constitution_score))'
                                ' * min(1, max(0, constitution_score))) + habilete) / 2')
 combat['initiativeSort'] = 'desc'
+# 2.2.0 : « en cas d'égalité, un d20 départage » (p. 225), relancé tant que l'égalité dure.
+combat['departages'] = ['1d20']
 combat['santeDeDepart'] = 'constitution_depart'
 combat['statsToTrack'] = [
     {'fieldId': 'constitution_score', 'label': 'Constitution', 'isMainHP': True, 'isResource': False, 'max': 'constitution_depart'},
@@ -185,12 +206,132 @@ pilote['catalogue'] = {
         for id, nom, categorie, n, p, c, pc, pm, pl in ARMES
     ],
 }
-pilote['version'] = '2.1.0'
+
+# ─── Le bestiaire : les PNJ des scénarios (p. 341-346) ─────────────────────────
+# Un tiret du livre (« M.P.M.N : – ») ou une caractéristique absente : la case reste vide, le champ
+# garde sa valeur par défaut. Les lames supplémentaires vont à la cinquième case, les cachées à la
+# lame secrète.
+COLONNES = [
+    # id, libellé, nature, champ de la fiche
+    ('age', 'Âge', 'texte', None),
+    ('profession', 'Profession', 'texte', None),
+    ('constitution', 'Constitution', 'nombre', 'constitution_depart'),
+    ('constitution_courante', 'Constitution courante', 'nombre', 'constitution_score'),
+    ('aptitudes_physiques', 'Aptitudes physiques', 'nombre', 'aptitudes_physiques'),
+    ('perception', 'Perception', 'nombre', 'perception'),
+    ('habilete', 'Habileté', 'nombre', 'habilete'),
+    ('culture_generale', 'Culture générale', 'nombre', 'culture_generale'),
+    ('spiritualite', 'Spiritualité', 'nombre', 'spiritualite'),
+    ('rationalite', 'Rationalité', 'nombre', 'rationalite'),
+    ('fluide', 'Fluide', 'nombre', 'fluide'),
+    ('mpmb', 'M.P.M.B', 'nombre', 'modificateur_magie_blanche'),
+    ('mpmn', 'M.P.M.N', 'nombre', 'modificateur_magie_noire'),
+] + [(f'lame_{i}', f'Lame {i}', 'texte', f'lame_destin_{i}') for i in range(1, 6)] + [
+    ('lames_cachees', 'Lame(s) cachée(s)', 'texte', 'lame_secrete'),
+    ('adresse', 'Adresse', 'texte', None),
+]
+S1, S2 = 'Scénario « Le marchand de jouets »', 'Scénario « Rêveurs éveillés »'
+# id, nom, scénario, page, valeurs (Const, AP, Perc, Hab, CultG, Spi, Rat, Fluide, MPMB, MPMN), lames, cachées, texte
+PNJ = [
+    ('baronne_lariniel', 'Baronne Calixte de Lariniel', S1, 341,
+     {'age': '41 ans', 'profession': 'rentière', 'adresse': '14 rue Saint-Simon, Paris 7e', 'spiritualite': 14, 'rationalite': 10},
+     ['Ève +', 'L’Artiste +', 'Le Vicaire', 'L’Archiviste –'], 'Le Juge –', []),
+    ('ambroise_roumeyran', 'Ambroise Roumeyran', S1, 341,
+     {'age': '43 ans', 'profession': 'fabricant et marchand de jouets', 'adresse': '1 rue Amélie, Paris 7e',
+      'constitution': 11, 'aptitudes_physiques': 9, 'perception': 13, 'habilete': 15, 'culture_generale': 12,
+      'spiritualite': 13, 'rationalite': 6, 'fluide': 5, 'mpmb': 1},
+     ['La Mort', 'Hippocrate –', 'Le Savetier +', 'Ève'], 'L’Alchimiste +',
+     ['Constitution 11 : peu d’énergie.', 'Rationalité 6 : le déni de la mort de sa fille le met au bord de la folie, sans que cela se voie.',
+      'M.P.M.B +1 : très réticent au spiritisme.']),
+    ('fernand_donzay', 'Fernand Donzay', S1, 342,
+     {'age': '13 ans', 'profession': 'jeune garçon doué pour la mécanique', 'adresse': '8 rue Amélie, Paris 7e',
+      'constitution': 9, 'aptitudes_physiques': 8, 'perception': 11, 'habilete': 13, 'culture_generale': 7,
+      'spiritualite': 13, 'rationalite': 11, 'fluide': 8, 'mpmb': 2},
+     ['Ève +', 'Le Savetier +', 'Adam –', 'L’Archange'], 'Le Médium +',
+     ['Culture générale 7 : bonus en mécanique et autres rouages.', 'Voisin des Roumeyran, vient jouer avec le fantôme d’Anna.']),
+    ('anna_roumeyran', 'Anna Roumeyran (esprit)', S1, 343,
+     {'age': '11 ans (à sa mort, mars 1902)', 'profession': 'esprit qui hante la boutique', 'adresse': 'dans les limbes',
+      'fluide': 8, 'mpmb': -2},
+     ['Ève +', 'Le Savetier +', 'Le Grand Livre', 'Hippocrate +'], 'La Mort',
+     ['Pouvoir de télékinésie à 14.', 'Fille défunte d’Ambroise Roumeyran : une enfant fine, qui veut voir son père reprendre goût à la vie.']),
+    ('felicien_dorgeres', 'Félicien Dorgères', S1, 343,
+     {'age': '53 ans', 'profession': 'pharmacien', 'adresse': '12 rue Saint-Placide, Paris 6e',
+      'constitution': 13, 'aptitudes_physiques': 8, 'perception': 11, 'habilete': 10, 'culture_generale': 14,
+      'spiritualite': 13, 'rationalite': 13, 'fluide': 5, 'mpmn': 2},
+     ['Le Grand Livre', 'La Roue de la Fortune', 'L’Archiviste +', 'Adam –', 'La Mort'], 'Le Diable ; Le Savetier –',
+     ['Membre du Club Pythagore.', 'Lame supplémentaire : la Mort.', 'L’en-tête du livre lui donne 45 ans, la fiche 53.']),
+    ('gerard_prigent_nadin', 'Gérard Prigent-Nadin', S1, 343,
+     {'age': '37 ans', 'profession': 'luthier', 'adresse': '17 rue Quincampoix, Paris 4e',
+      'constitution': 13, 'aptitudes_physiques': 10, 'perception': 11, 'habilete': 13, 'culture_generale': 9,
+      'spiritualite': 12, 'rationalite': 14, 'fluide': 5},
+     ['Le Cabaliste +', 'Le Sorcier', 'Hippocrate +', 'Le Juge +'], 'Le Moine –',
+     ['Membre du Club Pythagore.', 'Culture générale 13 en musique.', 'L’en-tête du livre lui donne 43 ans, la fiche 37.']),
+    ('alfred_mourrier', 'Alfred Mourrier', S2, 344,
+     {'age': '60 ans', 'profession': 'courtier en art, projectionniste et hypnotiseur', 'adresse': '37 rue Visconti, Paris 6e (galerie Mona Lisa)',
+      'constitution': 12, 'aptitudes_physiques': 7, 'perception': 11, 'habilete': 10, 'culture_generale': 15,
+      'spiritualite': 8, 'rationalite': 14, 'fluide': 13, 'mpmb': -2, 'mpmn': 3},
+     [], '', ['Hypnose 12.', 'Alias Heinrich Meisterman (« La maison de poupées »).', 'Membre du Cercle de Vitruve (société occulte).']),
+    ('diane_desnoyer_marembot', 'Diane Desnoyer-Marembot', S2, 344,
+     {'age': '31 ans', 'profession': 'vendeuse à la galerie Mona Lisa', 'adresse': '23 rue de l’Abbaye, Paris 6e',
+      'constitution': 11, 'aptitudes_physiques': 10, 'perception': 11, 'habilete': 12, 'culture_generale': 6,
+      'spiritualite': 12, 'rationalite': 15, 'fluide': 9, 'mpmb': -3, 'mpmn': 2},
+     ['La Roue de la Fortune', 'Ève +', 'L’Artiste +', 'Le Moine –', 'La Lune Noire'], 'Le Cabaliste + ; Le Diable',
+     ['Lame supplémentaire : la Lune Noire.', 'Membre important du Cercle de Vitruve (société occulte).']),
+    ('hans_baumann', 'Hans Baumann', S2, 344,
+     {'age': '24 ans', 'profession': 'courtier en art', 'adresse': '37 rue Visconti, Paris 6e (galerie Mona Lisa)',
+      'constitution': 12, 'aptitudes_physiques': 13, 'perception': 11, 'habilete': 12, 'culture_generale': 10,
+      'spiritualite': 9, 'rationalite': 13, 'fluide': 7, 'mpmb': -2, 'mpmn': 1},
+     [], '', ['Provoquer des hallucinations : 10.', 'Culture générale 13 en Art.', 'Membre du Cercle de Vitruve (société occulte).']),
+    ('aristide_paulin', 'Aristide Paulin', S2, 345,
+     {'age': '28 ans', 'profession': 'cambrioleur habile (monte-en-l’air)', 'adresse': '6 rue des Carmes, Paris 5e',
+      'constitution': 16, 'aptitudes_physiques': 14, 'perception': 10, 'habilete': 12, 'culture_generale': 7,
+      'spiritualite': 13, 'rationalite': 13},
+     ['La Roue de la Fortune +', 'L’Artiste +', 'Le Juge –', 'Le Cabaliste +', 'Ève'], 'Le Diable ; La Chance',
+     ['Lame supplémentaire : Ève.', 'Fausse piste ; se crée deux apparences, un jeune séducteur et un « vieux beau ».']),
+    ('emile_gropiron', 'Émile Gropiron (« Mimile »)', S2, 345,
+     {'age': '38 ans', 'profession': 'valet-chauffeur de Paulin, en réalité son complice', 'adresse': '6 rue des Carmes, Paris 5e',
+      'constitution': 13, 'aptitudes_physiques': 11, 'perception': 13, 'habilete': 11, 'culture_generale': 9},
+     [], '', ['Homme de main de Paulin.']),
+    ('emile_brohy', 'Emile Brohy', S2, 346,
+     {'age': '38 ans', 'profession': 'journaliste', 'adresse': 'Villa Dupont, Paris 16e',
+      'constitution': 12, 'aptitudes_physiques': 10, 'perception': 14, 'habilete': 12, 'culture_generale': 13,
+      'spiritualite': 13, 'rationalite': 11, 'fluide': 5},
+     ['Le Centurion +', 'L’Artiste +', 'Le Juge –', 'Le Cabaliste +'], 'L’Archiviste +',
+     ['Secret : en réalité l’écrivain Maurice Leblanc ; les joueurs ne doivent le découvrir qu’au cours du scénario.']),
+    ('bande_du_garage', 'Membre de la bande du garage', S2, 346,
+     {'age': '25 à 38 ans', 'profession': 'garagistes, en fait apaches et truands', 'adresse': '47 rue des Bergers, Paris 15e (garage de Lucien Gros)',
+      'constitution': 13, 'aptitudes_physiques': 14, 'perception': 13, 'habilete': 12, 'culture_generale': 7,
+      'spiritualite': 11, 'rationalite': 11},
+     [], '', ['Une fiche pour toute la bande : varier les chiffres de quelques points pour différencier ses membres.']),
+]
+
+
+def creature(id, nom, scenario, page, valeurs, lames, cachees, notes):
+    v = dict(valeurs)
+    if 'constitution' in v:
+        v['constitution_courante'] = v['constitution']
+    for i, l in enumerate(lames, 1):
+        v[f'lame_{i}'] = l
+    if cachees:
+        v['lames_cachees'] = cachees
+    return {'id': id, 'nom': nom, 'categorie': scenario, 'valeurs': v,
+            **({'particularites': notes} if notes else {}),
+            'source': {'livre': 'jeu', 'page': page}}
+
+
+pilote['bestiaire'] = {
+    'colonnes': [{'id': id, 'libelle': libelle, 'nature': nature, **({'champ': champ} if champ else {})}
+                 for id, libelle, nature, champ in COLONNES],
+    'creatures': [creature(*p) for p in PNJ],
+}
+pilote['version'] = '2.2.0'
 
 # ─── Vérifications ───────────────────────────────────────────────────────────
 champs = {f['id'] for s in etat['sheetTemplate']['sections'] for f in s['fields']}
 lus = (['aptitudes_physiques', 'habilete', 'constitution_score', 'constitution_depart', 'points_destin', 'fluide', 'lieu_date_naissance']
        + pilote['jet']['malefices']['lames']
+       + [v for k, v in pilote['jet']['malefices'].items() if isinstance(v, str) and k != 'grandJeu']
+       + [c['champ'] for c in pilote['bestiaire']['colonnes'] if 'champ' in c]
        + [s['fieldId'] for s in combat['statsToTrack']] + [g['fieldId'] for g in pilote['ui_config']['gauges']])
 manquants = sorted({c for c in lus if c not in champs})
 if manquants:
@@ -205,4 +346,5 @@ with zipfile.ZipFile(sortie, 'w', zipfile.ZIP_DEFLATED) as z:
     z.writestr('manifest.json', json.dumps(manifeste, ensure_ascii=False, indent=2))
     z.writestr('state.json', json.dumps(etat, ensure_ascii=False, indent=2))
 
-print(f"Pilote {pilote['name']} {pilote['version']} : jet sous le seuil, {len(champs)} champs, {len(ARMES)} armes → {sortie}")
+print(f"Pilote {pilote['name']} {pilote['version']} : jet sous le seuil, {len(champs)} champs, {len(ARMES)} armes, "
+      f"{len(PNJ)} PNJ → {sortie}")

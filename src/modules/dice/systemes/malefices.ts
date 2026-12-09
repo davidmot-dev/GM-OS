@@ -42,6 +42,23 @@ export interface RegleDeMalefices {
      */
     constitution?: string;
     aptitudesPhysiques?: string;
+    /**
+     * La confrontation et le Grand Art (`grandJeuDeMalefices.ts`, pilote 2.2.0, 09/12) :
+     * les champs de la Spiritualité, de la Rationalité, de la lame secrète, du Fluide et
+     * des deux modificateurs de pratique, et le dossier des images du paquet.
+     */
+    spiritualite?: string;
+    rationalite?: string;
+    lameSecrete?: string;
+    fluide?: string;
+    mpmb?: string;
+    mpmn?: string;
+    grandJeu?: string;
+    /**
+     * L'affrontement (p. 225-227) : l'attaque au contact se jette sous la moyenne des
+     * Aptitudes physiques et de l'Habileté ; ce champ nomme l'Habileté.
+     */
+    habilete?: string;
 }
 
 export type IssueDeMalefices = 'critique' | 'particuliere' | 'reussite' | 'echec' | 'echec-critique';
@@ -63,6 +80,90 @@ export interface TestDeMalefices {
     changePar?: 'chance' | 'mort';
     /** Le jet a été relancé par un point de Destin : il ne peut plus l'être. */
     relance?: boolean;
+    /** Le jet d'un affrontement (p. 225-227) : une attaque ou une défense. */
+    affrontement?: ModeDAffrontement;
+}
+
+/**
+ * **L'affrontement** (p. 225-227, M8, 09/12) — « aucun » : une action simple.
+ * - `contact` : mains nues ou arme blanche, sous la moyenne des Aptitudes physiques et de
+ *   l'Habileté arrondie à l'inférieur ;
+ * - `distance` : sous l'Habileté seule, la portée dans le modificateur du panneau ;
+ * - `defense` : parer ou esquiver, sous l'Habileté corrigée selon celle de l'attaquant ; ce
+ *   jet se fait **avant** l'attaque, et il n'y a pas de réussite particulière.
+ */
+export type ModeDAffrontement = 'aucun' | 'contact' | 'distance' | 'defense';
+
+/** Ce qu'a donné la défense de la cible, à reporter sur l'attaque (p. 226). */
+export type IssueDeLaDefense = 'aucune' | 'reussie' | 'critique' | 'echec-critique';
+
+export const EFFET_DE_LA_DEFENSE: Record<IssueDeLaDefense, number> = {
+    aucune: 0, reussie: -3, critique: -6, 'echec-critique': 3,
+};
+
+export const LIBELLES_DE_LA_DEFENSE: Record<IssueDeLaDefense, string> = {
+    aucune: 'Pas de défense', reussie: 'Défense réussie (−3)', critique: 'Défense critique (−6)', 'echec-critique': 'Échec critique de la défense (+3)',
+};
+
+export interface Affrontement {
+    mode: ModeDAffrontement;
+    /** Pour une défense : l'Habileté de l'attaquant. */
+    habileteAdverse: number;
+    /** Pour une attaque : ce qu'a donné la défense de la cible. */
+    defenseAdverse: IssueDeLaDefense;
+}
+
+export const SANS_AFFRONTEMENT: Affrontement = { mode: 'aucun', habileteAdverse: 10, defenseAdverse: 'aucune' };
+
+/** Le modificateur du jet de défense selon l'Habileté de l'attaquant (tableau p. 226). */
+export function modificateurDefensif(habileteDeLAttaquant: number): number {
+    const h = Math.trunc(habileteDeLAttaquant);
+    if (h <= 5) return 3;
+    if (h <= 7) return 2;
+    if (h <= 9) return 1;
+    if (h === 10) return 0;
+    if (h <= 12) return -1;
+    if (h <= 14) return -2;
+    return -3;
+}
+
+/** Ce qu'une défense fait à l'attaque adverse, d'après l'issue de son jet (p. 226). */
+export function issueDeLaDefense(issue: IssueDeMalefices): IssueDeLaDefense {
+    if (issue === 'critique') return 'critique';
+    if (issue === 'echec-critique') return 'echec-critique';
+    return issue === 'echec' ? 'aucune' : 'reussie';
+}
+
+/**
+ * La capacité d'une attaque au contact : la moyenne des Aptitudes physiques (baissées par
+ * la Constitution, p. 230) et de l'Habileté, arrondie à l'inférieur (p. 226). `undefined`
+ * si la règle ne nomme pas les deux champs.
+ */
+export function capaciteDeContact(regle: RegleDeMalefices | undefined, valeurs: Record<string, unknown>): number | undefined {
+    if (!regle?.aptitudesPhysiques || !regle.habilete) return undefined;
+    const ap = Number(valeurs[regle.aptitudesPhysiques]) || 0;
+    const effectives = regle.constitution ? aptitudesPhysiquesEffectives(ap, valeurs[regle.constitution]) : ap;
+    return Math.floor((effectives + (Number(valeurs[regle.habilete]) || 0)) / 2);
+}
+
+/**
+ * Le seuil ajusté du jet, affrontement compris.
+ * - `capacite` : la capacité composée, déjà baissée par la Constitution s'il le faut ;
+ * - `modificateurs` : ce que le panneau ajoute (circonstances, difficulté, portée) ;
+ * - au contact, la capacité devient la moyenne des Aptitudes physiques et de l'Habileté.
+ */
+export function seuilDeMalefices(p: {
+    capacite: number;
+    modificateurs: number;
+    biographie: number;
+    affrontement: Affrontement;
+    contact?: number;
+}): number {
+    const a = p.affrontement;
+    const base = a.mode === 'contact' && p.contact !== undefined ? p.contact : p.capacite;
+    const defense = a.mode === 'contact' || a.mode === 'distance' ? EFFET_DE_LA_DEFENSE[a.defenseAdverse] : 0;
+    const defensif = a.mode === 'defense' ? modificateurDefensif(a.habileteAdverse) : 0;
+    return base + p.modificateurs + p.biographie + defense + defensif;
 }
 
 export interface JetDeMalefices extends RollResult {
@@ -155,16 +256,20 @@ export function baisseDuSeuilParLaConstitution(
     return base - aptitudesPhysiquesEffectives(base, valeurs[regle.constitution]);
 }
 
-/** Juge un d20 contre le seuil ajusté, avec les lames du personnage. */
-export function jugerMalefices(de: number, seuil: number, lames: LamesDuJet): TestDeMalefices {
-    const seuilParticulier = seuilDeReussiteParticuliere(seuil);
+/**
+ * Juge un d20 contre le seuil ajusté, avec les lames du personnage. Une défense n'a pas
+ * de réussite particulière (p. 226) : elle s'arrête à la réussite, ou au critique.
+ */
+export function jugerMalefices(de: number, seuil: number, lames: LamesDuJet, affrontement?: ModeDAffrontement): TestDeMalefices {
+    const enDefense = affrontement === 'defense';
+    const seuilParticulier = enDefense ? null : seuilDeReussiteParticuliere(seuil);
     // Les deux lames ensemble annulent leurs effets (p. 224).
     const chance = lames.chance && !lames.mort;
     const mort = lames.mort && !lames.chance;
     let issue: IssueDeMalefices;
     let changePar: TestDeMalefices['changePar'];
     if (de === 1) {
-        issue = mort ? 'particuliere' : 'critique';
+        issue = mort ? (enDefense ? 'reussite' : 'particuliere') : 'critique';
         if (mort) changePar = 'mort';
     } else if (de === 20) {
         issue = chance ? 'echec' : 'echec-critique';
@@ -174,7 +279,10 @@ export function jugerMalefices(de: number, seuil: number, lames: LamesDuJet): Te
     } else {
         issue = 'echec';
     }
-    return { de, seuil, seuilParticulier, issue, lames, ...(changePar ? { changePar } : {}) };
+    return {
+        de, seuil, seuilParticulier, issue, lames, ...(changePar ? { changePar } : {}),
+        ...(affrontement && affrontement !== 'aucun' ? { affrontement } : {}),
+    };
 }
 
 /** Le jet, dit comme le moteur le dit — avec le degré commun et les mots du livre. */
@@ -196,8 +304,8 @@ export function resultatDeMalefices(test: TestDeMalefices): JetDeMalefices {
 }
 
 /** Lance le d20 et le juge. */
-export function lancerMalefices(seuil: number, de: () => number, lames: LamesDuJet): JetDeMalefices {
-    return resultatDeMalefices(jugerMalefices(de(), seuil, lames));
+export function lancerMalefices(seuil: number, de: () => number, lames: LamesDuJet, affrontement?: ModeDAffrontement): JetDeMalefices {
+    return resultatDeMalefices(jugerMalefices(de(), seuil, lames, affrontement));
 }
 
 /** Ce qu'il faut pour relancer : un jet pas encore relancé, et un point de Destin. */
@@ -207,5 +315,5 @@ export function relancePossible(test: TestDeMalefices | undefined, pointsDeDesti
 
 /** Relance le même jet, en dépensant un point de Destin (p. 224) ; il ne pourra plus l'être. */
 export function relancerMalefices(test: TestDeMalefices, de: () => number): JetDeMalefices {
-    return resultatDeMalefices({ ...jugerMalefices(de(), test.seuil, test.lames), relance: true });
+    return resultatDeMalefices({ ...jugerMalefices(de(), test.seuil, test.lames, test.affrontement), relance: true });
 }

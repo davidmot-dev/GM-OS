@@ -950,6 +950,23 @@ export function controlerLePilote(
         if (!!malefices.constitution !== !!malefices.aptitudesPhysiques) {
             avertir('jet.malefices', 'La baisse des Aptitudes physiques demande les deux champs, « constitution » et « aptitudesPhysiques » : un seul ne fait rien.');
         }
+        // Pilote 2.2.0 (M5 à M8, 09/12) : la confrontation, le Grand Art et l'attaque au contact lisent ces champs.
+        const usages = {
+            spiritualite: 'la confrontation sous la Spiritualité ne lira rien',
+            rationalite: 'la confrontation sous la Rationalité ne lira rien',
+            lameSecrete: 'la lame cachée ne comptera pas parmi les lames du Destin',
+            fluide: 'le Grand Art partira d’un Fluide nul',
+            mpmb: 'le Grand Art ignorera le modificateur de magie blanche',
+            mpmn: 'le Grand Art ignorera le modificateur de magie noire',
+            habilete: 'l’attaque au contact ne s’offrira pas',
+        } as const;
+        for (const cle of Object.keys(usages) as (keyof typeof usages)[]) {
+            const champ = malefices[cle];
+            if (champ && !tousLesChamps.has(champ)) avertir(`jet.malefices.${cle}`, `« ${champ} » n'est pas un champ de la fiche : ${usages[cle]}.`);
+        }
+        if (malefices.habilete && !malefices.aptitudesPhysiques) {
+            avertir('jet.malefices.habilete', 'L’attaque au contact fait la moyenne des Aptitudes physiques et de l’Habileté : « aptitudesPhysiques » manque.');
+        }
     }
     const specialisation = driver.jet?.specialisation;
     if (specialisation && !(driver.jet?.seuil ?? []).some(c => c.id === specialisation.composante)) {

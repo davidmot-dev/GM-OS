@@ -83,7 +83,11 @@ import {
 import { lireSymbaroum, sansCritiqueDeBase, type NatureDuTest } from '../../../dice/systemes/symbaroumRegles';
 import { PreparationBarbarians, SuitesBarbarians } from './BarbariansAuJet';
 import { PreparationMalefices, SuitesMalefices } from './MaleficesAuJet';
-import { baisseDuSeuilParLaConstitution, lamesDeLaFiche, lancerMalefices, relancePossible, relancerMalefices, type JetDeMalefices, type LamesDuJet } from '../../../dice/systemes/malefices';
+import { MaleficesDuMeneur } from './MaleficesDuMeneur';
+import {
+    baisseDuSeuilParLaConstitution, capaciteDeContact, lamesDeLaFiche, lancerMalefices, relancePossible, relancerMalefices, SANS_AFFRONTEMENT,
+    seuilDeMalefices, type Affrontement, type JetDeMalefices, type LamesDuJet,
+} from '../../../dice/systemes/malefices';
 import { PreparationPendragon } from './PendragonAuJet';
 import { ACTIONS_A_L_EQUITATION, ACTIONS_A_LA_LANCE, ACTIONS_A_LA_RIXE, ACTIONS_AU_MOUVEMENT, CHAMP_D_EQUITATION, CHAMP_DE_LANCE, CHAMP_DE_RIXE, actionsEffectives, CHOIX_DE_PENDRAGON, LIBELLES_DES_ACTIONS, caseDExperience, issueDuSecondTest, lancerPendragon, traitOpposeATester, valeurDuTestDeGloire, type CaseDExperience, type ChoixDePendragon, type JetDePendragon } from '../../../dice/systemes/pendragon';
 import { CroixDePendragon, IssueDObsession, SecondTestDePendragon, type ObsessionAffichee, type SecondTestAffiche } from './CroixDePendragon';
@@ -643,6 +647,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
      */
     const regleMalefices = descripteur.sens === 'sous-ou-egal' && !descripteur.cible ? descripteur.malefices : undefined;
     const [biographieMalefices, setBiographieMalefices] = useState(0);
+    // L'affrontement (M8, 09/12) : attaque au contact ou à distance, ou défense (p. 225-227).
+    const [affrontementMalefices, setAffrontementMalefices] = useState<Affrontement>(SANS_AFFRONTEMENT);
     const [lamesChoisiesMalefices, setLamesChoisiesMalefices] = useState<{ personnageId?: string; lames: LamesDuJet } | null>(null);
     const lamesMalefices = lamesChoisiesMalefices && lamesChoisiesMalefices.personnageId === personnageId
         ? lamesChoisiesMalefices.lames : lamesDeLaFiche(regleMalefices, valeurs);
@@ -1237,6 +1243,19 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const baisseMalefices = regleMalefices
         ? jet.composantes.reduce((n, c) => n + baisseDuSeuilParLaConstitution(regleMalefices, c.champ, valeurs), 0)
         : 0;
+    /*
+      Le seuil ajusté de Maléfices (M8, 09/12) : la capacité composée (baissée par la Constitution),
+      les modificateurs du panneau, la biographie et l'affrontement. Au contact, la capacité devient
+      la moyenne des Aptitudes physiques et de l'Habileté, quelle que soit la carte cochée (p. 226).
+    */
+    const capaciteMalefices = jet.composantes.reduce((n, c) => n + c.valeur, 0);
+    const seuilMalefices = regleMalefices ? seuilDeMalefices({
+        capacite: capaciteMalefices - baisseMalefices,
+        contact: capaciteDeContact(regleMalefices, valeurs),
+        modificateurs: jet.seuil - capaciteMalefices,
+        biographie: biographieMalefices,
+        affrontement: affrontementMalefices,
+    }) : jet.seuil;
     // Pendragon : un test de caractéristique n'a ni effet critique ni croix (p. 28).
     const caracteristiquePendragon =!!reglePendragon?.caracteristiques?.length
         && jet.composantes.some(c => reglePendragon.caracteristiques!.includes(c.champ));
@@ -1932,7 +1951,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             ? lancerBarbarians(soldeBarbarians, modificateursBarbarians, () => DiceEngine.roll(6), regleBarbarians.cible ?? 9)
             // Maléfices : un d20 sous le seuil ajusté (biographie comprise), jugé avec les lames (p. 222-224).
             : regleMalefices
-            ? lancerMalefices(jet.seuil + biographieMalefices - baisseMalefices, () => DiceEngine.roll(20), lamesMalefices)
+            ? lancerMalefices(seuilMalefices, () => DiceEngine.roll(20), lamesMalefices, affrontementMalefices.mode)
             // Pendragon : un d20 contre la valeur modifiée, critique s'il l'égale (p. 28-31).
             : reglePendragon
             ? lancerPendragon(gloirePendragon ? valeurDeGloire! : auMouvementPendragon ? mouvementPendragon!
@@ -2046,7 +2065,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         setResultat(res);
         if (regleMalefices) {
             const biographie = biographieMalefices ? ` · biographie ${biographieMalefices > 0 ? '+' : '−'}${Math.abs(biographieMalefices)}` : '';
-            setMaleficesDuLancer(d => ({ titre: `${jet.composantes.map(c => c.label).join(' + ')}${biographie}`, compte: (d?.compte ?? 0) + 1 }));
+            const mode = affrontementMalefices.mode;
+            const affrontement = mode === 'contact' ? ' · attaque au contact' : mode === 'distance' ? ' · attaque à distance' : mode === 'defense' ? ' · défense' : '';
+            setMaleficesDuLancer(d => ({ titre: `${jet.composantes.map(c => c.label).join(' + ')}${affrontement}${biographie}`, compte: (d?.compte ?? 0) + 1 }));
         }
         if (reglePendragon) {
             setComptePendragon(n => n + 1);
@@ -3871,8 +3892,15 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     )}
                     {regleMalefices && (
                         <PreparationMalefices biographie={biographieMalefices} setBiographie={setBiographieMalefices}
-                            bornes={regleMalefices.biographie ?? { min: -3, max: 3 }} seuil={jet.seuil} baisse={baisseMalefices}
-                            lames={lamesMalefices} setLames={lames => setLamesChoisiesMalefices({ personnageId, lames })} />
+                            bornes={regleMalefices.biographie ?? { min: -3, max: 3 }} seuil={seuilMalefices} baisse={baisseMalefices}
+                            lames={lamesMalefices} setLames={lames => setLamesChoisiesMalefices({ personnageId, lames })}
+                            affrontement={affrontementMalefices} setAffrontement={setAffrontementMalefices}
+                            contact={capaciteDeContact(regleMalefices, valeurs)} />
+                    )}
+                    {/* La confrontation et le Grand Art (M5, M6, 09/12) : chez le meneur seul, le Fluide est secret (p. 239, 245). */}
+                    {regleMalefices && !pourLesJoueurs && (
+                        <MaleficesDuMeneur regle={regleMalefices} valeurs={valeursMalefices}
+                            {...(ecrireSurLaFiche ? { ecrire: ecrireMalefices } : {})} consigner={redire} />
                     )}
                     {reglePendragon && reglePendragon.passions?.includes(champPendragon ?? '') && choixPendragon.opposition === 'aucune' && lireSuiviPassions(valeurs) && (
                         <label className="flex items-center gap-2 min-h-11 text-sm text-app-text"><input type="checkbox" checked={decisionPassionPendragon} onChange={e => setDecisionPassionPendragon(e.target.checked)} />Test de décision (sans invocation)</label>
