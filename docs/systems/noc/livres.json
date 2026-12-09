@@ -5,5 +5,12 @@
     "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\02. Contemporain\\3. Steampunk\\NOC\\3938_noc01_ldb_light-ylomzz.pdf",
     "decalage": 2,
     "notes": "Décalage mesuré le 06/11/2026 sur les numéros imprimés en pied de page. Le corpus cite « NOC Livre de Base.pdf », introuvable sous ce nom : ce fichier (ldb = livre de base) est le livre de base, confirmé par David le 06/11/2026."
+  },
+  {
+    "cle": "jeu",
+    "titre": "NOC — Diffractions obsidionales (recueil, dont Gangs du Karst)",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\02. Contemporain\\3. Steampunk\\NOC\\00__noc__diffractions__innerpageweb.pdf",
+    "decalage": 0,
+    "notes": "Ajouté le 09/12/2026 à la demande de David (« ajoute le gang du karst »). Pages imprimées = pages du PDF, mesuré à la relecture de la-cabale.md : le scénario Gangs du Karst y porte une version condensée des règles de Cabale (p. 128-135) ; la règle complète est dans Lueurs obsidionales, tome 1, que David n'a pas. Même clé que le livre de base, comme Rêve de Dragon : la Forge choisit ce volume pour une fiche dont les sources: citent son nom de fichier. Le PDF porte un filigrane personnel en pied de page : ne jamais le recopier. Dans le même dossier, non mesurés : NOC_Gangs_du_Karst_v2_0.pdf (le scénario seul), Diffr_obs_comp_13092024, NOC - Livre du Joueur.pdf, NOC - Le Guide de Prague.pdf."
   }
 ]

@@ -7,14 +7,14 @@ sources: "NOC Livre de Base.pdf"
 sections: "« Le soupçon » ; « Effet du soupçon » ; « Lever le soupçon » ; « La Cabale Dykovienne »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 3fdc95f5
 ---
 
 # La jauge de Soupçon
 
 ## Règle
-La jauge de Soupçon est propre à la Configuration de la Cabale Dykovienne (section « La Cabale Dykovienne »). Elle évalue la suspicion des proches du Héros à mesure qu'il s'engage en dissidence.
+La jauge de Soupçon est propre à la Configuration de la Cabale Dykovienne (section « La Cabale Dykovienne », p. 220), et facultative : la Loi l'utilise si elle veut mettre l'accent sur les conséquences intimes du chemin des Héros. Elle évalue la suspicion des proches du Héros à mesure qu'il s'engage en dissidence.
 
 Cette jauge subie débute à zéro, de bornes de zéro à dix points, et s’accumule (section « Le soupçon »). Elle fonctionne comme les jauges de Blessures, de Trauma, de Traque ou de Noirceur, traitées dans « États et conditions ».
 
@@ -49,3 +49,5 @@ Si l'entourage choisit l'éloignement, la rupture engendre une diminution défin
 
 ## Non couvert
 Les sources ne précisent pas si un Héros peut réduire sa jauge de Soupçon par d'autres moyens qu'une confession totale, comme des attentions ou des excuses (section « Lever le soupçon »). Rien n'indique non plus si chaque proche possède sa propre sensibilité ou si la suspicion est gérée comme un bloc familial monolithique. Enfin, les règles ne disent pas si le malus de récupération s'applique lorsque le Héros est en mission à l'Extérieur, éloigné de ses proches (section « Effet du soupçon »).
+
+*Relu le 2026-12-09 contre le livre (PDF = imprimée + 2) ; conforme ; précisé : règle facultative de la Configuration (p. 220).*

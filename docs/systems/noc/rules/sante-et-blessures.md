@@ -7,7 +7,7 @@ sources: "NOC Livre de Base.pdf"
 sections: "« Blessures » ; « Chutes, brûlures, noyades, poisons » ; « Effets des blessures » ; « Guérison et soins » ; « PERDRE ESPOIR »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 49559f25
 ---
 
@@ -34,7 +34,8 @@ Des effets critiques se produisent par seuils (section « Effets des blessures �
 - Asphyxie: une minute d'air plus une par niveau Action, puis un à trois points par round (section « Chutes, brûlures, noyades, poisons »).
 - Poisons: un point par round, minute ou heure selon la toxine (section « Chutes, brûlures, noyades, poisons »).
 - Récupération: moins un point par moment de calme (section « Guérison et soins »).
-- Soins: moins un point par niveau de Soins du soignant (section « Guérison et soins »).
+- Soins: le soignant confronte son Talent Soins, moins un point par niveau obtenu. Un personnage soigné ne peut l'être à nouveau qu'après de nouveaux dégâts, sauf par un soignant qui obtient un meilleur niveau : il récupère la différence (p. 252).
+- Perdre Espoir: impossible si la Ferveur est déjà à moins un (p. 252).
 
 ## À la table
 Lorsqu'un combat s'engage, chaque coup affecte la jauge Blessures (section « Blessures »). Au moment de subir des dégâts, le joueur calcule la perte finale en soustrayant son score de Constitution et son armure aux dégâts de l'attaque (section « Combat »). S'il y a des Blessures, le joueur coche les cases de sa jauge de gauche à droite.
@@ -44,9 +45,11 @@ Dès que la jauge atteint le seuil de cinq points, le joueur applique l'état Ch
 Au dixième point, le Héros s'effondre. Le joueur peut sacrifier un niveau de son Talent Ferveur (section « PERDRE ESPOIR »). Ce sacrifice miraculeux efface la mort: la jauge est ramenée à neuf points et le Héros sombre dans l'inconscience jusqu'à la fin de la scène. Sans ce sacrifice, le personnage meurt définitivement après dix minutes d'agonie.
 
 ## Cas limites
-Le malus de moins un lié au seuil Choqué de la jauge Blessures (section « Effets des blessures ») se cumule avec l'état Choqué de la jauge de Trauma (sujet traité dans « Les Jauges de Péril »), infligeant un malus total de moins deux aux Domaines.
+Le livre ne dit pas si le malus de moins un du seuil de cinq Blessures se cumule avec l'état Choqué du Trauma ; les deux s'appliquent aux Domaines (p. 252-253).
 
-La blessure lourde au seuil de huit points bloque définitivement le huitième point de la jauge: ce point devient une séquelle physique qui ne peut être effacée par les soins ou le repos (section « Effets des blessures »). Concernant la récupération automatique lors d'un moment de calme (section « Guérison et soins »), elle est annulée si le groupe subit un climat d'oppression extrême empêchant tout repos psychologique.
+La blessure lourde au seuil de huit points bloque définitivement le huitième point de la jauge: ce point devient une séquelle physique qui ne peut être effacée par les soins ou le repos (section « Effets des blessures »). Un moment de calme dure un quart (sept heures) dans un cadre familier ; dans un environnement hostile, il exige plusieurs quarts (p. 234).
 
 ## Non couvert
-Les sources n'indiquent pas si un allié peut stabiliser un mourant à dix points en utilisant le Talent Soins pour stopper l'agonie sans lui rendre de points. Rien n'précise non plus si plusieurs sources de dommages simultanées accélèrent le décès des dix minutes. Enfin, les règles restent silencieuses sur les effets physiques précis d'une séquelle permanente au-delà du malus de moins un aux Talents.
+Un agonisant meurt au bout de dix minutes s'il n'est pas soigné : des soins dans ce délai le sauvent (p. 252). Rien ne précise si plusieurs sources de dommages simultanées accélèrent le décès des dix minutes. Enfin, les règles restent silencieuses sur les effets physiques précis d'une séquelle permanente au-delà du malus de moins un aux Talents.
+
+*Relu le 2026-12-09 contre le livre (PDF = imprimée + 2) ; corrigé : les soins sauvent l'agonisant, le moment de calme en milieu hostile ; retiré : la récupération « annulée par l'oppression », absente du livre ; ajouté : soins une seule fois, Perdre Espoir interdit à Ferveur -1 (p. 234, 252-253).*

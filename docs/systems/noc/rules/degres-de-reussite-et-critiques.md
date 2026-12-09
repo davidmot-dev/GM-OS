@@ -7,7 +7,7 @@ sources: "NOC Livre de Base.pdf"
 sections: "« Marge de réussite  et degré d’échec » ; « Réussite » ; « Échec »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 35a01c7b
 ---
 
@@ -30,7 +30,7 @@ Le jeu n'intègre pas de concept automatique de réussite ou d'échec critique t
   - Durabilité: durée doublée.
   - Étendue: cibles ou surface doublées, ou trait Multiple augmenté de plus un.
   - Finition: résultat mieux réussi ou information plus complète.
-  - Grâce: rendu esthétique donnant plus un point d'Espoir à un allié.
+  - Grâce: résultat plus beau ; pour une œuvre, un autre personnage reçoit un point d'Espoir la première fois qu'il la découvre.
   - Précision: dommages augmentés de plus un point de Blessures.
   - Rapidité: temps divisé par deux.
 - Échec partiel (section « Échec »): degré d'échec de un.
@@ -41,15 +41,18 @@ Le jeu n'intègre pas de concept automatique de réussite ou d'échec critique t
   - Grossièreté: résultat superficiel ou laid.
   - Lenteur: temps multiplié par cinq.
   - Imperfection: résultat médiocre ou information très partielle.
-  - Imprécision ou Réduit: coup raté, ou cibles ou surface divisées par deux.
+  - Imprécision: coup loin du but ; en Action, coup raté.
+  - Réduit: hors combat, cibles ou surface divisées par deux ; en Action, coup raté.
 
 ## À la table
-La comparaison entre le niveau final obtenu et la difficulté de la Loi enclenche le calcul des écarts. Si le niveau du Héros est supérieur, le joueur calcule sa marge de réussite (section « Marge de réussite et degré d’échec »). Il annonce son intention narrative et la Loi valide la dépense des points de marge. Chaque niveau de marge permet de choisir un avantage concret (section « Réussite »). Par exemple, l'avantage Rapidité divise le temps par deux, tandis que la Discrétion augmente la difficulté de détection de plus un.
+Si le niveau final dépasse la difficulté, la Loi traduit chaque niveau de marge en un avantage, selon l'intention du joueur (gagner du temps, en savoir plus, rester discret) (p. 232).
 
-Si le niveau final est inférieur, le joueur calcule son degré d'échec. En cas d'écart de un point, la Loi peut proposer un échec partiel (section « Échec »). Elle choisit une contrepartie négative (Lenteur multipliant le temps par cinq, ou un Effort coûteux infligeant un point de dommage) et décrit la réussite laborieuse. Par ailleurs, si le Fiel accumulé déclenche un effet « Coup du sort » (section « Les effets du Fiel »), l'action échoue totalement et de façon critique, quel que soit le niveau de base.
+S'il manque un seul niveau, la Loi peut accorder un résultat partiel avec l'une des contreparties ci-dessus. Un effet de Fiel « Coup du sort » fait échouer l'action totalement, quel que soit le niveau.
 
 ## Cas limites
-Si la Loi garde la difficulté secrète (section « LA RÈGLE DE BASE »), le joueur ignore s'il a réussi ou s'il doit provoquer le destin. Le calcul se fait en coulisses et la Loi applique directement l'avantage ou la contrepartie de l'échec partiel sans révéler les chiffres. En combat, l'avantage Précision ajoute plus un point de Blessures (section « Réussite »). Mais avec une arme à trait Multiple, ce bonus ne majore que la première touche et pas les suivantes (section « Traits des armes et des armures »). De plus, pour l'échec partiel, la contrepartie Effort coûteux peut viser une réserve; si toutes les réserves du Héros sont à zéro, le personnage doit subir un point de dommage direct (section « Échec »).
+Si la Loi garde la difficulté secrète (section « LA RÈGLE DE BASE »), le joueur ignore s'il a réussi ou s'il doit provoquer le destin. Le calcul se fait en coulisses et la Loi applique directement l'avantage ou la contrepartie de l'échec partiel sans révéler les chiffres. En combat, l'avantage Précision ajoute plus un point de Blessures (section « Réussite »). Mais avec une arme à trait Multiple, ce bonus ne majore que la première touche et pas les suivantes (section « Traits des armes et des armures »). De plus, pour l'échec partiel, la contrepartie Effort coûteux coûte un point de dommages ou un point d'une réserve, au choix de la Loi (p. 232).
 
 ## Non couvert
 Les sources ne précisent pas s'il est possible de cumuler le même avantage de marge sur un seul test, par exemple appliquer deux fois l'avantage Rapidité pour diviser le temps par quatre. Rien n'indique si un usage passif (section « Usage passif »), résolu sans dé, peut dégager une marge de réussite et offrir des avantages. De même, les règles ne définissent pas le calcul de la marge lors d'une action en collaboration (section « Actions en collaboration »): on ignore si les succès des assistants s'ajoutent à la marge du meneur ou s'ils valident uniquement la réussite.
+
+*Relu le 2026-12-09 contre le livre (PDF = imprimée + 2) ; corrigé : Grâce, Imprécision et Réduit, Effort coûteux au choix de la Loi ; conforme pour la marge et le trait Multiple (p. 232, 251).*
