@@ -120,7 +120,9 @@ describe('les thèmes de jeu du dépôt', () => {
   Argyropée (2026-11-09) ne demande que Georgia et Courier New. Décision de David :
   l'essai l'accepte, le thème reste tel que RPG Theme Builder l'a livré.
 */
-const POLICES_SYSTEME = ['Arial', 'Helvetica', 'Georgia', 'Times', 'Courier', 'Verdana'];
+// Maléfices (2026-12-09) : « Palatino Linotype », puis « Book Antiqua », livrées avec Windows comme
+// Georgia. Même décision de David, le 09/12 : la garde s'élargit, le thème reste tel que livré.
+const POLICES_SYSTEME = ['Arial', 'Helvetica', 'Georgia', 'Times', 'Courier', 'Verdana', 'Palatino', 'Book Antiqua'];
 
 /** Les familles nommées en tête des jetons de police, hors piles génériques et polices système. */
 function famillesATelecharger(css: string): string[] {
@@ -154,8 +156,8 @@ describe('les polices des thèmes', () => {
               c'est précisément ce lien qui manquait.
             */
             const dansLUrl = famille.replace(/\s+/g, '+');
-            const generique = ['Arial', 'Helvetica', 'Georgia', 'Times', 'Courier', 'Verdana']
-                .some(g => famille.startsWith(g));
+            // La même liste que l'essai précédent, pour que les deux ne divergent pas.
+            const generique = POLICES_SYSTEME.some(g => famille.startsWith(g));
             if (generique) continue;
 
             expect(imports, `${jeu} : ${jeton} = « ${famille} » n’est importée nulle part`)
