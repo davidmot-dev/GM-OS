@@ -8,7 +8,7 @@ sources: "02_garde_haute_hd.pdf"
 sections: "« ÉTAPE 10: DÉTERMINER L'ÉQUIPAGE » ; « PETITS VAISSEAUX STELLAIRES » ; « GRANDS VAISSEAUX » ; « Administrateur » ; « Astrogateur » ; « Capitaine » ; « Le Commissaire de bord » ; « Ingénieur » ; « Artilleur » ; « Maintenance » ; « MARINES ET TROUPES DU VAISSEAU » ; « Médecin » ; « Officier » ; « Pilote » ; « Opérateur des capteurs (OpCap) » ; « Intendant »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: fc9e7076
 ---
 
@@ -52,3 +52,5 @@ Sur petit vaisseau stellaire, le cumul de postes pénalise le combat; sur chasse
 
 ## Non couvert
 Le supplément renvoie au Livre de règles de Traveller pour le cumul de postes en combat, et au Manuel des campagnes navales pour l'effet d'une pénurie d'approvisionnement sur le moral (sections « PETITS VAISSEAUX STELLAIRES » et « Le Commissaire de bord »). Il tait l'impact de quarts incomplets et le recrutement en escale (sections « ÉTAPE 10: DÉTERMINER L'ÉQUIPAGE » et « Officier »).
+
+*Relu le 2026-12-09 contre le livre (02_garde_haute_hd, PDF = imprimée + 1) ; conforme pour les tables, les tâches de l'Administrateur, le médecin, les officiers et le pilote-artilleur (p. 22-23, 85-97).*

@@ -8,7 +8,7 @@ sources: "02_garde_haute_hd.pdf"
 sections: "« STATIONS SPATIALES » ; « Construction » ; « ÉTAPE 1: CRÉER UNE COQUE » ; « ÉTAPE 2: INSTALLER DES PROPULSEURS » ; « ÉTAPE 3: INSTALLER UN GÉNÉRATEUR » ; « ÉTAPE 5: INSTALLER UN CENTRE DE CONTRÔLE » ; « ÉTAPE 10: DÉTERMINER L’ÉQUIPAGE » ; « ÉTAPE 11: INSTALLER DES AMÉNAGEMENTS » ; « ÉTAPE 12: ALLOUER DES ESPACES DE CARGAISON » ; « ÉTAPE 13: FINALISER LA CONCEPTION » ; « Stations spatiales en combat » ; « Options des stations spatiales »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 804a68ca
 ---
 
@@ -19,9 +19,9 @@ Une station spatiale est conçue comme un grand vaisseau immobile, hors coque a�
 
 ## Valeurs
 - Propulsion, énergie et contrôle: Propulseur-M zéro virgule vingt-cinq pour cent du tonnage à un Mégacrédit par tonne; systèmes de base vingt pour cent du tonnage; centre de contrôle zéro virgule un Mégacrédit par tranche de cent tonnes (centre de commandement coût doublé, Modificateur de Dés plus un en Tactique navale) (sections « ÉTAPE 2: INSTALLER DES PROPULSEURS », « ÉTAPE 3: INSTALLER UN GÉNÉRATEUR » et « ÉTAPE 5: INSTALLER UN CENTRE DE CONTRÔLE »).
-- Équipage et maintenance: salaires plus cinquante pour cent par niveau au-delà d'un; zones communes moitié du tonnage des logements à zéro virgule un Mégacrédit par tonne; un sas par cinq cents tonnes; maintenance mensuelle égale au coût total divisé par douze mille (sections « ÉTAPE 10: DÉTERMINER L’ÉQUIPAGE », « ÉTAPE 11: INSTALLER DES AMÉNAGEMENTS » et « ÉTAPE 13: FINALISER LA CONCEPTION »).
+- Équipage et maintenance: salaires plus cinquante pour cent par niveau au-delà d'un; zones communes moitié du tonnage des logements à zéro virgule un Mégacrédit par tonne; un sas par cinq cents tonnes; maintenance mensuelle égale au coût total divisé par douze mille ; le tonnage de logement réservé se réduit de 25 à 50 % pour l'occupation courante. La table d'équipage des stations ajoute le Généraliste (Profession, 1 000 Cr, selon les options), garde un officier par 20 équipiers même en militaire, et compte trois opérateurs de capteurs par 7 500 tonnes en militaire (p. 65-66).
 - Combat: Modificateur de Dés plus quatre aux attaques contre la station; Modificateur de Dés plus deux en défense à bout portant contre un missile ou une torpille sans carburant (section « Stations spatiales en combat »).
-- Options: Zone commerciale zéro virgule deux Mégacrédit par tonne, une Énergie par deux cents tonnes; Relais espace profond Niveau Technologique dix (cinq cents tonnes, cinquante Mégacrédits), douze (deux cent cinquante tonnes, cent Mégacrédits), treize (cent cinquante tonnes, cent cinquante Mégacrédits); Amarrage trois tonnes par tonne accueillie, zéro virgule vingt-cinq Mégacrédit par dix tonnes, un équipier par cent tonnes; Chantier spatial deux tonnes par tonne construite, zéro virgule cinq Mégacrédit (zéro virgule soixante-quinze avec Saut), une Énergie et un équipier par dix tonnes; Fonderie zéro virgule cinq Mégacrédit et une Énergie par tonne (zéro virgule deux tonne par jour) (section « Options des stations spatiales »).
+- Options: Zone commerciale zéro virgule deux Mégacrédit par tonne, une Énergie par deux cents tonnes; Relais espace profond Niveau Technologique dix (cinq cents tonnes, cinquante Mégacrédits), douze (deux cent cinquante tonnes, cent Mégacrédits), treize (cent cinquante tonnes, cent cinquante Mégacrédits); Amarrage trois tonnes par tonne accueillie, zéro virgule vingt-cinq Mégacrédit par dix tonnes, un équipier par cent tonnes; Chantier spatial deux tonnes par tonne construite, zéro virgule cinq Mégacrédit (zéro virgule soixante-quinze avec Saut), une Énergie et un équipier par dix tonnes; Fonderie zéro virgule cinq Mégacrédit et une Énergie par tonne (chaque tonne traite 0,2 tonne de minerai en 0,1 tonne de matériaux bruts rares par jour) ; réservoirs de carburant raffiné 50 000 Cr par tonne ; une raffinerie minérale produit 50 % de minerais communs, 30 % de rares, 15 % de cristaux et gemmes, 5 % de métaux précieux ; une usine produit 25 % de plus si le système a le Code Commercial requis (p. 67-69).
 
 | Taille de la station | Centre de contrôle |
 | --- | --- |
@@ -75,3 +75,5 @@ Une station exclut toute coque aérodynamique et toute manœuvre de combat, mais
 
 ## Non couvert
 Le supplément tait les effets d'une orbite non corrigée, l'impact ciblé des dégâts sur les modules industriels ou vaisseaux amarrés, et les critères pour juger la station localisée à très grande portée (sections « ÉTAPE 2: INSTALLER DES PROPULSEURS », « Stations spatiales en combat » et « Options des stations spatiales »).
+
+*Relu le 2026-12-09 contre le livre (02_garde_haute_hd, PDF = imprimée + 1) ; ajouté : la table d'équipage des stations, la réserve de logement, les réservoirs de carburant raffiné, la production minérale et des usines ; tables conformes (p. 64-69).*

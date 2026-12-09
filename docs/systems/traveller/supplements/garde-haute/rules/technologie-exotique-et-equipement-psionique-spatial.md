@@ -8,7 +8,7 @@ sources: "02_garde_haute_hd.pdf"
 sections: "« TECHNOLOGIE EXOTIQUE » ; « Nouveaux propulseurs » ; « Nouvelles armes » ; « Nouveaux écrans » ; « Nouvelles options » ; « Technologie psionique »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 72ef246f
 ---
 
@@ -115,6 +115,25 @@ Ces équipements optionnels dépassent généralement le Niveau Technologique qu
 | Arme | NT | Portée | Énergie | Dégâts | Coût | Traits |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Canon à tachyons** | 14 | Longue | 6 | 2D | 5 MCr | PA 10 |
+### Tableau des autres armes nouvelles (p. 82)
+| Arme | NT | Portée | Énergie | Dégâts | Coût | Traits |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Barbette : canon à plasma pulsé** | 13 | Moyenne | 20 | 3D | 6 MCr | Auto 4 |
+| **Baie moyenne : laser à neutrons** | 16 | Longue | 60 | 9D | 18 MCr | – |
+| **Baie moyenne : canons à plasma pulsé** | 13 | Moyenne | 90 | 8D | 30 MCr | Auto 8 |
+| **Baie moyenne : canons à tachyons** | 14 | Longue | 15 | 6D | 30 MCr | PA 15 |
+| **Grande baie : laser à neutrons** | 16 | Longue | 180 | 12D | 100 MCr | – |
+| **Grande baie : canons à plasma pulsé** | 13 | Moyenne | 400 | 10D | 80 MCr | Auto 8 |
+| **Grande baie : canons à tachyons** | 14 | Très longue | 25 | 7D | 50 MCr | PA 15 |
+
+### Tableau des nouvelles armes spinales (p. 82)
+| Arme | NT | Portée | Taille de base | Énergie | Dégâts | Coût | Taille max. | Traits |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Antimatière** | 21 | Longue | 12 000 t | +2 500 | +12D | +5 000 MCr | 200 000 t | Radiation |
+| **Laser à neutrons** | 16 | Très longue | 20 000 t | +6 000 | +8D | +25 000 MCr | aucune | – |
+| **Super laser** | 16 | Très longue | 20 000 t | +6 000 | +14D | +25 000 MCr | aucune | – |
+| **Canon à tachyons** | 14 | Longue | 3 500 t | +500 | +7D | +750 MCr | 28 000 t | PA 15 |
+
 
 ### Tableau des Armes de petites baies
 | Arme | NT | Portée | Énergie | Dégâts | Coût | Traits |
@@ -126,7 +145,7 @@ Ces équipements optionnels dépassent généralement le Niveau Technologique qu
 ### Tableau des Armes spéciales
 | Arme | NT | Portée | Énergie | Dégâts | Coût | Traits |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Générateur d'impulsion solaire** | 18 | Courte | 2 000 | 5D×100 | 25 000 MCr | IonT |
+| **Générateur d'impulsion solaire** | 18 | Courte | 2 000 | 5D×100 | 25 000 MCr | Ion |
 
 ### Tableau des ÉCRAN
 | Protection | NT | Énergie | Poids | Coût |
@@ -140,7 +159,9 @@ Ces équipements optionnels dépassent généralement le Niveau Technologique qu
 Ces équipements optionnels dépassent généralement le Niveau Technologique quinze de l'Espace Reconnu et demandent l'accord de l'Arbitre; s'ils remplacent des propulseurs standards, ce dernier peut abaisser leur Niveau Technologique requis (sections « TECHNOLOGIE EXOTIQUE » et « Nouveaux propulseurs »). En voyage, le propulseur de bond fonctionne comme un propulseur de saut sur de plus grandes distances, l'hyperpropulseur fait transiter le vaisseau par un portail dans l'hyperespace grâce à son propulseur de manœuvre, le propulseur de distorsion étire l'espace-temps dans l'espace réel, le propulseur de repli spatial saute instantanément, le propulseur de franchissement s'appuie sur le logiciel Contrôle de Franchissement pour l'Astrogation et le propulseur temporel déplace dans le temps (section « Nouveaux propulseurs »). En combat, les tourelles quadruples renforcent la Défense Bout portant, les canons à plasma pulsé tirent en rafale, les canons à tachyons percent le blindage et le générateur d'impulsion solaire charge ses condensateurs avant de frapper tous les vaisseaux à portée hors sa zone de tir (section « Nouvelles armes »). Côté défense, les écrans déflecteurs utilisent la réaction des écrans d'angle d'un Artilleur, les boucliers énergétiques forment une réserve gérée par les ingénieurs et le générateur à sphère blanche absorbe les tirs sans brider capteurs, manœuvres ni attaques (section « Nouveaux écrans »). Enfin, les collecteurs captent des particules exotiques pour sauter sans réservoir, le générateur de puits gravitique bloque les fuyards et les filtres de saut pistent un saut sur un test d'Électronique (capteurs) (section « Nouvelles options »). Un psion puise dans un condensateur psionique par une action libre de PSI, récupère plus vite en cabine psionique et subit la gêne d'un blindage psionique (section « Technologie psionique »). Armes et sauts standards relèvent de leurs fiches dédiées.
 
 ## Cas limites
-L'hyperpropulseur et le propulseur de distorsion plafonnent leur vitesse en parsecs par heure à leur propre niveau, même avec une Poussée supérieure, et le coût du logiciel Contrôle de Franchissement s'annule avec un ordinateur Cœur (section « Nouveaux propulseurs »). Un blindage lié moléculairement annule la Pénétration d'Armure des canons à tachyons (section « Nouvelles armes »). Une fois chargé, le générateur d'impulsion solaire doit tirer ou être déchargé dans les temps, sinon il surchauffe et endommage son propre vaisseau (section « Nouvelles armes »). Si un générateur à sphère blanche absorbe plus de dégâts que ses condensateurs n'en supportent, le vaisseau explose instantanément; il faut le désactiver pour décharger les condensateurs chaque round (section « Nouveaux écrans »). Les collecteurs ne fonctionnent ni en saut, ni en atmosphère, ni sous poussée, et les filtres de saut exigent une détection préalable du vaisseau et l'observation de son saut (section « Nouvelles options »). Le psion peut dépenser tous les points d'un condensateur psionique dès le round d'accès (section « Technologie psionique »).
+L'hyperpropulseur et le propulseur de distorsion plafonnent leur vitesse en parsecs par heure à leur propre niveau, même avec une Poussée supérieure, et le coût du logiciel Contrôle de Franchissement s'annule avec un ordinateur Cœur (section « Nouveaux propulseurs »). Un blindage lié moléculairement annule la Pénétration d'Armure des canons à tachyons (section « Nouvelles armes »). Une fois la charge commencée, le générateur d'impulsion solaire doit tirer dans les 10 rounds ou être déchargé (1D rounds), sinon il surchauffe et endommage son propre vaisseau (p. 81). Si un générateur à sphère blanche absorbe plus de dégâts que ses condensateurs n'en supportent, le vaisseau explose instantanément; il faut le désactiver pour décharger les condensateurs chaque round (section « Nouveaux écrans »). Les collecteurs ne fonctionnent ni en saut, ni en atmosphère, ni sous poussée, et les filtres de saut exigent une détection préalable du vaisseau et l'observation de son saut (section « Nouvelles options »). Le psion peut dépenser tous les points d'un condensateur psionique dès le round d'accès (section « Technologie psionique »).
 
 ## Non couvert
-Les passages disponibles ne précisent ni la gestion des paradoxes du propulseur temporel, ni le rechargement de la réserve des boucliers énergétiques après absorption de dégâts, ni les modificateurs chiffrés exacts qu'impose le blindage psionique aux tests de clairvoyance et de télépathie (sections « Nouveaux propulseurs », « Nouveaux écrans » et « Technologie psionique »).
+Le supplément ne règle pas les paradoxes du propulseur temporel (p. 80-81). Il chiffre en revanche la réserve des boucliers énergétiques (10, 20 ou 50 points par bouclier, régénérés de 1, 2 ou 5 par round, doublés sur un test d'Ingénieur (énergie) Difficile (10+)) et le blindage psionique (MD-4 à la Clairvoyance et à la Télépathie jusqu'à 300 tonnes, MD-2 jusqu'à 500, aucun au-delà, impénétrable sous 100 tonnes) (p. 83-84).
+
+*Relu le 2026-12-09 contre le livre (02_garde_haute_hd, PDF = imprimée + 1) ; corrigé : les boucliers énergétiques et le blindage psionique sont chiffrés, le trait Ion ; ajouté : barbette, baies moyennes et grandes, armes spinales nouvelles, délai du générateur d'impulsion ; tables conformes (p. 79-84).*
