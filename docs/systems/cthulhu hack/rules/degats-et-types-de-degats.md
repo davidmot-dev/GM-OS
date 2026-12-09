@@ -7,7 +7,7 @@ sources: "dmkl01bpdf_cthulhuhackreedition_v1v2.pdf [1]"
 sections: "« Dégâts » ; « Dégâts naturels » ; « Feu » ; « Chute » ; « Asphyxie » ; « Températures extrêmes » ; « Armure et couvert » ; « Poisons »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Dégâts et types de dégâts
@@ -27,37 +27,39 @@ Les dégâts naturels représentent les périls de l'environnement [3, 4]. Ils r
   * Torche : deux points de dégâts physiques [7].
   * Feu de camp : quatre points de dégâts physiques [7].
   * Brasier : huit points de dégâts physiques [7].
-- Atténuation du feu : une Sauvegarde de Constitution réussie réduit les dégâts de feu de moitié, arrondie au supérieur [7].
+- Atténuation du feu : une Sauvegarde de Constitution réussie, chaque Moment, réduit les dégâts de feu de moitié (p. 48).
 - Dégâts de chute : perte de un Point de Vie par mètre de hauteur [9].
 - Modificateurs de chute [9] :
   * Sur sol rigide comme le béton ou le marbre : dégâts doublés [9].
   * Dans une étendue d'eau : dégâts réduits de six points [9].
 - Atténuation de chute : une Sauvegarde de Constitution réussie permet de diviser par deux les dégâts de la chute [9].
 - Résistance à l'asphyxie : apnée possible durant un nombre de secondes égal à cinq fois la valeur de Constitution du personnage [4].
-- Seuil d'asphyxie : au-delà de la durée d'apnée, nécessité de réussir une Sauvegarde de Constitution chaque Moment sous peine de perdre un Point de Vie par test raté [10].
+- Seuil d'asphyxie : au-delà de la durée d'apnée, une Sauvegarde de Constitution chaque Moment, un Point de Vie perdu par échec ; à zéro, inconscient, et un nouvel échec tue (p. 50).
 - Compteur de températures extrêmes : jauge individuelle mesurant l'exposition au chaud ou au froid excessif, s'accumulant passivement lors des échecs [10] :
   * Valeur de départ : zéro point [10].
   * Bornes : minimale égale à zéro, maximale indéterminée [10].
   * Évolution : augmente de un point à chaque test de Constitution raté toutes les demi-journées, et est doublée en cas d'échec critique [10, 11].
   * Effet aux seuils : chaque échec fait perdre autant de Points de Vie que la valeur actuelle du compteur, et applique un malus identique à toutes les Sauvegardes du personnage [10, 11].
-  * Mode d'utilisation : s'accumule sous forme de jetons et ne se dépense pas volontairement [10].
+  * Mode d'utilisation : s'accumule et ne se dépense pas volontairement (p. 50).
 - Résistance aux poisons : Sauvegarde de Constitution modifiée par le malus spécifique du poison [8].
 - Atténuation des poisons : en cas de succès à la Sauvegarde, le délai avant le premier effet est doublé, et tous les dégâts ou pertes de caractéristiques sont divisés par deux, avec un arrondi au supérieur [8].
 - Réduction par l'Armure : soustraction fixe des points d'Armure (un point pour l'armure légère, deux points pour l'armure renforcée, trois points pour l'armure lourde) directement appliquée sur les dégâts reçus [6, 12].
 
 ## À la table
 Concrètement, lors d'un combat, le joueur annonce l'action de son personnage (section « Initiative et actions »). S'il attaque, il lance un dé à vingt faces pour effectuer sa Sauvegarde (section « Combattre »). En cas de réussite, le joueur jette son dé de Dégât armé ou de Dégât sans arme (section « Dégâts »). Le résultat obtenu est annoncé au Meneur de Jeu, qui y soustrait les points d'Armure éventuels de l'adversaire avant de déduire la perte de ses Points de Vie (section « Dégâts »). Si l'investigateur obtient un un naturel sur son dé à vingt faces, il jette son dé et double les dégâts infligés (section « Dégâts »). En cas d'échec de la Sauvegarde, la menace se concrétise et l'investigateur subit automatiquement les dégâts fixes de l'opposant (section « Dégâts »). Si le jet est un vingt naturel, l'investigateur subit deux fois les dégâts de l'adversaire, bien que l'Armure ou le Couvert s'appliquent normalement (section « Dégâts »).
-Face aux dangers de l'environnement, le Meneur de Jeu décrit le péril (section « Dégâts naturels »). Pour une brûlure ou une chute, le joueur effectue une Sauvegarde de Constitution (section « Chute » et section « Feu »). En cas de réussite, il divise par deux les blessures reçues, en arrondissant au supérieur (section « Chute » et section « Feu »). Pour l'asphyxie, le joueur jette une Sauvegarde de Constitution à chaque Moment après avoir dépassé son temps d'apnée, sous peine de perdre un Point de Vie par échec (section « Asphyxie »).
+Face aux dangers de l'environnement, le Meneur de Jeu décrit le péril (section « Dégâts naturels »). Pour une brûlure ou une chute, le joueur effectue une Sauvegarde de Constitution (section « Chute » et section « Feu »). En cas de réussite, il divise par deux les blessures reçues (p. 48-49). Pour l'asphyxie, le joueur jette une Sauvegarde de Constitution à chaque Moment après avoir dépassé son temps d'apnée, sous peine de perdre un Point de Vie par échec (section « Asphyxie »).
 
 ## Cas limites
 Le livre de règles apporte plusieurs précisions pour résoudre les situations ambiguës :
 - **Échec critique sans riposte active** : Si le joueur obtient un vingt naturel alors que son adversaire ne dispose plus d'attaque ou a décidé de ne pas réagir, l'échec critique n'inflige pas de double dégâts car l'ennemi ne l'attaquait pas activement (section « Exemple de combat »).
 - **Usure progressive de l'Armure** : L'Armure ne s'use pas à chaque coup reçu. Le joueur effectue un unique test de son dé de Matériel d'Armure à la fin de l'affrontement. S'il obtient un un ou un deux, le dé décline d'un cran dans l'échelle et la protection baisse définitivement de un point (section « Armure »).
-- **Chute amortie par l'eau** : En tombant dans l'eau, l'investigateur réduit d'abord les dégâts de chute de six points. Il effectue ensuite sa Sauvegarde de Constitution pour tenter de diviser encore par deux les dégâts restants (section « Chute »).
+- **Chute amortie par l'eau** : Les dégâts baissent de six points, et la Sauvegarde de Constitution les divise par deux ; le livre ne fixe pas l'ordre des deux (p. 49).
 - **Ignorer totalement les protections** : Certains effets magiques ou sortilèges comme Colère des Grands Anciens ou Fracture précisent qu'ils ignorent totalement l'Armure et le Couvert, rendant ces protections inutiles lors de l'application des dégâts physiques (section « Exemple de sortilèges »).
 
 ## Non couvert
 Le livre de règles ne traite pas les aspects suivants :
 - **Dégâts d'acide généraux** : En dehors d'attaques spécifiques de monstres comme Celui-qui-hante, aucune règle générale n'indique comment gérer l'exposition ou les brûlures causées par des acides ou produits chimiques ordinaires (section « Celui-qui-hante »).
-- **Suffocation active et noyade forcée** : Bien que l'apnée volontaire soit documentée, le livre ne précise pas comment s'applique l'asphyxie si un personnage est activement maintenu sous l'eau ou exposé à un gaz toxique sans avoir pu retenir sa respiration (section « Asphyxie »).
+- **Noyade forcée** : Le livre ne dit pas si un personnage maintenu sous l'eau sans avoir pris son souffle garde toute sa durée d'apnée ; le monoxyde de carbone, lui, vaut une asphyxie immédiate (p. 49).
 - **Guérison des séquelles de poison** : Les règles n'expliquent pas comment récupérer les points de Sauvegardes de Personnalité ou de Physique définitivement perdus à la suite d'un empoisonnement grave au Fugu (section « Poisons »).
+
+*Relu le 2026-12-09 contre le livre v1v3 (PDF = imprimée + 1) ; corrigé : pas d'arrondi pour le feu et la chute, ordre de la chute dans l'eau non fixé ; ajouté : mort par asphyxie (p. 48-52, 92).*

@@ -7,7 +7,7 @@ sources: "dmkl01bpdf_cthulhuhackreedition_v1v2.pdf"
 sections: "« Le temps » ; « Initiative et actions » ; « Mouvements et distances » ; « Distances »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Initiative et déroulement du tour
@@ -20,9 +20,9 @@ Le mouvement s'effectue selon des portées abstraites (section « Mouvements et 
 
 ## Valeurs
 - Échelle de la temporalité, du plus court au plus long :
-  * Le Moment : durée d'environ dix secondes, réservé aux actions rapides de combat (section « Le temps »).
+  * Le Moment : l'action d'un personnage dans un round d'environ dix secondes (p. 44).
   * La Minute : temps utilisé pour l'exploration ou l'enquête (section « Le temps »).
-  * La Scène : période nécessaire pour accomplir un défi ou vaincre un adversaire (section « Le temps »).
+  * La Scène : période nécessaire pour accomplir un défi ou vaincre un adversaire ; le meneur annonce quand elle finit, car des effets en dépendent (p. 45).
 - Échelle des distances, de la plus proche à la plus lointaine :
   * Au contact : portée allant jusqu'à un mètre cinquante (section « Distances »).
   * Proche : portée s'étendant de un mètre cinquante à vingt mètres (section « Distances »).
@@ -47,10 +47,12 @@ Une fois que tous les investigateurs ont agi, le Meneur de Jeu utilise les attaq
 Le livre précise plusieurs arbitrages spécifiques concernant le tour :
 - **Défenses gratuites** : Les Sauvegardes demandées pour résister à des effets annexes, comme la Sagesse face à une attaque mentale, sont gratuites et ne consomment pas le Moment de l'investigateur (section « Combattre »).
 - **Ennemi passif** : Si un investigateur échoue à sa Sauvegarde d'attaque contre un ennemi sans riposte disponible ou qui décide de ne pas réagir, l'échec n'a pas de conséquence physique (section « Exemple de combat »).
-- **Approche des monstres de mêlée** : Un adversaire possédant uniquement des attaques de contact et situé à portée Loin ou Distante doit dépenser ses attaques pour réduire la distance d'un cran (section « Combattre »).
+- **Approche des monstres de mêlée** : Un adversaire possédant uniquement des attaques de contact et situé à portée Loin ou Distante dépense une attaque pour réduire la distance d'un cran (p. 46).
 - **Temps réel** : Certaines capacités et sortilèges se mesurent en heures réelles de table, obligeant à surveiller sa montre pour suivre les effets (section « Le temps »).
 
 ## Non couvert
 Le livre de règles ne traite pas les aspects suivants :
 - **Ordre de parole** : Le texte ne donne aucune méthode pour organiser la prise de parole des joueurs lors de la phase simultanée d'un Moment.
 - **Déplacement motorisé** : Les règles de portée n'expliquent pas comment gérer le mouvement et la vitesse des véhicules durant un round de combat.
+
+*Relu le 2026-12-09 contre le livre v1v3 (PDF = imprimée + 1) ; corrigé : le Moment est l'action d'un personnage dans le round, une attaque par cran ; ajouté : fin de Scène annoncée (p. 44-47).*

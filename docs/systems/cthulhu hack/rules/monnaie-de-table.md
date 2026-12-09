@@ -7,7 +7,7 @@ sources: "dmkl01bpdf_cthulhuhackreedition_v1v2.pdf"
 sections: "« Système de jeu » ; « Sauvegardes » ; « Ressources » ; « Règles complémentaires » ; « Fortune »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Monnaie de table
@@ -21,8 +21,9 @@ Toutes les ressources matérielles, physiques ou psychologiques sont strictement
 - Ressource de groupe partagée : néant. Il n'existe aucune valeur chiffrée, échelle, réserve, seuil ou modificateur s'appliquant à une monnaie de table commune à l'ensemble des joueurs (section « Système de jeu »).
 - Jetons de Fortune individuels (règle traitée en détail dans le sujet des ressources individuelles) :
   * Limite individuelle maximale : deux jetons par fiche de personnage (section « Fortune »).
-  * Coût pour relancer un test de Sauvegarde ou de Ressource raté : un jeton Fortune placé sur la fiche (section « Fortune »).
-  * Coût pour réussir automatiquement un test de Sauvegarde ou de Ressource raté : deux jetons Fortune placés sur la fiche (section « Fortune »).
+  * Coût pour relancer un test de Sauvegarde ou de Ressource raté : un jeton Fortune placé sur la fiche, s'il en porte zéro ou un (p. 42).
+  * Coût pour réussir automatiquement un test de Sauvegarde ou de Ressource raté : deux jetons Fortune placés sur la fiche, s'il n'en porte aucun (p. 42).
+  * La Fortune est une règle que le meneur choisit d'appliquer (p. 42).
 
 ## À la table
 En cours de partie, la gestion de la chance et des retournements repose sur les jetons de Fortune tenus individuellement par chaque joueur sur sa fiche (section « Fortune »). Lorsqu'un investigateur échoue à une Sauvegarde ou un test de Ressource, il peut dépenser de la Fortune pour corriger son échec (section « Fortune »). Placer un jeton sur sa fiche permet de relancer le dé raté ; en poser deux de suite permet d'obtenir une réussite automatique (section « Fortune »).
@@ -33,8 +34,8 @@ Si l'investigateur met en scène l'une de ses Faiblesses avec l'accord du Meneur
 
 ## Cas limites
 Le livre de règles clarifie plusieurs situations :
-- **Absence de transfert** : Les jetons de Fortune sont strictement personnels. Un joueur ne peut pas prêter, donner ou transférer ses jetons à un autre investigateur en difficulté pour l'aider à relancer son dé (section « Fortune »).
-- **Plafonnement des jetons** : Un personnage ne peut jamais cumuler plus de deux jetons sur sa fiche. Tout gain supplémentaire est perdu (section « Fortune »).
+- **Absence de transfert** : Le livre ne prévoit aucun transfert de jetons entre joueurs ; seule la capacité Chanceux retire un jeton de la fiche d'un allié, une fois par session (p. 82).
+- **Plafonnement des jetons** : Jamais plus de deux jetons sur une fiche : un jeton ne se pose qu'à zéro ou un, deux qu'à zéro (p. 42).
 - **Dépense unilatérale** : Le Meneur de Jeu ne peut pas défausser de jetons d'une fiche vide pour déclencher des complications contre ce joueur (section « Fortune »).
 - **Entraide sans échange** : Lors d'une coopération, l'aide apporte un Avantage au test de l'allié au prix du test d'une Ressource de l'assistant (comme la Torche ou le Bagou), mais sans transfert de monnaie ou de jeton (section « Entraide »).
 
@@ -42,3 +43,5 @@ Le livre de règles clarifie plusieurs situations :
 Les sources ne disent rien sur :
 - **Mise en commun de ressources** : Il n'existe aucune procédure pour partager ou rassembler de la Richesse ou des jetons dans un pot commun.
 - **Réserve de menace du Meneur de Jeu** : Le système ne fournit pas de jauge globale de points de danger permettant au Meneur de Jeu d'acheter des monstres ou d'imposer des pièges.
+
+*Relu le 2026-12-09 contre le livre v1v3 (PDF = imprimée + 1) ; corrigé : conditions de pose des jetons ; ajouté : Fortune au choix du meneur, Chanceux ; conforme : pas de monnaie partagée (p. 42-43, 82).*

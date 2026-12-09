@@ -7,7 +7,7 @@ sources: "dmkl01bpdf_cthulhuhackreedition_v1v2.pdf"
 sections: "« Sauvegardes » ; « Dégâts » ; « Investigation » ; « Ressources » ; « Températures extrêmes »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Degrés de réussite et critiques
@@ -19,7 +19,7 @@ Pour les Sauvegardes, le résultat est binaire : un score inférieur ou égal à
 
 En combat, des valeurs extrêmes naturelles sur le dé de Sauvegarde déclenchent des réussites ou échecs critiques (section « Dégâts »). Ils doublent les dégâts infligés par les investigateurs ou subis face aux ennemis (section « Dégâts »).
 
-Pour les Ressources d'Investigation, les lancers de dés ne bloquent jamais l'enquête mais régissent l'usure de la jauge (section « Investigation »). L'investigateur obtient toujours l'indice, mais le résultat définit si le succès est total ou s'il s'accompagne d'une complication (section « Investigation »).
+Pour les Ressources d'Investigation, l'indice est révélé avant le jet : le dé ne règle que l'usure de la jauge, et seul l'épuisement arrête l'enquête (p. 28-29). L'investigateur obtient toujours l'indice, mais le résultat définit si le succès est total ou s'il s'accompagne d'une complication (section « Investigation »).
 
 Enfin, lors de l'exposition aux températures extrêmes, un échec critique double l'aggravation des pénalités physiques (section « Températures extrêmes »).
 
@@ -41,13 +41,15 @@ Lors d'un combat, si un joueur attaque au contact, il effectue une Sauvegarde de
 Lors d'une recherche, le Meneur de Jeu donne l'indice, puis le joueur lance son dé de Ressource d'Investigation (Torche ou Bagou) (section « Investigation »). Sur un trois ou plus, c'est un « Oui, et » : l'indice est acquis sans contrepartie (section « Investigation »). Sur un un ou deux, c'est un « Oui, mais » : l'indice est trouvé, la jauge décline et le Meneur de Jeu improvise une péripétie (section « Investigation »).
 
 ## Cas limites
-Le livre précise plusieurs arbitrages spécifiques concernant ces degrés de réussite :
+Arbitrages du livre :
 - **Absence de riposte et vingt naturel** : Obtenir un vingt naturel alors que l'adversaire n'avait pas d'attaque disponible ou avait décidé de ne pas attaquer n'inflige pas de double dégâts, car l'ennemi n'a pas déclenché d'action offensive (section « Exemple de combat »).
 - **Protections sur un critique** : En cas d'échec critique (vingt naturel), l'Armure et le Couvert s'appliquent normalement pour réduire les dégâts reçus (section « Dégâts »).
-- **Cumul d'Avantages et choix du dé** : Si un personnage a un double Avantage, il lance deux dés supplémentaires et choisit celui de son choix, ce qui augmente ses chances d'éviter un échec ou d'obtenir un un naturel (section « Avantages et Désavantages »).
+- **Cumul d'Avantages et choix du dé** : Si un personnage a un double Avantage, il lance deux dés supplémentaires et choisit celui de son choix (p. 41).
 
 ## Non couvert
-Le livre de règles ne traite pas les aspects suivants :
+Non traités :
 - **Interaction entre critiques et Avantage ou Désavantage** : Le texte ne précise pas comment arbitrer une Sauvegarde si un joueur obtient simultanément un un naturel et un vingt naturel sur un jet avec Avantage ou Désavantage.
 - **Réussites critiques hors combat** : Il n'existe aucune règle pour déterminer si obtenir un un naturel sur une Sauvegarde hors affrontement apporte un bénéfice supérieur à une réussite classique.
 - **Critiques des adversaires** : Les ennemis ne lançant pas les dés, le système n'indique pas si un opposant peut obtenir un critique en dehors des échecs des joueurs.
+
+*Relu le 2026-12-09 contre le livre v1v3 (PDF = imprimée + 1) ; corrigé : l'épuisement arrête l'enquête ; conforme pour les critiques (p. 25, 28-29, 47-50).*

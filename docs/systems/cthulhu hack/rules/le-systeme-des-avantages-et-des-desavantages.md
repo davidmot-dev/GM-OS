@@ -7,7 +7,7 @@ sources: "dmkl01bpdf_cthulhuhackreedition_v1v2.pdf"
 sections: "« Avantages et Désavantages » ; « Compétences » ; « Entraide »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Le système des Avantages et des Désavantages
@@ -15,7 +15,7 @@ relu: false
 ## Règle
 Le Meneur de Jeu utilise les **Avantages** et les **Désavantages** pour traduire la difficulté d'une tâche tentée par un investigateur (section « Avantages et Désavantages »). 
 
-Un investigateur obtient un **Avantage** s'il agit en accord avec son **Métier** ou l'une de ses **Compétences** (section « Avantages et Désavantages » et section « Compétences »). Le joueur lance un **dé à vingt faces supplémentaire** pour sa Sauvegarde et conserve le résultat qu'il préfère, généralement le plus bas (section « Avantages et Désavantages »). L'entraide permet également à l'allié de bénéficier d'un Avantage (section « Entraide »).
+Un investigateur obtient un **Avantage** s'il agit en accord avec son **Métier** ou l'une de ses **Compétences**, que le joueur revendique et que le meneur peut refuser, ou s'il attaque une cible endormie (p. 41). Le joueur lance un **dé à vingt faces supplémentaire** pour sa Sauvegarde et conserve le résultat qu'il préfère, généralement le plus bas (section « Avantages et Désavantages »). L'entraide permet également à l'allié de bénéficier d'un Avantage (section « Entraide »).
 
 À l'inverse, si l'investigateur prend des risques inappropriés, il subit un **Désavantage** (section « Avantages et Désavantages »). Le joueur lance un dé à vingt faces supplémentaire, mais le Meneur de Jeu sélectionne le résultat appliqué, choisissant le moins avantageux (section « Avantages et Désavantages »).
 
@@ -48,3 +48,5 @@ Le livre de règles ne précise pas :
 - **Annulation réciproque** : Le texte ne dit pas si un Avantage et un Désavantage s'annulent s'ils s'appliquent en même temps sur un même test.
 - **Limites de cumul** : Rien ne précise s'il est possible de cumuler au-delà d'un double modificateur (section « Avantages et Désavantages »).
 - **Interactions de combat** : Les règles n'indiquent pas comment s'articule un Avantage d'attaque face au Malus au toucher de la cible (section « Combattre »).
+
+*Relu le 2026-12-09 contre le livre v1v3 (PDF = imprimée + 1) ; ajouté : la Compétence se revendique, la cible endormie ; conforme pour le reste (p. 30, 41, 45-46, 51-52).*
