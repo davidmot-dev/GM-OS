@@ -111,11 +111,29 @@ Demande de David : « Nettoies les fiches cthulhu hack, ajoute le gang du karat�
   - la synthèse `2026-10-20-ameliorations-tous-les-pilotes.md` mise à jour à la demande de David (cinq lignes, cinq sections, ligne du corpus) ;
   - les bornes d'un champ nombre (`SheetField.bornes`, `bornesDuChamp.ts`), GM-OS éteint confirmé : la Destinée et le Moral de Rêve de Dragon 2.1.0 sont bornés.
 - **Par quoi reprendre** :
-  1. David réimporte les quatre pilotes avec « Remplacer » et fait un jet par jeu ;
-  2. Dans Rêve de Dragon, taper un Moral de 5 dans le formulaire : il doit revenir à 3.
+  1. rien pour ces pilotes : commités et poussés (`7d2572bf` à `7a1ade21`), puis **réimportés et testés par David le 09/12** ;
+  2. restent à relire les corpus 2d20 (19), SRD YZE (17) et les suppléments de Traveller (15).
 - **Ne pas repayer** :
   1. Un champ `number` de la fiche n'honore pas son `max` : 17 pilotes forgés en posent un, jamais vérifié au livre. Pour borner une valeur, le pilote déclare `bornes: { min, max }` (clé neuve du 09/12, choix de David « sur demande du pilote ») ; ne pas rendre `max` effectif sans lui en reparler.
   2. Le livre de Star Trek porte lui aussi un filigrane personnel en pied de page : ne jamais le recopier.
   3. Le carnet fige en règles ce que le livre laisse au MJ : taille de la jauge, difficulté, effet des avancées. Avant de recopier une valeur, chercher si le livre dit « au choix du MJ ».
   4. `Test-Path` lancé depuis Bash se trompe sur un chemin accentué. Il faut passer par l'outil PowerShell.
   5. `npx vitest` lancé hors de la racine du dépôt ne trouve aucun essai.
+
+## Suite du 09/12 — les corpus génériques : *Garde Haute* relu, SRD bloqués
+
+Demande de David : « ces 3 corpus sont de corpus générique relis les » ; pour les SRD, « Les télécharger ».
+
+- **Produit** (registre § 339, rien n'est commité) :
+  - *Garde Haute* relu 20 sur 20 : ce sont les 15 fiches de `docs/systems/traveller/supplements/garde-haute/rules/`, 14 d'entre elles modifiées ;
+  - `propulseurs-generateurs-et-passerelles.md`, générée deux fois, est nettoyée ;
+  - la synthèse des pilotes est à jour (ligne du corpus et ligne de Traveller).
+- **Par quoi reprendre** :
+  1. Obtenir de David les PDF du **2d20 SRD** et du **SRD Year Zero Engine** (un chemin, ou il les télécharge), ou son accord pour les télécharger. Relire ensuite les 19 + 17 fiches.
+  2. Lui demander si `livres.json` de Traveller doit pointer `02_garde_haute_hd.pdf`, que citent les fiches, plutôt que la v2.
+- **Ne pas repayer** :
+  1. Les deux éditions de *Garde Haute* diffèrent. L'édition hd coupe les transmissions de données (lues dans la v2, p. 77-78). Le logiciel Anti-piratage de la hd s'appelle Anti-détournement dans la v2, avec un MD doublé.
+  2. Dans le catalogue, la ligne « total » précède le nom du vaisseau dans le texte extrait, et le « Coût d'achat » est imprimé sur la page de gauche. Pour rattacher un prix à son vaisseau, vérifier que le coût d'achat vaut 0,9 × le total, puis contrôler par la maintenance × 12 000.
+  3. Un « non couvert » du carnet ment souvent : cinq sur quinze étaient chiffrés dans le livre.
+  4. Le téléchargement direct d'un PDF par curl est refusé par la garde de permission. Ne pas le contourner : demander à David.
+  5. Le livre porte un filigrane personnel en pied de page. Il apparaît dans le texte extrait : ne jamais le recopier.

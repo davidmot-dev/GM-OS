@@ -116,7 +116,7 @@ et autorise les compléments aux documents partagés. Le champ `mobile` et le fi
 immobiles existent déjà ; le travail porte sur le geste en séance et l'orientation.
 Le scan reste un relevé payé une fois par Tour. David approuve ensuite les maquettes corrigées :
 « Oui, intègre cette disposition corrigée ». A0–A10 restent validés ; A11 est réalisé et vérifié,
-avec son essai physique T9 restant à faire. Voir le [bilan](2026-11-14-alien-detecteur-orientation.md).
+**testé et validé par David le 04/12/2026**, confirmation visant A11. Voir le [bilan](2026-11-14-alien-detecteur-orientation.md).
 
 | Date | Auteur | Décision ou événement |
 | --- | --- | --- |
