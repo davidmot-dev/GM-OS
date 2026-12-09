@@ -445,7 +445,14 @@ const CombatControls: React.FC = () => {
                     </div>
                 )}
 
-                <div className="flex gap-2">
+                {/*
+                    09/12/2026, Maléfices (« dans combat os ce n'est pas bien aligné ») : le dé
+                    avait 100 px de largeur minimale et « Standard » ne rétrécissait pas ;
+                    avec la police serif du jeu, le bouton débordait de la carte. Les deux
+                    peuvent désormais rétrécir, et passent l'un sous l'autre s'ils ne
+                    tiennent pas côte à côte.
+                */}
+                <div className="flex flex-wrap gap-2">
                     <Select
                         value={diceMax.toString()}
                         onChange={(value) => setDiceMax(Number(value))}
@@ -454,12 +461,12 @@ const CombatControls: React.FC = () => {
                             label: `d${d}`,
                             icon: <Dices size={14} className="text-app-accent/60" />
                         }))}
-                        className="flex-1 min-w-[100px]"
+                        className="flex-1 basis-24 min-w-0"
                         title={t('common:actions.select_dice')}
                     />
                     <button
                         onClick={() => rollAutoInitiative({ diceMax })}
-                        className="bg-app-bg hover:bg-gm-crimson/20 border border-gm-crimson/50 text-gm-crimson px-3 py-2 rounded-lg flex items-center justify-center gap-2 transition-colors flex-[2] text-xs font-bold uppercase tracking-tighter"
+                        className="bg-app-bg hover:bg-gm-crimson/20 border border-gm-crimson/50 text-gm-crimson px-3 py-2 rounded-lg flex items-center justify-center gap-2 transition-colors flex-[2] basis-28 min-w-0 text-xs font-bold uppercase tracking-tighter whitespace-nowrap"
                         title={t('modules:combat.controls.auto_init.standard_tooltip')}
                     >
                         <Dices size={14} />

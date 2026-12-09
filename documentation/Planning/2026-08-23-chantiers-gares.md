@@ -16703,12 +16703,21 @@ La campagne de recette de Codex (`2026-12-09-campagne-recette-malefices.md`) rel
 - **Vérifié** : `npx tsc -b` et eslint propres ; `caviardageDesJoueurs` (36 essais, dont 4 neufs) ; la recette de Codex (`vitest-malefices.config.mts`, 120 essais, **PRV-02 vert** ; la charge de l'essai nommait `sheetTemplates`, alignée sur la clé réelle `customSheetTemplates`) ; `src/modules/remote`, `src/modules/combat`, `electron` (286 fichiers, 3 425 essais).
 - **Reste** : l'essai à la table — une tablette de joueur sur un personnage de Maléfices ne doit plus recevoir le Fluide (outils de développement de la tablette, ou la recette).
 
+### 346 · Maléfices M5 à M8 essayés ; rangée « d20 / Standard » de l'initiative alignée — 09/12/2026
+
+David réimporte la 2.2.0 et essaie M5 à M8 (« M5 à M8 sont testé ») ; il signale : « dans combat os ce n'est pas bien aligné » (capture : le bouton « Standard » de l'Auto initiative dépasse à droite de la carte).
+
+- **Cause** (`CombatControls.tsx`) : le choix du dé avait 100 px de largeur minimale et « Standard » ne rétrécissait pas ; avec la police serif de Maléfices, les deux ne tenaient plus dans les 240 px de la carte.
+- **Correction, pour tous les jeux** : les deux rétrécissent (`min-w-0`, bases `basis-24` et `basis-28`) et passent l'un sous l'autre s'ils ne tiennent pas côte à côte (`flex-wrap`).
+- **Reste** : le coup d'œil de David sur la carte ; PRV-02 à essayer à la table (§ 345).
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 281 | **Maléfices M5 à M8 essayés ; initiative de Combat-OS alignée** | § 346 ; ✅ 2.2.0 réimportée et M5 à M8 essayés par David le 09/12 ; rangée « d20 / Standard » qui débordait de la carte corrigée pour tous les jeux | Regarder la carte Auto initiative | Le coup d'œil de David |
 | 280 | **PRV-02 : champs réservés au meneur retirés de ce qui part vers les tablettes** | § 345 ; livré le 09/12 : `caviarderPourLesJoueurs` retire les champs des sections `reserveeAuMJ`, gabarit par gabarit ; synchronisation, voie rapide et diffusion du combat ; recette de Maléfices verte | Une tablette sur un personnage de Maléfices : plus de Fluide reçu | L'essai de David |
-| 279 | **Maléfices M5 à M8 : confrontation, Grand Art, affrontement, bestiaire (pilote 2.2.0)** | § 344 ; livré le 09/12, 0 constat : confrontation par tirage d'une lame (image du paquet) et Grand Art chez le meneur seul, attaque au contact et défense, départage au d20, treize PNJ au bestiaire | Réimporter la 2.2.0 (« Remplacer ») et l'essayer | L'essai de David |
+| 279 | **Maléfices M5 à M8 : confrontation, Grand Art, affrontement, bestiaire (pilote 2.2.0)** | § 344 ; livré le 09/12, 0 constat, ✅ **réimporté et essayé par David le 09/12** (§ 346) : confrontation par tirage d'une lame (image du paquet) et Grand Art chez le meneur seul, attaque au contact et défense, départage au d20, treize PNJ au bestiaire | Réimporter la 2.2.0 (« Remplacer ») et l'essayer | L'essai de David |
 | 278 | **Maléfices relié : pilote 2.1.0, fiches au moteur, correspondance** | § 343 ; livré le 09/12, 0 constat, ✅ **réimporté et essayé par David le 09/12** : fiche de PJ reliée (49/49, moteur 34), suivi du meneur au moteur sans lien, lames lues en tête de case, Aptitudes physiques baissées par la Constitution au jet et à l'initiative, `min`/`max` dans les formules | — | — |
 | 277 | **Thème et fiches HTML de Maléfices** | § 342 ; thème accepté (0 avertissement), fiche de PJ `malefices-fr` et suivi du meneur `malefices-meneur-fr` acceptés et rendus sans erreur ; ✅ reliés le 09/12 (§ 343) | — | — |
 | 276 | **Pilote de Maléfices 2.0.0, reprise de la Forge, section réservée au meneur** | § 341 ; livré le 09/12, 0 constat, ✅ **réimporté et essayé par David le 09/12** : `jet.malefices` (particulière au tiers du seuil, Chance et Mort, relance par le Destin), fiche dédoublonnée, Fiche du meneur cachée aux tablettes (`reserveeAuMJ`), initiative qui divise, portées et neuf armes ; la Forge reprend un JSON refusé pour « token repeat limit » ; `controlerLePilote` signale un pilote sans jet | — | — |
