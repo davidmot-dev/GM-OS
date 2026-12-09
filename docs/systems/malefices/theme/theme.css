@@ -1,0 +1,44 @@
+/* Maléfices — contrat GM-OS v1.8.
+   Papier de l'édition fournie, encre brune, rouge de lettrine et cadre de reliure.
+   Les polices système sont des approximations des caractères du livre. */
+:root[data-theme="malefices"] {
+  color-scheme: light;
+  --rpg-bg: #eee5cf;
+  --rpg-surface: #faf5e7;
+  --rpg-surface-2: #e8dcc1;
+  --rpg-text: #2e281f;
+  --rpg-muted: #685b46;
+  --rpg-accent: #8b302b;
+  --rpg-accent-contrast: #fff9ec;
+  --rpg-border: #9b8258;
+  --rpg-border-soft: rgba(105, 78, 40, 0.26);
+  --rpg-success: #2f6d37;
+  --rpg-danger: #a51d70;
+  --rpg-warning: #9c6500;
+  --rpg-info: #245e91;
+  --rpg-font-display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --rpg-font-body: Georgia, "Times New Roman", serif;
+  --rpg-font-mono: "Courier New", Courier, monospace;
+  --rpg-title-tracking: 0.05em;
+  --rpg-kicker-tracking: 0.12em;
+  --rpg-title-transform: small-caps;
+  --rpg-radius-sm: 1px;
+  --rpg-radius-md: 2px;
+  --rpg-radius-lg: 3px;
+  --rpg-border-width: 1px;
+  --rpg-border-style: solid;
+  --rpg-elevation-1: 0 2px 5px rgba(50, 34, 20, 0.12);
+  --rpg-elevation-2: 0 8px 24px rgba(50, 34, 20, 0.20);
+  --rpg-elevation-3: 0 18px 48px rgba(50, 34, 20, 0.28);
+  --rpg-glow: none;
+  --rpg-glow-strength: 0;
+  --rpg-glass-bg: rgba(250, 245, 231, 0.95);
+  --rpg-glass-border: rgba(105, 78, 40, 0.38);
+  --rpg-glass-blur: 0px;
+  --rpg-frame-bg: #322722;
+  --rpg-frame-text: #f2e7ca;
+  --rpg-frame-accent: #e6bd70;
+  --rpg-texture-bg: url('matieres/papier.svg');
+  --rpg-texture-panel: url('matieres/papier.svg');
+  --rpg-texture-opacity: 0.045;
+}

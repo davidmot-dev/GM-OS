@@ -1,0 +1,22 @@
+# Table des matières — Maléfices, le jeu qui sent le soufre
+
+- Introduction — 5
+- Contexte historique — 10
+- Les progrès de la science — 67
+- Le genre fantastique — 85
+- Introduction au système de jeu — 123
+- La création de personnages — 124
+- Les Archétypes — 154
+- Les règles de Maléfices — 222
+- La gestion du fantastique — 234
+- La narration partagée — 258
+- Mener une partie de Maléfices — 268
+- Les aides de jeu — 271
+- Le Club Pythagore — 280
+- Scénarios — 286
+- Le marchand de jouets — 288
+- Rêveurs éveillés — 305
+- Chronologie des scénarios — 339
+- PNJ et lieux des scénarios — 341
+- Bibliographie succincte — 348
+- Index — 351

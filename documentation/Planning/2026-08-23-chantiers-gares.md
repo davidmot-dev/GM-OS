@@ -16539,10 +16539,9 @@ David : « Nettoies les fiches cthulhu hack, ajoute le gang du karaté, fini les
   - `node outils/campagnes-de-recette/verifier_pilotes_2026-12-09.mjs` : `controlerLePilote` donne **0 constat pour les quatre** ; identifiants gardés, fiche inchangée ; péril NOC sans `talents` ; `suitesDuJet` de Nephilim (approche `ka_fire` → la suite ; Vécu passé seul → rien) ; consignes de l'IA contrôlées par motifs.
   - `npx vitest run electron/manuelDesJeux.test.ts --maxWorkers=4` (32) ; `livres.test.ts`, `cheminsDesLivres.test.ts` et `corpusDerivable.test.ts` (221).
   - Bornes : `bornesDuChamp.test.ts` (six cas), `iconeDesChamps.test.tsx` et `controlesDuPilote.test.ts` (cas neufs) ; `npx vitest run src/modules/session src/components/hub src/modules/forge --maxWorkers=4` (308 fichiers, 3 174 essais) ; `npx tsc -b` ; eslint des fichiers touchés ; la vérification des quatre pilotes contrôle les deux bornes de Rêve de Dragon.
-- **Reste** :
-  - essai de David : réimporter les quatre pilotes avec **« Remplacer »** ; un personnage créé sur l'ancienne fiche garde ses anciennes valeurs ;
-  - Rêve de Dragon : taper un Moral de 5 dans le formulaire, il revient à 3 ;
-  - les lignes de ces quatre jeux dans `2026-10-20-ameliorations-tous-les-pilotes.md` (fichier tenu par un autre écrivain, pas touché).
+- **Commité et poussé** (`7d2572bf` à `7a1ade21`). **Réimportés et testés par David le 09/12** : « j'ai réimporté les quatre pilotes, c'est testé ».
+- **Synthèse des pilotes** mise à jour à la demande de David (« Mets a jour amélioration tous les pilotes ») : les quatre lignes passées à 🟢 après son essai.
+- **Reste** : —
 
 ### 338 · Relecture du corpus de Star Trek contre le livre (15 sur 15) — 09/12/2026
 
@@ -16580,14 +16579,118 @@ David : « relis le corpus star trek ». Skill `relire-un-corpus`.
   - portées sans modificateur.
 
   Aucun écart à porter à `finir-un-pilote`.
-- **Reste** : aucun corpus à relire parmi ceux de la série commencée le 08/12 (Nephilim, Rêve de Dragon, Cthulhu Hack, NOC, Star Trek). Le compte des fiches `relu: false` par jeu se tient dans `2026-10-20-ameliorations-tous-les-pilotes.md`, que je n'ai pas touché.
+- **Reste** : aucun corpus à relire parmi ceux de la série commencée le 08/12 (Nephilim, Rêve de Dragon, Cthulhu Hack, NOC, Star Trek). Le compte des fiches `relu: false` par jeu, tenu dans `2026-10-20-ameliorations-tous-les-pilotes.md`, est à jour : restent 2d20 (19), SRD YZE (17) et les suppléments de Traveller (15).
+
+### 339 · Relecture du corpus *Garde Haute* de Traveller (20 sur 20) ; SRD 2d20 et YZE bloqués — 09/12/2026
+
+David : « ces 3 corpus sont de corpus générique relis les » (2d20, SRD YZE, *Garde Haute*). Pour les SRD, il a choisi « Les télécharger ». Skill `relire-un-corpus`.
+
+- **Fait** : les 15 fiches `relu: false` de `docs/systems/traveller/supplements/garde-haute/rules/` relues contre le livre (PDF = imprimée + 1) ; les cinq autres l'avaient été le 28/11 (§ 289). **Relu 20 sur 20.** `relu: true`, une note datée et paginée en pied, `empreinte` intacte. **Quatorze modifiées, une conforme** (`roles-d-equipage-et-taches-de-bord.md`).
+- **Deux éditions du livre** : les fiches citent `02_garde_haute_hd.pdf`, alors que `livres.json` donne `garde_haute_traveller_v2.pdf`. Elles divergent par endroits :
+  - l'édition hd coupe les transmissions de données entre capteurs, lues dans la v2 (p. 77-78) ;
+  - la v2 nomme « Anti-détournement » le logiciel Anti-piratage et double son MD.
+- **Ce que le carnet faisait dire au livre à tort** :
+  - le partage des données de capteurs tient jusqu'à la portée **Lointaine**, pas Distante (v2 p. 78) ;
+  - l'échantillon de prix du catalogue donnait les **totaux** comme coûts d'achat : le Gazelle vaut 209,597 MCr, et le prix attribué au Valiant était celui du Ghalalk (le Valiant coûte 20 759 MCr, 18 683,1 après remise, p. 239-240) ;
+  - trois « non couvert » étaient faux, le livre chiffrant : la Force G (tableau PIC-g, p. 46-47), la réserve et la régénération des boucliers énergétiques, le MD du blindage psionique (p. 83-84) ;
+  - deux autres l'étaient aussi : le manque d'Énergie (encadré de la p. 18) et la rotation libre de l'abordage (p. 127) ;
+  - la cale-prison : le texte dit 10 000 Cr, le tableau 4 t et 0,25 MCr ; les deux sont donnés ;
+  - la liaison forcée : un tonnage d'au plus la moitié de la cible, une cible d'au plus 5 000 t (p. 57) ;
+  - l'Artilleur virtuel « hors armes spinales », que le livre ne dit pas.
+- **Fiche générée deux fois** : `propulseurs-generateurs-et-passerelles.md` portait son corps en double, la première copie coupée au milieu du tableau des cœurs (« | Cœur/70 |## Métadonnées »). La copie coupée est retirée. Aucune autre fiche de `rules/` n'a ce défaut. Six brouillons de `drafts/` portent le même marqueur (Alien, BRP, Degenesis, NOC, Pénombre, Torg), hors corpus relu.
+- **Ajouté** :
+  - les avantages du propulseur de saut et les désavantages du propulseur de manœuvre, que le carnet n'avait pas vus (p. 71) ;
+  - les nouvelles armes spinales et les baies moyennes et grandes (p. 82) ;
+  - pour les armes spinales : le multiplicateur 1 000, les MD contre les petites cibles, le minimum de 2 000 t et les points d'emport (p. 34-35) ;
+  - le bombardement orbital (p. 30) et les sauts synchronisés (p. 15) ;
+  - la coque sans gravité et le bouclier thermique (p. 12-14) ;
+  - la table d'équipage des stations (p. 65).
+- **SRD 2d20 et Year Zero Engine — pas relus.** Le téléchargement a échoué :
+  - les sites ont refusé l'agent de lecture (Free League 403 ; Modiphius 429 et 404) ;
+  - le téléchargement direct a été refusé par la garde de permission de Claude Code. Il n'a pas été contourné.
+
+  Aucun SRD français officiel du YZE n'a été trouvé en ligne. Le 2d20 SRD est publié par chapitres sur questportal.com.
+- **Vérifié** : `npx vitest run src/modules/forge/rules --maxWorkers=4` (44 fichiers, 754 essais) : la borne de l'invite tient. Aucune trace du filigrane du PDF dans le dépôt. Les copies du livre ont été effacées du dossier temporaire.
+- **Reste** :
+  - **2d20 (19 fiches) et SRD YZE (17)** : David fournit les PDF (un chemin, ou il les télécharge), ou autorise le téléchargement ;
+  - décider si `livres.json` doit pointer l'édition hd, que citent les fiches, ou garder la v2.
+
+### 340 · Relecture du corpus de Maléfices contre le livre (16 sur 16) — 09/12/2026
+
+David : `/relire-un-corpus Maléfices`. Le corpus `docs/systems/malefices/` est neuf : le dossier n'est pas encore suivi par git, et aucun pilote n'est exporté.
+
+- **Fait** :
+  - les 16 fiches de `rules/` (15 sujets et l'inventaire) relues contre le livre de base de la 4ᵉ édition (2022), dont le chemin est dans `livres.json` ;
+  - `relu: true`, une note datée et paginée en pied de chaque fiche, `empreinte` intacte ;
+  - **neuf fiches conformes, sept corrigées**.
+- **Registre des livres corrigé** : le `decalage` valait 0, il vaut **1** (PDF = imprimée + 1, mesuré aux p. 122, 222, 233 et 249).
+- **Ce que le carnet faisait dire au livre à tort** :
+  - santé : la guérison d'une maladie bénigne était dite « non couverte ». Le livre la donne : un jet par 24 h sous la Constitution actuelle ; chaque réussite rend un tiers des points perdus, au moins 1 (p. 228-230) ;
+  - jauges : à Spiritualité 2, le livre demande un jet de Constitution par jour, sous peine de perdre 1 point. La fiche avait écrit « contre moins un » (p. 240). Le Fluide de départ était réduit à « cinq, plus un possible ». Il est modifié par les lames (Grand Livre + 1, Lune Noire + 2, Médium ± 2) et d'un point au plus par le meneur (p. 144-146) ;
+  - poursuites : la fiche disait ne pas savoir qui lance le dé quand on cherche à semer quelqu'un. Le livre le dit : c'est toujours celui qui engage la poursuite (p. 230-231) ;
+  - inventaire : la fiche donnait une réussite particulière de 1 jusqu'à un seuil de 5. Il n'y en a aucune : seul le 1 compte, et c'est un critique (p. 224) ;
+  - ton : le livre décrit **quatorze** registres du fantastique, pas douze (p. 120-121).
+- **Ajouté** : les fusils de guerre et de chasse, oubliés dans le tableau des dommages de `equipement-et-materiel.md` (p. 228).
+- **Précisé** : `bestiaire-et-adversaires.md` présentait le nom, le sceau et le pentacle de protection comme la façon générale de vaincre une créature. Ils viennent du scénario « Rêveurs éveillés » (p. 331-333). Les treize profils de PNJ sont conformes (p. 341-346).
+- **Borne de l'invite de la Forge** : le groupe « Dés et composition du jet » dépassait déjà la borne avant la relecture. Il réunit `resolution-des-jets.md` et `degres-de-reussite-et-critiques.md` : 21 540 caractères pour une borne de 21 024. Les deux fiches sont raccourcies : quatre renvois et cas limites qui répétaient la « Règle » sont retirés. La borne n'a pas été relevée.
+- **Vérifié** :
+  - `npx vitest run src/modules/forge/rules --maxWorkers=4` : 44 fichiers, 761 essais réussis ;
+  - la copie du livre est effacée du dossier temporaire.
+- **Pas de pilote** : aucun écart à porter à `finir-un-pilote`.
+- **Reste** : rien sur le corpus. Le dossier `docs/systems/malefices/` est à commiter par David.
+
+### 341 · Pilote de Maléfices 2.0.0 ; reprise de la Forge ; initiative qui divise ; section de fiche réservée au meneur — 09/12/2026
+
+David exporte le pilote forgé (`Maléfice_driver_gmos_1796818172056`) : « tu peux contrôler », puis, au constat, « tout d'un coup, section réservée au MJ, GM-OS est fermé ».
+
+- **Constat** (`finir-un-pilote`) : pilote sans `dice` ni `jet` ; initiative à 27 au lieu de 13 ; Aptitudes physiques, Spiritualité, Rationalité, points de Destin et Fluide en double ; Spiritualité et Rationalité à 22 et 22 ; Fluide et secrets visibles des joueurs ; ni santé principale ni portées justes (une « extrême » inventée).
+- **La Forge** (`electron/repriseDuJsonEnFlux.ts`, branchée dans `OllamaService.chat`) : le groupe `jet` avait échoué en silence. Sous les options JSON gloutonnes, gemma4:12b écrit le jet juste, **oublie la dernière accolade** et boucle sur des blancs ; Ollama répond 500 « token repeat limit reached ». Sur ce refus, la requête se relance en flux, se coupe dès la queue de blancs, et les fermetures manquantes s'ajoutent si le résultat se relit en JSON. Rejoué sur l'invite réelle : 10,8 s, une accolade ajoutée, jet complet. Journal : `↻` puis `← reprise`.
+- **`controlerLePilote`** : un pilote rattaché à un corpus sans `jet` est signalé — erreur sans `dice`, avertissement avec. Le bloc `jet.malefices` est contrôlé (lames, Destin, sens).
+- **Initiative** (`CombatRules.evaluerUneFormuleDeDes`) : une formule qui porte `* / ( )` se calcule, chaque division arrondie à l'inférieur ; les autres gardent le chemin d'avant. `(aptitudes_physiques + habilete) / 2` : 13 pour 14 et 13 (p. 225).
+- **Section réservée au meneur** (`SheetSection.reserveeAuMJ`, `sectionsDuJoueur`) : cachée sur la tablette du joueur (`HubCharacterSheet`), « 🔒 MJ seul » chez le meneur, case dans l'éditeur de modèles. Les valeurs restent dans la fiche — et donc dans l'état synchronisé vers les tablettes : c'est un masquage d'écran, pas un secret chiffré.
+- **`jet.malefices`** (`systemes/malefices.ts`, `MaleficesAuJet.tsx`, panneau et tablette) : réussite particulière au tiers du seuil dès 6, 1 critique et 20 échec critique toujours, la Chance (20 → échec normal) et la Mort (1 → particulière) lues dans les lames et corrigibles, annulées ensemble ; biographie −3 à +3 en plus des circonstances ; relance par un point de Destin, une fois (p. 136, 222-224). Cas témoin du livre (Annette, seuil 9 : 7 réussite, 3 particulière) vérifié sur le pilote.
+- **Pilote 2.0.0** (`outils/malefices/finir_malefices.py` → `Export Dirvers/corriges/Malefices_driver_gmos_finir.gmos-driver`, identifiants gardés) : doublons retirés, Spiritualité et Rationalité à 11 et 11 bornées 0-22, Constitution santé principale bornée à −1 et plafonnée à sa valeur de départ, Fiche du meneur réservée (Fluide 5), portées du livre par arme, catalogue des neuf armes (p. 227-228). `controlerLePilote` : **0 constat**.
+- **Documenté** : `54-Jeu-Malefices.md` (nouvelle), quatre lignes au manuel 53, section Maléfices de la synthèse des pilotes.
+- **Vérifié** : `npx tsc -b` propre ; eslint propre sur les fichiers touchés ; vitest `electron`, `src/modules/forge`, `src/data`, `src/modules/session`, `src/modules/dice`, `src/modules/combat`, `src/components/hub` — tout passe (dont 35 essais Ollama, 9 de Maléfices, le manuel des jeux).
+- **Reste** : l'essai de David (réimporter avec « Remplacer ») ; hors pilote : la confrontation par tirage des lames, le Grand Art, le bestiaire des treize PNJ (p. 341-346), la défense au contact, le départage des initiatives au d20, le thème et la fiche HTML. Un personnage déjà saisi sur la fiche forgée perd les champs retirés (`aptitudes_physiques_cap`, jauges en double).
+
+### 342 · Thème et fiches HTML de Maléfices contrôlés — 09/12/2026
+
+David : « j'ai réimporté le pilote, c'est testé, j'ai fait le thème HTML et la fiche de PJ, vérifie cela ». Le pilote 2.0.0 (§ 341) est donc **réimporté et essayé**.
+
+- **Thème** `docs/systems/malefices/theme/` : `npm run theme:valider -- malefices` → **accepté, 0 erreur, 0 avertissement** ; polarité claire conforme ; seul `warning` est sous le contraste recommandé (3,92 et 3,56 sous texture, minimum 3). Planche d'aperçu relue : ivoire, rouge de lettrine, reliure brune, quinze icônes.
+- **Fiche de PJ** `docs/fiches/Malefices/malefices-fiche-personnage-interactive.html` : `npm run fiche:valider` → **acceptée**, gabarit `malefices-fr`, trois pages, 110 champs, 49 clés ; rendue sans erreur de console.
+- **Suivi du meneur** `malefices-suivi-meneur-interactif.html` : **acceptée**, gabarit `malefices-meneur-fr`, une page, trois personnages (69 clés, dont Fluide, MPMB, MPMN) ; rendue sans erreur.
+- **Pas encore reliées** : ni dans le moteur (`Character_Sheet_Manager.html`), ni correspondance. Écarts avec le pilote 2.0.0 relevés : la fiche fusionne lame et orientation (cinq cases), lieu et date de naissance, et porte les Aptitudes physiques à chaque valeur de Constitution (vingt cases) ; elle a des notes de joueur ; elle n'a pas la Constitution de départ. Le suivi du meneur range trois personnages par page : il ne se relie pas personnage par personnage.
+- **À signaler** : le filigrane d'achat du PDF (nom et numéro de commande) est dans l'image de fond des deux fiches, donc dans `docs/` et dans le dépôt une fois commitées.
+- **Reste** : les décisions de David sur l'alignement, puis l'intégration au moteur, la correspondance et le pilote 2.1.0.
+
+### 343 · Maléfices relié : fiches au moteur, correspondance, pilote 2.1.0 ; `min` et `max` dans les formules — 09/12/2026
+
+David : « oui aux deux, relie, GM-OS est fermé » — fusionner lame et orientation en une case, comme sur la fiche ; appliquer la baisse des Aptitudes physiques au jet et à l'initiative.
+
+- **Moteur de fiches** (`outils/malefices/integrer_au_moteur.mjs`) : `malefices-fr` et `malefices-meneur-fr` intégrés, `BUILTIN_VERSION` 33 → 34 ; les quatre fonds de page allégés au passage avec le réglage de `alleger_les_fonds.mjs`, pour une seule montée de version (moteur 13,6 → 17,3 Mo). Le suivi du meneur est au moteur **sans lien** : un tableau de trois personnages ne se relie pas personnage par personnage.
+- **Correspondance** `docs/systems/malefices/fiche/correspondance.json` : 49 clés sur 49, les identifiants du pilote gardés. Nouvelle transformation `aptitudesParConstitution` (`correspondanceDeFiche.ts`) : les vingt cases « Aptitudes physiques à Constitution N » reçoivent la base baissée selon N (p. 230) ; au retour, la plus haute redevient la base. Les notes de la page 4 vont aux notes du joueur du personnage.
+- **Lames** (`malefices.ts`, `nomDeLaLame`) : la Chance et la Mort ne se lisent plus qu'en tête de la case, après un numéro et un article éventuels : « XIII. La Mort — peur du noir » compte, « La Lune — hantée par la mort » non.
+- **Aptitudes physiques et Constitution** (p. 230 : −1 à 8, jusqu'à −8 à 1, jamais sous zéro) : `jet.malefices.constitution` et `aptitudesPhysiques` ; le seuil baisse au panneau (« Constitution −N » sur la carte) et depuis la tablette, sur ce seul jet. Pas de baisse sous 1 (coma, mort) ni pour une Constitution vide. `controlerLePilote` signale un champ absent ou un seul des deux.
+- **Formules** (`evaluerUneFormuleDeDes`, `resolveInitiativeFormula`) : `min(…)` et `max(…)` se calculent ; `champsInvoques` ne les prend plus pour des champs. Initiative du pilote : `(max(0, aptitudes_physiques - min(8, max(0, 9 - constitution_score)) * min(1, max(0, constitution_score))) + habilete) / 2` — le dernier facteur annule la baisse sous 1.
+- **Pilote 2.1.0** (`finir_malefices.py`, même sortie, identifiants gardés) : cinq cases « Lame du Destin N et orientation » (les `orientation_N` retirées), « Lieu et date de naissance » en une case, la baisse au jet et à l'initiative. `controlerLePilote` : **0 constat**. Témoin, Antonin (Aptitudes physiques 14, Habileté 13) : Constitution 15 → seuil 14, initiative 13 ; 6 → 11 et 12 ; 1 → 6 et 9.
+- **Documenté** : `54-Jeu-Malefices.md`, deux lignes du manuel 53 et celle des formules, section Maléfices de la synthèse (M9 🟠).
+- **Vérifié** : `npx tsc -b` propre ; eslint propre ; vitest `src/modules/combat`, `src/modules/fiches`, `src/modules/session/components/fields`, `controlesDuPilote`, `jetDepuisLaFiche`, `malefices` (206 fichiers, 1 972 essais, dont une attente fausse corrigée) puis les gardes du moteur (`correspondanceDesFiches`, `coutureDesFiches`, `fichesDuDepot`, `serveurDesFiches`, `pontDeLaFiche`, `manuelDesJeux` : 239 essais) ; `npm run fiche:valider` → acceptée, « déjà intégré au moteur · correspondance » ; `alleger_les_fonds.mjs --essai` → rien à alléger.
+- **Essayé** : David a réimporté la 2.1.0 et l'a essayée le 09/12 (« j'ai réimporté le pilote, c'est testé »).
+- **Reste** : rien sur ce lot. Un personnage créé sous la 2.0.0 perd `orientation_1..5` et `date_naissance` : à recopier. Le filigrane d'achat reste dans les fonds des deux fiches.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 278 | **Maléfices relié : pilote 2.1.0, fiches au moteur, correspondance** | § 343 ; livré le 09/12, 0 constat, ✅ **réimporté et essayé par David le 09/12** : fiche de PJ reliée (49/49, moteur 34), suivi du meneur au moteur sans lien, lames lues en tête de case, Aptitudes physiques baissées par la Constitution au jet et à l'initiative, `min`/`max` dans les formules | — | — |
+| 277 | **Thème et fiches HTML de Maléfices** | § 342 ; thème accepté (0 avertissement), fiche de PJ `malefices-fr` et suivi du meneur `malefices-meneur-fr` acceptés et rendus sans erreur ; ✅ reliés le 09/12 (§ 343) | — | — |
+| 276 | **Pilote de Maléfices 2.0.0, reprise de la Forge, section réservée au meneur** | § 341 ; livré le 09/12, 0 constat, ✅ **réimporté et essayé par David le 09/12** : `jet.malefices` (particulière au tiers du seuil, Chance et Mort, relance par le Destin), fiche dédoublonnée, Fiche du meneur cachée aux tablettes (`reserveeAuMJ`), initiative qui divise, portées et neuf armes ; la Forge reprend un JSON refusé pour « token repeat limit » ; `controlerLePilote` signale un pilote sans jet | — | — |
+| 275 | **Relecture du corpus de Maléfices** | § 340 ; 16 fiches sur 16 relues le 09/12 contre le livre de base (+ 1, décalage du `livres.json` corrigé, il valait 0), sept corrigées (guérison des maladies bénignes, Fluide de départ, perte à Spiritualité 2, réussite particulière, quatorze registres, fusils au tableau des dommages) ; groupe « Dés et composition du jet » ramené sous la borne de la Forge ; pas de pilote | Commiter `docs/systems/malefices/` (dossier encore non suivi) | — |
+| 274 | **Relecture des corpus génériques : *Garde Haute*, 2d20, SRD YZE** | § 339 ; *Garde Haute* relu 20 sur 20 le 09/12 (15 fiches ce jour, 14 modifiées : portée Lointaine du partage de capteurs, prix du catalogue, cinq « non couvert » démentis, fiche générée deux fois nettoyée) ; borne de la Forge tenue ; **2d20 et SRD YZE non relus**, SRD introuvables (sites 403/429, téléchargement refusé par la garde) | David fournit les deux SRD ou autorise leur téléchargement | Les PDF des SRD |
 | 273 | **Relecture du corpus de Star Trek** | § 338 ; 15 fiches sur 15 relues le 09/12 contre le livre de base (+ 4), toutes corrigées, 13 sur le fond (Réputation 0-5, avantages de rôle, aide, tâches étendues, treknobabillage réécrit) ; borne de la Forge tenue ; pilote conforme | — | — |
-| 272 | **Pilotes finis : NOC 2.5.0, Cthulhu Hack 1.4.0, Nephilim 2.1.0, Rêve de Dragon 2.1.0** | § 337 ; livrés le 09/12 dans `Export Dirvers/corriges/`, 0 constat ; doublon du déclin de Cthulhu Hack retiré ; *Gangs du Karst* au `livres.json` de NOC ; champ nombre borné sur demande du pilote (`bornes`, Destinée et Moral) | Essai de David : réimporter les quatre avec « Remplacer », un jet par jeu ; un Moral de 5 tapé revient à 3 | — |
+| 272 | **Pilotes finis : NOC 2.5.0, Cthulhu Hack 1.4.0, Nephilim 2.1.0, Rêve de Dragon 2.1.0** | § 337 ; livrés le 09/12, 0 constat ; ✅ **réimportés et testés par David le 09/12** ; doublon du déclin de Cthulhu Hack retiré ; *Gangs du Karst* au `livres.json` de NOC ; champ nombre borné sur demande du pilote (`bornes`, Destinée et Moral) | — | — |
 | 271 | **Relecture du corpus de NOC** | § 336 ; 18 fiches sur 18 relues le 09/12 contre le livre de base (la Cabale contre *Gangs du Karst*), 17 corrigées ; borne de la Forge tenue ; deux écarts du pilote relevés | Porter les deux écarts du pilote à `finir-un-pilote` ; puis le corpus de Star Trek | — |
 | 270 | **Relecture du corpus de Cthulhu Hack** | § 335 ; 18 fiches sur 18 relues le 09/12 contre la réédition v1v3, 13 corrigées ; borne de l'invite de la Forge tenue après raccourci ; le pilote est conforme | Décider du doublon des deux fiches de déclin ; puis le corpus de NOC | — |
 | 269 | **Relecture du corpus de Rêve de Dragon** | § 334 ; 16 fiches sur 16 relues le 08/12 contre le livre 2.3.1, 13 corrigées ; borne de l'invite de la Forge tenue ; le jet du pilote était déjà juste | Porter au skill `finir-un-pilote` les deux écarts mineurs du pilote (`aiInstructions`, bornes de la destinée et du moral) ; puis le corpus de Cthulhu Hack | — |
