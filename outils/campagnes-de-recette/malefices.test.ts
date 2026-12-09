@@ -137,7 +137,8 @@ describe('Maléfices — La Treizième Minute, archive finale',()=>{
  });
  // Assertion de sécurité intentionnelle : conserver son échec si la charge fuit.
  it('PRV-02 — la charge joueur ne reçoit pas les cinq champs secrets de Maléfices',()=>{
-  const charge={session:{players:s.players,customDrivers:[d],sheetTemplates:[t]}};
+  // La synchronisation complète porte les gabarits sous `customSheetTemplates` (useNexusSynchronizer), PRV-02 corrigé le 09/12.
+  const charge={session:{players:s.players,customGameDrivers:[d],customSheetTemplates:[t]}};
   const apres=caviarderPourLesJoueurs(charge,occulte.id);
   const fiche=apres.session.players.flatMap(p=>p.characters).find(p=>p.id===occulte.id).sheetData;
   const restants=['fluide','modificateur_magie_blanche','modificateur_magie_noire','lame_secrete','notes'].filter(k=>Object.hasOwn(fiche,k));

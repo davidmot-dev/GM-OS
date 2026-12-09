@@ -12,6 +12,8 @@ Demande de David, le 09/12/2026 : « GM-OS Campagnes de test — Maléfice ». R
 
 ## Anomalie PRV-02 — à reprendre avant la validation des droits joueur
 
+> **Corrigé le 09/12 par Claude Code** (registre § 345) : `caviarderPourLesJoueurs` retire les champs des sections `reserveeAuMJ`, gabarit par gabarit ; l'assertion passe, sur une charge qui nomme ses gabarits `customSheetTemplates`, comme la vraie synchronisation. Le texte ci-dessous décrit l'état d'avant.
+
 **Le filtre natif laisse passer les cinq champs secrets de Maléfices dans `sheetData`.** La section `reserveeAuMJ` est retirée de l’affichage par `sectionsDuJoueur`, mais `caviarderPourLesJoueurs` conserve `fluide`, `modificateur_magie_blanche`, `modificateur_magie_noire`, `lame_secrete` et `notes`. L’assertion qui attend leur absence échoue et reste en échec dans les rapports ; elle n’est ni ignorée, ni inversée, ni marquée comme succès attendu.
 
 Preuve et reproduction : [test du lot](../../outils/campagnes-de-recette/malefices.test.ts), cas « PRV-02 — la charge joueur ne reçoit pas les cinq champs secrets de Maléfices ». La charge utilise uniquement les profils synthétiques de cette campagne. Ce constat porte sur la fonction native de filtrage ; aucune tablette physique ni capture réseau d’une application en cours n’a été essayée. Réserver la préparation au côté meneur tant que la confidentialité n’a pas été corrigée puis retestée. Les cas humains PRV-01 et PRV-02 restent NON TESTÉ.

@@ -31,7 +31,17 @@ import { idsDesCosmsCourants } from '../../session/logic/cosmsCourants';
 import { useOrdreDuTourStore } from '../../combat/useOrdreDuTourStore';
 import { effetsDuRound } from '../../combat/logic/paquetDAction';
 import { filDuLecteur } from '../../../../electron/destinatairesDesMessages';
-import { caviarderPourLesJoueurs } from '../logic/caviardageDesJoueurs';
+import { caviarderPourLesJoueurs, champsDuMeneur } from '../logic/caviardageDesJoueurs';
+
+/**
+ * Les champs des sections réservées au meneur, lus dans le magasin (PRV-02, 09/12) : la charge
+ * d'un envoi différentiel ne porte pas les gabarits, le magasin si. Une fiche sans gabarit (un
+ * combattant) prend celui du pilote actif.
+ */
+const champsDuMeneurDuMagasin = () => {
+    const s = useSessionOSStore.getState();
+    return champsDuMeneur(s.customSheetTemplates, s.getActiveDriver()?.templateId);
+};
 
 /**
  * Intervalle minimal entre deux synchronisations **forcées**.
@@ -126,8 +136,9 @@ export const useNexusSynchronizer = (isMainPC: boolean) => {
             if (Object.keys(payload).length > 0 && window.appBridge) {
                 window.appBridge.remote?.sendSync?.(payload, 'remote');
                 window.appBridge.remote?.sendSync?.(payload, 'gm');
-                window.appBridge.remote?.sendSync?.(caviarderPourLesJoueurs(payload), 'player');
-                window.appBridge.remote?.sendSync?.(caviarderPourLesJoueurs(payload), 'hub');
+                const pourLaTable = caviarderPourLesJoueurs(payload, undefined, champsDuMeneurDuMagasin());
+                window.appBridge.remote?.sendSync?.(pourLaTable, 'player');
+                window.appBridge.remote?.sendSync?.(pourLaTable, 'hub');
             }
         } catch (e) {
             console.error(`[NexusSync] Fast-Sync Error (${segmentName}):`, e);
@@ -641,7 +652,7 @@ export const useNexusSynchronizer = (isMainPC: boolean) => {
                   (`lectureDuMeneur`) et les `gmNotes` des lieux, des campagnes et
                   des personnages, qui partaient sur chaque tablette.
                 */
-                const playerDiff = caviarderPourLesJoueurs(JSON.parse(JSON.stringify(diffPayload))) as DonneesDuHub;
+                const playerDiff = caviarderPourLesJoueurs(JSON.parse(JSON.stringify(diffPayload)), undefined, champsDuMeneurDuMagasin()) as DonneesDuHub;
 
                 window.appBridge.remote?.sendSync?.(playerDiff, 'player');
                 window.appBridge.remote?.sendSync?.(playerDiff, 'hub'); // Ensuring Hubs get the player-sanitized data too

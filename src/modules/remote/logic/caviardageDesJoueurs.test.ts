@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { caviarderPourLesJoueurs, MASQUE } from './caviardageDesJoueurs';
+import { caviarderPourLesJoueurs, champsDuMeneur, MASQUE, sansLesChampsDuMeneur } from './caviardageDesJoueurs';
 import { CLE_PROGRESSION_ALIEN } from '../../dice/systemes/progressionAlien';
 
 /**
@@ -180,5 +180,60 @@ describe('le Temps sacré de RuneQuest', () => {
             expect(JSON.stringify(c)).not.toContain('SECRET-SCANDALE');
         }
         expect(charge).toEqual(avant);
+    });
+});
+
+/**
+ * PRV-02 (09/12/2026) : les champs d'une section réservée au meneur (`reserveeAuMJ`) — la « Fiche
+ * du meneur » de Maléfices — ne partent pas vers la table, même si la tablette ne les affiche pas.
+ */
+describe('les sections réservées au meneur (PRV-02)', () => {
+    const malefices = {
+        id: 'tpl-malefices',
+        sections: [
+            { id: 'capacites', fields: [{ id: 'habilete' }] },
+            { id: 'fiche_meneur_secret', reserveeAuMJ: true, fields: [
+                { id: 'fluide' }, { id: 'modificateur_magie_blanche' }, { id: 'modificateur_magie_noire' }, { id: 'lame_secrete' }, { id: 'notes' }] },
+        ],
+    };
+    const autre = { id: 'tpl-autre', sections: [{ id: 'notes', fields: [{ id: 'notes' }] }] };
+    const fiche = { habilete: 12, fluide: 9, modificateur_magie_blanche: -3, modificateur_magie_noire: 2, lame_secrete: 'Le Diable', notes: 'SECRET-PRV' };
+    const personnages = [
+        { id: 'diane', templateId: 'tpl-malefices', sheetData: { ...fiche } },
+        { id: 'autre', templateId: 'tpl-autre', sheetData: { notes: 'publiques' } },
+    ];
+    const secrets = ['fluide', 'modificateur_magie_blanche', 'modificateur_magie_noire', 'lame_secrete', 'notes'];
+
+    it('une synchronisation complète porte ses gabarits : les cinq champs ne partent pas', () => {
+        const charge = { session: { players: [{ id: 'p', characters: personnages }], customSheetTemplates: [malefices, autre] } };
+        const avant = JSON.stringify(charge);
+        const c = caviarderPourLesJoueurs(charge, 'diane');
+        const diane = c.session.players[0].characters[0].sheetData as Record<string, unknown>;
+        expect(secrets.filter(k => k in diane)).toEqual([]);
+        expect(diane.habilete).toBe(12);
+        // Un autre jeu garde ses notes : la règle va gabarit par gabarit.
+        expect(c.session.players[0].characters[1].sheetData).toEqual({ notes: 'publiques' });
+        expect(JSON.stringify(c)).not.toContain('SECRET-PRV');
+        expect(JSON.stringify(charge)).toBe(avant);
+    });
+
+    it('un envoi différentiel sans gabarits : l’émetteur passe les champs lus dans le magasin', () => {
+        const charge = { session: { players: [{ id: 'p', characters: personnages }] } };
+        expect(JSON.stringify(caviarderPourLesJoueurs(charge))).toContain('SECRET-PRV');
+        const c = caviarderPourLesJoueurs(charge, undefined, champsDuMeneur([malefices, autre], 'tpl-malefices'));
+        expect(JSON.stringify(c)).not.toContain('SECRET-PRV');
+        expect(c.session.players[0].characters[1].sheetData).toEqual({ notes: 'publiques' });
+    });
+
+    it('un combattant sans gabarit prend celui du pilote actif ; la diffusion du combat est filtrée', () => {
+        const charge = { combat: { combatants: [{ id: 'c1', isPlayer: false, statuses: [], sheetData: { ...fiche } }], round: 1 } };
+        const c = sansLesChampsDuMeneur(charge, champsDuMeneur([malefices], 'tpl-malefices'));
+        expect(c.combat.combatants[0].sheetData).toEqual({ habilete: 12 });
+        // Sans pilote actif connu, rien n'est retiré à une fiche sans gabarit.
+        expect(sansLesChampsDuMeneur(charge, champsDuMeneur([malefices])).combat.combatants[0].sheetData).toEqual(fiche);
+    });
+
+    it('les champs se lisent section par section ; un gabarit sans section réservée n’en a aucun', () => {
+        expect(champsDuMeneur([malefices, autre], 'tpl-autre')).toEqual({ parGabarit: { 'tpl-malefices': secrets } });
     });
 });

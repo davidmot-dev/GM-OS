@@ -31,6 +31,7 @@ import { impactDeTorg } from './logic/impactDeTorg';
 import { horlogeDeDefaite } from './logic/TacheDeDefaite';
 import { lireDune, santeDuConflitDune } from '../dice/systemes/duneRegles';
 import { comparerLInitiative, departager } from './logic/departageDInitiative';
+import { champsDuMeneur, sansLesChampsDuMeneur } from '../remote/logic/caviardageDesJoueurs';
 import { estHorsDeCombat, santeDeDepart, valeurDuChamp, santeAlignee, santePrincipaleDeLaFiche, santeDeLaFicheDuCombattant, champDeSantePrincipale } from './logic/SanteDuCombattant';
 import { armureDeLAdversaire } from './logic/attaqueDeLAdversaire';
 import { coupSurLAdversaire, estUnAdversaireAutonome } from './logic/adversairesDeDegenesis';
@@ -896,9 +897,21 @@ export const useCombatStore = create<CombatState>()(
                     return n === 'invisible' || n === 'invisibilité' || n === 'caché' || n === 'hidden';
                 }));
                 
-                bridge.remote.sendSync(caviarderObjectifsAlien({
+                /*
+                  PRV-02 (09/12) : la fiche d'un combattant porte aussi les champs réservés au meneur
+                  (le Fluide d'un PNJ de Maléfices). Cette diffusion part sans rôle et le serveur ne
+                  connaît pas les gabarits : on les retire ici. Le meneur les garde dans son magasin.
+                */
+                let reserves = champsDuMeneur(undefined);
+                try {
+                    const session = (window as unknown as {
+                        useSessionOSStore?: { getState: () => { customSheetTemplates?: { id?: unknown; sections?: unknown }[]; getActiveDriver?: () => { templateId?: string } | null } };
+                    }).useSessionOSStore?.getState();
+                    reserves = champsDuMeneur(session?.customSheetTemplates, session?.getActiveDriver?.()?.templateId);
+                } catch { /* sans magasin, rien à retirer */ }
+                bridge.remote.sendSync(caviarderObjectifsAlien(sansLesChampsDuMeneur({
                     combat: { combatants: resolvedCombatants, currentTurnIdx, round, isCombatProjected }
-                }));
+                }, reserves)));
             },
 
             addCombatant: (combatant) => {
