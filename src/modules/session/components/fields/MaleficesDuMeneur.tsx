@@ -21,7 +21,7 @@ import { ResolvedImage } from '../../../../components/ResolvedImage';
 const etiquette = 'font-black uppercase tracking-widest text-ui-9 text-app-text/60';
 const bouton = 'px-2 py-0.5 rounded-md border border-app-border/40 text-ui-10 font-bold hover:border-accent/50 disabled:opacity-30';
 const champ = 'bg-app-surface border border-app-border/40 rounded px-1 py-0.5';
-const secret = 'px-1 rounded bg-red-900/40 text-red-200 text-ui-9 font-black uppercase tracking-widest';
+const secret = 'px-1 rounded bg-etat-danger/15 text-etat-danger text-ui-9 font-black uppercase tracking-widest';
 
 interface Tirage { numero: number; aLEndroit: boolean }
 
@@ -181,7 +181,7 @@ export const MaleficesDuMeneur: React.FC<{
                                 </span>
                             )}
                             {palier && (
-                                <span className="font-bold text-red-300">
+                                <span className="font-bold text-etat-danger">
                                     {palier === 'perdu' ? `${nomDeLaCaracteristique} à ${apres} : le personnage est perdu (p. 241).` : `${nomDeLaCaracteristique} à ${apres} : le comportement s’altère (p. 240).`}
                                 </span>
                             )}
