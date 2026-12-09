@@ -7,7 +7,7 @@ sources: "Nephilim Légende - Système de règles, Nephilim5 - Livre 0 - Nephili
 sections: "« Le round » ; « Ordre des actions » ; « Initiative » ; « Initiative variable » ; « Les actions de combat » ; « Lancement des sorts, invocations et formules »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: e3f0444d
 ---
 
@@ -34,11 +34,11 @@ L'initiative dépend de la nature du combattant (section « Initiative »). En c
 - Initiative PNJ: score de Menace.
 - Initiative créatures: Ka-Soleil ou Ka-élément.
 - Priorité Nephilim: 1 Point de Sapience.
-- Priorité PNJ: sacrifice de 1 Ka-Soleil (1 fois par combat).
+- Priorité PNJ Initié: sacrifice définitif de 1 degré de Ka-Soleil (1 fois par combat).
 - Initiative variable: valeur de base + 1D6 (un dé à six faces).
 - Préparation sort de Magie: 1 round.
 - Préparation invocation de Kabbale: degré de la créature en rounds, sauf Invocation rapide. Aucune action pendant la préparation (errata V1.3, p. 127).
-- Visée: +2 au tir par round visé (maximum +6; sans autre action ni défense).
+- Visée: +2 au tir par round visé (maximum +6; sans autre action ni défense). Arme à feu sans aucun round de visée: -4 (p. 130-131).
 - Déplacement de base: capacité de Mouvement (MV) en mètres.
 - Deuxième déplacement: possible sans attaque ni défense ce round.
 - Sprint: 3 fois la capacité de Mouvement (MV) sans autre action ce round.
@@ -59,7 +59,9 @@ Un personnage qui prépare un sort ne peut pas effectuer d'attaque durant l'inca
 
 Un combattant peut séquencer sa capacité de Mouvement avant et après son action (section « Le round »). Effectuer un second déplacement ou un sprint exige d'abandonner ses attaques ou défenses pour le round (section « Table des actions de combat communes »).
 
-En combat simplifié, l'initiative revient au groupe déclenchant les hostilités, à celui qui prend la surprise ou au groupe le plus nombreux (section « Le combat simplifié »).
+En combat simplifié, l'initiative revient au groupe qui déclenche les hostilités ou qui a la surprise ; sinon au groupe le plus nombreux ; à égalité, aux Nephilim. Un PS ou un degré de Ka-Soleil sacrifié permet toujours de prendre l'avantage (section « Le combat simplifié »).
 
 ## Non couvert
 rien
+
+*Relu le 2026-12-08 contre le livre (PDF = imprimée + 1) et l'errata V1.3 ; conforme, précisé : tir sans visée, combat simplifié (p. 125-127, 130-131, 134).*

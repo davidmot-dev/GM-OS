@@ -7,7 +7,7 @@ sources: "Nephilim5 - Livre 0 - Nephilim Quintessence.pdf"
 sections: "« Quel(s) style(s) pour Nephilim? » ; « Une atmosphère tout simplement! » ; « La mémoire perdue des destins » ; « La guerre occulte » ; « Le seuil du légendaire » ; « Pouvoir, magie et héros »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 95b4666b
 ---
 
@@ -30,7 +30,8 @@ Quatre grands archétypes d'ambiance définissent le registre des parties (secti
   2. La guerre occulte (centré sur l'action et les conflits de factions).
   3. Le seuil du légendaire (centré sur l'Urban Fantasy et le folklore proche).
   4. Pouvoir, magie et héros (centré sur l'épique, la magie et le combat contre l'Apocalypse).
-- Paliers de structuration symbolique des scénarios: 5 Ka-éléments, 3 étapes alchimiques, 10 Sephiroth de Kabbale.
+- Paliers de structuration symbolique des scénarios: les éléments, 3 étapes alchimiques, 10 Sephiroth de Kabbale.
+- Inspirations citées par les auteurs: Tim Powers, Umberto Eco, Borges (« L'Immortel »), Le Club Dumas, Imajica, Les Ailes du désir, L'Énigme sacrée (p. 26-27).
 - Orientation fondamentale: tonalité tournée vers la lumière, la beauté du monde et la quête de l'Agartha, à l'opposé d'un fantastique purement sombre.
 
 ## À la table
@@ -47,3 +48,5 @@ De plus, bien que le jeu aborde des thèmes sombres tels que la traque, les Chut
 
 ## Non couvert
 rien
+
+*Relu le 2026-12-08 contre le livre (PDF = imprimée + 1) ; conforme ; ajouté : inspirations des auteurs (p. 26-28).*

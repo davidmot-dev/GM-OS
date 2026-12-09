@@ -7,7 +7,7 @@ sources: "Nephilim Légende - Système de règles, Nephilim5 - Livre 0 - Nephili
 sections: "« Les Points de Sapience » ; « Le Pentacle » ; « La stase » ; « Les Chutes » ; « Le Khaïba » ; « La Narcose » ; « L’Ombre » ; « L’Alchimie »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 816b090c
 ---
 
@@ -21,39 +21,39 @@ Les Points de Sapience sont la ressource d'expérience et d'action, dépensée v
 ## Valeurs
 - Points de Sapience (expérience):
   - Mesure: illumination; Départ: 5 à 10; Min: 0; Max: illimité; se dépense.
-  - Variation: monte par expérience ou mise en jeu de Chute; descend par achat de degrés ou Effets Mnémos.
+  - Variation: monte de 1 sur une réussite critique d'un test de Ka ou de Ka-élément, du degré de la Chute mise en jeu (4 au plus), de 2 à 25 par enquête occulte résolue, de 5 à 10 par session ; descend par Effets Mnémos (1+, 3 ou 5+ PS), initiative (1 PS), et en fin de session par achat de degrés (valeur visée, Ka ×10) (p. 154-155).
 - Réserve de Stase (magie):
   - Mesure: énergie en stase; Départ: pleine (en quittant sa stase, le Nephilim la trouve remplie d’autant de degrés de Ka indifférencié que son Ka dominant — errata V1.3, p. 113); Min: 0; Max: Ka dominant; se dépense.
-  - Variation: monte en lieu magique; descend pour recharger le Pentacle.
+  - Variation: monte d'un degré par jour plongée dans un Plexus ou un Nexus ; descend pour absorber des dommages magiques, renforcer une approche (avant le test), aider un sort, ou nourrir un Effet Mnémos (p. 113).
 - Khaïba (corruption du Ka):
   - Mesure: dégradation du Ka; Départ: 0 à 2; Min: 0; Max: 10; s'accumule (monte si pire).
-  - Variation: monte sur maladresse d'Art occulte; descend sur critique magique ou Sapience.
-  - Seuils: 1-4 (symptômes), 5-7 (magie bloquée), 8-9 (PNJ monstrueux), 10 (mort).
+  - Variation: monte sur maladresse d'Art occulte; descend par les soins des Chutes (voir Cas limites).
+  - Seuils: 1-4 (symptômes), 5-7 (une pratique occulte interdite selon la forme), 8-9 (PNJ monstrueux), 10 (transformation irréversible, le Simulacre meurt).
 - Ombre (résurgence du Simulacre):
   - Mesure: emprise humaine; Départ: 0 à 2; Min: 0; Max: 10; s'accumule (monte si pire).
-  - Variation: monte sur maladresse de Vécu contemporain; descend sur critique ou Sapience.
-  - Seuils: 1-4 (pulsions), 5-7 (contrôle du corps), 8-9 (PNJ profane), 10 (dispersion).
+  - Variation: monte sur maladresse de Vécu contemporain; descend par les soins des Chutes.
+  - Seuils: 1-4 (pulsions), 5-7 (test quotidien de Ka-Soleil du Simulacre, qui peut reprendre le corps pour la journée), 8-9 (PNJ profane), 10 (dispersion).
 - Narcose (sommeil du Ka):
   - Mesure: engourdissement; Départ: 0 à 2; Min: 0; Max: 10; s'accumule (monte si pire).
-  - Variation: monte sur Effet Jésus sans stase; descend sur critique ou Sapience.
-  - Seuils: 1-4 (attachement), 5-7 (perte de Ka), 8-9 (PNJ engourdi), 10 (sommeil).
+  - Variation: monte quand, après un Effet Jésus, le Nephilim ne peut réintégrer sa stase, ou dans une stase brisée (test de Ka dominant hebdomadaire); descend par les soins des Chutes.
+  - Seuils: 1-4 (attachement), 5-7 (prisonnier du lieu, sinon perte de Ka dominant), 8-9 (PNJ incrusté dans le lieu), 10 (irréversible).
 - Materiae Primae (alchimie):
-  - Mesure: substances; Départ: 0; Min: 0; Max: Alchimie + Ka-élément; se dépense.
+  - Mesure: substances, une jauge par Ka-élément dont l'alchimiste connaît une formule; Départ: pleine (errata V1.3, p. 57); Min: 0; Max: Arts occultes d'Alchimie + Ka-élément correspondant, +1 par PS dépensé en fin de session (p. 155, 219); se dépense.
   - Variation: monte par récolte magique; descend pour fabriquer des formules.
 
 ## À la table
-En cours de jeu, le joueur gère individuellement ses ressources sur sa feuille de personnage (section « Le Pentacle »). Lors d'une résolution, il peut dépenser un Point de Sapience pour déclencher un Effet Mnémos et ajouter un bonus à son jet, ou pour agir en toute priorité durant l'initiative (section « Les Points de Sapience », section « Ordre des actions »). Les Points de Sapience s'acquiert à la fin des aventures ou en choisissant volontairement d'augmenter l'une de ses jauges de Chute (section « L’expérience », section « Les Chutes »).
+En cours de jeu, le joueur gère individuellement ses ressources sur sa feuille de personnage (section « Le Pentacle »). Lors d'une résolution, il peut dépenser un Point de Sapience pour déclencher un Effet Mnémos et ajouter un bonus à son jet, ou pour agir en toute priorité durant l'initiative (section « Les Points de Sapience », section « Ordre des actions »). Les Points de Sapience s'acquièrent sur une réussite critique, à la résolution d'une enquête occulte, en fin de session, ou en mettant en jeu une Chute de degré 1 à 4 (section « L’expérience », section « Mise en jeu d'une Chute »).
 
-Lorsqu'une maladresse survient sur un test d'Art occulte ou de Vécu contemporain, le joueur augmente respectivement la jauge de Khaïba ou la jauge d'Ombre du nombre de degrés indiqués (section « Le Khaïba », section « L’Ombre »). De même, un traumatisme lié à la destruction du Simulacre sans stase augmente la jauge de Narcose (section « La Narcose »).
+Lorsqu'une maladresse survient sur un test d'Art occulte ou de Vécu contemporain, le joueur augmente d'un degré la jauge de Khaïba ou la jauge d'Ombre respectivement (section « Le Khaïba », section « L’Ombre »). Un Nephilim qui, après un Effet Jésus, ne peut réintégrer sa stase prend des degrés de Narcose (section « La Narcose »).
 
 En Alchimie, le joueur dépense les unités de sa jauge de Materiae Primae pour préparer ses formules dans ses Constructs, puis recharge sa réserve lors de récoltes en lieux magiques (section « L’Alchimie »).
 
 ## Cas limites
-Si un Nephilim dépense des Points de Sapience pour augmenter un Ka-élément, un Vécu ou un Art occulte, cette dépense est définitive et ne peut pas être annulée (section « Les Points de Sapience »).
+Les achats de degrés (Ka, métamorphe, Quête, Savoir, Art occulte, Vécu passé) ne se font qu'en fin de session, pour un élément relié au scénario et déjà possédé au degré 1 ; le coût est la valeur visée, multipliée par 10 pour le Ka, et démultiplié au-delà de 5 et de 10 (section « L'expérience »).
 
-Lorsqu'une jauge de Chute (Khaïba, Ombre ou Narcose) atteint le degré cinq à sept, le Nephilim subit des incapacités majeures, comme l'impossibilité de pratiquer la magie ou la perte temporaire du contrôle de son corps (section « Les Chutes »). Aux degrés huit et neuf, le personnage devient un Personnage Non Joueur contrôlé par le Meneur de Jeu (section « Les Chutes »). Au degré dix, le personnage est définitivement perdu par mort, dispersion ou enracinement (section « Le Khaïba », section « L’Ombre », section « La Narcose »).
+Lorsqu'une jauge de Chute (Khaïba, Ombre ou Narcose) atteint le degré cinq à sept, le Nephilim subit des incapacités majeures, comme l'interdiction d'une pratique occulte ou la perte temporaire du contrôle de son corps (section « Les Chutes »). Aux degrés huit et neuf, le personnage devient un Personnage Non Joueur contrôlé par le Meneur de Jeu (section « Les Chutes »). Au degré dix, le personnage est définitivement perdu par mort, dispersion ou enracinement (section « Le Khaïba », section « L’Ombre », section « La Narcose »).
 
-Un Nephilim peut dépenser un Point de Sapience pour réduire d'un degré l'une de ses jauges de Chute lorsqu'il accomplit un haut fait occultiste ou lors d'une réussite critique en Science occulte (section « L’expérience », section « Les Chutes »).
+Une Chute baisse d'un degré avec le Point de Sapience d'une réussite critique en Science occulte, un Point de Sapience gagné en résolvant une enquête occulte, un rituel de l'Arcane XIV, ou un séjour dans un Nexus d'autant de semaines que le degré de la Chute la plus haute (section « L’expérience », section « Les Chutes »).
 
 La capacité maximale de la réserve de Stase dépend directement du niveau du Ka dominant: si le Ka dominant diminue (notamment à cause de l'orichalque), le plafond maximal de la réserve de Stase baisse immédiatement d'autant (section « La stase », section « L’orichalque »).
 
@@ -63,3 +63,5 @@ La capacité maximale de la réserve de Stase dépend directement du niveau du K
 
 ## Non couvert
 rien
+
+*Relu le 2026-12-08 contre le livre (PDF = imprimée + 1) et l'errata V1.3 ; corrigé : gains et usages des PS, usages de la stase, Chutes (seuils, guérison), Materiae Primae pleines au départ (p. 57, 113, 149-151, 154-155, 219).*

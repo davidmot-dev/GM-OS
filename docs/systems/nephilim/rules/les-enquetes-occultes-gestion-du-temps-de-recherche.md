@@ -7,7 +7,7 @@ sources: "Nephilim Légende - Système de règles, Nephilim5 - Livre 0 - Nephili
 sections: "« Les enquêtes occultes » ; « Temps nécessaire pour obtenir un indice » ; « Unité de durée » ; « Temps de recherche » ; « Résoudre une enquête occulte » ; « Faire baisser le temps de recherche »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 291eb234
 ---
 
@@ -21,6 +21,7 @@ La durée pour obtenir un indice dépend de l'écart entre le degré de la piste
 Les Nephilim peuvent réduire cette durée via des ressources, l'aide d'une fraternité ou en dépensant des Points de Sapience pour un Effet Mnémos (section « Faire baisser le temps de recherche »).
 
 ## Valeurs
+- Élément au degré de l'indice ou plus: l'indice est connu immédiatement (ou l'enquêteur sait où le trouver).
 - Formule de l'unité de durée: degré de l'indice moins degré de l'élément utilisé.
 - Formule du temps de recherche: (11 moins Ka-Air du Nephilim) unités de durée.
 - Échelle des unités de durée (du meilleur au pire):
@@ -40,24 +41,27 @@ Les Nephilim peuvent réduire cette durée via des ressources, l'aide d'une frat
   - Ressource ou aide appropriée: -1 degré par élément.
   - Degré de fraternité: -1 degré (1 à 3), -2 degrés (4 à 6), -3 degrés (7 à 9), -4 degrés (10+).
   - Réduction maximale cumulée: 4 degrés au total.
-- Piste erronée: perte de 1 unité de temps au maximum.
+- Élément inadéquat: perte d'une unité de temps au plus, celle du degré de l'indice (piste simple) ou de l'indice le plus faible (piste complexe).
+- Prérequis (bibliothèque ordinaire, ordinateur connecté): ne réduisent rien. Aucun Vécu ne réduit directement le temps.
 - Gains en Points de Sapience: enquête simple (2 à 5 Points de Sapience), standard (4 à 10 Points de Sapience), complexe (jusqu'à 25 Points de Sapience).
 
 ## À la table
-Lors d'une enquête occulte, le Meneur de Jeu présente aux joueurs les pistes à suivre pour percer un mystère, chacune étant caractérisée par un degré de difficulté (section « Les enquêtes occultes »). Le joueur choisit l'élément de son personnage (Vécu passé, Vécu contemporain ou Science occulte) qu'il souhaite mobiliser pour exploiter la piste (section « Les enquêtes occultes »).
+Lors d'une enquête occulte, le Meneur de Jeu présente aux joueurs les pistes à suivre pour percer un mystère, chacune étant caractérisée par un degré de difficulté (section « Les enquêtes occultes »). Le joueur choisit l'élément de son personnage (un Vécu, un Savoir ésotérique, une Quête, une Science occulte…) qu'il souhaite mobiliser pour exploiter la piste (section « Les enquêtes occultes »). Si son degré atteint celui de l'indice, il connaît la réponse ou sait où la trouver (section « Choix de la piste »).
 
 Le Meneur de Jeu soustrait le degré de l'élément du Nephilim du degré de la piste pour déterminer la différence, ce qui donne l'unité de durée de la recherche, allant des secondes aux ères (section « Temps nécessaire pour obtenir un indice », section « Unité de durée »). Pour calculer le temps de recherche effectif, le Meneur de Jeu multiplie cette unité de durée par le facteur égal à onze moins le Ka-Air du personnage (section « Temps de recherche »).
 
-Pendant cette période d'investigation, le joueur peut choisir d'activer divers leviers pour réduire le délai: solliciter l'aide de sa fraternité, employer une ressource matérielle adéquate ou dépenser trois Points de Sapience pour déclencher un Effet Mnémos (section « Faire baisser le temps de recherche »). Chaque moyen réduit la durée de la recherche d'un degré sur l'échelle des unités de temps (section « Faire baisser le temps de recherche »).
+Pendant cette période d'investigation, le joueur peut choisir d'activer divers leviers pour réduire le délai: solliciter l'aide de sa fraternité, employer une ressource matérielle adéquate ou dépenser trois Points de Sapience pour déclencher un Effet Mnémos (section « Faire baisser le temps de recherche »). Chaque moyen réduit la durée de la recherche d'un degré sur l'échelle des unités de temps ; le degré d'une fraternité dont la Quête correspond à la piste en retire de un à quatre (section « Faire baisser le temps de recherche »).
 
 ## Cas limites
-Si la recherche porte sur une fausse piste ou une fausse piste délibérément posée par un adversaire, le Nephilim ne perd au maximum qu'une seule unité de temps avant de réaliser que la piste ne mène à rien (section « Résoudre une enquête occulte »).
+Si le Nephilim suit une piste sans élément adéquat, il perd au plus une unité de temps — celle du degré de l'indice, ou de l'indice le plus faible d'une piste complexe — avant de réaliser qu'il s'est trompé de piste (section « Choix de la piste »).
 
 Le cumul des réductions de temps obtenues par la fraternité, les ressources et les Effets Mnémos ne peut en aucun cas dépasser quatre degrés au total sur l'échelle des durées (section « Faire baisser le temps de recherche »).
 
-Lorsque plusieurs Nephilim mènent l'enquête conjointement sur la même piste, ils utilisent la valeur du meilleur élément présent dans le groupe pour déterminer la différence de degré, et le Ka-Air du personnage le plus rapide pour appliquer le multiplicateur de temps (section « Temps de recherche »).
+Une enquête peut être menée seul ou en équipe ; l'aide d'un autre Nephilim compte comme une ressource et retire un degré (section « Faire baisser le temps de recherche »). Mener une enquête occulte peut entraîner un Effet Rosenkreutz (section « Les enquêtes occultes »).
 
-À l'issue de l'enquête, la résolution permet d'octroyer des Points de Sapience au groupe en fonction de la complexité globale de l'intrigue résolue (section « Résoudre une enquête occulte »).
+À l'issue de l'enquête, le MJ attribue ses Points de Sapience aux PJ selon leur contribution, avec un bonus s'ils ont identifié les pistes eux-mêmes (section « Résolution de l'enquête »).
 
 ## Non couvert
 rien
+
+*Relu le 2026-12-08 contre le livre (PDF = imprimée + 1) ; corrigé : piste suivie sans élément adéquat, enquête en équipe (le meilleur élément et le Ka-Air le plus rapide n'existent pas) ; ajouté : indice connu d'emblée, prérequis (p. 140-143).*

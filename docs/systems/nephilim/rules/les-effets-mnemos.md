@@ -7,22 +7,22 @@ sources: "Nephilim Légende - Système de règles, Nephilim5 - Livre 0 - Nephili
 sections: "« Les effets Mnémos » ; « Effet Mnémos en tant que Vécu » ; « Effet Mnémos en tant que bonus » ; « Faire baisser le temps de recherche » ; « Mise en jeu d’une Chute » ; « L’expérience »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: d35abf83
 ---
 
 # Les Effets Mnémos
 
 ## Règle
-L'Effet Mnémos est un souvenir oublié émergent du Pentacle ou de la stase pour procurer un avantage temporaire ou permanent (section « Les effets Mnémos »). Il s'active par la dépense de Points de Sapience sous deux formes:
+L'Effet Mnémos est un souvenir oublié que le Nephilim fait émerger de son Pentacle (ou des souvenirs recueillis dans sa stase) pour procurer un avantage temporaire ou permanent (section « Les effets Mnémos », section « La stase »). Il s'active par la dépense de Points de Sapience sous deux formes:
 - L'Effet Mnémos en tant que Vécu: s'utilise lorsqu'aucun Vécu ne s'applique à la situation (section « Effet Mnémos en tant que Vécu »). Le joueur rattache l'effet désiré à un Vécu passé. Il permet aussi d'accélérer une enquête occulte (section « Faire baisser le temps de recherche »).
 - L'Effet Mnémos en tant que bonus: s'utilise pour augmenter le degré d'un Vécu jugé insuffisant (section « Effet Mnémos en tant que bonus »). Le joueur ajoute un bonus en décrivant le souvenir associé (section « Effet Mnémos en tant que bonus »).
 
-Les Effets Mnémos permanents imposent des conditions d'utilisation restreintes (section « Effet Mnémos en tant que bonus »). Le terme désigne également les réminiscences spontanées vécues au contact d'un lieu sans dépense de Points de Sapience (section « Effet Mnémos en tant que bonus »).
+Un Effet Mnémos bonus rendu permanent exige des circonstances d'utilisation précises (section « Effet Mnémos en tant que bonus »). Il sert aussi à trancher un désaccord sur la validité d'un Vécu, pour l'action en cours seulement (section « Conflit autour du Vécu »).
 
 ## Valeurs
 - Effet Mnémos en tant que Vécu (dépense de Points de Sapience):
-  - Coût: 1 Point de Sapience par degré accordé.
+  - Coût: 1 Point de Sapience par degré accordé (au moins 1).
   - Seuil maximal: limité au degré du Vécu passé associé.
   - Durée: 1 action ou permanent pour +5 Points de Sapience.
   - Enquête occulte: 3 Points de Sapience pour réduire le temps de recherche de 1 degré.
@@ -32,7 +32,7 @@ Les Effets Mnémos permanents imposent des conditions d'utilisation restreintes 
 - Limites et règles particulières:
   - Maximum d'Effets Mnémos permanents: 1 ou 2 par Vécu.
   - Nouvel apprentissage: un Effet Mnémos permanent est requis pour acquérir un nouvel élément par l'expérience.
-  - Financement par Chute: la mise en jeu d'une Chute (1 à 4) offre 1 à 4 Points de Sapience temporaires dédiés aux Effets Mnémos.
+  - Financement par Chute: la mise en jeu d'une Chute (1 à 4) offre autant de Points de Sapience, réservés à un Effet Mnémos dans les heures qui suivent et perdus en fin de séance (p. 152).
 
 ## À la table
 Concrètement, le joueur déclenche un Effet Mnémos au moment où son personnage fait face à une épreuve où ses compétences actuelles sont absentes ou insuffisantes (section « Les effets Mnémos »).
@@ -46,9 +46,9 @@ Dans une phase d'enquête occulte, le joueur peut aussi consommer trois Points d
 ## Cas limites
 Un Effet Mnémos peut être rendu permanent si le joueur investit cinq Points de Sapience supplémentaires, mais ce souvenir fixé doit comporter des conditions d'activation bien précises définies avec le Meneur de Jeu (section « Effet Mnémos en tant que bonus »). Chaque Vécu passé ne peut accueillir qu'un nombre strictement limité d'Effets Mnémos permanents (section « Effet Mnémos en tant que bonus »).
 
-Lorsqu'un Nephilim manque de Points de Sapience pour activer un Effet Mnémos, il peut accepter la mise en jeu d'une de ses jauges de Chute (Khaïba, Ombre ou Narcose) située entre les degrés un et quatre (section « Mise en jeu d’une Chute »). Cela lui octroie immédiatement des Points de Sapience temporaires réservés à l'activation d'un Effet Mnémos, au prix d'une aggravation dramatique de sa Chute (section « Mise en jeu d’une Chute »).
-
-Enfin, certains Effets Mnémos dits spontanés s'imposent d'eux-mêmes au Nephilim lorsqu'il visite un lieu historique majeur ou un symbole occulte lié à ses vies passées, sans nécessiter la moindre dépense de Points de Sapience (section « Effet Mnémos en tant que bonus »).
+Lorsqu'un Nephilim manque de Points de Sapience pour activer un Effet Mnémos, il peut accepter la mise en jeu d'une de ses jauges de Chute (Khaïba, Ombre ou Narcose) située entre les degrés un et quatre (section « Mise en jeu d’une Chute »). Cela lui octroie immédiatement autant de Points de Sapience que le degré de la Chute, réservés à un Effet Mnémos ; la Chute n'augmente pas, mais le MJ la retournera contre lui au moment de son choix (section « Mise en jeu d’une Chute »).
 
 ## Non couvert
 rien
+
+*Relu le 2026-12-08 contre le livre (PDF = imprimée + 1) ; corrigé : mise en jeu d'une Chute (sans aggravation) ; retiré : Effets Mnémos spontanés sans dépense, absents du livre (p. 113, 118-119, 143, 152, 155).*

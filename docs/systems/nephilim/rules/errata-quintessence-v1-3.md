@@ -7,7 +7,7 @@ sources: "Errata Quintessence V1.3 (Les Héritiers de Babel, approuvé par Mném
 sections: "Partie I à V du Livre 0 Quintessence, première impression"
 genere_par: errata-officiel
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Errata Quintessence V1.3
@@ -144,3 +144,5 @@ mégalithes : l’errata n’en dit rien.
 
 ## Non couvert
 rien
+
+*Relu le 2026-12-08 contre l'errata V1.3 (18 pages, arbre de Kabbale lu en image) et le livre ; conforme (errata p. 3-18 ; livre p. 70, 137).*
