@@ -327,6 +327,22 @@ export function controlerLePilote(
                     `« ${champ.label} » prend son plafond sur « ${champ.maxSur} », absent de la fiche : il ne sera pas borné.`,
                 );
             }
+            // Les bornes demandées par le pilote (Rêve de Dragon, 09/12) : deux nombres dans l'ordre, sur un champ nombre.
+            if (champ.bornes !== undefined) {
+                const ou = `template.sections[${section.id}].fields[${champ.id}].bornes`;
+                const { min, max } = champ.bornes ?? {};
+                const lisible = (n: unknown) => n === undefined || (typeof n === 'number' && Number.isFinite(n));
+                if (champ.type !== 'number') {
+                    avertir(ou, `« ${champ.label} » déclare des bornes, mais seul un champ nombre les applique : elles seront ignorées.`);
+                } else if (!lisible(min) || !lisible(max) || (min === undefined && max === undefined)) {
+                    erreur(ou, `Les bornes de « ${champ.label} » demandent « min » ou « max » en nombres : la saisie ne serait pas bornée.`);
+                } else if (min !== undefined && max !== undefined && min > max) {
+                    erreur(ou, `Les bornes de « ${champ.label} » sont inversées (${min} > ${max}) : la saisie ne serait pas bornée.`);
+                } else if (typeof champ.defaultValue === 'number'
+                    && ((min !== undefined && champ.defaultValue < min) || (max !== undefined && champ.defaultValue > max))) {
+                    avertir(ou, `La valeur de départ de « ${champ.label} » (${champ.defaultValue}) sort de ses bornes : la fiche naîtrait en alerte.`);
+                }
+            }
             // L'icône d'une notion de jeu (registre § 322) : un nom du § 9 du contrat des thèmes.
             if (champ.icone !== undefined && !iconeValide(champ.icone)) {
                 avertir(

@@ -622,6 +622,24 @@ describe('ce qui ne se raccorde à rien est nommé', () => {
         ]);
     });
 
+    it('Rêve de Dragon (09/12) : les bornes d’un champ nombre, justes, inversées, illisibles ou hors d’un nombre', () => {
+        const constats = controlerLePilote({} as Partial<GameDriver>, {
+            sections: [{ id: 'jauges', label: 'Jauges', fields: [
+                { id: 'moral', label: 'Moral', type: 'number', defaultValue: 0, bornes: { min: -3, max: 3 } },
+                { id: 'destinee', label: 'Destinée', type: 'number', defaultValue: 0, bornes: { min: 7, max: 0 } },
+                { id: 'chance', label: 'Chance', type: 'number', defaultValue: 0, bornes: { max: 'sept' as unknown as number } },
+                { id: 'reve', label: 'Rêve', type: 'number', defaultValue: 9, bornes: { max: 7 } },
+                { id: 'notes', label: 'Notes', type: 'text', defaultValue: '', bornes: { max: 3 } },
+            ] }],
+        });
+        expect(constats.map(c => [c.ou, c.gravite])).toEqual([
+            ['template.sections[jauges].fields[destinee].bornes', 'erreur'],
+            ['template.sections[jauges].fields[chance].bornes', 'erreur'],
+            ['template.sections[jauges].fields[reve].bornes', 'avertissement'],
+            ['template.sections[jauges].fields[notes].bornes', 'avertissement'],
+        ]);
+    });
+
     it('le Fiel et la Menace de NOC, déclarés juste, passent', () => {
         const constats = controlerLePilote(
             {

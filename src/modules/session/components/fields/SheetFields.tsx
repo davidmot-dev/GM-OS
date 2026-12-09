@@ -3,6 +3,7 @@ import { CheckSquare, Square } from 'lucide-react';
 import type { SheetField } from '../../../../data/defaultSheetTemplates';
 import { Select, type SelectOption } from '../../../../components/common/Select';
 import { IconeDuChamp } from '../../../../components/socle/IconeDuChamp';
+import { bornesDuChamp, borner, horsBornes } from '../../logic/bornesDuChamp';
 
 /**
  * Une jauge de fiche — **à l'échelle du jeu, et lisible de loin**.
@@ -91,7 +92,12 @@ export const FieldNumber: React.FC<{
     /** Le plafond lu sur un autre champ (`maxSur`) : la Stase au Ka dominant. */
     plafond?: number;
 }> = ({ field, value, onChange, plafond }) => {
-    const auDela = plafond !== undefined && value > plafond;
+    // Le plafond (`maxSur`) et les bornes demandées par le pilote (`bornes`, RdD 09/12).
+    const bornes = bornesDuChamp(field, plafond);
+    const auDela = horsBornes(value, bornes);
+    const titre = bornes.min !== undefined && bornes.max !== undefined ? `${field.label} — de ${bornes.min} à ${bornes.max}`
+        : bornes.max !== undefined ? `${field.label} — au plus ${bornes.max}`
+        : bornes.min !== undefined ? `${field.label} — au moins ${bornes.min}` : field.label;
     return (
         <div className="flex items-center justify-between p-3 bg-app-bg/40 rounded-xl border border-app-border/40">
             <label htmlFor={field.id} className="text-ui-10 font-black uppercase tracking-widest text-app-text/40"><IconeDuChamp nom={field.icone} />{field.label}</label>
@@ -100,12 +106,10 @@ export const FieldNumber: React.FC<{
                     id={field.id}
                     type="number"
                     value={value}
-                    max={plafond}
-                    onChange={e => {
-                        const saisi = Number(e.target.value);
-                        onChange(plafond !== undefined ? Math.min(saisi, plafond) : saisi);
-                    }}
-                    title={plafond !== undefined ? `${field.label} — au plus ${plafond}` : field.label}
+                    min={bornes.min}
+                    max={bornes.max}
+                    onChange={e => onChange(borner(Number(e.target.value), bornes))}
+                    title={titre}
                     className={`w-16 bg-app-surface text-center font-mono text-sm font-bold rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-accent/40 ${auDela ? 'text-etat-danger' : 'text-app-text'}`}
                 />
                 {plafond !== undefined && (

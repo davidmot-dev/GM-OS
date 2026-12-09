@@ -27,6 +27,7 @@ import { estUneFicheDeVoyageur } from '../logic/ficheDeVoyageur';
 import { PanneauHautReveVoyageur } from './PanneauHautReveVoyageur';
 import { FaireUnPersonnageJoueur } from './TransformationDuPersonnage';
 import { IconeDuChamp } from '../../../components/socle/IconeDuChamp';
+import { bornesDuChamp, borner, horsBornes } from '../logic/bornesDuChamp';
 
 const ROLE_COLORS = {
     ally: 'bg-etat-succes/10 text-etat-succes border-etat-succes/20 hover:bg-etat-succes/20',
@@ -69,18 +70,24 @@ const FieldNumber: React.FC<{
     value: number;
     onChange: (val: number) => void;
     t: (key: string) => string;
-}> = ({ field, value, onChange }) => (
-    <div className="flex items-center justify-between gap-3 p-3 bg-app-bg/40 rounded-xl border border-app-border/40">
-        <label className="min-w-0 truncate text-ui-11 font-black uppercase tracking-wider text-app-text/60"><IconeDuChamp nom={field.icone} />{field.label}</label>
-        <input
-            type="number"
-            value={value ?? 0}
-            onChange={e => onChange(Number(e.target.value))}
-            className="w-16 shrink-0 bg-app-surface text-app-text text-center font-mono text-sm font-bold rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-accent/40"
-            title={field.label}
-        />
-    </div>
-);
+}> = ({ field, value, onChange }) => {
+    // Les bornes demandées par le pilote (`bornes`, Rêve de Dragon 09/12), comme sur la fiche du PJ.
+    const bornes = bornesDuChamp(field);
+    return (
+        <div className="flex items-center justify-between gap-3 p-3 bg-app-bg/40 rounded-xl border border-app-border/40">
+            <label className="min-w-0 truncate text-ui-11 font-black uppercase tracking-wider text-app-text/60"><IconeDuChamp nom={field.icone} />{field.label}</label>
+            <input
+                type="number"
+                value={value ?? 0}
+                min={bornes.min}
+                max={bornes.max}
+                onChange={e => onChange(borner(Number(e.target.value), bornes))}
+                className={`w-16 shrink-0 bg-app-surface text-center font-mono text-sm font-bold rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-accent/40 ${horsBornes(Number(value ?? 0), bornes) ? 'text-etat-danger' : 'text-app-text'}`}
+                title={field.label}
+            />
+        </div>
+    );
+};
 
 const FieldText: React.FC<{
     field: SheetField;

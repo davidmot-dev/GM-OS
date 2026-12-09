@@ -19,6 +19,15 @@ export interface SheetField {
      */
     maxSur?: string;
     /**
+     * **Les bornes d'un champ nombre, quand le pilote les demande** — Rêve de Dragon,
+     * 2026-12-09 : la Destinée va de 0 à 7, le Moral de −3 à +3 (livre 2.3.1). La saisie
+     * est ramenée entre les deux, une valeur déjà au-dehors s'affiche en alerte.
+     * Distinct de `max`, que dix-sept pilotes forgés posent sur des champs nombre sans
+     * l'avoir vérifié au livre : David a choisi le 09/12 « sur demande du pilote », pour
+     * qu'un maximum faux de la Forge ne bloque jamais une valeur juste.
+     */
+    bornes?: { min?: number; max?: number };
+    /**
      * **Le nom de ce champ est écrit sur la fiche** — Nephilim, 2026-10-17. Les
      * Vécus sont des lignes libres : « Médecin » à 4, « Templier » à 6. Le
      * degré est ce champ ; son nom, celui qu'on désigne ici. Le menu du jet

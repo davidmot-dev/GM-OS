@@ -25,6 +25,34 @@ const RENDUS: [string, (f: SheetField) => React.ReactElement][] = [
     ['échelle', f => <FieldRating field={f} value={1} onChange={rien} />],
 ];
 
+describe('les bornes d’un champ nombre, sur demande du pilote (Rêve de Dragon, 09/12)', () => {
+    it('la saisie du Moral est ramenée entre −3 et +3 ; un max de pilote forgé reste sans effet', async () => {
+        const { fireEvent } = await import('@testing-library/react');
+        const recus: number[] = [];
+        const moral: SheetField = { id: 'moral', label: 'Moral', type: 'number', defaultValue: 0, bornes: { min: -3, max: 3 } };
+        const { container } = render(<FieldNumber field={moral} value={0} onChange={v => recus.push(v)} />);
+        const saisie = container.querySelector('input') as HTMLInputElement;
+        expect(saisie.min).toBe('-3');
+        expect(saisie.max).toBe('3');
+        fireEvent.change(saisie, { target: { value: '5' } });
+        fireEvent.change(saisie, { target: { value: '-7' } });
+        expect(recus).toEqual([3, -3]);
+        cleanup();
+
+        const force: SheetField = { id: 'force', label: 'Force', type: 'number', defaultValue: 1, max: 5 };
+        const libre: number[] = [];
+        const rendu = render(<FieldNumber field={force} value={1} onChange={v => libre.push(v)} />);
+        fireEvent.change(rendu.container.querySelector('input') as HTMLInputElement, { target: { value: '8' } });
+        expect(libre).toEqual([8]);
+    });
+
+    it('une valeur déjà hors bornes s’affiche en alerte', () => {
+        const destinee: SheetField = { id: 'destinee', label: 'Destinée', type: 'number', defaultValue: 0, bornes: { min: 0, max: 7 } };
+        const { container } = render(<FieldNumber field={destinee} value={9} onChange={rien} />);
+        expect((container.querySelector('input') as HTMLInputElement).className).toContain('text-etat-danger');
+    });
+});
+
 describe('l’icône du champ dans la fiche (C3)', () => {
     it.each(RENDUS)('champ %s : l’icône déclarée précède le libellé', (_nom, rendu) => {
         const { container } = render(rendu(champ('number', 'humanite')));
