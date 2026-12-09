@@ -1,6 +1,6 @@
 # 🐉 Jeu — Rêves de Dragons
 
-> **Pilote décrit :** « Rêve de Dragon » **2.0.0**, exporté le 2026-10-24 (`Export Dirvers/corriges/RDD_driver_gmos_finir.gmos-driver`), selon le livre 2.3.1 : le pilote relié au Livret du voyageur, avec le **round en sept phases**. Suivis R1–R7, Haut-Rêve, module TMR et fiche HTML raccordés dans GM-OS. Réimportez-le avec **Remplacer** : aucun identifiant ne change. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+> **Pilote décrit :** « Rêve de Dragon » **2.1.0**, exporté le 2026-12-09 (`Export Dirvers/corriges/Reve-de-Dragon-2.1.0.gmos-driver`), selon le livre 2.3.1. La 2.1.0 change à la 2.0.0 du 24/10 les **consignes de l'IA** (difficultés nommées, état général, p. 30-32) et **borne deux champs de la fiche** : les points de Destinée de 0 à 7, le Moral de −3 à +3 (p. 153, 158). Une saisie hors bornes est ramenée à la borne ; une valeur déjà au-dehors s'affiche en rouge. Les autres champs nombre ne sont pas bornés. La 2.0.0 : le pilote relié au Livret du voyageur, avec le **round en sept phases**. Suivis R1–R7, Haut-Rêve, module TMR et fiche HTML raccordés dans GM-OS. Réimportez-le avec **Remplacer** : aucun identifiant ne change. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
 Un d100 sous un **pourcentage**, lu dans la **table de résolution** du jeu, qui croise une
 caractéristique et un ajustement.

@@ -1,7 +1,9 @@
 # ✨ Jeu — Nephilim Légende
 
 > **Pilote décrit :** « Nephilim », exporté le 2026-10-22, **complété le 2026-10-23** (version 2.0.0,
-> `outils/nephilim-vecus/finir_nephilim.py`) : Conséquences au jet, lieu magique et conjonction,
+> `outils/nephilim-vecus/finir_nephilim.py`), **corrigé le 2026-12-09** (version 2.1.0,
+> `Export Dirvers/corriges/Nephilim-2.1.0.gmos-driver`, à réimporter avec « Remplacer ») : le Point de
+> Sapience de toute critique de Ka, approche comprise, et la description de la Jauge de Traque. La 2.0.0 apportait : Conséquences au jet, lieu magique et conjonction,
 > métamorphe, Effet Mnémos en tant que Vécu, Sacrifice, interdits du Khaïba, pacte de Kabbale, santé en
 > cases nommées, Chutes, stase et expérience. Il conserve tout ce qu'apportait la version du 18/10
 > (Arts au jet, suites des critiques, Stase et Effet Mnémos de bonus, Ka dominant, Alchimie et
@@ -77,8 +79,8 @@ Après le lancer, sous le résultat :
   quand le Seuil RK est dépassé.
 - **Sort raté** (pas une maladresse) : **Retenter (1 PS)** ou **Retenter (1 degré de stase)** paie et
   relance aussitôt (p. 183). Pas depuis un focus : c'est à la table de le dire.
-- **Critique d'un Art occulte** : le Point de Sapience peut **soigner aussitôt un degré de Chute** (Khaïba,
-  Ombre ou Narcose −1) ; il ne se note plus alors (p. 149).
+- **Critique d'un sort, d'une invocation ou d'une formule** : le Point de Sapience peut **soigner aussitôt
+  un degré de Chute** (Khaïba, Ombre ou Narcose −1) ; il ne se note plus alors (p. 154-155).
 
 ### Le pacte de Kabbale
 
@@ -166,7 +168,7 @@ sans vous.
 | Une Sephirah de **Kabbale** | Maladresse | +1 Khaïba ; le premier est de forme élémentaire (errata p. 198) | **Noter +1 Khaïba** |
 | Une Œuvre d'**Alchimie** | Maladresse | +1 Khaïba, de forme éthérale si c'est le premier ; Materiae Primae consommées, rien produit, Ka du construct −1, formule à ne plus retenter du scénario (errata p. 220) | **Noter +1 Khaïba** |
 | Le **Vécu du Simulacre** | Maladresse | +1 Ombre | **Noter +1 Ombre** |
-| Un **Art occulte** | Critique | +1 Point de Sapience, à dépenser aussitôt pour soigner un degré de Chute si l'on veut | **Noter +1 Sapience** |
+| Un **Art occulte**, une **approche** (Ka du Pentacle) ou un **construct** | Critique | +1 Point de Sapience sur tout test de Ka (p. 154) ; pour un sort, une invocation ou une formule, à dépenser aussitôt pour soigner un degré de Chute si l'on veut | **Noter +1 Sapience** |
 | Un **Vécu passé** | Maladresse | rien : la règle ne la fait rien coûter | — |
 
 Une fois noté, le bouton laisse place à ce qui a changé (« Khaïba : 2 → 3 »). La jauge ne dépasse
@@ -191,8 +193,8 @@ Six réserves au bandeau :
 | **Conjonction** | au meneur | Aucune, ou l'élément du jour ; le meneur en décide, le livre dit que la mécanique astrologique est brisée (p. 159) |
 | **Intensité** | au meneur, de 1 à 5 | 1 : conjonction simple (+1) ; 2 à 5 : Grande conjonction (±2 à ±5) |
 
-La Traque monte d'un jeton par scène d'approche, de Science occulte, de Vécu passé ou de recherche
-au-delà du Seuil RK : c'est vous qui l'ajoutez, GM-OS ne devine pas une scène. Pour juger du
+La Traque monte d'un jeton par scène de Science occulte, quel que soit le seuil (p. 145), et par scène
+d'approche, de Vécu passé ou de recherche au-delà du Seuil RK : c'est vous qui l'ajoutez, GM-OS ne devine pas une scène. Pour juger du
 dépassement, ajoutez à l'approche ou au Vécu les degrés de métamorphe visibles, et ceux de Khaïba et
 de Narcose **au-delà de 4** (errata p. 146).
 

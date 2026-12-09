@@ -1,6 +1,6 @@
 # 🌌 Jeu — NOC
 
-> **Pilote décrit :** « NOC » **2.4.0**, exporté le 2026-11-29, amélioré contre le livre de base et les règles de Cabale de *Diffractions obsidionales*. Quatre modules : Bureau de l’Administration, Sources et factions, Archives et cladogrammes, Éveil et Transcendance. Identifiants conservés ; champ Progression relié à la fiche existante. [Pilote à réimporter avec « Remplacer »](../../Export%20Dirvers/corriges/NOC-2.4.0.gmos-driver). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+> **Pilote décrit :** « NOC » **2.5.0**, exporté le 2026-12-09, amélioré contre le livre de base et les règles de Cabale de *Diffractions obsidionales*. La 2.5.0 retire le −1 au Talent de Recherché et de Possédé, absent du livre (p. 253-255), et réécrit les consignes de l’IA (« un drame baigné d’espoir », p. 266). Quatre modules : Bureau de l’Administration, Sources et factions, Archives et cladogrammes, Éveil et Transcendance. Identifiants conservés ; champ Progression relié à la fiche existante. [Pilote à réimporter avec « Remplacer »](../../Export%20Dirvers/corriges/NOC-2.5.0.gmos-driver). Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
 **NOC-M1 à NOC-M4 testés et validés par David le 04/12/2026.** Les contrôles et limites techniques de la vidéo restent décrits séparément ci-dessous.
 
@@ -274,14 +274,14 @@ La section **« Puiser dans ses réserves »** se lit sur la fiche du Héros et 
 
 ### Les malus de péril
 
-Les quatre jauges de péril pénalisent le jet, et **leurs malus se cumulent** :
+Les jauges de péril pénalisent le jet, et **leurs malus se cumulent** :
 
 | Jauge | À 5 points | À 8 points |
 | :--- | :--- | :--- |
 | Blessures | **Choqué** : −1 au Domaine | **Blessure lourde** : −1 au Talent |
 | Trauma | **Choqué** : −1 au Domaine | **Traumatisé** : −1 au Talent |
-| Traque | Signalé (sans malus au jet) | **Recherché** : −1 au Talent |
-| Noirceur | Teinté (sans malus au jet) | **Possédé** : −1 au Talent |
+| Traque | Signalé (sans malus au jet) | **Recherché** (sans malus au jet) |
+| Noirceur | Teinté (sans malus au jet) | **Possédé** (sans malus au jet) |
 
 Le panneau les nomme avant de lancer : « Malus : −1 au Domaine — Choqué (Blessures) ».
 

@@ -1,6 +1,6 @@
 # 🐙 Jeu — Cthulhu Hack
 
-> **Pilote décrit :** « Cthulhu Hack » **1.3.0**, exporté le 2026-12-06 (`Export Dirvers/corriges/Cthulhu-Hack-1.3.0.gmos-driver`), qui ne change au 1.2.0 du 19/11 que l'**icône de la Santé mentale** (ci-dessous), corrigé contre le livre français fourni par David ; le 1.1.0 du 23/10 a été essayé par David le 23/10/2026 ; le 1.2.0 y ajoute le **bestiaire du livre** (22 adversaires, p. 54-62). Réimportez-le avec **Remplacer** : aucun identifiant ne change. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+> **Pilote décrit :** « Cthulhu Hack » **1.4.0**, exporté le 2026-12-09 (`Export Dirvers/corriges/Cthulhu-Hack-1.4.0.gmos-driver`), qui ne change au 1.3.0 du 06/12 que les **consignes de l'IA** (Fortune, Avantages, « Oui, mais », Matériel, p. 29-43) ; le 1.3.0 changeait au 1.2.0 du 19/11 l'**icône de la Santé mentale** (ci-dessous), corrigé contre le livre français fourni par David ; le 1.1.0 du 23/10 a été essayé par David le 23/10/2026 ; le 1.2.0 y ajoute le **bestiaire du livre** (22 adversaires, p. 54-62). Réimportez-le avec **Remplacer** : aucun identifiant ne change. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
 Deux gestes : la **Sauvegarde**, un d20 sous la caractéristique, et les **dés d'usure**, des
 ressources qui sont des dés et qui s'épuisent. Autour d'eux : la **Fortune**, la **Folie
