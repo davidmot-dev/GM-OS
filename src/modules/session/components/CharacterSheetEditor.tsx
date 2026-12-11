@@ -4,6 +4,7 @@ import { etatDuPhysique, physiqueActuel } from '../../dice/systemes/potentielGar
 import { fractionDeVie } from '../../combat/logic/SanteDuCombattant';
 import { ficheDeTravellerAlignee } from '../../combat/logic/physiqueDeTraveller';
 import { piloteDuPersonnage } from '../logic/piloteDuPersonnage';
+import { identiteDuPersonnage } from '../../ai/identiteDuPersonnage';
 import { plafondDuChamp } from '../logic/plafondDuChamp';
 import { useImageStore } from '../../image/useImageStore';
 import { gmToast } from '../../../stores/useToastStore';
@@ -99,6 +100,11 @@ const CharacterSheetEditor: React.FC = () => {
      */
     const piloteDeLaFiche = React.useMemo(
         () => piloteDuPersonnage(editor.character, campaigns, customGameDrivers, activeCampaignId),
+        [campaigns, activeCampaignId, customGameDrivers, editor.character],
+    );
+    /** Le style de son jeu, montré dans la fenêtre du portrait : celui qui partira (2026-12-11). */
+    const identiteDuPortrait = React.useMemo(
+        () => identiteDuPersonnage(editor.character, campaigns, customGameDrivers, activeCampaignId),
         [campaigns, activeCampaignId, customGameDrivers, editor.character],
     );
 
@@ -1167,6 +1173,7 @@ const CharacterSheetEditor: React.FC = () => {
                 isGenerating={isGeneratingAIImage}
                 title={`Portrait IA : ${character.name}`}
                 placeholder="Ex: cape rouge déchirée, tatouages mystiques, regard d'acier..."
+                identite={identiteDuPortrait}
                 onGenerate={handleGeneratePortrait}
             />
         </div>

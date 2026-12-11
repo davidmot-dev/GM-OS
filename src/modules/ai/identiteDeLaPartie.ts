@@ -32,9 +32,16 @@ export function identiteDeLaPartie(): IdentiteVisuelle | null {
     return identiteEnVigueur(pilote, campagne);
 }
 
-/** Ce que la génération applique : rien quand le meneur l'a suspendue. */
-export function identiteAAppliquer(): IdentiteVisuelle | null {
-    return useIdentiteSuspendue.getState().suspendue ? null : identiteDeLaPartie();
+/**
+ * Ce que la génération applique : rien quand le meneur l'a suspendue.
+ *
+ * `choisie` est l'identité propre à l'image — celle du personnage dont on fait
+ * le portrait (2026-12-11, `identiteDuPersonnage`). Absente (`undefined`),
+ * c'est celle de la partie ; `null` veut dire « aucune », et se respecte.
+ */
+export function identiteAAppliquer(choisie?: IdentiteVisuelle | null): IdentiteVisuelle | null {
+    if (useIdentiteSuspendue.getState().suspendue) return null;
+    return choisie !== undefined ? choisie : identiteDeLaPartie();
 }
 
 /** La même, pour un écran : elle suit la campagne ouverte et les pilotes. */

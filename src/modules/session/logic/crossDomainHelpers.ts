@@ -1,5 +1,7 @@
 import { gmToast } from '../../../stores/useToastStore';
 import { invitePourUnIndice } from './inviteDImage';
+import { identiteDuPersonnage } from '../../ai/identiteDuPersonnage';
+import type { IdentiteVisuelle } from '../../../types/drivers';
 import type { LireLaSession, PoserLaSession } from '../store/contratDesSlices';
 import type {
     Campaign, Entity, AtlasMap, WikiEntry, EntityRelation, Acte, Scene, Clue,
@@ -131,11 +133,13 @@ async function demanderUneImage(
     quoi: string,
     invite: string,
     poser: (mediaId: string) => void,
+    /** L'identité propre à l'image (portrait de PJ) ; absente, celle de la partie. */
+    pour?: { identite: IdentiteVisuelle | null },
 ): Promise<void> {
     set({ isGeneratingAIImage: true });
     try {
         const { aiService } = await import('../../ai/AIService');
-        poser(await aiService.generateImage(invite));
+        poser(await aiService.generateImage(invite, undefined, pour));
     } catch (err) {
         const raison = err instanceof Error ? err.message : String(err);
         console.error(`[Image IA] ${quoi} :`, err);
@@ -191,8 +195,16 @@ export const handleGeneratePlayerPortrait = async (
 
     const prompt = `A heroic character portrait of ${char.name}. ${char.classRace}. Professional digital art, cinematic lighting, 8k. ${instructions ? `Additional: ${instructions}` : ''}`;
 
+    /*
+      **Le style du jeu du personnage, pas celui de la campagne ouverte**
+      (David, 2026-12-11) : un portrait de Dune partait en néon de Blade Runner.
+    */
+    const { campaigns, customGameDrivers, activeCampaignId } = get();
+    const identite = identiteDuPersonnage(char, campaigns ?? [], customGameDrivers ?? [], activeCampaignId);
+
     await demanderUneImage(set, `portrait de ${char.name}`, prompt,
-        (mediaId) => get().updateCharacterVisuals(playerId, characterId, { portraitUrl: mediaId }));
+        (mediaId) => get().updateCharacterVisuals(playerId, characterId, { portraitUrl: mediaId }),
+        { identite });
 };
 
 /**

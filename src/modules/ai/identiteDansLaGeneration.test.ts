@@ -52,6 +52,31 @@ describe('la génération d’image', () => {
         expect(options).toEqual([{ references: ['data:image/jpeg;base64,QUFB'], format: '16:9' }]);
     });
 
+    it('l’identité propre à l’image remplace celle de la partie', async () => {
+        await aiService.generateImage('A portrait.', undefined, { identite: { style: 'desert epic' } });
+        expect(recues).toEqual(['A portrait. Visual identity: desert epic.']);
+    });
+
+    it('le portrait d’un PJ de Dune prend le style de Dune, campagne Blade Runner ouverte (2026-12-11)', async () => {
+        useSessionOSStore.setState({
+            customGameDrivers: [
+                { id: 'br', name: 'Blade Runner', identiteVisuelle: { style: 'neo-noir' } },
+                { id: 'dune', name: 'Dune', identiteVisuelle: { style: 'desert epic' } },
+            ],
+            players: [{ id: 'p', name: 'Léa', characters: [{ id: 'k', name: 'Jessica', systemId: 'dune', campaignId: null, templateId: 'x' }] }],
+        } as never);
+        await useSessionOSStore.getState().generatePlayerPortrait('p', 'k');
+        expect(recues).toHaveLength(1);
+        expect(recues[0]).toContain('Visual identity: desert epic.');
+        expect(recues[0]).not.toContain('neo-noir');
+    });
+
+    it('suspendue, même l’identité du personnage ne part pas', async () => {
+        useIdentiteSuspendue.getState().suspendre(true);
+        await aiService.generateImage('A portrait.', undefined, { identite: { style: 'desert epic' } });
+        expect(recues).toEqual(['A portrait.']);
+    });
+
     it('suspendue, le sujet part seul', async () => {
         useIdentiteSuspendue.getState().suspendre(true);
         await aiService.generateImage('A portrait.');

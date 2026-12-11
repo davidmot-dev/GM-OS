@@ -16,6 +16,7 @@ import { genererViaCloudflare, octetsDeLImage } from './cloudflareImage';
 import { inviteAvecLIdentite } from './identiteVisuelle';
 import { identiteAAppliquer } from './identiteDeLaPartie';
 import type { AIResponse, AIProvider, ProgressionDuFluxIA } from './types';
+import type { IdentiteVisuelle } from '../../types/drivers';
 import type { JournalEvent } from '../journal/types';
 import { contexteEstVide, type ContexteDeCampagne } from '../journal/contexteDeCampagne';
 import i18n from '../../i18n';
@@ -742,14 +743,23 @@ Use the names above verbatim. Do not invent a setting title.
    * @param aspectRatio Ratio d'aspect (ex: "1:1", "16:9"). Supporté par Z-Image.
    * @returns URL de l'image (Locale via bridge, Data URI ou Placeholder Dicebear).
    */
-  public async generateImage(prompt: string, aspectRatio?: string): Promise<string> {
+  public async generateImage(
+    prompt: string,
+    aspectRatio?: string,
+    /** L'identité propre à cette image (portrait d'un personnage d'un autre jeu) ; absente, celle de la partie. */
+    pour?: { identite: IdentiteVisuelle | null },
+  ): Promise<string> {
     /*
       **L'identité visuelle de la partie s'ajoute ici, et seulement ici**
       (2026-10-17) : les cinq générateurs et la médiathèque passent tous par
       cette porte. La poser chez chacun aurait fait six copies d'une règle,
       et la septième, un jour, l'aurait oubliée.
+
+      **L'appelant peut dire pour qui est l'image** (2026-12-11) : le portrait
+      d'un personnage prend le style de son jeu, pas celui de la campagne
+      ouverte. La suspension par la fenêtre d'invite reste respectée.
     */
-    const identite = identiteAAppliquer();
+    const identite = identiteAAppliquer(pour?.identite);
     prompt = inviteAvecLIdentite(prompt, identite);
     const { activeProvider, configs } = useAIStore.getState();
     const config = configs[activeProvider];

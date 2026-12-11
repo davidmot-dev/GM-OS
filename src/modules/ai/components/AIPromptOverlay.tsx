@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useFermetureParEchap } from '../../../hooks/useFermetureParEchap';
 import { Sparkles, X, Send, Wand2, RefreshCw, Palette } from 'lucide-react';
 import { useIdentiteDeLaPartie, useIdentiteSuspendue } from '../identiteDeLaPartie';
+import type { IdentiteVisuelle } from '../../../types/drivers';
 
 interface AIPromptOverlayProps {
     isOpen: boolean;
@@ -12,6 +13,12 @@ interface AIPromptOverlayProps {
     suggestions?: string[];
     isGenerating?: boolean;
     initialPrompt?: string;
+    /**
+     * L'identité que la génération appliquera, quand ce n'est pas celle de la
+     * partie — le portrait d'un personnage d'un autre jeu (2026-12-11). Absente,
+     * la fenêtre montre celle de la campagne ouverte.
+     */
+    identite?: IdentiteVisuelle | null;
 }
 
 // La saisie vit seulement pendant l'ouverture : fermer abandonne le brouillon.
@@ -28,7 +35,8 @@ const InviteOuverte: React.FC<Omit<AIPromptOverlayProps, 'isOpen'>> = ({
         "Traits héroïques"
     ],
     isGenerating = false,
-    initialPrompt = ""
+    initialPrompt = "",
+    identite: identiteChoisie,
 }) => {
     const [saisie, setSaisie] = useState(() => ({ initialPrompt, valeur: initialPrompt }));
     if (saisie.initialPrompt !== initialPrompt) {
@@ -41,7 +49,8 @@ const InviteOuverte: React.FC<Omit<AIPromptOverlayProps, 'isOpen'>> = ({
     }));
     const inputRef = useRef<HTMLTextAreaElement>(null);
     // L'identité visuelle du jeu, ajoutée d'office à l'image (2026-10-17) : montrée, et suspendable.
-    const identite = useIdentiteDeLaPartie();
+    const identiteDeLaPartie = useIdentiteDeLaPartie();
+    const identite = identiteChoisie !== undefined ? identiteChoisie : identiteDeLaPartie;
     const suspendue = useIdentiteSuspendue(st => st.suspendue);
     const suspendre = useIdentiteSuspendue(st => st.suspendre);
 

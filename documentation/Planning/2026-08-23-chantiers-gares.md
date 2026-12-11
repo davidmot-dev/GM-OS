@@ -16723,10 +16723,22 @@ David : « corrige le Grand Art à plusieurs participants » (sujet à auditer d
 - **Note** : le push de `02628990` avait échoué, la validation ayant tourné pendant que `src/` changeait ; relancé avec ce lot.
 - **Reste** : l'essai de David — un rituel avec un PJ disciple et un PNJ ; la Chance tirée par le disciple, écrite sur sa fiche ; « Préparer sa confrontation ».
 
+### 348 · Le portrait d'un personnage prend le style de son jeu — 11/12/2026
+
+David : « quand je génère une image pour un joueur, l'identité visuelle ajoutée est celle du pilote actif et pas celle du pilote du personnage ». `identiteDeLaPartie` ne lisait que la campagne ouverte, et `generateImage` l'ajoutait à toute image sans savoir pour qui elle était : avec une campagne Blade Runner ouverte, un portrait de Dune partait en néon.
+
+- **La règle** (`src/modules/ai/identiteDuPersonnage.ts`, pure) : le jeu se trouve par `piloteDuPersonnage` (`systemId`, puis le gabarit, puis la campagne), la règle déjà suivie par le jet de la fiche ; la campagne du personnage, sinon celle qui est ouverte, ne complète le style **que si elle est du même jeu**.
+- **La génération** : `generateImage(invite, format, { identite })` et `identiteAAppliquer(choisie)` ; sans troisième argument, rien ne change. La suspension de la fenêtre d'invite reste respectée.
+- **Le portrait de PJ** (`handleGeneratePlayerPortrait`) passe l'identité du personnage ; **la fenêtre d'invite** (`AIPromptOverlay`, prop `identite`) montre la même, depuis `CharacterSheetEditor`. Les PNJ, cartes et indices gardent celle de la campagne ouverte.
+- **Manuel** : `53-Les-jeux-et-leurs-mecaniques.md`, ligne « Identité visuelle ».
+- **Vérifié** : `npx tsc -b` propre ; `identiteDuPersonnage` 5 essais, `identiteDansLaGeneration` 3 neufs (dont le portrait d'un PJ de Dune, campagne Blade Runner ouverte, capturé à l'entrée du générateur) ; `src/modules/ai` (29 fichiers, 209 essais), session et PNJ (119 fichiers, 1 264 essais).
+- ✅ **Essayé à l'écran par David le 11/12** : « ça marche ». Rien ne reste de ce §.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 283 | **Le portrait d'un personnage prend le style de son jeu** | § 348 ; livré le 11/12 : identité visuelle du jeu du personnage, pas de la campagne ouverte ; la fenêtre d'invite montre la même ; ✅ **essayé à l'écran par David le 11/12** | — | — |
 | 282 | **Maléfices : le Grand Art à plusieurs participants** | § 347 ; livré le 09/12 : disciples PJ ou PNJ, une lame d'effets par participant écrite sur la fiche de celui qui l'a tirée, confrontation de chaque PJ disciple sur sa fiche | Un rituel avec un PJ disciple et un PNJ | L'essai de David |
 | 281 | **Maléfices M5 à M8 essayés ; initiative de Combat-OS alignée** | § 346 ; ✅ 2.2.0 réimportée et M5 à M8 essayés par David le 09/12 ; rangée « d20 / Standard » qui débordait de la carte corrigée pour tous les jeux, ✅ alignement essayé par David le 09/12 | — | Rien |
 | 280 | **PRV-02 : champs réservés au meneur retirés de ce qui part vers les tablettes** | § 345 ; livré le 09/12 : `caviarderPourLesJoueurs` retire les champs des sections `reserveeAuMJ`, gabarit par gabarit ; synchronisation, voie rapide et diffusion du combat ; recette de Maléfices verte, ✅ **essayé à la table par David le 09/12** (une tablette ne reçoit plus le Fluide) | — | Rien |
