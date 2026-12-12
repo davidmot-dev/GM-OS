@@ -15,6 +15,7 @@ import { useBibliothequeDesFiches } from '../modules/fiches/useBibliothequeDesFi
 import { useMusicStore } from '../modules/music/useMusicStore';
 import { useBestiaireStore } from '../modules/combat/useBestiaireStore';
 import { useMapStore } from '../modules/map/useMapStore';
+import { echelleDeLaCarte, fusionnerLesRegistres, lireLeRegistre } from '../modules/map/echelle/registreDesEchelles';
 import { useImageStore } from '../modules/image/useImageStore';
 import { useFavoriteStore } from '../modules/favorite/useFavoriteStore';
 import { useJournalStore } from '../modules/journal/useJournalStore';
@@ -227,6 +228,9 @@ export function construireLaSauvegarde() {
             map: {
                 mapPresets: mapState.mapPresets,
                 dangerZonePresets: mapState.dangerZonePresets,
+                /* L'échelle de chaque carte, rangée sous son adresse (chantier des
+                   échelles, T6, 12/12/2026) : de la préparation, comme les presets. */
+                echellesDesCartes: mapState.echellesDesCartes,
             },
             /*
               **Favorite-OS non plus** — et son guide affirmait qu'une pastille
@@ -514,8 +518,26 @@ export const SessionService = {
               2026-09-04 n'a pas ces cles du tout, et le `?.length` l'ecarte.
             */
             const carte = (data.modules as {
-                map?: { mapPresets?: unknown[]; dangerZonePresets?: unknown[] };
+                map?: { mapPresets?: unknown[]; dangerZonePresets?: unknown[]; echellesDesCartes?: unknown };
             }).map;
+            /*
+              **Les échelles se fusionnent carte par carte** (T6) : l'échelle restaurée
+              d'une carte remplace l'actuelle, les autres gardent la leur, et un
+              registre vide ou absent ne vide rien. La carte chargée reprend aussitôt
+              la sienne.
+            */
+            const echellesRestaurees = lireLeRegistre(carte?.echellesDesCartes);
+            if (Object.keys(echellesRestaurees).length > 0) {
+                const { echellesDesCartes, mapUrl, gridSize } = useMapStore.getState();
+                const fusion = fusionnerLesRegistres(echellesDesCartes, echellesRestaurees);
+                const echelle = echelleDeLaCarte(fusion, mapUrl);
+                useMapStore.setState({
+                    echellesDesCartes: fusion,
+                    echelle,
+                    gridSize: echelle ? echelle.caseEnPixels : gridSize,
+                });
+                Logger.info(`[Session] ${Object.keys(echellesRestaurees).length} échelle(s) de carte restaurée(s)`);
+            }
             if (carte?.mapPresets?.length || carte?.dangerZonePresets?.length) {
                 useMapStore.setState({
                     ...(carte.mapPresets?.length ? { mapPresets: carte.mapPresets as never } : {}),

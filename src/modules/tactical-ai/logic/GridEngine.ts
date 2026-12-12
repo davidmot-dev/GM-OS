@@ -9,6 +9,19 @@ export interface GridPoint {
 
 export type RangeCategory = 'Contact' | 'Courte' | 'Moyenne' | 'Longue' | 'Extrême';
 
+/**
+ * **Les portées par défaut (façon Alien)**, quand le pilote n'en déclare pas — bande par bande.
+ * Exportées pour que les cercles de portée de Map-OS tracent les mêmes seuils que ceux que
+ * compare `getRangeInfo` (chantier des échelles, T15, 12/12/2026).
+ */
+export const PORTEES_PAR_DEFAUT = {
+  contact: { label: 'Contact', maxUnits: 1.5, modifier: -3 },
+  courte: { label: 'Courte', maxUnits: 3.5, modifier: 0 },
+  moyenne: { label: 'Moyenne', maxUnits: 12.5, modifier: -1 },
+  longue: { label: 'Longue', maxUnits: 50, modifier: -2 },
+  extreme: { label: 'Extrême', maxUnits: 200, modifier: -3 },
+} as const;
+
 export interface RangeInfo {
   /**
    * La bande, sous son nom canonique — **c'est elle qui sert à comparer**, et
@@ -57,15 +70,18 @@ export class GridEngine {
   /**
    * Determines range category and associated modifier base on system config or defaults
    */
-  static getRangeInfo(distanceUnits: number, config?: TacticalConfig): RangeInfo {
-    // Default fallback (Alien-like)
-    const defaults = {
-      contact: { label: 'Contact', maxUnits: 1.5, modifier: -3 },
-      courte: { label: 'Courte', maxUnits: 3.5, modifier: 0 },
-      moyenne: { label: 'Moyenne', maxUnits: 12.5, modifier: -1 },
-      longue: { label: 'Longue', maxUnits: 50, modifier: -2 },
-      extreme: { label: 'Extrême', maxUnits: 200, modifier: -3 }
-    };
+  static getRangeInfo(
+    distanceUnits: number,
+    config?: TacticalConfig,
+    /**
+     * `plancherDeContact` (vrai par défaut) : le contact vaut au moins une unité. Juste quand
+     * l'unité est la case, faux en kilomètres ou en mètres — `porteeEntre` le retire alors
+     * (chantier des échelles, T8, 12/12/2026).
+     */
+    options: { plancherDeContact?: boolean } = {},
+  ): RangeInfo {
+    // Default fallback (Alien-like) — partagé avec les cercles de portée (chantier des échelles, T15).
+    const defaults = PORTEES_PAR_DEFAUT;
 
     /*
       **Une configuration PARTIELLE passait à travers le repli.**
@@ -130,7 +146,9 @@ export class GridEngine {
 
     // Safety: In most grid games, < 1 unit IS Contact.
     // We force this if the custom config is too restrictive (e.g. old 0.45 value)
-    const effectiveContactMax = Math.max(ranges.contact.maxUnits, 1.0);
+    const effectiveContactMax = options.plancherDeContact === false
+      ? ranges.contact.maxUnits
+      : Math.max(ranges.contact.maxUnits, 1.0);
 
     // Overlap safety: extremely close tokens or distance < effective threshold
     if (distanceUnits < 0.1 || distanceUnits <= effectiveContactMax) {

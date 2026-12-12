@@ -4,6 +4,35 @@ import type { MapToken, DangerZone } from '../../map/types';
 import type { TacticalConfig } from '../../../types/drivers';
 import { decrireLaSante } from '../../combat/logic/SanteDuCombattant';
 import { postureEnvers } from '../../combat/logic/OrdreDuTour';
+import { porteeEntre, type RaisonSansBande } from '../../map/echelle/porteeEntre';
+import { valeurEstSupposee, type EchelleDeCarte } from '../../map/echelle/echelle';
+
+/**
+ * Pourquoi une portée n'est pas calculée, dit au modèle (T17 du chantier de l'échelle). Le
+ * rapport est rédigé en français, comme le reste de l'invite.
+ */
+const POURQUOI_SANS_PORTEE: Record<RaisonSansBande, string> = {
+    zones: 'ce jeu compte en zones, la bande se choisit sans se mesurer',
+    abstraite: 'ce jeu juge la portée sans la mesurer',
+    arme: "la portée dépend de l'arme choisie, que ce rapport ne connaît pas",
+    'portee-illisible': "la portée de l'arme ne se lit pas",
+    'hors-de-portee': "la cible est hors de portée de l'arme",
+    'sans-valeur': "la carte est sans échelle (valeur d'une case inconnue), les distances sont en cases",
+    'unite-inconnue': "l'unité de distance du jeu ne se lit pas",
+};
+
+/** Un combattant placé sur la carte, vu depuis l'acteur. */
+export interface CibleDuRapport {
+    combatant: Combatant;
+    token?: MapToken;
+    distance: number;
+    unite: string;
+    cases: number;
+    rangeCategory: RangeCategory | null;
+    rangeLabel: string | null;
+    /** La valeur d'une case n'est que supposée (genre, convention) : « environ ». */
+    supposee: boolean;
+}
 
 export interface TacticalContext {
     actor: Combatant;
@@ -23,7 +52,7 @@ export interface TacticalContext {
      * au meneur de voir qu'une faction n'a pas été précisée, et au modèle de ne
      * pas proposer de les attaquer.
      */
-    neutres: { combatant: Combatant; token?: MapToken; distance: number }[];
+    neutres: { combatant: Combatant; token?: MapToken; distance: number; unite: string; supposee: boolean }[];
     /**
      * **Ce que le rapport SAIT, distingué de ce qu'il SUPPOSE.**
      *
@@ -68,8 +97,23 @@ export interface TacticalContext {
         /** La grille est-elle affichée, donc vraisemblablement calibrée ? */
         grilleActivee?: boolean;
         gridSize: number;
+        /**
+         * Ce que l'on sait de l'échelle de la carte (T17) : quand elle est rangée, c'est elle
+         * qui fait foi, et la grille affichée ne dit plus rien. `null` : pas d'échelle rangée,
+         * la grille reste le seul signal, comme avant le chantier.
+         */
+        echelle: 'sure' | 'supposee' | 'sans-valeur' | null;
+        /** Pourquoi des portées n'ont pas été calculées — dit une fois, pas à chaque ligne. */
+        porteesNonCalculees: RaisonSansBande[];
     };
-    enemies: { combatant: Combatant; token?: MapToken; distance: number; rangeCategory: RangeCategory; rangeLabel: string }[];
+    /**
+     * Une cible, **à la distance et dans l'unité que dit `porteeEntre`** (T8 du chantier
+     * de l'échelle) : l'unité du jeu quand la bande est calculée, celle de la carte — ou
+     * des cases — quand le jeu la fait choisir au meneur. Sans bande, `rangeCategory` et
+     * `rangeLabel` valent `null` et le rapport n'en invente pas. `cases` garde la mesure
+     * sur la grille, que le flanquement lit.
+     */
+    enemies: CibleDuRapport[];
     /**
      * **Les alliés portent leur bande, exactement comme les cibles.**
      *
@@ -79,7 +123,7 @@ export interface TacticalContext {
      * *Une valeur déjà calculée qu'on jette se remplace toujours par une
      * approximation, et l'approximation, elle, n'a pas de pilote.*
      */
-    allies: { combatant: Combatant; token?: MapToken; distance: number; rangeCategory: RangeCategory; rangeLabel: string }[];
+    allies: CibleDuRapport[];
     isFlanked: boolean;
     flankedBy: string[];
     nearbyDangerZones: DangerZone[];
@@ -132,10 +176,15 @@ export class TacticalNarrativeService {
          * vraisemblablement été réglée ; une grille éteinte, non.
          */
         grilleActivee?: boolean,
+        /**
+         * L'échelle de la carte chargée — ce qu'une case vaut. Sans elle (carte jamais
+         * réglée), la grille affichée fait foi, comme avant le chantier de l'échelle.
+         */
+        echelle: EchelleDeCarte | null = null,
     ): string {
         const context = this.buildContext(
             actor, allCombatants, allTokens, dangerZones, gridSize, macroContext, tacticalConfig,
-            grilleActivee,
+            grilleActivee, echelle,
         );
         return this.formatNarrativePrompt(context);
     }
@@ -181,13 +230,18 @@ export class TacticalNarrativeService {
         macroContext?: string,
         tacticalConfig?: TacticalConfig,
         grilleActivee?: boolean,
+        echelle: EchelleDeCarte | null = null,
     ): TacticalContext {
+        // Sans déclaration, « unités » : le mot ne prétend ni grille, ni mètre, ni zone.
+        // *On ne remplace pas une convention inventée par une autre.*
+        const uniteDuRapport = tacticalConfig?.uniteDeDistance || 'unités';
         const { token: actorToken, par: acteurResoluPar } = this.jetonDe(allTokens, actor);
         
         const allies: TacticalContext['allies'] = [];
         const enemies: TacticalContext['enemies'] = [];
         const neutres: TacticalContext['neutres'] = [];
         const sansJeton: Combatant[] = [];
+        const raisonsSansPortee: RaisonSansBande[] = [];
 
         /*
           **L'effectif se relève avant toute question de carte.** Il ne dépend
@@ -233,9 +287,26 @@ export class TacticalNarrativeService {
                     return;
                 }
 
-                const distancePx = GridEngine.calculateDistance(actorPoint, { x: token.x, y: token.y });
-                const distanceUnits = GridEngine.pxToUnits(distancePx, gridSize);
-                const rangeInfo = GridEngine.getRangeInfo(distanceUnits, tacticalConfig);
+                /*
+                  **La même portée que le pupitre et la règle** (T8, C11) : `porteeEntre`
+                  dit la distance dans l'unité que les seuils du pilote comptent, ou pas de
+                  bande du tout quand le jeu compte en zones, que la case n'a pas de valeur
+                  ou que l'unité du pilote est illisible. Un pilote qui ne dit pas comment il
+                  compte garde le calcul d'avant, en cases (C14).
+                */
+                const portee = porteeEntre(actorPoint, { x: token.x, y: token.y }, {
+                    echelle, gridSize, tactical: tacticalConfig,
+                });
+                const enUnitesDuJeu = portee.unitesComparees !== null;
+                const distanceUnits = enUnitesDuJeu
+                    ? portee.unitesComparees as number
+                    : Math.round((portee.distance.valeur ?? portee.distance.cases) * 10) / 10;
+                const uniteAffichee = enUnitesDuJeu
+                    ? uniteDuRapport
+                    : (portee.distance.valeur !== null ? portee.distance.unite : 'cases');
+                const cases = Math.round(portee.distance.cases * 10) / 10;
+                const rangeInfo = portee.bande;
+                const supposee = portee.distance.supposee;
 
                 /*
                   **Une égalité de factions n'est pas une alliance.** Un PNJ
@@ -246,27 +317,37 @@ export class TacticalNarrativeService {
                   l'écran d'alternance utilisait déjà.
                 */
                 const posture = postureEnvers(c, actor);
+                // Les neutres ne sont pas des cibles : leur portée n'est pas attendue.
+                if (posture !== 'neutre' && portee.raison && !raisonsSansPortee.includes(portee.raison)) {
+                    raisonsSansPortee.push(portee.raison);
+                }
 
                 if (posture === 'neutre') {
                     // Ni allié ni cible : on le NOMME au lieu de le ranger
                     // d'office parmi les adversaires. *Un neutre listé en cible
                     // fait proposer de l'attaquer.*
-                    neutres.push({ combatant: c, token, distance: distanceUnits });
+                    neutres.push({ combatant: c, token, distance: distanceUnits, unite: uniteAffichee, supposee });
                 } else if (posture === 'allie') {
                     allies.push({
                         combatant: c,
                         token,
                         distance: distanceUnits,
-                        rangeCategory: rangeInfo.category,
-                        rangeLabel: rangeInfo.label,
+                        unite: uniteAffichee,
+                        cases,
+                        rangeCategory: rangeInfo?.category ?? null,
+                        rangeLabel: rangeInfo?.label ?? null,
+                        supposee,
                     });
                 } else {
-                    enemies.push({ 
-                        combatant: c, 
-                        token, 
-                        distance: distanceUnits, 
-                        rangeCategory: rangeInfo.category,
-                        rangeLabel: rangeInfo.label 
+                    enemies.push({
+                        combatant: c,
+                        token,
+                        distance: distanceUnits,
+                        unite: uniteAffichee,
+                        cases,
+                        rangeCategory: rangeInfo?.category ?? null,
+                        rangeLabel: rangeInfo?.label ?? null,
+                        supposee,
                     });
                 }
             });
@@ -280,7 +361,9 @@ export class TacticalNarrativeService {
                 .filter(e => e.token)
                 .map(e => ({
                     point: { x: e.token!.x, y: e.token!.y },
-                    unitsToTarget: e.distance,
+                    // Le flanquement se juge sur la grille (1,5 case), quelle que soit
+                    // l'unité dans laquelle le jeu compte ses portées.
+                    unitsToTarget: e.cases,
                     name: e.combatant.name
                 }));
             
@@ -329,15 +412,16 @@ export class TacticalNarrativeService {
             macroContext,
             effectifs,
             sansCarte,
-            // Sans déclaration, « unités » : le mot ne prétend ni grille, ni
-            // mètre, ni zone. *On ne remplace pas une convention inventée par
-            // une autre.*
-            uniteDeDistance: tacticalConfig?.uniteDeDistance || 'unités',
+            uniteDeDistance: uniteDuRapport,
             fiabilite: {
                 acteurResoluPar,
                 sansJeton: sansJeton.map(c => c.name),
                 grilleActivee,
                 gridSize,
+                echelle: !echelle ? null
+                    : echelle.valeurDUneCase === null ? 'sans-valeur'
+                    : valeurEstSupposee(echelle) ? 'supposee' : 'sure',
+                porteesNonCalculees: raisonsSansPortee,
             },
         };
     }
@@ -347,8 +431,9 @@ export class TacticalNarrativeService {
      */
     private static formatNarrativePrompt(ctx: TacticalContext): string {
         const { actor, actorToken, enemies, allies, neutres, isFlanked, flankedBy, nearbyDangerZones, factionStatus, macroContext, effectifs, sansCarte } = ctx;
-        const unite = ctx.uniteDeDistance;
         const fiabilite = ctx.fiabilite;
+        // C9 : une distance tirée d'une valeur de case supposée s'annonce « environ ».
+        const environ = (c: { supposee: boolean }) => (c.supposee ? 'environ ' : '');
 
         let prompt = `## ANALYSE TACTIQUE MICRO : ${actor.name}\n`;
         // Quatrième écrit à annoncer des points de vie sans regarder le modèle
@@ -441,7 +526,10 @@ export class TacticalNarrativeService {
                       « au toucher » plutôt que « Contact ». La Forge collectait
                       ces cinq libellés depuis les fiches, et rien ne les lisait.
                     */
-                    prompt += `  * ${e.combatant.name} à ${e.distance} ${unite} [Portée ${e.rangeLabel}]`
+                    // Sans bande calculée (jeu à zones, case sans valeur), on n'en écrit
+                    // aucune : la ligne « Portées non calculées » dit pourquoi (T17).
+                    prompt += `  * ${e.combatant.name} à ${environ(e)}${e.distance} ${e.unite}`
+                        + (e.rangeLabel ? ` [Portée ${e.rangeLabel}]` : '')
                         + (santeEnnemi ? `. Santé : ${santeEnnemi}` : '') + '.\n';
                 });
             } else {
@@ -456,7 +544,7 @@ export class TacticalNarrativeService {
             */
             if (neutres.length > 0) {
                 prompt += `- Ni alliés ni cibles (faction non établie) : `
-                    + neutres.map(n => `${n.combatant.name} à ${n.distance} ${unite}`).join(', ')
+                    + neutres.map(n => `${n.combatant.name} à ${environ(n)}${n.distance} ${n.unite}`).join(', ')
                     + '. Ne propose pas de les attaquer sans que le meneur ait tranché.' + String.fromCharCode(10);
             }
 
@@ -487,10 +575,23 @@ export class TacticalNarrativeService {
                 if (closeAllies.length > 0) {
                     prompt += `- Soutien direct : `
                         + closeAllies
-                            .map(a => `${a.combatant.name} à ${a.distance} ${unite} [Portée ${a.rangeLabel}]`)
+                            .map(a => `${a.combatant.name} à ${environ(a)}${a.distance} ${a.unite}`
+                                + (a.rangeLabel ? ` [Portée ${a.rangeLabel}]` : ''))
                             .join(', ')
                         + '.\n';
                 }
+            }
+
+            /*
+              **Sans portée calculée, on dit pourquoi, une fois** (T17 du chantier de l'échelle).
+              Le modèle n'en invente pas : la bande d'un jeu à zones se choisit, celle d'un jeu
+              à portée d'arme dépend d'une arme que le rapport ne connaît pas.
+            */
+            if (fiabilite.porteesNonCalculees.length > 0) {
+                prompt += `- Portées non calculées : `
+                    + fiabilite.porteesNonCalculees.map(r => POURQUOI_SANS_PORTEE[r]).join(' ; ')
+                    + `. N'affirme aucune portée ni aucun modificateur de portée : le meneur les juge.`
+                    + String.fromCharCode(10);
             }
 
             if (nearbyDangerZones.length > 0) {
@@ -526,7 +627,16 @@ export class TacticalNarrativeService {
             doutes.push("la position de l'acteur est appariée par son NOM et non par un lien : "
                 + 'un homonyme la rendrait fausse');
         }
-        if (fiabilite.grilleActivee === false) {
+        /*
+          **L'échelle rangée fait foi** (T17) : une carte calée ou réglée à la main n'a pas à
+          se justifier d'une grille éteinte. Une valeur seulement supposée se dit ; sans
+          échelle rangée, la grille éteinte reste le seul signal, comme avant le chantier.
+        */
+        if (fiabilite.echelle === 'supposee') {
+            doutes.push("l'échelle de la carte est supposée (la valeur d'une case vient du genre de la "
+                + "carte ou d'une convention, personne ne l'a vérifiée) : les distances sont approchées");
+        }
+        if (fiabilite.echelle === null && fiabilite.grilleActivee === false) {
             doutes.push(`la grille de la carte est éteinte : l'échelle vaut ${fiabilite.gridSize} px `
                 + 'par défaut, donc les distances et les portées sont indicatives');
         }

@@ -171,6 +171,9 @@ export const FullSessionSchema = z.object({
         map: z.object({
             mapPresets: z.array(z.any()).optional(),
             dangerZonePresets: z.array(z.any()).optional(),
+            /* L'échelle de chaque carte (chantier des échelles, T6) : relue
+               défensivement à la restauration, d'où `z.record(z.any())`. */
+            echellesDesCartes: z.record(z.string(), z.any()).optional(),
         }).optional(),
         /*
           **Image-OS, entre le 2026-09-13.** Meme raison que `music` ci-dessus :

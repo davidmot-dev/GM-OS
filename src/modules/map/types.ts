@@ -1,3 +1,5 @@
+import type { EchelleDeCarte } from './echelle/echelle';
+
 export interface MapToken {
     id: string; // Unique ID for the token on the map
     name: string; // Nom affiché ou identifiant du token
@@ -100,6 +102,12 @@ export interface MapPreset {
     panX: number;
     panY: number;
     timeOfDay?: TimeOfDay;
+    /**
+     * L'échelle de la carte au moment de l'enregistrement (chantier des échelles, T6, C8).
+     * Absente d'un preset d'avant le 12/12/2026 : il se charge alors en « ancien preset »,
+     * valeur d'une case inconnue.
+     */
+    echelle?: EchelleDeCarte | null;
 }
 
 export type LayerId = 'fog' | 'grid' | 'tokens' | 'magic' | 'danger' | 'weather' | 'ambiance';

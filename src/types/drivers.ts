@@ -238,8 +238,23 @@ export interface DiceConfig {
 
 export interface TacticalRangeThreshold {
     label: string;
+    /**
+     * Le seuil de la bande, dans l'unité de `uniteDeDistance`. Dans un jeu à portée relative
+     * à l'arme (`mesure: 'arme'`), il ne sert qu'aux bandes sans `multipleDeLaPortee` ni
+     * `rangDansLaPortee` — le corps à corps, d'ordinaire.
+     */
     maxUnits: number; // renamed from maxDistance for clarity (grid units)
     modifier: number;
+    /**
+     * **Jeu à portée relative à l'arme** (T9 du chantier de l'échelle) : la bande va jusqu'à
+     * N fois la portée de base de l'arme — BRP : portée de base ×1, double ×2…
+     */
+    multipleDeLaPortee?: number;
+    /**
+     * **Jeu à portée relative à l'arme** : la bande va jusqu'au N-ième segment de la portée
+     * écrite de l'arme — Torg, « 3-10/25/40 » : courte rang 1 (10), moyenne 2, longue 3.
+     */
+    rangDansLaPortee?: number;
 }
 
 export interface TacticalConfig {
@@ -255,6 +270,30 @@ export interface TacticalConfig {
      * rapport écrit « unités », qui ne prétend rien.
      */
     uniteDeDistance?: string;
+    /**
+     * **Comment le jeu compte une portée** (chantier « L'échelle des cartes et les portées
+     * des pilotes », T8, 12/12/2026) — c'est ce que lit `porteeEntre`, la seule fonction
+     * qui dit la portée :
+     *  - `distance` : des seuils dans l'unité de `uniteDeDistance` (mètres, pieds, km… ou
+     *    cases) ; la carte convertit grâce à son échelle ;
+     *  - `arme` : des seuils relatifs à la portée de l'arme (`multipleDeLaPortee`,
+     *    `rangDansLaPortee`), l'arme choisie sur la fiche du tireur (`armes`) ;
+     *  - `zones` / `abstraite` : la carte ne calcule pas la bande, le meneur la choisit.
+     *
+     * Absent : le calcul d'avant le chantier (des cases comparées aux seuils), signalé à
+     * l'écran (« ce jeu ne dit pas comment il compte »).
+     */
+    mesure?: 'distance' | 'arme' | 'zones' | 'abstraite';
+    /**
+     * **Où la fiche écrit les armes et leur portée** (jeu à `mesure: 'arme'`, T9) : deux champs
+     * à lignes appariées, comme Alien — la ligne N des noms va avec la ligne N des portées.
+     * Absent : les champs d'équipement de la famille Alien, s'ils ont une portée.
+     *
+     * **Une arme par champ numéroté** (T21, 12/12/2026 — Delta Green, Degenesis, Traveller,
+     * RuneQuest) : les deux s'écrivent avec le numéro « {n} », `arme{n}` et `arme{n}_portee` ;
+     * l'arme N va avec la portée N (`armesDeLaFiche`).
+     */
+    armes?: { noms: string; portees: string };
     ranges: {
         contact: TacticalRangeThreshold;
         courte: TacticalRangeThreshold;

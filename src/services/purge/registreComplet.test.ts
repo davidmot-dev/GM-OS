@@ -99,7 +99,7 @@ const HORS_PERIMETRE: Record<string, string> = {
     useSoundStore: 'Déclaré dans le registre de campagne (il détache).',
     useAmbientStore: 'Les nappes d’ambiance, communes à toutes les tables.',
     useImageStore: 'La médiathèque — c’est `MediaCleanupService` qui décide du sort d’une image.',
-    useMapStore: 'La carte du plateau et ses configurations, réutilisables.',
+    useMapStore: 'La carte du plateau et ses configurations, réutilisables. Les échelles sont rangées par image, pas par campagne : une image peut servir à plusieurs campagnes ou revenir par la médiathèque, elles la suivent (chantier des échelles, T7, 12/12/2026).',
     useMapUIStore: 'Où l’on regardait sur la carte.',
     useWhiteboardStore: 'Le tableau blanc — il n’est rattaché à aucune campagne.',
     useTableStore: 'Les tables aléatoires, rangées par univers sur le disque.',

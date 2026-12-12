@@ -1,6 +1,15 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMapStore } from '../useMapStore';
+import { decalageDeLaGrille, useMapStore } from '../useMapStore';
+import { lignesDeLaGrille, tracerLaGrille } from '../echelle/grilleDessinee';
+import { porteeEntre } from '../echelle/porteeEntre';
+import { libelleDeLaMesure } from '../echelle/libelleDeLaMesure';
+import { aimanterAuPion } from '../echelle/regleDeMesure';
+import { cerclesDePortee } from '../echelle/cerclesDePortee';
+import { memesMesures, mesureAProjeter } from '../echelle/mesureProjetee';
+import CoucheDeMesure from './CoucheDeMesure';
+import { useSessionOSStore } from '../../session/store';
+import { useFermetureParEchap } from '../../../hooks/useFermetureParEchap';
 import { useMapUIStore } from '../useMapUIStore';
 import { FogEngine } from '../FogEngine';
 import MapTokenNode from './MapTokenNode';
@@ -15,7 +24,7 @@ import { useMapNavigation } from '../hooks/useMapNavigation';
 import { useMapInteraction } from '../hooks/useMapInteraction';
 
 const MapCanvas: React.FC = () => {
-    const { t } = useTranslation(['modules', 'common']);
+    const { t, i18n } = useTranslation(['modules', 'common']);
     // Stores
     const mapStore = useMapStore();
     const uiStore = useMapUIStore();
@@ -29,6 +38,17 @@ const MapCanvas: React.FC = () => {
     const previewCanvasRef = useRef<HTMLCanvasElement>(null);
     const gridCanvasRef = useRef<HTMLCanvasElement>(null);
     const engineRef = useRef<FogEngine | null>(null);
+    // Un objet neuf à chaque rendu redessinerait la grille sans fin : on le garde par ses nombres.
+    const decalageCalcule = decalageDeLaGrille(mapStore);
+    const decalageDuMeneur = useMemo(
+        () => ({ x: decalageCalcule.x, y: decalageCalcule.y }),
+        [decalageCalcule.x, decalageCalcule.y],
+    );
+    // Le trait du calage se tire bouton enfoncé (chantier des échelles, T12).
+    const tirageDuTraitRef = useRef(false);
+    // La règle de mesure se tire de même (T14).
+    const tirageDeLaRegleRef = useRef(false);
+    const tactiqueDuJeu = useSessionOSStore(s => s.getActiveDriver()?.tactical);
 
     // Hooks
     const { 
@@ -127,24 +147,38 @@ const MapCanvas: React.FC = () => {
         canvas.height = mapStore.mapHeight;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         
-        ctx.beginPath();
         ctx.strokeStyle = mapStore.gridColor;
         ctx.globalAlpha = mapStore.gridOpacity;
         ctx.lineWidth = 1;
+        // La grille se pose sur celle de l'image (chantier des échelles, T13, C6).
+        tracerLaGrille(ctx, mapStore.mapWidth, mapStore.mapHeight, mapStore.gridSize, decalageDuMeneur);
+    }, [mapStore.isGridEnabled, mapStore.gridSize, mapStore.gridColor, mapStore.gridOpacity, mapStore.mapWidth, mapStore.mapHeight, decalageDuMeneur]);
 
-        for (let x = 0; x <= mapStore.mapWidth; x += mapStore.gridSize) {
-            ctx.moveTo(x, 0); ctx.lineTo(x, mapStore.mapHeight);
-        }
-        for (let y = 0; y <= mapStore.mapHeight; y += mapStore.gridSize) {
-            ctx.moveTo(0, y); ctx.lineTo(mapStore.mapWidth, y);
-        }
-        ctx.stroke();
-    }, [mapStore.isGridEnabled, mapStore.gridSize, mapStore.gridColor, mapStore.gridOpacity, mapStore.mapWidth, mapStore.mapHeight]);
+    /*
+      **La grille proposée, par-dessus l'image** (T13, C5) : en couleur d'accent, tant que la
+      proposition attend « Accepter ». Elle se voit même grille éteinte : c'est elle qu'on juge.
+    */
+    const propositionMontree = mapStore.propositionDEchelle && mapStore.propositionDEchelle.mapUrl === mapStore.mapUrl
+        ? mapStore.propositionDEchelle.echelle
+        : null;
+    const traitsProposes = useMemo(() => {
+        if (!propositionMontree) return null;
+        const { xs, ys } = lignesDeLaGrille(mapStore.mapWidth, mapStore.mapHeight, propositionMontree.caseEnPixels, propositionMontree.decalage);
+        return xs.map(x => `M${x} 0V${mapStore.mapHeight}`).join('') + ys.map(y => `M0 ${y}H${mapStore.mapWidth}`).join('');
+    }, [propositionMontree, mapStore.mapWidth, mapStore.mapHeight]);
 
     // Event Handlers
     const handleMouseDown = (e: React.MouseEvent) => {
         if (e.button === 1) {
             startPanning(e.clientX, e.clientY);
+            return;
+        }
+        // La règle se tire par les événements de pointeur (plus bas) : rien d'autre ne doit peindre.
+        if (e.button === 0 && uiStore.regleActive && !uiStore.calageEnCours) return;
+        if (e.button === 0 && uiStore.calageEnCours) {
+            const debut = getCoordinates(e.clientX, e.clientY);
+            tirageDuTraitRef.current = true;
+            uiStore.setTraitDeCalage({ a: debut, b: debut });
             return;
         }
         if (e.button === 0) {
@@ -165,6 +199,11 @@ const MapCanvas: React.FC = () => {
             updatePanning(e.clientX, e.clientY);
             return;
         }
+        if (uiStore.regleActive && !uiStore.calageEnCours) return;
+        if (tirageDuTraitRef.current && uiStore.traitDeCalage) {
+            uiStore.setTraitDeCalage({ a: uiStore.traitDeCalage.a, b: getCoordinates(e.clientX, e.clientY) });
+            return;
+        }
         if (uiStore.isDraggingToken) return;
         
         const coords = getCoordinates(e.clientX, e.clientY);
@@ -176,9 +215,89 @@ const MapCanvas: React.FC = () => {
             stopPanning();
             return;
         }
+        if (uiStore.regleActive && !uiStore.calageEnCours) return;
+        if (tirageDuTraitRef.current) {
+            tirageDuTraitRef.current = false;
+            if (uiStore.traitDeCalage) {
+                uiStore.setTraitDeCalage({ a: uiStore.traitDeCalage.a, b: getCoordinates(e.clientX, e.clientY) });
+            }
+            return;
+        }
         const coords = getCoordinates(e.clientX, e.clientY);
         handleInteractionEnd(coords);
     };
+
+    /*
+      **La règle de mesure** (chantier des échelles, T14, C10). Elle passe par la capture des
+      événements de pointeur : posée sur un pion, elle ne doit ni le déplacer (son
+      `onPointerDown`), ni être arrêtée par lui (son `onMouseDown` arrête la propagation). Un
+      bout posé sur un pion s'aimante à son centre.
+    */
+    const regleEnMain = uiStore.regleActive && !uiStore.calageEnCours;
+    const pointDeLaRegle = (clientX: number, clientY: number) =>
+        aimanterAuPion(getCoordinates(clientX, clientY), mapStore.tokens);
+    const handleRegleDown = (e: React.PointerEvent) => {
+        if (!regleEnMain || e.button !== 0) return;
+        e.stopPropagation();
+        const debut = pointDeLaRegle(e.clientX, e.clientY);
+        tirageDeLaRegleRef.current = true;
+        uiStore.setTraitDeLaRegle({ a: debut, b: debut });
+    };
+    const handleRegleMove = (e: React.PointerEvent) => {
+        if (!regleEnMain || !tirageDeLaRegleRef.current || !uiStore.traitDeLaRegle) return;
+        uiStore.setTraitDeLaRegle({ a: uiStore.traitDeLaRegle.a, b: pointDeLaRegle(e.clientX, e.clientY) });
+    };
+    const handleRegleUp = (e: React.PointerEvent) => {
+        if (!tirageDeLaRegleRef.current) return;
+        tirageDeLaRegleRef.current = false;
+        if (uiStore.traitDeLaRegle) {
+            uiStore.setTraitDeLaRegle({ a: uiStore.traitDeLaRegle.a, b: pointDeLaRegle(e.clientX, e.clientY) });
+        }
+    };
+    useFermetureParEchap(uiStore.regleActive, () => uiStore.setRegleActive(false), 'Règle de mesure');
+    useFermetureParEchap(uiStore.cerclesActifs, () => uiStore.setCerclesActifs(false), 'Cercles de portée');
+
+    /*
+      **Les cercles de portée du pion choisi** (T15, C15) : un cercle au seuil de chaque bande du
+      jeu, tirés de l'échelle de la carte. Sans cercles possibles (carte sans échelle, jeu à
+      zones, portée d'arme), le pion dit pourquoi.
+    */
+    const pionDesCercles = uiStore.cerclesActifs && uiStore.selectedTokenId
+        ? mapStore.tokens.find(tk => tk.id === uiStore.selectedTokenId) ?? null
+        : null;
+    const cercles = useMemo(
+        () => (pionDesCercles ? cerclesDePortee({ echelle: mapStore.echelle, gridSize: mapStore.gridSize, tactical: tactiqueDuJeu }) : null),
+        [pionDesCercles, mapStore.echelle, mapStore.gridSize, tactiqueDuJeu],
+    );
+
+    const trait = uiStore.traitDeLaRegle;
+    const libelleDeLaRegle = useMemo(() => {
+        if (!trait || (trait.a.x === trait.b.x && trait.a.y === trait.b.y)) return null;
+        const portee = porteeEntre(trait.a, trait.b, { echelle: mapStore.echelle, gridSize: mapStore.gridSize, tactical: tactiqueDuJeu });
+        return libelleDeLaMesure(portee, t, i18n.language);
+    }, [trait, mapStore.echelle, mapStore.gridSize, tactiqueDuJeu, t, i18n.language]);
+
+    /*
+      **Ce que le meneur montre, et que la table voit** (T18, C22) : la règle et les cercles,
+      déjà calculés. Ils partent vers le Player Hub et la projection tant que la carte y est
+      projetée ; posés, ou Map-OS quitté, ils en disparaissent.
+    */
+    const mesureMontree = useMemo(() => mesureAProjeter({
+        trait: libelleDeLaRegle ? trait : null,
+        texteDeLaRegle: libelleDeLaRegle?.texte ?? null,
+        pion: pionDesCercles,
+        cercles,
+    }), [trait, libelleDeLaRegle, pionDesCercles, cercles]);
+    const projetee = mapStore.projectionTarget !== null;
+    useEffect(() => {
+        const aEnvoyer = projetee ? mesureMontree : null;
+        if (!memesMesures(useMapStore.getState().projectedMesure, aEnvoyer)) {
+            useMapStore.setState({ projectedMesure: aEnvoyer });
+        }
+    }, [mesureMontree, projetee]);
+    useEffect(() => () => {
+        if (useMapStore.getState().projectedMesure !== null) useMapStore.setState({ projectedMesure: null });
+    }, []);
 
     // Native Wheel Listener (Non-Passive)
     // React's onWheel is passive by default, preventing preventDefault() which is needed for map zoom
@@ -200,11 +319,16 @@ const MapCanvas: React.FC = () => {
             className={`relative w-full h-full bg-obsidian-dark overflow-hidden border border-app-border rounded-xl ${
                 isPanning ? 'cursor-grabbing' : uiStore.currentTool === 'move_token' ? 'cursor-default' : 'cursor-crosshair'
             }`}
+            onPointerDownCapture={handleRegleDown}
+            onPointerMoveCapture={handleRegleMove}
+            onPointerUpCapture={handleRegleUp}
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={() => {
                 stopPanning();
+                tirageDuTraitRef.current = false;
+                tirageDeLaRegleRef.current = false;
                 uiStore.setIsDrawing(false);
                 clearPreviews();
             }}
@@ -255,6 +379,17 @@ const MapCanvas: React.FC = () => {
                     <canvas ref={gridCanvasRef} className="absolute inset-0 w-full h-full z-15" />
                 )}
 
+                {traitsProposes && (
+                    <svg
+                        data-grille-proposee
+                        className="absolute inset-0 z-15 pointer-events-none overflow-visible"
+                        width={mapStore.mapWidth}
+                        height={mapStore.mapHeight}
+                    >
+                        <path d={traitsProposes} className="stroke-accent" strokeOpacity={0.4} strokeWidth={1.5 / zoom} fill="none" />
+                    </svg>
+                )}
+
                 <div className="absolute inset-0 w-full h-full z-16 pointer-events-none">
                     {mapStore.layerVisibility.tokens && mapStore.tokens.map(token => (
                         <MapTokenNode key={token.id} token={token} />
@@ -277,6 +412,46 @@ const MapCanvas: React.FC = () => {
                 {mapStore.layerVisibility.ambiance && <AmbianceLayer />}
 
                 <canvas ref={previewCanvasRef} className="absolute inset-0 w-full h-full z-40 pointer-events-none" />
+
+                {pionDesCercles && cercles && cercles.cercles.length === 0 && cercles.raison && (
+                    <div
+                        data-cercles-impossibles
+                        className="absolute z-50 pointer-events-none whitespace-nowrap rounded border border-app-border bg-app-bg/90 px-2 py-0.5 text-ui-11 text-app-muted"
+                        style={{
+                            left: pionDesCercles.x,
+                            top: pionDesCercles.y - 24 * pionDesCercles.size - 8 / zoom,
+                            transform: `translate(-50%, -100%) scale(${1 / zoom})`,
+                            transformOrigin: 'bottom center',
+                        }}
+                    >
+                        {t(`map.regle.notes.${cercles.raison}`)}
+                    </div>
+                )}
+
+                {/* La règle (T14) et les cercles (T15) : le même dessin qu'au Player Hub et à la projection (T18). */}
+                {mesureMontree && (
+                    <CoucheDeMesure mesure={mesureMontree} zoom={zoom} largeur={mapStore.mapWidth} hauteur={mapStore.mapHeight} />
+                )}
+
+                {/* Le trait du calage (T12) : sa longueur réelle se tape dans le panneau « Échelle ». */}
+                {uiStore.traitDeCalage && (
+                    <svg
+                        data-trait-de-calage
+                        className="absolute inset-0 z-50 pointer-events-none overflow-visible"
+                        width={mapStore.mapWidth}
+                        height={mapStore.mapHeight}
+                    >
+                        <line
+                            x1={uiStore.traitDeCalage.a.x} y1={uiStore.traitDeCalage.a.y}
+                            x2={uiStore.traitDeCalage.b.x} y2={uiStore.traitDeCalage.b.y}
+                            className="stroke-accent"
+                            strokeWidth={3 / zoom}
+                            strokeDasharray={`${8 / zoom} ${5 / zoom}`}
+                        />
+                        <circle cx={uiStore.traitDeCalage.a.x} cy={uiStore.traitDeCalage.a.y} r={5 / zoom} className="fill-accent" />
+                        <circle cx={uiStore.traitDeCalage.b.x} cy={uiStore.traitDeCalage.b.y} r={5 / zoom} className="fill-accent" />
+                    </svg>
+                )}
 
                 {magicPreview && (
                     <div 

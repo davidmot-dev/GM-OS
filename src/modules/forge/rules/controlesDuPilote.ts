@@ -14,6 +14,8 @@ import { iconeValide } from '../../../theme/iconesDesChamps';
 import { NOMS_D_ICONES } from '../../../theme/contratDuTheme';
 import { champsDUneFormule, clefDeChamp } from '../../combat/logic/SanteDuCombattant';
 import { FONCTIONS_DES_FORMULES } from '../../combat/logic/CombatRules';
+import { lireUniteDuJeu } from '../../map/echelle/echelle';
+import { champsDesArmes, estUnMotifDArmes, numerosDuMotif } from '../../map/echelle/porteeDeLArme';
 
 /**
  * Le pilote se vérifie — axe 4 du plan du 2026-08-11.
@@ -2203,7 +2205,11 @@ export function controlerLePilote(
             .map(nom => ({ nom, bande: portees[nom] }))
             .filter((b): b is { nom: typeof ORDRE_DES_PORTEES[number]; bande: NonNullable<typeof b.bande> } => !!b.bande);
 
-        for (let i = 1; i < bandes.length; i++) {
+        controlerLaFaconDeCompter(driver, bandes, tousLesChamps, erreur, avertir);
+
+        // Dans un jeu à portée d'arme, les seuils des bandes à facteur ne servent pas : leur
+        // ordre se contrôle sur les multiples et les rangs (`controlerLaFaconDeCompter`).
+        if (driver.tactical?.mesure !== 'arme') for (let i = 1; i < bandes.length; i++) {
             const avant = bandes[i - 1];
             const apres = bandes[i];
             if (typeof avant.bande.maxUnits === 'number' && typeof apres.bande.maxUnits === 'number'
@@ -2809,4 +2815,129 @@ export function controlerLePilote(
     }
 
     return constats;
+}
+
+type BandeDuPilote = { nom: typeof ORDRE_DES_PORTEES[number]; bande: NonNullable<GameDriver['tactical']>['ranges'][typeof ORDRE_DES_PORTEES[number]] };
+const FACONS_DE_COMPTER = ['distance', 'arme', 'zones', 'abstraite'] as const;
+const estUnNombre = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+/**
+ * **C16 — la façon de compter, et ce que le calcul de la portée ne sait pas lire** (chantier
+ * « L'échelle des cartes et les portées des pilotes », T10, 12/12/2026).
+ *
+ * Les exports de David portaient des modificateurs `undefined` ou en toutes lettres, des seuils
+ * `null` et des unités qu'on ne sait pas convertir : chacun fausse la portée — ou la tait — sans
+ * rien dire. On ne contrôle que ce que `porteeEntre` lit vraiment :
+ *  - la façon de compter (`tactical.mesure`) : refusée si elle n'est pas l'une des quatre
+ *    (son absence n'est pas un constat — la consigne la demande, la règle le signale) ;
+ *  - un modificateur qui n'est pas un nombre, quelle que soit la façon de compter ;
+ *  - à distance fixe : un seuil vide, une unité absente ou qu'on ne sait pas convertir ;
+ *  - à portée d'arme : une bande à la fois à multiple et à rang, des multiples ou des rangs
+ *    qui ne sont pas des nombres valides ou qui reculent, aucune bande qui dépende de l'arme,
+ *    une bande sans facteur sans seuil fixe, une unité écrite illisible, des champs d'armes
+ *    absents de la fiche (et un avertissement quand la fiche n'en dit aucun).
+ * Les zones et l'abstraite n'ont besoin ni de seuils, ni d'unité convertible.
+ */
+function controlerLaFaconDeCompter(
+    driver: Partial<GameDriver>,
+    bandes: BandeDuPilote[],
+    tousLesChamps: Set<string>,
+    erreur: (ou: string, message: string) => void,
+    avertir: (ou: string, message: string) => void,
+): void {
+    const tactical = driver.tactical!;
+    const mesure = tactical.mesure as string | undefined;
+    /*
+      Une façon de compter ABSENTE n'est pas un constat : c'est la consigne de la Forge qui la
+      demande (groupe « portees »), et c'est la règle, à l'écran, qui signale le calcul d'avant
+      (C14). Un avertissement ici frapperait les 25 pilotes de David avant leur correction
+      (T21), dont ceux que fabriquent les scripts de `outils/`.
+    */
+    if (mesure !== undefined && !(FACONS_DE_COMPTER as readonly string[]).includes(mesure)) {
+        erreur('tactical.mesure', `« ${mesure} » n'est pas une façon de compter : distance, arme, zones ou abstraite.`);
+    }
+
+    for (const { nom, bande } of bandes) {
+        if (!estUnNombre(bande.modifier)) {
+            erreur(`tactical.ranges.${nom}.modifier`, `Le modificateur de « ${nom} » vaut « ${String(bande.modifier)} » : `
+                + 'il doit être un nombre (0 s\'il n\'y en a pas), sinon le pupitre ne peut pas l\'appliquer.');
+        }
+    }
+
+    const unite = tactical.uniteDeDistance;
+    if (mesure === 'distance') {
+        for (const { nom, bande } of bandes) {
+            if (!estUnNombre(bande.maxUnits)) {
+                erreur(`tactical.ranges.${nom}.maxUnits`, `« ${nom} » n'a pas de seuil : un jeu à distance fixe compare `
+                    + 'chaque distance au seuil de chaque bande.');
+            }
+        }
+        if (!lireUniteDuJeu(unite)) {
+            erreur('tactical.uniteDeDistance', unite
+                ? `« ${unite} » n'est pas une longueur que la carte sait convertir (mètres, km, pieds, yards, cases).`
+                : 'Un jeu à distance fixe doit dire l\'unité de ses seuils (mètres, km, pieds, yards, cases).');
+        }
+        return;
+    }
+    if (mesure !== 'arme') return;
+
+    let auMoinsUnFacteur = false;
+    let multiplePrecedent = 0;
+    let rangPrecedent = 0;
+    for (const { nom, bande } of bandes) {
+        const aMultiple = bande.multipleDeLaPortee !== undefined;
+        const aRang = bande.rangDansLaPortee !== undefined;
+        if (aMultiple && aRang) {
+            erreur(`tactical.ranges.${nom}`, `« ${nom} » porte à la fois un multiple et un rang : une bande vaut l'un ou l'autre.`);
+            auMoinsUnFacteur = true;
+            continue;
+        }
+        if (aMultiple) {
+            auMoinsUnFacteur = true;
+            const m = bande.multipleDeLaPortee;
+            if (!estUnNombre(m) || m <= 0 || m < multiplePrecedent) {
+                erreur(`tactical.ranges.${nom}.multipleDeLaPortee`, `Le multiple de « ${nom} » vaut « ${String(m)} » : `
+                    + 'un nombre positif, qui ne recule pas d\'une bande à la suivante.');
+            } else multiplePrecedent = m;
+        } else if (aRang) {
+            auMoinsUnFacteur = true;
+            const r = bande.rangDansLaPortee;
+            if (!estUnNombre(r) || !Number.isInteger(r) || r < 1 || r < rangPrecedent) {
+                erreur(`tactical.ranges.${nom}.rangDansLaPortee`, `Le rang de « ${nom} » vaut « ${String(r)} » : `
+                    + 'un entier à partir de 1 (le premier segment de la portée écrite), qui ne recule pas.');
+            } else rangPrecedent = r;
+        } else if (!estUnNombre(bande.maxUnits)) {
+            erreur(`tactical.ranges.${nom}.maxUnits`, `« ${nom} » ne dépend pas de l'arme et n'a pas de seuil fixe : `
+                + 'donne-lui un multiple de la portée, un rang, ou un seuil (le corps à corps).');
+        }
+    }
+    if (!auMoinsUnFacteur) {
+        erreur('tactical.mesure', 'Ce jeu compte « arme », mais aucune bande ne dépend de l\'arme : donne aux bandes un '
+            + '"multipleDeLaPortee" ou un "rangDansLaPortee".');
+    }
+
+    if (unite && !lireUniteDuJeu(unite)) {
+        erreur('tactical.uniteDeDistance', `« ${unite} » n'est pas une longueur que la carte sait convertir : écris l'unité `
+            + 'des portées des armes (mètres, km, pieds, yards, cases), ou omets-la si chaque arme écrit la sienne.');
+    }
+
+    const armes = tactical.armes;
+    if (armes && estUnMotifDArmes(armes.noms) !== estUnMotifDArmes(armes.portees)) {
+        /* T21 (12/12) : un motif d'un côté et un champ de l'autre n'apparie rien. */
+        erreur('tactical.armes', `« ${armes.noms} » et « ${armes.portees} » : les deux s'écrivent avec « {n} » `
+            + '(une arme par champ numéroté), ou aucun (une arme par ligne).');
+    } else if (armes) {
+        for (const cle of ['noms', 'portees'] as const) {
+            const trouve = estUnMotifDArmes(armes[cle])
+                ? numerosDuMotif(armes[cle], tousLesChamps).length > 0
+                : tousLesChamps.has(armes[cle]);
+            if (!trouve) {
+                erreur(`tactical.armes.${cle}`, `« ${armes[cle]} » n'est pas un champ de la fiche : le pupitre ne trouverait `
+                    + 'pas les armes du tireur.');
+            }
+        }
+    } else if (!champsDesArmes(driver)) {
+        avertir('tactical.armes', 'La fiche ne dit pas où sont les armes et leur portée ("tactical.armes") : le meneur '
+            + 'devra taper la portée de chaque tir.');
+    }
 }

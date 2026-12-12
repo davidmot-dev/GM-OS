@@ -217,6 +217,13 @@ describe('filtrage des messages', () => {
 
         expect(stores.clock.getState().timerRemaining).toBe(42);
     });
+
+    it('une fenêtre secondaire dessine la règle que le meneur lui envoie (T18)', () => {
+        crossWindowSync.init(false);
+        const mesure = { regle: null, cercles: { centre: { x: 5, y: 5 }, cercles: [{ category: 'Courte', label: 'Courte', rayonEnPixels: 40 }], auDela: null } };
+        receive('map', { projectedMesure: mesure }, 'meneur');
+        expect(stores.map.getState().projectedMesure).toEqual(mesure);
+    });
 });
 
 /**
@@ -299,6 +306,64 @@ describe('flux de la carte — ce qu’une fenêtre secondaire peut dire', () =>
 
         expect(stores.map.getState().projectedPings).toEqual([ping]);
         expect(stores.map.getState().projectionTarget).toBe('hub');
+    });
+
+    /*
+     * Chantier des échelles, T6, C22 : l'échelle de chaque carte appartient au meneur. Le
+     * contrat entre fenêtres ne lit que les champs qu'il connaît ; cet essai garde qu'il
+     * n'apprenne jamais ceux de l'échelle — un écho du Player Hub remettrait sinon une
+     * échelle périmée.
+     */
+    it('ni l’échelle des cartes, ni la taille de la grille — elles appartiennent au meneur', () => {
+        const echelle = { caseEnPixels: 72, decalage: { x: 0, y: 0 }, valeurDUneCase: 1.5, unite: 'm' as const,
+            provenance: { taille: 'calee' as const, valeur: 'calee' as const }, acceptee: true };
+        stores.map.setState({ projectionTarget: 'hub', echellesDesCartes: { 'a.jpg': echelle },
+            echelle, propositionDEchelle: null, gridSize: 72 });
+
+        receive('map', {
+            projectedPings: [],
+            echellesDesCartes: {},
+            echelle: null,
+            propositionDEchelle: { mapUrl: 'a.jpg', echelle: { ...echelle, caseEnPixels: 10 } },
+            gridSize: 10,
+        });
+
+        expect(stores.map.getState().echellesDesCartes).toEqual({ 'a.jpg': echelle });
+        expect(stores.map.getState().echelle).toEqual(echelle);
+        expect(stores.map.getState().propositionDEchelle).toBeNull();
+        expect(stores.map.getState().gridSize).toBe(72);
+    });
+
+    /**
+     * T13 : le décalage de la grille projetée part du meneur. L'écho d'une fenêtre secondaire
+     * (ou d'une fenêtre qui ne se déclare pas MJ) ne le remet pas à sa valeur d'avant.
+     */
+    it('le décalage de la grille projetée n’est pas repris d’un écho', () => {
+        stores.map.setState({ projectionTarget: 'hub', projectedGridDecalage: { x: 12, y: 0 }, projectedGridSize: 70 });
+        receive('map', { projectedPings: [], projectedGridDecalage: { x: 0, y: 0 } });
+        expect(stores.map.getState().projectedGridDecalage).toEqual({ x: 12, y: 0 });
+    });
+
+    /**
+     * T18 (C22) : la règle et les cercles du meneur partent vers les fenêtres ; l'écho d'une
+     * fenêtre secondaire ne remet pas une règle qu'il vient de poser.
+     */
+    const mesure = { regle: { a: { x: 0, y: 0 }, b: { x: 1200, y: 0 }, texte: '36 m — Moyenne (−2)' }, cercles: null };
+
+    it('la règle du meneur n’est pas reprise d’un écho', () => {
+        stores.map.setState({ projectionTarget: 'hub', projectedMesure: null });
+        receive('map', { projectedPings: [], projectedMesure: mesure });
+        expect(stores.map.getState().projectedMesure).toBeNull();
+    });
+
+    it('la règle du meneur part vers les fenêtres quand elle change', () => {
+        const abonne = stores.map.subscribe.mock.calls.at(-1)![0];
+        // Une copie neuve : le magasin factice garde l'état de l'essai d'avant.
+        const nouvelle = { ...mesure, regle: { ...mesure.regle } };
+        stores.map.setState({ projectionTarget: 'hub', projectedMesure: nouvelle });
+        abonne(stores.map.getState());
+        const envoi = channel().posted.filter(m => m.type === 'map').at(-1);
+        expect((envoi?.payload as { projectedMesure?: unknown }).projectedMesure).toEqual(mesure);
     });
 });
 

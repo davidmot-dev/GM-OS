@@ -81,6 +81,8 @@ import type {
     Clue,
 } from '../../session/store/types';
 import type { DeckManifest } from '../../session/store/types';
+import { useMapStore } from '../../map/useMapStore';
+import { echelleDeLaCarte, echellesAEmporter, registreApresImport } from '../../map/echelle/registreDesEchelles';
 
 // ─────────────────────────────────────────────
 // CONSTANTES INTERNES
@@ -318,6 +320,8 @@ export class NexusService {
         */
         const atmospheres = (useSoundStore.getState().atmospheres ?? []).filter(a => a.campagneId === campaignId);
         const playlists = (useMusicStore.getState().playlists ?? []).filter(p => p.campagneId === campaignId);
+        // L'échelle de ses cartes (chantier des échelles, T7) : absente si aucune n'en a.
+        const echellesDesCartes = echellesAEmporter(atlasMaps, useMapStore.getState().echellesDesCartes);
 
         return {
             campaign,
@@ -344,6 +348,7 @@ export class NexusService {
             requiredTemplateData,  // Snapshot des templates personnalisés requis
             atmospheres,           // Niveau 5 : Sound pads
             playlists,             // Niveau 5 : Music playlists
+            ...(echellesDesCartes ? { echellesDesCartes } : {}),
         };
     }
 
@@ -1564,6 +1569,21 @@ export class NexusService {
 
         // Lot E2 : storyboard, réserves, combats préparés, favoris, tuiles — chacun dans son magasin.
         injecterLesSatellites(campaignId, (state.scenes ?? []).map(sc => sc.id), state);
+
+        /*
+          **L'échelle des cartes de l'Atlas** (chantier des échelles, T7) : rangée dans le
+          magasin de Map-OS sous l'adresse, déjà recopiée, de chaque image. La carte chargée
+          reprend aussitôt la sienne. Une archive qui n'en porte pas ne touche à rien.
+        */
+        const carte = useMapStore.getState();
+        const echellesDesCartes = registreApresImport(carte.echellesDesCartes, state.atlasMaps, state.echellesDesCartes);
+        if (echellesDesCartes !== carte.echellesDesCartes) {
+            const echelle = echelleDeLaCarte(echellesDesCartes, carte.mapUrl);
+            useMapStore.setState({
+                echellesDesCartes,
+                ...(echelle ? { echelle, gridSize: echelle.caseEnPixels } : {}),
+            });
+        }
     }
 
     /**

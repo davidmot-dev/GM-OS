@@ -8,6 +8,25 @@ import type {
 import { useJournalStore } from '../journal/useJournalStore';
 import { fogDB } from '../../utils/indexedDB';
 import { exposerMagasinDuHub } from '../../utils/magasinsDuHub';
+import { echelleDUnAncienPreset, lireEchelle, type EchelleDeCarte } from './echelle/echelle';
+import type { MesureProjetee } from './echelle/mesureProjetee';
+import {
+    avecLEchelle, echelleALaMain, echelleDeLaCarte, echelleSansValeur, graineDuRegistre,
+    lireLeRegistre, type RegistreDesEchelles,
+} from './echelle/registreDesEchelles';
+
+/**
+ * **Le décalage de la grille dessinée** : celui de l'échelle de la carte, quand sa taille est
+ * celle de la grille (T13). Une taille réglée autrement (preset d'avant, curseur sans carte) ne
+ * reprend pas un décalage pensé pour une autre case.
+ */
+export function decalageDeLaGrille(state: { gridSize: number; echelle: EchelleDeCarte | null }): { x: number; y: number } {
+    const { echelle, gridSize } = state;
+    return echelle && echelle.caseEnPixels === gridSize ? { ...echelle.decalage } : { x: 0, y: 0 };
+}
+
+/** La grille d'une carte jamais vue : elle n'hérite plus de celle de la précédente (C7). */
+const GRILLE_PAR_DEFAUT = 50;
 
 /**
  * Le combattant né de cette entité, s'il y en a un sur le plateau.
@@ -53,6 +72,21 @@ interface MapState {
     gridSize: number;
     gridColor: string;
     gridOpacity: number;
+
+    /*
+      **L'échelle, une par carte** (chantier « L'échelle des cartes et les portées des
+      pilotes », T6 — `documentation/Planning/2026-12-12-echelle-des-cartes-et-portees.md`).
+
+      `echellesDesCartes` range, sous l'adresse de chaque carte, ce que le meneur a décidé :
+      échelle acceptée, calée, taille réglée au curseur, « sans échelle ». **Le meneur seul
+      l'écrit** ; le contrat entre fenêtres (`contratsEntreFenetres.ts`) ne laisse passer
+      aucun de ces trois champs, si bien qu'un écho du Player Hub ne peut pas l'écraser (C22).
+      `echelle` est celle de la carte chargée, déduite du registre par `setMap` ; `gridSize`
+      la suit. `propositionDEchelle` attend l'accord du meneur et n'est pas persistée.
+    */
+    echellesDesCartes: RegistreDesEchelles;
+    echelle: EchelleDeCarte | null;
+    propositionDEchelle: { mapUrl: string; echelle: EchelleDeCarte } | null;
 
     // View
     zoom: number;
@@ -104,6 +138,19 @@ interface MapState {
     setGridColor: (color: string) => void;
     setGridOpacity: (opacity: number) => void;
 
+    /** Pose une proposition pour cette carte ; ignorée si une autre carte est chargée entre-temps. */
+    proposerUneEchelle: (mapUrl: string, echelle: EchelleDeCarte | null) => void;
+    /** Applique et range l'échelle de la carte chargée. */
+    accepterLEchelle: (echelle: EchelleDeCarte) => void;
+    /** Range « sans échelle » : la grille reste, la valeur d'une case est inconnue. */
+    carteSansEchelle: () => void;
+    /**
+     * Range l'échelle d'une carte qui n'est pas forcément la carte chargée : celle d'un export
+     * VTT qu'on vient d'importer dans la médiathèque (T20, C19). Si c'est la carte chargée,
+     * elle se pose aussitôt.
+     */
+    rangerLEchelleDUneCarte: (adresse: string, echelle: EchelleDeCarte) => void;
+
     setMapMuted: (muted: boolean) => void;
     setMapVolume: (volume: number) => void;
     setMapOutputDevice: (deviceId: string) => void;
@@ -130,6 +177,14 @@ interface MapState {
     projectedMapHeight: number;
     projectedIsGridEnabled: boolean;
     projectedGridSize: number;
+    /** Le décalage de la grille de la carte projetée (chantier des échelles, T13). */
+    projectedGridDecalage: { x: number; y: number };
+    /**
+     * La règle et les cercles du meneur, déjà calculés, vers le Player Hub et la projection
+     * (chantier des échelles, T18, C22). Écrit par `MapCanvas` chez le meneur seulement ; en
+     * mémoire, jamais rangé.
+     */
+    projectedMesure: MesureProjetee | null;
     projectedGridColor: string;
     projectedGridOpacity: number;
     projectedIsMapMuted: boolean;
@@ -214,6 +269,10 @@ export const useMapStore = create<MapState>()(
             gridColor: '#ffffff',
             gridOpacity: 0.2,
 
+            echellesDesCartes: {},
+            echelle: null,
+            propositionDEchelle: null,
+
             zoom: 1,
             panX: 0,
             panY: 0,
@@ -239,6 +298,8 @@ export const useMapStore = create<MapState>()(
             projectedMapHeight: 0,
             projectedIsGridEnabled: false,
             projectedGridSize: 50,
+            projectedGridDecalage: { x: 0, y: 0 },
+            projectedMesure: null,
             projectedGridColor: '#ffffff',
             projectedGridOpacity: 0.2,
             projectedIsMapMuted: false,
@@ -255,7 +316,20 @@ export const useMapStore = create<MapState>()(
                     if (!savedFog) savedFog = state.fogRegistry[mapUrl];
                 }
 
-                set({ mapUrl, isVideo, mapName, fogDataUrl: savedFog || null });
+                /*
+                  **L'échelle de CETTE carte, ou aucune** (C7). Avant le 12/12/2026, la
+                  grille restait celle de la carte précédente : une carte neuve héritait
+                  d'une taille qui n'était pas la sienne. Les cinq chemins de chargement
+                  passent ici. Le registre est relu après l'attente du brouillard : il a
+                  pu changer pendant ce temps.
+                */
+                const echelle = echelleDeLaCarte(get().echellesDesCartes, mapUrl);
+                set({
+                    mapUrl, isVideo, mapName, fogDataUrl: savedFog || null,
+                    echelle,
+                    propositionDEchelle: null,
+                    ...(mapUrl ? { gridSize: echelle ? echelle.caseEnPixels : GRILLE_PAR_DEFAUT } : {}),
+                });
                 
                 if (mapUrl) {
                     useJournalStore.getState().addEvent({
@@ -450,8 +524,19 @@ export const useMapStore = create<MapState>()(
                 set({ isGridEnabled });
                 if (get().projectionTarget) get().syncToPlayers();
             },
+            /*
+              Le curseur de Map-OS range aussi sa taille pour la carte chargée (« à la
+              main », valeur d'une case gardée) : une grille réglée hier se retrouve
+              aujourd'hui, avant même le panneau « Échelle ».
+            */
             setGridSize: (gridSize: number) => {
-                set({ gridSize });
+                const { mapUrl, echelle, echellesDesCartes } = get();
+                if (mapUrl && Number.isFinite(gridSize) && gridSize > 0) {
+                    const aLaMain = echelleALaMain(gridSize, echelle);
+                    set({ gridSize, echelle: aLaMain, echellesDesCartes: avecLEchelle(echellesDesCartes, mapUrl, aLaMain) });
+                } else {
+                    set({ gridSize });
+                }
                 if (get().projectionTarget) get().syncToPlayers();
             },
             setGridColor: (gridColor: string) => {
@@ -460,6 +545,58 @@ export const useMapStore = create<MapState>()(
             },
             setGridOpacity: (gridOpacity: number) => {
                 set({ gridOpacity });
+                if (get().projectionTarget) get().syncToPlayers();
+            },
+
+            proposerUneEchelle: (mapUrl: string, echelle: EchelleDeCarte | null) => {
+                // Le repérage de la grille prend du temps : sa réponse peut arriver
+                // quand le meneur est déjà passé à une autre carte.
+                if (get().mapUrl !== mapUrl) return;
+                set({ propositionDEchelle: echelle ? { mapUrl, echelle } : null });
+            },
+
+            accepterLEchelle: (proposee: EchelleDeCarte) => {
+                const { mapUrl, echellesDesCartes } = get();
+                const lue = lireEchelle(proposee);
+                if (!mapUrl || !lue) return;
+                const echelle: EchelleDeCarte = { ...lue, acceptee: true };
+                set({
+                    echelle,
+                    gridSize: echelle.caseEnPixels,
+                    echellesDesCartes: avecLEchelle(echellesDesCartes, mapUrl, echelle),
+                    propositionDEchelle: null,
+                });
+                if (get().projectionTarget) get().syncToPlayers();
+            },
+
+            carteSansEchelle: () => {
+                const { mapUrl, gridSize, echelle, echellesDesCartes } = get();
+                if (!mapUrl) return;
+                const sans = echelleSansValeur(gridSize, echelle);
+                set({
+                    echelle: sans,
+                    gridSize: sans.caseEnPixels,
+                    echellesDesCartes: avecLEchelle(echellesDesCartes, mapUrl, sans),
+                    propositionDEchelle: null,
+                });
+                if (get().projectionTarget) get().syncToPlayers();
+            },
+
+            rangerLEchelleDUneCarte: (adresse: string, echelle: EchelleDeCarte) => {
+                const lue = lireEchelle(echelle);
+                if (!adresse || !lue) return;
+                const { mapUrl, echellesDesCartes } = get();
+                const registre = avecLEchelle(echellesDesCartes, adresse, lue);
+                if (mapUrl !== adresse) {
+                    set({ echellesDesCartes: registre });
+                    return;
+                }
+                set({
+                    echelle: lue,
+                    gridSize: lue.caseEnPixels,
+                    echellesDesCartes: registre,
+                    propositionDEchelle: null,
+                });
                 if (get().projectionTarget) get().syncToPlayers();
             },
 
@@ -510,6 +647,7 @@ export const useMapStore = create<MapState>()(
                     projectedMapHeight: state.mapHeight,
                     projectedIsGridEnabled: state.isGridEnabled,
                     projectedGridSize: state.gridSize,
+                    projectedGridDecalage: decalageDeLaGrille(state),
                     projectedGridColor: state.gridColor,
                     projectedGridOpacity: state.gridOpacity,
                     projectedIsMapMuted: state.isMapMuted,
@@ -627,6 +765,7 @@ export const useMapStore = create<MapState>()(
                     gridSize: state.gridSize,
                     gridColor: state.gridColor,
                     gridOpacity: state.gridOpacity,
+                    echelle: state.echelle,
                     fogDataUrl: state.fogDataUrl,
                     mapWidth: state.mapWidth,
                     mapHeight: state.mapHeight,
@@ -647,7 +786,27 @@ export const useMapStore = create<MapState>()(
                     finalFog = await fogDB.getItem(preset.mapUrl);
                 }
 
+                /*
+                  **L'échelle du preset** (C8). Un preset d'avant le 12/12/2026 n'en a
+                  pas : sa taille de grille devient un « ancien preset », valeur d'une
+                  case inconnue. Un preset ne remplace jamais l'échelle déjà rangée pour
+                  sa carte ; à taille égale, c'est elle qui s'applique, avec sa valeur.
+                */
+                const etat = get();
+                const duPreset = lireEchelle(preset.echelle)
+                    ?? (preset.gridSize > 0 ? echelleDUnAncienPreset(preset.gridSize) : null);
+                const rangee = echelleDeLaCarte(etat.echellesDesCartes, preset.mapUrl);
+                const echelle = preset.mapUrl && duPreset
+                    ? (rangee && rangee.caseEnPixels === duPreset.caseEnPixels ? rangee : duPreset)
+                    : null;
+                const echellesDesCartes = preset.mapUrl && duPreset && !rangee
+                    ? avecLEchelle(etat.echellesDesCartes, preset.mapUrl, duPreset)
+                    : etat.echellesDesCartes;
+
                 set({
+                    echelle,
+                    echellesDesCartes,
+                    propositionDEchelle: null,
                     mapUrl: preset.mapUrl,
                     mapName: preset.mapName,
                     isVideo: preset.isVideo,
@@ -756,9 +915,30 @@ export const useMapStore = create<MapState>()(
                 isMapMuted: state.isMapMuted,
                 mapVolume: state.mapVolume,
                 mapOutputDeviceId: state.mapOutputDeviceId,
+                /* L'échelle courante et la proposition se déduisent ou se recalculent :
+                   seul le registre est rangé (voir `merge`). */
+                echellesDesCartes: state.echellesDesCartes,
                 // Projections are NOT persisted to avoid massive performance drops during real-time movement
                 // They are re-synced automatically via CrossWindowEventService upon window load
-            })
+            }),
+            /*
+              **Le démarrage** : la fusion par défaut (l'état rangé par-dessus l'état
+              initial), plus deux choses pour les échelles. Le registre est relu
+              défensivement — ou, pour un magasin d'avant le 12/12/2026 qui n'en a pas,
+              semé de la taille de grille de la carte en cours et de chaque preset (rien
+              de ce que David avait réglé ne se perd). L'échelle courante s'en déduit.
+              *Pas de changement de `version`* : sans fonction de migration, zustand
+              aurait refusé de réhydrater l'ancien état.
+            */
+            merge: (persiste, courant) => {
+                const rangee = (typeof persiste === 'object' && persiste !== null ? persiste : {}) as
+                    Partial<MapState> & Record<string, unknown>;
+                const echellesDesCartes = rangee.echellesDesCartes !== undefined
+                    ? lireLeRegistre(rangee.echellesDesCartes)
+                    : graineDuRegistre(rangee);
+                const fusion: MapState = { ...courant, ...rangee, echellesDesCartes };
+                return { ...fusion, echelle: echelleDeLaCarte(echellesDesCartes, fusion.mapUrl), propositionDEchelle: null };
+            },
         }
     )
 );

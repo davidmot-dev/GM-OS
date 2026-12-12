@@ -2,10 +2,10 @@ import React, { useState, useCallback } from 'react';
 import { EtiquetteDuDegre } from './EtiquetteDuDegre';
 import { DiceEngine } from './DiceEngine';
 import type { RollResult, ModificateurDeSauvegarde } from './DiceEngine';
-import { Dices, RotateCcw, Zap, BookmarkPlus, X, Target, Info, XCircle, Cast, SlidersHorizontal, EyeOff } from 'lucide-react';
+import { Dices, RotateCcw, Zap, BookmarkPlus, X, XCircle, Cast, SlidersHorizontal, EyeOff } from 'lucide-react';
 import { useSessionOSStore } from '../session/useSessionOSStore';
 import { useMapStore } from '../map/useMapStore';
-import { tacticalService } from '../map/TacticalService';
+import SectionTactique from './SectionTactique';
 import { useDiceStore } from '../../stores/useDiceStore';
 import { useTranslation } from 'react-i18next';
 import { getFateRankLabel, getDieCssClass } from './DiceUIUtils';
@@ -103,7 +103,7 @@ interface RemoteDiceOptions {
 const DiceBoard: React.FC = () => {
     const { t } = useTranslation(['modules', 'common']);
     // Tactical Bridge State
-    const { tokens, gridSize } = useMapStore();
+    const { tokens, gridSize, echelle } = useMapStore();
     const [lastSelectedTokenId, setLastSelectedTokenId] = useState<string | null>(null);
     const [targetTokenId, setTargetTokenId] = useState<string | null>(null);
     const { 
@@ -1189,75 +1189,22 @@ const DiceBoard: React.FC = () => {
             )}
 
             {/* Tactical Advice Panel — il règle le modificateur : sa place est ici. */}
+            {/*
+              Chantier des échelles, T16 : distance réelle, choix de la bande (zones, abstraite),
+              choix de l'arme et saisie de secours — tout vient de `porteeEntre`.
+            */}
             {tokens.length >= 2 && (
-                <Panneau niveau={1} className="shrink-0 p-4">
-                    <div className="flex items-center gap-2 mb-3">
-                        <Target className="text-accent" size={16} />
-                        <h3 className="text-xs font-bold text-accent uppercase tracking-widest">{t('dice.tactical.title')}</h3>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3 mb-3">
-                        <div className="space-y-1">
-                            <label className="text-ui-10 text-app-muted uppercase">{t('dice.tactical.attacker')}</label>
-                            <select
-                                value={lastSelectedTokenId || ''}
-                                onChange={e => setLastSelectedTokenId(e.target.value)}
-                                title={t('dice.tactical.attacker')}
-                                className="w-full bg-app-bg/50 border border-app-border rounded-lg text-xs py-1 px-2 outline-none"
-                            >
-                                <option value="">{t('common:actions.select')}...</option>
-                                {tokens.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
-                            </select>
-                        </div>
-                        <div className="space-y-1">
-                            <label className="text-ui-10 text-app-muted uppercase">{t('dice.tactical.target')}</label>
-                            <select
-                                value={targetTokenId || ''}
-                                onChange={e => setTargetTokenId(e.target.value)}
-                                title={t('dice.tactical.target')}
-                                className="w-full bg-app-bg/50 border border-app-border rounded-lg text-xs py-1 px-2 outline-none"
-                            >
-                                <option value="">{t('common:actions.select')}...</option>
-                                {tokens.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
-                            </select>
-                        </div>
-                    </div>
-
-                    {lastSelectedTokenId && targetTokenId && lastSelectedTokenId !== targetTokenId && (() => {
-                        const tA = tokens.find(t => t.id === lastSelectedTokenId);
-                        const tB = tokens.find(t => t.id === targetTokenId);
-                        if (tA && tB) {
-                            const range = tacticalService.getRangeInfo(tA, tB, gridSize, activeDriver?.tactical);
-                            return (
-                                <div className="bg-app-bg/40 rounded-xl p-3 border border-accent/20 flex items-center justify-between animate-in fade-in slide-in-from-top-2 duration-300">
-                                    <div className="flex flex-col">
-                                        <span className="text-ui-10 text-accent font-bold uppercase">{t('dice.tactical.range_category', { category: range.category })}</span>
-                                        <span className="text-xs text-app-text/80">{t('dice.tactical.distance', { units: range.distanceUnits, px: Math.round(range.distancePx) })}</span>
-                                    </div>
-                                    <div className="flex flex-col items-end">
-                                        <span className="text-ui-10 text-app-muted uppercase">{t('dice.inputs.mod')}</span>
-                                        <button
-                                            onClick={() => setModifier(range.modifier)}
-                                            className="text-sm font-black text-accent hover:text-accent/80 transition-colors bg-accent/10 px-2 py-0.5 rounded border border-accent/30 flex items-center gap-1"
-                                        >
-                                            {range.modifier > 0 ? '+' : ''}{range.modifier}
-                                            <Zap size={10} />
-                                        </button>
-                                    </div>
-                                </div>
-                            );
-                        }
-                        return null;
-                    })()}
-                    {!lastSelectedTokenId || !targetTokenId ? (
-                        <div className="text-ui-10 text-app-subtle italic flex items-center gap-1.5 justify-center py-2">
-                            <Info size={12} /> {t('dice.tactical.hint')}
-                        </div>
-                    ) : lastSelectedTokenId === targetTokenId ? (
-                        <div className="text-ui-10 text-etat-danger/70 italic flex items-center gap-1.5 justify-center py-2">
-                            {t('dice.tactical.error_same')}
-                        </div>
-                    ) : null}
-                </Panneau>
+                <SectionTactique
+                    tokens={tokens}
+                    attaquantId={lastSelectedTokenId}
+                    setAttaquantId={setLastSelectedTokenId}
+                    cibleId={targetTokenId}
+                    setCibleId={setTargetTokenId}
+                    gridSize={gridSize}
+                    echelle={echelle}
+                    driver={activeDriver}
+                    setModifier={setModifier}
+                />
             )}
 
             <Panneau niveau={1} className="shrink-0 p-4 flex flex-col gap-3">

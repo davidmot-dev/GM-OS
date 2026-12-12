@@ -1,4 +1,4 @@
-import { useMapStore } from './useMapStore';
+import { decalageDeLaGrille, useMapStore } from './useMapStore';
 import { claimProjection } from '../../services/projectionExclusivity';
 
 /**
@@ -53,11 +53,12 @@ export function projeterLaCarteSur(cible: string): boolean {
     }
 
     const bridge = window.appBridge;
+    const etat = useMapStore.getState();
     const {
         mapUrl, isVideo, fogDataUrl, tokens, pings, magicEffects,
         weatherType, weatherIntensity,
         mapWidth, mapHeight, isGridEnabled, gridSize, gridColor, gridOpacity,
-    } = useMapStore.getState();
+    } = etat;
     if (!bridge?.image?.launchDisplay || !mapUrl) return false;
 
     claimProjection('map');
@@ -79,6 +80,7 @@ export function projeterLaCarteSur(cible: string): boolean {
         projectedMapHeight: mapHeight,
         projectedIsGridEnabled: isGridEnabled,
         projectedGridSize: gridSize,
+        projectedGridDecalage: decalageDeLaGrille(etat),
         projectedGridColor: gridColor,
         projectedGridOpacity: gridOpacity,
     });

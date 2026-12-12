@@ -515,7 +515,7 @@ const TabletHub: React.FC = () => {
             <HubNotificationCenter />
             <HubClueViewer clue={selectedClue} onClose={() => setSelectedClue(null)} />
             <HubNpcViewer npc={selectedNpc} onClose={() => setSelectedNpc(null)} />
-            <HubAtlasViewer map={selectedAtlasMap} onClose={() => setSelectedAtlasMap(null)} />
+            <HubAtlasViewer map={selectedAtlasMap} onClose={() => setSelectedAtlasMap(null)} characterId={characterId} />
             <HubItemViewer item={selectedItem} onClose={() => setSelectedItem(null)} />
             <HubRuleViewer rule={sharedRule} onClose={() => setSharedRule(null)} />
 

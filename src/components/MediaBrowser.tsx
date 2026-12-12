@@ -8,7 +8,8 @@ import type { MediaType, MediaItem } from '../stores/useMediaStore';
 import { Search, Image as ImageIcon, Music, Film, UploadCloud, Trash2, X, Check, FileText, Plus, Edit2, Users, Clock, ShieldAlert, ArrowDownAZ, ChevronDown, ListFilter, Folder, Lock, RotateCcw, Unplug } from 'lucide-react';
 import { usagesDesMedias } from '../services/proprietairesDesMedias';
 import { filtreDeSelection } from '../stores/typesDeMedia';
-import { importerPlusieursMedias } from './media/importerPlusieursMedias';
+import { filtreAvecLesCartesVtt, importerPlusieursMedias } from './media/importerPlusieursMedias';
+import { useMapStore } from '../modules/map/useMapStore';
 // Par-dessus, pas à la place : ouverte depuis « Modifier la campagne », la médiathèque démontait le formulaire en posant sa question (24/11/2026, `QuestionParDessus`).
 import { gmPromptParDessus as gmPrompt, gmConfirmParDessus as gmConfirm } from '../stores/useModalStore';
 import { gmToast } from '../stores/useToastStore';
@@ -246,6 +247,8 @@ export const MediaBrowser: React.FC<MediaBrowserProps> = ({
             existants: mediaList,
             ajouter: (fichier) => addMedia(fichier, [], campaignIds),
             demanderPourLeDoublon: (nom) => confirm(t('mediaBrowser.duplicateConfirm', { name: nom })),
+            // Un export Dungeondraft / VTT entre avec son échelle (T20, C19).
+            rangerLEchelle: (adresse, echelle) => useMapStore.getState().rangerLEchelleDUneCarte(adresse, echelle),
         });
 
         setIsUploading(false);
@@ -557,7 +560,7 @@ export const MediaBrowser: React.FC<MediaBrowserProps> = ({
                             ref={fileInputRef}
                             onChange={handleUpload}
                             className="hidden"
-                            accept={filtreDeSelection(allowedTypes)}
+                            accept={filtreAvecLesCartesVtt(filtreDeSelection(allowedTypes))}
                         />
                     </label>
                 </div>

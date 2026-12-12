@@ -8,6 +8,8 @@ import {
     type FicheDuCorpus,
 } from './GroupesDeChamps';
 import { CANEVAS } from './canevas';
+import { controlerLePilote } from './controlesDuPilote';
+import type { GameDriver } from '../../../types/drivers';
 
 const fiche = (sujet: string, contenu = 'Contenu de la fiche.'): FicheDuCorpus => ({ sujet, contenu });
 
@@ -262,5 +264,35 @@ describe('fusion des fragments', () => {
             { driver: { name: undefined } },
         ]);
         expect(r.driver!.name).toBe('Dune');
+    });
+});
+
+/**
+ * **C16 — la Forge demande la façon de compter** (chantier « L'échelle des cartes et les
+ * portées des pilotes », T10). Sans elle, la carte compare les seuils à des cases : « ≤ 50 m »
+ * devenait 50 cases, et un jeu à zones recevait une bande calculée par la distance.
+ */
+describe('la consigne des portées (C16)', () => {
+    const portees = GROUPES.find(g => g.id === 'portees')!;
+
+    it('demande la façon de compter, et les quatre réponses possibles', () => {
+        expect(portees.cible).toContain('"tactical.mesure"');
+        for (const facon of ['"distance"', '"arme"', '"zones"', '"abstraite"']) expect(portees.cible).toContain(facon);
+    });
+
+    it('dit comment écrire un jeu à portée d’arme', () => {
+        expect(portees.cible).toContain('"multipleDeLaPortee"');
+        expect(portees.cible).toContain('"rangDansLaPortee"');
+        expect(portees.cible).toContain('"tactical.armes"');
+        // T21 : les fiches qui rangent chaque arme dans ses champs numérotés.
+        expect(portees.cible).toContain('{"noms":"arme{n}","portees":"arme{n}_portee"}');
+    });
+
+    it('son exemple dit comment il compte, et passe les contrôles de la Forge', () => {
+        const exemple = JSON.parse(portees.exemple) as { driver: Partial<GameDriver> };
+        expect(exemple.driver.tactical?.mesure).toBe('zones');
+        // Une fiche d'une section : une fiche vide serait signalée pour elle-même.
+        const uneSection = { sections: [{ id: 'combat', label: 'Combat', fields: [{ id: 'armes', label: 'Armes', type: 'text' as const, defaultValue: '' }] }] };
+        expect(controlerLePilote(exemple.driver, uneSection)).toEqual([]);
     });
 });

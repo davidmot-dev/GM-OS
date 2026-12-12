@@ -90,6 +90,9 @@ export const useTacticalAIStore = create<TacticalAIState>()(
               // Sans lui, le rapport ne pouvait pas dire que ses distances
               // reposaient sur les 50 px par défaut.
               mapState.isGridEnabled,
+              // Ce que vaut une case de cette carte (chantier de l'échelle, T8) : la
+              // même portée que le pupitre et la règle.
+              mapState.echelle,
           );
 
           // 1. PHASE NARRATION (Streaming)

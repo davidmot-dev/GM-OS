@@ -1,6 +1,9 @@
 import { useEffect, useCallback, useRef } from 'react';
 import { useCombatStore, type Combatant } from '../../combat/useCombatStore';
 import { useMapStore } from '../../map/useMapStore';
+import { porteeEntre } from '../../map/echelle/porteeEntre';
+import { libelleDeLaMesure } from '../../map/echelle/libelleDeLaMesure';
+import i18n from '../../../i18n';
 import { useMapUIStore } from '../../map/useMapUIStore';
 import { useTacticalAIStore } from '../useTacticalAIStore';
 import { GridEngine } from '../logic/GridEngine';
@@ -14,6 +17,7 @@ export const useTacticalOrchestrator = () => {
   const tokens = useMapStore((state) => state.tokens);
   const selectedTokenId = useMapUIStore((state) => state.selectedTokenId);
   const gridSize = useMapStore((state) => state.gridSize);
+  const echelle = useMapStore((state) => state.echelle);
   const isDraggingToken = useMapUIStore((state) => state.isDraggingToken);
   
   // Select the active driver reactively
@@ -242,13 +246,26 @@ export const useTacticalOrchestrator = () => {
             config: tacticalConfig
           });
 
-          const range = GridEngine.getRangeInfo(units, tacticalConfig);
+          /*
+            La bande vient de `porteeEntre`, comme au pupitre et dans le rapport (chantier des
+            échelles, T8). Sans bande calculée — jeu à zones, carte sans valeur d'une case —,
+            pas de conseil de portée : le Cortex ne l'invente pas.
+          */
+          const portee = porteeEntre(activeToken!, enemy, { echelle, gridSize, tactical: tacticalConfig });
+          if (!portee.bande) return;
+          const range = portee.bande;
           
           if (activeCombatant) {
             console.log(`[TacticalAI] Distance from ${activeCombatant.name} to ${enemy.name}: ${distPx.toFixed(0)}px -> ${units} units (Category: ${range.category})`);
 
             const modStr = range.modifier !== 0 ? ` (Mod. ${range.modifier > 0 ? '+' : ''}${range.modifier})` : '';
             const rangeLabel = range.category.toUpperCase();
+            /*
+              La distance s'écrit comme sur la règle et au pupitre — « 36 m », « environ 36 m »
+              quand la valeur d'une case n'est que supposée (T17 du chantier de l'échelle, C9,
+              C11). Le conseil est rédigé en français : la distance aussi.
+            */
+            const distanceDite = libelleDeLaMesure(portee, i18n.getFixedT('fr', 'modules'), 'fr').distance;
 
             // Log internal calculation for debugging (P0 priority)
             newAdvices.push({
@@ -267,7 +284,7 @@ export const useTacticalOrchestrator = () => {
                 id: `range-${activeCombatant.id}-${enemy.id}-${range.category}`,
                 sourceId: activeCombatant.id,
                 type: 'range',
-                message: `${activeCombatant.name} est à PORTÉE ${rangeLabel} de ${enemy.name}${modStr}.`,
+                message: `${activeCombatant.name} est à PORTÉE ${rangeLabel} de ${enemy.name} — ${distanceDite}${modStr}.`,
                 priority: 2, // Always P2 for persistent distance tracking
                 resolution: {
                     hardware: taxResolution?.hardware ? {
@@ -302,7 +319,7 @@ export const useTacticalOrchestrator = () => {
       endScan();
       isScanning.current = false;
     }
-  }, [combatants, currentTurnIdx, tokens, selectedTokenId, gridSize, setAdvices, addLog, setStatus, isDraggingToken, tacticalConfig, resolvePrompt]);
+  }, [combatants, currentTurnIdx, tokens, selectedTokenId, gridSize, echelle, setAdvices, addLog, setStatus, isDraggingToken, tacticalConfig, resolvePrompt]);
 
   // Orchestrate re-evaluation
   useEffect(() => {

@@ -471,7 +471,24 @@
       "hint": "Sélectionnez deux jetons pour voir le calcul de portée",
       "error_same": "L'attaquant et la cible doivent être différents",
       "distance": "{{units}} cases ({{px}}px)",
-      "range_category": "Portée : {{category}}"
+      "range_category": "Portée : {{category}}",
+      "modificateur": "Modificateur",
+      "appliquer": "Appliquer {{mod}} au jet",
+      "arme": "Arme",
+      "arme_choisir": "Choisir l'arme…",
+      "arme_saisie": "Taper la portée…",
+      "portee_lue": "Portée lue sur la fiche : {{portee}}",
+      "portee": "Portée : {{bande}}",
+      "distance_carte": "Distance sur la carte : {{distance}}",
+      "hors_de_portee": "Hors de portée de l'arme",
+      "bandes": "Bandes de portée du jeu",
+      "choisir_zones": "Ce jeu compte en zones : choisissez la portée",
+      "choisir_abstraite": "Portée abstraite : choisissez-la",
+      "choisir_sans_arme": "Sans arme choisie : choisissez la portée",
+      "portee_illisible": "Portée illisible sur la fiche",
+      "sans_armes": "Aucune arme sur la fiche : tapez la portée de base",
+      "portee_a_taper": "Portée tapée par le meneur",
+      "portee_de_base": "Portée de base"
     },
     "history": {
       "title": "Historique"
@@ -1280,6 +1297,36 @@
       "ambiance": "Météo et moment"
     },
     "dashboard": "Plateau Tactique",
+    "cercles": {
+      "outil": "Cercles",
+      "aide": "Les cercles de portée du pion choisi, selon les bandes du jeu et l'échelle de la carte ; Échap les retire."
+    },
+    "regle": {
+      "groupe": "Mesure",
+      "outil": "Règle",
+      "aide": "Tirez un trait d'un point à un autre (ou d'un pion à un autre) ; Échap efface la règle.",
+      "cases_one": "{{n}} case",
+      "cases_other": "{{n}} cases",
+      "longueur": "{{n}} {{unite}}",
+      "environ": "environ {{distance}}",
+      "bande": "{{label}} ({{modificateur}})",
+      "tablette": {
+        "mesurer": "Mesurer",
+        "consigne": "Touchez deux points de la carte",
+        "selon": "Selon le jeu de {{nom}}",
+        "selon_defaut": "Portées par défaut"
+      },
+      "notes": {
+        "facon_non_dite": "ce jeu ne dit pas comment il compte",
+        "sans-valeur": "carte sans échelle : aucune portée",
+        "zones": "jeu à zones : la portée se choisit au pupitre",
+        "abstraite": "portée abstraite : elle se choisit au pupitre",
+        "arme": "la portée dépend de l’arme, choisie au pupitre",
+        "portee-illisible": "portée de l’arme illisible",
+        "hors-de-portee": "hors de portée",
+        "unite-inconnue": "unité du jeu illisible : aucune portée"
+      }
+    },
     "sidebar": {
       "subtitle": "Plateau tactique synchronisé.",
       "presets": "Configurations Sauvées",
@@ -1390,6 +1437,62 @@
         "color": "Couleur",
         "color_reset": "Revenir au blanc",
         "color_reset_short": "blanc"
+      },
+      "echelle": {
+        "titre": "Échelle de la carte",
+        "proposition": "Proposition",
+        "suppose": "supposé",
+        "taille": {
+          "grille_reperee": "Grille repérée : {{px}} px, décalée de {{x}} × {{y}} px",
+          "autre": "1 case = {{px}} px"
+        },
+        "valeur": "1 case = {{valeur}} {{unite}}",
+        "par_le_genre": "Genre de la carte → {{valeur}}",
+        "valeur_inconnue": "Valeur d'une case inconnue : on mesure en cases",
+        "aucune": "Aucune échelle rangée pour cette carte : grille par défaut de {{px}} px.",
+        "source": "Source : {{sources}}",
+        "provenance_taille": {
+          "fichier-vtt": "fichier VTT",
+          "nom-du-fichier": "nom du fichier",
+          "grille-reperee": "grille repérée",
+          "calee": "calage",
+          "a-la-main": "taille réglée à la main",
+          "ancien-preset": "ancien preset"
+        },
+        "provenance_valeur": {
+          "calee": "calage",
+          "a-la-main": "valeur tapée",
+          "genre": "genre de carte",
+          "convention": "convention VTT",
+          "inconnue": "valeur inconnue"
+        },
+        "accepter": "Accepter",
+        "corriger": "Corriger",
+        "sans_echelle": "Sans échelle",
+        "plus_tard": "Plus tard",
+        "plus_tard_aide": "Écarter cette proposition sans rien ranger : elle reviendra au prochain chargement",
+        "taille_de_case": "Taille de case (px)",
+        "un_pixel_de_moins": "Un pixel de moins",
+        "un_pixel_de_plus": "Un pixel de plus",
+        "decalage_x": "Décalage X (px)",
+        "decalage_y": "Décalage Y (px)",
+        "une_case": "1 case =",
+        "valeur_d_une_case": "Valeur d'une case",
+        "inconnue": "inconnue",
+        "unite": "Unité",
+        "unites": {
+          "m": "m",
+          "km": "km",
+          "pieds": "pieds",
+          "yards": "yards"
+        },
+        "caler": "Caler par un trait",
+        "calage_consigne": "Tirez sur la carte un trait de longueur connue (Échap pour annuler).",
+        "calage_trait": "Trait : {{px}} px",
+        "calage_longueur": "Ce trait mesure",
+        "calage_unite": "Unité du trait",
+        "calage_valider": "Caler",
+        "calage_annuler": "Annuler"
       },
       "combat": {
         "title": "Tour de Combat",

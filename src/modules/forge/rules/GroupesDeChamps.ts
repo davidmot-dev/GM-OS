@@ -640,15 +640,33 @@ export const GROUPES: readonly GroupeDeChamps[] = [
             'ORDONNÉES DE LA PLUS PROCHE À LA PLUS LOINTAINE : contact, courte, moyenne, longue, ' +
             'extreme. Le libellé de chacune doit décrire la distance sous laquelle elle est ' +
             'rangée — « au corps à corps » va sous "contact", jamais sous "courte". "maxUnits" ' +
-            'grandit d\'une bande à la suivante. Les modificateurs, eux, sont ceux que les fiches ' +
+            'grandit d\'une bande à la suivante (sauf pour les bandes qui dépendent de l\'arme, ' +
+            'voir plus bas). Les modificateurs, eux, sont ceux que les fiches ' +
             'donnent : recopie-les tels quels, même s\'ils ne vont pas dans un seul sens. ' +
             'AJOUTE "tactical.uniteDeDistance" : LE MOT QUE CE JEU EMPLOIE POUR COMPTER une ' +
             'distance, tel qu\'il se lit après un nombre — « cases », « mètres », « zones », ' +
             '« pieds ». Le rapport tactique écrit « à 3 <unité> », et il écrivait « cases » pour ' +
             'TOUS les jeux. Si les fiches ne nomment aucune unité, OMETS le champ : le rapport ' +
             'dira « unités », ce qui ne prétend rien. N\'invente pas une grille à un jeu qui ' +
-            'compte en zones',
-        exemple: '{"driver":{"tactical":{"uniteDeDistance":"zones","ranges":{"contact":{"label":"Même zone","maxUnits":1,"modifier":0},"courte":{"label":"Zone adjacente","maxUnits":2,"modifier":1},"moyenne":{"label":"Zone éloignée","maxUnits":3,"modifier":2},"longue":{"label":"Hors de portée","maxUnits":4,"modifier":3},"extreme":{"label":"Hors de portée","maxUnits":5,"modifier":4}},"useTacticalAI":false}}}',
+            'compte en zones. ' +
+            // C16, chantier « L'échelle des cartes et les portées des pilotes » (T10, 12/12/2026) :
+            // sans la façon de compter, la carte compare les seuils à des cases.
+            'AJOUTE "tactical.mesure" : COMMENT CE JEU COMPTE UNE PORTÉE, l\'une de quatre valeurs. ' +
+            '"distance" : des seuils fixes dans une longueur (mètres, km, pieds, yards, cases) — ' +
+            '"uniteDeDistance" est alors OBLIGATOIRE et doit être cette longueur, et chaque bande a ' +
+            'un "maxUnits" numérique. "arme" : les bandes dépendent de la portée de l\'arme — donne ' +
+            'à chaque bande concernée "multipleDeLaPortee" (elle va jusqu\'à N fois la portée de ' +
+            'base : 1, 2, 4…) OU "rangDansLaPortee" (le N-ième segment d\'une portée écrite ' +
+            '« 10/25/40 » : 1, 2, 3), jamais les deux ; une bande sans l\'un ni l\'autre (le corps ' +
+            'à corps) garde un "maxUnits" fixe ; et si la fiche a un champ des armes et un champ ' +
+            'de leurs portées, une arme par ligne, écris "tactical.armes": {"noms":"<id du champ ' +
+            'des armes>","portees":"<id du champ des portées>"} ; si chaque arme a ses propres ' +
+            'champs numérotés (arme1, arme1_portee, arme2…), écris le numéro « {n} » : ' +
+            '{"noms":"arme{n}","portees":"arme{n}_portee"}. "zones" : la distance se compte ' +
+            'en zones, le meneur choisit la bande. "abstraite" : des bandes nommées (Proche, ' +
+            'Loin…) sans longueur. Chaque "modifier" est un NOMBRE (0 s\'il n\'y en a pas), ' +
+            'jamais un mot ni un vide',
+        exemple: '{"driver":{"tactical":{"mesure":"zones","uniteDeDistance":"zones","ranges":{"contact":{"label":"Même zone","maxUnits":1,"modifier":0},"courte":{"label":"Zone adjacente","maxUnits":2,"modifier":1},"moyenne":{"label":"Zone éloignée","maxUnits":3,"modifier":2},"longue":{"label":"Hors de portée","maxUnits":4,"modifier":3},"extreme":{"label":"Hors de portée","maxUnits":5,"modifier":4}},"useTacticalAI":false}}}',
     },
 ] as const;
 

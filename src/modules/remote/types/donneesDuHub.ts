@@ -39,7 +39,7 @@ export type HorlogesDuHub = Partial<Pick<EtatsDuHub['useClockStore'],
 export type CarteDuHub = Partial<Pick<EtatsDuHub['useMapStore'],
     'projectionTarget' | 'projectedMapUrl' | 'projectedIsVideo' | 'projectedTokens'
     | 'projectedPings' | 'projectedFogDataUrl' | 'projectedMapWidth' | 'projectedMapHeight'
-    | 'projectedIsGridEnabled' | 'projectedGridSize' | 'projectedGridColor'
+    | 'projectedIsGridEnabled' | 'projectedGridSize' | 'projectedGridDecalage' | 'projectedMesure' | 'projectedGridColor'
     | 'projectedGridOpacity' | 'projectedIsMapMuted' | 'projectedMapVolume'
 >>;
 export type TableauDuHub = Partial<Pick<EtatsDuHub['useWhiteboardStore'],

@@ -199,6 +199,12 @@ export interface NexusCampaignState extends SatellitesDeLaCampagne {
     /** Instances privées du MJ ; jamais placées dans Campaign ni dans la synchronisation commune. */
     modulesDuJeu?: Record<string, import('../../modulesDuJeu/protocole').InstanceSauvegardee>;
     /**
+     * **L'échelle des cartes de l'Atlas** (chantier des échelles, T7, 12/12/2026), rangée
+     * sous l'identifiant de chaque carte — pas sous l'adresse de son image, qui change à
+     * l'import. Facultative : une archive d'avant s'importe sans rien perdre ni inventer.
+     */
+    echellesDesCartes?: Record<string, import('../../map/echelle/echelle').EchelleDeCarte>;
+    /**
      * Niveau 4 — Snapshot des SheetTemplates personnalisés requis.
      */
     requiredTemplateData?: import('../../../data/defaultSheetTemplates').SheetTemplate[];

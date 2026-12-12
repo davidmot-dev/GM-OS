@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useMapStore } from '../useMapStore';
+import { tracerLaGrille } from '../echelle/grilleDessinee';
 import { useMediaUrl } from '../../../hooks/useMediaUrl';
 import MapTokenNode from './MapTokenNode';
 import MapPingLayer from './MapPingLayer';
@@ -7,6 +8,7 @@ import { AmbianceLayer } from './AmbianceLayer';
 import WeatherLayer from './WeatherLayer';
 import MagicLayer from './MagicLayer';
 import DangerZoneLayer from './DangerZoneLayer';
+import CoucheDeMesure from './CoucheDeMesure';
 
 
 interface PlayerMapCanvasProps {
@@ -21,6 +23,9 @@ const PlayerMapCanvas: React.FC<PlayerMapCanvasProps> = React.memo(({ onMapClick
     const projectedMapHeight = useMapStore(s => s.projectedMapHeight);
     const projectedIsGridEnabled = useMapStore(s => s.projectedIsGridEnabled);
     const projectedGridSize = useMapStore(s => s.projectedGridSize);
+    const projectedGridDecalage = useMapStore(s => s.projectedGridDecalage);
+    // La règle et les cercles du meneur (T18, C22), déjà calculés chez lui.
+    const projectedMesure = useMapStore(s => s.projectedMesure);
     const projectedGridColor = useMapStore(s => s.projectedGridColor);
     const projectedGridOpacity = useMapStore(s => s.projectedGridOpacity);
     const projectedTokens = useMapStore(s => s.projectedTokens);
@@ -145,21 +150,16 @@ const PlayerMapCanvas: React.FC<PlayerMapCanvasProps> = React.memo(({ onMapClick
         canvas.height = effectiveHeight;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         
-        ctx.beginPath();
         ctx.strokeStyle = gridColor;
         ctx.globalAlpha = gridOpacity;
         ctx.lineWidth = 1;
-
-        for (let x = 0; x <= effectiveWidth; x += gridSize) {
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, effectiveHeight);
-        }
-        for (let y = 0; y <= effectiveHeight; y += gridSize) {
-            ctx.moveTo(0, y);
-            ctx.lineTo(effectiveWidth, y);
-        }
-        ctx.stroke();
-    }, [isGridEnabled, gridSize, gridColor, gridOpacity, effectiveWidth, effectiveHeight]);
+        // Décalée comme celle du meneur (chantier des échelles, T13, C6). Un meneur d'avant T13
+        // n'envoie pas de décalage : la grille part de zéro, comme avant.
+        tracerLaGrille(ctx, effectiveWidth, effectiveHeight, gridSize, {
+            x: projectedGridDecalage?.x ?? 0,
+            y: projectedGridDecalage?.y ?? 0,
+        });
+    }, [isGridEnabled, gridSize, gridColor, gridOpacity, effectiveWidth, effectiveHeight, projectedGridDecalage?.x, projectedGridDecalage?.y]);
 
     // Determine which view to use: Sync with GM or Fit to screen?
     // For now, let's stick to "Fit to Screen" as the Hub is often a fixed monitor.
@@ -266,6 +266,11 @@ const PlayerMapCanvas: React.FC<PlayerMapCanvasProps> = React.memo(({ onMapClick
 
                 {/* 6. Pings Layer (Above Fog so they remain visible) */}
                 <MapPingLayer isProjectedView={true} />
+
+                {/* 6b. La règle et les cercles du meneur, au-dessus du brouillard comme les pings (T18). */}
+                {projectedMesure && (
+                    <CoucheDeMesure mesure={projectedMesure} zoom={effectiveZoom} largeur={effectiveWidth} hauteur={effectiveHeight} />
+                )}
 
                 {projectedWeatherType !== 'none' && layerVisibility.weather && (
                     <WeatherLayer isProjectedView={true} />

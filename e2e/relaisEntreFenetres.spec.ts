@@ -65,3 +65,35 @@ test('le Hub déplace et dessine sans reprendre les cibles du MJ', async () => {
         return [w.useMapStore.getState().projectionTarget, w.useWhiteboardStore.getState().projectionTarget];
     })).toEqual(['hub', 'hub']);
 });
+
+/**
+ * **La règle du meneur au Player Hub, puis retirée** — chantier « L'échelle des cartes et les
+ * portées des pilotes », T18 (C22). Map-OS écrit ce qu'il montre dans `projectedMesure` ; le
+ * Hub le dessine, ne peut pas le remplacer, et l'efface quand le meneur pose la règle.
+ */
+test('la règle du meneur se voit au Player Hub, et s’en va quand il la pose', async () => {
+    const UN_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
+    const mesure = { regle: { a: { x: 0, y: 0 }, b: { x: 1200, y: 0 }, texte: '36 m — Moyenne (−2)' }, cercles: null };
+    await gmos.fenetre.evaluate(([url, m]) => {
+        const w = window as unknown as Magasins;
+        w.useMapStore.setState({ projectionTarget: 'hub', projectedMapUrl: url, projectedIsVideo: false,
+            projectedMapWidth: 2000, projectedMapHeight: 1000, projectedMesure: m });
+    }, [UN_PIXEL, mesure] as const);
+    await expect(hub.locator('[data-libelle-de-la-regle]')).toHaveText('36 m — Moyenne (−2)');
+
+    // Une copie en retard au Hub ne remplace pas la règle du meneur.
+    await hub.evaluate(() => {
+        const w = window as unknown as Magasins;
+        w.useMapStore.setState({ projectedMesure: null, projectedPings: [] });
+    });
+    await expect.poll(() => gmos.fenetre.evaluate(() =>
+        (window as unknown as Magasins).useMapStore.getState().projectedMesure?.regle?.texte ?? null,
+    )).toBe('36 m — Moyenne (−2)');
+    // Le meneur rediffuse l'état qui fait autorité : la règle revient au Hub.
+    await expect(hub.locator('[data-libelle-de-la-regle]')).toHaveText('36 m — Moyenne (−2)');
+
+    await gmos.fenetre.evaluate(() => {
+        (window as unknown as Magasins).useMapStore.setState({ projectedMesure: null });
+    });
+    await expect(hub.locator('[data-libelle-de-la-regle]')).toHaveCount(0);
+});

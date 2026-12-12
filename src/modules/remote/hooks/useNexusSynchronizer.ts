@@ -20,6 +20,7 @@ import i18n from '../../../i18n';
 
 import { useDiceStore } from '../../../stores/useDiceStore';
 import { useMapStore } from '../../map/useMapStore';
+import { cartesDeLAtlasPourLaTable } from '../cartesDeLAtlasPourLaTable';
 import { useRessourcesDeTableStore } from '../../table/useRessourcesDeTableStore';
 import { getDifferentialPayload } from '../../../utils/syncUtils';
 import { resolveToSendableUrl } from '../../../utils/mediaResolver';
@@ -126,6 +127,8 @@ export const useNexusSynchronizer = (isMainPC: boolean) => {
                     projectedMapHeight: s.projectedMapHeight,
                     projectedIsGridEnabled: s.projectedIsGridEnabled,
                     projectedGridSize: s.projectedGridSize,
+                    projectedGridDecalage: s.projectedGridDecalage,
+                    projectedMesure: s.projectedMesure,
                     projectedGridColor: s.projectedGridColor,
                     projectedGridOpacity: s.projectedGridOpacity,
                     projectedIsMapMuted: s.projectedIsMapMuted,
@@ -374,10 +377,11 @@ export const useNexusSynchronizer = (isMainPC: boolean) => {
             })));
 
             // 4c. Images des lieux (AtlasMap) — champ réel : .fileUrl
-            const resolvedAtlasMaps = await Promise.all(atlasMaps.map(async (map) => ({
-                ...map,
-                fileUrl: map.fileUrl ? await resolveToSendableUrl(map.fileUrl) : '',
-            })));
+            // L'échelle de chaque carte part avec elle, lue sous son adresse d'origine avant
+            // qu'elle devienne une adresse envoyable : la règle de la tablette (T19) en a besoin.
+            const resolvedAtlasMaps = await cartesDeLAtlasPourLaTable(
+                atlasMaps, useMapStore.getState().echellesDesCartes ?? {}, resolveToSendableUrl,
+            );
 
             // 4d. Indices (Clue) — champ réel : .mediaUrl
             const resolvedClues = await Promise.all(clues.map(async (clue) => ({
@@ -514,6 +518,8 @@ export const useNexusSynchronizer = (isMainPC: boolean) => {
                     projectedMapHeight: mapStore.projectedMapHeight,
                     projectedIsGridEnabled: mapStore.projectedIsGridEnabled,
                     projectedGridSize: mapStore.projectedGridSize,
+                    projectedGridDecalage: mapStore.projectedGridDecalage,
+                    projectedMesure: mapStore.projectedMesure,
                     projectedGridColor: mapStore.projectedGridColor,
                     projectedGridOpacity: mapStore.projectedGridOpacity,
                     projectedIsMapMuted: mapStore.projectedIsMapMuted,
@@ -686,7 +692,10 @@ export const useNexusSynchronizer = (isMainPC: boolean) => {
             useImageStore.subscribe(() => handleSync()),
             useCombatStore.subscribe(() => handleSync()),
             useDiceStore.subscribe(() => syncFast('dice')),
-            useMapStore.subscribe((s, prev) => (s.projectedMapUrl !== prev.projectedMapUrl) ? handleSync() : syncFast('map')),
+            // Une échelle rangée ou corrigée repart avec les cartes de l'Atlas (T19) : c'est la
+            // séance entière qui la porte, pas le flux rapide de la carte.
+            useMapStore.subscribe((s, prev) => (s.projectedMapUrl !== prev.projectedMapUrl || s.echellesDesCartes !== prev.echellesDesCartes)
+                ? handleSync() : syncFast('map')),
             useSessionOSStore.subscribe(() => handleSync()),
             /*
               **Deux magasins diffusés dans la séance, mais que rien n'écoutait**

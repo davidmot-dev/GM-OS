@@ -3,6 +3,7 @@ import { TacticalNarrativeService } from '../logic/TacticalNarrativeService';
 import type { Combatant } from '../../combat/useCombatStore';
 import type { MapToken, DangerZone } from '../../map/types';
 import type { TacticalConfig } from '../../../types/drivers';
+import type { EchelleDeCarte } from '../../map/echelle/echelle';
 
 /** Les seules lignes de cibles du rapport — « * Nom à N unités […] ». */
 const lignesDeCibles = (rapport: string) => {
@@ -394,6 +395,75 @@ describe('TacticalNarrativeService', () => {
             [] as DangerZone[],
         );
         expect(report).not.toContain('FIABILITÉ DES ENTRÉES');
+    });
+
+    /**
+     * **T17 du chantier de l'échelle (C9) — ce que le rapport sait de la carte.** Quand la
+     * carte a une échelle rangée, c'est elle qui fait foi, et non la grille affichée ; sans
+     * portée calculée, le rapport dit pourquoi et laisse le meneur trancher.
+     */
+    describe('l’échelle de la carte dans le rapport (T17)', () => {
+        const calee: EchelleDeCarte = {
+            caseEnPixels: 50, decalage: { x: 0, y: 0 }, valeurDUneCase: 1.5, unite: 'm',
+            provenance: { taille: 'calee', valeur: 'calee' }, acceptee: true,
+        };
+        const enMetres: TacticalConfig = {
+            uniteDeDistance: 'mètres', mesure: 'distance', useTacticalAI: true,
+            ranges: {
+                contact: { label: 'au contact', maxUnits: 2, modifier: 0 },
+                courte: { label: 'portée de base', maxUnits: 50, modifier: 0 },
+                moyenne: { label: 'double portée', maxUnits: 100, modifier: -1 },
+                longue: { label: 'triple portée', maxUnits: 200, modifier: -2 },
+                extreme: { label: 'au-delà', maxUnits: 400, modifier: -3 },
+            },
+        };
+        const lies = mockTokens.map((t, i) => ({ ...t, linkedCombatantId: [mockActor, ...mockEnemies][i]?.id }));
+        const rapportSur = (echelle: EchelleDeCarte | null, tactical: TacticalConfig, grille = true) =>
+            TacticalNarrativeService.getSituationalReport(
+                mockActor as Combatant, [mockActor, ...mockEnemies] as Combatant[], lies as MapToken[], [],
+                50, undefined, tactical, grille, echelle,
+            );
+
+        it('une échelle calée fait foi, même grille éteinte : aucun doute sur les distances', () => {
+            const texte = rapportSur(calee, enMetres, false);
+            expect(texte).toContain('* Orc 1 à 1.5 mètres [Portée au contact]');
+            expect(texte).not.toContain('grille de la carte est éteinte');
+            expect(texte).not.toContain('FIABILITÉ DES ENTRÉES');
+        });
+
+        it('une échelle supposée : « environ », et le doute est dit une fois', () => {
+            const texte = rapportSur({ ...calee, provenance: { taille: 'grille-reperee', valeur: 'convention' } }, enMetres);
+            expect(texte).toContain('* Orc 1 à environ 1.5 mètres [Portée au contact]');
+            expect(texte).toContain("l'échelle de la carte est supposée");
+            expect(texte.match(/supposée/g)).toHaveLength(1);
+        });
+
+        it('sans échelle rangée, la grille éteinte reste le seul signal, comme avant', () => {
+            expect(rapportSur(null, enMetres, false)).toContain('la grille de la carte est éteinte');
+        });
+
+        it('un jeu à zones : pas de portée, et le meneur la juge', () => {
+            const texte = rapportSur(calee, { ...enMetres, mesure: 'zones', uniteDeDistance: 'zones' });
+            expect(texte).not.toContain('[Portée');
+            expect(texte).toContain('Portées non calculées : ce jeu compte en zones');
+            expect(texte).toContain("N'affirme aucune portée ni aucun modificateur");
+        });
+
+        it('une carte sans valeur de case : des cases, et pourquoi il n’y a pas de portée', () => {
+            const sansValeur: EchelleDeCarte = { ...calee, valeurDUneCase: null, provenance: { taille: 'calee', valeur: 'inconnue' } };
+            const texte = rapportSur(sansValeur, enMetres);
+            expect(texte).toContain('Orc 1 à 1 cases');
+            expect(texte).toContain('Portées non calculées : la carte est sans échelle');
+        });
+
+        it('un jeu à portée d’arme : la portée dépend de l’arme, que le Cortex ne choisit pas', () => {
+            const texte = rapportSur(calee, { ...enMetres, mesure: 'arme' });
+            expect(texte).toContain("Portées non calculées : la portée dépend de l'arme");
+        });
+
+        it('quand toutes les portées sont calculées, pas de ligne en plus', () => {
+            expect(rapportSur(calee, enMetres)).not.toContain('Portées non calculées');
+        });
     });
 
     it('should calculate faction health correctly', () => {

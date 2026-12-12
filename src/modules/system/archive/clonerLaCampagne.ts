@@ -136,5 +136,7 @@ export function clonerLaCampagne(state: NexusCampaignState, nouvelId: Fabrique =
     if (state.combatsGares !== undefined) copie.combatsGares = r(state.combatsGares);
     if (state.tuilesDeLumiere !== undefined) copie.tuilesDeLumiere = r(state.tuilesDeLumiere);
     if (state.reservesDeTable !== undefined) copie.reservesDeTable = r(state.reservesDeTable);
+    // L'échelle des cartes est rangée sous l'identifiant de chaque carte (chantier des échelles, T7).
+    if (state.echellesDesCartes !== undefined) copie.echellesDesCartes = r(state.echellesDesCartes);
     return copie;
 }

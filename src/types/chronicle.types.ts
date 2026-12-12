@@ -34,6 +34,13 @@ export interface AtlasMap {
     linkedEntities: AtlasLinkedEntity[];
     campaignId: string;
     isVisited?: boolean;
+    /**
+     * L'échelle de la carte, **seulement dans la copie envoyée aux tablettes** (chantier des
+     * échelles, T19) : le meneur la range par adresse dans Map-OS (`echellesDesCartes`), et
+     * la joint à chaque carte de l'Atlas qu'il diffuse pour que la règle de la tablette mesure.
+     * Jamais écrite dans l'Atlas du meneur. Relue par `echelleDeLAtlas`.
+     */
+    echelle?: unknown;
 }
 
 // ─────────────────────────────────────────────

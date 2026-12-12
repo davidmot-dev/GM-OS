@@ -34,19 +34,25 @@ export function stripProjectionTarget(payload: unknown): unknown {
 }
 
 /**
- * **La carte a deux champs qui appartiennent au MJ** : la cible, et le moniteur
- * qui la porte (`ecranDeLaCarte`, 2026-09-25). Une fenêtre secondaire envoie sa
- * copie des deux dans chacune de ses mises à jour — et une copie en retard
- * éteindrait la projection, ou la ferait changer d'écran.
+ * **La carte a quatre champs qui appartiennent au MJ** : la cible, le moniteur
+ * qui la porte (`ecranDeLaCarte`, 2026-09-25), le décalage de la grille
+ * (`projectedGridDecalage`, chantier des échelles, T13, 12/12/2026) et la règle et
+ * les cercles qu'il montre (`projectedMesure`, T18). Une fenêtre secondaire envoie
+ * sa copie dans chacune de ses mises à jour — et une copie en retard éteindrait la
+ * projection, la ferait changer d'écran, remettrait une grille décalée d'avant le
+ * dernier réglage du meneur, ou une règle qu'il vient de poser.
  */
-export function stripProjectionDeLaCarte<T extends object>(payload: T): Omit<T, 'projectionTarget' | 'ecranDeLaCarte'>;
+export function stripProjectionDeLaCarte<T extends object>(payload: T): Omit<T, 'projectionTarget' | 'ecranDeLaCarte' | 'projectedGridDecalage' | 'projectedMesure'>;
 export function stripProjectionDeLaCarte(payload: unknown): unknown;
 export function stripProjectionDeLaCarte(payload: unknown): unknown {
     const sansCible = stripProjectionTarget(payload);
-    if (!estObjet(sansCible) || !('ecranDeLaCarte' in sansCible)) return sansCible;
+    if (!estObjet(sansCible) || !('ecranDeLaCarte' in sansCible || 'projectedGridDecalage' in sansCible
+        || 'projectedMesure' in sansCible)) return sansCible;
 
     const copy = { ...sansCible };
     delete copy.ecranDeLaCarte;
+    delete copy.projectedGridDecalage;
+    delete copy.projectedMesure;
     return copy;
 }
 
@@ -434,6 +440,8 @@ class CrossWindowEventService {
                     state.projectedTimeOfDay !== prevState.projectedTimeOfDay ||
                     state.projectedIsGridEnabled !== prevState.projectedIsGridEnabled ||
                     state.projectedGridSize !== prevState.projectedGridSize ||
+                    state.projectedGridDecalage !== prevState.projectedGridDecalage ||
+                    state.projectedMesure !== prevState.projectedMesure ||
                     state.projectedMagicEffects !== prevState.projectedMagicEffects ||
                     state.projectedFogDataUrl !== prevState.projectedFogDataUrl ||
                     state.projectedIsMapMuted !== prevState.projectedIsMapMuted;
@@ -484,11 +492,18 @@ class CrossWindowEventService {
 
                     // 4. Grid and Settings (Stable)
                     if (state.projectedIsGridEnabled !== prevState.projectedIsGridEnabled || 
-                        state.projectedGridSize !== prevState.projectedGridSize) {
+                        state.projectedGridSize !== prevState.projectedGridSize ||
+                        state.projectedGridDecalage !== prevState.projectedGridDecalage) {
                         payload.projectedIsGridEnabled = state.projectedIsGridEnabled;
                         payload.projectedGridSize = state.projectedGridSize;
+                        payload.projectedGridDecalage = state.projectedGridDecalage;
                         payload.projectedGridColor = state.projectedGridColor;
                         payload.projectedGridOpacity = state.projectedGridOpacity;
+                    }
+
+                    // 5. La règle et les cercles du meneur (T18) : légers, et seulement quand ils changent.
+                    if (state.projectedMesure !== prevState.projectedMesure) {
+                        payload.projectedMesure = state.projectedMesure;
                     }
 
                     if (state.projectedIsMapMuted !== prevState.projectedIsMapMuted) {
@@ -624,6 +639,8 @@ class CrossWindowEventService {
             projectedMapHeight: map.projectedMapHeight,
             projectedIsGridEnabled: map.projectedIsGridEnabled,
             projectedGridSize: map.projectedGridSize,
+            projectedGridDecalage: map.projectedGridDecalage,
+            projectedMesure: map.projectedMesure,
             projectedGridColor: map.projectedGridColor,
             projectedGridOpacity: map.projectedGridOpacity,
             projectedIsMapMuted: map.projectedIsMapMuted,

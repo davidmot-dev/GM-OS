@@ -1134,6 +1134,10 @@ describe('les portées, et ce qu\'on renonce à y contrôler', () => {
     /** Les cinq bandes, écrites en un mot : `[maxUnits, modifier]` par portée. */
     const portees = (valeurs: [number, number][]) => ({
         tactical: {
+            // La façon de compter, dite (C16) : ces essais portent sur les seuils et les
+            // modificateurs, pas sur son absence.
+            mesure: 'distance',
+            uniteDeDistance: 'cases',
             useTacticalAI: false,
             ranges: Object.fromEntries(
                 ['contact', 'courte', 'moyenne', 'longue', 'extreme'].map((nom, i) => [
@@ -1175,6 +1179,208 @@ describe('les portées, et ce qu\'on renonce à y contrôler', () => {
             fiche,
         );
         expect(constats.map(c => c.ou)).toEqual(['tactical.ranges.moyenne.maxUnits']);
+    });
+});
+
+/**
+ * **C16 — la façon de compter, et ce que le calcul de la portée ne sait pas lire.**
+ *
+ * Chantier « L'échelle des cartes et les portées des pilotes », T10
+ * (`documentation/Planning/2026-12-12-echelle-des-cartes-et-portees.md`). Les exports de David
+ * portaient des modificateurs `undefined` (Blade Runner, Star Trek, Cthulhu Hack) ou en
+ * toutes lettres (« moins un », NOC), des seuils `null` (Delta Green), et des unités qu'on ne
+ * sait pas convertir (« bande de portée de l'arme », Degenesis). Chacun fausse la portée sans
+ * rien dire ; la Forge les nomme.
+ */
+describe('C16 — la façon de compter et ce que la portée ne sait pas lire', () => {
+    type Bande = { label: string; maxUnits?: unknown; modifier?: unknown; multipleDeLaPortee?: number; rangDansLaPortee?: number };
+    const NOMS = ['contact', 'courte', 'moyenne', 'longue', 'extreme'] as const;
+    const pilote = (tactical: Record<string, unknown>, bandes: Bande[], reste: Record<string, unknown> = {}) => ({
+        ...reste,
+        tactical: {
+            useTacticalAI: false,
+            ...tactical,
+            ranges: Object.fromEntries(bandes.map((b, i) => [NOMS[i], b])),
+        },
+    }) as unknown as Partial<GameDriver>;
+    const enMetres: Bande[] = [
+        { label: 'au contact', maxUnits: 2, modifier: 0 },
+        { label: 'courte', maxUnits: 50, modifier: 0 },
+        { label: 'moyenne', maxUnits: 100, modifier: -1 },
+        { label: 'longue', maxUnits: 200, modifier: -2 },
+        { label: 'extrême', maxUnits: 400, modifier: -3 },
+    ];
+    const ficheArmee: Partial<SheetTemplate> = {
+        sections: [
+            ...(fiche.sections ?? []),
+            { id: 'armes', label: 'Armes', fields: [
+                { id: 'armes_noms', label: 'Armes', type: 'textarea' },
+                { id: 'armes_portees', label: 'Portées', type: 'textarea' },
+            ] },
+        ] as SheetTemplate['sections'],
+    };
+    const ou = (constats: { ou: string }[]) => constats.map(c => c.ou);
+
+    it('un pilote à distance fixe bien écrit ne dit rien', () => {
+        expect(controlerLePilote(pilote({ mesure: 'distance', uniteDeDistance: 'mètres' }, enMetres), fiche)).toEqual([]);
+    });
+
+    it('se tait quand la façon de compter manque : la consigne la demande, la règle le signale (C14)', () => {
+        // Les pilotes d'avant le chantier gardent le calcul d'avant ; ils sont corrigés en T21.
+        expect(controlerLePilote(pilote({ uniteDeDistance: 'mètres' }, enMetres), fiche)).toEqual([]);
+    });
+
+    it('refuse une façon de compter inconnue', () => {
+        const constats = controlerLePilote(pilote({ mesure: 'cases', uniteDeDistance: 'cases' }, enMetres), fiche);
+        expect(ou(constats)).toEqual(['tactical.mesure']);
+        expect(constats[0].gravite).toBe('erreur');
+    });
+
+    it('refuse un modificateur non numérique, quelle que soit la façon de compter', () => {
+        const bandes = enMetres.map((b, i) => (i === 1 ? { ...b, modifier: 'moins un' } : i === 3 ? { label: b.label, maxUnits: b.maxUnits } : b));
+        const constats = controlerLePilote(pilote({ mesure: 'distance', uniteDeDistance: 'mètres' }, bandes), fiche);
+        expect(ou(constats)).toEqual(['tactical.ranges.courte.modifier', 'tactical.ranges.longue.modifier']);
+        expect(constats.every(c => c.gravite === 'erreur')).toBe(true);
+
+        const aZones = controlerLePilote(pilote({ mesure: 'zones', uniteDeDistance: 'zones' }, [{ label: 'Même zone', maxUnits: 1 }]), fiche);
+        expect(ou(aZones)).toEqual(['tactical.ranges.contact.modifier']);
+    });
+
+    it('refuse un seuil vide dans un pilote à distance fixe', () => {
+        const bandes = enMetres.map((b, i) => (i === 2 ? { ...b, maxUnits: null } : b));
+        const constats = controlerLePilote(pilote({ mesure: 'distance', uniteDeDistance: 'mètres' }, bandes), fiche);
+        expect(ou(constats)).toEqual(['tactical.ranges.moyenne.maxUnits']);
+        expect(constats[0].gravite).toBe('erreur');
+    });
+
+    it('refuse, à distance fixe, une unité qu’on ne sait pas convertir — ou pas d’unité du tout', () => {
+        const illisible = controlerLePilote(pilote({ mesure: 'distance', uniteDeDistance: "bande de portée de l'arme" }, enMetres), fiche);
+        expect(ou(illisible)).toEqual(['tactical.uniteDeDistance']);
+        expect(illisible[0].gravite).toBe('erreur');
+        expect(ou(controlerLePilote(pilote({ mesure: 'distance' }, enMetres), fiche))).toEqual(['tactical.uniteDeDistance']);
+        // Les cases, les pieds, les kilomètres se lisent.
+        for (const u of ['cases', 'pieds', 'km', 'yards']) {
+            expect(controlerLePilote(pilote({ mesure: 'distance', uniteDeDistance: u }, enMetres), fiche), u).toEqual([]);
+        }
+    });
+
+    it('un jeu à zones ou abstrait n’a besoin ni de seuils ni d’unité convertible', () => {
+        const sansSeuils = enMetres.map(b => ({ label: b.label, modifier: b.modifier }));
+        expect(controlerLePilote(pilote({ mesure: 'zones', uniteDeDistance: 'zones' }, sansSeuils), fiche)).toEqual([]);
+        expect(controlerLePilote(pilote({ mesure: 'abstraite' }, sansSeuils), fiche)).toEqual([]);
+    });
+
+    describe('un jeu à portée relative à l’arme', () => {
+        const brp: Bande[] = [
+            { label: 'au contact', maxUnits: 1, modifier: 0 },
+            { label: 'portée de base', maxUnits: 0, modifier: 0, multipleDeLaPortee: 1 },
+            { label: "jusqu'au double", maxUnits: 0, modifier: -20, multipleDeLaPortee: 2 },
+            { label: "jusqu'au quadruple", maxUnits: 0, modifier: -40, multipleDeLaPortee: 4 },
+            { label: 'au-delà', maxUnits: 0, modifier: -80 },
+        ];
+        const armes = { noms: 'armes_noms', portees: 'armes_portees' };
+
+        it('bien écrit, il ne dit rien — et ses seuils à 0 ne passent pas pour des bandes qui reculent', () => {
+            expect(controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes }, brp), ficheArmee)).toEqual([]);
+        });
+
+        it('une bande à la fois à multiple et à rang', () => {
+            const bandes = brp.map((b, i) => (i === 2 ? { ...b, rangDansLaPortee: 2 } : b));
+            expect(ou(controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes }, bandes), ficheArmee)))
+                .toEqual(['tactical.ranges.moyenne']);
+        });
+
+        it('des multiples qui reculent, ou qui ne sont pas des nombres positifs', () => {
+            const recule = brp.map((b, i) => (i === 3 ? { ...b, multipleDeLaPortee: 1.5 } : b));
+            expect(ou(controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes }, recule), ficheArmee)))
+                .toEqual(['tactical.ranges.longue.multipleDeLaPortee']);
+            const nul = brp.map((b, i) => (i === 1 ? { ...b, multipleDeLaPortee: 0 } : b));
+            expect(ou(controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes }, nul), ficheArmee)))
+                .toEqual(['tactical.ranges.courte.multipleDeLaPortee']);
+        });
+
+        it('un rang qui n’est pas un entier à partir de 1', () => {
+            const torg: Bande[] = [
+                { label: 'corps à corps', maxUnits: 1, modifier: 0 },
+                { label: 'Courte', maxUnits: 0, modifier: 0, rangDansLaPortee: 1 },
+                { label: 'Moyenne', maxUnits: 0, modifier: -2, rangDansLaPortee: 1.5 },
+                { label: 'Longue', maxUnits: 0, modifier: -4, rangDansLaPortee: 3 },
+            ];
+            expect(ou(controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes }, torg), ficheArmee)))
+                .toEqual(['tactical.ranges.moyenne.rangDansLaPortee']);
+        });
+
+        it('aucune bande ne dépend de l’arme', () => {
+            expect(ou(controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes }, enMetres), ficheArmee)))
+                .toEqual(['tactical.mesure']);
+        });
+
+        it('une bande sans facteur doit avoir son seuil fixe', () => {
+            const bandes = brp.map((b, i) => (i === 0 ? { ...b, maxUnits: null } : b));
+            expect(ou(controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes }, bandes), ficheArmee)))
+                .toEqual(['tactical.ranges.contact.maxUnits']);
+        });
+
+        it('une unité écrite qu’on ne sait pas convertir ; son absence est permise (l’arme peut l’écrire)', () => {
+            expect(ou(controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: "bande de portée de l'arme", armes }, brp), ficheArmee)))
+                .toEqual(['tactical.uniteDeDistance']);
+            expect(controlerLePilote(pilote({ mesure: 'arme', armes }, brp), ficheArmee)).toEqual([]);
+        });
+
+        it('des champs d’armes absents de la fiche', () => {
+            const constats = controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes: { noms: 'armes_noms', portees: 'portee_arme' } }, brp), ficheArmee);
+            expect(ou(constats)).toEqual(['tactical.armes.portees']);
+            expect(constats[0].gravite).toBe('erreur');
+        });
+
+        describe('des armes en champs numérotés (T21)', () => {
+            const ficheNumerotee: Partial<SheetTemplate> = {
+                sections: [
+                    ...(fiche.sections ?? []),
+                    { id: 'armes', label: 'Armes', fields: [
+                        { id: 'arme1', label: 'Arme 1', type: 'text' },
+                        { id: 'arme1_portee', label: 'Arme 1 — portée', type: 'text' },
+                        { id: 'arme2', label: 'Arme 2', type: 'text' },
+                        { id: 'arme2_portee', label: 'Arme 2 — portée', type: 'text' },
+                    ] },
+                ] as SheetTemplate['sections'],
+            };
+
+            it('un motif qui trouve ses champs ne dit rien', () => {
+                const motif = { noms: 'arme{n}', portees: 'arme{n}_portee' };
+                expect(controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes: motif }, brp), ficheNumerotee)).toEqual([]);
+            });
+
+            it('un motif qui ne trouve aucun champ de la fiche', () => {
+                const motif = { noms: 'arme{n}', portees: 'arme{n}_range' };
+                const constats = controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes: motif }, brp), ficheNumerotee);
+                expect(ou(constats)).toEqual(['tactical.armes.portees']);
+                expect(constats[0].gravite).toBe('erreur');
+            });
+
+            it('un motif ne prend pas un champ qui le prolonge : « arme{n} » n’est pas « arme1_portee »', () => {
+                const sansNoms: Partial<SheetTemplate> = {
+                    sections: [...(fiche.sections ?? []), { id: 'armes', label: 'Armes', fields: [
+                        { id: 'arme1_portee', label: 'Arme 1 — portée', type: 'text' },
+                    ] }] as SheetTemplate['sections'],
+                };
+                const motif = { noms: 'arme{n}', portees: 'arme{n}_portee' };
+                expect(ou(controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes: motif }, brp), sansNoms)))
+                    .toEqual(['tactical.armes.noms']);
+            });
+
+            it('un motif d’un côté seulement : les noms et les portées ne s’apparieraient pas', () => {
+                const constats = controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres', armes: { noms: 'arme{n}', portees: 'arme1_portee' } }, brp), ficheNumerotee);
+                expect(ou(constats)).toEqual(['tactical.armes']);
+                expect(constats[0].gravite).toBe('erreur');
+            });
+        });
+
+        it('sans champs d’armes, avertit : le meneur devra taper chaque portée', () => {
+            const constats = controlerLePilote(pilote({ mesure: 'arme', uniteDeDistance: 'mètres' }, brp), ficheArmee);
+            expect(ou(constats)).toEqual(['tactical.armes']);
+            expect(constats[0].gravite).toBe('avertissement');
+        });
     });
 });
 

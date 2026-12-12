@@ -9,7 +9,7 @@ import {
     Cast, Maximize, Users, MousePointer2, PlusCircle, Trash2, MapPin, FolderOpen,
     SkipBack, SkipForward, Swords, CloudRain, CloudSnow, Cloud, Sparkles, Triangle,
     ShieldAlert, Zap, GripHorizontal, Volume2, VolumeX, ChevronDown, Check,
-    Link, Mountain, Sunrise, Sun, Cloudy, Sunset, Moon, Brain
+    Link, Mountain, Sunrise, Sun, Cloudy, Sunset, Moon, Brain, Ruler, Target
 } from 'lucide-react';
 import { ResolvedImage } from '../../../components/ResolvedImage';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +34,7 @@ import { useRegimeDInterface } from '../../session/hooks/useRegimeDInterface';
 import HorsDePortee from '../../session/components/HorsDePortee';
 
 import { Panneau } from '../../../components/socle';
+import PanneauDeLEchelle from './PanneauDeLEchelle';
 
 /*
   **La Cartographie réagencée — refonte, phase 4, L3, étape 2 (2026-10-02).**
@@ -211,7 +212,7 @@ function useControlesDeLaCarte() {
 /** **La barre « En jeu direct »**, au-dessus de la carte. */
 export const BarreEnJeu: React.FC = () => {
     const { regime, t, uiStore, handleRevealAll, handleHideAll } = useControlesDeLaCarte();
-    const { currentTool, setTool, fogMode, setFogMode } = uiStore;
+    const { currentTool, setTool, fogMode, setFogMode, regleActive, setRegleActive, cerclesActifs, setCerclesActifs } = uiStore;
 
     return (
         <div className="flex w-full flex-wrap items-center gap-2">
@@ -256,6 +257,39 @@ export const BarreEnJeu: React.FC = () => {
                 <ToolButton tool="ping" currentTool={currentTool} setTool={setTool} icon={MapPin} label={t('map.sidebar.tools.ping')} />
                 <ToolButton tool="magic" currentTool={currentTool} setTool={setTool} icon={Sparkles} label={t('map.sidebar.tools.magic')} />
                 <ToolButton tool="danger" currentTool={currentTool} setTool={setTool} icon={ShieldAlert} label={t('map.sidebar.tools.danger')} />
+            </Groupe>
+            {/*
+              **La règle de mesure** (chantier des échelles, T14, C10) : elle se prend et se pose,
+              par-dessus l'outil en cours, qu'elle ne remplace pas. Échap la pose aussi.
+            */}
+            <Groupe etiquette={t('map.regle.groupe')}>
+                <button
+                    type="button"
+                    onClick={() => setRegleActive(!regleActive)}
+                    aria-pressed={regleActive}
+                    title={t('map.regle.aide')}
+                    className={`flex h-9 items-center gap-1.5 rounded-lg border px-3 text-ui-10 font-bold uppercase tracking-wide transition-colors ${regleActive
+                        ? 'bg-accent border-accent shadow-glow-accent text-app-on-accent'
+                        : 'bg-app-bg hover:bg-app-surface text-app-text border-app-border/60'
+                        }`}
+                >
+                    <Ruler size={15} className={regleActive ? 'text-app-on-accent' : 'text-accent'} />
+                    <span>{t('map.regle.outil')}</span>
+                </button>
+                {/* Les cercles de portée (T15, C15) : autour du pion choisi. */}
+                <button
+                    type="button"
+                    onClick={() => setCerclesActifs(!cerclesActifs)}
+                    aria-pressed={cerclesActifs}
+                    title={t('map.cercles.aide')}
+                    className={`flex h-9 items-center gap-1.5 rounded-lg border px-3 text-ui-10 font-bold uppercase tracking-wide transition-colors ${cerclesActifs
+                        ? 'bg-accent border-accent shadow-glow-accent text-app-on-accent'
+                        : 'bg-app-bg hover:bg-app-surface text-app-text border-app-border/60'
+                        }`}
+                >
+                    <Target size={15} className={cerclesActifs ? 'text-app-on-accent' : 'text-accent'} />
+                    <span>{t('map.cercles.outil')}</span>
+                </button>
             </Groupe>
         </div>
     );
@@ -343,6 +377,12 @@ export const PanneauDeLaCarte: React.FC = () => {
 
     return (
         <>
+            {/*
+              L'échelle de la carte, en tête comme dans le dessin retenu par David le 12/12
+              (chantier des échelles, T12) : une proposition doit se voir dès le chargement.
+            */}
+            <PanneauDeLEchelle />
+
             {/* ─────────────── Actions en partie ─────────────── */}
             <h2 className="flex items-center gap-2 px-1 text-ui-11 font-black uppercase tracking-widest text-accent">
                 <Zap size={13} /> {t('map.agencement.en_partie')}
@@ -842,13 +882,13 @@ export const PanneauDeLaCarte: React.FC = () => {
                             <div className="flex flex-col gap-1">
                                 <div className="flex justify-between text-ui-10 text-app-muted mb-1">
                                     <span>{t('map.sidebar.grid.size')}</span>
-                                    <span className="text-accent font-mono">{gridSize}px</span>
+                                    <span className="text-accent font-mono">{Math.round(gridSize * 100) / 100}px</span>
                                 </div>
                                 <input
                                     type="range"
                                     min="20"
                                     max="200"
-                                    step="10"
+                                    step="1"
                                     value={gridSize}
                                     title={t('map.sidebar.grid.size')}
                                     onChange={(e) => setGridSize(parseInt(e.target.value))}

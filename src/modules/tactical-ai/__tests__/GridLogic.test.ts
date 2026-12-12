@@ -1,9 +1,18 @@
 import { describe, it, expect, vi } from 'vitest';
 import { GridEngine } from '../logic/GridEngine';
 import type { Combatant } from '../../combat/useCombatStore';
-import { tacticalService } from '../../map/TacticalService';
 import type { MapToken } from '../../map/types';
 import type { TacticalConfig } from '../../../types/drivers';
+import { act, renderHook } from '@testing-library/react';
+import { porteeEntre } from '../../map/echelle/porteeEntre';
+import type { EchelleDeCarte } from '../../map/echelle/echelle';
+import { TacticalNarrativeService } from '../logic/TacticalNarrativeService';
+import { useTacticalOrchestrator } from '../hooks/useTacticalOrchestrator';
+import { useTacticalAIStore } from '../useTacticalAIStore';
+import { useMapStore } from '../../map/useMapStore';
+import { useMapUIStore } from '../../map/useMapUIStore';
+import { useCombatStore } from '../../combat/useCombatStore';
+import { useSessionOSStore } from '../../session/useSessionOSStore';
 
 describe('Sprint 2: Grid & Logic', () => {
   describe('GridEngine', () => {
@@ -82,11 +91,11 @@ describe('les appelants s’accordent sur la même distance', () => {
 
             // Le moteur, seule source du calcul.
             const duMoteur = GridEngine.getRangeInfo(unites, config);
-            // La carte, qui passe par les pixels avant d'y revenir.
-            const deLaCarte = tacticalService.getRangeInfo(a, b, 50, config);
+            // La carte (règle, pupitre, Cortex), qui passe par les pixels avant d'y revenir.
+            const deLaCarte = porteeEntre(a, b, { echelle: null, gridSize: 50, tactical: config }).bande;
 
-            expect(deLaCarte.category, `à ${unites} unités`).toBe(duMoteur.category);
-            expect(deLaCarte.modifier, `à ${unites} unités`).toBe(duMoteur.modifier);
+            expect(deLaCarte?.category, `à ${unites} unités`).toBe(duMoteur.category);
+            expect(deLaCarte?.modifier, `à ${unites} unités`).toBe(duMoteur.modifier);
         }
     });
 
@@ -216,5 +225,169 @@ describe('un pilote qui ne déclare pas toutes ses bandes', () => {
 
         expect(avert).not.toHaveBeenCalled();
         avert.mockRestore();
+    });
+});
+
+
+/**
+ * **C11 — les trois lecteurs disent la portée de `porteeEntre`, et rien d'autre.**
+ *
+ * Chantier « L'échelle des cartes et les portées des pilotes », T8
+ * (`documentation/Planning/2026-12-12-echelle-des-cartes-et-portees.md`). Le pupitre,
+ * l'orchestrateur du Cortex et le rapport envoyé au modèle divisaient chacun des pixels par
+ * la grille : « ≤ 50 m » se lisait 50 cases. Ils passent maintenant par la même fonction.
+ * Le pupitre l'appelle directement depuis T16 (`SectionTactique.tsx`) : son essai est
+ * `dice/SectionTactique.test.tsx`. L'ancien `map/TacticalService.ts`, qui n'emballait plus
+ * que `porteeEntre`, est retiré le 12/12 (David : « retire-les s'il peut y avoir confusion »). La grille affichée (50 px) diffère exprès de la case de la carte
+ * (70 px) : un lecteur qui l'emploierait encore se trahirait.
+ */
+describe('C11 — l’orchestrateur et le rapport disent la portée de porteeEntre', () => {
+    const carte: EchelleDeCarte = {
+        caseEnPixels: 70,
+        decalage: { x: 0, y: 0 },
+        valeurDUneCase: 1.5,
+        unite: 'm',
+        provenance: { taille: 'calee', valeur: 'calee' },
+        acceptee: true,
+    };
+    const GRILLE_AFFICHEE = 50;
+
+    /** À la manière de L'Appel de Cthulhu : des mètres, des seuils fixes. */
+    const enMetres: TacticalConfig = {
+        uniteDeDistance: 'mètres',
+        mesure: 'distance',
+        useTacticalAI: true,
+        ranges: {
+            contact: { label: 'au contact', maxUnits: 2, modifier: 0 },
+            courte: { label: 'portée de base', maxUnits: 50, modifier: 0 },
+            moyenne: { label: 'double portée', maxUnits: 100, modifier: -1 },
+            longue: { label: 'triple portée', maxUnits: 200, modifier: -2 },
+            extreme: { label: 'au-delà', maxUnits: 400, modifier: -3 },
+        },
+    };
+    const aZones: TacticalConfig = { ...enMetres, uniteDeDistance: 'zones', mesure: 'zones' };
+
+    const acteur = { id: 'pa', name: 'A', faction: 'player', isPlayer: true, hp: 10, hpMax: 10, statuses: [] } as unknown as Combatant;
+    const cible = { id: 'pb', name: 'B', faction: 'enemy', isPlayer: false, hp: 10, hpMax: 10, statuses: [] } as unknown as Combatant;
+    const jetons = (cases: number) => [
+        { id: 'a', name: 'A', x: 0, y: 0, linkedCombatantId: 'pa' } as MapToken,
+        { id: 'b', name: 'B', x: cases * carte.caseEnPixels, y: 0, linkedCombatantId: 'pb' } as MapToken,
+    ] as const;
+
+    const rapport = (cases: number, tactical: TacticalConfig) => {
+        const [a, b] = jetons(cases);
+        return TacticalNarrativeService.getSituationalReport(
+            acteur, [acteur, cible], [a, b], [], GRILLE_AFFICHEE, undefined, tactical, true, carte,
+        );
+    };
+
+    /** Les conseils de portée que l'orchestrateur rend, sur la carte posée dans les magasins. */
+    const conseilsDePortee = (cases: number, tactical: TacticalConfig) => {
+        const [a, b] = jetons(cases);
+        useMapStore.setState({ tokens: [a, b], gridSize: GRILLE_AFFICHEE, echelle: carte });
+        useMapUIStore.setState({ selectedTokenId: 'a', isDraggingToken: false });
+        useCombatStore.setState({ combatants: [acteur, cible], currentTurnIdx: 0 });
+        useSessionOSStore.setState({
+            campaigns: [{ id: 'c11', system: 'jeu-c11' }],
+            activeCampaignId: 'c11',
+            getGameDriver: () => ({ tactical }),
+        } as never);
+        useTacticalAIStore.setState((etat) => ({ settings: { ...etat.settings, isEnabled: true }, activeAdvices: [] }));
+
+        const { result, unmount } = renderHook(() => useTacticalOrchestrator());
+        act(() => result.current.generateAdvice(true));
+        unmount();
+        return useTacticalAIStore.getState().activeAdvices.filter((c) => c.type === 'range');
+    };
+
+    it('un jeu en mètres : même distance, même bande, même modificateur partout', () => {
+        // 1,5 m, 30 m, 60 m, 150 m, 300 m.
+        for (const cases of [1, 20, 40, 100, 200]) {
+            const [a, b] = jetons(cases);
+            const reference = porteeEntre(a, b, { echelle: carte, gridSize: GRILLE_AFFICHEE, tactical: enMetres });
+            const bande = reference.bande!;
+            expect(bande, `à ${cases} cases`).not.toBeNull();
+
+            expect(rapport(cases, enMetres), `rapport, ${cases} cases`)
+                .toContain(`B à ${reference.unitesComparees} mètres [Portée ${bande.label}]`);
+
+            const conseils = conseilsDePortee(cases, enMetres);
+            expect(conseils, `orchestrateur, ${cases} cases`).toHaveLength(1);
+            expect(conseils[0].message).toContain(`PORTÉE ${bande.category.toUpperCase()}`);
+            expect(conseils[0].id).toContain(bande.category);
+        }
+    });
+
+    it('COC à 60 m : « double portée » partout, et non la bande de 40 cases', () => {
+        const [a, b] = jetons(40);
+        expect(porteeEntre(a, b, { echelle: carte, gridSize: GRILLE_AFFICHEE, tactical: enMetres }).bande?.category).toBe('Moyenne');
+        expect(rapport(40, enMetres)).toContain('[Portée double portée]');
+        expect(conseilsDePortee(40, enMetres)[0].message).toContain('PORTÉE MOYENNE');
+    });
+
+    it('un jeu à zones : aucun lecteur ne calcule de bande par la distance (C13)', () => {
+        const [a, b] = jetons(20);
+        const reference = porteeEntre(a, b, { echelle: carte, gridSize: GRILLE_AFFICHEE, tactical: aZones });
+        expect(reference.bande).toBeNull();
+        expect(reference.aChoisir.map((x) => x.category)).toEqual(['Contact', 'Courte', 'Moyenne', 'Longue', 'Extrême']);
+
+        // Le rapport dit la distance de la carte, sans prétendre de portée.
+        const texte = rapport(20, aZones);
+        expect(texte).toContain('B à 30 m');
+        expect(texte).not.toContain('[Portée');
+
+        expect(conseilsDePortee(20, aZones)).toEqual([]);
+    });
+
+    it('une carte sans valeur de case : des cases, et aucune portée prétendue', () => {
+        const sansValeur: EchelleDeCarte = { ...carte, valeurDUneCase: null, provenance: { taille: 'calee', valeur: 'inconnue' } };
+        const [a, b] = jetons(20);
+        expect(porteeEntre(a, b, { echelle: sansValeur, gridSize: GRILLE_AFFICHEE, tactical: enMetres }).bande).toBeNull();
+        const texte = TacticalNarrativeService.getSituationalReport(
+            acteur, [acteur, cible], [a, b], [], GRILLE_AFFICHEE, undefined, enMetres, true, sansValeur,
+        );
+        expect(texte).toContain('B à 20 cases');
+        expect(texte).not.toContain('[Portée');
+    });
+
+    /*
+     * **T17 (C9, C11) — le Cortex dit la distance réelle, et « environ » quand l'échelle n'est
+     * que supposée.** Le conseil de l'orchestrateur écrit la distance comme la règle et le
+     * pupitre (`libelleDeLaMesure`) ; le rapport garde le mot du pilote.
+     */
+    const supposee: EchelleDeCarte = { ...carte, provenance: { taille: 'grille-reperee', valeur: 'genre' } };
+
+    it('le conseil de l’orchestrateur porte la distance de la règle', () => {
+        const conseils = conseilsDePortee(40, enMetres);
+        expect(conseils[0].message).toContain('PORTÉE MOYENNE de B — 60 m');
+    });
+
+    it('une échelle supposée : « environ » dans le conseil et dans le rapport (C9)', () => {
+        const [a, b] = jetons(40);
+        useMapStore.setState({ echelle: supposee });
+        const conseils = (() => {
+            useMapUIStore.setState({ selectedTokenId: 'a', isDraggingToken: false });
+            useCombatStore.setState({ combatants: [acteur, cible], currentTurnIdx: 0 });
+            useSessionOSStore.setState({
+                campaigns: [{ id: 'c11', system: 'jeu-c11' }], activeCampaignId: 'c11',
+                getGameDriver: () => ({ tactical: enMetres }),
+            } as never);
+            useMapStore.setState({ tokens: [a, b], gridSize: GRILLE_AFFICHEE, echelle: supposee });
+            useTacticalAIStore.setState((etat) => ({ settings: { ...etat.settings, isEnabled: true }, activeAdvices: [] }));
+            const { result, unmount } = renderHook(() => useTacticalOrchestrator());
+            act(() => result.current.generateAdvice(true));
+            unmount();
+            return useTacticalAIStore.getState().activeAdvices.filter((c) => c.type === 'range');
+        })();
+        expect(conseils[0].message).toContain('— environ 60 m');
+
+        const texte = TacticalNarrativeService.getSituationalReport(
+            acteur, [acteur, cible], [a, b], [], GRILLE_AFFICHEE, undefined, enMetres, true, supposee,
+        );
+        expect(texte).toContain('B à environ 60 mètres [Portée double portée]');
+        expect(texte).toContain("l'échelle de la carte est supposée");
+        // Une échelle calée ne se justifie pas.
+        expect(rapport(40, enMetres)).not.toContain('environ');
+        expect(rapport(40, enMetres)).not.toContain('FIABILITÉ');
     });
 });

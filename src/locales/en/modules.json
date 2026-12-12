@@ -471,7 +471,24 @@
       "hint": "Select two tokens to see range calculation",
       "error_same": "Attacker and target must be different",
       "distance": "{{units}} cases ({{px}}px)",
-      "range_category": "Range: {{category}}"
+      "range_category": "Range: {{category}}",
+      "modificateur": "Modifier",
+      "appliquer": "Apply {{mod}} to the roll",
+      "arme": "Weapon",
+      "arme_choisir": "Choose the weapon…",
+      "arme_saisie": "Type the range…",
+      "portee_lue": "Range read on the sheet: {{portee}}",
+      "portee": "Range: {{bande}}",
+      "distance_carte": "Distance on the map: {{distance}}",
+      "hors_de_portee": "Out of the weapon's range",
+      "bandes": "The game's range bands",
+      "choisir_zones": "This game counts in zones: choose the range",
+      "choisir_abstraite": "Abstract range: choose it",
+      "choisir_sans_arme": "No weapon chosen: choose the range",
+      "portee_illisible": "Range unreadable on the sheet",
+      "sans_armes": "No weapon on the sheet: type the base range",
+      "portee_a_taper": "Range typed by the game master",
+      "portee_de_base": "Base range"
     },
     "history": {
       "title": "History"
@@ -1280,6 +1297,36 @@
       "ambiance": "Weather and time"
     },
     "dashboard": "Tactical Map",
+    "cercles": {
+      "outil": "Rings",
+      "aide": "Range rings around the selected token, from the game's bands and the map scale; Esc hides them."
+    },
+    "regle": {
+      "groupe": "Measure",
+      "outil": "Ruler",
+      "aide": "Drag a line from one point to another (or between two tokens); Esc clears the ruler.",
+      "cases_one": "{{n}} square",
+      "cases_other": "{{n}} squares",
+      "longueur": "{{n}} {{unite}}",
+      "environ": "about {{distance}}",
+      "bande": "{{label}} ({{modificateur}})",
+      "tablette": {
+        "mesurer": "Measure",
+        "consigne": "Tap two points on the map",
+        "selon": "Using {{nom}}'s game",
+        "selon_defaut": "Default ranges"
+      },
+      "notes": {
+        "facon_non_dite": "this game does not say how it counts",
+        "sans-valeur": "map without scale: no range",
+        "zones": "zone-based game: pick the range at the dice roller",
+        "abstraite": "abstract range: pick it at the dice roller",
+        "arme": "range depends on the weapon, chosen at the dice roller",
+        "portee-illisible": "weapon range unreadable",
+        "hors-de-portee": "out of range",
+        "unite-inconnue": "game unit unreadable: no range"
+      }
+    },
     "sidebar": {
       "subtitle": "Synchronized tactical board.",
       "presets": "Saved Configurations",
@@ -1390,6 +1437,62 @@
         "color": "Colour",
         "color_reset": "Back to white",
         "color_reset_short": "white"
+      },
+      "echelle": {
+        "titre": "Map scale",
+        "proposition": "Proposal",
+        "suppose": "assumed",
+        "taille": {
+          "grille_reperee": "Grid found: {{px}} px, offset {{x}} × {{y}} px",
+          "autre": "1 square = {{px}} px"
+        },
+        "valeur": "1 square = {{valeur}} {{unite}}",
+        "par_le_genre": "Map type → {{valeur}}",
+        "valeur_inconnue": "Square value unknown: distances in squares",
+        "aucune": "No scale stored for this map: default grid of {{px}} px.",
+        "source": "Source: {{sources}}",
+        "provenance_taille": {
+          "fichier-vtt": "VTT file",
+          "nom-du-fichier": "file name",
+          "grille-reperee": "grid found",
+          "calee": "calibration",
+          "a-la-main": "size set by hand",
+          "ancien-preset": "old preset"
+        },
+        "provenance_valeur": {
+          "calee": "calibration",
+          "a-la-main": "value typed",
+          "genre": "map type",
+          "convention": "VTT convention",
+          "inconnue": "unknown value"
+        },
+        "accepter": "Accept",
+        "corriger": "Correct",
+        "sans_echelle": "No scale",
+        "plus_tard": "Later",
+        "plus_tard_aide": "Dismiss this proposal without storing anything: it will come back next time the map loads",
+        "taille_de_case": "Square size (px)",
+        "un_pixel_de_moins": "One pixel less",
+        "un_pixel_de_plus": "One pixel more",
+        "decalage_x": "Offset X (px)",
+        "decalage_y": "Offset Y (px)",
+        "une_case": "1 square =",
+        "valeur_d_une_case": "Square value",
+        "inconnue": "unknown",
+        "unite": "Unit",
+        "unites": {
+          "m": "m",
+          "km": "km",
+          "pieds": "feet",
+          "yards": "yards"
+        },
+        "caler": "Calibrate with a line",
+        "calage_consigne": "Draw a line of known length on the map (Esc to cancel).",
+        "calage_trait": "Line: {{px}} px",
+        "calage_longueur": "This line measures",
+        "calage_unite": "Line unit",
+        "calage_valider": "Calibrate",
+        "calage_annuler": "Cancel"
       },
       "combat": {
         "title": "Combat Turn",

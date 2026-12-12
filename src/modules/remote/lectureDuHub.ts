@@ -5,6 +5,7 @@ import type { ProjectedEntity } from '../image/types';
 import type { ApparenceTablettes } from '../../theme/apparenceTablettes';
 import type { EtatsDuHub } from '../../utils/magasinsDuHub';
 import { FAMILLES_D_INSTRUMENTS } from '../clock/instruments/familles';
+import { estMesureProjetee } from '../map/echelle/mesureProjetee';
 
 const texte = (v: unknown) => typeof v === 'string';
 const nombre = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
@@ -65,7 +66,7 @@ export const reglesCarteDuHub: Regles<CarteDuHub> = {
     projectionTarget: nullable(choix('hub', 'monitor')), projectedMapUrl: nullable(texte),
     projectedIsVideo: booleen, projectedTokens: tableau(jeton), projectedPings: tableau(ping),
     projectedFogDataUrl: nullable(texte), projectedMapWidth: nombre, projectedMapHeight: nombre,
-    projectedIsGridEnabled: booleen, projectedGridSize: nombre, projectedGridColor: texte,
+    projectedIsGridEnabled: booleen, projectedGridSize: nombre, projectedGridDecalage: point, projectedMesure: estMesureProjetee, projectedGridColor: texte,
     projectedGridOpacity: nombre, projectedIsMapMuted: booleen, projectedMapVolume: nombre,
 };
 const tableauBlanc: Regles<TableauDuHub> = {
