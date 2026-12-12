@@ -406,6 +406,26 @@ sa fiche de flotte en est une copie.
 
 La tablette voit la portée, chaque flotte et la coque de ses unités, sans le vaisseau amiral adverse.
 
+## Les portées — pilote 2.4.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Traveller-2.4.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée.
+Source : p. 71–74 (portées des armes) ; les zones de rencontre ne servent pas au tir.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Corps à corps (moins de 2 m) | 2 m | 0 |
+| Courte portée (moins d’un quart de la portée) : MD +1 | ×0,25 la portée de l’arme | +1 |
+| Jusqu’à la portée de l’arme : MD 0 | ×1 la portée de l’arme | 0 |
+| Longue portée (une à deux fois la portée) : MD −2 | ×2 la portée de l’arme | −2 |
+| Portée extrême (deux à quatre fois ; au-delà de 100 m sans viseur en combat) : MD −4 | ×4 la portée de l’arme | −4 |
+
+Le pupitre propose les armes de la fiche, avec leur portée (champs `arme_{n}` et `arme_{n}_portee`).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui n'est pas dans le pilote
 
 - Les **chargeurs de rechange** ne se comptent pas ; les **attaques** de l'auto complet, l'**Explosion**

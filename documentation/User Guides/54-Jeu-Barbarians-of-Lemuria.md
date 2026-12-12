@@ -133,6 +133,26 @@ Le thème `barbarian` (papier ivoire, encre, cadre de jungle, accent vert) s'app
 activé dans la campagne ; matière, ornements et icônes demandent les **personnalités** allumées
 dans les Paramètres. Accepté par le validateur sans erreur ni avertissement.
 
+## Les portées — pilote 2.1.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Barbarians-of-Lemuria-2.1.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée.
+Source : p. 49 (armes à distance) ; chaque facteur de portée de l’arme au-delà du premier ajoute un malus.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Bout portant (jusqu’au facteur de portée de l’arme) : +1 | ×1 la portée de l’arme | +1 |
+| Courte (deux facteurs) : 0 | ×2 la portée de l’arme | 0 |
+| Moyenne (trois facteurs) : −1 | ×3 la portée de l’arme | −1 |
+| Longue (quatre facteurs) : −2 | ×4 la portée de l’arme | −2 |
+| Très longue (×5) : −4 ; extrême (×6) : −6 ; maximale (×7) : −8 | au-delà | −4 |
+
+La fiche n’a pas de champ de portée des armes : tapez la portée de l’arme au pupitre (« 50 m », « 10/25/40 »).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste à la table
 
 - **Les dégâts d'un héros** : catégorie de l'arme (d3, d6M, d6, d6B) plus la Vigueur ou sa moitié,

@@ -521,11 +521,45 @@ Le détail est dans [Combat-OS](./30-Combat-OS.md) et
 
 ---
 
+## Les portées : comment chaque jeu compte
+
+*Chantier « L'échelle des cartes et les portées des pilotes », livré le 2026-12-12 ; pilotes à
+réimporter depuis `Export Dirvers/corriges/` (consigne `LISEZ-MOI-portees.md`).* Le bloc des
+portées (`tactical`) dit **comment le jeu compte** (`mesure`), et c'est ce que lisent la règle de
+Map-OS, les cercles de portée, le pupitre de dés, le Cortex et la règle de la tablette — voir
+[Map-OS, l'échelle, la règle et les cercles](./22-Map-OS-le-plateau.md#-léchelle-la-règle-et-les-cercles).
+
+| Façon de compter | Ce que fait GM-OS | Jeux |
+| :--- | :--- | :--- |
+| **Distance fixe** (`"distance"`) | Des seuils dans une longueur (`uniteDeDistance` : mètres, km, pieds, yards, cases). La carte convertit grâce à son échelle : deux pions à 60 m donnent la bande de 60 m | COC, Pendragon, Shadowrun Anarchy, NOC, Cthulhu Hack |
+| **Relative à l'arme** (`"arme"`) | Les seuils viennent de la portée écrite sur l'arme : chaque bande va jusqu'à N fois la portée de base (`multipleDeLaPortee` : BRP ×1, ×2, ×4) ou jusqu'au N-ième segment d'une portée écrite « 10/25/40 » (`rangDansLaPortee` : Torg). Au pupitre, on choisit l'arme sur la fiche ou on tape sa portée. Une bande sans facteur garde un seuil fixe (le corps à corps) ; sans extrême, au-delà de la dernière bande, l'arme ne porte plus | BRP, Delta Green, Nephilim, Torg, Degenesis, Traveller, RuneQuest, Crimes, Maléfices, Rêve de Dragon, Barbarians, Argyropée, Vampire |
+| **Zones** (`"zones"`) | La distance se montre, la bande se choisit au pupitre parmi celles du jeu | Alien, Blade Runner, Star Trek, Dune |
+| **Abstraite** (`"abstraite"`) | Des bandes nommées sans longueur, choisies au pupitre | Pénombre, Symbaroum |
+| *(non dit)* | Le calcul d'avant : des cases comparées aux seuils, et la règle l'écrit (« ce jeu ne dit pas comment il compte ») | Within, et tout pilote pas encore réimporté |
+
+**Où la fiche écrit les armes** (`armes`) : deux champs à lignes appariées, comme Alien (la
+ligne N des noms va avec la ligne N des portées), ou, quand chaque arme a ses propres champs
+numérotés, un motif à numéro `{n}` : `{"noms":"arme{n}","portees":"arme{n}_portee"}` (Delta
+Green, Degenesis), `arme_{n}` (Traveller), `tir{n}_nom` (RuneQuest). Sans ce réglage, le meneur
+tape la portée au pupitre.
+
+**Le modificateur** (`modifier`) est un nombre ajouté au jet par le bouton « Appliquer » du
+pupitre, jamais d'office. Quand le livre ne donne pas un nombre à ajouter — une Difficulté (Dune,
+Star Trek), une compétence divisée (RuneQuest), un niveau requis (NOC), un Désavantage (Cthulhu
+Hack), une réussite retirée (Crimes) —, il vaut 0 et **le libellé dit la règle** : « Portée
+moyenne : compétence ÷ 2 ». Décision de David du 2026-12-12.
+
+La Forge demande la façon de compter et refuse une façon inconnue, un modificateur qui n'est pas
+un nombre, un seuil vide ou une unité inconnue dans un jeu à distance fixe, une bande à la fois à
+multiple et à rang, et des champs d'armes absents de la fiche.
+
+---
+
 ## Le reste
 
 | Réglage | Ce qu'il change |
 | :--- | :--- |
-| **Portées** (`tactical`) | Les bandes de distance de Map-OS, en mètres ou en zones |
+| **Portées** (`tactical`) | Les bandes de distance et la façon de compter : voir [Les portées : comment chaque jeu compte](#les-portées--comment-chaque-jeu-compte) |
 | **Butin** (`lootTables`, `vocabulaireDuButin`) | Les tables de butin du jeu et ses mots (monnaie, rareté) — voir [Loot-OS](./42-Butin-ecrire-les-tables.md) |
 | **Catalogue d'équipement** (`catalogue`) | Les **armes, protections, véhicules et le matériel** du jeu, chacun avec les colonnes que le jeu déclare (Alien : Bonus, Dégâts, Portée), ses propriétés, son poids, son coût et sa source (livre, page). Un objet peut en **emporter** d'autres, choisis dans le catalogue (la CCC5 et son AK-104S). Le matériel porte des **effets**, rappelés au jet et jamais appliqués d'office. Se règle dans la section « Équipement » de l'éditeur du pilote ; le contrôle du pilote refuse un objet emporté introuvable ou une valeur hors des colonnes, et avertit d'un texte dans une colonne de nombres (« Puissance 9 »). Se **remplit depuis le corpus** : les tableaux des fiches relues, sans carnet, sans rien remplacer (Alien : 89 objets du livre de base, 66 de *Colonial Marines*). Sur la fiche, **« Prendre dans le catalogue »** écrit une arme ou une protection dans les champs que le jet lit, et range le matériel au Sac à dos ; au jet, **« Équipement porté »** rappelle les effets qui visent la compétence, cases décochées. Livré et essayé le 02/11 pour Alien (registre § 203 ; [manuel d'Alien](./54-Jeu-Alien.md#prendre-une-arme-ou-une-protection-dans-le-catalogue--02112026)) ; les autres jeux ne déclarent pas encore leurs champs |
 | **Bestiaire du pilote** (`bestiaire`) | Les **créatures du livre** et des suppléments, rangées dans le pilote (décision de David, 05/11/2026) : les colonnes que le jeu déclare (Alien : Vitesse, Santé, Mobilité, Observation, Protection, acide), chacune reliée au **champ de la fiche** qu'elle remplit quand la créature entre en jeu ; catégorie, étiquettes, particularités (« Protection 4 contre le feu »), attaques — une table du jeu tirée au dé ou les lignes du livre — et source (livre, page, fiche relue). Le contrôle du pilote refuse une colonne qui remplit un champ absent de la fiche, une valeur hors des colonnes, deux créatures du même identifiant ; il avertit d'un texte dans une colonne de nombres. Se règle dans la section « Bestiaire » de l'éditeur du pilote ; se **remplit depuis le corpus** : les tableaux de profil (première colonne « Créature ») et les tables « D6 | Attaque » des fiches relues, sans carnet, sans rien remplacer (Alien : trois créatures de *Colonial Marines*). L'onglet **Livre** de l'atelier des adversaires pose les créatures (fiche de plateau remplie par les colonnes, le reste en notes) et les **décline** en variantes du bestiaire du meneur ; les rencontres préparées comptent des lignes « créature du livre » (§ 210, étape D). Une colonne peut aussi jouer un **rôle** (`role`) dans une mécanique du jeu — Alien : Vitesse, Santé maximale, Protection, Acide, Compétence du profil xénomorphe —, proposé d'après le libellé au remplissage ; posée sur le plateau, la créature d'Alien arrive déclarée xénomorphe, ses attaques propres tirées au D6 (étape E). Le bestiaire du meneur (gabarits de l'atelier des adversaires) ne change pas |

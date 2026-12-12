@@ -256,6 +256,24 @@ Quart de pause : **5** (D → C), **10** (C → B), **15** (B → A). Les attrib
   [Fiche de personnage HTML](./63-Fiche-de-personnage-HTML.md). Blessures critiques, effets de
   stress critiques, protection et Humanité s'y relient.
 
+## Les portées — pilote 2.3.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Blade-Runner-2.3.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte en **zones** : la distance se montre, et la bande se choisit au pupitre.
+Source : p. 64–69 (Catégories de portées) ; hors des portées de l’arme : désavantage, pas un nombre.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Au contact : juste à côté | — | 0 |
+| Courte : quelques mètres plus loin, dans la même zone | — | 0 |
+| Moyenne : vingt-cinq mètres au plus, zone adjacente | — | 0 |
+| Longue | — | 0 |
+| Extrême | — | 0 |
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste à la main
 
 - Les **touches critiques** elles-mêmes : le meneur dit quand une attaque en inflige une (deux

@@ -1210,3 +1210,21 @@ paraît désormais dès la première zone.*
 *Complété le 2026-10-23 du combat spatial (p. 188-201) : module, pilote 1.9.0, recette réelle
 Electron et Hub Edge (ordres secrets, contact non identifié, verrouillage depuis la tablette,
 360 px sans débordement), deux captures relues.*
+
+## Les portées — pilote 1.13.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Alien-1.13.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte en **zones** : la distance se montre, et la bande se choisit au pupitre.
+Source : livre de base, Catégories de portée (corpus alien/rules/distances-et-portees.md).
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Au contact : juste à côté | — | −3 |
+| Courte : à quelques mètres, dans la même zone | — | 0 |
+| Moyenne : jusqu’à vingt-cinq mètres, zone adjacente | — | −1 |
+| Longue : jusqu’à cent mètres, soit quatre zones | — | −2 |
+| Extrême : jusqu’à un kilomètre | — | −3 |
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).

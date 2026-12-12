@@ -30,9 +30,11 @@ compte en séance.
 ## 🚀 Le premier plateau, en cinq gestes
 
 1. **Importer la carte** (panneau, partie *Préparation · Atelier*, bloc *Carte et médias*) — ouvre
-   la bibliothèque du **Media Hub**. Images **et vidéos** sont acceptées.
-2. **La grille** (même partie) — activez-la, puis réglez la **taille de case** jusqu'à ce que le
-   quadrillage colle au dessin de la carte.
+   la bibliothèque du **Media Hub**. Images **et vidéos** sont acceptées, ainsi que les exports
+   **Dungeondraft / Universal VTT** (`.dd2vtt`, `.df2vtt`, `.uvtt`), qui entrent avec leur échelle.
+2. **L'échelle** (en tête du panneau, bloc *Échelle de la carte*) — Map-OS propose une taille de
+   case et ce que vaut une case ; **Accepter**, **Corriger** ou **Sans échelle**. Voir
+   [L'échelle, la règle et les cercles](#-léchelle-la-règle-et-les-cercles).
 3. **Les pions du combat** (partie *Actions en partie*, bloc *Tour de combat*) — tous les
    combattants de Combat-OS y sont listés. Le bouton **+** les pose sur la carte.
 4. **Le brouillard** (barre *En jeu direct*) — la carte est **entièrement noire** au départ.
@@ -155,7 +157,101 @@ et vos zones sur la carte entière, rallumez-le, et jouez. Les joueurs n'ont rie
 >
 > Le blanc reste le défaut : rien ne change sur les cartes d'aujourd'hui.
 
-La grille suit la projection : taille, opacité, couleur et activation partent chez les joueurs.
+La grille suit la projection : taille, opacité, couleur, décalage et activation partent chez les
+joueurs.
+
+> ✅ **Depuis le 2026-12-12, la taille se règle au pixel près** (curseur de 20 à 200 px, plus de pas
+> de 10), et **chaque carte garde la sienne** : une carte jamais vue ne reprend plus la grille de
+> la précédente. Le réglage fin, le décalage et la valeur d'une case vivent dans le bloc
+> *Échelle de la carte*, ci-dessous.
+
+---
+
+## 📐 L'échelle, la règle et les cercles
+
+*Chantier « L'échelle des cartes et les portées des pilotes », livré le 2026-12-12.* Avant, la
+distance entre deux pions se comptait en cases, et « 50 m » dans un pilote était lu comme
+50 **cases**. Désormais chaque carte dit ce que vaut une case, et les portées se lisent dans
+l'unité du jeu.
+
+### L'échelle de la carte
+
+Le bloc **Échelle de la carte** est en tête du panneau de droite. Quand vous chargez une carte
+jamais vue, Map-OS cherche une échelle et l'affiche en **Proposition**, grille dessinée par-dessus
+l'image en couleur d'accent, avec sa **Source** :
+
+- **le nom du fichier** — « taverne 30x20 » : 30 cases sur 20 ;
+- **la grille repérée** dans l'image — « Grille repérée : 70 px, décalée de 12 × 4 px » ;
+- **le genre de la carte de l'Atlas**, pour la valeur d'une case : carte de combat et donjon 1,5 m,
+  ville 10 m, région 1 km, carte du monde 50 km — toujours marqué **supposé** ;
+- **un export VTT** (Dungeondraft…) : sa taille de case est exacte ; une case y vaut 5 pieds par
+  convention, donc **supposé**.
+
+Rien ne s'applique sans vous :
+
+- **Accepter** range l'échelle et pose la grille ;
+- **Corriger** ouvre la taille de case (au pixel, boutons **Un pixel de moins / de plus**), le
+  **Décalage X / Y** de la grille, la **Valeur d'une case** et son **Unité** (m, km, pieds,
+  yards) ; ce que vous tapez s'applique au fil de la frappe ;
+- **Caler par un trait** : tirez sur la carte un trait de longueur connue (la barre d'échelle
+  dessinée, un mur), dites « Ce trait mesure 50 m », **Caler** ;
+- **Sans échelle** : la carte se mesure en cases, et aucune portée en mètres n'est calculée ;
+- **Plus tard** écarte la proposition sans rien ranger : elle reviendra au prochain chargement.
+
+Une échelle **supposée** fait écrire « environ » partout : à la règle, au pupitre, au Cortex.
+
+![Le bloc « Échelle de la carte » en Proposition : grille repérée de 50 px, 1 case = 3 m selon le genre de la carte, marqué supposé, avec Accepter, Corriger, Sans échelle, Plus tard et Caler par un trait](captures/map-os-echelle-proposee.jpg)
+
+> 💾 **Chaque carte garde son échelle**, par les cinq chemins qui chargent une carte (médiathèque,
+> Atlas, scène en cours, lieux, storyboard). Elle survit au redémarrage, voyage avec les
+> presets et part dans l'export `.gmos` avec les cartes de l'Atlas. Un preset ancien se charge
+> sans erreur et se déclare « valeur d'une case inconnue ».
+
+### La règle
+
+Groupe **Mesure** de la barre *En jeu direct*, bouton **Règle** : tirez un trait d'un point à un
+autre, ou d'un pion à un autre (la règle s'aimante aux pions). Le libellé dit la distance dans
+l'unité du jeu et, quand le jeu compte en distance, la bande et son modificateur :
+« 36 m — Moyenne (−2) ». Échap efface la règle ; elle se pose par-dessus l'outil en cours sans le
+remplacer.
+
+![La règle tirée de Nel Varga à l'Écho sur le plan de la station : « environ 45,9 m — Moyenne (31 à 100 m) (−5) », avec Pendragon 2.5.0 et une case de 3 m supposée](captures/map-os-regle.jpg)
+
+Selon le jeu, la règle dit aussi :
+
+| Le libellé | Pourquoi |
+|---|---|
+| « environ 36 m » | l'échelle n'est que supposée |
+| « 24 cases » | la carte est sans échelle |
+| « jeu à zones : la portée se choisit au pupitre » | Alien, Blade Runner, Star Trek, Dune |
+| « la portée dépend de l'arme, choisie au pupitre » | Torg, Traveller, RuneQuest… |
+| « ce jeu ne dit pas comment il compte » | pilote pas encore réimporté : le calcul d'avant, en cases |
+
+### Les cercles de portée
+
+Bouton **Cercles**, même groupe : autour du pion choisi, un cercle par bande du jeu, à sa vraie
+taille sur la carte (« Courte », « Moyenne »…), et ce qui est au-delà. Seulement pour un jeu qui
+compte en distance et une carte qui a une échelle ; sinon, une pastille dit pourquoi.
+
+![Les cercles de portée autour de Nel Varga avec Pendragon 2.5.0 : la Mêlée (2 m) et la Courte (jusqu'à 30 m) ; la Moyenne, à 100 m, sort de la carte](captures/map-os-cercles.jpg)
+
+### À la table et sur les tablettes
+
+- **Quand la carte est projetée**, la règle et les cercles du meneur se voient au Player Hub et sur
+  le moniteur, par-dessus le brouillard, et s'en vont quand vous les posez.
+- **Sur une tablette**, l'onglet Atlas offre **Mesurer** sur l'image d'une carte qui a une échelle :
+  le joueur touche deux points, la tablette dit la distance et la bande **selon le jeu de son
+  personnage**.
+
+### Au pupitre de dés
+
+![La section Conseil Tactique du pupitre : attaquant Nel Varga, cible l'Écho, environ 45,9 m, Portée : Moyenne (31 à 100 m), modificateur −5 et son bouton](captures/pupitre-portee.jpg)
+
+La section **Conseil Tactique** du pupitre dit la portée entre l'attaquant et la cible, et son
+bouton **Appliquer … au jet** pose le modificateur (jamais d'office). Pour un jeu à zones ou
+abstrait, vous choisissez la bande ; pour un jeu dont la portée dépend de l'arme, vous choisissez
+l'**Arme** sur la fiche du tireur, ou vous **tapez la portée** (« 50 m », « 10/25/40 »). Ce que
+chaque jeu compte est dans le [manuel des jeux](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
 
 ---
 
@@ -330,8 +426,8 @@ vous menez l'initiative sans revenir à Combat-OS.
 Une fois la projection active, le panneau affiche la destination et un bouton **Arrêter la
 Projection**.
 
-- **Ce qui part** : la carte, le brouillard, la grille, les pions, la magie, les zones, la météo,
-  l'heure, les pings, le son de la carte.
+- **Ce qui part** : la carte, le brouillard, la grille (et son décalage), les pions, la magie, les
+  zones, la météo, l'heure, les pings, le son de la carte, la règle et les cercles de portée.
 - **Ce qui ne part pas** : vos outils, votre panneau, le tracé en cours, et le brouillard que vous
   avez éteint pour vous.
 - **Recadrer la Vue** recentre la carte — **chez vous et chez eux**.

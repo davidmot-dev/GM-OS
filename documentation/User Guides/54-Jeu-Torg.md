@@ -366,3 +366,23 @@ tablettes, au Player Hub et sur l'Écran de table. Voir
 - Le MJ confirme les conditions fictionnelles : créature surnaturelle maléfique, laquais proche, auteur de l’action. Les autres Atouts, Lois et effets imprimés des cartes se jouent selon leur texte.
 - L’Annulation des dommages garde le fonctionnement décrit plus haut ; terminer les réactions avant l’application d’un coup.
 - Essais validés par David le 07/11/2026 : les améliorations TORG-A0 à A4 sont marquées bonnes dans leur suivi.
+
+## Les portées — pilote 2.1.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Torg-Eternity-2.1.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée.
+Source : p. 116 (malus de portée).
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Au corps à corps | 1 m | 0 |
+| Portée Courte : aucun malus | 1er segment de la portée écrite | 0 |
+| Portée Moyenne : −2 | 2e segment de la portée écrite | −2 |
+| Portée Longue : −4 | 3e segment de la portée écrite | −4 |
+| Portée Extrême (jusqu’au double de la Longue, au jugé du MJ) : −8 | au-delà | −8 |
+
+La fiche n’a pas de champ de portée des armes : tapez la portée de l’arme au pupitre (« 50 m », « 10/25/40 »).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).

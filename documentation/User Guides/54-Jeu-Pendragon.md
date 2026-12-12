@@ -438,6 +438,24 @@ Les trois images ci-dessus sont des **captures des composants hors ligne**, avec
 pas la preuve d’un parcours Electron ou d’un Hub physique. Import, redémarrage et aller-retour
 `.gmos` par l’interface ont été essayés par David le 03/12.
 
+## Les portées — pilote 2.5.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Pendragon-2.5.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte en **distance fixe**, en mètres : la carte convertit grâce à son échelle, et la règle, les cercles et le pupitre donnent la bande.
+Source : p. 147–153 (distances de mêlée, portées des armes de jet).
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Mêlée (au-delà de deux mètres, les combattants sont désengagés) | 2 m | 0 |
+| Courte (jusqu’à 30 m) | 30 m | 0 |
+| Moyenne (31 à 100 m) | 100 m | −5 |
+| Longue (101 à 200 m) | 200 m | −10 |
+| Au-delà de 200 m : hors de portée des armes de jet | au-delà de 200 m | 0 |
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste au meneur ou hors périmètre
 
 - Le test de Survie de Monture est assisté dans PDR-M1 ; ses conséquences sont à examiner et reporter

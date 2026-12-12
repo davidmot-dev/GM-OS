@@ -538,3 +538,21 @@ pas toutes. Le modèle intégré garde son identifiant `noc-reference` ; le mote
 ![Les pistes numériques sur la fiche originale](captures/jeu-noc-pistes-numeriques.jpg)
 
 *Relu le 2026-10-25 contre le livre de base p. 220, 231–234, 248 et Diffractions p. 134 ; validé par David le 25/10/2026.*
+
+## Les portées — pilote 2.6.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/NOC-2.6.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte en **distance fixe**, en mètres : la carte convertit grâce à son échelle, et la règle, les cercles et le pupitre donnent la bande.
+Source : p. 250 (Situations de combat) ; la table donne un niveau requis, pas un modificateur.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Bout portant (2 m ou moins) : niveau requis −1 | 2 m | 0 |
+| Courte portée (5 m) : niveau requis 0 | 5 m | 0 |
+| Corps-à-corps ou moyenne portée (10 m) : niveau requis 1 | 10 m | 0 |
+| Longue portée (20 m) : niveau requis 2 | 20 m | 0 |
+| Au-delà de 20 m : le livre ne chiffre pas (arme « Longue portée » : distances doublées) | au-delà de 20 m | 0 |
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).

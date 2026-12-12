@@ -703,6 +703,25 @@ et montre le résultat ; les dés restent **corrigeables** jusqu'à « Confirmer
 Chaque ligne confirmée va au journal quand une séance enregistre. Le Temps sacré vit sur la
 campagne : il survit au redémarrage et à l'export `.gmos`, et ne part pas vers les tablettes.
 
+## Les portées — pilote 2.8.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/RuneQuest-2.8.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée. Au-delà de la dernière bande, le pupitre dit « hors de portée ».
+Source : p. 159 (portée des projectiles) ; les portées divisent la compétence.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Côte à côte (corps à corps) | 2 m | 0 |
+| Portée effective : compétence entière | ×1 la portée de l’arme | 0 |
+| Portée moyenne (1,5 fois l’effective) : compétence ÷ 2 | ×1,5 la portée de l’arme | 0 |
+| Portée longue (2 fois l’effective) : compétence ÷ 4 | ×2 la portée de l’arme | 0 |
+
+Le pupitre propose les armes de la fiche, avec leur portée (champs `tir{n}_nom` et `tir{n}_portee`).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste à la table
 
 - **La saison** : le CHA qui change par les événements (p. 420), la DEX bornée à sa valeur de

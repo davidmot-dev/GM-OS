@@ -152,6 +152,22 @@ par `docs/systems/penombre/fiche/correspondance.json` : les 69 clés, une à une
 n'ont pas de case sur la fiche imprimée : ils restent dans GM-OS. Une saisie GM-OS ne part vers la
 fiche HTML qu'après « Sauvegarder ».
 
+## Les portées — pilote 2.3.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Penombre-2.3.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte en **bandes abstraites** : la bande se choisit au pupitre.
+Source : p. 30 (distance d’un effet magique) ; les bonus sont ceux de la magie.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Proche : à portée de main (magie +0) | — | 0 |
+| Lointain : vue, voix, ouïe, odorat (magie +2) | — | 0 |
+| Hors champ : au-delà des sens (magie +5) | — | 0 |
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui n'est pas dans le pilote
 
 - Les **conséquences techniques** d'une réussite (invocation d'allié, protection, soin, soutien,

@@ -180,6 +180,26 @@ Les résultats conservent « Réussite critique » et « Échec critique » dans
 sur la tablette et dans les cartes de résultat.
 
 
+## Les portées — pilote 2.3.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Delta-Green-2.3.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée.
+Source : section « Modificateurs de combat ».
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Bout portant (3 m ou moins) : +20 % | 3 m | +20 |
+| Jusqu’à la portée de base : aucun modificateur | ×1 la portée de l’arme | 0 |
+| De la portée de base à son double : −20 % | ×2 la portée de l’arme | −20 |
+| Du double au quintuple de la portée de base : −40 % | ×5 la portée de l’arme | −40 |
+| Au-delà du quintuple : le livre ne donne rien, l’Officier traitant tranche | au-delà | 0 |
+
+Le pupitre propose les armes de la fiche, avec leur portée (champs `arme{n}` et `arme{n}_portee`).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste à arbitrer
 
 La projection sur une Attache et la répression d’une crise, les effets détaillés du trouble choisi,

@@ -197,3 +197,21 @@ ou Force + Bagarre. Après le jet, **« Appliquer à [cible] »** :
   avantages, Sang, croyances, expérience, profil, et les dix cases de Santé et de Volonté (« X »
   d'abord, puis « / »). Une saisie GM-OS ne part vers la fiche HTML qu'après « Sauvegarder ».
 - **Sans outil dédié** : le Coup de sang, la frénésie, les Flétrissures et le Remords se jouent à la table.
+
+## Les portées — pilote 2.3.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Vampire-2.3.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée.
+Source : p. 298–299 (tir).
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Corps à corps (tirer sur une cible hors de la mêlée : −2 dés) | 2 m | 0 |
+| Jusqu’à la portée effective de l’arme | ×1 la portée de l’arme | 0 |
+| Au-delà de la portée effective : −2 dés | au-delà | −2 |
+
+La fiche n’a pas de champ de portée des armes : tapez la portée de l’arme au pupitre (« 50 m », « 10/25/40 »).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).

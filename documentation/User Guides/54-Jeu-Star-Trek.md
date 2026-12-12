@@ -208,6 +208,24 @@ qu'il montre.
 
 ---
 
+## Les portées — pilote 2.1.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Star-Trek-2.1.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte en **zones** : la distance se montre, et la bande se choisit au pupitre.
+Source : section « Distances et portée » ; les portées changent la Difficulté, pas le jet.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Au contact (+1 à la Difficulté des tâches hors corps à corps) | — | 0 |
+| Courte : distance de zéro zone | — | 0 |
+| Moyenne : une zone (perception : +1 à la Difficulté) | — | 0 |
+| Longue : deux zones (perception : +2) | — | 0 |
+| Extrême : trois zones ou plus (perception : +3) | — | 0 |
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste à la main
 
 - Le **choix des actions de poste** en bataille (éviter, se défendre, manœuvrer…) : leurs tâches se lancent

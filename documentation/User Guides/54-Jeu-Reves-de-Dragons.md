@@ -644,3 +644,22 @@ flèches masquées, saisie et largeurs vérifiées dans le moteur intégré v12.
 2.3.1, p. 120–131 et 138–139 ; famine et potions, p. 86, 111 et 268 ; entraînement et
 apprentissage, p. 145–147 ; Haut-Rêve, Livre du Haut-Rêve 2.3.1, p. 181–210, tables relues sur
 les pages en image.*
+
+## Les portées — pilote 2.2.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Reve-de-Dragon-2.2.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée.
+Source : Livre des Voyageurs 2.3.1, p. 121–122 ; une portée s’écrit « 15/30/70 » (arbalète).
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Au toucher | 2 m | 0 |
+| Tranche courte : 0 | 1er segment de la portée écrite | 0 |
+| Tranche moyenne : −3 | 2e segment de la portée écrite | −3 |
+| Tranche extrême : −5 | 3e segment de la portée écrite | −5 |
+
+La fiche n’a pas de champ de portée des armes : tapez la portée de l’arme au pupitre (« 50 m », « 10/25/40 »).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).

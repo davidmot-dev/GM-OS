@@ -312,6 +312,23 @@ Une variante de pilote activant la règle de risque alternative affiche les dés
 au standard ont été éprouvés le 03/11 sur une copie jetable du pilote ; aucune variante
 officielle ajoutée au dépôt. Les personnages et leurs valeurs restent conservés.
 
+## Les portées — pilote 2.3.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Shadowrun-Anarchy-2.3.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte en **distance fixe**, en mètres : la carte convertit grâce à son échelle, et la règle, les cercles et le pupitre donnent la bande.
+Source : section « Portées ».
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Contact (jusqu’à 2 m) | 2 m | 0 |
+| Portée courte (3 à 15 m) | 15 m | 0 |
+| Portée moyenne (16 à 60 m) | 60 m | 0 |
+| Portée longue (plus de 60 m) | au-delà de 60 m | 0 |
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui n'est pas automatisé
 
 - L'**ordre des narrations** se décide à la table (p. 66) : pas de jet d'initiative.

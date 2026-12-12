@@ -204,6 +204,24 @@ heure de jeu » comme exemple, pas comme seuil, et la magie n'y compte pas (p. 1
 péripétie est réglée, **Guigne réglée** offre **3 points à chaque joueur au prochain réveil** et
 remet les repères à zéro.
 
+## Les portées — pilote 2.2.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Argyropee-2.2.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée.
+Source : livre 2, p. 89–98 (armement) ; au-delà de sa portée efficace, chaque arme a son propre malus.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| 3 m ou moins : Combat rapproché ou Rixe | 3 m | 0 |
+| Jusqu’à la portée efficace de l’arme : sans malus | ×1 la portée de l’arme | 0 |
+| Au-delà de la portée efficace : malus propre à l’arme (de −1 par mètre à −1 par 100 m) | au-delà | 0 |
+
+La fiche n’a pas de champ de portée des armes : tapez la portée de l’arme au pupitre (« 50 m », « 10/25/40 »).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste à la table
 
 - **Le Châtiment vermeil** : une marque par meurtre, l'iris rougit (p. 177) ; la jauge se tient à

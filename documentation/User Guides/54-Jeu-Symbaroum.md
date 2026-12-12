@@ -335,6 +335,22 @@ d'agonie n'offre pas de relance.
 
 ---
 
+## Les portées — pilote 2.1.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Symbaroum-2.1.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte en **bandes abstraites** : la bande se choisit au pupitre.
+Source : p. 161–168 (armes de jet et de trait, mouvement à l’échelle) ; aucune portée chiffrée.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Corps à corps (cases adjacentes) | — | 0 |
+| Courte distance (armes de jet) | — | 0 |
+| Grande distance (armes de trait : arc, fronde, arbalète) | — | 0 |
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste à la main
 
 - La **cible à terre** (mêlée seulement) et la **cécité** : la case Avantage et le « Tirage » se

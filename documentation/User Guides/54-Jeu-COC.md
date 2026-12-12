@@ -363,6 +363,24 @@ est activé dans la campagne ; matière, ornements et icônes demandent les **pe
 allumées dans les Paramètres. Accepté par le validateur sans erreur ni avertissement. La bannière
 `COC Band.jpg` se choisit dans l'éditeur du pilote.
 
+## Les portées — pilote 2.3.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/COC-2.3.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte en **distance fixe**, en mètres : la carte convertit grâce à son échelle, et la règle, les cercles et le pupitre donnent la bande.
+Source : p. 86–88 (portée et distances) ; le bonus ou le malus dépend de la portée de l’arme.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Au contact (0 m, cases voisines) | 2 m | 0 |
+| Courte (1 à 50 m ; ±2 ou ±5 selon la portée de l’arme) | 50 m | 0 |
+| Moyenne (51 à 100 m ; ±2 ou ±5 selon la portée de l’arme) | 100 m | 0 |
+| Longue (101 à 200 m ; ±2 ou ±5 selon la portée de l’arme) | 200 m | 0 |
+| Très longue (201 à 400 m ; ±2 ou ±5 selon la portée de l’arme) | au-delà de 200 m | 0 |
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste à la table
 
 - Les **manœuvres de combat** (−5) se règlent en « Autre » (p. 90-92) ; les capacités demandent

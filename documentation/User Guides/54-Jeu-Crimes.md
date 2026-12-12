@@ -372,6 +372,24 @@ elle repart alors à la moitié du seuil.
   (p. 405). **Dépenser** écrit les deux. Le livre veut une justification dans l'histoire : au
   meneur.
 
+## Les portées — pilote 1.1.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Crimes-1.1.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée. Au-delà de la dernière bande, le pupitre dit « hors de portée ».
+Source : p. 389 (tir) ; le malus est une réussite retirée, pas un nombre ajouté au jet.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Au contact | 2 m | 0 |
+| Jusqu’à la portée utile de l’arme : sans pénalité | ×1 la portée de l’arme | 0 |
+| Jusqu’à la portée maximale (double de la portée utile) : −1 réussite | ×2 la portée de l’arme | 0 |
+
+La fiche n’a pas de champ de portée des armes : tapez la portée de l’arme au pupitre (« 50 m », « 10/25/40 »).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste au meneur
 
 - Les variations de Névrose des **rivalités entre styles** (p. 437), le **tir multiple** et

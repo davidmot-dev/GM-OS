@@ -173,6 +173,25 @@ magie blanche : l'effet secondaire se produit.
   ses lames ; la Chance et la Mort jouent donc à ses jets. Les pouvoirs (Hypnose 12, télékinésie 14)
   et les secrets sont dans ses particularités.
 
+## Les portées — pilote 2.3.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Malefices-2.3.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée.
+Source : p. 227, 230 (combat à distance) ; une portée s’écrit « 5/30 » (pistolet), « 50/200 » (fusil de guerre).
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Contact (mains nues, armes blanches) | 2 m | 0 |
+| Courte +1 — pistolet 0-5 m, arme de jet 0-3 m, arc 0-10 m, fusil de chasse 0-30 m, de guerre 0-50 m | 1er segment de la portée écrite | +1 |
+| Moyenne 0 — pistolet 6-30 m, arme de jet 4-15 m, arc 11-30 m, fusil de chasse 31-120 m, de guerre 51-200 m | 2e segment de la portée écrite | 0 |
+| Longue −1 — au-delà de la portée moyenne de l’arme | au-delà | −1 |
+
+La fiche n’a pas de champ de portée des armes : tapez la portée de l’arme au pupitre (« 50 m », « 10/25/40 »).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui n'est pas encore dans GM-OS
 
 - Les **séquelles** de l'équilibre mental (p. 240-241) : la carte prévient, le meneur les décide.

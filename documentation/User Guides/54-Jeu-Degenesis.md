@@ -275,6 +275,25 @@ la campagne ; matière, ornements et icônes demandent les **personnalités** al
 Paramètres. Accepté par le validateur sans erreur ni avertissement. La bannière
 `Degenesis Band.jpg` se choisit dans l'éditeur du pilote.
 
+## Les portées — pilote 2.4.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Degenesis-2.4.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte selon **la portée de l’arme** : au pupitre, on choisit l’arme du tireur, et les seuils viennent de sa portée.
+Source : Katharsys (portées à distance).
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Corps à corps (allonge de l’arme) | 2 m | 0 |
+| Portée normale (jusqu’à la première valeur) : aucun malus | 1er segment de la portée écrite | 0 |
+| Portée longue (jusqu’à la seconde valeur) : −4 dés | 2e segment de la portée écrite | −4 |
+| Portée extrême (au-delà de la portée longue) : −8 dés | au-delà | −8 |
+
+Le pupitre propose les armes de la fiche, avec leur portée (champs `arme{n}` et `arme{n}_portee`).
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste à la table
 
 - **Sur la carte du combattant**, les dégâts se saisissent toujours armure retirée ; c'est le bloc

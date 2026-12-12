@@ -196,6 +196,23 @@ Sur tablette, le joueur lit le suivi de ses conséquences ; les commandes de dé
 
 ![Lecture du suivi et de Confus sur le Hub à 360 pixels](captures/jeu-cthulhu-hack-tablette-360.jpg)
 
+## Les portées — pilote 1.5.0, 12/12/2026
+
+*À réimporter avec « Remplacer » : `Export Dirvers/corriges/Cthulhu-Hack-1.5.0.gmos-driver` (chantier « L’échelle des
+cartes et les portées des pilotes », T21).* Ce jeu compte en **distance fixe**, en mètres : la carte convertit grâce à son échelle, et la règle, les cercles et le pupitre donnent la bande.
+Source : section « Distances » (v1v3) ; les portées donnent un Désavantage, pas un nombre.
+
+| Bande | Jusqu’à | Modificateur |
+| :--- | :--- | :--- |
+| Au contact (jusqu’à 1,5 m ; tir : Désavantage) | 1,5 m | 0 |
+| Proche (1,5 à 20 m ; mêlée : se déplacer, avec Désavantage) | 20 m | 0 |
+| Loin (20 à 40 m) | 40 m | 0 |
+| Distant (40 m et plus) | au-delà de 40 m | 0 |
+
+Un modificateur de 0 suivi d’une règle dans le libellé (une difficulté, une compétence divisée…) : le
+livre ne donne pas de nombre à ajouter au jet, le meneur applique la règle. Voir
+[Les portées : comment chaque jeu compte](./53-Les-jeux-et-leurs-mecaniques.md#les-portées--comment-chaque-jeu-compte).
+
 ## Ce qui reste à la main
 
 - Le moment où tester le Matériel, les réparations et la déduction d'armure/couvert des dégâts.
