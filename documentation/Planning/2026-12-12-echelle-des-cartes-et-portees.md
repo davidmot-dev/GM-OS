@@ -6,7 +6,7 @@
 > n'a pas toujours la même échelle ? est-ce que le système peut proposer une échelle ? » et
 > « oui, lance la spécification du chantier ».
 >
-> État : **livré, à essayer par David** — T1 à T22 faits le 12/12 (T12 à T16, T18 à T20 à essayer par David, T19 sur une vraie tablette, T21 : 24 pilotes à réimporter avec « Remplacer »). `map/TacticalService.ts` retiré le 12/12 (Décisions, T16). Registre § 349.
+> État : **livré, à essayer par David** — T1 à T22 faits le 12/12 (T12 à T16, T18 à T20 à essayer par David, T19 sur une vraie tablette, T21 : 24 pilotes **réimportés par David le 12/12**, essais à faire). `map/TacticalService.ts` retiré le 12/12 (Décisions, T16). Registre § 349.
 
 ## Ce qui existe déjà (lu dans le code le 12/12)
 
@@ -1071,7 +1071,8 @@ les libellés sont ceux de l'interface, en français.
       le script (seuil COC, extrême de Traveller sans facteur, armes de RuneQuest retirées,
       modificateur de Torg, extrême ajoutée à Nephilim), 5 attrapés, lot régénéré ; essais voisins
       58 fichiers, 999 essais ; `npx tsc -b` 0 ; eslint 0 ; suite complète verte (1 104 fichiers, 12 999 essais).
-      **À faire par David** : réimporter les 24 fichiers avec « Remplacer » ; essayer un jeu par
+      **Réimportés par David le 12/12** (« J'ai réimporté les pilotes, je testerais plus tard »).
+      **À faire par David** : essayer un jeu par
       façon de compter au pupitre (COC, Alien, Traveller avec une arme de la fiche).
 - [x] T22 · Guide de Map-OS, manuel des jeux (53 et pages 54), captures, synthèse des pilotes,
       registre — couvre C18 · essai : `electron/manuelDesJeux.test.ts`, suite complète
@@ -1090,8 +1091,8 @@ les libellés sont ceux de l'interface, en français.
       **Vérifié** : `electron/manuelDesJeux.test.ts` et `electron/guidesDuManuel.test.ts` (43
       essais), liens de la synthèse vers les pages 54, e2e 4/4 après `npm run build`, images
       relues, `npx tsc -b` 0, eslint 0 ; suite complète : verte (1 104 fichiers, 12 999 essais).
-      **À faire par David** : réimporter les 24 pilotes ; essayer règle, cercles, pupitre et
-      tablette.
+      **À faire par David** : essayer règle, cercles, pupitre et tablette (pilotes réimportés
+      le 12/12).
 
 ## Analyse
 
