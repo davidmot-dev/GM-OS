@@ -35,26 +35,22 @@ export function stripProjectionTarget(payload: unknown): unknown {
 }
 
 /**
- * **La carte a quatre champs qui appartiennent au MJ** : la cible, le moniteur
- * qui la porte (`ecranDeLaCarte`, 2026-09-25), le décalage de la grille
- * (`projectedGridDecalage`, chantier des échelles, T13, 12/12/2026) et la règle et
- * les cercles qu'il montre (`projectedMesure`, T18). Une fenêtre secondaire envoie
- * sa copie dans chacune de ses mises à jour — et une copie en retard éteindrait la
- * projection, la ferait changer d'écran, remettrait une grille décalée d'avant le
- * dernier réglage du meneur, ou une règle qu'il vient de poser.
+ * **Ce que le meneur prend d'une fenêtre secondaire : ses pings et ses jetons déplacés,
+ * rien d'autre** (§ 352, T2, 13/12/2026 — décision de David : « Liste blanche »).
+ *
+ * Le reste d'un message du Player Hub ou du projecteur est sa copie de ce que le meneur lui a
+ * envoyé, peut-être en retard. On en retirait champ par champ — la cible (25/09/2026), le
+ * moniteur, le décalage de la grille (§ 349, T13), la règle (T18) — et chaque nouveau champ
+ * oublié revenait en écho : la couleur de la grille changée par le meneur reprenait l'ancienne
+ * après le ping d'un joueur, et la carte, le brouillard, la météo, le son pouvaient en faire
+ * autant. Le report des positions sur les jetons du meneur et des pings sur les siens se fait
+ * ensuite, dans `applyRemoteUpdate`.
  */
-export function stripProjectionDeLaCarte<T extends object>(payload: T): Omit<T, 'projectionTarget' | 'ecranDeLaCarte' | 'projectedGridDecalage' | 'projectedMesure'>;
-export function stripProjectionDeLaCarte(payload: unknown): unknown;
-export function stripProjectionDeLaCarte(payload: unknown): unknown {
-    const sansCible = stripProjectionTarget(payload);
-    if (!estObjet(sansCible) || !('ecranDeLaCarte' in sansCible || 'projectedGridDecalage' in sansCible
-        || 'projectedMesure' in sansCible)) return sansCible;
-
-    const copy = { ...sansCible };
-    delete copy.ecranDeLaCarte;
-    delete copy.projectedGridDecalage;
-    delete copy.projectedMesure;
-    return copy;
+export function ceQueLeMeneurPrendDUneFenetre(payload: CarteEntreFenetres): CarteEntreFenetres {
+    const pris: CarteEntreFenetres = {};
+    if (payload.projectedPings !== undefined) pris.projectedPings = payload.projectedPings;
+    if (payload.projectedTokens !== undefined) pris.projectedTokens = payload.projectedTokens;
+    return pris;
 }
 
 /**
@@ -188,7 +184,7 @@ class CrossWindowEventService {
                       carte, voisine de trois lignes, ne l'avait pas reçue.*
                     */
                     this.applyRemoteUpdate({ ...message,
-                        payload: senderRole === 'gm' ? message.payload : stripProjectionDeLaCarte(message.payload),
+                        payload: senderRole === 'gm' ? message.payload : ceQueLeMeneurPrendDUneFenetre(message.payload),
                     });
                     // Le payload brut d'une fenêtre secondaire n'atteint plus les
                     // autres : le relais ne le livre qu'au MJ (voir
@@ -404,14 +400,35 @@ class CrossWindowEventService {
     }
 
     private setupSubscribers() {
+        /*
+          § 352, T1 (13/12/2026) : les zones de danger projetées se comparent par leur contenu.
+          `syncToPlayers` les recopie (`[...state.dangerZones]`) à chaque réglage du meneur ; une
+          comparaison par référence les renverrait avec chaque couleur de grille ou chaque volume.
+          Les zones elles-mêmes gardent leur référence tant qu'elles ne changent pas.
+        */
+        const zonesChangees = (a: readonly unknown[] | undefined, b: readonly unknown[] | undefined) =>
+            a !== b && (!a || !b || a.length !== b.length || a.some((zone, i) => zone !== b[i]));
+
         // Subscribe to store changes and broadcast them
         let prevState = useMapStore.getState();
         let lastMapBroadcast = 0;
         const MAP_THROTTLE = 33; // 30 FPS - Better balance between smoothness and CPU load
+        /*
+          § 352, T3 (13/12/2026) : les pings et les jetons qu'une fenêtre secondaire connaît déjà
+          — envoyés par elle, ou reçus du meneur. Seuls ceux qui en diffèrent sont son fait à
+          elle, et repartent. `prevState`, lui, ne suit pas ce que la fenêtre reçoit : comparée à
+          lui, la fenêtre renvoyait au meneur, à son premier ping, tout ce qu'il lui avait envoyé.
+        */
+        let pingsConnus = prevState.projectedPings;
+        let jetonsConnus = prevState.projectedTokens;
 
         useMapStore.subscribe((state) => {
             // CRITICAL: Avoid infinite loops by not re-broadcasting remote updates
-            if (this.isApplyingRemoteUpdate) return;
+            if (this.isApplyingRemoteUpdate) {
+                pingsConnus = state.projectedPings;
+                jetonsConnus = state.projectedTokens;
+                return;
+            }
 
             // Optimization: The isApplyingRemoteUpdate flag already prevents echoes.
             // Any state change that reaches here (isApplyingRemoteUpdate === false) 
@@ -430,6 +447,25 @@ class CrossWindowEventService {
             }
 
             const processBroadcast = () => {
+                /*
+                  § 352, T3 (C9) : une fenêtre secondaire n'a que deux choses à dire au meneur —
+                  ses pings et les jetons déplacés dans sa vue projetée. Le meneur ne prend rien
+                  d'autre d'elle (`ceQueLeMeneurPrendDUneFenetre`) : le reste ne ferait que peser.
+                */
+                if (!this.isMainInstance) {
+                    const payload: CarteEntreFenetres = {};
+                    if (state.projectedPings !== pingsConnus) payload.projectedPings = state.projectedPings;
+                    if (state.projectedTokens !== jetonsConnus) payload.projectedTokens = state.projectedTokens;
+                    pingsConnus = state.projectedPings;
+                    jetonsConnus = state.projectedTokens;
+                    prevState = state;
+                    if (Object.keys(payload).length > 0) {
+                        lastMapBroadcast = Date.now();
+                        this.broadcast('map', payload);
+                    }
+                    return;
+                }
+
                 const hasSignificantChanges = 
                     state.projectedMapUrl !== prevState.projectedMapUrl || 
                     state.projectedTokens !== prevState.projectedTokens ||
@@ -442,6 +478,11 @@ class CrossWindowEventService {
                     state.projectedIsGridEnabled !== prevState.projectedIsGridEnabled ||
                     state.projectedGridSize !== prevState.projectedGridSize ||
                     state.projectedGridDecalage !== prevState.projectedGridDecalage ||
+                    // § 352, T1 : couleur, opacité, volume et zones partent seuls.
+                    state.projectedGridColor !== prevState.projectedGridColor ||
+                    state.projectedGridOpacity !== prevState.projectedGridOpacity ||
+                    state.projectedMapVolume !== prevState.projectedMapVolume ||
+                    zonesChangees(state.projectedDangerZones, prevState.projectedDangerZones) ||
                     state.projectedMesure !== prevState.projectedMesure ||
                     state.projectedMagicEffects !== prevState.projectedMagicEffects ||
                     state.projectedFogDataUrl !== prevState.projectedFogDataUrl ||
@@ -494,7 +535,9 @@ class CrossWindowEventService {
                     // 4. Grid and Settings (Stable)
                     if (state.projectedIsGridEnabled !== prevState.projectedIsGridEnabled || 
                         state.projectedGridSize !== prevState.projectedGridSize ||
-                        state.projectedGridDecalage !== prevState.projectedGridDecalage) {
+                        state.projectedGridDecalage !== prevState.projectedGridDecalage ||
+                        state.projectedGridColor !== prevState.projectedGridColor ||
+                        state.projectedGridOpacity !== prevState.projectedGridOpacity) {
                         payload.projectedIsGridEnabled = state.projectedIsGridEnabled;
                         payload.projectedGridSize = state.projectedGridSize;
                         payload.projectedGridDecalage = state.projectedGridDecalage;
@@ -507,9 +550,15 @@ class CrossWindowEventService {
                         payload.projectedMesure = state.projectedMesure;
                     }
 
-                    if (state.projectedIsMapMuted !== prevState.projectedIsMapMuted) {
+                    if (state.projectedIsMapMuted !== prevState.projectedIsMapMuted ||
+                        state.projectedMapVolume !== prevState.projectedMapVolume) {
                         payload.projectedIsMapMuted = state.projectedIsMapMuted;
                         payload.projectedMapVolume = state.projectedMapVolume;
+                    }
+
+                    // 6. Les zones de danger, dessinées au projecteur (§ 352, T1).
+                    if (zonesChangees(state.projectedDangerZones, prevState.projectedDangerZones)) {
+                        payload.projectedDangerZones = state.projectedDangerZones;
                     }
 
                     this.broadcast('map', payload);

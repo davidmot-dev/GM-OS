@@ -129,6 +129,37 @@ describe('useNexusSynchronizer — ce qui part est l’état du départ', () => 
 });
 
 /**
+ * § 352, C7 (13/12/2026) : le chantier de la carte projetée change le pont entre les fenêtres
+ * d'Electron, pas le chemin des tablettes. Celui-ci envoie la grille **entière** à chaque fois —
+ * couleur, opacité et son compris — et doit continuer.
+ */
+describe('useNexusSynchronizer — la tablette reçoit toute la grille', () => {
+    it('le segment de la carte porte affichage, taille, décalage, couleur, opacité et son', async () => {
+        const envois: DonneesDuHub[] = [];
+        (window as unknown as { appBridge: unknown }).appBridge = {
+            remote: { sendSync: (payload: DonneesDuHub, cible: string) => { if (cible === 'hub') envois.push(payload); } },
+        };
+        const avant = carte.etat;
+        carte.etat = Object.assign({ projectionTarget: 'hub', projectedMapUrl: 'carte.jpg' }, {
+            projectedIsGridEnabled: true, projectedGridSize: 70, projectedGridDecalage: { x: 12, y: 4 },
+            projectedGridColor: '#ff0000', projectedGridOpacity: 0.8,
+            projectedIsMapMuted: false, projectedMapVolume: 0.2,
+        });
+        try {
+            renderHook(() => useNexusSynchronizer(true));
+            await new Promise(r => setTimeout(r, 150));
+            expect(envois.map(p => p.map).filter(Boolean).at(-1)).toMatchObject({
+                projectedIsGridEnabled: true, projectedGridSize: 70, projectedGridDecalage: { x: 12, y: 4 },
+                projectedGridColor: '#ff0000', projectedGridOpacity: 0.8,
+                projectedIsMapMuted: false, projectedMapVolume: 0.2,
+            });
+        } finally {
+            carte.etat = avant;
+        }
+    });
+});
+
+/**
  * **Deux magasins diffusés que rien n'écoutait** (16/10) : la carte du round de
  * Torg n'atteignait jamais la tablette, et un clic sur une réserve de table
  * attendait qu'un autre magasin bouge pour partir.

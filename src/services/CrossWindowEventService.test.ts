@@ -5,6 +5,7 @@ import type { useWhiteboardStore, DrawingPath } from '../modules/whiteboard/useW
 import type { useClockStore } from '../store/useClockStore';
 import type { useCombatStore } from '../modules/combat/useCombatStore';
 import type { MessageEntreFenetres } from './contratsEntreFenetres';
+import type { DangerZone } from '../modules/map/types';
 
 /**
  * Le service s'abonne à cinq stores et parle sur un BroadcastChannel. On
@@ -55,7 +56,8 @@ vi.mock('../modules/whiteboard/useWhiteboardStore', () => ({ useWhiteboardStore:
 vi.mock('../store/useClockStore', () => ({ useClockStore: stores.clock }));
 vi.mock('../modules/combat/useCombatStore', () => ({ useCombatStore: stores.combat }));
 
-const { stripProjectionTarget } = await import('./CrossWindowEventService');
+const { stripProjectionTarget, ceQueLeMeneurPrendDUneFenetre } = await import('./CrossWindowEventService');
+const { lireMessageEntreFenetres } = await import('./contratsEntreFenetres');
 let { crossWindowSync } = await import('./CrossWindowEventService');
 
 /** Le canal créé par le singleton à l'import. */
@@ -115,6 +117,42 @@ describe('stripProjectionTarget', () => {
 
     it('retire même une cible valide — la décision appartient au MJ', () => {
         expect(stripProjectionTarget({ projectionTarget: 'monitor' })).toEqual({});
+    });
+});
+
+/**
+ * § 352, T2 (13/12/2026) : la liste blanche. Une fenêtre secondaire n'a que deux choses à dire au
+ * meneur — ses pings et les jetons déplacés dans sa vue projetée. Le reste de son message est
+ * une copie, peut-être en retard, de ce que le meneur lui a envoyé.
+ */
+describe('ceQueLeMeneurPrendDUneFenetre', () => {
+    const ping = { id: 'p1', x: 3, y: 4, color: '#fff', createdAt: 1 };
+    const jeton = { id: 't1', name: 'PJ', avatar: '', x: 10, y: 20, size: 1 };
+
+    it('ne garde que les pings et les jetons projetés', () => {
+        expect(ceQueLeMeneurPrendDUneFenetre({
+            projectionTarget: null, ecranDeLaCarte: 'ecran-2', projectedMapUrl: 'ancienne.jpg',
+            projectedFogDataUrl: 'data:image/png;base64,AAAA', projectedGridColor: '#ffffff',
+            projectedGridOpacity: 0.2, projectedGridSize: 50, projectedIsGridEnabled: false,
+            projectedGridDecalage: { x: 0, y: 0 }, projectedMesure: null, projectedWeatherType: 'rain',
+            projectedTimeOfDay: 'night', projectedIsMapMuted: true, projectedMapVolume: 0,
+            projectedDangerZones: [], projectedMagicEffects: [], tokens: [jeton], pings: [ping],
+            projectedTokens: [jeton], projectedPings: [ping],
+        })).toEqual({ projectedTokens: [jeton], projectedPings: [ping] });
+    });
+
+    it('ne fabrique pas de champ absent', () => {
+        expect(ceQueLeMeneurPrendDUneFenetre({ projectedPings: [ping], projectedGridColor: '#fff' }))
+            .toStrictEqual({ projectedPings: [ping] });
+        expect(ceQueLeMeneurPrendDUneFenetre({ projectedGridColor: '#fff' })).toStrictEqual({});
+        // Un `projectedPings: undefined` fabriqué viderait les pings du meneur.
+        expect(ceQueLeMeneurPrendDUneFenetre({ projectedTokens: [jeton] })).toStrictEqual({ projectedTokens: [jeton] });
+    });
+
+    it('ne modifie pas le message reçu', () => {
+        const recu = { projectedPings: [ping], projectedGridColor: '#fff' };
+        ceQueLeMeneurPrendDUneFenetre(recu);
+        expect(recu).toEqual({ projectedPings: [ping], projectedGridColor: '#fff' });
     });
 });
 
@@ -381,6 +419,47 @@ describe('flux de la carte — ce qu’une fenêtre secondaire peut dire', () =>
         expect(stores.map.getState().projectedMesure).toBeNull();
     });
 
+    /*
+     * § 352, T2 (C4, C5) : le défaut visible. Le meneur a changé la couleur de la grille ; un
+     * joueur pingue au projecteur, dont le message porte encore l'ancienne couleur. Le meneur
+     * gardait l'ancienne et la rediffusait à tous 50 ms plus tard.
+     */
+    it('un ping au projecteur ne change rien d’autre chez le meneur', () => {
+        vi.useFakeTimers();
+        const ping = { id: 'p9', x: 1, y: 2, color: '#0f0', createdAt: 9 };
+        const avant = {
+            projectionTarget: 'hub' as const, projectedMapUrl: 'carte.jpg', projectedIsVideo: true,
+            projectedFogDataUrl: 'data:image/png;base64,NEUF', projectedGridColor: '#ff0000',
+            projectedGridOpacity: 0.8, projectedGridSize: 70, projectedIsGridEnabled: true,
+            projectedWeatherType: 'none' as const, projectedTimeOfDay: 'day' as const,
+            projectedIsMapMuted: false, projectedMapVolume: 0.7, projectedDangerZones: [],
+            projectedPings: [], pings: [],
+        };
+        stores.map.setState(avant);
+        channel().posted.length = 0;
+
+        receive('map', {
+            projectionTarget: 'hub', projectedPings: [ping],
+            projectedMapUrl: 'ancienne.jpg', projectedIsVideo: false,
+            projectedFogDataUrl: 'data:image/png;base64,VIEUX', projectedGridColor: '#ffffff',
+            projectedGridOpacity: 0.2, projectedGridSize: 50, projectedIsGridEnabled: false,
+            projectedWeatherType: 'rain', projectedTimeOfDay: 'night',
+            projectedIsMapMuted: true, projectedMapVolume: 0,
+            projectedDangerZones: [{ id: 'z-vieille', x: 0, y: 0, width: 1, height: 1, rotation: 0 }],
+        });
+
+        const etat = stores.map.getState();
+        expect(etat.projectedPings).toEqual([ping]);
+        expect(etat.pings).toEqual([ping]);
+        const { projectedPings: _p, pings: _q, ...inchange } = avant;
+        expect(etat).toMatchObject(inchange);
+
+        // La rediffusion porte la couleur du meneur, pas celle de l'écho.
+        vi.advanceTimersByTime(60);
+        const rediffusion = channel().posted.filter(m => m.type === 'map').at(-1);
+        expect(rediffusion?.payload).toMatchObject({ projectedGridColor: '#ff0000', projectedPings: [ping] });
+    });
+
     it('la règle du meneur part vers les fenêtres quand elle change', () => {
         const abonne = stores.map.subscribe.mock.calls.at(-1)![0];
         // Une copie neuve : le magasin factice garde l'état de l'essai d'avant.
@@ -389,6 +468,85 @@ describe('flux de la carte — ce qu’une fenêtre secondaire peut dire', () =>
         abonne(stores.map.getState());
         const envoi = channel().posted.filter(m => m.type === 'map').at(-1);
         expect((envoi?.payload as { projectedMesure?: unknown }).projectedMesure).toEqual(mesure);
+    });
+});
+
+/**
+ * § 352, T1 (13/12/2026) : ce que le meneur règle seul doit partir seul vers le projecteur et le
+ * Player Hub. La couleur et l'opacité de la grille ne partaient qu'avec son affichage, sa taille
+ * ou son décalage ; le volume d'une carte vidéo, qu'avec la coupure du son ; les zones de danger,
+ * jamais — elles n'arrivaient qu'avec un écho ou l'annonce d'une fenêtre.
+ */
+describe('flux de la carte — ce que le meneur règle part seul', () => {
+    const zone: DangerZone = { id: 'z1', name: 'Fosse', type: 'circle', x: 100, y: 100, width: 140,
+        height: 140, radius: 70, rotation: 0, color: '#ef4444', activeTokenIds: [] };
+    const zones = [zone];
+    const base = {
+        projectionTarget: 'hub' as const, ecranDeLaCarte: null, projectedMapUrl: 'carte.jpg',
+        projectedTokens: [], projectedPings: [], projectedMagicEffects: [],
+        projectedWeatherType: 'none' as const, projectedWeatherIntensity: 0, projectedTimeOfDay: 'day' as const,
+        projectedIsGridEnabled: true, projectedGridSize: 70, projectedGridDecalage: { x: 0, y: 0 },
+        projectedGridColor: '#ffffff', projectedGridOpacity: 0.3, projectedMesure: null,
+        projectedFogDataUrl: null, projectedIsMapMuted: false, projectedMapVolume: 0.5,
+        projectedDangerZones: zones,
+    };
+
+    beforeEach(() => {
+        // L'abonné prend sa référence à `init` : on la pose sur l'état de départ du scénario.
+        stores.map.setState(base);
+        crossWindowSync.init(true);
+        channel().posted.length = 0;
+    });
+
+    /** Applique un réglage du meneur et rend ce qui part vers les autres fenêtres. */
+    const envoiApres = (reglage: Partial<ReturnType<typeof useMapStore.getState>>) => {
+        const abonne = stores.map.subscribe.mock.calls.at(-1)![0];
+        stores.map.setState(reglage);
+        abonne(stores.map.getState());
+        const envoi = channel().posted.filter(m => m.type === 'map').at(-1);
+        // Ce qui part doit passer le contrat des autres fenêtres, ou tout le message est refusé.
+        if (envoi) expect(lireMessageEntreFenetres(envoi)).not.toBeNull();
+        return envoi?.payload as Record<string, unknown> | undefined;
+    };
+
+    it('la couleur seule de la grille part', () => {
+        expect(envoiApres({ projectedGridColor: '#ff0000' })?.projectedGridColor).toBe('#ff0000');
+    });
+
+    it('l’opacité seule de la grille part', () => {
+        expect(envoiApres({ projectedGridOpacity: 0.8 })?.projectedGridOpacity).toBe(0.8);
+    });
+
+    it('le volume seul d’une carte vidéo part', () => {
+        expect(envoiApres({ projectedMapVolume: 0.2 })?.projectedMapVolume).toBe(0.2);
+    });
+
+    it('une zone de danger posée part', () => {
+        const autre: DangerZone = { ...zone, id: 'z2', x: 400 };
+        expect(envoiApres({ projectedDangerZones: [zone, autre] })?.projectedDangerZones).toEqual([zone, autre]);
+    });
+
+    it('une zone de danger déplacée part', () => {
+        const deplacee = { ...zone, x: 250, y: 300 };
+        expect(envoiApres({ projectedDangerZones: [deplacee] })?.projectedDangerZones).toEqual([deplacee]);
+    });
+
+    it('une zone de danger retirée part', () => {
+        expect(envoiApres({ projectedDangerZones: [] })?.projectedDangerZones).toEqual([]);
+    });
+
+    /*
+     * `syncToPlayers` recopie les zones (`[...state.dangerZones]`) à chaque réglage du meneur :
+     * une copie aux mêmes zones n'est pas un changement, et ne les renvoie pas avec la couleur.
+     */
+    it('les mêmes zones recopiées ne partent pas avec un autre réglage', () => {
+        const envoi = envoiApres({ projectedDangerZones: [...zones], projectedGridColor: '#00ff00' });
+        expect(envoi?.projectedGridColor).toBe('#00ff00');
+        expect(envoi).not.toHaveProperty('projectedDangerZones');
+    });
+
+    it('les mêmes zones recopiées, seules, n’envoient rien', () => {
+        expect(envoiApres({ projectedDangerZones: [...zones] })).toBeUndefined();
     });
 });
 

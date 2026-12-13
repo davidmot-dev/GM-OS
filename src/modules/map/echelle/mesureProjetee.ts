@@ -7,8 +7,8 @@
  * calculé** : le texte de la règle (« 36 m — Moyenne (−2) ») et le rayon de chaque cercle, en
  * pixels de la carte. La table n'a ni le pilote ni l'échelle à relire : elle dessine.
  *
- * Seul le meneur l'écrit ; un écho d'une fenêtre secondaire en est retiré
- * (`stripProjectionDeLaCarte`), comme la cible et le décalage de la grille.
+ * Seul le meneur l'écrit : d'une fenêtre secondaire, il ne prend que les pings et les jetons
+ * déplacés (`ceQueLeMeneurPrendDUneFenetre`, § 352), jamais sa copie de la règle.
  */
 
 export interface PointDeMesure { x: number; y: number }

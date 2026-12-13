@@ -60,8 +60,8 @@ function createRelayHub(roleOf: (windowId: number) => RelayRole = () => 'gm') {
     let generation = 0;
 
     const denials: Array<{ role: RelayRole; type: string; detail: string }> = [];
-    /** Ce qui a réellement été livré, et à qui. */
-    const delivered: Array<{ to: number; type: string }> = [];
+    /** Ce qui a réellement été livré, et à qui (le message brut, pour lire sa charge). */
+    const delivered: Array<{ to: number; type: string; message: string }> = [];
 
     const targets = (): RelayTarget[] =>
         [...subscribers.keys()].map(id => ({
@@ -70,7 +70,7 @@ function createRelayHub(roleOf: (windowId: number) => RelayRole = () => 'gm') {
             isDestroyed: () => false,
             send: (_channel: string, message: string, senderRole: RelayRole) => {
                 try {
-                    delivered.push({ to: id, type: JSON.parse(message).type });
+                    delivered.push({ to: id, type: JSON.parse(message).type, message });
                 } catch { /* message illisible : hors sujet ici */ }
                 // L'IPC est asynchrone : livrer de façon synchrone créerait une
                 // réentrance qui n'existe pas en production.
@@ -134,6 +134,35 @@ const settleWithRelayTimer = async () => {
     await settle();
 };
 
+/** Charge un graphe de modules complet pour une fenêtre, branché sur `relais`. */
+async function chargerUneFenetre(relais: ReturnType<typeof createRelayHub>, windowId: number) {
+    vi.resetModules();
+    // Ce harnais n'expose que le relais : aucun autre service du pont.
+    vi.stubGlobal('appBridge', relais.bridgeFor(windowId));
+
+    vi.doMock('./windowTransport', async (importOriginal) => {
+        const actual = await importOriginal<typeof import('./windowTransport')>();
+        const capturedRelay = window.appBridge?.relay;
+
+        class HarnessTransport extends actual.WindowTransport {
+            publish(message: import('./windowTransport').WindowMessage) {
+                if (capturedRelay && actual.RELAYED_TYPES.has(message.type)) {
+                    capturedRelay.publish(message.type, JSON.stringify(message));
+                    return;
+                }
+                super.publish(message);
+            }
+        }
+
+        return { ...actual, WindowTransport: HarnessTransport };
+    });
+
+    const service = (await import('./CrossWindowEventService')).crossWindowSync;
+    const store = (await import('../modules/whiteboard/useWhiteboardStore')).useWhiteboardStore;
+    const carte = (await import('../modules/map/useMapStore')).useMapStore;
+    return { service, store, carte };
+}
+
 describe('relais — deux fenêtres, tableau blanc', () => {
     // La fenêtre 1 est le MJ, la fenêtre 2 le Player Hub : la politique de rôle
     // s'applique donc ici comme en production.
@@ -145,33 +174,7 @@ describe('relais — deux fenêtres, tableau blanc', () => {
     let wbGm: FenetreDuHarnais['store'];
     let wbHub: FenetreDuHarnais['store'];
 
-    /** Charge un graphe de modules complet pour une fenêtre. */
-    async function loadWindow(windowId: number) {
-        vi.resetModules();
-        // Ce harnais n'expose que le relais : aucun autre service du pont.
-        vi.stubGlobal('appBridge', hub.bridgeFor(windowId));
-
-        vi.doMock('./windowTransport', async (importOriginal) => {
-            const actual = await importOriginal<typeof import('./windowTransport')>();
-            const capturedRelay = window.appBridge?.relay;
-
-            class HarnessTransport extends actual.WindowTransport {
-                publish(message: import('./windowTransport').WindowMessage) {
-                    if (capturedRelay && actual.RELAYED_TYPES.has(message.type)) {
-                        capturedRelay.publish(message.type, JSON.stringify(message));
-                        return;
-                    }
-                    super.publish(message);
-                }
-            }
-
-            return { ...actual, WindowTransport: HarnessTransport };
-        });
-
-        const service = (await import('./CrossWindowEventService')).crossWindowSync;
-        const store = (await import('../modules/whiteboard/useWhiteboardStore')).useWhiteboardStore;
-        return { service, store };
-    }
+    const loadWindow = (windowId: number) => chargerUneFenetre(hub, windowId);
 
     beforeEach(async () => {
         hub.reset();
@@ -358,5 +361,135 @@ describe('relais — deux fenêtres, tableau blanc', () => {
         // Si les deux fenêtres se renvoyaient indéfiniment leurs mises à jour,
         // la version continuerait de grimper sans que personne n'agisse.
         expect(wbGm.getState().version).toBe(versionApres);
+    });
+});
+
+/**
+ * § 352, T2 (13/12/2026) : les échos de la carte, de bout en bout — deux fenêtres, leurs vrais
+ * magasins, le vrai relais. Le ping du joueur est posé directement dans la copie projetée du
+ * Player Hub : `addPing` appelle `syncToPlayers`, dont la garde lit l'adresse de la fenêtre, et
+ * jsdom n'a pas l'adresse d'un Player Hub.
+ */
+describe('relais — la carte projetée et les échos', () => {
+    let roleDeLaFenetre2: RelayRole = 'hub';
+    const relais = createRelayHub((id) => (id === 1 ? 'gm' : roleDeLaFenetre2));
+
+    type Fenetre = Awaited<ReturnType<typeof chargerUneFenetre>>;
+    let carteDuMeneur: Fenetre['carte'];
+    let carteDuHub: Fenetre['carte'];
+    const ping = { id: 'ping-joueur', x: 5, y: 6, color: '#0f0', createdAt: 1 };
+    const jeton = { id: 'pj-1', name: 'PJ', avatar: '', x: 10, y: 20, size: 1 };
+
+    /** Les charges `map` que le relais a livrées au meneur (fenêtre 1). */
+    const chargesRecuesParLeMeneur = () => relais.delivered
+        .filter(d => d.to === 1 && d.type === 'map')
+        .map(d => JSON.parse(d.message).payload as Record<string, unknown>);
+
+    async function ouvrir(role: RelayRole) {
+        roleDeLaFenetre2 = role;
+        relais.reset();
+        const meneur = await chargerUneFenetre(relais, 1);
+        const hub = await chargerUneFenetre(relais, 2);
+        carteDuMeneur = meneur.carte;
+        carteDuHub = hub.carte;
+        meneur.service.init(true);
+        hub.service.init(false);
+        await settle();
+
+        // Le meneur projette une carte et sa grille ; le Player Hub la reçoit.
+        carteDuMeneur.setState({ projectionTarget: 'hub', projectedMapUrl: 'carte.jpg',
+            projectedFogDataUrl: 'data:image/png;base64,BROUILLARD',
+            projectedIsGridEnabled: true, projectedGridSize: 70,
+            projectedGridColor: '#123456', projectedGridOpacity: 0.4,
+            tokens: [jeton], projectedTokens: [jeton] });
+        await settleWithRelayTimer();
+        expect(carteDuHub.getState().projectedGridColor).toBe('#123456');
+    }
+
+    afterEach(() => {
+        vi.doUnmock('./windowTransport');
+        vi.stubGlobal('appBridge', pontInitial);
+    });
+
+    it('la couleur changée par le meneur tient après le ping d’un joueur', async () => {
+        await ouvrir('hub');
+
+        // Le ping part avant que le Player Hub ait reçu la nouvelle couleur.
+        carteDuMeneur.setState({ projectedGridColor: '#ff0000' });
+        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
+        await settleWithRelayTimer();
+
+        expect(carteDuMeneur.getState().projectedPings).toContainEqual(ping);
+        expect(carteDuMeneur.getState().projectedGridColor).toBe('#ff0000');
+        expect(carteDuHub.getState().projectedGridColor).toBe('#ff0000');
+    });
+
+    /*
+     * Le rôle `gm` n'est porté, en production, que par la fenêtre du meneur elle-même
+     * (`resolveRelayRole`, electron/main.ts) ; depuis T3, une fenêtre secondaire n'envoie plus que
+     * pings et jetons. Le message est donc publié brut, au nom de la fenêtre au rôle de meneur.
+     */
+    it('un message au rôle de meneur est cru entier, comme avant', async () => {
+        await ouvrir('gm');
+
+        relais.bridgeFor(2).relay.publish('map', JSON.stringify({
+            type: 'map', senderId: 'fenetre-du-meneur', payload: { projectedGridColor: '#00ff00' },
+        }));
+        await settleWithRelayTimer();
+
+        expect(carteDuMeneur.getState().projectedGridColor).toBe('#00ff00');
+    });
+
+    /*
+     * § 352, T3 (C9) : une fenêtre secondaire n'envoie que ce qu'elle a fait elle-même. Son
+     * message portait tout ce qui avait changé depuis une référence jamais tenue à jour — la carte,
+     * le brouillard (une image de plusieurs centaines de kilooctets), la grille, les jetons reçus.
+     */
+    it('le ping d’un joueur ne fait partir que son ping', async () => {
+        await ouvrir('hub');
+        relais.delivered.length = 0;
+
+        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
+        await settleWithRelayTimer();
+
+        expect(chargesRecuesParLeMeneur()).toEqual([{ projectedPings: [ping] }]);
+        expect(carteDuMeneur.getState().pings).toContainEqual(ping);
+    });
+
+    it('un jeton déplacé au projecteur ne fait partir que les jetons, et se reporte chez le meneur', async () => {
+        await ouvrir('hub');
+        relais.delivered.length = 0;
+
+        carteDuHub.setState(s => ({ projectedTokens: s.projectedTokens.map(t => ({ ...t, x: 99 })) }));
+        await settleWithRelayTimer();
+
+        expect(chargesRecuesParLeMeneur()).toEqual([{ projectedTokens: [{ ...jeton, x: 99 }] }]);
+        expect(carteDuMeneur.getState().tokens).toEqual([{ ...jeton, x: 99 }]);
+    });
+
+    it('un ping reçu du meneur ne repart pas avec le jeton déplacé ensuite', async () => {
+        await ouvrir('hub');
+        const pingDuMeneur = { ...ping, id: 'ping-meneur' };
+        carteDuMeneur.setState(s => ({ projectedPings: [...s.projectedPings, pingDuMeneur] }));
+        await settleWithRelayTimer();
+        expect(carteDuHub.getState().projectedPings).toContainEqual(pingDuMeneur);
+        relais.delivered.length = 0;
+
+        carteDuHub.setState(s => ({ projectedTokens: s.projectedTokens.map(t => ({ ...t, x: 99 })) }));
+        await settleWithRelayTimer();
+
+        expect(chargesRecuesParLeMeneur()).toEqual([{ projectedTokens: [{ ...jeton, x: 99 }] }]);
+    });
+
+    it('un ping déjà envoyé ne repart pas avec le jeton déplacé ensuite', async () => {
+        await ouvrir('hub');
+        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
+        await settle();
+        relais.delivered.length = 0;
+
+        carteDuHub.setState(s => ({ projectedTokens: s.projectedTokens.map(t => ({ ...t, x: 99 })) }));
+        await settleWithRelayTimer();
+
+        expect(chargesRecuesParLeMeneur()[0]).toEqual({ projectedTokens: [{ ...jeton, x: 99 }] });
     });
 });
