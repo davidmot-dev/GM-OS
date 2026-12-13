@@ -7,7 +7,7 @@ sources: "2d20SRD"
 sections: "« Action Order » ; « Variant: Initiative Scores » ; « Variant: Narrative First » ; « Variant: Player Priority » ; « Actions » ; « Major Actions » ; « Minor Actions » ; « Free Actions » ; « Reactions »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Initiative et déroulement du tour
@@ -35,12 +35,12 @@ Variantes: initiative fixe (section « Variant: Initiative Scores »), ordre nar
 
 ## À la table
 La séquence de combat se joue ainsi:
-un. Le combat s'ouvre sur un premier Round (section « Action Order »). Le maître de jeu choisit le premier personnage à agir, généralement celui qui a initié l'affrontement (section « Action Order »).
+un. Le combat s'ouvre sur un premier Round (section « Action Order »). Le maître de jeu choisit le premier personnage à agir, généralement celui qui a initié l'affrontement ; si ce n'est pas clair, il choisit un PJ, ou dépense deux menaces pour faire commencer un PNJ (section « Action Order »).
 deux. Le personnage actif effectue son Tour de jeu, réalisant une Action majeure et une Action mineure (section « Actions »), ainsi que des Actions libres (section « Free Actions »).
 trois. Son Tour accompli, l'acteur passe la main au camp adverse (section « Action Order »). Pour faire agir un allié immédiatement, il dépense deux points d'élan collectif ou ajoute deux points à la menace pour garder l'initiative (section « Action Order »).
-quatre. Le camp adverse choisit alors un personnage livre pour effectuer son Tour (section « Action Order »).
+quatre. Le camp adverse choisit alors un personnage qui n'a pas encore joué ce Round pour effectuer son Tour (section « Action Order »).
 cinq. Ce va-et-vient alterné se poursuit jusqu'à ce que tous aient agi (section « Action Order »).
-six. Le dernier personnage à agir désigne le camp qui commencera le Round suivant (section « Action Order »).
+six. Le dernier personnage à agir désigne un camp adverse pour commencer le Round suivant, ou paie deux points (élan ou menace ; un PNJ dépense deux menaces) pour que son propre camp commence (section « Action Order »).
 
 ## Cas limites
 Le livre précise ces cas particuliers:
@@ -52,6 +52,7 @@ Le livre précise ces cas particuliers:
 
 ## Non couvert
 Les sources ne précisent pas:
-* L'ordre d'initiative si deux personnages opposés déclenchent simultanément l'affrontement (section « Action Order »).
 * Si un personnage empêché d'agir à son Tour peut réaliser des Réactions durant le Round (section « Reactions »).
 * L'ordre des actions en cas d'intervention d'une faction tierce au milieu d'un Round (section « Action Order »).
+
+*Relu le 2026-12-13 contre le SRD 2d20 v1.0 (chapitres séparés, PDF = imprimée) ; corrigé : premier acteur quand l'initiateur n'est pas clair (démenti du non-couvert), début du Round suivant (Ch3 p. 1-6).*

@@ -7,7 +7,7 @@ sources: "2d20SRD"
 sections: "« Dice » ; « Skill Tests » ; « Attempting a Skill Test » ; « Test Difficulty » ; « Opposed Tests » ; « Complications » ; « Improving the Odds »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Résolution des jets
@@ -43,13 +43,16 @@ sept. Chaque résultat de vingt obtenu introduit une complication (section « Co
 
 ## Cas limites
 Le livre apporte ces clarifications sur les situations ambiguës:
+* **Complications des PNJ**: le maître de jeu peut racheter celle d'un PNJ en dépensant deux menaces (section « Complications »).
+* **Élan non dépensé**: il rejoint d'office la réserve commune ; ce qui dépasse six est perdu (section « Spending Momentum »).
 * **Difficulté nulle**: Un test de difficulté égale à zéro réussit automatiquement sans jet. Le joueur peut néanmoins choisir de lancer des dés pour générer de l'élan, mais il s'expose aux complications normales (section « Difficulty Zero Tests »).
-* **Réussite avec coût**: Si un test échoue mais que l'action doit absolument réussir, le maître de jeu peut accorder la réussite contre une complication majeure immédiate (section « Success at a Cost »).
-* **Égalités**: Si les deux opposants obtiennent le même nombre de réussites et d'élan, le personnage actif remporte la confrontation (section « Opposed Tests »).
-* **Aide et complications**: Lors d'un travail d'équipe, chaque participant peut générer ses propres complications (section « Teamwork and Assistance »). La plage de complication augmente de un par assistant supplémentaire après le premier (section « Teamwork and Assistance »).
+* **Réussite avec coût**: Si le maître de jeu l'offre, avant ou après le jet, un test raté réussit quand même contre une complication automatique, en plus de celles des dés (davantage s'il l'annonce) ; l'élan ne s'y dépense pas (section « Success at a Cost »).
+* **Égalités**: Si les deux opposants réussissent, celui qui a le plus d'élan l'emporte, en perdant un élan par élan de l'adversaire, qui perd tout le sien ; à égalité d'élan, le personnage actif gagne mais perd tout son élan (section « Opposed Tests »).
+* **Aide et complications**: Chaque assistant lance un seul d20, avec son propre nombre cible, sans acheter de dés ; ses réussites ne comptent que si le meneur de l'action en obtient au moins une, et ses dés causent leurs complications (section « Teamwork and Assistance »). La plage de complication augmente de un par assistant supplémentaire après le premier (section « Teamwork and Assistance »).
 
 ## Non couvert
 Les sources ne précisent pas:
-* Si un joueur peut choisir de ne pas stocker ses réussites excédentaires pour éviter la perte automatique d'élan en fin de scène (section « Saving Momentum »).
 * Comment gérer un jet si un modificateur réduit la plage de réussite à moins de un (section « Attempting a Skill Test »).
-* Si les complications générées par les PNJ s'ajoutent à la menace (section « Complications »).
+* Ce que coûte au maître de jeu un effet d'environnement acheté par la menace : le SRD ne donne pas de prix (section « Threat and the Gamemaster »).
+
+*Relu le 2026-12-13 contre le SRD 2d20 v1.0 (PDF = imprimée) ; corrigé : égalité au test opposé, réussite à un coût, assistants ; démentis : élan stocké d'office, complications des PNJ (Ch1 p. 6-15).*

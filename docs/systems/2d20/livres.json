@@ -1,0 +1,59 @@
+[
+  {
+    "cle": "jeu",
+    "titre": "2d20 System SRD — Chapitre 1, règles de base",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\04. Générique\\2d20_System_Reference_Document\\2D20 SRD Ch1 Core Rules v1.0.pdf",
+    "decalage": 0,
+    "edition": "anglaise (N Dowdell, 17/07/2022)",
+    "notes": "Huit fichiers, un par chapitre ; chaque fichier compte ses pages à part (« Page X of N »), PDF = imprimée. Les fiches citent « 2d20SRD » sans chapitre : leurs notes de relecture disent « Ch3 p. 12 ». pdftotext rend un texte propre ; pypdf colle les mots. Relevé le 13/12/2026."
+  },
+  {
+    "cle": "jeu",
+    "titre": "2d20 System SRD — Chapitre 0, présentation",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\04. Générique\\2d20_System_Reference_Document\\2D20 SRD Ch0 Overview v1.0.pdf",
+    "decalage": 0,
+    "edition": "anglaise (N Dowdell, 17/07/2022)"
+  },
+  {
+    "cle": "jeu",
+    "titre": "2d20 System SRD — Chapitre 2, personnages",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\04. Générique\\2d20_System_Reference_Document\\2D20 SRD Ch2 Characters v1.0.pdf",
+    "decalage": 0,
+    "edition": "anglaise (N Dowdell, 17/07/2022)"
+  },
+  {
+    "cle": "jeu",
+    "titre": "2d20 System SRD — Chapitre 3, conflit",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\04. Générique\\2d20_System_Reference_Document\\2D20 SRD Ch3 Conflict v1.0.pdf",
+    "decalage": 0,
+    "edition": "anglaise (N Dowdell, 17/07/2022)"
+  },
+  {
+    "cle": "jeu",
+    "titre": "2d20 System SRD — Chapitre 4, équipement",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\04. Générique\\2d20_System_Reference_Document\\2D20 SRD Ch4 Equipment and Tools v1.0.pdf",
+    "decalage": 0,
+    "edition": "anglaise (N Dowdell, 17/07/2022)"
+  },
+  {
+    "cle": "jeu",
+    "titre": "2d20 System SRD — Chapitre 5, adversaires",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\04. Générique\\2d20_System_Reference_Document\\2D20 SRD Ch5 Adversaries and NPCs v1.0.pdf",
+    "decalage": 0,
+    "edition": "anglaise (N Dowdell, 17/07/2022)"
+  },
+  {
+    "cle": "jeu",
+    "titre": "2d20 System SRD — Chapitre 6, conseils au meneur",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\04. Générique\\2d20_System_Reference_Document\\2D20 SRD Ch6 GM Guidance v1.0.pdf",
+    "decalage": 0,
+    "edition": "anglaise (N Dowdell, 17/07/2022)"
+  },
+  {
+    "cle": "jeu",
+    "titre": "2d20 System SRD — Chapitre 7, règles additionnelles",
+    "chemin": "\\\\CLOUDDAVID\\Media\\Jeux de Rôle\\04. Générique\\2d20_System_Reference_Document\\2D20 SRD Ch7 Additional Rules v1.0.pdf",
+    "decalage": 0,
+    "edition": "anglaise (N Dowdell, 17/07/2022)"
+  }
+]

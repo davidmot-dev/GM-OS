@@ -7,7 +7,7 @@ sources: "2d20SRD"
 sections: "« Opposed Tests » ; « Teamwork and Assistance »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Jets opposés, aide et coopération
@@ -32,7 +32,7 @@ La résolution d'un test opposé ou d'une aide suit ces étapes:
 un. Le meneur de jeu qualifie la scène et désigne l'actif et le réactif pour un test opposé (section « Opposed Tests »), ou le meneur et ses assistants pour une aide (section « Teamwork and Assistance »).
 deux. Pour l'aide, chaque assistant décrit son action de soutien (section « Teamwork and Assistance »).
 trois. Chaque participant calcule son nombre cible en additionnant attribut et compétence (section « Skill Tests »).
-quatre. En combat, l'aide peut être déclarée dès qu'un joueur annonce sa tâche. Elle consomme le tour de l'assistant pour ce round (section « Timing Assistance »).
+quatre. En combat, l'aide peut être déclarée dès qu'un allié annonce sa tâche, hors de son tour, à condition de ne pas avoir encore agi dans le round ; elle prend le tour de l'assistant (section « Timing Assistance »).
 cinq. Le meneur lance ses dés. Chaque assistant jette exactement un unique dé à vingt faces, sans acheter de dés additionnels (section « Teamwork and Assistance »).
 six. Pour l'aide, si le meneur obtient au moins une réussite, les réussites des assistants s'ajoutent à son total (section « Teamwork and Assistance »).
 sept. Pour un test opposé, le maître de jeu compare les réussites et l'élan des adversaires pour désigner le vainqueur (section « Opposed Tests »).
@@ -42,10 +42,13 @@ Le livre précise ces situations particulières:
 * **Double réussite opposée**: Le vainqueur est celui avec le plus d'élan (section « Opposed Tests »). Il réduit son élan d'un point par point d'élan généré par son adversaire, et le perdant perd tout son élan (section « Opposed Tests »).
 * **Égalité d'élan**: Si l'élan est identique lors de deux réussites, l'actif l'emporte mais perd tout l'élan généré (section « Opposed Tests »).
 * **Complications multiples**: Chaque assistant peut générer ses propres complications (section « Teamwork and Assistance »). De plus, la plage de complication augmente de un pour chaque assistant après le premier (section « Teamwork and Assistance »).
+* **Plusieurs de chaque côté**: dans un test opposé, les personnages en plus de chaque côté sont traités comme des assistants (section « Opposed Tests »).
+* **Un assistant, en général**: le maître de jeu tranche qui peut aider et devrait se méfier de plus d'un assistant sur la plupart des tests (section « Teamwork and Assistance »).
 * **Compétences différentes**: Les assistants peuvent utiliser un attribut ou une compétence différente de ceux du meneur (section « Teamwork and Assistance »).
 
 ## Non couvert
 Les sources ne précisent pas:
-* Si un personnage réactif peut recevoir l'aide d'un assistant lors d'un test opposé (section « Opposed Tests »).
 * Si un assistant peut dépenser de la fortune ou de la détermination pour relancer son unique dé (section « Fortune », section « Teamwork and Assistance »).
 * Comment résoudre l'aide si le meneur est incapable d'agir avant que l'assistant ne lance son dé (section « Teamwork and Assistance », section « Defeated »).
+
+*Relu le 2026-12-13 contre le SRD 2d20 v1.0 (chapitres séparés, PDF = imprimée) ; corrigé : moment de l'aide en combat ; démenti : l'aide au réactif, les autres de chaque côté assistent ; ajouté : un assistant en général (Ch1 p. 9-10, 12 ; Ch3 p. 3).*

@@ -7,7 +7,7 @@ sources: "yearzeroengine-srd-v1.0-fr.pdf"
 sections: "« Jouer en toute sécurité » ; « Caractéristiques essentielles » ; « Dés de Stress » ; « État » ; « Spécialités avec plusieurs rangs » ; « Combat et Dégâts »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Ton, registre et ambiance
@@ -40,10 +40,12 @@ cinq. Après la session de jeu, les participants peuvent débriefer pour échang
 Le livre précise ces cas particuliers :
 * **Responsabilité de la fin** : Le maître de jeu ne décide jamais de la fin de l'histoire, qui dépend uniquement des choix des joueurs et des dés (section « Le maître de jeu »).
 * **Limites de l'immersion** : Le joueur contrôle les pensées et les gestes de son protagoniste, mais il ne maîtrise jamais ce qui lui arrive de l'extérieur, cela relevant de la description du maître de jeu (section « Les joueurs », section « Le maître de jeu »).
-* **Improvisation face à l'échec** : Un test raté ne doit pas bloquer l'histoire. Le groupe doit improviser une issue dramatique pour continuer, quitte à perdre du temps ou des ressources (section « L’art de l’échec »).
+* **Improvisation face à l'échec** : Un test raté ne doit pas bloquer l'histoire. Il reste toujours un chemin, quitte à y perdre du temps, des ressources ou à prendre un risque ; le maître de jeu a le dernier mot sur les conséquences de l'échec (section « L’art de l’échec »).
 
 ## Non couvert
 Les sources ne précisent pas :
 * Les outils matériels ou visuels de sécurité (comme la carte X) pour signaler un inconfort durant la partie (section « Jouer en toute sécurité »).
 * Le temps recommandé ou le cadre formel à accorder au débriefing de fin de partie (section « Jouer en toute sécurité »).
 * La méthode pour réintégrer un joueur ayant temporairement quitté la table à cause d'un sujet sensible (section « Jouer en toute sécurité »).
+
+*Relu le 2026-12-13 contre le SRD YZE v1.0 anglais (PDF = imprimée) ; conforme, le dernier mot du meneur sur l'échec précisé (p. 2-3, 9).*

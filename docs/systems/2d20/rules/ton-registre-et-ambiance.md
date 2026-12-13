@@ -7,7 +7,7 @@ sources: "2d20SRD"
 sections: "« Threat » ; « Drives » ; « Possible Drive Sets » ; « Damage » ; « Stress, and Harm Variants » ; « Stress Threshold » ; « No Stress »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Ton, registre et ambiance
@@ -19,9 +19,10 @@ Le texte indique seulement que l'ambiance générale et le ressenti dépendent d
 
 ## Valeurs
 Bien que le sujet soit absent, les rares variantes influençant l'ambiance de jeu présentent ces valeurs:
-* Menace initiale (section « Threat »): deux points de menace par personnage au début d'une aventure, modifiable selon la tension narrative.
+* Menace initiale (section « Threat », section « Gaining Threat »): deux points par personnage par défaut ; un pour une aventure à faibles enjeux, trois à forts enjeux, quatre pour une aventure catastrophique, rare et préparée.
 * Échelle des tons par variante de Stress (section « Stress Threshold »):
-  * Échelle de taille: le seuil de traumatisme est de friches de cinq points de stress pour une taille de zéro; ce seuil augmente ou diminue d'une valeur égale à la catégorie de taille (sept points de stress pour une taille de deux).
+  * Échelle de taille: le seuil de Harm est de cinq points de stress pour une taille (Scale) de zéro ; il varie de la valeur de la taille (sept pour une taille de deux).
+  * Seuil par robustesse, pour un jeu plus âpre: l'armure hausse le seuil au lieu de réduire les dégâts.
   * Résilience pure (No Stress): aucun stress, chaque attaque réussie inflige directement un traumatisme, rendant le jeu extrêmement mortel (section « No Stress »).
 * Échelles d'ambiance par les pulsions (section « Drives »):
   * Intrigue politique: pulsions Devoir, Foi, Pouvoir, Justice et Vérité (section « Possible Drive Sets »).
@@ -36,7 +37,7 @@ trois. Les joueurs traduisent l'ambiance par l'interprétation des convictions e
 ## Cas limites
 Le livre précise ces cas particuliers concernant l'impact des choix de règles sur le style:
 * **Ambiance réaliste**: L'activation de la variante sans stress (No Stress) transforme immédiatement la partie en une expérience hautement mortelle, où la moindre blessure physique ou mentale inflige un traumatisme direct (section « No Stress »).
-* **Alignement des pulsions**: Si un joueur agit en contradiction flagrante avec l'ambiance définie par ses convictions, il perd la possibilité de dépenser sa détermination pour obtenir des réussites automatiques (section « Spending Determination »).
+* **Valeurs contrariées**: si l'action heurte une valeur, le meneur peut offrir un point de Détermination : s'y plier coûte une complication immédiate, la contester la raye jusqu'à ce qu'elle soit réécrite, une fois par aventure au plus (section « Spending Determination »).
 * **Tension artificielle**: Ajuster la menace initiale permet de modifier la difficulté globale d'un scénario sans altérer les seuils de réussite des tests de compétence (section « Threat »).
 
 ## Non couvert
@@ -44,4 +45,7 @@ Le sujet du ton, du registre et de l'ambiance est presque entièrement absent de
 * Les conseils de mise en scène, d'ambiance sonore, de description narrative ou de rythme à adopter par le maître de jeu pour instaurer une atmosphère spécifique.
 * Les outils de sécurité émotionnelle indispensables pour encadrer des thématiques sombres ou sensibles à la table.
 * Les directives pour adapter le registre de langue des personnages en fonction du genre de l'univers de jeu.
+* Hors la variante des approches (Boldly, Carefully…), conseillée pour un jeu plus léger et libre (section « Approaches »), aucune règle de ton.
 * Les mécanismes psychologiques permettant de simuler l'épouvante, l'angoisse ou la folie en dehors de la simple jauge de stress mental (section « Stress and Harm »).
+
+*Relu le 2026-12-13 contre le SRD 2d20 v1.0 (PDF = imprimée) ; corrigé : menace initiale selon les enjeux, valeurs contrariées ; ajouté : seuil par robustesse, approches (Ch1 p. 14, 20 ; Ch2 p. 21-22 ; Ch3 p. 23-24 ; Ch6 p. 22).*

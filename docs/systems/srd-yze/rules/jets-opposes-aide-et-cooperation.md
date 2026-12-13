@@ -7,7 +7,7 @@ sources: "yearzeroengine-srd-v1.0-fr.pdf"
 sections: "« Entraide » ; « Jets opposés » ; « Aider les autres »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Jets opposés, aide et coopération
@@ -32,19 +32,22 @@ Le jet opposé intervient lorsqu'un personnage doit surmonter la résistance act
   * Duel de surveillance : Tir opposé (section « Surveillance »).
 
 ## À la table
-L'entraide se gère avant le jet. Le joueur actif déclare son action et les assistants annoncent leur soutien (section « Entraide ») [1]. Ils doivent être présents et capables d'aider (section « Entraide ») [1]. Chaque assistant apporte plus un dé (Pools) ou améliore d'un cran le dé de base (Dés échelonnés), jusqu'à plus trois au total (section « Entraide ») [1]. En combat, aider un compagnon s'effectue hors tour et rompt l'initiative (section « Aider les autres ») [2]. Cela consomme une action lente ou rapide chez l'assistant, de même nature que celle qu'il soutient (section « Aider les autres ») [2].
+L'entraide se gère avant le jet. Le joueur actif déclare son action et les assistants annoncent leur soutien (section « Entraide »). Ils doivent être présents et capables d'aider (section « Entraide »). Chaque assistant apporte plus un dé (Pools) ou améliore d'un cran le dé de base (Dés échelonnés), jusqu'à plus trois au total (section « Entraide »). En combat, aider un compagnon s'effectue hors tour et rompt l'initiative (section « Aider les autres »). Cela consomme une action lente ou rapide chez l'assistant, de même nature que celle qu'il soutient (section « Aider les autres »).
 
-Pour un jet opposé, l'initiateur et son adversaire effectuent leur jet (section « Jets opposés ») [3]. Chaque Succès obtenu par le défenseur élimine un Succès de l'attaquant (section « Jets opposés ») [3]. Seul l'attaquant peut pousser son jet, même après le lancer de l'adversaire (section « Jets opposés ») [3]. Si l'attaquant conserve au moins un Succès après élimination, son action réussit (section « Jets opposés ») [3].
+Pour un jet opposé, l'initiateur et son adversaire effectuent leur jet (section « Jets opposés »). Chaque Succès obtenu par le défenseur élimine un Succès de l'attaquant (section « Jets opposés »). Seul l'attaquant peut pousser son jet, même après le lancer de l'adversaire (section « Jets opposés »). Si l'attaquant conserve au moins un Succès après élimination, son action réussit (section « Jets opposés »).
 
 ## Cas limites
 Le livre détaille plusieurs cas spécifiques :
-* **Compétences différentes** : Les opposants n'ont pas à utiliser la même compétence (section « Jets opposés ») [4]. Par exemple, s'infiltrer oppose la Discrétion à l'Observation, et négocier oppose la Persuasion à la Psychologie (section « Jets opposés ») [4].
-* **Interrogatoires** : Lors d'un interrogatoire, la Persuasion est opposée à l'Endurance de la cible, qui a un modificateur de plus un si elle est captive, au lieu de sa Psychologie (section « Interrogatoires ») [5].
-* **Égalités en opposition** : Une égalité se résout en faveur de la défense, entraînant l'échec de la partie active, sauf règle spécifique ou nouveau jet (section « Jets opposés ») [3, 4].
-* **Entraide des PNJ** : Les PNJ peuvent s'entraider comme les joueurs, ce qui permet de les faire agir en groupe pour simplifier le combat (section « Entraide ») [1, 3].
+* **Compétences différentes** : Les opposants n'ont pas à utiliser la même compétence (section « Jets opposés »). Par exemple, s'infiltrer oppose la Discrétion à l'Observation, et négocier oppose la Persuasion à la Psychologie (section « Jets opposés »).
+* **Interrogatoires** : Lors d'un interrogatoire, la Persuasion est opposée à l'Endurance de la cible au lieu de sa Psychologie, et l'interrogateur gagne plus un parce que la cible est captive ; contrairement à la Persuasion ordinaire, l'interrogatoire vaut aussi contre un PJ (section « Interrogatoires »).
+* **Égalités en opposition** : Une égalité se résout en faveur de la défense, entraînant l'échec de la partie active, sauf règle spécifique ou nouveau jet (section « Jets opposés »).
+* **Parade** : bloquer une attaque au contact (Mêlée, action rapide, annoncée avant le jet de l'attaquant) en fait un jet opposé ; les Succès en trop de la parade sont perdus (section « Parer »).
+* **Entraide des PNJ** : Les PNJ peuvent s'entraider comme les joueurs, ce qui permet de les faire agir en groupe pour simplifier le combat (section « Entraide »).
 
 ## Non couvert
 Les sources ne mentionnent pas :
 * La possibilité pour le défenseur d'un jet opposé de bénéficier d'entraide pour augmenter sa réserve de dés (section « Entraide », section « Jets opposés »).
 * Si les assistants subissent du stress ou des dégâts physiques lorsque le joueur actif pousse son jet (section « Le coût de la poussée », section « Entraide »).
 * L'application de l'entraide pour lancer des sorts ou des rituels (section « Lancer un sort »).
+
+*Relu le 2026-12-13 contre le SRD YZE v1.0 anglais (PDF = imprimée) ; corrigé : le plus un de l'interrogatoire va à l'interrogateur ; ajouté : la parade ; renvois du carnet retirés (p. 11, 13, 16, 18-19).*

@@ -16593,7 +16593,7 @@ David : « relis le corpus star trek ». Skill `relire-un-corpus`.
   Aucun écart à porter à `finir-un-pilote`.
 - **Reste** : aucun corpus à relire parmi ceux de la série commencée le 08/12 (Nephilim, Rêve de Dragon, Cthulhu Hack, NOC, Star Trek). Le compte des fiches `relu: false` par jeu, tenu dans `2026-10-20-ameliorations-tous-les-pilotes.md`, est à jour : restent 2d20 (19), SRD YZE (17) et les suppléments de Traveller (15).
 
-### 339 · Relecture du corpus *Garde Haute* de Traveller (20 sur 20) ; SRD 2d20 et YZE bloqués — 09/12/2026
+### 339 · Relecture du corpus *Garde Haute* de Traveller (20 sur 20) ; SRD 2d20 et YZE relus le 13/12 — 09/12/2026
 
 David : « ces 3 corpus sont de corpus générique relis les » (2d20, SRD YZE, *Garde Haute*). Pour les SRD, il a choisi « Les télécharger ». Skill `relire-un-corpus`.
 
@@ -16626,6 +16626,21 @@ David : « ces 3 corpus sont de corpus générique relis les » (2d20, SRD YZE, 
 - **Reste** :
   - **2d20 (19 fiches) et SRD YZE (17)** : David fournit les PDF (un chemin, ou il les télécharge), ou autorise le téléchargement ;
   - décider si `livres.json` doit pointer l'édition hd, que citent les fiches, ou garder la v2.
+
+✅ **13/12 — SRD 2d20 et Year Zero Engine relus.** David : « les SRD sont dans ce répertoire : \\CLOUDDAVID\Media\Jeux de Rôle\04. Générique ».
+- **Les livres.** 2d20 : huit PDF, un par chapitre (*2D20 SRD Ch0…Ch7 v1.0*, N Dowdell, 17/07/2022), chacun paginé à part ; YZE : *YZE-Standard-Reference-Document.pdf* (v1.0 anglaise, Fria Ligan 2023, 45 pages). PDF = imprimée pour les deux. Texte tiré par `pdftotext` (pypdf collait les mots et doublait le texte du 2d20).
+- **Registres neufs** : `docs/systems/2d20/livres.json` (les huit chapitres, clé `jeu`) et `docs/systems/srd-yze/livres.json`.
+- **2d20 : 19 sur 19, toutes corrigées.** Les plus lourdes :
+  - tâches et conséquences étendues : la jauge « remise à zéro » à chaque Percée ou Revers est inventée ; le seuil suit la règle des Harms (cinq de stress net en un jet, ou le maximum atteint) ;
+  - environnement : jauge de Fatigue bornée, échelle de couvert « de un à quatre dés » et « +1 action mineure » en terrain difficile, inventées ;
+  - états : couché (même action mineure pour se coucher et se relever), Snare (bloque le type d'action, pas le seul mouvement), Stun ;
+  - fiche de personnage : répartitions de création, focus (six d'ordinaire), Fortune restée après la création ; deux cas limites sans source passés en « non couvert » ;
+  - égalités au test opposé, réussite à un coût, assistants, menace de départ selon les enjeux (1 à 4 par PJ), malus de portée dans les deux sens.
+- **SRD YZE : 17 sur 17, seize corrigées, une conforme.** Les cinq coûts de la poussée, PNJ qui poussent (« non couvert » démenti), une condition par poussée et non par Écueil, table des incidents de magie en D12 malgré le texte qui dit D66.
+  - ⚠️ Les fiches citent `yearzeroengine-srd-v1.0-fr.pdf`, une édition française absente du NAS : la relecture s'est faite sur l'anglaise, les noms de section restent en français.
+- **Le push du 13/12 a d'abord échoué sur ce travail en cours** : la validation lit l'arbre de travail, et les notes de relecture faisaient passer le groupe « Dés et composition du jet » au-delà de la borne (2d20 : 21 310 pour 21 024 ; YZE : 21 216). Corrigé en retirant les doublons entre « Résolution des jets » et « Degrés de réussite » (égalités du 2d20, « se briser en poussant » et coûts de la poussée du YZE), pas en relevant la borne.
+- **Vérifié** : `npx vitest run src/modules/forge/rules --maxWorkers=4` (44 fichiers, 791 essais) ; les onze autres essais qui lisent ces corpus (271 essais) ; `livres.test.ts` et `cheminsDesLivres.test.ts`. Aucune empreinte touchée. Les copies des PDF ont été effacées du dossier temporaire.
+- **Reste** : rien sur ces deux corpus. Compté le 13/12 : plus aucune fiche `relu: false` dans `docs/systems/`, hors deux brouillons (`argyropee/drafts`, `noc/drafts`) et les archives `rules-v1/`.
 
 ### 340 · Relecture du corpus de Maléfices contre le livre (16 sur 16) — 09/12/2026
 
@@ -17063,7 +17078,7 @@ David : « Spécifie le chantier du calendrier sur la tablette », sur le consta
 | 277 | **Thème et fiches HTML de Maléfices** | § 342 ; thème accepté (0 avertissement), fiche de PJ `malefices-fr` et suivi du meneur `malefices-meneur-fr` acceptés et rendus sans erreur ; ✅ reliés le 09/12 (§ 343) | — | — |
 | 276 | **Pilote de Maléfices 2.0.0, reprise de la Forge, section réservée au meneur** | § 341 ; livré le 09/12, 0 constat, ✅ **réimporté et essayé par David le 09/12** : `jet.malefices` (particulière au tiers du seuil, Chance et Mort, relance par le Destin), fiche dédoublonnée, Fiche du meneur cachée aux tablettes (`reserveeAuMJ`), initiative qui divise, portées et neuf armes ; la Forge reprend un JSON refusé pour « token repeat limit » ; `controlerLePilote` signale un pilote sans jet | — | — |
 | 275 | **Relecture du corpus de Maléfices** | § 340 ; 16 fiches sur 16 relues le 09/12 contre le livre de base (+ 1, décalage du `livres.json` corrigé, il valait 0), sept corrigées (guérison des maladies bénignes, Fluide de départ, perte à Spiritualité 2, réussite particulière, quatorze registres, fusils au tableau des dommages) ; groupe « Dés et composition du jet » ramené sous la borne de la Forge ; pas de pilote | — (`docs/systems/malefices/` est suivi : 47 fichiers, vérifié le 13/12 ; seule l'image `Malefices Band-v2-native.jpg` ne l'est pas, elle est à Codex) | — |
-| 274 | **Relecture des corpus génériques : *Garde Haute*, 2d20, SRD YZE** | § 339 ; *Garde Haute* relu 20 sur 20 le 09/12 (15 fiches ce jour, 14 modifiées : portée Lointaine du partage de capteurs, prix du catalogue, cinq « non couvert » démentis, fiche générée deux fois nettoyée) ; borne de la Forge tenue ; **2d20 et SRD YZE non relus**, SRD introuvables (sites 403/429, téléchargement refusé par la garde) | David fournit les deux SRD ou autorise leur téléchargement | Les PDF des SRD |
+| 274 | **Relecture des corpus génériques : *Garde Haute*, 2d20, SRD YZE** | § 339 ; *Garde Haute* relu 20 sur 20 le 09/12 (15 fiches ce jour, 14 modifiées : portée Lointaine du partage de capteurs, prix du catalogue, cinq « non couvert » démentis, fiche générée deux fois nettoyée) ; ✅ **2d20 relu 19 sur 19 et SRD YZE 17 sur 17 le 13/12** contre les SRD du NAS (toutes corrigées sauf une fiche YZE conforme ; jauges remises à zéro et échelle de couvert inventées retirées), `livres.json` créés ; borne de la Forge tenue après retrait de doublons | — | — |
 | 273 | **Relecture du corpus de Star Trek** | § 338 ; 15 fiches sur 15 relues le 09/12 contre le livre de base (+ 4), toutes corrigées, 13 sur le fond (Réputation 0-5, avantages de rôle, aide, tâches étendues, treknobabillage réécrit) ; borne de la Forge tenue ; pilote conforme | — | — |
 | 272 | **Pilotes finis : NOC 2.5.0, Cthulhu Hack 1.4.0, Nephilim 2.1.0, Rêve de Dragon 2.1.0** | § 337 ; livrés le 09/12, 0 constat ; ✅ **réimportés et testés par David le 09/12** ; doublon du déclin de Cthulhu Hack retiré ; *Gangs du Karst* au `livres.json` de NOC ; champ nombre borné sur demande du pilote (`bornes`, Destinée et Moral) | — | — |
 | 271 | **Relecture du corpus de NOC** | § 336 ; 18 fiches sur 18 relues le 09/12 contre le livre de base (la Cabale contre *Gangs du Karst*), 17 corrigées ; borne de la Forge tenue ; deux écarts du pilote relevés ; ✅ **portés au pilote 2.5.0 le 09/12** (§ 337 : `talents` retiré des seuils de la Traque et de la Noirceur, `aiInstructions` réécrites), réimporté et essayé par David ; corpus de Star Trek relu (§ 338) ; ligne remise à jour le 13/12 | — | — |

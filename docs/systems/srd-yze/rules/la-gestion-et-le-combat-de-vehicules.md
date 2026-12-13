@@ -7,7 +7,7 @@ sources: "yearzeroengine-srd-v1.0-fr.pdf"
 sections: "« Véhicules » ; « Attributs d’un véhicule » ; « Véhicules au combat » ; « Dégâts aux véhicules » ; « Véhicules aériens » ; « Réparations »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # La gestion et le combat de véhicules
@@ -17,7 +17,7 @@ La conduite simple se fait sans jet ; les manœuvres complexes exigent un test d
 
 Un véhicule possède cinq attributs : passagers, manœuvrabilité, coque, blindage et vitesse (section « Attributs d’un véhicule »). En combat, il se déplace d'une zone par action rapide ; le conducteur peut faire un jet de conduite (modifié par la manœuvrabilité) pour franchir une zone supplémentaire par Succès (six) (section « Véhicules au combat »). On peut éperonner en mêlée via un jet de conduite (section « Éperonnage »).
 
-À coque épuisée, le véhicule devient une épave (section « Dégâts aux véhicules »). Le blindage jette des dés pour absorber les dégâts (section « Blindage »). Un coup unique d'au moins la moitié de la coque cause un dégât d'équipement (section « Dégâts aux équipements »). Les passagers sous abri ont une couverture égale au blindage (section « Passagers »).
+À coque épuisée, le véhicule devient une épave (section « Dégâts aux véhicules »). Le blindage jette des dés pour absorber les dégâts (section « Blindage »). Un coup unique d'au moins la moitié de la coque cause un dégât d'équipement (section « Dégâts aux équipements »). Un passager visible peut être visé par un tir ; dans une voiture, il est à couvert avec l'armure du véhicule (section « Passagers »).
 
 Les véhicules aériens suivent leur altitude en zones (section « Véhicules aériens »). En cas de destruction, ils s'écrasent (section « Crash »). Les réparations demandent de l'Artisanat (section « Réparations »).
 
@@ -32,23 +32,25 @@ Les véhicules aériens suivent leur altitude en zones (section « Véhicules a�
 
 ## À la table
 La gestion des véhicules s'organise selon cette séquence :
-un. Monter, descendre ou s'installer prend une action lente, sauf pour les deux-roues (section « Véhicules ») [1]. Démarrer est rapide (section « Véhicules ») [1].
-deux. Le conducteur déplace l'engin d'une zone avec son action rapide (section « Véhicules au combat ») [2]. Pour avancer plus loin, il utilise une action lente de conduite, modifiée par la manœuvrabilité (section « Véhicules au combat ») [2]. Chaque six permet d'avancer d'une zone en plus (section « Véhicules au combat ») [2].
-trois. Pour éperonner, il fait un jet de conduite au contact, infligeant des dégâts de base égaux à la moitié de la coque arrondie au supérieur (section « Éperonnage ») [2].
-quatre. Face à une attaque, le blindage jette des dés pour absorber les dégâts (section « Blindage ») [3]. Le reste réduit la coque (section « Dégâts aux véhicules ») [2].
-cinq. Un coup unique égalant la moitié de la coque inflige un dégât d'équipement (section « Dégâts aux équipements ») [3] résolu sur la table des critiques (section « Dégâts critiques aux véhicules ») [4].
-six. Réparer un point de coque demande un Quart de travail et un jet d'Artisanat (section « Réparations ») [5].
+un. Monter, descendre ou s'installer prend une action lente, sauf pour les deux-roues (section « Véhicules »). Démarrer est rapide (section « Véhicules »).
+deux. Le conducteur déplace l'engin d'une zone avec son action rapide (section « Véhicules au combat »). Pour avancer plus loin, il fait un jet de manœuvre, modifié par la manœuvrabilité ; le SRD n'en dit pas le type d'action (section « Véhicules au combat »). Chaque six permet d'avancer d'une zone en plus (section « Véhicules au combat »).
+trois. Pour éperonner, il fait un jet de conduite au contact, infligeant des dégâts de base égaux à la moitié de la coque arrondie au supérieur (section « Éperonnage »).
+quatre. Face à une attaque, le blindage jette des dés pour absorber les dégâts (section « Blindage »). Le reste réduit la coque (section « Dégâts aux véhicules »).
+cinq. Un coup unique égalant la moitié de la coque inflige un dégât d'équipement (section « Dégâts aux équipements ») résolu sur la table des critiques (section « Dégâts critiques aux véhicules »).
+six. Réparer demande un jet d'Artisanat par Quart, d'une seule personne que d'autres peuvent aider ; chaque Succès retire un point de dégât, et un seul point réparé fait cesser l'état d'épave (section « Réparations »).
 
 ## Cas limites
 Le livre précise ces cas particuliers :
-* **Couverture** : Les passagers cachés bénéficient d'un blindage égal à celui de l'engin contre les tirs (section « Passagers ») [3].
-* **Altitude** : Les aéronefs suivent leur altitude en zones, mais changer de hauteur ou de zone horizontale ne peut se faire durant le même Round (section « Altitude ») [6].
-* **Crash** : S'il est détruit, l'aéronef s'écrase (section « Crash ») [6]. Les passagers subissent des dégâts de chute plus un par zone d'altitude, réductibles par un jet de Mobilité (section « Crash ») [6].
-* **Atterrissage** : Un moteur détruit en vol permet d'atterrir en perdant une zone d'altitude par Round (section « Dégâts critiques aux véhicules ») [7].
-* **Mêlée** : Un dégât d'équipement en mêlée se résout avec un jet de dé à six faces (section « Dégâts aux équipements ») [3].
+* **Couverture** : un passager visible, visé directement, est à couvert avec l'armure du véhicule s'il est dans une voiture ; il peut aussi être touché par un dégât de composant (section « Passagers »).
+* **Altitude** : Les aéronefs suivent leur altitude en zones, et chaque déplacement d'une zone se fait soit à la verticale, soit à l'horizontale, jamais les deux (section « Altitude »).
+* **Crash** : S'il est détruit, l'aéronef s'écrase (section « Crash »). Les passagers subissent des dégâts de chute plus un par zone d'altitude, réductibles par un jet de Mobilité (section « Crash »).
+* **Atterrissage** : Un moteur détruit en vol permet d'atterrir en perdant une zone d'altitude par Round (section « Dégâts critiques aux véhicules »).
+* **Mêlée** : Un dégât d'équipement en mêlée se résout avec un jet de dé à six faces (section « Dégâts aux équipements »).
 
 ## Non couvert
 Les sources ne précisent pas :
-* Si les passagers peuvent aider le conducteur lors d'un jet de conduite (section « Véhicules ») [8].
-* Les effets de la conduite de nuit sans phares ou par mauvais temps (section « Véhicules ») [8].
-* Si les armes de bord consomment des munitions des réserves du groupe (section « Dégâts aux équipements ») [3].
+* Si les passagers peuvent aider le conducteur lors d'un jet de conduite (section « Véhicules »).
+* Les effets de la conduite de nuit sans phares ou par mauvais temps (section « Véhicules »).
+* Si les armes de bord consomment des munitions des réserves du groupe (section « Dégâts aux équipements »).
+
+*Relu le 2026-12-13 contre le SRD YZE v1.0 anglais (PDF = imprimée) ; corrigé : passagers visibles, jet de manœuvre, altitude par déplacement, réparations (p. 26-27).*

@@ -7,7 +7,7 @@ sources: "2d20SRD"
 sections: "« Challenge Dice » ; « Attacks and Damage » ; « Damage » ; « Resistance » ; « Damage and Stress » ; « Basic Attacks »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 ---
 
 # Dégâts et types de dégâts
@@ -25,8 +25,8 @@ Le total de dégâts s'obtient en ajoutant aux Dés de défi de base de l'arme d
 * Effets de dégâts par icône Point d'exclamation (section « Damage »):
   * Zone (Area) / Destructeur: touche les cibles au contact, plus une à portée Courte / moins un dé de résistance conditionnelle par icône.
   * Drainant (Drain) / Intense: un point de Fatigue par icône / plus un Traumatisme si l'attaque en inflige au moins un.
-  * Renversement / Persistant X: au sol si les icônes égalent ou dépassent Move / X Dés de défi de dégâts au tour suivant par icône.
-  * Périlleux / Perçant X: plus un point de menace par icône / ignore X points de Résistance par icône.
+  * Renversement / Persistant X: au sol si les icônes égalent ou dépassent Move / X Dés de défi de dégâts du même type à la fin de chaque tour de la cible, pendant autant de rounds que d'icônes.
+  * Périlleux / Perçant X: plus un point de menace par icône (moins un, jusqu'à zéro, quand un PNJ adverse l'emploie) / ignore X points de Résistance par icône.
   * Piège (Snare) / Vicieux: entrave la cible (difficulté d'évasion égale aux icônes) / plus un au stress par icône.
   * Étourdissement (Stun): pas d'action au tour suivant si les icônes égalent ou dépassent Survive.
 * Momentum de dégâts (section « Common Conflict Momentum »):
@@ -47,11 +47,13 @@ Le livre apporte ces clarifications sur les situations ambiguës:
 * **Dégâts absorbés**: Si la Résistance totale égale ou dépasse les dégâts bruts, l'attaque est sans effet et n'applique aucun point de Stress (section « Resistance »).
 * **Cumul d'effets**: Si un effet de dégâts s'applique plusieurs fois lors d'un même jet, seule la note la plus élevée de cet effet est prise en compte (section « Damage »).
 * **Double arme**: Si un personnage combat avec deux armes, celle offrant la plus grande allonge sert à calculer les dégâts en cas de victoire au test opposé (section « Reach and Attacking »).
-* **Attaques mentales à distance**: Les menaces par support écrit ignorent les portées habituelles mais augmentent la difficulté de deux points (section « Mental Attacks »).
+* **Attaques mentales à distance**: une menace écrite ignore les modificateurs de portée et ne permet pas de réaction, mais ajoute deux à la difficulté et un à la plage de complication (section « Mental Attacks »).
+* **Effets automatiques**: un effet de dégâts se déclenche dès qu'une icône sort sur les dés de l'attaque ou du danger (section « Damage »).
 * **Effet de zone**: Les cibles secondaires touchées par l'effet Zone peuvent utiliser la réaction Se jeter à terre comme si elles étaient la cible principale (section « Damage »).
 
 ## Non couvert
 Les sources ne précisent pas:
-* Si l'activation des effets spéciaux d'une arme obtenus par les icônes Point d'exclamation est obligatoire ou facultative (section « Damage »).
 * La procédure pour réparer un élément de couverture ou une Armure endommagés par l'effet Destructeur (section « Resistance », section « Damage »).
-* Si les dégâts des dangers environnementaux continus s'appliquent au début ou à la fin du tour d'un personnage (section « Damage and Stress »).
+* Le moment où frappe un danger continu sans l'effet Persistant, qui, lui, frappe en fin de tour de la cible (section « Damage »).
+
+*Relu le 2026-12-13 contre le SRD 2d20 v1.0 (chapitres séparés, PDF = imprimée) ; corrigé : Persistant, Périlleux d'un PNJ, menace écrite ; démenti : les effets de dégâts sont automatiques (Ch1 ; Ch3 p. 17-19).*
