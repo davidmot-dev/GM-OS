@@ -1,0 +1,6 @@
+interface:
+  display_name: GM-OS Vidéos explicatives
+  short_description: Des textes lisibles, des gestes posés
+  default_prompt: Prépare et réalise une vidéo explicative de ce pilote sur sa campagne de test, sans voix, avec textes français à l’écran et temps de lecture confortables.
+policy:
+  allow_implicit_invocation: true

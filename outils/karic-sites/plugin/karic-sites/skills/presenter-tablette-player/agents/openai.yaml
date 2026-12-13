@@ -1,0 +1,7 @@
+interface:
+  display_name: Présenter la Tablette Player
+  short_description: Expliquer l’interface de ce jeu
+  default_prompt: Prépare le parcours Tablette Player de ce jeu à partir de la
+    documentation réelle.
+policy:
+  allow_implicit_invocation: true

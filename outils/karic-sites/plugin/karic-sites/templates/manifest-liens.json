@@ -1,0 +1,7 @@
+{
+  "entries": [
+    {"url": "https://davidmot.wordpress.com/", "expectedType": "text/html"},
+    {"url": "https://davidmot.wordpress.com/jeux-de-role/blade-runner/", "expectedType": "text/html"},
+    {"url": "https://davidmot.wordpress.com/jeux-de-role/reve-de-dragon/", "expectedType": "text/html"}
+  ]
+}

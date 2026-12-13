@@ -1,0 +1,61 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {prepare,validateConfig,videoId} from './plugin/karic-sites/scripts/preparer-univers.mjs';
+import {inspectHtml} from './plugin/karic-sites/scripts/inspecter-html.mjs';
+import {validateManifest} from './plugin/karic-sites/scripts/verifier-liens.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const output = path.resolve(here,'../../output/plugins');
+fs.mkdirSync(output,{recursive:true});
+const sandbox = fs.mkdtempSync(path.join(output,'karic-sites-verification-'));
+const read = file => fs.readFileSync(file,'utf8');
+const source = path.join(here,'plugin/karic-sites');
+const checks = [];
+for (const [name,id] of [['blade-runner','wYzCrZ4aPOY'],['reve-de-dragon','YS_E2zRMxiQ']]) {
+  const config = JSON.parse(read(path.join(source,'templates',name+'.json')));
+  const result = prepare(config,path.join(sandbox,name));
+  assert.equal(result.status,'preparation-locale');
+  assert.ok(!result.pages.includes('nos-voyages') && !result.pages.includes('tablette-player'));
+  const discovery = read(path.join(result.output,'wordpress/decouvrir.html'));
+  assert.ok(discovery.includes(id));
+  assert.ok(discovery.includes('height="81"') && discovery.includes('visual=false') && discovery.includes('auto_play=false'));
+  const nav = JSON.parse(read(path.join(result.output,'navigation.json')));
+  assert.ok(nav.pages.every(p=>p.wordpressPageId === null && p.publicUrl === null));
+  for (const file of fs.readdirSync(path.join(result.output,'wordpress'))) {
+    const html = read(path.join(result.output,'wordpress',file));
+    const opened = [...html.matchAll(/<!-- wp:([\w/-]+)/g)].map(m=>m[1]);
+    const closed = [...html.matchAll(/<!-- \/wp:([\w/-]+)/g)].map(m=>m[1]);
+    assert.deepEqual(opened,closed);
+    assert.equal((html.match(/<h1\b/g) ?? []).length,1);
+  }
+  const bad = structuredClone(config); bad.resources[0].url = 'javascript:alert(1)';
+  assert.throws(()=>validateConfig(bad),/HTTPS/);
+  const player = structuredClone(config); player.player.enabled = true;
+  assert.throws(()=>validateConfig(player),/documentation/);
+  player.player.documentation = ['Guide du jeu relu']; player.player.steps = ['Ouvrir le lien partagé par le meneur.'];
+  assert.ok(prepare(player,path.join(sandbox,name+'-player')).pages.includes('tablette-player'));
+  const sentinel = path.join(result.output,'sentinelle.txt'); fs.writeFileSync(sentinel,'conserver');
+  assert.throws(()=>prepare(config,result.output),/nouveau ou vide/);
+  assert.equal(read(sentinel),'conserver');
+  checks.push(name+' : pages, médias, navigation non attribuée, Tablette Player documentée et sorties protégées');
+}
+assert.equal(videoId('https://www.youtube.com/watch?v=YS_E2zRMxiQ'),'YS_E2zRMxiQ');
+assert.throws(()=>videoId('https://exemple.com/watch?v=YS_E2zRMxiQ'),/YouTube/);
+const fixture = path.join(sandbox,'guide.html');
+const html = '<title>Guide témoin</title><h1>Règles</h1><script>throw new Error("NE PAS EXECUTER")</script><img src="data:image/png;base64,AAA" alt="Portrait"><img src="https://exemple.com/leah.jpg" onerror="alert(1)"><link rel="stylesheet" href="https://exemple.com/a.css">';
+fs.writeFileSync(fixture,html,'utf8');
+const inspect = inspectHtml(fixture);
+assert.equal(inspect.scripts.length,1); assert.equal(inspect.images.length,2);
+assert.equal(inspect.images[0].source.type,'inline');
+assert.deepEqual(inspect.eventHandlers,['onerror']);
+assert.equal(read(fixture),html);
+assert.ok(inspect.mode.includes('sans-execution'));
+checks.push('Inspection HTML : image intégrée et dépendance externe repérées, script non exécuté, source intacte');
+validateManifest(JSON.parse(read(path.join(source,'templates/manifest-liens.json'))));
+assert.throws(()=>validateManifest({entries:[{url:'https://nom:secret@exemple.com/'}]}),/identifiants/);
+checks.push('Manifeste HTTP : URL HTTPS contrôlées ; aucune requête réseau pendant cet essai');
+const report = {ok:true,checkedAt:new Date().toISOString(),sandbox,checks};
+fs.writeFileSync(path.join(output,'karic-sites-0.1.0-essais.json'),JSON.stringify(report,null,2)+'\n','utf8');
+console.log(JSON.stringify(report,null,2));

@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-18",
+  "version": "0.2.0",
+  "plugin": "plugins_6afdfc25e07081918d4caa54207db788",
+  "release": "pluginrel_6afe286d9e2881918e9abd5ac7b8e224",
+  "zipSha256": "3090c7a800bfb0df100f2fb39a97d93db29309b51f3ddea2dbd95865d24de3da",
+  "fichiers": [
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\plugin.json",
+      "sha256": "8fabe2659e4389598c92532a17e9b1508d30d92ff098175a20223fa569c03a14"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\README.md",
+      "sha256": "0cb5043086291a73e6cce1fb4274a6bf92c7dc339caeecbb6c9c8b40c6474225"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\.codex-plugin\\plugin.json",
+      "sha256": "49c660d0f115f17b5b4fa89297d346ec0ea613c784f821df35b3b47a74c1c18e"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\assets\\icon.svg",
+      "sha256": "d5a82322ae152df9e1866f21833bea2afae694c8f841c2dff6c95aafeff24ee6"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\skills\\video-explicative\\SKILL.md",
+      "sha256": "cf419209dadfcd15a177fd52a3569862e85629d9e5e52b374ca6067f0bf5dc70"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\skills\\video-explicative\\agents\\openai.yaml",
+      "sha256": "8730463ab2929e6d144255586d5e6fbdf2a5150c879479a4d4ffabf3bc7fe768"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\skills\\video-explicative\\references\\contrat-pedagogique.md",
+      "sha256": "26f09034f1189a6130e2b8b72184cad8c52e1519fe141356a9c72d919592eb2e"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\skills\\video-explicative\\references\\modele-plan.json",
+      "sha256": "f2de7f7448ee2801d11b8c4af76f65d8ef5a00cfd850d1fa89a5ecfd95e48d33"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\skills\\video-explicative\\references\\outils.md",
+      "sha256": "204c899cafca06ece1ef7cb44eb8f7d550fcf001f85e27d10757acb6ea4986fc"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\skills\\video-explicative\\references\\tournage-gmos.md",
+      "sha256": "3de11df1dc6276d2d1088016ff761ae57b21c42b3196e47856aa3a5f6cb26140"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\skills\\video-explicative\\scripts\\atelier_video.py",
+      "sha256": "725462bfd9f66007daa3e6aedb07c4e0db3c6547a9a1ec4e4ed685d93aaf5ea3"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin\\gmos-videos\\skills\\video-explicative\\scripts\\realisation.mjs",
+      "sha256": "4d59ce3a198a325aa76e4b27d207bb6d62105346e86365b514d40480f5233bdf"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\README.md",
+      "sha256": "ef562a7e77f5437629ce8b19a3a3567209a0937b048e2b3b5aca815b2f9c3b90"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\plugin-compte.json",
+      "sha256": "5b5d737df5f475db197c7c0277be5d999a0605fd069ed4020bf10e11686eca7a"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\construire-plugin.mjs",
+      "sha256": "e4daf9e85cd90c1c45bebefd0c20384d5d6b298a78804568885a8edbf504dc1f"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\verifier-chaine.py",
+      "sha256": "fc16e06f597339499d6abd3c5e3a620ad9c744232dd3b95334bec48d6511e0ce"
+    },
+    {
+      "fichier": "outils\\gmos-videos\\verifier-attentes.mjs",
+      "sha256": "69d5e75912f6ab2dc3969af58f10e8726e001bed4917ae655e9b10ed1d696f23"
+    },
+    {
+      "fichier": "output\\plugins\\gmos-videos-0.2.0.zip",
+      "sha256": "3090c7a800bfb0df100f2fb39a97d93db29309b51f3ddea2dbd95865d24de3da"
+    },
+    {
+      "fichier": "output\\plugins\\gmos-videos-0.2.0-verification.json",
+      "sha256": "deb6df716f3c7102268b91957be90f826dddf60a83da8e17fd2fe7fb0fa5575f"
+    },
+    {
+      "fichier": "output\\plugins\\gmos-videos-0.2.0-compte-verification.json",
+      "sha256": "a1ec43a8a448a00afb650a4d1fe8891251e9c4a7ce77847e0f8150ff4a111452"
+    },
+    {
+      "fichier": "output\\plugins\\gmos-videos-textes-0.2.0-test-r2\\verification-chaine.json",
+      "sha256": "2e113d6054fc730db2bf24a5e1a94b0c427fb916b5a8f16417768bf0f1cdac35"
+    },
+    {
+      "fichier": "output\\plugins\\gmos-videos-textes-0.2.0-test-r2\\verification-attentes.json",
+      "sha256": "47729381ea3127cbb9af8ab5a08f13b44c4a7e9f68b923080186cf0193100358"
+    },
+    {
+      "fichier": "documentation\\Planning\\2026-11-18-videos-explicatives-textes.md",
+      "sha256": "e45deb9e5e5bc6f833fe4e107dfb4088937dff457e1cb26200262b0e6e327ff6"
+    }
+  ]
+}

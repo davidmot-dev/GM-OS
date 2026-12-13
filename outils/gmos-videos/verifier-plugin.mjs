@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createCanvas,loadImage} from '@napi-rs/canvas';
+const out=path.resolve('output/plugins');fs.mkdirSync(out,{recursive:true});
+const canvas=createCanvas(960,540),ctx=canvas.getContext('2d');
+ctx.fillStyle='#23383f';ctx.fillRect(0,0,960,540);ctx.fillStyle='#d4b673';ctx.fillRect(40,40,880,8);
+ctx.font='bold 37px Arial';ctx.fillStyle='#f1ead6';ctx.fillText('TEST TECHNIQUE — PAS GM-OS',47,125);
+ctx.font='26px Arial';ctx.fillText('Textes français · lecture posée · chapitres',47,200);
+ctx.fillText('Aucune action ni règle de jeu démontrée.',47,248);
+ctx.fillText('Mire de vérification de la chaîne vidéo.',47,360);
+fs.writeFileSync(path.join(out,'gmos-videos-mire-textes-0.2.0.png'),canvas.toBuffer('image/png'));
+const icon=await loadImage('outils/gmos-videos/plugin/gmos-videos/assets/icon.svg');assert.equal(icon.width,256);assert.equal(icon.height,256);
+const preview=createCanvas(256,256);preview.getContext('2d').drawImage(icon,0,0);
+fs.writeFileSync(path.join(out,'gmos-videos-icone.png'),preview.toBuffer('image/png'));
+console.log('Mire technique et aperçu du logo générés.');

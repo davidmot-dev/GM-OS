@@ -1,0 +1,6 @@
+interface:
+  display_name: Intégrer les médias
+  short_description: Vidéo, podcast et illustrations
+  default_prompt: Intègre ces médias au bon univers avec une barre SoundCloud compacte.
+policy:
+  allow_implicit_invocation: true

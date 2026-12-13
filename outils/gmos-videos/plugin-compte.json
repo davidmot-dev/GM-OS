@@ -1,0 +1,19 @@
+{
+  "plugin_id": "plugins_6afdfc25e07081918d4caa54207db788",
+  "plugin_url": "https://chatgpt.com/plugins/plugins_6afdfc25e07081918d4caa54207db788",
+  "release_id": "pluginrel_6afe286d9e2881918e9abd5ac7b8e224",
+  "version": "0.2.0",
+  "scope": "USER",
+  "discoverability": "PRIVATE",
+  "creation": "2026-11-18",
+  "archive": "output/plugins/gmos-videos-0.2.0.zip",
+  "archiveSha256": "3090c7a800bfb0df100f2fb39a97d93db29309b51f3ddea2dbd95865d24de3da",
+  "fichiersDistantsVerifies": true,
+  "skillDistantIdentique": true,
+  "serveurMcp": false,
+  "installationLocaleAutomatique": false,
+  "releasePrecedente": "pluginrel_6afdfc2753388191b7308613162408ba",
+  "miseAJour": "2026-11-18",
+  "mode": "texte",
+  "scriptVocalSupprime": true
+}

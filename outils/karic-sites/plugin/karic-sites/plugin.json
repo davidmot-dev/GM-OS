@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "karic-sites",
+  "version": "0.1.0",
+  "description": "Créer et entretenir des sites de jeux de rôle avec WordPress, Stitch, des médias, des guides interactifs et des journaux fidèles aux originaux.",
+  "author": {"name": "Karic"},
+  "keywords": ["jeux de rôle", "WordPress", "Stitch", "NotebookLM", "SoundCloud", "YouTube", "GM-OS"],
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "displayName": "Karic Sites JDR",
+        "shortDescription": "Des mondes à publier",
+        "longDescription": "Accompagne la création de portails et de sous-sites de jeux de rôle : inventaire des références locales et NotebookLM, organisation des pages, maquettes Stitch, identité propre à chaque univers, illustrations, blocs WordPress natifs, vidéos YouTube, podcasts SoundCloud en barre compacte, PDF, guides interactifs et journaux HTML hébergés séparément. Prévoit les explications Tablette Player GM-OS fondées sur la documentation réelle, les sauvegardes, les liens, l’affichage mobile et la vérification publique. Inclut les profils Blade Runner et Rêve de Dragon ainsi que des outils locaux de préparation sans dépendance. Utilise le connecteur WordPress existant ; Stitch, Sites et NotebookLM sont utilisés lorsqu’ils sont disponibles dans la session. Ce plugin apporte des méthodes, modèles et scripts, sans nouveau serveur ni publication automatique.",
+        "developerName": "Karic",
+        "category": "Creativity",
+        "capabilities": [],
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg",
+        "brandColor": "#101521",
+        "defaultPrompt": [
+          "Crée le sous-site de ce jeu à partir de mes références, avec une maquette Stitch et une intégration WordPress.",
+          "Ajoute cette vidéo, ce podcast et ces guides interactifs au sous-site de ce jeu.",
+          "Vérifie la navigation, les lecteurs et les illustrations de mon site JDR avant sa publication."
+        ]
+      }
+    }
+  }
+}

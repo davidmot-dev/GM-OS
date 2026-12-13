@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-18",
+  "plugin": "plugins_6afdfc25e07081918d4caa54207db788",
+  "zipSha256": "5a33f54d73f3a31755ef35a4af1864f1ebc6eea3b2c98f55dfeda431cca6a426",
+  "fichiers": [
+    {
+      "fichier": "outils/gmos-videos/construire-plugin.mjs",
+      "sha256": "2fe800680814ae53a297d6e721a859fd77cb8a7d55022e6403ceb1455c27511c"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/assets/icon.svg",
+      "sha256": "d5a82322ae152df9e1866f21833bea2afae694c8f841c2dff6c95aafeff24ee6"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/plugin.json",
+      "sha256": "967f27587aaf9e844f011dac13b941ef051c6e58dd5d639b827d1ac966188fad"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/README.md",
+      "sha256": "515f8b8ea4d7cdd36e95abae05383f62c5c7319e489976aa6c8a0bfb63dff97e"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/skills/video-explicative/agents/openai.yaml",
+      "sha256": "2c22e8c6bc3f6254157a6ed09633ad278b8055b9f7b3146f055e74e331ecd2dc"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/skills/video-explicative/references/contrat-pedagogique.md",
+      "sha256": "1bebccdb240f748d8ecc26a52cf1a9c082207958d3681fa8b97affb9fe4847b3"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/skills/video-explicative/references/modele-plan.json",
+      "sha256": "c94a8d18760cdabbe10de40eaea834c7d8633157da624e185c717b345f1e31e5"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/skills/video-explicative/references/outils.md",
+      "sha256": "343a96cc84271f2f3466f31a573cb71c1e388a6fb51f7ee3d636e3ac165e0aa3"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/skills/video-explicative/references/tournage-gmos.md",
+      "sha256": "0ac2da93a685bf682a8c66fb20296090bb0d4fb4ad00b30fd0b554d5b30a1f3f"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/skills/video-explicative/scripts/atelier_video.py",
+      "sha256": "e34dba6aa7f1a7b29c3edbfe9bce9507ff38b3a533c1353709303762c09eb238"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/skills/video-explicative/scripts/realisation.mjs",
+      "sha256": "e01870e20b63563d41536ec778dae1a83989a97782047ff12660e7b585bc6367"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/skills/video-explicative/scripts/voix-fr.vbs",
+      "sha256": "87dbaa1a2809ca2927abd671eb7ed1cc2d9209e631dd289fbc0fd05d5e2a80ff"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin/gmos-videos/skills/video-explicative/SKILL.md",
+      "sha256": "81d732600d385af0acc647613e01564c1bb6ede9a83888d7286242aaab7c72fb"
+    },
+    {
+      "fichier": "outils/gmos-videos/plugin-compte.json",
+      "sha256": "ef374ab69f53c3c559894a09d01e36d72ced97fc85c7b449c78ba35481f36aa2"
+    },
+    {
+      "fichier": "outils/gmos-videos/README.md",
+      "sha256": "7f99a316713cebda7aedc969e4ab762094194458d584122b01576fa71c389f8f"
+    },
+    {
+      "fichier": "outils/gmos-videos/verifier-chaine.py",
+      "sha256": "082c3cecfcac174b65928471febe75b9a266171743d9f8cbc16a7452902f2e18"
+    },
+    {
+      "fichier": "outils/gmos-videos/verifier-plugin.mjs",
+      "sha256": "3b3cd3a956c346a793eb77998208de986871e82fba2e29a404cdc2347095dade"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/audio.json",
+      "sha256": "9918181c1d3abe7d4027f8a781cc8e439015a824b8559f1c91c7754d087912ae"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/bilan-controle-apres.wav",
+      "sha256": "1357649bc53a2e6d0596bd6da9fd4ef5629a927343063b61e611bcd31e71c6b3"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/bilan-controle-avant.wav",
+      "sha256": "6fbe82bb9af53f77a730922e3ffeaa38c84eafa28f5c019989a3b8fd3d752faf"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/combat-controle-apres.wav",
+      "sha256": "1357649bc53a2e6d0596bd6da9fd4ef5629a927343063b61e611bcd31e71c6b3"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/combat-controle-avant.wav",
+      "sha256": "6fbe82bb9af53f77a730922e3ffeaa38c84eafa28f5c019989a3b8fd3d752faf"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/jet-controle-apres.wav",
+      "sha256": "1357649bc53a2e6d0596bd6da9fd4ef5629a927343063b61e611bcd31e71c6b3"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/jet-controle-avant.wav",
+      "sha256": "6fbe82bb9af53f77a730922e3ffeaa38c84eafa28f5c019989a3b8fd3d752faf"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/reperes-controle-apres.wav",
+      "sha256": "1357649bc53a2e6d0596bd6da9fd4ef5629a927343063b61e611bcd31e71c6b3"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/reperes-controle-avant.wav",
+      "sha256": "6fbe82bb9af53f77a730922e3ffeaa38c84eafa28f5c019989a3b8fd3d752faf"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/requete-voix.xml",
+      "sha256": "0ef07022c72fa7b0667c82901c86438279bebd38d21651edc82ba0fd14aefcac"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/specificites-controle-apres.wav",
+      "sha256": "1357649bc53a2e6d0596bd6da9fd4ef5629a927343063b61e611bcd31e71c6b3"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/specificites-controle-avant.wav",
+      "sha256": "6fbe82bb9af53f77a730922e3ffeaa38c84eafa28f5c019989a3b8fd3d752faf"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/audio/voix-native.xml",
+      "sha256": "5f3097f02f4e7a1d6227d66f2724abc3c9c64aa73d83df55b8c632a2e1165823"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/calage-absent.json",
+      "sha256": "58fc0dd9f7f8782752752c1be1e6e42c6c7ca21f4e124bf5fed201fa163aa0a3"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/campagne.gmos",
+      "sha256": "203442036c3103cb85bc266246c48bec5d0836ee72b0cc8136af644a17e55cfc"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/mauvais-plan.json",
+      "sha256": "4cf207ff1d6af05400b27963405d0d4fb109a702b3ef81f0c748f4458e543289"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/mire.webm",
+      "sha256": "f94c932b8716450f2f6bf2906e3ba3e981c4954f44629935cc39ae7f5dab84f6"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/mode-rapide.json",
+      "sha256": "cd3ecd4fd0802690ddffa9815d8e2451e7235ede962f9c7fe07368ecf3059ead"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/assemblage.mp4",
+      "sha256": "716899266037bcc67af761b0c8116372d93aa572178df1adcf45cb8ba9eff221"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/chapitres.ffmeta",
+      "sha256": "b6660ab7335d3bcb54093fb0b008cb80085d2ab28358cf613f24dc7f0b98c37a"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/chapitres.md",
+      "sha256": "f4b4675d75d49d9a73b1b5276213eaa78e217ccb83c3cda3bac7eac03e95ba2b"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/controle/000.jpg",
+      "sha256": "e6ff35ca11b5a87b60a90fdb8d7bbcae1cb3161be6aed08e6b55f0d4a1d6c67a"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/controle/001.jpg",
+      "sha256": "7b4a449a726dd59b51e8224ecbe57a96afd9ee4c0200f6b2fab10820f60b8dfd"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/controle/002.jpg",
+      "sha256": "b9a715446ddc3f89c537a69448952547002313c1d0971641532d6f69ea5201d4"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/controle/003.jpg",
+      "sha256": "f1cee38a4be78e89a1253cc6b06a8145ef558751c341be18b73ab4d48953eee9"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/controle/004.jpg",
+      "sha256": "beee8c6f9f93da15b3168178d2437db7100d03f472791150cc7d6239d65e9e8a"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/legendes.ass",
+      "sha256": "8a7e648838b5691a5e8ac1a27bc01bbafef1095a414e222f8c2abf0e1a67e68b"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/rapport-technique.json",
+      "sha256": "b8c3b600f596c029eb29ebd8885d2390edfda15e41ef9701efabd9b0923f964d"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/segments/000.mp4",
+      "sha256": "12529d968160ef3c541417cde6664b8474dbe44fa8333d0d122f0af386d56646"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/segments/001.mp4",
+      "sha256": "778c2e68f5c4ad5c5cc49ffe13814fe28c7601c6e55475f6bb3e895a03a6dbd5"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/segments/002.mp4",
+      "sha256": "59c242c6e8e24883bf5975e24c9cc32bc038ea314cc406b725b37306835fb3ca"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/segments/003.mp4",
+      "sha256": "e57a5e52ac5fe6eb95b5b35a05655556731f4f007ab10f7ee48723fb04b7b94b"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/segments/004.mp4",
+      "sha256": "6293b49dcdef7d4b3e5f0e65e0f864ddfb688d9ccaaea0823b370717b0555691"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/segments.ffconcat",
+      "sha256": "fe7e2bdebb2ff583a82a3b1f0890cd88460338955823e4feb81d51b58de46382"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/sous-titres.srt",
+      "sha256": "aaa16201e5f29b43d3296a17ad1fcd36eaa45826e4bf0e719b2aec44076a3692"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/transcription.md",
+      "sha256": "b78fe5c2a39931e08c1c2b13734545427cc3050fa4782a347ca5ced96cc9b52a"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/montage/video.mp4",
+      "sha256": "d7cca6b966cbe92f80a9ea83f940d84f13f50c7382448fa666509495985aa6ad"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/pilote.gmos-driver",
+      "sha256": "48e492294f78f5a7a59dda11ed70a4c5eb1ea9246fd486e74d14bad72f71af91"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/plan-incomplet.json",
+      "sha256": "3885feba72b40f52ea084c79704c47c1923dd1365ad1a686db7dbb778f7537f1"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/plan.json",
+      "sha256": "38c36217ec80e0c0a9c07adda29fdbed5bce0386a990a4adc50ffabec8a9d7ef"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/prises.json",
+      "sha256": "1a6293f5fb37296aca6f6e13e7befb3b7c7f3853c3d432eed26f815f9cd38b7d"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/resultat-non-verifie.json",
+      "sha256": "b4193d6a5b9da82fbdb459c55f89299927b7e2a8fc6339dea98ca34a031fafcd"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/verification-chaine.json",
+      "sha256": "ef5b1cb29060e2253541a169c72be9a54dae3e0affb443804ab4da455723b885"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-test-technique-20261118-r3/voix-coupee.json",
+      "sha256": "1b501c53b803b8475b4baa7369b60a6d745a6eb5a8f985aa4562190c7a625d91"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-0.1.0.zip",
+      "sha256": "5a33f54d73f3a31755ef35a4af1864f1ebc6eea3b2c98f55dfeda431cca6a426"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-0.1.0-verification.json",
+      "sha256": "25245cc2ebc833deb8625568ba4e7c4b8dc71314dbeed8e42befb288cb4cbc44"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-icone.png",
+      "sha256": "d518fe1e834d13faf37de360bf1009d1267916f963c7511b102033be0c9188e4"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-mire.png",
+      "sha256": "30d1605f29338f8e760c8f9b11789eda62e39a52de9b4130d2230bb20f86cc5e"
+    },
+    {
+      "fichier": "output/plugins/gmos-videos-inspection-vampire-20261118.json",
+      "sha256": "33e0de544ebd0260a93cb07782ee751eab1a60b8465fb7466cd454371f013bc5"
+    },
+    {
+      "fichier": "documentation/Planning/2026-11-18-videos-explicatives-plugin.md",
+      "sha256": "f43c6a51097fc2cd80096f41947a93d0cdfbbb8f78236e95e31290e2941fc730"
+    }
+  ]
+}

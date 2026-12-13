@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "game": {"name": "Rêve de Dragon", "slug": "reve-de-dragon", "description": "Des Voyageurs, des mondes rêvés par les Dragons et des rencontres inattendues.", "setting": "Voyages et mondes rêvés", "tone": "Onirisme, Voyage, poésie et étrangeté"},
+  "wordpress": {"siteUrl": "https://davidmot.wordpress.com/", "parentPageId": null},
+  "design": {"background": "#f4f0e7", "surface": "#e6e0d5", "text": "#26231e", "accent": "#783b28", "headingFont": "Georgia", "bodyFont": "Manrope", "illustration": "Voyageurs franchissant un passage entre des rêves, Dragon assoupi suggéré par les nuages ; encre et aquarelle"},
+  "media": {"videoUrl": "https://youtu.be/YS_E2zRMxiQ", "podcastUrl": "https://soundcloud.com/karic-1/pourquoi_reve_de_dragon_est_cu"},
+  "resources": [{"type": "guide", "label": "Découvrir Rêve de Dragon", "url": "https://reve-de-dragon-guides-karic.olivecondor64.chatgpt.site/decouvrir"}, {"type": "guide", "label": "Atlas des règles", "url": "https://reve-de-dragon-guides-karic.olivecondor64.chatgpt.site/regles"}],
+  "player": {"enabled": false, "documentation": [], "steps": []},
+  "campaigns": []
+}

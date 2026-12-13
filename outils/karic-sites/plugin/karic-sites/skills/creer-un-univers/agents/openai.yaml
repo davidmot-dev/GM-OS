@@ -1,0 +1,7 @@
+interface:
+  display_name: Créer un univers
+  short_description: Organiser un sous-site JDR
+  default_prompt: Crée le sous-site de ce jeu à partir de mes références et du
+    portail existant.
+policy:
+  allow_implicit_invocation: true

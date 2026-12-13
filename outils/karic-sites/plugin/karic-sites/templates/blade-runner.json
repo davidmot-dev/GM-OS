@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "game": {"name": "Blade Runner", "slug": "blade-runner", "description": "Enquêtes, mémoires et humanité sous les néons de Los Angeles.", "setting": "Los Angeles, 2037", "tone": "Enquête, ville nocturne, mémoire et humanité"},
+  "wordpress": {"siteUrl": "https://davidmot.wordpress.com/", "parentPageId": null},
+  "design": {"background": "#101521", "surface": "#171e2e", "text": "#f4f1ea", "accent": "#ff2a2a", "headingFont": "Fira Code", "bodyFont": "Manrope", "illustration": "Rue pluvieuse, enquête et néons ; titre rouge"},
+  "media": {"videoUrl": "https://youtu.be/wYzCrZ4aPOY", "podcastUrl": "https://soundcloud.com/karic-1/l_angoisse_mecanique_du_jdr_bl"},
+  "resources": [{"type": "guide", "label": "Terminal des règles", "url": "https://blade-runner-regles-david.olivecondor64.chatgpt.site"}, {"type": "journal", "label": "Les journaux KILL", "url": "https://blade-runner-kill-karic.olivecondor64.chatgpt.site"}],
+  "player": {"enabled": false, "documentation": [], "steps": []},
+  "campaigns": []
+}

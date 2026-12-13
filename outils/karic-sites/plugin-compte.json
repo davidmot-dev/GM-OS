@@ -1,0 +1,20 @@
+{
+  "plugin_id": "plugins_6b1f0432200c81918f919a936392c02c",
+  "plugin_url": "https://chatgpt.com/plugins/plugins_6b1f0432200c81918f919a936392c02c",
+  "release_id": "pluginrel_6b1f043392d88191b0dd9fff86207f7b",
+  "current_release_id": "pluginrel_6b1f043392d88191b0dd9fff86207f7b",
+  "version": "0.1.0",
+  "scope": "USER",
+  "discoverability": "PRIVATE",
+  "status": "created",
+  "archive": "output/plugins/karic-sites-0.1.0.zip",
+  "sha256": "b573c87522d42cd534fcfdbbf642554707f21589c7ebb218f8f8b41c5cbf16fd",
+  "verification": {
+    "date": "2026-12-13",
+    "fichiers_distants": 35,
+    "skills": 7,
+    "inspection_metadonnees_et_sources": true,
+    "essais_locaux": "output/plugins/karic-sites-0.1.0-essais.json",
+    "activation_dans_une_nouvelle_conversation": "a_effectuer_par_utilisateur"
+  }
+}

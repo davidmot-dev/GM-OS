@@ -1,0 +1,7 @@
+interface:
+  display_name: Vérifier et maintenir
+  short_description: Liens, affichage et évolutions
+  default_prompt: Vérifie les liens, les lecteurs, les illustrations et
+    l’affichage mobile de ce site JDR.
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "game": {"name": "", "slug": "", "description": "", "setting": "", "tone": ""},
+  "wordpress": {"siteUrl": null, "parentPageId": null},
+  "design": {"background": "#101521", "surface": "#171e2e", "text": "#f4f1ea", "accent": "#d99b52", "headingFont": "Manrope", "bodyFont": "Manrope", "illustration": ""},
+  "media": {"videoUrl": null, "podcastUrl": null},
+  "resources": [],
+  "player": {"enabled": false, "documentation": [], "steps": []},
+  "campaigns": []
+}

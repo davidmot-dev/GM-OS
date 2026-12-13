@@ -1,0 +1,6 @@
+interface:
+  display_name: Publier dans WordPress
+  short_description: Blocs, modèles et navigation
+  default_prompt: Intègre cette maquette dans WordPress, avec sauvegardes et navigation réelle.
+policy:
+  allow_implicit_invocation: true

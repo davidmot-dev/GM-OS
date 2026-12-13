@@ -1,0 +1,7 @@
+interface:
+  display_name: Héberger guides et journaux
+  short_description: HTML interactif fidèle
+  default_prompt: Prépare ces guides et journaux originaux pour un hébergement
+    externe relié à WordPress.
+policy:
+  allow_implicit_invocation: true

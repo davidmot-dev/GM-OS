@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "titre": "A_REMPLIR — tutoriel du pilote",
+  "jeu": "A_REMPLIR",
+  "pilote": {
+    "fichier": "A_REMPLIR.gmos-driver",
+    "sha256": "A_REMPLIR",
+    "id": "A_REMPLIR",
+    "version": "A_REMPLIR"
+  },
+  "campagne": {
+    "fichier": "A_REMPLIR.gmos",
+    "sha256": "A_REMPLIR",
+    "id": "A_REMPLIR",
+    "nom": "A_REMPLIR",
+    "type": "test"
+  },
+  "moduleExterne": {
+    "present": false,
+    "raison": "A_REMPLIR — catalogue et compatibilité vérifiés"
+  },
+  "rythme": {
+    "avantGesteMs": 1800,
+    "stabilisationResultatMs": 1000,
+    "apresResultatMs": 4500
+  },
+  "chapitres": [
+    {
+      "id": "reperes",
+      "titre": "Repères"
+    },
+    {
+      "id": "specificites",
+      "titre": "Spécificités du système"
+    },
+    {
+      "id": "jet",
+      "titre": "Faire un jet"
+    },
+    {
+      "id": "combat",
+      "titre": "Jouer un combat"
+    },
+    {
+      "id": "bilan",
+      "titre": "Récapitulatif"
+    }
+  ],
+  "sequences": [
+    {
+      "id": "reperes-campagne",
+      "chapitre": "reperes",
+      "intention": "Identifier la campagne de test et le pilote utilisés.",
+      "avant": "A_REMPLIR — explication courte à lire avant le geste.",
+      "geste": "A_REMPLIR — geste principal réellement filmé.",
+      "apres": "A_REMPLIR — résultat visible à lire après le geste.",
+      "attendu": "A_REMPLIR — état vérifiable à l'écran.",
+      "sources": [
+        "A_REMPLIR — fichier ou page imprimée vérifiée"
+      ],
+      "lectureSupplementaireMs": 0
+    }
+  ],
+  "presentation": {
+    "mode": "texte",
+    "langue": "fr-FR"
+  },
+  "lecture": {
+    "motsParMinute": 110,
+    "caracteresParSeconde": 12,
+    "minimumMs": 6000,
+    "installationMs": 1200,
+    "margeMs": 1500,
+    "caracteresParLigne": 46,
+    "lignesMaximum": 3
+  }
+}

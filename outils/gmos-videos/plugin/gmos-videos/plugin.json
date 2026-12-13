@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "sacha.davmot@gmail.com",
+    "name": "Sacha Davmot"
+  },
+  "description": "Préparer et réaliser des vidéos explicatives GM-OS, avec textes français à l’écran et temps de lecture confortables, sur les campagnes de test des pilotes.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Education & Research",
+        "composerIcon": "./assets/icon.svg",
+        "defaultPrompt": [
+          "Prépare puis réalise une vidéo explicative du pilote Vampire, lente, avec textes français et temps de lecture.",
+          "Explique ce pilote sur sa campagne de test : système, jet, combat complet et modules compatibles.",
+          "Audite cette vidéo GM-OS : règles, rythme, narration, sous-titres et preuves des actions montrées."
+        ],
+        "developerName": "Sacha Davmot",
+        "displayName": "GM-OS Vidéos explicatives",
+        "logo": "./assets/icon.svg",
+        "longDescription": "Prépare puis réalise, avec un agent ayant accès au dépôt GM-OS, des tutoriels en français : particularités du système, fiche, jet expliqué, échange de combat complet et modules compatibles. Utilise une campagne de test et une instance jetable. Les explications sont écrites à l’écran, sans voix, dans une bande sous l’interface. Les textes sont répartis en cartes et leur durée dépend des mots et des caractères, avec minimum de lecture et marges. Les gestes attendent la fin de la lecture. Fournit scénario, textes, chapitres, MP4, SRT, transcription et contrôles. Aucune synthèse vocale ni service externe requis ; accès au dépôt et outils locaux nécessaires.",
+        "shortDescription": "Comprendre chaque pilote"
+      }
+    }
+  },
+  "keywords": [
+    "GM-OS",
+    "vidéo",
+    "tutoriel",
+    "pilote",
+    "combat",
+    "campagne de test"
+  ],
+  "name": "gmos-videos",
+  "version": "0.2.0"
+}
