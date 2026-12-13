@@ -33,6 +33,13 @@ test('la tablette de la table : rôles, oubli du secret, code du meneur et derni
         const fire = await contexte.newPage(); fire.setDefaultTimeout(15_000);
         const base = `http://127.0.0.1:${g.ports.sync}/`;
         const jeton = () => fire.evaluate(() => window.localStorage.getItem('gmos-pairing-token'));
+        /*
+          « Changer de rôle » est rendu deux fois sur la télécommande depuis le 25/11 (`4cb835d3`) :
+          dans la colonne de gauche, et dans l'en-tête sous 900 px, où la colonne disparaît. L'un des
+          deux est toujours caché ; on vise celui qu'on voit (registre § 1 bis du 13/12 : le mode
+          strict refusait les deux, l'essai échouait depuis).
+        */
+        const changerDeRole = () => fire.getByRole('link', { name: 'Changer de rôle' }).filter({ visible: true });
 
         // Appairée comme par le QR du poste.
         await fire.goto(`${base}?window=remote#token=${encodeURIComponent(secret)}`);
@@ -50,7 +57,7 @@ test('la tablette de la table : rôles, oubli du secret, code du meneur et derni
         // Un rôle public : le secret est oublié.
         await fire.locator('[data-role="ecran"]').click();
         await expect(fire).toHaveURL(/window=ecran-de-table/);
-        await expect(fire.getByText('Changer de rôle')).toBeVisible();
+        await expect(changerDeRole()).toBeVisible();
         expect(await jeton()).toBeNull();
         await fire.screenshot({ path: path.join(PREUVES, '2-ecran-de-table.png') });
 
@@ -61,7 +68,7 @@ test('la tablette de la table : rôles, oubli du secret, code du meneur et derni
 
         // Retour par « Changer de rôle » : l'Aide au MJ demande le code.
         await fire.goto(`${base}?window=ecran-de-table`);
-        await fire.getByText('Changer de rôle').click();
+        await changerDeRole().click();
         await expect(fire.getByText('Code du meneur demandé')).toBeVisible();
         await expect(fire.getByText('Rôle actuel')).toBeVisible();
         await fire.screenshot({ path: path.join(PREUVES, '3-accueil-code-demande.png') });
@@ -79,7 +86,7 @@ test('la tablette de la table : rôles, oubli du secret, code du meneur et derni
         await fire.getByRole('button', { name: 'Valider' }).click();
         await expect(fire).toHaveURL(/window=remote/);
         await expect(fire.getByRole('navigation', { name: 'Navigation du meneur' }).first()).toBeVisible();
-        await expect(fire.getByText('Changer de rôle')).toBeVisible();
+        await expect(changerDeRole()).toBeVisible();
         await expect(fire.getByText('Non appairée')).toHaveCount(0);
         expect(await jeton()).toBe(secret);
         await fire.screenshot({ path: path.join(PREUVES, '5-aide-au-mj.png') });
