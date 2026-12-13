@@ -75,6 +75,19 @@ describe('la règle du curseur « Chiffres et code »', () => {
         const ailleurs = SANS_COMMENTAIRES.replace(COUCHE_BASE, '');
         expect(ailleurs).not.toMatch(REGLE_DU_CURSEUR);
     });
+
+    /*
+     * Revue du § 353 (13/12) : la règle en `1em` se lit sur le parent. Un `code` dans un `pre`
+     * valait la taille × curseur² ; imbriqué dans un autre texte en chasse fixe, il reprend
+     * désormais la taille de son parent, qui porte déjà le curseur.
+     */
+    it('ne multiplie pas deux fois un texte en chasse fixe imbriqué dans un autre', () => {
+        const LISTE = String.raw`:is\(\s*\.font-mono\s*,\s*code\s*,\s*kbd\s*,\s*samp\s*,\s*pre\s*\)`;
+        const imbrique = new RegExp(`${LISTE}\\s+${LISTE}\\s*\\{([^}]*)\\}`).exec(COUCHE_BASE);
+        expect(imbrique, 'la règle de l’imbrication manque à la couche `base`').not.toBeNull();
+        expect(imbrique![1]).toMatch(/font-size\s*:\s*1em\s*;/);
+        expect(imbrique![1]).not.toMatch(/echelle-mono/);
+    });
 });
 
 describe('chaque palier de `@theme` a son jumeau multiplié par le curseur', () => {

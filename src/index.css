@@ -193,6 +193,21 @@
         --text-8xl: calc(6rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
         --text-9xl: calc(8rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
     }
+
+    /*
+      **Imbriqué dans un autre texte en chasse fixe, on ne multiplie pas une
+      seconde fois.** Constat de la revue du § 353 (13/12/2026) : la règle en
+      `1em` ci-dessus se lit sur le parent, qui porte déjà le curseur ; un
+      `code` dans un `pre` (ou un `.font-mono` dans un `.font-mono`) valait
+      donc la taille × curseur². Il reprend ici la taille de son parent.
+      Une taille écrite (`text-5xl`, couche `utilities`) l'emporte toujours :
+      l'ordre des couches passe devant la spécificité de ce sélecteur.
+      Correctif demandé par David le 13/12 : « Corrige le code d'un pre
+      multiplié deux fois ».
+    */
+    :is(.font-mono, code, kbd, samp, pre) :is(.font-mono, code, kbd, samp, pre) {
+        font-size: 1em;
+    }
 }
 
 /*
