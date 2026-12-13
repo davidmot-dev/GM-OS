@@ -77,7 +77,7 @@
    | `--echelle-interface` | `ui-7` → `ui-12`, `xs` | libellés, pastilles, badges |
    | `--echelle-corps`     | `sm`, `base`, `lg`     | le texte qu'on lit |
    | `--echelle-titres`    | `xl` et au-dessus      | les titres |
-   | `--echelle-mono`      | `.font-mono`, `code`   | chiffres et code |
+   | `--echelle-mono`      | `.font-mono`, `code`   | chiffres et code — **multiplie la bande du palier** |
 
    ⚠️ **Les hauteurs de ligne suivent leur bande.** Grossir le texte sans
    grossir l'interligne le tasserait, et un paragraphe serré se lit plus mal
@@ -137,17 +137,62 @@
 }
 
 /*
-  La bande des chiffres. Elle ne peut pas passer par les paliers : `font-mono`
-  choisit une **famille**, pas une taille, et le même palier sert au texte
-  courant. On multiplie donc sur place en `em`, ce qui **compose** avec le
-  palier que l'élément porte déjà au lieu de l'écraser.
+  **LA BANDE DES CHIFFRES — « Chiffres et code ».**
+
+  `font-mono` choisit une **famille**, pas une taille : la bande ne peut pas
+  avoir ses propres paliers. Elle multiplie donc ceux de l'élément.
+
+  ⛔ **Du 05/09 au 13/12/2026, cette règle était écrite hors de toute couche**,
+  en `font-size: calc(1em * …)` seule. Hors couche, elle passait devant les
+  tailles de Tailwind (`@layer utilities`) ; et `1em` se lit sur le **parent**.
+  Un `font-mono text-5xl` s'affichait donc à la taille de son parent : les 103
+  chiffres à taille écrite des vingt panneaux étaient dans ce cas (inventaire du
+  13/12, chantier § 353). Le commentaire d'alors disait qu'elle « compose avec
+  le palier » : c'était faux.
+
+  Désormais, deux choses, dans la couche `base` :
+  - **sans taille écrite**, le texte en chasse fixe prend celle de son parent,
+    multipliée par le curseur (la règle en `em`, que toute taille écrite
+    l'emporte) ;
+  - **avec une taille écrite**, Tailwind l'écrit `font-size: var(--text-ui-10)`,
+    lue sur l'élément : chaque palier est donc redéclaré ici, multiplié par le
+    curseur. Décision de David du 13/12 : « Oui, tous les chiffres ».
+
+  ⚠️ Les jumeaux s'héritent : un enfant d'un texte en chasse fixe qui porte sa
+  propre taille suit aussi le curseur — la famille de caractères s'hérite de
+  même. Les hauteurs de ligne ne suivent pas cette bande.
+  ⛔ **Un palier ajouté à `@theme` sans son jumeau** échapperait au curseur :
+  `electron/paliersDeLaChasseFixe.test.ts` le refuse. Les tailles écrites en
+  pixels (`text-[14px]`, la tablette) ne lisent aucun palier : elles s'affichent
+  à leur taille, sans suivre le curseur, comme le reste de la tablette.
 */
-.font-mono,
-code,
-kbd,
-samp,
-pre {
-    font-size: calc(1em * var(--echelle-mono, 1));
+@layer base {
+    .font-mono,
+    code,
+    kbd,
+    samp,
+    pre {
+        font-size: calc(1em * var(--echelle-mono, 1));
+        --text-ui-7: calc(0.5147rem * var(--echelle-interface, 1) * var(--echelle-mono, 1));
+        --text-ui-8: calc(0.5882rem * var(--echelle-interface, 1) * var(--echelle-mono, 1));
+        --text-ui-9: calc(0.6618rem * var(--echelle-interface, 1) * var(--echelle-mono, 1));
+        --text-ui-10: calc(0.7353rem * var(--echelle-interface, 1) * var(--echelle-mono, 1));
+        --text-ui-11: calc(0.8088rem * var(--echelle-interface, 1) * var(--echelle-mono, 1));
+        --text-ui-12: calc(0.8824rem * var(--echelle-interface, 1) * var(--echelle-mono, 1));
+        --text-xs: calc(0.75rem * var(--echelle-interface, 1) * var(--echelle-mono, 1));
+        --text-sm: calc(0.875rem * var(--echelle-corps, 1) * var(--echelle-mono, 1));
+        --text-base: calc(1rem * var(--echelle-corps, 1) * var(--echelle-mono, 1));
+        --text-lg: calc(1.125rem * var(--echelle-corps, 1) * var(--echelle-mono, 1));
+        --text-xl: calc(1.25rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
+        --text-2xl: calc(1.5rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
+        --text-3xl: calc(1.875rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
+        --text-4xl: calc(2.25rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
+        --text-5xl: calc(3rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
+        --text-6xl: calc(3.75rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
+        --text-7xl: calc(4.5rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
+        --text-8xl: calc(6rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
+        --text-9xl: calc(8rem * var(--echelle-titres, 1) * var(--echelle-mono, 1));
+    }
 }
 
 /*
