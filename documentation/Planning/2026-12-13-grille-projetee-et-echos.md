@@ -307,6 +307,19 @@ dans le code.
   l'envoi, mises à jour sans condition des pings et des jetons connus) ; `src/services`,
   `src/modules/remote`, `src/modules/map`, `src/components/hub` (76 fichiers, 844 essais) ;
   `npx tsc -b` ; eslint.
-- **Noté au § 1 bis, pas corrigé** (décision de David : points 1 à 3) : deux pings presque
-  simultanés, l'un du meneur, l'autre d'un joueur — le meneur remplace ses pings par la liste de
-  la fenêtre, le sien disparaît.
+- **Deux pings presque simultanés** — noté au § 1 bis, puis corrigé le 13/12 (« Corrige les deux
+  pings simultanés, GM-OS est fermé »). Le meneur remplaçait ses pings par la liste de la
+  fenêtre : le sien, pas encore arrivé au projecteur, disparaissait. Il réunit désormais les deux
+  listes par identifiant (`reunirLesPings`). Comme un ping n'est retiré que par la fenêtre qui l'a
+  créé — son retrait arrive comme une liste où il manque —, deux règles s'y ajoutent : un ping qui
+  a passé `DUREE_D_UN_PING` (3 s, `src/modules/map/dureeDUnPing.ts`) est écarté, et le meneur
+  programme lui-même le retrait de chaque ping reçu. Essais au relais (rouges d'abord) : « deux
+  pings presque simultanés : le meneur garde le sien », « le ping d'un joueur s'éteint chez le
+  meneur, même si sa fenêtre ne le retire jamais », « un ping expiré ne revient pas avec la liste
+  d'une fenêtre » (relevé de tout ce que le meneur a tenu, pas seulement de son état final).
+  Trois essais unitaires dont les pings dataient de 1970 les datent de l'instant ; un quatrième
+  remet à zéro les pings du meneur, que son magasin factice gardait d'un essai à l'autre. Contre-épreuve
+  3/3 ; 848 essais voisins ; `tsc -b` ; eslint. La suite complète a relevé une tolérance devenue
+  inutile dans `nomsSansEcrivainNiLecteur` : `removePing`, que plus personne n'appelait hors de son
+  magasin, l'est désormais par le meneur ; sa ligne est retirée. Suite complète : 13 203 essais
+  verts (1 117 fichiers).
