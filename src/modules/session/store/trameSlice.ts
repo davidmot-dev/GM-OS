@@ -26,6 +26,7 @@ import {
 } from '../logic/enchainementsDeLaTrame';
 import { useJournalStore } from '../../journal/useJournalStore';
 import { useClockStore } from '../../../store/useClockStore';
+import { lHorlogeOuverteEstCelleDe } from '../../clock/logic/horlogeDeLaCampagne';
 import { annoncesDeLUsure, type UsureDUneJauge } from '../../clock/logic/sensDeLaJauge';
 import { gmToast } from '../../../stores/useToastStore';
 import type { AtlasMap } from '../../../types/chronicle.types';
@@ -500,7 +501,11 @@ export const createTrameSlice: CreateurDeSlice<TrameSlice> = (set, get) => ({
           l'usure, elle, ne l'est pas : sans cette garde, rouvrir le panneau et
           recliquer « Terminer » mangerait une seconde ration en silence.
         */
-        if (scene && !scene.termineeLe) {
+        /*
+          ⚠️ **Et seulement sur les jauges de SA campagne** (Clock-OS, § 350, T7) : depuis que
+          l'horloge suit la campagne, l'horloge ouverte peut être celle d'une autre.
+        */
+        if (scene && !scene.termineeLe && lHorlogeOuverteEstCelleDe(useClockStore.getState(), scene.campaignId)) {
             annoncerLUsureDesJauges(useClockStore.getState().laSceneSeTermine());
         }
     },

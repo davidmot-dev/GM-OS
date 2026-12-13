@@ -4,6 +4,7 @@ import type { SessionSnapshot } from './types';
 import type { Acte, Scene } from '../../types/trame.types';
 import { lireLaPaniqueAlien } from '../dice/systemes/paniqueAlien';
 import { gmToast } from '../../stores/useToastStore';
+import { jaugesDeLaCampagne } from '../clock/logic/horlogeDeLaCampagne';
 
 /**
  * Clore le journal quand une séance se termine.
@@ -105,7 +106,7 @@ function releverLEtatDeFin(
       porter ce qu'elle disait CE SOIR-LA. *C'est la meme regle que la duree
       jouee d'une scene : ce qui n'est pas releve au moment ne se retrouve pas.*
     */
-    const clocks = (magasinDHorloges()?.tensions ?? [])
+    const clocks = jaugesDeLaSeance(campaignId)
         .map(c => ({
             name: c.name,
             filled: c.filledSegments,
@@ -180,13 +181,33 @@ function magasinDeSeance() {
     }).useSessionOSStore?.getState();
 }
 
+type JaugeRelevee = {
+    name: string; filledSegments: number; totalSegments: number;
+    sens?: 'remplissage' | 'epuisement';
+};
+
 function magasinDHorloges() {
     return (window as unknown as {
         useClockStore?: { getState: () => {
-            tensions?: {
-                name: string; filledSegments: number; totalSegments: number;
-                sens?: 'remplissage' | 'epuisement';
-            }[];
+            tensions?: JaugeRelevee[];
+            campagneDeLHorloge?: string | null;
+            parCampagne?: Record<string, { tensions: JaugeRelevee[] }>;
         } };
     }).useClockStore?.getState();
+}
+
+/**
+ * **Les jauges de la campagne de la séance**, où qu'elles soient (Clock-OS, § 350, T7) : une
+ * clôture partie en différé, après qu'on a ouvert une autre campagne, ne relève pas les jauges de
+ * l'horloge ouverte — elles ne sont plus les siennes.
+ */
+function jaugesDeLaSeance(campaignId: string | null | undefined): JaugeRelevee[] {
+    const h = magasinDHorloges();
+    if (!h) return [];
+    if (!campaignId) return h.tensions ?? [];
+    return jaugesDeLaCampagne({
+        tensions: h.tensions ?? [],
+        campagneDeLHorloge: h.campagneDeLHorloge ?? null,
+        parCampagne: h.parCampagne ?? {},
+    }, campaignId);
 }

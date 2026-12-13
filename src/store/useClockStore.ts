@@ -24,7 +24,8 @@ import {
     type SensDeLaJauge,
     type UsureDUneJauge,
 } from '../modules/clock/logic/sensDeLaJauge';
-import { disqueLisible, famillesLisibles, migrerLHorloge, VERSION_DE_L_HORLOGE, type DisqueDesAspects, type FamillesChoisies } from '../modules/clock/logic/migrationDeLHorloge';
+import { disqueLisible, famillesLisibles, migrerLHorloge, rangementLisible, VERSION_DE_L_HORLOGE, type DisqueDesAspects, type FamillesChoisies } from '../modules/clock/logic/migrationDeLHorloge';
+import { changerDeCampagne, etatDUsine, type HorlogeDeLaCampagne } from '../modules/clock/logic/horlogeDeLaCampagne';
 import type { FamilleDInstrument } from '../modules/clock/instruments/familles';
 
 /**
@@ -366,6 +367,18 @@ interface ClockState {
      * séances* — d'où l'interrupteur, demandé avec.
      */
     sonnerieDuMinuteur: boolean;
+    /**
+     * **La campagne à qui appartient l'état ouvert** (§ 350, T2) — `null` tant qu'aucune ne l'a
+     * reçu : au premier lancement après la mise à jour, l'état d'aujourd'hui attend la première
+     * campagne ouverte (David, 12/12 : « Dans la campagne ouverte »).
+     */
+    campagneDeLHorloge: string | null;
+    /**
+     * **L'horloge des campagnes fermées**, rangée par identifiant. David, 12/12 : « Tout
+     * Clock-OS » suit la campagne. Ni envoyée aux fenêtres ni aux tablettes : elles ne voient que
+     * l'état ouvert.
+     */
+    parCampagne: Record<string, HorlogeDeLaCampagne>;
 
     // Actions
     setMode: (mode: ClockMode) => void;
@@ -455,6 +468,14 @@ interface ClockState {
     /** Définit la date fantastique (répercute sur le timestamp) */
     setFantasyDate: (date: Partial<FantasyDate>) => void;
 
+    // Campagne (§ 350, T2)
+    /**
+     * **Ouvre l'horloge d'une campagne** : range celle de la campagne quittée (minuteur en pause) et
+     * reprend celle de la campagne ouverte, ou l'état d'usine — en un seul `set`
+     * (`changerDeCampagne`). Rien si c'est déjà elle, ou si aucune campagne n'est ouverte.
+     */
+    ouvrirLaCampagne: (campagneId: string | null) => void;
+
     // Projection Actions
     /** Montre ou cache l'horloge aux joueurs. */
     montrerLHorlogeAuxJoueurs: (vue: boolean) => void;
@@ -519,29 +540,23 @@ function annoncerLaFete(
 export const useClockStore = create<ClockState>()(
     persist(
         (set, get) => ({
-            mode: 'realtime',
-            theme: 'modern',
-
-            timestamp: Date.now(),
-
-            timerDuration: 0,
-            timerRemaining: 0,
-            timerIsRunning: false,
-            timerLabel: '',
-
-
-            activeCalendarId: null,
+            /*
+              **L'état de départ vient d'un seul endroit** (§ 350, T2) : `etatDUsine`, qui sert aussi
+              de départ à toute campagne sans horloge rangée. Deux listes de valeurs de départ
+              finiraient par diverger.
+            */
+            ...etatDUsine(),
             calendars: {},
             availableCalendars: [],
-
-            tensions: [],
-            horlogeVueParLesJoueurs: true,
-            minuteurVuParLesJoueurs: true,
-            instruments: { horloge: null, minuteur: null },
-            disqueDesAspects: 'heure',
             familleDeLaCampagne: null,
             jeuDeLaCampagne: null,
-            sonnerieDuMinuteur: true,
+            campagneDeLHorloge: null,
+            parCampagne: {},
+
+            ouvrirLaCampagne: (campagneId) => {
+                const patch = changerDeCampagne(get(), campagneId);
+                if (patch) set(patch);
+            },
 
             setMode: (mode) => set({ mode }),
             setTheme: (theme) => set({ theme }),
@@ -1012,7 +1027,10 @@ export const useClockStore = create<ClockState>()(
                 minuteurVuParLesJoueurs: state.minuteurVuParLesJoueurs,
                 instruments: state.instruments,
                 disqueDesAspects: state.disqueDesAspects,
-                sonnerieDuMinuteur: state.sonnerieDuMinuteur
+                sonnerieDuMinuteur: state.sonnerieDuMinuteur,
+                /* § 350, T2 : à qui appartient l'état ouvert, et les campagnes fermées. */
+                campagneDeLHorloge: state.campagneDeLHorloge,
+                parCampagne: state.parCampagne,
             }),
             /*
               **Version 1, 07/12/2026 : l'horloge et le minuteur se séparent.**
@@ -1045,6 +1063,8 @@ export const useClockStore = create<ClockState>()(
                 /* Un choix de famille abîmé dans le stockage, même à la bonne version, vaut « automatique ». */
                 if (etat) etat.instruments = famillesLisibles(etat.instruments);
                 if (etat) etat.disqueDesAspects = disqueLisible(etat.disqueDesAspects);
+                /* § 350 : un rangement abîmé, même à la bonne version, se relit sans faire tomber l'ouverture. */
+                if (etat) Object.assign(etat, rangementLisible(etat as unknown as Record<string, unknown>));
                 if (etat && !horodatageValide(etat.timestamp)) {
                     console.warn(
                         `[Clock-OS] Horodatage persisté inutilisable (${String(etat.timestamp)}) — `

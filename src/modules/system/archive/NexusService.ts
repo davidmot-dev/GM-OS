@@ -36,6 +36,8 @@ import { instantaneAvant } from '../../session/logic/SessionBackupManager';
 import { Logger } from '../../../utils/logger';
 import { extraireLesSatellites, injecterLesSatellites } from './satellitesDeLaCampagne';
 import { useSessionOSStore } from '../../session/useSessionOSStore';
+import { useClockStore } from '../../../store/useClockStore';
+import { horlogesAEmporter, horlogesApresImport } from '../../clock/logic/horlogesDansLArchive';
 import { useBestiaireStore } from '../../combat/useBestiaireStore';
 import { useMediaStore } from '../../../stores/useMediaStore';
 import { useSoundStore } from '../../sound/useSoundStore';
@@ -349,6 +351,8 @@ export class NexusService {
             atmospheres,           // Niveau 5 : Sound pads
             playlists,             // Niveau 5 : Music playlists
             ...(echellesDesCartes ? { echellesDesCartes } : {}),
+            // Son horloge et son calendrier (Clock-OS, § 350, T5) : absents si elle n'en a jamais eu.
+            ...horlogesAEmporter(useClockStore.getState(), campaignId),
         };
     }
 
@@ -1584,6 +1588,14 @@ export class NexusService {
                 ...(echelle ? { echelle, gridSize: echelle.caseEnPixels } : {}),
             });
         }
+
+        /*
+          **L'horloge de la campagne** (Clock-OS, § 350, T5) : rangée sous l'identifiant que porte
+          l'archive — le nouveau, pour une copie —, ou à la place de l'état ouvert si c'est cette
+          campagne qui est ouverte. Une archive d'avant ne touche à aucune horloge.
+        */
+        const horloge = horlogesApresImport(useClockStore.getState(), campaignId, state);
+        if (horloge) useClockStore.setState(horloge);
     }
 
     /**

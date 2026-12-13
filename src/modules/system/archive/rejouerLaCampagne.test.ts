@@ -89,6 +89,51 @@ describe('effacer le parcours', () => {
     });
 });
 
+/*
+  Clock-OS, § 350, T5 — David, 13/12/2026 : « Jauges remises au départ ». Les jauges préparées
+  restent, chacune revient à son départ ; le minuteur est remis ; l'heure et le calendrier restent.
+*/
+describe('effacer le parcours : les horloges reviennent au départ', () => {
+    const horloges = {
+        mode: 'static', theme: 'modern', timestamp: 123_456, activeCalendarId: 'harptos',
+        timerDuration: 300, timerRemaining: 12, timerIsRunning: true, timerLabel: 'Bombe',
+        tensions: [
+            { id: 'rituel', name: 'Le rituel', totalSegments: 8, filledSegments: 5, rappel: { texte: 'Il approche', traite: true } },
+            { id: 'vivres', name: 'Vivres', totalSegments: 6, filledSegments: 1, sens: 'epuisement', forme: 'barre' },
+        ],
+        horlogeVueParLesJoueurs: true, minuteurVuParLesJoueurs: false,
+        instruments: { horloge: null, minuteur: null }, disqueDesAspects: 'heure', sonnerieDuMinuteur: true,
+    };
+    const r = effacerLeParcours({ ...ETAT, horloges } as unknown as NexusCampaignState);
+
+    it('chaque jauge revient à son départ : vide, ou pleine pour un consommable ; son rappel est réarmé', () => {
+        expect(r.horloges?.tensions).toEqual([
+            { id: 'rituel', name: 'Le rituel', totalSegments: 8, filledSegments: 0, rappel: { texte: 'Il approche' } },
+            { id: 'vivres', name: 'Vivres', totalSegments: 6, filledSegments: 6, sens: 'epuisement', forme: 'barre' },
+        ]);
+    });
+
+    it('le minuteur est remis à sa durée et arrêté', () => {
+        expect(r.horloges).toMatchObject({ timerRemaining: 300, timerIsRunning: false, timerDuration: 300, timerLabel: 'Bombe' });
+    });
+
+    it('l’heure, le calendrier et les réglages restent', () => {
+        expect(r.horloges).toMatchObject({ mode: 'static', timestamp: 123_456, activeCalendarId: 'harptos', minuteurVuParLesJoueurs: false });
+    });
+
+    it('une archive sans horloge n’en reçoit pas', () => {
+        expect(effacerLeParcours(ETAT)).not.toHaveProperty('horloges');
+    });
+
+    it('une horloge abîmée ne fait pas planter la nouvelle partie', () => {
+        const abimee = { ...horloges, tensions: [null, 'texte', horloges.tensions[0]] };
+        const relue = effacerLeParcours({ ...ETAT, horloges: abimee } as unknown as NexusCampaignState);
+        expect(relue.horloges?.tensions.map(j => j.id)).toEqual(['rituel']);
+        expect(() => effacerLeParcours({ ...ETAT, horloges: { tensions: 'abîmé' } } as unknown as NexusCampaignState)).not.toThrow();
+        expect(effacerLeParcours({ ...ETAT, horloges: 'abîmé' } as unknown as NexusCampaignState).horloges).toBe('abîmé');
+    });
+});
+
 describe('rejouer la campagne', () => {
     let n = 0;
     const neuf = (p: string) => `${p}-neuf-${++n}`;

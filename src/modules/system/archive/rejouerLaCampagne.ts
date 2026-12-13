@@ -1,5 +1,7 @@
 import type { NexusCampaignState } from './nexus.types';
 import { clonerLaCampagne, type Fabrique } from './clonerLaCampagne';
+import { horlogeAuDepart } from '../../clock/logic/horlogesDansLArchive';
+import { horlogeLisible } from '../../clock/logic/migrationDeLHorloge';
 
 /**
  * **Rejouer une campagne** — lot E4 du chantier des archives (2026-10-19,
@@ -43,8 +45,17 @@ export function effacerLeParcours(state: NexusCampaignState): NexusCampaignState
           que « Nouveau scénario » remet : c'est une partie qui recommence.
         */
         reservesDeTable: {},
+        /*
+          Clock-OS (§ 350, T5) — David, 13/12/2026 : « Jauges remises au départ ». Les jauges
+          préparées restent, leur avancement part ; le minuteur est remis. Relue d'abord : une
+          archive venue d'ailleurs peut porter une horloge abîmée, et rejouer ne doit pas planter.
+        */
+        ...(estUnObjet(state.horloges) ? { horloges: horlogeAuDepart(horlogeLisible(state.horloges)) } : {}),
     };
 }
+
+const estUnObjet = (valeur: unknown): valeur is Record<string, unknown> =>
+    !!valeur && typeof valeur === 'object' && !Array.isArray(valeur);
 
 /**
  * La campagne à rejouer : une copie (nouveaux identifiants partout, lot E3),

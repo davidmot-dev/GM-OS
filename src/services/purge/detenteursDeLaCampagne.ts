@@ -8,6 +8,8 @@ import { useCombatStore } from '../../modules/combat/useCombatStore';
 import { useSoundStore } from '../../modules/sound/useSoundStore';
 import { useLightStore } from '../../modules/light/useLightStore';
 import { tuilePorteUnEtat } from '../../modules/light/logic/tuilePorteUnEtat';
+import { useClockStore } from '../../store/useClockStore';
+import { horlogeDeLaCampagne, oublierLaCampagne } from '../../modules/clock/logic/horlogeDeLaCampagne';
 import type { Detenteur } from './typesDeLaPurge';
 
 /**
@@ -232,6 +234,25 @@ export const LES_DETENTEURS_DE_CAMPAGNE: Detenteur<CibleCampagne>[] = [
             }
             return { scenes };
         }),
+    },
+    /*
+      **Clock-OS** — § 350, T6 (13/12/2026). Depuis que l'horloge suit la campagne (David, 12/12 :
+      « Tout Clock-OS »), chaque campagne a la sienne : jauges, heure, minuteur, calendrier choisi.
+      Elle part avec la campagne. Si c'est elle qui est ouverte, Clock-OS repart à l'usine, sans
+      propriétaire. La bibliothèque des calendriers, commune, reste.
+    */
+    {
+        module: 'Clock-OS',
+        recenser: (cible) => {
+            const sienne = horlogeDeLaCampagne(useClockStore.getState(), cible.id);
+            return sienne
+                ? [compte('horloge (heure, minuteur, réglages)', 1), compte('jauges', sienne.tensions.length)]
+                : [];
+        },
+        purger: (cible) => {
+            const oubli = oublierLaCampagne(useClockStore.getState(), cible.id);
+            if (oubli) useClockStore.setState(oubli);
+        },
     },
 ];
 

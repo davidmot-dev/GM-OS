@@ -110,7 +110,9 @@ export const FullSessionSchema = z.object({
         /* Le journal de seance — absent de toute sauvegarde jusqu'au 2026-09-12. */
         journal: z.object({ journals: z.array(z.any()) }).optional(),
         web: z.object({ links: z.array(WebLinkSchema) }).optional(),
-        clock: z.object({ timestamp: z.number() }).optional(),
+        /* Tout Clock-OS depuis le 13/12/2026 (§ 350, T4) : sans `passthrough`, Zod jetterait les
+           jauges et les calendriers à la relecture, et ne rendrait que l'heure. */
+        clock: z.object({ timestamp: z.number() }).passthrough().optional(),
         ambient: z.object({ tracks: z.array(z.any()) }).optional(),
         whiteboard: z.object({ paths: z.array(z.any()) }).optional(),
         /*

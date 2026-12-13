@@ -205,6 +205,14 @@ export interface NexusCampaignState extends SatellitesDeLaCampagne {
      */
     echellesDesCartes?: Record<string, import('../../map/echelle/echelle').EchelleDeCarte>;
     /**
+     * **L'horloge de la campagne** (Clock-OS, § 350, T5, 13/12/2026) : jauges, heure, minuteur
+     * (arrêté), calendrier choisi et réglages. Facultative : une archive d'avant s'importe, et sa
+     * campagne démarre aux réglages d'usine.
+     */
+    horloges?: import('../../clock/logic/horlogeDeLaCampagne').HorlogeDeLaCampagne;
+    /** La définition du calendrier que la campagne a choisi, pour une bibliothèque qui ne l'a pas. */
+    calendrierChoisi?: import('../../../store/useClockStore').FantasyCalendar;
+    /**
      * Niveau 4 — Snapshot des SheetTemplates personnalisés requis.
      */
     requiredTemplateData?: import('../../../data/defaultSheetTemplates').SheetTemplate[];

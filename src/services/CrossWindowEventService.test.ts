@@ -218,6 +218,31 @@ describe('filtrage des messages', () => {
         expect(stores.clock.getState().timerRemaining).toBe(42);
     });
 
+    /*
+      § 350, T3 (Clock-OS voyage avec la campagne) : après un changement de campagne, une fenêtre
+      secondaire peut encore tenir les jauges de l'ancienne. Le meneur ne les reprend pas, et ce
+      qu'il diffuse ne porte pas le rangement des autres campagnes.
+    */
+    it('le meneur n’adopte pas les jauges d’une fenêtre secondaire (§ 350)', () => {
+        crossWindowSync.init(true);
+        const deB = [{ id: 'b', name: 'B', totalSegments: 4, filledSegments: 1 }];
+        stores.clock.setState({ tensions: deB });
+        receive('clock', { tensions: [{ id: 'a', name: 'A', totalSegments: 4, filledSegments: 3 }] });
+        expect(stores.clock.getState().tensions).toEqual(deB);
+    });
+
+    it('la diffusion de l’horloge ne porte pas le rangement des campagnes (§ 350)', () => {
+        crossWindowSync.init(true);
+        channel().posted.length = 0;
+        stores.clock.setState({ tensions: [], campagneDeLHorloge: 'a', parCampagne: { b: { tensions: [] } } } as never);
+        // Le magasin factice n'appelle pas ses abonnés : on appelle celui que le relais a posé.
+        stores.clock.subscribe.mock.calls.at(-1)![0](stores.clock.getState());
+        const envoi = channel().posted.filter(m => m.type === 'clock').pop();
+        expect(envoi).toBeDefined();
+        expect(envoi!.payload).not.toHaveProperty('parCampagne');
+        expect(envoi!.payload).not.toHaveProperty('campagneDeLHorloge');
+    });
+
     it('une fenêtre secondaire dessine la règle que le meneur lui envoie (T18)', () => {
         crossWindowSync.init(false);
         const mesure = { regle: null, cercles: { centre: { x: 5, y: 5 }, cercles: [{ category: 'Courte', label: 'Courte', rayonEnPixels: 40 }], auDela: null } };

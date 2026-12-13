@@ -5,6 +5,7 @@ import { useNPCStore } from '../modules/npc/useNPCStore';
 import { useWebStore } from '../modules/web/useWebStore';
 import { useAmbientStore } from '../modules/ambient/useAmbientStore';
 import { useClockStore } from './useClockStore';
+import { horlogesDeLaSauvegarde, restaurationDeLHorloge } from '../modules/clock/logic/sauvegardeDeLHorloge';
 import { useWhiteboardStore } from '../modules/whiteboard/useWhiteboardStore';
 import { gmToast } from '../stores/useToastStore';
 import { validateSession, type FullSession } from '../types/schemas';
@@ -91,9 +92,12 @@ export function construireLaSauvegarde() {
             ambient: {
                 tracks: ambientState.tracks,
             },
-            clock: {
-                timestamp: clockState.timestamp,
-            },
+            /*
+              **Tout Clock-OS, depuis le 13/12/2026** (§ 350, T4) : jusque-là, l'heure seule. Les
+              jauges et les calendriers n'étaient dans aucune sauvegarde, et depuis qu'ils suivent
+              la campagne, les campagnes fermées non plus.
+            */
+            clock: horlogesDeLaSauvegarde(clockState),
             whiteboard: {
                 paths: whiteboardState.paths,
             },
@@ -392,8 +396,15 @@ export const SessionService = {
                 useNPCStore.setState(npc);
             }
             if (data.modules.web) useWebStore.setState(data.modules.web);
-            if (data.modules.clock) {
-                useClockStore.setState(data.modules.clock);
+            /*
+              Une sauvegarde d'avant (l'heure seule) ou vide n'efface aucune jauge : la règle vit
+              dans `restaurationDeLHorloge` (§ 350, T4). Puis l'horloge ouverte est remise à la
+              campagne ouverte : la sauvegarde peut avoir été prise sur une autre.
+            */
+            const horloge = restaurationDeLHorloge(data.modules.clock, useClockStore.getState());
+            if (horloge) {
+                useClockStore.setState(horloge);
+                useClockStore.getState().ouvrirLaCampagne(useSessionOSStore.getState().activeCampaignId);
             }
             /*
               **Une bibliothèque vide n'en remplace jamais une pleine.** Une

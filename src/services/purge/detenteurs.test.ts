@@ -11,6 +11,7 @@ import type { QuestionNotee } from '../../modules/ai/lacunes/useJournalDesLacune
 import type { CibleCampagne } from './detenteursDeLaCampagne';
 import type { CiblePilote } from './detenteursDuPilote';
 import type { Detenteur } from './typesDeLaPurge';
+import { etatDUsine, type HorlogeDeLaCampagne } from '../../modules/clock/logic/horlogeDeLaCampagne';
 
 /**
  * **Ce que chaque détenteur rend, et surtout ce qu'il ne rend pas.**
@@ -88,6 +89,7 @@ const bestiaire = magasin(() => ({
 const gemmes = magasin(() => ({ gems: [] as Pick<GemDefinition, 'id' | 'name' | 'systemOverrides'>[] }));
 const ulanzi = magasin(() => ({ selection: {} as Record<string, unknown> }));
 const lacunes = magasin(() => ({ questions: [] as QuestionNotee[] }));
+const horloges = magasin(() => ({ ...etatDUsine(1_000), campagneDeLHorloge: null as string | null, parCampagne: {} as Record<string, HorlogeDeLaCampagne>, calendars: {} }));
 
 vi.mock('../../modules/session/useSessionOSStore', () => ({ useSessionOSStore: session }));
 vi.mock('../../modules/journal/useJournalStore', () => ({ useJournalStore: journal }));
@@ -102,6 +104,7 @@ vi.mock('../../modules/combat/useBestiaireStore', () => ({ useBestiaireStore: be
 vi.mock('../../stores/useGemStore', () => ({ useGemStore: gemmes }));
 vi.mock('../../modules/ulanzi/useUlanziStore', () => ({ useUlanziStore: ulanzi }));
 vi.mock('../../modules/ai/lacunes/useJournalDesLacunes', () => ({ useJournalDesLacunes: lacunes }));
+vi.mock('../../store/useClockStore', () => ({ useClockStore: horloges }));
 vi.mock('../../data/defaultSheetTemplates', () => ({
     DEFAULT_SHEET_TEMPLATES: [{ id: 'tpl-integre', name: 'Référence', isBuiltin: true }],
 }));
@@ -118,7 +121,7 @@ const {
 const { recenserLesDetenteurs, purgerLesDetenteurs } = await import('./typesDeLaPurge');
 
 const tous = [session, journal, storyboard, ressources, favoris, musique, combat, son, lumiere,
-    bestiaire, gemmes, ulanzi, lacunes];
+    bestiaire, gemmes, ulanzi, lacunes, horloges];
 
 beforeEach(() => {
     tous.forEach(m => m.remettre());
@@ -234,6 +237,38 @@ describe('les résidus d’une campagne', () => {
         expect(d.recenser(cible)).toEqual([{ sujet: 'réserves suivies', compte: 1 }]);
         d.purger(cible);
         expect(Object.keys(ressources.lire().reserves)).toEqual(['c2']);
+    });
+
+    /* Clock-OS, § 350, T6 (C11) : l'horloge de la campagne part avec elle. */
+    it('Clock-OS rend l’horloge rangée de la campagne, et laisse celles des autres', () => {
+        const jauges = [{ id: 'j1', name: 'Rituel', totalSegments: 8, filledSegments: 3 }, { id: 'j2', name: 'Garde', totalSegments: 4, filledSegments: 0 }];
+        horloges.setState({ campagneDeLHorloge: 'c2', parCampagne: { c1: { ...etatDUsine(5), tensions: jauges }, c3: etatDUsine(6) } });
+        const d = detenteur(LES_DETENTEURS_DE_CAMPAGNE, 'Clock-OS');
+
+        expect(d.recenser(cible)).toEqual([
+            { sujet: 'horloge (heure, minuteur, réglages)', compte: 1 },
+            { sujet: 'jauges', compte: 2 },
+        ]);
+        d.purger(cible);
+        expect(Object.keys(horloges.lire().parCampagne)).toEqual(['c3']);
+        expect(horloges.lire().campagneDeLHorloge).toBe('c2');
+    });
+
+    it('Clock-OS remet à l’usine, sans propriétaire, l’horloge ouverte de la campagne supprimée', () => {
+        horloges.setState({ campagneDeLHorloge: 'c1', tensions: [{ id: 'j1', name: 'Rituel', totalSegments: 8, filledSegments: 3 }], timerLabel: 'Bombe' });
+        const d = detenteur(LES_DETENTEURS_DE_CAMPAGNE, 'Clock-OS');
+
+        expect(d.recenser(cible)).toEqual([
+            { sujet: 'horloge (heure, minuteur, réglages)', compte: 1 },
+            { sujet: 'jauges', compte: 1 },
+        ]);
+        d.purger(cible);
+        expect(horloges.lire()).toMatchObject({ campagneDeLHorloge: null, tensions: [], timerLabel: '' });
+    });
+
+    it('Clock-OS ne recense rien pour une campagne qui n’a jamais eu d’horloge', () => {
+        horloges.setState({ campagneDeLHorloge: 'c2', parCampagne: {} });
+        expect(detenteur(LES_DETENTEURS_DE_CAMPAGNE, 'Clock-OS').recenser(cible)).toEqual([]);
     });
 
     it('le recensement ne montre aucun module qui n’a rien', () => {

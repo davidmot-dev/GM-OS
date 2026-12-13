@@ -39,6 +39,7 @@ import { useLumiereQuiSuitLaVoix } from '../modules/light/hooks/useLumiereQuiSui
 import { useSonDeLaVideoProjetee } from '../modules/image/useSonDeLaVideoProjetee';
 import { useCorpusDeLaCampagne } from '../modules/session/hooks/useCorpusDeLaCampagne';
 import { useBattementDuMinuteur } from '../modules/clock/useBattementDuMinuteur';
+import { suivreLaCampagneOuverte } from '../modules/clock/suivreLaCampagneOuverte';
 import { familleDuJeuEtDuCosm } from '../modules/clock/instruments/variantesDeTorg';
 import { idsDesCosmsCourants } from '../modules/session/logic/cosmsCourants';
 import { useClockStore } from '../store/useClockStore';
@@ -145,6 +146,13 @@ const Shell: React.FC<ShellProps> = ({ children }) => {
     React.useEffect(() => {
         useClockStore.setState({ familleDeLaCampagne: familleDuJeuEtDuCosm(jeuDeLaCampagne, premierCosm), jeuDeLaCampagne });
     }, [jeuDeLaCampagne, premierCosm]);
+
+    /*
+      **L'horloge suit la campagne ouverte** (§ 350, T3, 13/12/2026 — David, 12/12 : « Tout
+      Clock-OS » voyage avec la campagne). Ici, dans la fenêtre du meneur seulement : les autres
+      fenêtres reçoivent l'horloge échangée par le relais, et ne la rangent jamais elles-mêmes.
+    */
+    React.useEffect(() => suivreLaCampagneOuverte(), []);
 
     /*
       **Et le minuteur bat ici pour exactement la même raison.** Il descendait

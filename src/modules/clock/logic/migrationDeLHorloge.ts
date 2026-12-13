@@ -22,13 +22,16 @@
  */
 
 import { estUneFamille, type FamilleDInstrument } from '../instruments/familles';
+import { etatDUsine, type EtatRangeDesHorloges, type HorlogeDeLaCampagne } from './horlogeDeLaCampagne';
 
 /**
  * 1 — 07/12/2026 : l'horloge et le minuteur se séparent (T3).
  * 2 — 07/12/2026 : le meneur peut choisir la famille de chaque instrument (T4).
  * 3 — 08/12/2026 : le disque des aspects de la roue de Rêve de Dragon (T6).
+ * 4 — 12/12/2026 : Clock-OS par campagne (chantier § 350, T2) — l'état enregistré n'a pas encore
+ *     de propriétaire, il revient à la première campagne ouverte (décision Q2 de David).
  */
-export const VERSION_DE_L_HORLOGE = 3;
+export const VERSION_DE_L_HORLOGE = 4;
 
 /** Le choix du meneur pour chaque instrument ; `null` = automatique, la famille du jeu. */
 export interface FamillesChoisies {
@@ -78,7 +81,41 @@ export function migrerLHorloge(enregistre: unknown, version: number): Enregistre
     etat.instruments = famillesLisibles(etat.instruments);
     /* Version 3 : pas de disque avant elle — il suit l'heure en cours. */
     etat.disqueDesAspects = disqueLisible(etat.disqueDesAspects);
+    /* Version 4 : ni propriétaire ni rangement avant elle ; un rangement abîmé se relit. */
+    Object.assign(etat, rangementLisible(etat));
     return etat;
+}
+
+/**
+ * **Le rangement des campagnes, relu sans confiance** (§ 350, T2). Un propriétaire qui n'est pas
+ * une chaîne vaut « aucun » ; une entrée qui n'est pas un objet est écartée ; une entrée incomplète
+ * ou abîmée est complétée à l'usine, champ par champ — rien de ce qui se lit n'est jeté, et rien
+ * ne fait tomber l'ouverture de Clock-OS.
+ */
+export function rangementLisible(etat: Enregistre): EtatRangeDesHorloges {
+    const campagneDeLHorloge = typeof etat.campagneDeLHorloge === 'string' ? etat.campagneDeLHorloge : null;
+    const brut = etat.parCampagne && typeof etat.parCampagne === 'object' && !Array.isArray(etat.parCampagne)
+        ? etat.parCampagne as Record<string, unknown> : {};
+    const parCampagne: Record<string, HorlogeDeLaCampagne> = {};
+    for (const [id, entree] of Object.entries(brut)) {
+        if (!entree || typeof entree !== 'object' || Array.isArray(entree)) continue;
+        parCampagne[id] = horlogeLisible(entree as Enregistre);
+    }
+    return { campagneDeLHorloge, parCampagne };
+}
+
+/** Une horloge de campagne relue : complétée à l'usine, chaque champ douteux remis droit. Lue aussi par la restauration d'une sauvegarde (§ 350, T4). */
+export function horlogeLisible(entree: Enregistre): HorlogeDeLaCampagne {
+    const usine = etatDUsine();
+    return {
+        ...usine,
+        ...(entree as Partial<HorlogeDeLaCampagne>),
+        mode: (MODES_DE_L_HEURE as readonly unknown[]).includes(entree.mode) ? entree.mode as HorlogeDeLaCampagne['mode'] : usine.mode,
+        timestamp: typeof entree.timestamp === 'number' && Number.isFinite(entree.timestamp) ? entree.timestamp : usine.timestamp,
+        tensions: Array.isArray(entree.tensions) ? entree.tensions as HorlogeDeLaCampagne['tensions'] : [],
+        instruments: famillesLisibles(entree.instruments),
+        disqueDesAspects: disqueLisible(entree.disqueDesAspects),
+    };
 }
 
 function reprendreLaVersion0(etat: Enregistre): void {

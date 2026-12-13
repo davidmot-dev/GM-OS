@@ -115,7 +115,7 @@ const HORS_PERIMETRE: Record<string, string> = {
     useRoundDeDegenesisStore: 'Le round de Degenesis d’un combat en cours : Égo déclaré, actions et bonus du round, rien à son nom de campagne.',
     useInitiativeDeTravellerStore: 'La Tactique et l’embuscade de Traveller d’un combat en cours, déclarées par le meneur avant le jet : rien à son nom de campagne.',
     useJetsLiesDeDegenesisStore: 'Les jets liés de Degenesis en attente : aides, reports de combinaison et actions complexes d’une scène, rien à son nom de campagne.',
-    useClockStore: 'Les jauges et calendriers — ils ne portent pas d’identifiant de campagne.',
+    useClockStore: 'Déclaré dans le registre de campagne depuis le 13/12/2026 (§ 350, T6) : l’horloge de chaque campagne part avec elle ; la bibliothèque des calendriers, commune, reste.',
     useSessionStore: 'L’ancien magasin de session, sans rattachement.',
     useTacticalAIStore: 'Les réglages de l’IA tactique, communs.',
     useTaxonomyStore: 'La taxonomie des décors, commune.',
