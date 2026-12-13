@@ -1,0 +1,55 @@
+# État et reprise — 13/12/2026 (soir)
+
+> Claude Code. Sujets du soir : les deux constats Blade Runner du 07/11, la relecture des corpus
+> 2d20 et SRD YZE (registre § 339, ligne 274), la ligne 279 du registre. Tout est commité et sur
+> `production` (`18bdcf26`, `47dc91a6`, `7d53d05a`).
+
+## Ce que la session a produit
+
+- **Les deux constats Blade Runner du 07/11 étaient déjà corrigés** (`18bdcf26`, § 1 bis). La clé
+  `_gmos_blade_runner` est réservée depuis le 15/11 (`CLES_RESERVEES_DE_LA_FICHE`). `hpQuiSuitLaFiche`
+  existe depuis le 24/11 (`af8a3eb4`). Rejoué avec le pilote Blade Runner 2.1.0 : Santé 8 → 7 donne
+  hp 7/8 ; Sang-froid 5 → 4 laisse hp inchangé.
+- **Corpus 2d20 relu 19 sur 19, SRD YZE 17 sur 17** (`47dc91a6`, § 339). Sources : les SRD de
+  `\\CLOUDDAVID\Media\Jeux de Rôle\04. Générique`. Toutes les fiches sont corrigées, sauf une fiche
+  YZE conforme. Les corrections les plus lourdes :
+  - la remise à zéro des jauges des tâches et conséquences étendues, inventée ;
+  - l'échelle de couvert « de un à quatre dés », inventée ;
+  - la jauge de Fatigue bornée ;
+  - la création de personnage 2d20 ;
+  - les cinq coûts de la poussée du YZE.
+- **Registres des livres créés** : `docs/systems/2d20/livres.json` (huit chapitres, clé `jeu`) et
+  `docs/systems/srd-yze/livres.json`. PDF = imprimée pour les deux.
+- **Compte des fiches non relues** : plus aucune fiche `relu: false` dans `docs/systems/`, hors deux
+  brouillons (`argyropee/drafts`, `noc/drafts`) et les archives `rules-v1/`.
+- **Ligne 279 du registre close** (`7d53d05a`) : Maléfices 2.2.0 avait été essayée le 09/12.
+
+## Par quoi reprendre
+
+Il n'y a aucun chantier que l'agent puisse avancer seul. Les essais de David attendus sont aux
+lignes 288 à 284 (§ 353 T6, § 352 T5, § 351 T9, § 350 T10, § 349), 282 et 267. Au § 1 bis, trois
+constats restent ouverts :
+
+1. **Le push sans validation du 13/12** : `47dc91a6` et `7d53d05a` sont arrivés sur GitHub
+   4 s après le push de Claude, qui ne portait que `18bdcf26`. Auteur non identifié ; Codex
+   tournait. David vérifie de son côté.
+2. **Le code d'un `pre` multiplié deux fois** par « Chiffres et code », hors de `.prose`. Défaut
+   latent depuis le 05/09 ; aucun `pre` écrit à la main dans `src/`.
+3. **Les captures de référence périmées**, laissées de côté par David le 13/12.
+
+## Ce qu'il ne faut pas repayer
+
+- **La validation du push lit l'arbre de travail, pas le commit.** Le premier push de `18bdcf26`
+  a échoué à cause de fiches relues mais non commitées : les notes de relecture faisaient
+  déborder deux groupes de la borne de la Forge (2d20 21 310, YZE 21 216 pour 21 024).
+  - Remède : `npx vitest run src/modules/forge/rules/corpusDerivable.test.ts --maxWorkers=4`
+    **avant** de pousser dès qu'un corpus est touché. Raccourcir en retirant les doublons entre
+    « Résolution des jets » et « Degrés de réussite », pas en relevant la borne.
+  - Ne pas couper la sortie du push par `| tail -5` : la cause de l'échec disparaît. Écrire la
+    sortie complète dans un fichier.
+- **Lire le SRD 2d20 avec `pdftotext`** : pypdf colle les mots et double le texte. Chaque chapitre
+  est paginé à part ; dans les notes, citer « Ch3 p. 12 ».
+- **Les fiches YZE citent une édition française absente du NAS**
+  (`yearzeroengine-srd-v1.0-fr.pdf`). La relecture s'est faite sur la v1.0 anglaise.
+- **Compter les constats ouverts du § 1 bis** demande de chercher les entrées datées
+  (`**JJ/MM/AAAA —`) sans ✅. Une recherche sur les puces ou les tableaux les manque.
