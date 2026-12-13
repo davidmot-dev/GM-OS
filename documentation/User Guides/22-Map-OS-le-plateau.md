@@ -158,7 +158,7 @@ et vos zones sur la carte entière, rallumez-le, et jouez. Les joueurs n'ont rie
 > Le blanc reste le défaut : rien ne change sur les cartes d'aujourd'hui.
 
 La grille suit la projection : taille, opacité, couleur, décalage et activation partent chez les
-joueurs.
+joueurs — **chacun seul, dès que vous le changez** (voir *Projeter*, plus bas).
 
 > ✅ **Depuis le 2026-12-12, la taille se règle au pixel près** (curseur de 20 à 200 px, plus de pas
 > de 10), et **chaque carte garde la sienne** : une carte jamais vue ne reprend plus la grille de
@@ -430,6 +430,18 @@ Projection**.
   zones, la météo, l'heure, les pings, le son de la carte, la règle et les cercles de portée.
 - **Ce qui ne part pas** : vos outils, votre panneau, le tracé en cours, et le brouillard que vous
   avez éteint pour vous.
+- **Chaque réglage part seul, au moment où vous le faites** : la couleur ou l'opacité de la grille,
+  le volume d'une carte vidéo, une zone de danger posée, déplacée ou retirée.
+- **Ce que la table vous renvoie** : du projecteur et du Player Hub, **seuls les pings et les pions
+  déplacés** reviennent chez vous. Le ping d'un joueur ne change rien d'autre — ni la grille, ni la
+  carte, ni le brouillard, ni le son.
+
+> ✅ **Corrigé le 2026-12-13.** La couleur, l'opacité, le volume et les zones de danger attendaient
+> un autre changement pour partir au projecteur et au Player Hub. Et la fenêtre d'un joueur, à son
+> premier ping, renvoyait sa copie de tout l'écran, que Map-OS reprenait : **la grille pouvait
+> revenir à son ancienne couleur** à la table, jusqu'au réglage suivant. Vos réglages, eux, n'ont
+> jamais été touchés — seule la copie envoyée à la table l'était. Les tablettes, qui reçoivent
+> toute la grille à chaque envoi, n'étaient pas concernées.
 - **Recadrer la Vue** recentre la carte — **chez vous et chez eux**.
 - **Une fenêtre ouverte en retard se rattrape toute seule** : branchez un moniteur en pleine partie,
   la nouvelle fenêtre se synchronise sur l'état courant dès son ouverture.
