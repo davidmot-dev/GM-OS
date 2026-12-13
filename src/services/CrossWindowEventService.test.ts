@@ -303,7 +303,7 @@ describe('flux de la carte — ce qu’une fenêtre secondaire peut dire', () =>
     it('le MJ remonte les positions et pings sans modifier une charge gelée', () => {
         stores.mapUI.setState({ isDraggingToken: false, selectedTokenId: null });
         stores.map.setState({ tokens: [token], projectedTokens: [token], projectionTarget: 'hub' });
-        const ping = { id: 'p1', x: 3, y: 4, color: '#fff', createdAt: 1 };
+        const ping = { id: 'p1', x: 3, y: 4, color: '#fff', createdAt: Date.now() };
         const charge = Object.freeze({
             projectionTarget: null,
             projectedTokens: Object.freeze([{ ...token, x: 70, y: 80 }]),
@@ -362,8 +362,8 @@ describe('flux de la carte — ce qu’une fenêtre secondaire peut dire', () =>
     });
 
     it('mais adopte ses pings — ça, c’est légitime', () => {
-        stores.map.setState({ projectionTarget: 'hub', projectedPings: [] });
-        const ping = { id: 'p-1', x: 10, y: 20, color: '#06b6d4', createdAt: 123 };
+        stores.map.setState({ projectionTarget: 'hub', projectedPings: [], pings: [] });
+        const ping = { id: 'p-1', x: 10, y: 20, color: '#06b6d4', createdAt: Date.now() };
 
         receive('map', { projectionTarget: null, projectedPings: [ping] });
 
@@ -426,7 +426,7 @@ describe('flux de la carte — ce qu’une fenêtre secondaire peut dire', () =>
      */
     it('un ping au projecteur ne change rien d’autre chez le meneur', () => {
         vi.useFakeTimers();
-        const ping = { id: 'p9', x: 1, y: 2, color: '#0f0', createdAt: 9 };
+        const ping = { id: 'p9', x: 1, y: 2, color: '#0f0', createdAt: Date.now() };
         const avant = {
             projectionTarget: 'hub' as const, projectedMapUrl: 'carte.jpg', projectedIsVideo: true,
             projectedFogDataUrl: 'data:image/png;base64,NEUF', projectedGridColor: '#ff0000',

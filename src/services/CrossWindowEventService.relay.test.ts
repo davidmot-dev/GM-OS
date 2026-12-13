@@ -377,7 +377,10 @@ describe('relais — la carte projetée et les échos', () => {
     type Fenetre = Awaited<ReturnType<typeof chargerUneFenetre>>;
     let carteDuMeneur: Fenetre['carte'];
     let carteDuHub: Fenetre['carte'];
-    const ping = { id: 'ping-joueur', x: 5, y: 6, color: '#0f0', createdAt: 1 };
+    /* Daté de l'instant de chaque essai, comme un vrai ping : le meneur écarte ceux qui ont
+       passé leurs trois secondes (§ 1 bis du 13/12, deux pings presque simultanés). */
+    let ping = { id: 'ping-joueur', x: 5, y: 6, color: '#0f0', createdAt: Date.now() };
+    beforeEach(() => { ping = { ...ping, createdAt: Date.now() }; });
     const jeton = { id: 'pj-1', name: 'PJ', avatar: '', x: 10, y: 20, size: 1 };
 
     /** Les charges `map` que le relais a livrées au meneur (fenêtre 1). */
@@ -587,5 +590,49 @@ describe('relais — la carte projetée et les échos', () => {
         await settleWithRelayTimer();
 
         expect(chargesRecuesParLeMeneur()).toContainEqual({ projectedPings: [ping], projectedTokens: [{ ...jeton, x: 99 }] });
+    });
+
+    /*
+     * § 1 bis du 13/12 (revue du § 352) : le meneur remplaçait ses pings par la liste de la fenêtre.
+     * Un ping du meneur pas encore arrivé au projecteur disparaissait quand un joueur pinguait.
+     */
+    it('deux pings presque simultanés : le meneur garde le sien', async () => {
+        await ouvrir('hub');
+        const pingDuMeneur = { ...ping, id: 'ping-meneur' };
+        carteDuMeneur.setState(s => ({ pings: [...s.pings, pingDuMeneur], projectedPings: [...s.projectedPings, pingDuMeneur] }));
+        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
+        await settleWithRelayTimer();
+
+        for (const carte of [carteDuMeneur, carteDuHub]) {
+            expect(carte.getState().projectedPings.map(p => p.id).sort()).toEqual(['ping-joueur', 'ping-meneur']);
+        }
+        expect(carteDuMeneur.getState().pings.map(p => p.id).sort()).toEqual(['ping-joueur', 'ping-meneur']);
+    });
+
+    it('le ping d’un joueur s’éteint chez le meneur, même si sa fenêtre ne le retire jamais', async () => {
+        await ouvrir('hub');
+        const presqueFini = { ...ping, createdAt: Date.now() - 2_900 };
+        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, presqueFini] }));
+        await settleWithRelayTimer();
+        await new Promise(resolve => setTimeout(resolve, 150));
+        await settleWithRelayTimer();
+
+        expect(carteDuMeneur.getState().pings).toEqual([]);
+        expect(carteDuMeneur.getState().projectedPings).toEqual([]);
+        expect(carteDuHub.getState().projectedPings).toEqual([]);
+    });
+
+    it('un ping expiré ne revient pas avec la liste d’une fenêtre', async () => {
+        await ouvrir('hub');
+        const expire = { ...ping, id: 'ping-ancien', createdAt: Date.now() - 5_000 };
+        // Tout ce que le meneur a tenu, pas seulement son état final : il ne doit jamais l'avoir eu.
+        const vus = new Set<string>();
+        const arreter = carteDuMeneur.subscribe(s => s.projectedPings.forEach(p => vus.add(p.id)));
+        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, expire, ping] }));
+        await settleWithRelayTimer();
+        arreter();
+
+        expect([...vus]).toEqual(['ping-joueur']);
+        expect(carteDuMeneur.getState().projectedPings.map(p => p.id)).toEqual(['ping-joueur']);
     });
 });

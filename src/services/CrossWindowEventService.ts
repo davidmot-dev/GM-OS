@@ -1,4 +1,6 @@
 import { useMapStore } from '../modules/map/useMapStore';
+import { DUREE_D_UN_PING } from '../modules/map/dureeDUnPing';
+import type { MapPing } from '../modules/map/types';
 import { caviarderObjectifsAlien } from '../modules/dice/systemes/progressionAlien';
 import { useMapUIStore } from '../modules/map/useMapUIStore';
 import { useWhiteboardStore, type DrawingPath } from '../modules/whiteboard/useWhiteboardStore';
@@ -321,6 +323,34 @@ class CrossWindowEventService {
         );
     }
 
+    /**
+     * **Les pings d'une fenêtre secondaire s'ajoutent à ceux du meneur** — § 1 bis du 13/12, trouvé
+     * à la revue du § 352. Le meneur remplaçait ses pings par la liste de la fenêtre : un ping du
+     * meneur qui n'était pas encore arrivé au projecteur disparaissait quand un joueur pinguait.
+     *
+     * On réunit donc les deux listes par identifiant. Mais un ping n'est retiré que par la fenêtre
+     * qui l'a créé, et son retrait arrive au meneur comme une liste où il manque : réunir sans
+     * plus le garderait pour toujours. D'où deux règles, sur l'horloge commune (toutes les fenêtres
+     * tournent sur la même machine) : un ping qui a passé `DUREE_D_UN_PING` est écarté, et le
+     * meneur programme lui-même le retrait de chaque ping reçu — il s'éteint même si sa fenêtre se
+     * ferme avant.
+     */
+    private reunirLesPings(...lues: Array<MapPing[] | undefined>): MapPing[] {
+        const listes = lues.map(liste => liste ?? []);
+        const maintenant = Date.now();
+        const connus = new Set([...listes[0], ...listes[1]].map(p => p.id));
+        const parIdentifiant = new Map<string, MapPing>();
+        for (const ping of listes.flat()) {
+            const reste = DUREE_D_UN_PING - (maintenant - ping.createdAt);
+            if (reste <= 0) continue;
+            if (!parIdentifiant.has(ping.id) && !connus.has(ping.id)) {
+                setTimeout(() => useMapStore.getState().removePing(ping.id), reste);
+            }
+            parIdentifiant.set(ping.id, ping);
+        }
+        return [...parIdentifiant.values()];
+    }
+
     private applyRemoteUpdate(message: MiseAJourEntreFenetres) {
         this.hasReceivedSharedState = true;
         this.isApplyingRemoteUpdate = true;
@@ -380,7 +410,9 @@ class CrossWindowEventService {
                             }
 
                             if (payload.projectedPings) {
-                                payload.pings = payload.projectedPings;
+                                const pings = this.reunirLesPings(store.pings, store.projectedPings, payload.projectedPings);
+                                payload.projectedPings = pings;
+                                payload.pings = pings;
                             }
                         }
 

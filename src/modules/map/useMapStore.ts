@@ -1,3 +1,4 @@
+import { DUREE_D_UN_PING } from './dureeDUnPing';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { stockageLocalDuMJ } from '../../utils/ecritureReserveeAuMJ';
@@ -463,7 +464,7 @@ export const useMapStore = create<MapState>()(
                 const ping = { id, x, y, color, createdAt: Date.now() };
                 set(state => ({ pings: [...state.pings, ping], projectedPings: [...state.projectedPings, ping] }));
                 if (get().projectionTarget) get().syncToPlayers();
-                setTimeout(() => get().removePing(id), 3000);
+                setTimeout(() => get().removePing(id), DUREE_D_UN_PING);
             },
 
             removePing: (id: string) => set(state => ({
