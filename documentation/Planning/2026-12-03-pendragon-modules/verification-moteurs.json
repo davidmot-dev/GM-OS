@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "etat": "point intermediaire historique, avant les interfaces",
+  "remplacePar": "output/pendragon-modules/verification-finale.json",
+  "tests": {
+    "commande": "npx vitest run --maxWorkers=4 src/modules/modulesDuJeu/pendragon/moteursPendragon.test.ts src/modules/session/components/fields/PanneauDeJet.pendragon.test.tsx src/modules/dice/systemes/inspirationDePendragon.test.ts src/types/clesReserveesDeLaFiche.test.ts",
+    "exitCode": 0, "fichiers": 4, "reussis": 60
+  },
+  "types": { "commande": "npx tsc -b", "exitCode": 0 },
+  "diffCheckFichiersApplicatifsTouches": 0,
+  "nonExecutes": ["application", "export/import des trois registres par l'hote", "captures responsive", "essai de David"],
+  "livraisonPilote": false,
+  "commit": false
+}

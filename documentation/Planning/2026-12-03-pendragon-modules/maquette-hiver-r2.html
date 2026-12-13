@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: Georgia, serif;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "binding": "#2a2e3b",
+            "parchment": "#e8dcc5",
+            "folio": "#f7efdc",
+            "ink": "#30271d",
+            "ink-muted": "#5c4e3d",
+            "heraldic-blue": "#2e547b",
+            "burgundy": "#9b2b32",
+            "antique-gold": "#927747"
+          },
+          fontFamily: {
+            serif: ["Georgia", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#2a2e3b] font-serif text-[#30271d] min-h-screen py-4 px-4">
+<div class="max-w-[1440px] mx-auto bg-[#e8dcc5] rounded-[2px] border border-[#927747] overflow-hidden relative">
+<!-- Subtle Top Corner Vegetal Vines (Restrained Inline SVG) -->
+<svg aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-28 h-20 text-[#927747] opacity-80 z-10" fill="none" viewbox="0 0 120 80">
+<path d="M2 2 C25 8, 35 28, 60 22 C80 17, 92 6, 114 10" stroke="#927747" stroke-width="1.2"></path>
+<path d="M2 2 C12 25, 22 48, 10 74" stroke="#927747" stroke-width="1.2"></path>
+<circle cx="38" cy="20" fill="#2e547b" r="3"></circle>
+<circle cx="62" cy="22" fill="#9b2b32" r="2.5"></circle>
+<circle cx="15" cy="44" fill="#2e547b" r="3"></circle>
+<path d="M24 14 Q28 8 33 13 Q28 18 24 14 Z" fill="#927747"></path>
+<path d="M80 13 Q86 8 90 14 Q84 18 80 13 Z" fill="#927747"></path>
+</svg>
+<svg aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-28 h-20 text-[#927747] opacity-80 z-10" fill="none" viewbox="0 0 120 80">
+<path d="M118 2 C95 8, 85 28, 60 22 C40 17, 28 6, 6 10" stroke="#927747" stroke-width="1.2"></path>
+<path d="M118 2 C108 25, 98 48, 110 74" stroke="#927747" stroke-width="1.2"></path>
+<circle cx="82" cy="20" fill="#2e547b" r="3"></circle>
+<circle cx="58" cy="22" fill="#9b2b32" r="2.5"></circle>
+<circle cx="105" cy="44" fill="#2e547b" r="3"></circle>
+<path d="M96 14 Q92 8 87 13 Q92 18 96 14 Z" fill="#927747"></path>
+<path d="M40 13 Q34 8 30 14 Q36 18 40 13 Z" fill="#927747"></path>
+</svg>
+<!-- Header & Navigation -->
+<header class="w-full bg-[#f7efdc] border-b border-[#927747] relative">
+<!-- Slim ornamental header band -->
+<div class="h-1.5 w-full bg-[#e8dcc5] border-b border-[#927747] flex items-center justify-center">
+<svg aria-hidden="true" class="w-64 h-1.5" fill="none" viewbox="0 0 260 6">
+<line stroke="#927747" stroke-width="1" x1="0" x2="115" y1="3" y2="3"></line>
+<circle cx="130" cy="3" fill="#9b2b32" r="2.2"></circle>
+<circle cx="122" cy="3" fill="#2e547b" r="1.5"></circle>
+<circle cx="138" cy="3" fill="#2e547b" r="1.5"></circle>
+<line stroke="#927747" stroke-width="1" x1="145" x2="260" y1="3" y2="3"></line>
+</svg>
+</div>
+<div class="h-20 w-full px-8 flex items-center justify-between gap-6">
+<div class="flex flex-col justify-center">
+<span class="text-[22px] leading-[28px] font-bold text-[#2e547b]">Les chroniques de l’hiver</span>
+<span class="text-[14px] leading-[18px] text-[#5c4e3d]">Année 510 · Pendragon</span>
+</div>
+<nav class="flex items-center gap-2" data-active-classes="bg-[#2e547b] text-[#f7efdc] font-bold rounded-[2px]">
+<a class="min-h-[44px] px-4 flex items-center text-[16px] font-bold text-[#f7efdc] bg-[#2e547b] border border-[#927747] rounded-[2px] transition-colors" data-path="phase-d-hiver" href="#">Phase d’hiver</a>
+<a class="min-h-[44px] px-4 flex items-center text-[16px] font-bold text-[#30271d] hover:bg-[#e8dcc5] border border-transparent hover:border-[#927747] rounded-[2px] transition-colors" data-path="passions-et-afflictions" href="#">Passions et afflictions</a>
+<a class="min-h-[44px] px-4 flex items-center text-[16px] font-bold text-[#30271d] hover:bg-[#e8dcc5] border border-transparent hover:border-[#927747] rounded-[2px] transition-colors" data-path="honneur-et-faveurs" href="#">Honneur et faveurs</a>
+</nav>
+</div>
+</header>
+<!-- Main Ledger Canvas -->
+<main class="w-full p-5 bg-[#e8dcc5] relative">
+<!-- Subtle Rosette/Shield Watermark in Right Margin -->
+<svg aria-hidden="true" class="pointer-events-none absolute bottom-24 right-8 w-24 h-24 text-[#927747] opacity-15" fill="none" viewbox="0 0 100 100">
+<path d="M50 10 L82 22 V50 C82 70 68 84 50 92 C32 84 18 70 18 50 V22 L50 10 Z" stroke="#927747" stroke-width="2"></path>
+<circle cx="50" cy="48" r="12" stroke="#927747" stroke-width="1.5"></circle>
+<path d="M50 32 V64 M34 48 H66" stroke="#927747" stroke-width="1.5"></path>
+</svg>
+<div class="flex flex-col w-full gap-4">
+<div class="flex flex-col lg:flex-row gap-4 items-start w-full">
+<!-- Left 240px Ledger -->
+<aside class="w-full lg:w-[240px] shrink-0 flex flex-col gap-4">
+<!-- Chevaliers -->
+<section class="bg-[#f7efdc] border border-[#927747] rounded-[2px] p-3 flex flex-col gap-2">
+<div class="flex items-center justify-between pb-1 border-b border-[#927747]/40">
+<h2 class="text-[13px] font-bold uppercase tracking-wider text-[#9b2b32]">Chevaliers</h2>
+<span class="text-[12px] text-[#5c4e3d] tabular-nums">3 actifs</span>
+</div>
+<div class="flex flex-col gap-1.5" id="knight-list">
+<button class="knight-btn min-h-[44px] w-full px-2.5 py-1.5 rounded-[2px] border border-[#927747] bg-[#2e547b] text-[#f7efdc] flex items-center justify-between gap-2 text-left transition-colors" data-knight="Dame Aélis de l’Orme" type="button">
+<div class="flex items-center gap-2 min-w-0">
+<svg aria-hidden="true" class="w-4 h-4 shrink-0 text-[#f7efdc]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"></path>
+</svg>
+<span class="text-[15px] font-bold truncate">Dame Aélis</span>
+</div>
+<span class="text-[12px] font-bold tabular-nums bg-[#9b2b32] text-[#f7efdc] px-1.5 py-0.5 rounded-[2px]">3/11</span>
+</button>
+<button class="knight-btn min-h-[44px] w-full px-2.5 py-1.5 rounded-[2px] border border-[#927747]/60 bg-[#e8dcc5] text-[#30271d] hover:bg-[#f7efdc] flex items-center justify-between gap-2 text-left transition-colors" data-knight="Sire Meirion" type="button">
+<div class="flex items-center gap-2 min-w-0">
+<svg aria-hidden="true" class="w-4 h-4 shrink-0 text-[#9b2b32]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"></path>
+</svg>
+<span class="text-[15px] font-bold truncate">Sire Meirion</span>
+</div>
+<span class="text-[12px] tabular-nums text-[#5c4e3d]">1/11</span>
+</button>
+<button class="knight-btn min-h-[44px] w-full px-2.5 py-1.5 rounded-[2px] border border-[#927747]/60 bg-[#e8dcc5] text-[#30271d] hover:bg-[#f7efdc] flex items-center justify-between gap-2 text-left transition-colors" data-knight="Dame Elen" type="button">
+<div class="flex items-center gap-2 min-w-0">
+<svg aria-hidden="true" class="w-4 h-4 shrink-0 text-[#2e547b]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"></path>
+</svg>
+<span class="text-[15px] font-bold truncate">Dame Elen</span>
+</div>
+<span class="text-[12px] tabular-nums text-[#5c4e3d]">2/11</span>
+</button>
+</div>
+</section>
+<!-- Progression annuelle -->
+<section class="bg-[#f7efdc] border border-[#927747] rounded-[2px] p-3 flex flex-col gap-2">
+<div class="flex items-center justify-between pb-1 border-b border-[#927747]/40">
+<h2 class="text-[13px] font-bold uppercase tracking-wider text-[#9b2b32]">Progression annuelle</h2>
+<span class="text-[12px] text-[#5c4e3d] tabular-nums">3 / 11</span>
+</div>
+<ol class="flex flex-col gap-1">
+<li class="min-h-[36px] px-2 rounded-[2px] flex items-center justify-between text-[#5c4e3d] bg-[#e8dcc5]/60 border border-[#927747]/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#2e547b]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[14px]">1. Solo</span>
+</div>
+</li>
+<li class="min-h-[36px] px-2 rounded-[2px] flex items-center justify-between text-[#5c4e3d] bg-[#e8dcc5]/60 border border-[#927747]/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#2e547b]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[14px]">2. Événements personnels</span>
+</div>
+</li>
+<li class="min-h-[38px] px-2 rounded-[2px] flex items-center justify-between bg-[#2e547b] text-[#f7efdc] border border-[#927747] font-bold">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#f7efdc]" style="font-variation-settings: 'FILL' 1;">stylus</span>
+<span class="text-[14px]">3. Expérience</span>
+</div>
+<span class="text-[11px] uppercase tracking-wider bg-[#9b2b32] text-[#f7efdc] px-1.5 py-0.5 rounded-[2px]">Actif</span>
+</li>
+<li class="min-h-[34px] px-2 rounded-[2px] flex items-center gap-2 text-[#30271d]">
+<span class="w-4 text-center text-[13px] tabular-nums text-[#5c4e3d]">4.</span>
+<span class="text-[14px]">Situation économique</span>
+</li>
+<li class="min-h-[34px] px-2 rounded-[2px] flex items-center gap-2 text-[#30271d]">
+<span class="w-4 text-center text-[13px] tabular-nums text-[#5c4e3d]">5.</span>
+<span class="text-[14px]">Vieillissement</span>
+</li>
+<li class="min-h-[34px] px-2 rounded-[2px] flex items-center gap-2 text-[#30271d]">
+<span class="w-4 text-center text-[13px] tabular-nums text-[#5c4e3d]">6.</span>
+<span class="text-[14px]">Écuyer et entourage</span>
+</li>
+<li class="min-h-[34px] px-2 rounded-[2px] flex items-center gap-2 text-[#30271d]">
+<span class="w-4 text-center text-[13px] tabular-nums text-[#5c4e3d]">7.</span>
+<span class="text-[14px]">Survie des chevaux</span>
+</li>
+<li class="min-h-[34px] px-2 rounded-[2px] flex items-center gap-2 text-[#30271d]">
+<span class="w-4 text-center text-[13px] tabular-nums text-[#5c4e3d]">8.</span>
+<span class="text-[14px]">Formation</span>
+</li>
+<li class="min-h-[34px] px-2 rounded-[2px] flex items-center gap-2 text-[#30271d]">
+<span class="w-4 text-center text-[13px] tabular-nums text-[#5c4e3d]">9.</span>
+<span class="text-[14px]">Gloire</span>
+</li>
+<li class="min-h-[34px] px-2 rounded-[2px] flex items-center gap-2 text-[#30271d]">
+<span class="w-4 text-center text-[13px] tabular-nums text-[#5c4e3d]">10.</span>
+<span class="text-[14px]">Prestige</span>
+</li>
+<li class="min-h-[34px] px-2 rounded-[2px] flex items-center gap-2 text-[#30271d]">
+<span class="w-4 text-center text-[13px] tabular-nums text-[#5c4e3d]">11.</span>
+<span class="text-[14px]">Famille</span>
+</li>
+</ol>
+</section>
+</aside>
+<!-- Center Main Ledger -->
+<section class="flex-1 min-w-0 w-full bg-[#f7efdc] border border-[#927747] rounded-[2px] p-5 flex flex-col gap-4">
+<div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#927747]">
+<h1 class="text-[26px] leading-[32px] font-bold text-[#2e547b]" id="active-knight-title">Dame Aélis de l’Orme</h1>
+<span class="text-[18px] font-bold text-[#9b2b32]">Tests d’expérience</span>
+</div>
+<!-- Ledger Rows -->
+<div class="flex flex-col gap-3">
+<!-- Row 1: Épée -->
+<div class="bg-[#f7efdc] border border-[#927747] rounded-[2px] p-4 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[2px] border border-[#927747] bg-[#e8dcc5] text-[#30271d]">Compétence</span>
+<h3 class="text-[18px] font-bold text-[#2e547b]">Épée</h3>
+</div>
+<span class="text-[12px] font-bold px-2.5 py-1 rounded-[2px] border border-[#927747] bg-[#e8dcc5] text-[#9b2b32]" id="status-epee">En attente</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+<div class="flex flex-col gap-1">
+<span class="text-[13px] font-bold text-[#5c4e3d]">Valeur actuelle</span>
+<div class="min-h-[44px] flex items-center px-3 bg-[#e8dcc5] border border-[#927747] rounded-[2px] text-[16px] tabular-nums text-[#30271d]">17</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[13px] font-bold text-[#5c4e3d]" for="select-epee">Résultat à enregistrer</label>
+<select class="ledger-select min-h-[44px] w-full px-3 bg-[#e8dcc5] border border-[#927747] rounded-[2px] text-[16px] text-[#30271d] focus:outline-none focus:ring-1 focus:ring-[#2e547b]" id="select-epee">
+<option data-status="En attente" selected="" value="17 → 18">Dé d’expérience : 18</option>
+<option data-status="En attente" value="17 (inchangé)">Échec (17)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[13px] font-bold text-[#5c4e3d]">Changement proposé</span>
+<div class="min-h-[44px] flex items-center px-3 bg-[#e8dcc5] border border-[#927747] rounded-[2px] text-[16px] font-bold tabular-nums text-[#2e547b]" id="change-epee">17 → 18</div>
+</div>
+</div>
+</div>
+<!-- Row 2: Juste / Arbitraire -->
+<div class="bg-[#f7efdc] border border-[#927747] rounded-[2px] p-4 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[2px] border border-[#927747] bg-[#e8dcc5] text-[#30271d]">Traits opposés</span>
+<h3 class="text-[18px] font-bold text-[#2e547b]">Juste / Arbitraire</h3>
+</div>
+<span class="text-[12px] font-bold px-2.5 py-1 rounded-[2px] border border-[#927747] bg-[#e8dcc5] text-[#9b2b32]" id="status-trait">En attente</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+<div class="flex flex-col gap-1">
+<span class="text-[13px] font-bold text-[#5c4e3d]">Valeur actuelle</span>
+<div class="min-h-[44px] flex items-center px-3 bg-[#e8dcc5] border border-[#927747] rounded-[2px] text-[15px] tabular-nums text-[#30271d]">Juste 13 / Arbitraire 7</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[13px] font-bold text-[#5c4e3d]" for="select-trait">Résultat à enregistrer</label>
+<select class="ledger-select min-h-[44px] w-full px-3 bg-[#e8dcc5] border border-[#927747] rounded-[2px] text-[16px] text-[#30271d] focus:outline-none focus:ring-1 focus:ring-[#2e547b]" id="select-trait">
+<option data-status="En attente" selected="" value="14 / 6">Dé d’expérience : 18</option>
+<option data-status="En attente" value="12 / 8">Test d’Arbitraire réussi</option>
+<option data-status="En attente" value="13 / 7 (inchangé)">Échec du test</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[13px] font-bold text-[#5c4e3d]">Changement proposé</span>
+<div class="min-h-[44px] flex items-center px-3 bg-[#e8dcc5] border border-[#927747] rounded-[2px] text-[16px] font-bold tabular-nums text-[#2e547b]" id="change-trait">14 / 6</div>
+</div>
+</div>
+</div>
+<!-- Row 3: Loyauté (Seigneur) -->
+<div class="bg-[#f7efdc] border border-[#927747] rounded-[2px] p-4 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[2px] border border-[#927747] bg-[#e8dcc5] text-[#30271d]">Passion</span>
+<h3 class="text-[18px] font-bold text-[#2e547b]">Loyauté (Seigneur)</h3>
+</div>
+<span class="text-[12px] font-bold px-2.5 py-1 rounded-[2px] border border-[#927747] bg-[#e8dcc5] text-[#9b2b32]" id="status-passion">En attente</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+<div class="flex flex-col gap-1">
+<span class="text-[13px] font-bold text-[#5c4e3d]">Valeur actuelle</span>
+<div class="min-h-[44px] flex items-center px-3 bg-[#e8dcc5] border border-[#927747] rounded-[2px] text-[16px] tabular-nums text-[#30271d]">15</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[13px] font-bold text-[#5c4e3d]" for="select-passion">Résultat à enregistrer</label>
+<select class="ledger-select min-h-[44px] w-full px-3 bg-[#e8dcc5] border border-[#927747] rounded-[2px] text-[16px] text-[#30271d] focus:outline-none focus:ring-1 focus:ring-[#2e547b]" id="select-passion">
+<option data-status="En attente" selected="" value="15 → 16">Dé d’expérience : 16</option>
+<option data-status="En attente" value="15 (inchangé)">Échec (15)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[13px] font-bold text-[#5c4e3d]">Changement proposé</span>
+<div class="min-h-[44px] flex items-center px-3 bg-[#e8dcc5] border border-[#927747] rounded-[2px] text-[16px] font-bold tabular-nums text-[#2e547b]" id="change-passion">15 → 16</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right 290px Panel: Bilan à examiner -->
+<aside class="w-full lg:w-[290px] shrink-0 bg-[#f7efdc] border border-[#927747] rounded-[2px] p-5 flex flex-col gap-4">
+<div class="flex flex-col gap-1 pb-2 border-b border-[#927747]/40">
+<h2 class="text-[20px] font-bold text-[#2e547b]">Bilan à examiner</h2>
+<span class="text-[14px] text-[#5c4e3d]">Progression enregistrée · Année 510</span>
+</div>
+<div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-[2px] border border-[#927747] bg-[#e8dcc5] text-[#9b2b32]">
+<span class="material-symbols-outlined text-[16px]">event_available</span>
+<span class="text-[12px] font-bold">Un test par Attribut et par an</span>
+</div>
+<div class="bg-[#e8dcc5] border border-[#927747] rounded-[2px] p-3 flex flex-col gap-2">
+<span class="text-[12px] font-bold uppercase tracking-wider text-[#9b2b32]">Modifications proposées</span>
+<ul class="flex flex-col gap-1.5 text-[15px] text-[#30271d] tabular-nums" id="summary-list">
+<li class="flex items-center justify-between py-0.5" id="sum-epee">
+<span>Épée</span>
+<span class="font-bold text-[#2e547b]">17 → 18</span>
+</li>
+<li class="flex items-center justify-between py-0.5" id="sum-trait">
+<span>Juste / Arbitraire</span>
+<span class="font-bold text-[#2e547b]">14 / 6</span>
+</li>
+<li class="flex items-center justify-between py-0.5" id="sum-passion">
+<span>Loyauté (Seigneur)</span>
+<span class="font-bold text-[#2e547b]">15 → 16</span>
+</li>
+</ul>
+</div>
+<div class="flex flex-col gap-2.5 pt-1">
+<button class="min-h-[44px] w-full px-4 rounded-[2px] border border-[#927747] bg-[#2e547b] text-[#f7efdc] text-[16px] font-bold flex items-center justify-center gap-2 hover:bg-[#23415f] transition-colors" id="btn-submit-gm" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Soumettre au MJ</span>
+</button>
+<div class="flex flex-col gap-1">
+<button class="min-h-[44px] w-full px-4 rounded-[2px] border border-[#927747] bg-[#e8dcc5] text-[#5c4e3d] text-[16px] font-bold flex items-center justify-center gap-2 opacity-70 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span>Appliquer à la fiche</span>
+</button>
+<span class="text-[13px] text-[#5c4e3d] text-center">Approbation du MJ requise</span>
+</div>
+<p class="hidden text-[14px] text-[#2e547b] text-center bg-[#e8dcc5] border border-[#927747] rounded-[2px] p-2" id="submit-feedback">
+                Bilan transmis au MJ pour validation.
+              </p>
+</div>
+</aside>
+</div>
+<!-- Bottom Compact Section: Chronique privée du MJ -->
+<section class="w-full bg-[#f7efdc] border border-[#927747] rounded-[2px] p-4 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-[#9b2b32]">menu_book</span>
+<h2 class="text-[18px] font-bold text-[#2e547b]">Chronique privée du MJ</h2>
+</div>
+<span class="text-[12px] text-[#5c4e3d]">Année 510 · Notes confidentielles</span>
+</div>
+<label class="sr-only" for="gm-notes">Notes privées du MJ pour l’année 510</label>
+<textarea class="w-full p-3 rounded-[2px] border border-[#927747] bg-[#e8dcc5] text-[16px] text-[#30271d] placeholder:text-[#5c4e3d] focus:outline-none focus:ring-1 focus:ring-[#2e547b]" id="gm-notes" placeholder="Consigner ici les conséquences secrètes, rumeurs de cour ou rappels pour le printemps 511..." rows="2"></textarea>
+</section>
+</div>
+<script>
+        (function () {
+          const knightBtns = document.querySelectorAll('.knight-btn');
+          const activeTitle = document.getElementById('active-knight-title');
+
+          knightBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              knightBtns.forEach((b) => {
+                b.classList.remove('bg-[#2e547b]', 'text-[#f7efdc]');
+                b.classList.add('bg-[#e8dcc5]', 'text-[#30271d]');
+              });
+              btn.classList.remove('bg-[#e8dcc5]', 'text-[#30271d]');
+              btn.classList.add('bg-[#2e547b]', 'text-[#f7efdc]');
+              if (activeTitle) {
+                activeTitle.textContent = btn.getAttribute('data-knight');
+              }
+            });
+          });
+
+          function bindSelect(selectId, changeId, statusId, sumId) {
+            const sel = document.getElementById(selectId);
+            const chg = document.getElementById(changeId);
+            const st = document.getElementById(statusId);
+            const sum = document.getElementById(sumId);
+            if (!sel || !chg || !st) return;
+
+            sel.addEventListener('change', () => {
+              const opt = sel.options[sel.selectedIndex];
+              const val = opt.value;
+              const statusText = opt.getAttribute('data-status') || 'En attente';
+              chg.textContent = val;
+              st.textContent = statusText;
+              if (sum) {
+                const valSpan = sum.querySelector('span:last-child');
+                if (valSpan) valSpan.textContent = val;
+              }
+            });
+          }
+
+          bindSelect('select-epee', 'change-epee', 'status-epee', 'sum-epee');
+          bindSelect('select-trait', 'change-trait', 'status-trait', 'sum-trait');
+          bindSelect('select-passion', 'change-passion', 'status-passion', 'sum-passion');
+
+          const submitBtn = document.getElementById('btn-submit-gm');
+          const feedback = document.getElementById('submit-feedback');
+          if (submitBtn && feedback) {
+            submitBtn.addEventListener('click', () => {
+              feedback.classList.remove('hidden');
+            });
+          }
+        })();
+      </script>
+</main>
+</div>
+</body></html>
