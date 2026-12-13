@@ -638,6 +638,8 @@ régime utilisé par le classement des vues à celui que le bandeau annonce.
   Vérifier les deux sens du raccord sans réappliquer une perte déjà payée. La légende du
   film distingue explicitement les pistes du jeu de ce compteur générique.
 
+✅ **Les deux corrigés, vérifiés le 13/12/2026** (David : « Vérifie les deux constats Blade Runner »). **La reprise du suivi** : depuis le 15/11, `_gmos_blade_runner` est une clé réservée de la fiche (`CLES_RESERVEES_DE_LA_FICHE`, `src/types/donneesDeFiche.ts`), qui accepte du JSON structuré borné ; `clesReserveesDeLaFiche.test.ts` relit chaque clé réservée déclarée dans `src/`. **Le compteur générique** : depuis le 24/11 (`af8a3eb4`), une écriture de la santé principale emporte `hp` et `maxHp` (`hpQuiSuitLaFiche`, appelée par `updateCharacter` et `updateCharacterSheetData`, par où passent aussi les deux voies des tablettes). Rejoué le 13/12 avec le bloc combat du pilote Blade Runner 2.1.0 exporté (`sante`, `isMainHP`) : forçage physique, Santé 8 → 7, points de vie 7/8 ; forçage mental seul, Sang-froid 5 → 4, points de vie inchangés (la perte n'est pas payée deux fois). Essais : `entitySlice.hpQuiSuitLaFiche.test.ts` et `clesReserveesDeLaFiche.test.ts`, 7 sur 7. Aucun code modifié.
+
 Aucun correctif applicatif dans ce lot : les jets, coûts et échanges du clip sont vérifiés.
 Demander l’arrêt de GM-OS avant toute modification de src/ ou electron/.
 ✅ **Les deux sont traités** : `_gmos_blade_runner` est une clé réservée depuis le 15/11 (`CLES_RESERVEES_DE_LA_FICHE`) ; le compteur générique suit la Santé écrite sur la fiche depuis le 24/11 (§ 273, `hpQuiSuitLaFiche`).
