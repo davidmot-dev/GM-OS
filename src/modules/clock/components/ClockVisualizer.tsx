@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import type { ClockMode, ClockTheme } from '../../../store/useClockStore';
 import { useClockStore } from '../../../store/useClockStore';
 import { useTranslation } from 'react-i18next';
-import { heureNommee, mentionDeLaFete } from '../logic/formeDuCalendrier';
+import { lectureDuCalendrier } from '../logic/lectureDuCalendrier';
 import type { FamilleDInstrument } from '../instruments/familles';
 import { DESSINS } from '../instruments/dessins';
-import { heuresParTour, lireLeMinuteur } from '../instruments/lectures';
+import { lireLeMinuteur } from '../instruments/lectures';
 import { AjusteALaPlace } from './AjusteALaPlace';
 
 interface ClockVisualizerProps {
@@ -169,7 +169,7 @@ function habillageDuMinuteur(theme: ClockTheme, epuise: boolean): HabillageDuMin
 }
 
 const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mode, compact = false, affichage = 'heure', famille, ajuste = false }) => {
-    const { timerRemaining, timerDuration, timerIsRunning, timerLabel, calendars, activeCalendarId, getFantasyDate, disqueDesAspects } = useClockStore();
+    const { timerRemaining, timerDuration, timerIsRunning, timerLabel, calendars, activeCalendarId, getFantasyDate, disqueDesAspects, dateDuCalendrier } = useClockStore();
     const [realtimeDate, setRealtimeDate] = useState(new Date());
     const { t, i18n } = useTranslation('modules');
 
@@ -183,40 +183,24 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
     const date = mode === 'realtime' ? realtimeDate : new Date(timestamp);
     const fantasyDate = mode === 'fantasy' ? getFantasyDate() : null;
 
+    /*
+      ⭐ **La date du monde, lue une seule fois** — § 351, T2 (13/12/2026). La ligne de date et les
+      chiffres viennent de `lectureDuCalendrier`, la lecture qui part aussi aux écrans des joueurs :
+      la tablette écrit exactement ce qu'écrit le meneur. Ce qu'elle garde de l'ancien calcul :
+      la fête qualifie la date sans la remplacer (David, 15/09/2026), un jour hors calendrier n'a
+      pas de jour de semaine, l'heure nommée de Rêve de Dragon (24/10/2026) se compte par son rang.
+    */
+    const calendrierChoisi = mode === 'fantasy' && activeCalendarId ? calendars[activeCalendarId] : undefined;
+    const lectureLocale = calendrierChoisi && fantasyDate ? lectureDuCalendrier(calendrierChoisi, fantasyDate) : null;
+    /*
+      § 351, T4 : sur un écran de joueur, **la date reçue du meneur prime**, même vide. Le
+      calendrier de l'appareil manque sur une tablette et peut être périmé au Player Hub (relu à son
+      ouverture seulement) : le reprendre montrerait une date que le meneur a quittée.
+    */
+    const lecture = dateDuCalendrier !== undefined ? (mode === 'fantasy' ? dateDuCalendrier : null) : lectureLocale;
+
     const formatDate = (d: Date) => {
-        if (mode === 'fantasy' && activeCalendarId && calendars[activeCalendarId] && fantasyDate) {
-            const cal = calendars[activeCalendarId];
-            const monthObj = cal.months[fantasyDate.monthIndex];
-            const monthName = monthObj.displayName || monthObj.name;
-
-            let dateStr = "";
-            if (monthObj.isIntercalary) {
-                dateStr = `${monthName} ${fantasyDate.year}`;
-            } else {
-                dateStr = `${fantasyDate.day} ${monthName} ${fantasyDate.year}`;
-            }
-            /*
-              ⚠️ **Un jour hors calendrier n'a AUCUN jour de semaine**, et le
-              calcul rend désormais `undefined` dans ce cas au lieu d'en inventer
-              un. Cette garde tenait déjà : elle prend simplement son sens.
-            */
-            if (fantasyDate.dayOfWeek) {
-                dateStr = `${fantasyDate.dayOfWeek} ${dateStr}`;
-            }
-            /*
-              ⭐ **La fête qualifie la date, elle ne la remplace pas.**
-              *Demandé par David le 2026-09-15.* « 13 Hammer — Nuits du Marteau
-              (2/4) » : sans le numéro, le meneur qui compte « nous partons dans
-              trois jours » perd son repère au milieu de sa propre fête.
-            */
-            const fete = mentionDeLaFete(fantasyDate.fete ?? null);
-            if (fete) dateStr = `${dateStr} — ${fete}`;
-            // Rêve de Dragon (2026-10-24) : l'heure se dit par son nom, « le Faucon ».
-            const nommee = heureNommee(cal, fantasyDate.hour);
-            if (nommee) dateStr = `${dateStr} · ${nommee.nom}`;
-
-            return dateStr;
-        }
+        if (mode === 'fantasy' && lecture) return lecture.ligne;
         return d.toLocaleDateString(i18n.language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     };
 
@@ -225,19 +209,18 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
      * trois cadrans la découpent chacun à leur façon (refonte, L4, étape 2).
      */
     const morceaux = () => {
-        const h = mode === 'fantasy' && fantasyDate ? fantasyDate.hour : date.getHours();
-        const m = mode === 'fantasy' && fantasyDate ? fantasyDate.minute : date.getMinutes();
-        const s = mode === 'fantasy' && fantasyDate ? fantasyDate.second : date.getSeconds();
         const deux = (n: number) => n.toString().padStart(2, '0');
         /*
-          Une heure qui ne fait pas soixante minutes (Rêve de Dragon : 120) fait
-          tourner l'aiguille des minutes une fois par heure, pas deux. Une heure
-          nommée se compte par son rang : la troisième, le Faucon, s'écrit 03.
+          Une heure qui ne fait pas soixante minutes (Rêve de Dragon : 120) fait tourner l'aiguille
+          des minutes une fois par heure, pas deux ; une heure nommée s'écrit par son rang (la
+          troisième, le Faucon : 03). La lecture du calendrier le dit déjà.
         */
-        const cal = mode === 'fantasy' && activeCalendarId ? calendars[activeCalendarId] : undefined;
-        const minutesParHeure = cal?.minutesPerHour && cal.minutesPerHour > 0 ? cal.minutesPerHour : 60;
-        const nommee = cal ? heureNommee(cal, h) : null;
-        return { h, m, s, minutesParHeure, hh: deux(nommee ? nommee.rang : h), mm: deux(m), ss: deux(s) };
+        if (lecture) {
+            return { h: lecture.h, m: lecture.m, s: lecture.s, minutesParHeure: lecture.minutesParHeure,
+                hh: lecture.hh, mm: deux(lecture.m), ss: deux(lecture.s) };
+        }
+        const h = date.getHours(), m = date.getMinutes(), s = date.getSeconds();
+        return { h, m, s, minutesParHeure: 60, hh: deux(h), mm: deux(m), ss: deux(s) };
     };
 
     /*
@@ -532,13 +515,12 @@ const ClockVisualizer: React.FC<ClockVisualizerProps> = ({ theme, timestamp, mod
             })} />);
         }
         const morceau = morceaux();
-        const calendrier = mode === 'fantasy' && activeCalendarId ? calendars[activeCalendarId] : undefined;
         return place(<dessin.Heure lecture={{
             ...morceau,
-            heuresParTour: calendrier ? heuresParTour(calendrier.hoursPerDay) : 12,
+            heuresParTour: lecture ? lecture.heuresParTour : 12,
             date: formatDate(date),
-            // T6 : seulement un calendrier qui nomme chacune de ses heures (`heureNommee` le vérifie).
-            ...(calendrier && heureNommee(calendrier, 0) ? { nomsDesHeures: calendrier.nomsDesHeures } : {}),
+            // T6 : seulement un calendrier qui nomme chacune de ses heures (la lecture le vérifie).
+            ...(lecture?.nomsDesHeures ? { nomsDesHeures: lecture.nomsDesHeures } : {}),
             disque: disqueDesAspects,
         }} />);
     }

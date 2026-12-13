@@ -6,6 +6,7 @@ import type { ApparenceTablettes } from '../../theme/apparenceTablettes';
 import type { EtatsDuHub } from '../../utils/magasinsDuHub';
 import { FAMILLES_D_INSTRUMENTS } from '../clock/instruments/familles';
 import { estMesureProjetee } from '../map/echelle/mesureProjetee';
+import { estUneLectureDuCalendrier } from '../clock/logic/lectureDuCalendrier';
 
 const texte = (v: unknown) => typeof v === 'string';
 const nombre = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
@@ -55,6 +56,8 @@ const horloges: Regles<HorlogesDuHub> = {
     instruments: v => estObjet(v) && nullable(famille)(v.horloge) && nullable(famille)(v.minuteur),
     familleDeLaCampagne: nullable(famille),
     disqueDesAspects: v => v === 'heure' || v === 'aucun' || (Number.isInteger(v) && (v as number) >= 0 && (v as number) < 12),
+    /* § 351, T3 : la date du monde déjà lue chez le meneur ; `null` l'efface. */
+    dateDuCalendrier: nullable(estUneLectureDuCalendrier),
 };
 const combat: Regles<CombatDuHub> = {
     combatants: tableau(v => nomme(v) && estObjet(v) && nombre(v.init) && booleen(v.isPlayer)

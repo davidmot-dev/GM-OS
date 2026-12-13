@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import { stockageLocalDuMJ } from '../utils/ecritureReserveeAuMJ';
 import { exposerMagasinDuHub } from '../utils/magasinsDuHub';
 import type { FormeDeJauge } from '../modules/clock/components/formesDeJauge';
+import type { LectureDuCalendrier } from '../modules/clock/logic/lectureDuCalendrier';
 import { rappelRegle, rearmerLesRappels, type RappelDeJauge } from '../modules/clock/logic/rappelDeLaJauge';
 import {
     dateDeDepart,
@@ -337,6 +338,14 @@ interface ClockState {
      * Affichage seulement, comme `instruments`.
      */
     disqueDesAspects: DisqueDesAspects;
+    /**
+     * **La date du monde reçue du meneur** (§ 351, T4, 13/12/2026) — seulement sur un écran de
+     * joueur : la tablette (segment des horloges) et le Player Hub (pont entre fenêtres). Le cadran
+     * la lit avant le calendrier de l'appareil, absent sur une tablette, peut-être périmé au Player
+     * Hub. `undefined` au poste du meneur, qui calcule lui-même ; `null` reçu = rien à montrer.
+     * ⛔ **Jamais enregistrée** : hors de `partialize`, hors du Clock-OS de la campagne (§ 350).
+     */
+    dateDuCalendrier?: LectureDuCalendrier | null;
     /**
      * **La famille du jeu de la campagne ouverte** (§ 331, T9), posée par le
      * Shell du meneur depuis le corpus (`familleDuJeu`) ; `null` sans jeu

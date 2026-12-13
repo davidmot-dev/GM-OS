@@ -52,7 +52,9 @@ export type TuileDeLEcran =
         famille?: FamilleDInstrument; enMarche?: boolean; libelle?: string }
     | { forme: 'temps'; id: string; nom: string; temps: TempsAAfficher; maintenant: number; couleur?: string
         /** L'instrument qui la dessine (§ 331), absent pour le neutre ; le tour du cadran selon le calendrier. */
-        famille?: FamilleDInstrument; minutesParHeure?: number; heuresParTour?: number }
+        famille?: FamilleDInstrument; minutesParHeure?: number; heuresParTour?: number
+        /** § 351, T6 : les noms des heures du calendrier, pour la roue (Rêve de Dragon). */
+        nomsDesHeures?: string[] }
     | { forme: 'rang'; id: string; nom: string; ordre: OrdreAAfficher };
 
 export interface EtatDeLEcran {
@@ -112,6 +114,8 @@ export interface DessinsDeLEcran {
     libelleDuMinuteur?: string;
     minutesParHeure?: number;
     heuresParTour?: number;
+    /** § 351, T6 : seulement si le calendrier nomme chacune de ses heures. */
+    nomsDesHeures?: string[];
 }
 
 export function composerLEcranDeTable(
@@ -140,7 +144,8 @@ export function composerLEcranDeTable(
                     ...(familleDuMinuteur ? { famille: familleDuMinuteur, enMarche: !!d.minuteurEnMarche, ...(d.libelleDuMinuteur ? { libelle: d.libelleDuMinuteur } : {}) } : {}) }] : [];
             case 'heure':
                 return monde.temps ? [{ forme: 'temps', id: 'heure', nom: widget.nom, temps: monde.temps, maintenant: monde.maintenant, couleur,
-                    ...(familleDeLHorloge ? { famille: familleDeLHorloge, minutesParHeure: d.minutesParHeure ?? 60, heuresParTour: d.heuresParTour ?? 12 } : {}) }] : [];
+                    ...(familleDeLHorloge ? { famille: familleDeLHorloge, minutesParHeure: d.minutesParHeure ?? 60, heuresParTour: d.heuresParTour ?? 12,
+                        ...(d.nomsDesHeures ? { nomsDesHeures: d.nomsDesHeures } : {}) } : {}) }] : [];
             case 'reserves':
                 return monde.reserves.map(r => ({ forme: 'jauge', id: `reserve:${r.id}`, nom: r.nom, valeur: r.valeur, min: r.min, max: r.max, couleur }));
             default:
@@ -169,9 +174,10 @@ export function lireLeTemps(temps: TempsAAfficher, maintenant: number): { haut?:
 
 /**
  * **L'heure de l'écran, lue pour un instrument** (§ 331) : la même lecture que Clock-OS donne à
- * ses dessins, depuis ce que la Fire reçoit. Sans les noms des heures, qui ne voyagent pas (la
- * roue de Rêve de Dragon porte des chiffres, comme sur les tablettes) ; une date fantastique n'a
- * pas de secondes.
+ * ses dessins, depuis ce que la Fire reçoit ; une date fantastique n'a pas de secondes. **Les noms
+ * des heures voyagent depuis le 13/12/2026** (§ 351, T6) : la roue de Rêve de Dragon portait des
+ * chiffres. Ils ne nomment qu'une date fantastique, et l'heure nommée se compte par son rang (la
+ * troisième, le Faucon : 03), comme au cadran du meneur.
  */
 export function lectureDeLHeureDeLEcran(
     tuile: Extract<TuileDeLEcran, { forme: 'temps' }>, maintenant: number,
@@ -182,11 +188,13 @@ export function lectureDeLHeureDeLEcran(
     const h = fantastique ? f.heure : date.getHours();
     const m = fantastique ? f.minute : date.getMinutes();
     const s = fantastique ? 0 : date.getSeconds();
+    const noms = fantastique && tuile.nomsDesHeures?.length ? tuile.nomsDesHeures : undefined;
     return {
         h, m, s,
         minutesParHeure: tuile.minutesParHeure ?? 60,
         heuresParTour: tuile.heuresParTour ?? 12,
-        hh: deuxChiffres(h), mm: deuxChiffres(m), ss: deuxChiffres(s),
+        hh: deuxChiffres(noms ? h + 1 : h), mm: deuxChiffres(m), ss: deuxChiffres(s),
+        ...(noms ? { nomsDesHeures: noms } : {}),
         date: fantastique ? `${f.jour} ${f.mois}` : date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }),
     };
 }

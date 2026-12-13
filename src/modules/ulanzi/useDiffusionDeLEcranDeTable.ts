@@ -9,7 +9,7 @@ import { minuteurPourLaTable, tempsPourLaTable } from './widgets/librairie';
 import { reservesDeLaCampagne } from './useBattementUlanzi';
 import { composerLEcranDeTable, horlogesPourLEcran, ordreDuTourPourLaTable, type DessinsDeLEcran, type EtatDeLEcran } from './ecranDeTable';
 import { resoudreLInstrument } from '../clock/instruments/familles';
-import { heuresParTour } from '../clock/instruments/lectures';
+import { lectureDuCalendrierPourLesJoueurs } from '../clock/logic/lectureDuCalendrier';
 
 /**
  * **Les instruments, résolus comme pour les tablettes** (`useHubSync`, § 331 T9) : le choix du
@@ -18,14 +18,19 @@ import { heuresParTour } from '../clock/instruments/lectures';
  */
 export function dessinsDepuisLHorloge(horloge: ReturnType<typeof useClockStore.getState>): DessinsDeLEcran {
     const famille = (choix: unknown) => resoudreLInstrument({ choix, familleDuJeu: horloge.familleDeLaCampagne, theme: horloge.theme }).famille;
-    const calendrier = horloge.mode === 'fantasy' && horloge.activeCalendarId ? horloge.calendars?.[horloge.activeCalendarId] : undefined;
+    /*
+      § 351, T6 (13/12/2026) : le tour du cadran et les noms des heures viennent de la lecture qui
+      part aux tablettes — horloge cachée ou hors mode fantastique, rien du calendrier ne part.
+    */
+    const lecture = lectureDuCalendrierPourLesJoueurs(horloge);
     return {
         horloge: famille(horloge.instruments?.horloge),
         minuteur: famille(horloge.instruments?.minuteur),
         minuteurEnMarche: !!horloge.timerIsRunning,
         libelleDuMinuteur: horloge.timerLabel || undefined,
-        minutesParHeure: calendrier?.minutesPerHour && calendrier.minutesPerHour > 0 ? calendrier.minutesPerHour : 60,
-        heuresParTour: calendrier ? heuresParTour(calendrier.hoursPerDay) : 12,
+        minutesParHeure: lecture?.minutesParHeure ?? 60,
+        heuresParTour: lecture?.heuresParTour ?? 12,
+        ...(lecture?.nomsDesHeures ? { nomsDesHeures: lecture.nomsDesHeures } : {}),
     };
 }
 

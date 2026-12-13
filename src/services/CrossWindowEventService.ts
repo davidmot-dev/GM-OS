@@ -8,6 +8,7 @@ import { WindowTransport, type WindowMessage, type SenderRole } from './windowTr
 import { estObjet } from '../modules/remote/actions/contratsSessionDistante';
 import { lireMessageEntreFenetres, type CarteEntreFenetres, type DiffusionEntreFenetres, type MiseAJourEntreFenetres } from './contratsEntreFenetres';
 import type { TableauDuHub } from '../modules/remote/types/donneesDuHub';
+import { lectureDuCalendrierPourLesJoueurs } from '../modules/clock/logic/lectureDuCalendrier';
 
 /** Types qu'une fenêtre secondaire peut émettre avant d'avoir reçu l'état partagé. */
 const GATE_EXEMPT_TYPES = new Set(['map:lock', 'map:unlock', 'hub:ready']);
@@ -584,6 +585,13 @@ class CrossWindowEventService {
                 instruments: state.instruments,
                 familleDeLaCampagne: state.familleDeLaCampagne,
                 disqueDesAspects: state.disqueDesAspects,
+                /*
+                  § 351, T5 (13/12/2026) : le Player Hub relit Clock-OS à son ouverture seulement ;
+                  un calendrier changé ensuite ne lui parvenait pas. La date du monde, lue ici,
+                  part avec l'horloge — **depuis la fenêtre du meneur seulement** : une fenêtre
+                  secondaire la lirait avec son calendrier périmé. `null` efface la précédente.
+                */
+                ...(this.isMainInstance ? { dateDuCalendrier: lectureDuCalendrierPourLesJoueurs(state) } : {}),
             });
         });
     }

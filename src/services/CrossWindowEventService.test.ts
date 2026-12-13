@@ -518,3 +518,58 @@ describe('garde anti-boucle', () => {
         expect(crossWindowSync.isSyncing()).toBe(false);
     });
 });
+
+/*
+  § 351, T5 (13/12/2026) : le Player Hub d'Electron relit Clock-OS à son ouverture seulement. La
+  date du monde, lue chez le meneur, part avec l'horloge ; une fenêtre secondaire ne la renvoie pas.
+*/
+describe('la date du calendrier entre les fenêtres', () => {
+    const HEURES = ['Le Vaisseau', 'La Sirène', 'Le Faucon', 'La Couronne', 'Le Dragon', 'Les Épées',
+        'La Lyre', 'Le Serpent', 'Le Poisson Acrobate', "L'Araignée", 'Le Roseau', 'Le Château Dormant'];
+    const horlogeDuMeneur = (visible: boolean) => ({
+        mode: 'fantasy', horlogeVueParLesJoueurs: visible, activeCalendarId: 'reve', tensions: [],
+        calendars: { reve: { id: 'reve', name: 'Rêve', daysPerWeek: 7, hoursPerDay: 12, minutesPerHour: 120,
+            months: [{ name: 'Vaisseau', days: 28 }], nomsDesHeures: HEURES } },
+        getFantasyDate: () => ({ year: 1, monthIndex: 0, day: 14, hour: 2, minute: 45, second: 30 }),
+    }) as never;
+    const diffuser = () => {
+        channel().posted.length = 0;
+        stores.clock.subscribe.mock.calls.at(-1)![0](stores.clock.getState());
+        return channel().posted.filter(m => m.type === 'clock').pop()?.payload as Record<string, unknown> | undefined;
+    };
+
+    it('le meneur diffuse la date déjà lue', () => {
+        crossWindowSync.init(true);
+        stores.clock.setState(horlogeDuMeneur(true));
+        const envoi = diffuser();
+        expect(envoi?.dateDuCalendrier).toMatchObject({ ligne: '14 Vaisseau 1 · Le Faucon', hh: '03', minutesParHeure: 120, nomsDesHeures: HEURES });
+    });
+
+    it('⛔ horloge cachée : le meneur diffuse une lecture vide, qui efface la précédente', () => {
+        crossWindowSync.init(true);
+        stores.clock.setState(horlogeDuMeneur(false));
+        const envoi = diffuser();
+        expect(envoi).toHaveProperty('dateDuCalendrier', null);
+    });
+
+    it('une fenêtre secondaire ne la renvoie pas', () => {
+        crossWindowSync.init(false);
+        receive('clock', { timerRemaining: 1 }); // lève la garde de démarrage
+        stores.clock.setState(horlogeDuMeneur(true));
+        const envoi = diffuser();
+        expect(envoi).toBeDefined();
+        expect(envoi).not.toHaveProperty('dateDuCalendrier');
+    });
+
+    it('une fenêtre secondaire range la date reçue, et refuse une date malformée', () => {
+        crossWindowSync.init(false);
+        stores.clock.setState({ dateDuCalendrier: undefined });
+        const lecture = { ligne: '14 Vaisseau 1 · Le Faucon', h: 2, m: 45, s: 30, hh: '03', minutesParHeure: 120, heuresParTour: 12 };
+        receive('clock', { dateDuCalendrier: lecture }, 'meneur');
+        expect(stores.clock.getState().dateDuCalendrier).toEqual(lecture);
+        receive('clock', { dateDuCalendrier: { ...lecture, minutesParHeure: 0 } }, 'meneur');
+        expect(stores.clock.getState().dateDuCalendrier).toEqual(lecture);
+        receive('clock', { dateDuCalendrier: null }, 'meneur');
+        expect(stores.clock.getState().dateDuCalendrier).toBeNull();
+    });
+});

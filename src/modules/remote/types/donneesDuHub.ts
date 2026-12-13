@@ -3,6 +3,7 @@ import type { RemoteSyncData } from './remote.types';
 import type { ApparenceTablettes } from '../../../theme/apparenceTablettes';
 import type { RollRecord } from '../../../stores/useDiceStore';
 import type { ComponentProps } from 'react';
+import type { LectureDuCalendrier } from '../../clock/logic/lectureDuCalendrier';
 import type { HubRuleViewer } from '../../../components/hub/HubRuleViewer';
 
 type Session = EtatsDuHub['useSessionOSStore'];
@@ -35,7 +36,10 @@ export type HorlogesDuHub = Partial<Pick<EtatsDuHub['useClockStore'],
     'timestamp' | 'mode' | 'theme' | 'tensions' | 'timerRemaining' | 'timerIsRunning'
     | 'timerLabel' | 'timerDuration' | 'horlogeVueParLesJoueurs' | 'minuteurVuParLesJoueurs'
     | 'instruments' | 'familleDeLaCampagne' | 'disqueDesAspects'
->>;
+>> & {
+    /** § 351 : la date du monde déjà lue chez le meneur, `null` si l'horloge est cachée ou hors mode fantastique. */
+    dateDuCalendrier?: LectureDuCalendrier | null;
+};
 export type CarteDuHub = Partial<Pick<EtatsDuHub['useMapStore'],
     'projectionTarget' | 'projectedMapUrl' | 'projectedIsVideo' | 'projectedTokens'
     | 'projectedPings' | 'projectedFogDataUrl' | 'projectedMapWidth' | 'projectedMapHeight'
