@@ -27,15 +27,15 @@
 ## Par quoi reprendre
 
 Il n'y a aucun chantier que l'agent puisse avancer seul. Les essais de David attendus sont aux
-lignes 288 à 284 (§ 353 T6, § 352 T5, § 351 T9, § 350 T10, § 349), 282 et 267. Au § 1 bis, trois
+lignes 288 à 284 (§ 353 T6, § 352 T5, § 351 T9, § 350 T10, § 349), 282 et 267. Au § 1 bis, deux
 constats restent ouverts :
 
 1. **Le push sans validation du 13/12** : `47dc91a6` et `7d53d05a` sont arrivés sur GitHub
    4 s après le push de Claude, qui ne portait que `18bdcf26`. Auteur non identifié ; Codex
    tournait. David vérifie de son côté.
-2. **Le code d'un `pre` multiplié deux fois** par « Chiffres et code », hors de `.prose`. Défaut
-   latent depuis le 05/09 ; aucun `pre` écrit à la main dans `src/`.
-3. **Les captures de référence périmées**, laissées de côté par David le 13/12.
+2. **Les captures de référence périmées**, laissées de côté par David le 13/12.
+
+Le code d'un `pre` multiplié deux fois est corrigé depuis (voir « Suite du 13/12 » ci-dessous).
 
 ## Ce qu'il ne faut pas repayer
 
@@ -53,3 +53,23 @@ constats restent ouverts :
   (`yearzeroengine-srd-v1.0-fr.pdf`). La relecture s'est faite sur la v1.0 anglaise.
 - **Compter les constats ouverts du § 1 bis** demande de chercher les entrées datées
   (`**JJ/MM/AAAA —`) sans ✅. Une recherche sur les puces ou les tableaux les manque.
+
+## Suite du 13/12 — le code d'un `pre` multiplié deux fois
+
+- **Corrigé et poussé** (`f053e449`, validation complète réussie). Demande de David : « Corrige le
+  code d'un pre multiplié deux fois », GM-OS fermé.
+  - Le défaut : la règle du curseur « Chiffres et code » se calcule en `1em` du parent. Un `code`
+    dans un `pre` valait donc la taille × curseur².
+  - Le correctif : dans la couche `base` de `src/index.css`,
+    `:is(.font-mono, code, kbd, samp, pre) :is(…) { font-size: 1em }`. Un texte en chasse fixe
+    imbriqué dans un autre reprend la taille de son parent.
+  - L'essai ajouté : `electron/paliersDeLaChasseFixe.test.ts`.
+  - Vérifié : `npx tsc -b`, puis `npx vite build` (la règle est dans `@layer base` de la CSS
+    construite).
+  - Le constat est marqué ✅ au § 1 bis.
+- **Les pushes `8c38c461` et `f053e449` sont partis par le push de Claude**, chacun après la
+  validation complète. L'envoi sans validation de `47dc91a6` et `7d53d05a` reste à éclaircir
+  (§ 1 bis).
+- **Piège** : une règle de taille en `em` posée sur une liste d'éléments se multiplie dès que
+  deux d'entre eux s'imbriquent. La couche `utilities` passe devant `base` quelle que soit la
+  spécificité du sélecteur.
