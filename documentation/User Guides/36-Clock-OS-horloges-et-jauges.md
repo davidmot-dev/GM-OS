@@ -48,6 +48,49 @@ votre écran.
 
 ---
 
+## ⭐ Chaque campagne a son Clock-OS — 13/12/2026
+
+**Clock-OS suit la campagne ouverte.** Ouvrir une autre campagne range l'horloge de celle que vous
+quittez et sort la sienne ; y revenir vous rend tout comme vous l'aviez laissé. *Avant, un seul
+Clock-OS servait toutes les campagnes : les jauges d'une partie restaient affichées dans l'autre, et
+les tablettes recevaient les jauges publiques d'une autre table.*
+
+| Ce qui suit la campagne | Ce qui reste commun |
+| :--- | :--- |
+| Les **jauges**, avec tous leurs réglages (forme, sens, pas par scène, rappel, œil, Ulanzi) | La **bibliothèque des calendriers** : un calendrier chargé ou créé dans l'Atelier sert dans toutes les campagnes |
+| Le **mode de temps**, l'**heure** ou la **date du monde**, et le **calendrier choisi** | |
+| Le **minuteur** : sa durée, ce qui reste, son libellé, sa sonnerie | |
+| Ce que les joueurs voient de l'**horloge** et du **minuteur** | |
+| Les **instruments** choisis, le **disque des aspects** et le **thème** | |
+
+- **Le minuteur se met en pause** quand vous quittez sa campagne. Il reprend où il en était quand
+  vous y revenez, à l'arrêt : c'est vous qui le relancez.
+- **Une campagne qui n'a jamais eu d'horloge démarre aux réglages d'usine** : aucune jauge, l'heure
+  réelle, les instruments sur Automatique. Une campagne neuve ne recopie pas les réglages d'une
+  autre.
+- **Les joueurs ne voient que la campagne ouverte** : le Player Hub, les tablettes et l'afficheur
+  reçoivent ses jauges publiques, jamais celles d'une autre.
+- **Au premier lancement après cette mise à jour**, tout ce que Clock-OS tenait — vos jauges
+  actuelles, votre heure, vos réglages — revient à la campagne ouverte à ce moment-là. Les autres
+  campagnes démarrent aux réglages d'usine. Aucune jauge n'est perdue.
+
+### Ce qui garde vos horloges
+
+| Geste | Ce qui se passe pour Clock-OS |
+| :--- | :--- |
+| **Sauvegarde** complète ou automatique | Elle porte **les horloges de toutes les campagnes** et la bibliothèque des calendriers. *Avant le 13/12/2026, elle ne portait que l'heure.* |
+| **Restaurer** une sauvegarde | Les horloges reviennent, et l'horloge affichée est celle de la campagne ouverte. Une sauvegarde d'avant le 13/12 ne rend que l'heure et n'efface aucune jauge ; une sauvegarde vide ne vide jamais un Clock-OS plein. Les calendriers de la sauvegarde s'ajoutent aux vôtres. |
+| **Exporter** une campagne (`.gmos`) | L'archive emporte son horloge (minuteur arrêté) et **la définition de son calendrier** — pas toute votre bibliothèque. |
+| **Importer** une campagne | Son horloge revient sous la campagne importée, y compris quand l'import en fait une copie. Son calendrier entre dans votre bibliothèque s'il n'y est pas ; un calendrier du même nom que vous avez déjà n'est pas remplacé. Une archive d'avant le 13/12 s'importe sans horloge : sa campagne démarre aux réglages d'usine. |
+| **Rejouer** une campagne | La nouvelle partie garde les jauges préparées, **chacune revenue à son départ** (vide, ou pleine pour un consommable), rappels réarmés et minuteur remis ; l'heure et le calendrier restent. |
+| **Supprimer** une campagne | Son horloge part avec elle (Clock-OS figure dans la liste de ce qui sera supprimé). Si c'était la campagne ouverte, Clock-OS repart aux réglages d'usine. Vos calendriers restent. |
+
+- **La fin d'une scène n'use que les jauges de la campagne de cette scène**, et le bilan de clôture
+  d'une séance relève les jauges de sa campagne, même s'il part après que vous en avez ouvert une
+  autre.
+
+---
+
 ## 🖥️ Les trois modes de temps, et le minuteur à côté
 
 | Mode | Ce qu'il fait |
@@ -234,10 +277,11 @@ solaire pour l'heure et un terminal pour le décompte, si la scène le veut.
 
 - **Les couleurs sont celles du thème du jeu** : la famille ne donne que la forme. Le même terminal
   est vert phosphore sous *Alien* et bleu pétrole sous *Blade Runner*.
-- **Votre choix est gardé** au redémarrage. Il ne touche ni l'heure, ni le minuteur en marche, ni
-  ce que les joueurs voient, ni les jauges.
-- **Rien ne bascule seul** : ouvrir une autre campagne change ce que vaut « Automatique », jamais un
-  instrument que vous avez pris vous-même.
+- **Votre choix est gardé** au redémarrage, **pour la campagne ouverte** : chaque campagne a le
+  sien depuis le 13/12/2026. Il ne touche ni l'heure, ni le minuteur en marche, ni ce que les
+  joueurs voient, ni les jauges.
+- **Rien ne bascule seul** : ouvrir une autre campagne change ce que vaut « Automatique », et
+  ramène l'instrument que vous aviez pris pour elle, jamais celui d'une autre.
 - **Les joueurs voient le même instrument**, sur le Player Hub et sur les tablettes, réduit à la
   place qu'il a.
 
@@ -510,7 +554,10 @@ l'afficheur, on ne l'y ajoute pas.*
 | **Le jour de semaine a changé sur Harptos** | C'est le correctif du 15/09 : les fêtes hors calendrier ne décalent plus la semaine. L'ancien affichage était faux. |
 | **Une fête n'apparaît pas au journal** | Le journal doit être en cours d'enregistrement, et l'entrée n'est écrite qu'à l'ENTRÉE dans la fête. |
 | **L'afficheur Ulanzi ne montre plus une jauge** | Son œil est fermé, ou **Sur l'Ulanzi** est décoché. Le bouton de l'horloge n'y est plus pour rien depuis le 07/12. |
-| **L'horloge a changé d'allure en changeant de campagne** | Elle est sur **Automatique** : elle prend l'instrument du jeu ouvert. Choisissez une famille dans la galerie pour la garder. |
+| **L'horloge a changé d'allure en changeant de campagne** | Elle est sur **Automatique** : elle prend l'instrument du jeu ouvert. Ou bien cette campagne a son propre choix : chaque campagne garde le sien. Choisissez une famille dans la galerie pour la garder. |
+| **Mes jauges ont disparu en changeant de campagne** | Elles sont rangées avec la campagne que vous avez quittée : rouvrez-la, elles y sont. Chaque campagne a ses jauges depuis le 13/12/2026. |
+| **Mon minuteur s'est arrêté quand j'ai changé de campagne** | C'est voulu : il se met en pause avec sa campagne. Rouvrez-la et relancez-le. |
+| **Une campagne neuve n'a pas mes réglages** | Elle démarre aux réglages d'usine, exprès. Seuls les calendriers sont communs. |
 | **Ma roue de Rêve de Dragon n'a pas les noms des heures** | Choisissez l'**Astrolabe**, en mode **Fantastique** sur le calendrier de Rêve de Dragon. Sur une tablette distante, la roue porte des chiffres (voir plus haut). |
 | **Je ne vois pas les variantes de Torg** | Elles ne paraissent que si la campagne ouverte est une partie de *Torg*, galerie ouverte. |
 | **Le minuteur affiche `00:00` en rouge alors que je ne l'ai pas lancé** | Il a été configuré puis vidé. Un minuteur jamais configuré reste neutre. |
@@ -542,3 +589,7 @@ démonstration.*
 chacun ; le minuteur n'est plus un mode ; les instruments par famille de jeu, leurs galeries, les
 variantes de Torg ; deux formes de jauge et le triangle d'alerte. Captures prises sur des données
 fictives.*
+
+*Mis à jour le 2026-12-13 (chantier § 350, « Clock-OS voyage avec la campagne ») : chaque campagne a
+son Clock-OS, sauf la bibliothèque des calendriers ; la sauvegarde, l'archive `.gmos`, la copie, la
+nouvelle partie et la suppression d'une campagne le portent. Écrit d'après le code.*

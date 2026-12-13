@@ -444,7 +444,7 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 **07/12/2026 — `.font-mono` écrase la taille posée sur le même élément (§ 331).** Trouvé sur les captures de Clock-OS : `src/index.css` donne à `.font-mono` un `font-size: calc(1em * var(--echelle-mono, 1))` **hors de toute couche**, qui l'emporte sur les utilitaires de Tailwind (`@layer utilities`). Le commentaire dit que la règle « compose avec le palier que l'élément porte déjà » : c'est faux, `1em` se lit sur le **parent**. Un élément `font-mono text-5xl` s'affiche donc à la taille de son parent — les chiffres du gousset et du minuteur cyberpunk étaient minuscules. Corrigé localement dans Clock-OS (la famille sur un élément, la taille sur l'enveloppe), **pas ailleurs** : environ 76 éléments `font-mono` + taille dans `src/` sont concernés. Corriger la règle (la ranger en `@layer base`, ou `font-size` en `calc(var(--text-…))`) changerait la taille de tous ces éléments d'un coup : à décider avec David, captures avant et après.
 
-**07/12/2026 — Clock-OS ne voyage pas avec la campagne (§ 331).** Trouvé en relisant le dossier Clock-OS de Codex. Le magasin `useClockStore` vit dans `gm-os-clock-storage`, le stockage local du MJ, **le même pour toutes les campagnes** : jauges, calendrier actif, minuteur et réglages suivent l'application, pas la campagne. La sauvegarde complète (`SessionService.construireLaSauvegarde`) ne garde que `clock: { timestamp }`, et l'export `.gmos` (`NexusService`) ne porte rien de Clock-OS. Changer de campagne garde donc les jauges de la précédente ; un `.gmos` réimporté ailleurs arrive sans elles. Hors du chantier § 331 (décision de David du 07/12 : pas d'étage « campagne »). Toucher à la sauvegarde demande les précautions du filet (deux pertes de campagnes). Non traité.
+**07/12/2026 — Clock-OS ne voyage pas avec la campagne (§ 331).** Trouvé en relisant le dossier Clock-OS de Codex. Le magasin `useClockStore` vit dans `gm-os-clock-storage`, le stockage local du MJ, **le même pour toutes les campagnes** : jauges, calendrier actif, minuteur et réglages suivent l'application, pas la campagne. La sauvegarde complète (`SessionService.construireLaSauvegarde`) ne garde que `clock: { timestamp }`, et l'export `.gmos` (`NexusService`) ne porte rien de Clock-OS. Changer de campagne garde donc les jauges de la précédente ; un `.gmos` réimporté ailleurs arrive sans elles. Hors du chantier § 331 (décision de David du 07/12 : pas d'étage « campagne »). Toucher à la sauvegarde demande les précautions du filet (deux pertes de campagnes). **Spécifié le 12/12 : § 350** — et la sauvegarde automatique ne contient pas non plus les jauges.
 
 **07/12/2026 — Le moteur des fiches pèse 56 Mo, et les captures l'attendaient 15 s (§ 329).** `docs/fiches/Character_Sheet_Manager.html` : 41 Mo le 17/11 (`e1a04216`), 44 Mo le 27/11, **56 Mo depuis l'intégration de Pendragon le 02/12** (`52cc30fa`, +11 Mo). La scène Vampire de `e2e/capturesDesJeux.spec.ts` restait sur « Ouverture de la fiche… » au-delà de ses 15 s, deux fois de suite ; à 90 s elle passe (37 s en tout). Seule la scène Vampire a été allongée : les douze autres scènes qui créent une fiche gardent 15 s et peuvent échouer de même. À la table, chaque ouverture de fiche HTML lit ces 56 Mo. Pistes, non traitées : chercher ce qui a tant grossi au 02/12 (images embarquées ?), ou allonger l'attente commune. ✅ **Traité le 07/12 (§ 330)** : les fonds de page du moteur allégés, 56 → 13,6 Mo ; la scène Vampire passe en 20 s.
 
@@ -16800,10 +16800,80 @@ David : « Il y a dans la majorité des pilotes des règles concernant les dista
   son essai sont retirés ; les cas C11 de `GridLogic.test.ts` lisent `porteeEntre`. Vérifié :
   29 fichiers voisins (348 essais), `tsc -b`, eslint, suite complète verte (1 103 fichiers, 12 996 essais : l’essai retiré en moins).
 
+### 350 · Clock-OS voyage avec la campagne — 12/12/2026
+
+David : « Spécifie le chantier Clock-OS qui voyage avec la campagne », sur le constat du § 1 bis
+du 07/12.
+
+- **Spécification** : [`2026-12-12-clock-os-par-campagne.md`](2026-12-12-clock-os-par-campagne.md)
+  — 13 critères, 10 tâches, six décisions de David du 12/12 : **tout Clock-OS** suit la campagne
+  (jauges, heure ou date du monde, calendrier choisi, minuteur, apparence, visibilités, sonnerie),
+  sauf la bibliothèque des calendriers, commune ; au premier lancement, l'état actuel revient à la
+  campagne ouverte ; aucune jauge commune ; le minuteur se met en pause quand on quitte la
+  campagne ; les autres campagnes et les campagnes neuves partent des réglages d'usine.
+- **Constat aggravé en lisant le code** : la sauvegarde automatique passe par la même fonction que
+  la sauvegarde complète, qui ne garde de Clock-OS que l'heure — **les jauges et les calendriers ne
+  sont dans aucune sauvegarde aujourd'hui**, seulement dans le stockage local du meneur.
+- **Plan** : l'état ouvert reste ce que lisent les 36 lecteurs ; les campagnes fermées sont rangées à
+  côté (`parCampagne`, `campagneDeLHorloge`) et échangées en un seul `set` au changement de
+  campagne ; sauvegarde, archive `.gmos` (motif de l'échelle des cartes) et purge suivent.
+- **T1 fait le 12/12** (« Fermé, enchaîne T1 ») : `clock/logic/horlogeDeLaCampagne.ts` — ce qui suit
+  la campagne (14 champs), l'état d'usine, l'échange au changement de campagne (campagne quittée
+  rangée minuteur en pause, état rangé ou d'usine pour l'autre, premier lancement : l'état
+  d'aujourd'hui revient à la première campagne ouverte). Vérifié : 12 essais neufs, contre-épreuve
+  6/6, 699 essais voisins, `tsc -b`, eslint, suite complète verte (1 104 fichiers, 13 008 essais).
+- **T2 fait le 13/12** (« Fermé, enchaîne T2 ») : le magasin range les campagnes fermées
+  (`parCampagne`, `campagneDeLHorloge`, enregistrés) et échange l'état ouvert par
+  `ouvrirLaCampagne` en un seul `set` ; état de départ tiré d'`etatDUsine` ; migration version 4
+  et relecture défensive du rangement. Vérifié : 9 essais neufs, contre-épreuve 6/6 (un essai
+  resserré), 709 essais voisins, `tsc -b`, eslint, suite complète verte (1 105 fichiers, 13 018 essais).
+- **T3 fait le 13/12** (« Continue t3 gm-os est ferme ») : `suivreLaCampagneOuverte`, branché
+  dans `Shell` (fenêtre du meneur seulement), échange l'horloge à chaque changement de campagne et
+  **attend que les deux magasins soient relus** avant de ranger quoi que ce soit ; le relais ne
+  diffuse pas le rangement et le meneur n'adopte pas l'horloge d'une fenêtre secondaire. Vérifié :
+  contre-épreuve 8/8 (un essai resserré), 754 essais voisins, `tsc -b`, eslint, suite complète
+  verte (1 106 fichiers, 13 029 essais).
+- **T4 fait le 13/12** (« Enchaine t4 gm oscest ferme ») : la sauvegarde complète et
+  l'automatique portent **tout Clock-OS** (état ouvert, propriétaire, campagnes rangées,
+  bibliothèque des calendriers) ; ⚠️ le schéma de relecture jetait toute clé de `modules.clock`
+  autre que l'heure (`passthrough()` ajouté) ; une sauvegarde d'avant ou vide n'efface aucune
+  jauge ; la bibliothèque des calendriers s'enrichit, sans calendrier fautif ; l'horloge restaurée
+  est remise à la campagne ouverte. Vérifié : contre-épreuve 9/9, 786 essais voisins, `tsc -b`,
+  eslint, suite complète verte (1 108 fichiers, 13 048 essais).
+- **T5 fait le 13/12** (« Continue avec t5 gm os est ferme ») : l'archive `.gmos` emporte
+  l'horloge de la campagne (minuteur arrêté) et la définition de son calendrier ; l'import la
+  range sous la campagne importée — sous le nouvel identifiant pour une copie —, ou remplace
+  l'état ouvert si c'est la campagne ouverte ; le calendrier entre dans la bibliothèque s'il n'y
+  est pas ; une archive d'avant ne touche à rien. Vérifié : contre-épreuve 9/9 (un essai resserré),
+  942 essais voisins, `tsc -b`, eslint, suite complète verte (1 109 fichiers, 13 060 essais).
+  **Rejouer la campagne** — David, 13/12 : « Jauges remises au départ » : les jauges préparées
+  restent, chacune revient à son départ, rappel réarmé, minuteur remis ; l'heure et le calendrier
+  restent (contre-épreuve 7/7 ; suite complète verte, 13 065 essais).
+- **T6 fait le 13/12** (« Enchaîne T6, GM-OS est fermé ») : Clock-OS est détenteur au registre
+  des purges de campagne ; supprimer une campagne retire son horloge, et remet Clock-OS à l'usine
+  sans propriétaire si c'était la campagne ouverte ; la bibliothèque des calendriers reste.
+  Vérifié : contre-épreuve 7/7, 979 essais voisins, `tsc -b`, eslint, suite complète verte
+  (1 109 fichiers, 13 073 essais).
+- **T7 fait le 13/12** (« Enchaine gm os est ferme ») : la fin de scène n'use que l'horloge de la
+  campagne de la scène ; le bilan de clôture relève les jauges de la campagne de la séance, même
+  parti après un changement de campagne ; les rappels suivaient déjà l'horloge ouverte (gardés par
+  deux essais). Vérifié : contre-épreuve 7/7, 2 981 essais voisins, `tsc -b`, eslint, suite
+  complète verte (1 111 fichiers, 13 084 essais).
+- **T8 fait le 13/12** (« Enchaîne T8, GM-OS est fermé ») : le guide 36 de Clock-OS dit ce qui suit
+  la campagne et ce qui reste commun, et ce que deviennent les horloges à la sauvegarde, à l'export,
+  à l'import, à la copie, à la nouvelle partie et à la suppression ; gardes du manuel vertes.
+- **T9 fait le 13/12** (« Enchaine gm os est fermé ») : `e2e/clockOsParCampagne.spec.ts` — deux
+  campagnes dans un profil jetable ; changer de campagne change les jauges de l'écran du meneur et
+  de la tablette d'un joueur, revenir les rend. Lu sur la tablette (le Player Hub d'une instance
+  d'essai ne reçoit pas l'état du meneur). Contre-épreuve : suivi de T3 débranché → rouge.
+- **Reste** : T10, **l'essai de David** — en séance, changer de campagne et revenir (jauges, date,
+  minuteur en pause) ; exporter une campagne et la réimporter avec ses jauges. Rien de commité.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 285 | **Clock-OS voyage avec la campagne** | § 350 ; spécifié le 12/12 (13 critères, 10 tâches, six décisions de David) : tout Clock-OS suit la campagne sauf la bibliothèque des calendriers ; minuteur en pause quand on quitte la campagne ; sauvegarde, `.gmos` et purge ; les jauges, absentes de toute sauvegarde jusqu'au 13/12, y sont depuis T4 ; T1 (logique pure de l'échange), T2 (le magasin, la migration), T3 (le déclencheur, fenêtre du meneur, après relecture), T4 (tout Clock-OS dans la sauvegarde complète et automatique), T5 (l'archive `.gmos`, copie comprise), T6 (la purge), T7 (fin de scène, rappels, clôture), T8 (le guide) et T9 (l'e2e) faits ; **livré, à essayer par David** | T10 — l'essai de David : changer de campagne et revenir, exporter et réimporter | — |
 | 284 | **L'échelle des cartes et les portées des pilotes** | § 349 ; spécifié le 12/12 (22 critères, 22 tâches, décisions de David prises) ; T1 à T8 faits le 12/12 (le socle de l'échelle, le nom du fichier, la grille repérée, le genre de l'Atlas et l'ordre des sources, la lecture des exports VTT, l'échelle rangée par carte, la sauvegarde et l'archive `.gmos`, une seule règle de portée pour le pupitre et le Cortex, la portée relative à l'arme, la consigne et les contrôles de la Forge) ; T11 (dessins Stitch gardés par David), T12 (le panneau « Échelle ») et T13 (la grille décalée, la grille proposée visible), T14 (la règle de mesure), T15 (les cercles de portée) et T16 (le pupitre : bande et arme), à essayer par David, T17 (le Cortex : « environ », portées non calculées dites), T18 (règle et cercles à la table, à essayer), T19 (règle de la tablette, à essayer sur une vraie tablette) et T20 (import d'un export Dungeondraft avec son échelle, à essayer), faits le 12/12 ; T21 (bloc `tactical` de 24 pilotes relu contre le livre, livré dans `Export Dirvers/corriges/`, à réimporter) et T22 (guide de Map-OS et ses captures, manuel des jeux, synthèse des pilotes) faits le 12/12 — **livré, à essayer par David** | Essayer règle, cercles et pupitre (24 pilotes réimportés le 12/12) | — |
 | 283 | **Le portrait d'un personnage prend le style de son jeu** | § 348 ; livré le 11/12 : identité visuelle du jeu du personnage, pas de la campagne ouverte ; la fenêtre d'invite montre la même ; ✅ **essayé à l'écran par David le 11/12** | — | — |
 | 282 | **Maléfices : le Grand Art à plusieurs participants** | § 347 ; livré le 09/12 : disciples PJ ou PNJ, une lame d'effets par participant écrite sur la fiche de celui qui l'a tirée, confrontation de chaque PJ disciple sur sa fiche | Un rituel avec un PJ disciple et un PNJ | L'essai de David |
