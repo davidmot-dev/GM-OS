@@ -1,0 +1,45 @@
+---
+sujet: Scènes prévues
+campagne: blacksat
+jeu: custom-1794500163201
+partie: Racontars
+couverture: complète
+hors_canevas: false
+sources: "Delta Green - Groupe Temoin - Blacksat.pdf"
+sections: "« Racontars » ; « Parcours de Woolrich » ; « Weintraub et O’Neil » ; « Rumeurs »"
+genere_par: notebooklm
+gabarit: v3
+relu: false
+empreinte: 5bd32c33
+---
+
+# Scènes prévues
+
+## Contenu
+
+**L’entretien intime avec une Attache et le recentrage sur les motivations**
+Ce qui s'y joue: une scène intimiste d'adieu ou de réconfort avant l'enfermement du décollage, permettant au personnage-joueur d'avoir un échange marquant avec un proche ou de se concentrer sur une motivation personnelle afin de préserver sa Santé Mentale ou de récupérer de la Volonté (section « Racontars »). Le lieu: au téléphone ou dans un cadre privé, avant le départ (section « Racontars »). Les personnages présents: l'astronaute concerné et un membre de ses Attaches ou un proche (par exemple Donna l'épouse de Belton, ses parents Doug et Sadie, les parents de Turner, ou l'ex-femme de Spay) (sections « Racontars », « Fiches d’information pour les joueurs »). Les indices qu'elle peut livrer: renforce la conscience du risque mortel encouru et matérialise les ancrages psychologiques vitaux qui seront mis à l'épreuve par l'isolement spatial et l'horreur de la mission (section « Racontars »).
+
+**L’enquête sur le colonel Aaron Woolrich**
+Ce qui s'y joue: la recherche d'antécédents sur l'officier superviseur de l'Air Force pour tenter de percer le mystère de ses affectations et de son autorité (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Le lieu: à la bibliothèque, sur Internet ou dans les archives de la base (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Les personnages présents: McMillan et Spay (qui disposent de temps libre pendant que les trois autres forment et examinent les civils) (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Les indices qu'elle peut livrer: Woolrich s'est fait remarquer dans le sabotage des communications, a géré des tâches administratives à Tinker Air Force Base en Oklahoma et détient un master en ingénierie aérospatiale de l'université d'État de Californie de Long Beach; en 1989, il a été affecté à Edwards Air Force Base en Californie, date précise après laquelle l'intégralité de sa carrière militaire bascule dans le secret défense absolu (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »).
+
+**L’enquête sur Bruce Weintraub et ses travaux mathématiques**
+Ce qui s'y joue: l'exploration du cursus universitaire et des publications théoriques de Bruce Weintraub, confrontant les pilotes à des concepts mathématiques troublants (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Le lieu: bibliothèques, réseaux universitaires ou terminaux informatiques (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Les personnages présents: McMillan et Spay (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Les indices qu'elle peut livrer: prodige diplômé du lycée Harvey Mudd en 1993, vainqueur du concours William Lowell Putnam, il a obtenu une bourse pour Harvard où il a soutenu une thèse intitulée « Fonctions paradimensionnelles de l’effondrement matriciel » avant de disparaître des registres publics en 1998; l'enquête révèle qu'il a emménagé à Severn dans le Maryland, à quelques kilomètres de Fort Meade (siège de la NSA); l'analyse de sa thèse dévoile une étude absconse sur l'indiciarité des nombres suggérant qu'il est possible d'altérer « l’essence des choses » par leur description mathématique, une notion relevant de l'Inconcevable (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »).
+
+**L’enquête sur Pierce O'Neil et la piste d'Albert Kannessinger**
+Ce qui s'y joue: l'identification du second civil dont le nom officiel ne correspond à aucune donnée militaire ou académique probante (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Le lieu: terminaux Internet, moteurs de recherche d'images et archives de presse (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Les personnages présents: McMillan et Spay, et indirectement Pierce O'Neil (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Les indices qu'elle peut livrer: les réseaux sociaux et bases militaires ne donnent rien sur Pierce O'Neil; à partir d'une photo volée de son visage (lui qui déteste être photographié), la recherche d'image le repère au second plan d'une conférence de sécurité (« Hackers et opérations clandestines ») sous l'identité d'Albert Kannessinger, animateur d'une session à huis clos sur « Les Défis de l’identité poreuse »; les archives de presse révèlent l'arrestation en 1985 d'un individu de ce nom lors du cambriolage d'un temple hindou dans l'Indiana; confronté à ces faits, O'Neil feint l'ignorance totale en restant de marbre (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »).
+
+**L’avertissement de Paul Scalzo aux fouineurs**
+Ce qui s'y joue: le recadrage hiérarchique d'un astronaute dont les investigations indiscrètes dans les archives ou sur Internet ont été repérées par la sécurité (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Le lieu: couloirs ou bureaux du Centre de contrôle de la NASA (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Les personnages présents: Paul Scalzo et l'astronaute fautif (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »). Les indices qu'elle peut livrer: Scalzo apprend rapidement toute tentative d'investigation non autorisée; il intervient pour sommer l'astronaute d'arrêter immédiatement ses fouilles, précisant qu'il accepte de fermer les yeux pour cette fois mais qu'il ne pourra plus rien faire pour le protéger en cas de récidive (sections « Racontars », « Parcours de Woolrich, Weintraub et O’Neil »).
+
+**La discussion informelle: rumeurs sur les programmes secrets**
+Ce qui s'y joue: un échange de bruits de couloir avec un collègue de la base sur la réalité des projets noirs spatiaux (sections « Racontars », « Rumeurs »). Le lieu: zones de repos, cafétéria ou couloirs du centre spatial (sections « Racontars », « Rumeurs »). Les personnages présents: un astronaute et un collègue de la NASA (sections « Racontars », « Rumeurs »). Les indices qu'elle peut livrer: le collègue mentionne l'avion orbital BLACKSTAR et les satellites d'imagerie MISTY, soulignant que même le personnel mis dans la confidence ignore souvent la véritable nature et le fonctionnement de ces appareils; il demande de baisser d'un ton et explique que le personnel des programmes secrets baigne dans une paranoïa totale: une fois affecté à un projet à habilitation spéciale, on n'en sort plus jamais, tout au plus est-on muté dans des bases isolées et reculées (sections « Racontars », « Rumeurs »).
+
+**La discussion informelle: rumeurs sur l'Initiative de Défense Spatiale**
+Ce qui s'y joue: une discussion technique et géopolitique sur l'armement orbital et la cyberguerre satellitaire (sections « Racontars », « Rumeurs »). Le lieu: coursives ou cafétéria de la NASA (sections « Racontars », « Rumeurs »). Les personnages présents: un astronaute et un collègue de la NASA (sections « Racontars », « Rumeurs »). Les indices qu'elle peut livrer: le gouffre financier consistant à armer des plateformes de tir orbital face à des missiles balistiques bon marché a conduit l'armée à basculer vers des satellites espions et de renseignement; ces appareils étant fragiles et capricieux, la guerre invisible des satellites fait rage en secret depuis des décennies entre grandes puissances, chacune accusant l'autre de matériel défectueux pour masquer les attaques (sections « Racontars », « Rumeurs »).
+
+**La discussion informelle: rumeurs sur les anomalies spatiales**
+Ce qui s'y joue: l'évocation des phénomènes psychologiques et paranormaux rencontrés par les pionniers de l'espace (sections « Racontars », « Rumeurs »). Le lieu: espaces de repos ou de convivialité de la NASA (sections « Racontars », « Rumeurs »). Les personnages présents: un astronaute et un collègue de la NASA (sections « Racontars », « Rumeurs »). Les indices qu'elle peut livrer: le collègue évoque « l'euphorie de l'espace » vécue par Ed White lors de la première sortie extravéhiculaire américaine (qui touche un astronaute sur neuf et donne la sensation de faire corps avec l'espace-temps dans une sérénité absolue); il confie également que Gordon Cooper n'est pas le seul pilote à avoir observé des ovnis en orbite et que le Pentagone avait ouvert dans les années quatre-vingt-dix un canal téléphonique réservé aux signalements d'aéronefs inhabituels (sections « Racontars », « Rumeurs »).
+
+## Non couvert
+La section « Racontars » ne nomme pas individuellement chaque collègue de la NASA rencontré lors des conversations informelles et ne précise pas l'identité des agents de sécurité ayant rapporté les recherches des astronautes à Paul Scalzo.
