@@ -87,7 +87,8 @@ et il y en a maintenant cinq :
 > latérale, volume de l'en-tête, pastilles d'Effets Sonores) sont **plus petites** qu'à l'automne,
 > le minuteur de Clock-OS **plus grand**. Le curseur agit maintenant sur tous les chiffres, ceux
 > qui ont une taille propre compris ; si les étiquettes vous semblent trop petites, c'est lui qu'on
-> monte.
+> monte. Le **code des documents** (wiki, règles, notes, réponses de l'Oracle) le suit aussi, en
+> gardant sa proportion d'un peu moins que le texte qui l'entoure.
 >
 > Une exception : sur la **tablette** et le Player Hub, les tailles sont écrites en pixels et ne
 > suivent aucune bande — les chiffres non plus.

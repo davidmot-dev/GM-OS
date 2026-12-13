@@ -276,3 +276,37 @@ Aucun écran neuf : sans objet.
   - **Un point à surveiller en T1** : `syncToPlayers` fabrique aussi un `projectedTokens` neuf à
     chaque réglage, donc chaque réglage de la grille renvoie déjà les jetons. Ce n'est pas un
     défaut visible ; le chantier ne le change pas (noté, pas corrigé).
+
+## Revue du code (13/12)
+
+Demande de David (13/12) : « Fais la revue du code de § 352 et § 353 », puis « Corrige les
+points 1 à 3, GM-OS est fermé ». Revue faite par le skill `code-review`, chaque constat vérifié
+dans le code.
+
+- **Point 2 · Le retour n'était pas allégé.** C9 et la note sur le poids des échos promettaient
+  qu'un ping ne fait plus voyager le brouillard : vrai de la fenêtre vers le meneur, faux au
+  retour. 50 ms après chaque message d'une fenêtre secondaire, le meneur renvoyait à toutes les
+  fenêtres la carte entière (`broadcastMapState()`), image du brouillard comprise. **Corrigé** :
+  il ne renvoie que `projectedPings` et `projectedTokens`, les deux seules choses qu'une fenêtre
+  peut avoir changées. Essai : « après le ping d'un joueur, le meneur ne renvoie que pings et
+  jetons » (relais) ; l'essai C5 de `CrossWindowEventService.test.ts`, qui attendait la couleur
+  dans ce renvoi, attend désormais pings et jetons seuls — la couleur part seule quand le meneur
+  la change (T1), et l'essai « la couleur changée par le meneur tient après le ping d'un joueur »
+  reste vert.
+- **Point 3 · L'envoi différé d'une fenêtre secondaire était périmé.** Son minuteur de 33 ms
+  envoyait l'état du moment du geste : un jeton déplacé par le meneur entre-temps revenait à son
+  ancienne position chez le meneur (essai rouge : le PNJ revenait à x = 40). **Corrigé** :
+  l'envoi relit l'état au moment de partir. Et rien n'est plus « connu » sans être parti : un
+  envoi refusé avant l'état partagé reste à faire, et un message du meneur ne fait « connaître »
+  que ce qu'il a changé (l'abonné compare à l'état précédent). Essais : « un jeton déplacé par
+  le meneur pendant le délai d'une fenêtre ne revient pas en arrière », « un ping fait avant
+  l'état partagé part dès que la fenêtre peut parler », « un jeton déplacé avant l'état partagé
+  part avec le geste suivant ».
+- **Vérifié** : les essais rouges d'abord (trois, puis un quatrième pour une mutation
+  survivante) ; contre-épreuve 5/5 (renvoi complet rétabli, état du geste, « connu » avant
+  l'envoi, mises à jour sans condition des pings et des jetons connus) ; `src/services`,
+  `src/modules/remote`, `src/modules/map`, `src/components/hub` (76 fichiers, 844 essais) ;
+  `npx tsc -b` ; eslint.
+- **Noté au § 1 bis, pas corrigé** (décision de David : points 1 à 3) : deux pings presque
+  simultanés, l'un du meneur, l'autre d'un joueur — le meneur remplace ses pings par la liste de
+  la fenêtre, le sien disparaît.

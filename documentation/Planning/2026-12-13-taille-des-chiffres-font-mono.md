@@ -318,3 +318,28 @@ Lu dans le code et dans la feuille construite le 13/12.
   - **Point de vigilance** : les jumeaux s'héritent ; un descendant d'un élément en chasse fixe qui
     porte sa propre taille suivra le curseur. Sans effet à 1 ; l'inventaire (T3) le montrerait
     s'il touchait un écran à une autre valeur.
+
+## Revue du code (13/12)
+
+Demande de David (13/12) : « Fais la revue du code de § 352 et § 353 », puis « Corrige les
+points 1 à 3, GM-OS est fermé ».
+
+- **Point 1 · Le code des documents Markdown ne suivait plus le curseur** (contraire à C4). Le
+  greffon typographique écrit ses tailles de code — `.prose :where(code)` à 0,875 em, `pre`,
+  `kbd`, le code des titres, pour six variantes — dans une couche Tailwind postérieure à
+  `base`. Hors couche, l'ancienne règle les écrasait ; rangée dans `base` par T2, elle perdait.
+  Les témoins de T2 ne mesuraient rien dans un `.prose` : ils ne l'ont pas vu. **Corrigé** dans
+  `tailwind.config.js` : `theme.extend.typography` redonne au greffon chacune de ses tailles en
+  `em`, **lue dans son propre fichier de styles** et multipliée par `--echelle-mono` — ses
+  proportions restent les siennes, aucun nombre recopié ; le code d'un `pre` (`inherit`) ne
+  compte qu'une fois. La fusion garde tous ses autres styles (vérifié dans la feuille construite).
+- **Essais** : `electron/paliersDeLaChasseFixe.test.ts` compare chaque taille du greffon à celle
+  de la configuration (30 cas, rouges avant) ; les témoins de `e2e/inventaireDesChiffres.spec.ts`
+  mesurent du code, un `kbd` et un `pre` dans `.prose` et `.prose-sm` (rouges avant : le code
+  restait à 11,9 px au curseur 1,5, au lieu de 17,85) — proportion du greffon gardée, ×1,5 au
+  curseur, le code d'un `pre` égal au `pre`. Contre-épreuve dans l'application : sans la ligne
+  `typography`, construction refaite, témoins rouges.
+- **Constats écartés ou laissés** : les hauteurs de ligne ne suivent pas le curseur (hors champ
+  décidé) ; un texte non mono dans un conteneur `font-mono` suit le curseur (l'inventaire n'en
+  a trouvé aucun) ; hors `.prose`, un `code` dans un `pre` est multiplié deux fois par le curseur
+  (depuis le 05/09, invisible au curseur 1) — noté au § 1 bis.
