@@ -285,6 +285,10 @@ Lu dans le code et dans la feuille construite le 13/12.
       **Régénération laissée de côté** (David, 13/12 : « Laisse la régénération de côté,
       enchaîne T5 ») : C7 est couvert par l'inventaire seul ; les références périmées depuis le
       13/10 sont notées au § 1 bis du registre.
+      **Régénérées le 13/12, plus tard** (David a remis le Zenbook en écran principal) : 20
+      écarts relus image par image, tous issus de changements livrés, dont les chiffres en
+      chasse fixe de ce chantier ; `--update-snapshots` puis contrôle **40 sur 40** (registre,
+      § 1 bis, entrée des captures périmées).
 - [x] T5 · Le guide 93 (table des bandes : « Chiffres et code » multiplie toutes les tailles en
       chasse fixe ; le défaut corrigé, daté), le registre § 353 et cette spécification
       couvre C10 · essai : `electron/guidesDuManuel.test.ts` · documentation seulement
