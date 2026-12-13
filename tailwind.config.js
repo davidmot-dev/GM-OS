@@ -1,6 +1,33 @@
 import forms from '@tailwindcss/forms'
 import typography from '@tailwindcss/typography'
+import stylesDuGreffon from '@tailwindcss/typography/src/styles.js'
 import animate from 'tailwindcss-animate'
+
+/*
+  **Le code des documents Markdown suit « Chiffres et code »** — revue du 2026-12-13 (§ 353).
+
+  Le greffon typographique écrit ses propres tailles de code (`.prose :where(code)` à 0,875 em,
+  `pre`, `kbd`, le code des titres…) dans une couche Tailwind postérieure à `base`. Tant que la
+  règle du curseur était hors couche, elle les écrasait ; rangée dans `base` le 13/12 (T2), elle
+  perdait, et le code du wiki, des règles et de l'Oracle ne suivait plus le curseur.
+
+  On redonne donc au greffon **chacune de ses tailles en `em`**, lue dans son propre fichier de
+  styles, multipliée par `--echelle-mono` : ses proportions restent les siennes, sans nombre
+  recopié. Le code d'un `pre` (`inherit`) n'est pas touché : il ne compte qu'une fois. Gardé par
+  `electron/paliersDeLaChasseFixe.test.ts` et les témoins de `e2e/inventaireDesChiffres.spec.ts`.
+*/
+const codeAuCurseur = Object.fromEntries(
+    Object.entries(stylesDuGreffon)
+        .map(([variante, { css }]) => [variante, {
+            css: Object.fromEntries(
+                Object.entries(Object.assign({}, ...[css ?? {}].flat()))
+                    .filter(([selecteur, regle]) => /\b(code|kbd|samp|pre)\b/.test(selecteur)
+                        && /^[\d.]+em$/.test(regle?.fontSize ?? ''))
+                    .map(([selecteur, regle]) => [selecteur, { fontSize: `calc(${regle.fontSize} * var(--echelle-mono, 1))` }]),
+            ),
+        }])
+        .filter(([, { css }]) => Object.keys(css).length > 0),
+)
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -10,6 +37,7 @@ export default {
     ],
     theme: {
         extend: {
+            typography: codeAuCurseur,
             colors: {
                 // La base Obsidian & Slate
                 obsidian: {

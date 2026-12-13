@@ -95,3 +95,40 @@ describe('chaque palier de `@theme` a son jumeau multiplié par le curseur', () 
         expect([...jumeaux.keys()].filter(nom => !DU_THEME.has(nom))).toEqual([]);
     });
 });
+
+/*
+ * **Le code des documents Markdown** (revue du 13/12, point 1). Le greffon typographique écrit
+ * ses propres tailles — `.prose :where(code) { font-size: .875em }` — dans une couche Tailwind
+ * postérieure à `base` : la règle du curseur, rangée dans `base` par T2, ne les atteignait plus,
+ * et le code du wiki, des règles et de l'Oracle ne suivait plus « Chiffres et code ». La
+ * configuration redonne au greffon chacune de ses tailles en `em`, multipliée par le curseur.
+ */
+type StylesDuGreffon = Record<string, { css: Record<string, Record<string, unknown>> | Array<Record<string, Record<string, unknown>>> }>;
+const aplatir = (css: StylesDuGreffon[string]['css'] | undefined) => Object.assign({}, ...[css ?? {}].flat()) as Record<string, Record<string, unknown>>;
+
+describe('le code des documents Markdown suit le curseur', async () => {
+    const { createRequire } = await import('node:module');
+    const exiger = createRequire(__filename);
+    const greffon = exiger('@tailwindcss/typography/src/styles.js') as StylesDuGreffon;
+    /* Adresse calculée : la configuration est en JavaScript, sans types à vérifier. */
+    const adresse = new URL('../tailwind.config.js', `file:///${__dirname.replace(/\\/g, '/')}/`).href;
+    const configuration = (await import(/* @vite-ignore */ adresse)).default as {
+        theme: { extend: { typography?: StylesDuGreffon } };
+    };
+    const tailles = Object.entries(greffon).flatMap(([variante, { css }]) =>
+        Object.entries(aplatir(css))
+            .filter(([selecteur, regle]) => /\b(code|kbd|samp|pre)\b/.test(selecteur)
+                && typeof regle?.fontSize === 'string' && /^[\d.]+em$/.test(regle.fontSize as string))
+            .map(([selecteur, regle]) => [variante, selecteur, regle.fontSize as string] as const));
+
+    it('les tailles du greffon sont bien lues (code, kbd, pre, titres ; six variantes)', () => {
+        expect(tailles).toContainEqual(['DEFAULT', 'code', '0.875em']);
+        expect(tailles).toContainEqual(['sm', 'h3 code', '0.8888889em']);
+        expect(new Set(tailles.map(([v]) => v)).size).toBeGreaterThanOrEqual(6);
+    });
+
+    it.each(tailles)('prose %s · %s (%s)', (variante, selecteur, taille) => {
+        const regle = aplatir(configuration.theme.extend.typography?.[variante]?.css)[selecteur];
+        expect(regle?.fontSize).toBe(`calc(${taille} * var(--echelle-mono, 1))`);
+    });
+});

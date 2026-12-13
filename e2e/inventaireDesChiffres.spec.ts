@@ -172,11 +172,15 @@ test('les témoins : la taille écrite, la taille héritée, le curseur, les aut
                 <span data-t="mono-nu" class="font-mono">42</span>
                 <code data-t="code">x</code><kbd data-t="kbd-xs" class="text-xs">Échap</kbd></div>
             <span data-t="5xl" class="text-5xl">42</span><span data-t="ui10" class="text-ui-10">42</span>
-            <span data-t="xs" class="text-xs">42</span><span data-t="lg" class="text-lg">42</span>`;
+            <span data-t="xs" class="text-xs">42</span><span data-t="lg" class="text-lg">42</span>
+            <div class="prose"><p data-t="prose-p">texte <code data-t="prose-code">x</code>
+                <kbd data-t="prose-kbd">K</kbd></p><pre data-t="prose-pre"><code data-t="prose-pre-code">y</code></pre></div>
+            <div class="prose prose-sm"><p data-t="prose-sm-p">texte <code data-t="prose-sm-code">x</code></p></div>`;
         document.body.appendChild(scene);
         const px = (t: string) => parseFloat(getComputedStyle(scene.querySelector(`[data-t="${t}"]`)!).fontSize);
         const releve = () => Object.fromEntries(
-            ['mono-5xl', 'mono-ui10', 'mono-nu', 'code', 'kbd-xs', '5xl', 'ui10', 'xs', 'lg'].map(t => [t, px(t)]));
+            ['mono-5xl', 'mono-ui10', 'mono-nu', 'code', 'kbd-xs', '5xl', 'ui10', 'xs', 'lg',
+                'prose-p', 'prose-code', 'prose-kbd', 'prose-pre', 'prose-pre-code', 'prose-sm-p', 'prose-sm-code'].map(t => [t, px(t)]));
         const a1 = releve();
         racine.style.setProperty('--echelle-mono', '1.5');
         const a15 = releve();
@@ -198,5 +202,16 @@ test('les témoins : la taille écrite, la taille héritée, le curseur, les aut
         expect(a15[t], t).toBeCloseTo(a1[t] * 1.5, 1);
     }
     // C5 : le reste de l'interface ne bouge pas.
-    for (const t of ['5xl', 'ui10', 'xs', 'lg'] as const) expect(a15[t], t).toBeCloseTo(a1[t], 1);
+    for (const t of ['5xl', 'ui10', 'xs', 'lg', 'prose-p', 'prose-sm-p'] as const) expect(a15[t], t).toBeCloseTo(a1[t], 1);
+    /*
+      C4 dans les documents Markdown (revue du 13/12, point 1) : le greffon typographique garde ses
+      proportions (le code à 0,875 em du texte, 0,857 en `prose-sm`), et le curseur les multiplie.
+      Un bloc `pre` ne compte qu'une fois : son `code` hérite, il ne se multiplie pas deux fois.
+    */
+    expect(a1['prose-code']).toBeCloseTo(a1['prose-p'] * 0.875, 1);
+    expect(a1['prose-sm-code']).toBeCloseTo(a1['prose-sm-p'] * 0.8571429, 1);
+    for (const t of ['prose-code', 'prose-kbd', 'prose-pre', 'prose-pre-code', 'prose-sm-code'] as const) {
+        expect(a15[t], t).toBeCloseTo(a1[t] * 1.5, 1);
+    }
+    expect(a15['prose-pre-code']).toBeCloseTo(a15['prose-pre'], 1);
 });
