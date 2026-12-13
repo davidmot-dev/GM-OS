@@ -440,11 +440,11 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 **12/12/2026 — La grille projetée se reprend des échos, et sa couleur ne part pas seule (§ 349, T13).** Dans `CrossWindowEventService.ts`, une mise à jour `map` venue d'une fenêtre secondaire (Player Hub, projecteur) est appliquée chez le meneur avec sa copie de `projectedGridSize`, `projectedGridColor` et `projectedGridOpacity` — seuls la cible, le moniteur et, depuis T13, le décalage en sont retirés (`stripProjectionDeLaCarte`) ; le meneur rediffuse son état 50 ms plus tard, qui porte alors la copie reprise. Et l'abonnement qui envoie la carte ne compare que l'affichage et la taille de la grille : changer la couleur ou l'opacité seule n'envoie rien aux autres fenêtres jusqu'au prochain envoi. À vérifier à l'écran avant de corriger (David n'a rien signalé).
 
-**08/12/2026 — Une tablette distante ne connaît pas le calendrier du jeu (§ 331, T9).** Le segment des horloges (`segmentDesHorloges`) ne porte ni `calendars` ni `activeCalendarId` : en mode fantastique, une tablette lit l'horodatage comme une date réelle, et la roue de l'astrolabe y porte les chiffres du cadran au lieu des heures nommées de Rêve de Dragon. Le Player Hub d'Electron, qui partage l'enregistrement du meneur, n'est pas touché. Défaut antérieur au chantier ; le corriger, c'est envoyer la date du calendrier déjà calculée (pas le calendrier entier) et lui faire place dans `lectureDuHub`.
+**08/12/2026 — Une tablette distante ne connaît pas le calendrier du jeu (§ 331, T9).** Le segment des horloges (`segmentDesHorloges`) ne porte ni `calendars` ni `activeCalendarId` : en mode fantastique, une tablette lit l'horodatage comme une date réelle, et la roue de l'astrolabe y porte les chiffres du cadran au lieu des heures nommées de Rêve de Dragon. Le Player Hub d'Electron, qui partage l'enregistrement du meneur, n'est pas touché. Défaut antérieur au chantier ; le corriger, c'est envoyer la date du calendrier déjà calculée (pas le calendrier entier) et lui faire place dans `lectureDuHub`. **Spécifié le 13/12 : § 351** — le Player Hub d'Electron est touché aussi : il ne relit le calendrier qu'à son ouverture. ✅ **Livré le 13/12** (§ 351), à essayer par David : la date lue chez le meneur part aux tablettes, au Player Hub et, pour les noms des heures, à l'Écran de table.
 
 **07/12/2026 — `.font-mono` écrase la taille posée sur le même élément (§ 331).** Trouvé sur les captures de Clock-OS : `src/index.css` donne à `.font-mono` un `font-size: calc(1em * var(--echelle-mono, 1))` **hors de toute couche**, qui l'emporte sur les utilitaires de Tailwind (`@layer utilities`). Le commentaire dit que la règle « compose avec le palier que l'élément porte déjà » : c'est faux, `1em` se lit sur le **parent**. Un élément `font-mono text-5xl` s'affiche donc à la taille de son parent — les chiffres du gousset et du minuteur cyberpunk étaient minuscules. Corrigé localement dans Clock-OS (la famille sur un élément, la taille sur l'enveloppe), **pas ailleurs** : environ 76 éléments `font-mono` + taille dans `src/` sont concernés. Corriger la règle (la ranger en `@layer base`, ou `font-size` en `calc(var(--text-…))`) changerait la taille de tous ces éléments d'un coup : à décider avec David, captures avant et après.
 
-**07/12/2026 — Clock-OS ne voyage pas avec la campagne (§ 331).** Trouvé en relisant le dossier Clock-OS de Codex. Le magasin `useClockStore` vit dans `gm-os-clock-storage`, le stockage local du MJ, **le même pour toutes les campagnes** : jauges, calendrier actif, minuteur et réglages suivent l'application, pas la campagne. La sauvegarde complète (`SessionService.construireLaSauvegarde`) ne garde que `clock: { timestamp }`, et l'export `.gmos` (`NexusService`) ne porte rien de Clock-OS. Changer de campagne garde donc les jauges de la précédente ; un `.gmos` réimporté ailleurs arrive sans elles. Hors du chantier § 331 (décision de David du 07/12 : pas d'étage « campagne »). Toucher à la sauvegarde demande les précautions du filet (deux pertes de campagnes). **Spécifié le 12/12 : § 350** — et la sauvegarde automatique ne contient pas non plus les jauges.
+**07/12/2026 — Clock-OS ne voyage pas avec la campagne (§ 331).** Trouvé en relisant le dossier Clock-OS de Codex. Le magasin `useClockStore` vit dans `gm-os-clock-storage`, le stockage local du MJ, **le même pour toutes les campagnes** : jauges, calendrier actif, minuteur et réglages suivent l'application, pas la campagne. La sauvegarde complète (`SessionService.construireLaSauvegarde`) ne garde que `clock: { timestamp }`, et l'export `.gmos` (`NexusService`) ne porte rien de Clock-OS. Changer de campagne garde donc les jauges de la précédente ; un `.gmos` réimporté ailleurs arrive sans elles. Hors du chantier § 331 (décision de David du 07/12 : pas d'étage « campagne »). Toucher à la sauvegarde demande les précautions du filet (deux pertes de campagnes). **Spécifié le 12/12 : § 350** — et la sauvegarde automatique ne contient pas non plus les jauges. ✅ **Livré le 13/12** (§ 350, commits `1cfeaed4` et `c4e8b267`), à essayer par David.
 
 **07/12/2026 — Le moteur des fiches pèse 56 Mo, et les captures l'attendaient 15 s (§ 329).** `docs/fiches/Character_Sheet_Manager.html` : 41 Mo le 17/11 (`e1a04216`), 44 Mo le 27/11, **56 Mo depuis l'intégration de Pendragon le 02/12** (`52cc30fa`, +11 Mo). La scène Vampire de `e2e/capturesDesJeux.spec.ts` restait sur « Ouverture de la fiche… » au-delà de ses 15 s, deux fois de suite ; à 90 s elle passe (37 s en tout). Seule la scène Vampire a été allongée : les douze autres scènes qui créent une fiche gardent 15 s et peuvent échouer de même. À la table, chaque ouverture de fiche HTML lit ces 56 Mo. Pistes, non traitées : chercher ce qui a tant grossi au 02/12 (images embarquées ?), ou allonger l'attente commune. ✅ **Traité le 07/12 (§ 330)** : les fonds de page du moteur allégés, 56 → 13,6 Mo ; la scène Vampire passe en 20 s.
 
@@ -16867,12 +16867,68 @@ du 07/12.
   de la tablette d'un joueur, revenir les rend. Lu sur la tablette (le Player Hub d'une instance
   d'essai ne reçoit pas l'état du meneur). Contre-épreuve : suivi de T3 débranché → rouge.
 - **Reste** : T10, **l'essai de David** — en séance, changer de campagne et revenir (jauges, date,
-  minuteur en pause) ; exporter une campagne et la réimporter avec ses jauges. Rien de commité.
+  minuteur en pause) ; exporter une campagne et la réimporter avec ses jauges. Commité le 13/12
+  (`1cfeaed4` le code, `c4e8b267` la spécification, le registre et le guide).
+
+### 351 · Le calendrier du jeu sur la tablette — 13/12/2026
+
+David : « Spécifie le chantier du calendrier sur la tablette », sur le constat du § 1 bis du 08/12.
+
+- **Spécification** : [`2026-12-13-calendrier-du-jeu-sur-la-tablette.md`](2026-12-13-calendrier-du-jeu-sur-la-tablette.md)
+  — 12 critères, 9 tâches, trois décisions de David du 13/12 : **les trois écrans** (tablettes,
+  Player Hub d'Electron, noms des heures de l'Écran de table) ; **la date calculée** chez le
+  meneur part, jamais le calendrier ; **tout, comme le meneur** (jour de la semaine, date, fête
+  du jour, nom de l'heure).
+- **Ce que la lecture du code a montré** : le cadran calcule la date avec le calendrier de
+  l'appareil qui l'affiche ; une tablette n'en a pas et lit l'horodatage comme une date réelle
+  (chiffres réels, aiguille en 60 minutes, roue de Rêve de Dragon en chiffres). Le Player Hub
+  d'Electron ne relit Clock-OS qu'à son ouverture et garde l'ancien calendrier si le meneur en
+  change. L'Écran de table reçoit déjà la date calculée (`tempsPourLaTable`), sans les noms des
+  heures pour son astrolabe.
+- **Le plan** : une lecture pure (`lectureDuCalendrier.ts`) que le cadran du meneur emploie aussi ;
+  elle part dans le segment des horloges et le pont entre fenêtres (fenêtre du meneur seulement),
+  caviardée quand l'horloge est cachée ; la lecture reçue prime sur le calendrier local, jamais
+  enregistrée ni renvoyée.
+- **T1 fait le 13/12** (« Enchaîne T1, GM-OS est fermé ») : `lectureDuCalendrier.ts`, la lecture
+  pure (ligne de date, chiffres, rang de l'heure nommée, minutes par heure, heures par tour, noms
+  des heures) et sa version pour les joueurs, caviardée quand l'horloge est cachée ; 11 essais,
+  contre-épreuve 11/11, `tsc -b`, eslint, suite complète verte (1 112 fichiers, 13 095 essais).
+- **T2 fait le 13/12** (« Enchaîne T2, GM-OS est fermé ») : le cadran du meneur écrit sa date et
+  ses chiffres avec cette lecture, sans changement visible ; essai de caractérisation (6 essais,
+  verts avant et après), contre-épreuve 9/9, e2e `calendrierReveDeDragon` vert, suite complète verte
+  (1 113 fichiers, 13 101 essais).
+- **T3 fait le 13/12** (« Enchaîne T3, GM-OS est fermé ») : la lecture part dans le segment des
+  horloges, et la tablette l'accepte (`lectureDuHub`), `null` compris ; une lecture malformée fait
+  refuser le segment, comme tout champ de l'horloge. Contre-épreuve 13/13, 808 essais voisins,
+  suite complète verte (1 113 fichiers, 13 106 essais).
+- **T4 fait le 13/12** (« Enchaîne T4, GM-OS est fermé ») : le cadran d'une tablette lit la date
+  reçue (`dateDuCalendrier`, jamais enregistrée), même vide, avant le calendrier de l'appareil ;
+  ligne, chiffres, roue nommée et aiguille en 120 minutes sans calendrier local. Contre-épreuve
+  5/5, 1 419 essais voisins, suite complète verte (1 114 fichiers, 13 113 essais).
+- **T5 fait le 13/12** (« Enchaîne T5, GM-OS est fermé ») : le pont entre fenêtres porte la date
+  lue, depuis la fenêtre du meneur seulement ; le Player Hub suit un changement de calendrier ou
+  de campagne fait après son ouverture. Contre-épreuve 3/3, 1 344 essais voisins, suite complète verte
+  (1 114 fichiers, 13 117 essais).
+- **T6 fait le 13/12** (« Enchaîne T6, GM-OS est fermé ») : les noms des heures partent à
+  l'Écran de table avec le tour du cadran, depuis la même lecture ; la roue de l'astrolabe de la
+  Fire les porte, l'heure se compte par son rang. Contre-épreuve 7/7, 1 083 essais voisins, suite
+  complète verte (1 115 fichiers, 13 123 essais).
+- **T7 fait le 13/12** (« Enchaîne T7, GM-OS est fermé ») : `e2e/calendrierSurLaTablette.spec.ts`,
+  meneur et vraie page de tablette — date, chiffres et roue nommée de Rêve de Dragon, date
+  avancée, autre calendrier, horloge cachée ; 360 px sans débordement. Contre-épreuve : segment
+  sans date → rouge.
+- **T8 fait le 13/12** (« Enchaîne T8, GM-OS est fermé ») : guide 36 de Clock-OS (« La date du
+  monde chez les joueurs », roue nommée, dépannage) et guide 54 de Rêve de Dragon ; gardes du
+  manuel vertes. Relevé en route : l'énoncé de la question Q3 attribuait la fête à l'Écran de
+  table, c'est l'afficheur Ulanzi qui la montre — la Fire n'écrit que le jour et le mois.
+- **État** : **livré, à essayer par David**. Reste **T9** : une vraie tablette ou la Fire en
+  Rêve de Dragon, comparée à l'écran du meneur, puis un changement de calendrier. Rien de commité.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 286 | **Le calendrier du jeu sur la tablette** | § 351 ; spécifié le 13/12 (12 critères, 9 tâches, trois décisions de David) : la date calculée chez le meneur part aux tablettes, au Player Hub d'Electron (qui gardait le calendrier de son ouverture) et, pour les noms des heures, à l'Écran de table ; jamais le calendrier ; fête et nom de l'heure compris ; T1 (la lecture pure), T2 (le cadran du meneur la suit), T3 (le transport aux tablettes), T4 (le cadran de la tablette la lit), T5 (le Player Hub suit), T6 (les heures nommées de l'Écran de table), T7 (l'e2e meneur → tablette) et T8 (les guides) faits le 13/12 ; **livré, à essayer par David** | T9 — l'essai de David : une tablette ou la Fire en Rêve de Dragon, puis un autre calendrier | — |
 | 285 | **Clock-OS voyage avec la campagne** | § 350 ; spécifié le 12/12 (13 critères, 10 tâches, six décisions de David) : tout Clock-OS suit la campagne sauf la bibliothèque des calendriers ; minuteur en pause quand on quitte la campagne ; sauvegarde, `.gmos` et purge ; les jauges, absentes de toute sauvegarde jusqu'au 13/12, y sont depuis T4 ; T1 (logique pure de l'échange), T2 (le magasin, la migration), T3 (le déclencheur, fenêtre du meneur, après relecture), T4 (tout Clock-OS dans la sauvegarde complète et automatique), T5 (l'archive `.gmos`, copie comprise), T6 (la purge), T7 (fin de scène, rappels, clôture), T8 (le guide) et T9 (l'e2e) faits ; **livré, à essayer par David** | T10 — l'essai de David : changer de campagne et revenir, exporter et réimporter | — |
 | 284 | **L'échelle des cartes et les portées des pilotes** | § 349 ; spécifié le 12/12 (22 critères, 22 tâches, décisions de David prises) ; T1 à T8 faits le 12/12 (le socle de l'échelle, le nom du fichier, la grille repérée, le genre de l'Atlas et l'ordre des sources, la lecture des exports VTT, l'échelle rangée par carte, la sauvegarde et l'archive `.gmos`, une seule règle de portée pour le pupitre et le Cortex, la portée relative à l'arme, la consigne et les contrôles de la Forge) ; T11 (dessins Stitch gardés par David), T12 (le panneau « Échelle ») et T13 (la grille décalée, la grille proposée visible), T14 (la règle de mesure), T15 (les cercles de portée) et T16 (le pupitre : bande et arme), à essayer par David, T17 (le Cortex : « environ », portées non calculées dites), T18 (règle et cercles à la table, à essayer), T19 (règle de la tablette, à essayer sur une vraie tablette) et T20 (import d'un export Dungeondraft avec son échelle, à essayer), faits le 12/12 ; T21 (bloc `tactical` de 24 pilotes relu contre le livre, livré dans `Export Dirvers/corriges/`, à réimporter) et T22 (guide de Map-OS et ses captures, manuel des jeux, synthèse des pilotes) faits le 12/12 — **livré, à essayer par David** | Essayer règle, cercles et pupitre (24 pilotes réimportés le 12/12) | — |
 | 283 | **Le portrait d'un personnage prend le style de son jeu** | § 348 ; livré le 11/12 : identité visuelle du jeu du personnage, pas de la campagne ouverte ; la fenêtre d'invite montre la même ; ✅ **essayé à l'écran par David le 11/12** | — | — |

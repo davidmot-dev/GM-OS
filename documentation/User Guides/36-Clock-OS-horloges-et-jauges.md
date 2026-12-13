@@ -150,6 +150,28 @@ vingt-quatre. Un calendrier peut **nommer ses heures** (`nomsDesHeures`, une par
 garde le rang de l'heure en chiffres (« 03:45 »), la date se termine par son nom (« · Le Faucon »),
 le pupitre la choisit dans une liste, et l'afficheur Ulanzi la dit en toutes lettres.
 
+#### ⭐ La date du monde chez les joueurs — 13/12/2026
+
+Votre poste **lit la date** avec le calendrier choisi et l'envoie toute prête aux écrans des
+joueurs ; **le calendrier lui-même ne part jamais** (ni ses fêtes, ni leurs descriptions). Les
+écrans des joueurs montrent donc ce que vous voyez, même s'ils n'ont aucun calendrier.
+
+| Écran | Ce qu'il montre en mode fantastique |
+| :--- | :--- |
+| **Une tablette** | La même ligne que chez vous — jour de la semaine, date, fête du jour, nom de l'heure —, les chiffres de l'heure (l'heure nommée par son rang : « 03:45 » au Faucon) et, sous l'Astrolabe, la roue des heures nommées |
+| **Le Player Hub** (votre ordinateur) | Pareil, et il suit un changement de calendrier ou de campagne fait après son ouverture |
+| **L'Écran de table** (la Fire) | Le jour et le mois, l'heure et son nom à part ; sous l'Astrolabe, la roue des heures nommées. Pas la fête |
+| **L'afficheur Ulanzi** | Inchangé : la date, la fête et le nom de l'heure en défilé |
+
+- **L'horloge cachée aux joueurs, rien ne part** : ni la date, ni l'heure.
+- **Changer la date, le calendrier ou la campagne** : les écrans suivent aussitôt, sans être rechargés.
+- **Hors mode fantastique**, rien ne change : chaque écran lit l'heure réelle ou l'heure fixe.
+
+> *Avant le 13/12/2026, une tablette n'avait pas le calendrier : en mode fantastique, elle lisait
+> l'horodatage comme une date réelle (« samedi 3 octobre 2026 »), l'aiguille des minutes tournait
+> en 60 minutes au lieu de 120, et la roue de Rêve de Dragon portait des chiffres. Le Player Hub
+> gardait le calendrier de son ouverture.*
+
 > ⚠️ **Corrigé le 2026-10-24 : une minute fait soixante secondes.** Clock-OS prenait la durée de
 > l'heure pour la durée d'une minute ; c'était invisible à 60 minutes par heure, mais une heure de
 > 120 minutes comptait soixante « minutes » de deux minutes. Harptos et tout calendrier à heures de
@@ -218,7 +240,7 @@ L'horloge affiche alors : **« 13 Hammer 1492 — Nuits du Marteau (2/4) »**.
 
 | Où | Quoi |
 | :--- | :--- |
-| **L'horloge** | À côté de la date, chez vous et sur le Player Hub |
+| **L'horloge** | À côté de la date, chez vous, sur le Player Hub et sur les tablettes (depuis le 13/12/2026) |
 | **L'afficheur de table** | Dans le défilé de l'heure du monde — ⚠️ la table la lit |
 | **Le journal de séance** | Une entrée **quand le temps arrive dessus** |
 
@@ -297,9 +319,9 @@ les −2, comme le disque de carton. La liste **Disque des aspects (+4)**, qui n
 cette roue, le pose **sur l'heure en cours** (le défaut), sur une heure fixe, ou le retire. Voir le
 [guide Rêves de Dragons](54-Jeu-Reves-de-Dragons.md).
 
-> ⚠️ **Sur une tablette distante, la roue porte des chiffres**, pas les noms des heures : la
-> tablette ne reçoit pas le calendrier, seulement l'heure. Le Player Hub, sur votre ordinateur, a
-> les noms. *Relevé le 2026-12-08, à traiter.*
+> ✅ **Sur une tablette et sur l'Écran de table, la roue porte les noms des heures** depuis le
+> 13/12/2026 : votre poste les envoie avec la date (voir *La date du monde chez les joueurs*, plus
+> haut). Elle portait des chiffres auparavant (relevé le 08/12).
 
 ### Torg : une famille par Cosm
 
@@ -558,10 +580,11 @@ l'afficheur, on ne l'y ajoute pas.*
 | **Mes jauges ont disparu en changeant de campagne** | Elles sont rangées avec la campagne que vous avez quittée : rouvrez-la, elles y sont. Chaque campagne a ses jauges depuis le 13/12/2026. |
 | **Mon minuteur s'est arrêté quand j'ai changé de campagne** | C'est voulu : il se met en pause avec sa campagne. Rouvrez-la et relancez-le. |
 | **Une campagne neuve n'a pas mes réglages** | Elle démarre aux réglages d'usine, exprès. Seuls les calendriers sont communs. |
-| **Ma roue de Rêve de Dragon n'a pas les noms des heures** | Choisissez l'**Astrolabe**, en mode **Fantastique** sur le calendrier de Rêve de Dragon. Sur une tablette distante, la roue porte des chiffres (voir plus haut). |
+| **Ma roue de Rêve de Dragon n'a pas les noms des heures** | Choisissez l'**Astrolabe**, en mode **Fantastique** sur le calendrier de Rêve de Dragon, et montrez l'horloge aux joueurs : chez eux, les noms viennent de votre poste. |
+| **La tablette montre une date réelle en mode fantastique** | L'horloge est-elle montrée aux joueurs ? Cachée, aucune date ne part. Sinon, rechargez la page de la tablette : une page ouverte avant la mise à jour du 13/12/2026 ne lit pas la date reçue. |
 | **Je ne vois pas les variantes de Torg** | Elles ne paraissent que si la campagne ouverte est une partie de *Torg*, galerie ouverte. |
 | **Le minuteur affiche `00:00` en rouge alors que je ne l'ai pas lancé** | Il a été configuré puis vidé. Un minuteur jamais configuré reste neutre. |
-| **Aucun calendrier dans la liste** | Le mode fantastique lit `databases/calendars/`. Un seul y est livré. |
+| **Aucun calendrier dans la liste** | Le mode fantastique lit `databases/calendars/`. Deux y sont livrés (Harptos et Rêve de Dragon). |
 | **Ma jauge s'appelle « Jauge 6 seg »** | Le nom se saisit **avant** de cliquer `+N`. |
 | **La couleur choisie ne change rien à l'écran** | Normal : elle ne vaut que pour l'afficheur Ulanzi. |
 
@@ -593,3 +616,7 @@ fictives.*
 *Mis à jour le 2026-12-13 (chantier § 350, « Clock-OS voyage avec la campagne ») : chaque campagne a
 son Clock-OS, sauf la bibliothèque des calendriers ; la sauvegarde, l'archive `.gmos`, la copie, la
 nouvelle partie et la suppression d'une campagne le portent. Écrit d'après le code.*
+
+*Mis à jour le 2026-12-13 (chantier § 351, « Le calendrier du jeu sur la tablette ») : la date du
+monde, lue chez le meneur, part aux tablettes, au Player Hub et, pour les noms des heures, à l'Écran
+de table ; le calendrier ne part pas. Écrit d'après le code et l'e2e `calendrierSurLaTablette`.*
