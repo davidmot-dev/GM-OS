@@ -64,7 +64,7 @@ et il y en a maintenant cinq :
 | **Étiquettes et badges** | Les petites capitales, les pastilles, les libellés — **la bande la plus dense de l'écran** |
 | **Texte courant** | Ce qu'on lit vraiment : notes, résumés, descriptions |
 | **Titres et grands nombres** | Les titres de panneau et les grands nombres |
-| **Chiffres et code** | Tout ce qui est à chasse fixe : compteurs, jets, minuteurs |
+| **Chiffres et code** | Tout ce qui est à chasse fixe : compteurs, jets, minuteurs, code. Il **multiplie la taille que chacun a déjà** : un grand compteur reste grand, une étiquette reste petite |
 
 > 🔎 **Pourquoi des bandes et pas « une taille par police ».** Les quatre polices du groupe
 > *Polices* choisissent des **familles de caractères**, pas des tailles — et deux d'entre elles ne
@@ -77,6 +77,20 @@ et il y en a maintenant cinq :
 > changé d'aspect, mais tout suit désormais vos réglages.
 >
 > *Le curseur d'avant faisait donc à moitié ce qu'il promettait, et rien ne le disait.*
+
+> ⛔ **Les chiffres ignoraient leur propre taille — corrigé le 2026-12-13.** Du 2026-09-05 au
+> 2026-12-13, la règle du curseur **Chiffres et code** remplaçait la taille écrite de tout texte à
+> chasse fixe par celle du texte qui l'entoure : un grand minuteur s'affichait comme une étiquette,
+> une étiquette de 7 px comme un paragraphe. *La conversion du 05/09 avait bien gardé ces tailles
+> « à valeur identique » ; c'est la règle posée le même jour qui les annulait.* Chaque chiffre a
+> retrouvé sa taille, celle d'avant septembre : la plupart des petites étiquettes (heure de la barre
+> latérale, volume de l'en-tête, pastilles d'Effets Sonores) sont **plus petites** qu'à l'automne,
+> le minuteur de Clock-OS **plus grand**. Le curseur agit maintenant sur tous les chiffres, ceux
+> qui ont une taille propre compris ; si les étiquettes vous semblent trop petites, c'est lui qu'on
+> monte.
+>
+> Une exception : sur la **tablette** et le Player Hub, les tailles sont écrites en pixels et ne
+> suivent aucune bande — les chiffres non plus.
 
 > ⛔ **Les documents Markdown n'obéissaient à aucune bande — corrigé le 2026-09-06.** Les articles du
 > Nexus Wiki, les règles, les notes du coffre Obsidian sont mis en page par un moteur typographique

@@ -438,11 +438,15 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**13/12/2026 — Les captures de référence des panneaux sont périmées depuis le 13/10 (§ 353, T1 et T4).** `e2e/ecransDeReference.spec.ts` : 40 échecs sur 40 avant toute modification, tous sur la taille (1 440 × 900 rendus pour 1 441 × 901 attendus) — l'écran principal était l'externe 1 920 × 1 080, pas le Zenbook à 200 % que l'essai exige. Et les images datent du 13/10 (`b4db92f5`) : 250 commits ont touché `src/` depuis. Les régénérer pose une **nouvelle base**, à relire image par image (40 images), Zenbook en écran principal. **Laissé de côté par David le 13/12** (« Laisse la régénération de côté, enchaîne T5 ») : le § 353 a établi son effet par son propre inventaire.
+
+**13/12/2026 — L'essai d'accueil de la tablette échoue depuis le 25/11 (§ 353, T3).** `e2e/accueilDeLaTablette.spec.ts`, ligne 82 : `getByText('Changer de rôle')` trouve **deux** liens — `RemoteControl.tsx` rend `BoutonChangerDeRole` dans la barre latérale (l. 276) et dans l'en-tête étroit (l. 290, `min-[900px]:hidden`), depuis `4cb835d3` (« quatre défauts vus sur la vraie Fire », 25/11) — et le mode strict de Playwright refuse. Défaut de l'essai, pas de l'écran : viser le lien visible (`getByRole('link', …)` dans la navigation, ou `.first()` après filtre de visibilité). Les e2e ne tournent pas avant l'envoi : rien ne l'avait dit.
+
 **12/12/2026 — La grille projetée se reprend des échos, et sa couleur ne part pas seule (§ 349, T13).** Dans `CrossWindowEventService.ts`, une mise à jour `map` venue d'une fenêtre secondaire (Player Hub, projecteur) est appliquée chez le meneur avec sa copie de `projectedGridSize`, `projectedGridColor` et `projectedGridOpacity` — seuls la cible, le moniteur et, depuis T13, le décalage en sont retirés (`stripProjectionDeLaCarte`) ; le meneur rediffuse son état 50 ms plus tard, qui porte alors la copie reprise. Et l'abonnement qui envoie la carte ne compare que l'affichage et la taille de la grille : changer la couleur ou l'opacité seule n'envoie rien aux autres fenêtres jusqu'au prochain envoi. À vérifier à l'écran avant de corriger (David n'a rien signalé). **Spécifié le 13/12 : § 352** — plus large : le volume d'une carte vidéo et les zones de danger ne partent pas seuls non plus, et l'écho porte aussi la carte, le brouillard, la météo ; David a choisi d'essayer par des essais rouges, puis à l'écran.
 
 **08/12/2026 — Une tablette distante ne connaît pas le calendrier du jeu (§ 331, T9).** Le segment des horloges (`segmentDesHorloges`) ne porte ni `calendars` ni `activeCalendarId` : en mode fantastique, une tablette lit l'horodatage comme une date réelle, et la roue de l'astrolabe y porte les chiffres du cadran au lieu des heures nommées de Rêve de Dragon. Le Player Hub d'Electron, qui partage l'enregistrement du meneur, n'est pas touché. Défaut antérieur au chantier ; le corriger, c'est envoyer la date du calendrier déjà calculée (pas le calendrier entier) et lui faire place dans `lectureDuHub`. **Spécifié le 13/12 : § 351** — le Player Hub d'Electron est touché aussi : il ne relit le calendrier qu'à son ouverture. ✅ **Livré le 13/12** (§ 351), à essayer par David : la date lue chez le meneur part aux tablettes, au Player Hub et, pour les noms des heures, à l'Écran de table.
 
-**07/12/2026 — `.font-mono` écrase la taille posée sur le même élément (§ 331).** Trouvé sur les captures de Clock-OS : `src/index.css` donne à `.font-mono` un `font-size: calc(1em * var(--echelle-mono, 1))` **hors de toute couche**, qui l'emporte sur les utilitaires de Tailwind (`@layer utilities`). Le commentaire dit que la règle « compose avec le palier que l'élément porte déjà » : c'est faux, `1em` se lit sur le **parent**. Un élément `font-mono text-5xl` s'affiche donc à la taille de son parent — les chiffres du gousset et du minuteur cyberpunk étaient minuscules. Corrigé localement dans Clock-OS (la famille sur un élément, la taille sur l'enveloppe), **pas ailleurs** : environ 76 éléments `font-mono` + taille dans `src/` sont concernés. Corriger la règle (la ranger en `@layer base`, ou `font-size` en `calc(var(--text-…))`) changerait la taille de tous ces éléments d'un coup : à décider avec David, captures avant et après.
+**07/12/2026 — `.font-mono` écrase la taille posée sur le même élément (§ 331).** Trouvé sur les captures de Clock-OS : `src/index.css` donne à `.font-mono` un `font-size: calc(1em * var(--echelle-mono, 1))` **hors de toute couche**, qui l'emporte sur les utilitaires de Tailwind (`@layer utilities`). Le commentaire dit que la règle « compose avec le palier que l'élément porte déjà » : c'est faux, `1em` se lit sur le **parent**. Un élément `font-mono text-5xl` s'affiche donc à la taille de son parent — les chiffres du gousset et du minuteur cyberpunk étaient minuscules. Corrigé localement dans Clock-OS (la famille sur un élément, la taille sur l'enveloppe), **pas ailleurs** : environ 76 éléments `font-mono` + taille dans `src/` sont concernés. Corriger la règle (la ranger en `@layer base`, ou `font-size` en `calc(var(--text-…))`) changerait la taille de tous ces éléments d'un coup : à décider avec David, captures avant et après. **Spécifié le 13/12 : § 353** — David corrige la règle, le curseur garde tous les chiffres, inventaire et captures relus avant le commit.
 
 **07/12/2026 — Clock-OS ne voyage pas avec la campagne (§ 331).** Trouvé en relisant le dossier Clock-OS de Codex. Le magasin `useClockStore` vit dans `gm-os-clock-storage`, le stockage local du MJ, **le même pour toutes les campagnes** : jauges, calendrier actif, minuteur et réglages suivent l'application, pas la campagne. La sauvegarde complète (`SessionService.construireLaSauvegarde`) ne garde que `clock: { timestamp }`, et l'export `.gmos` (`NexusService`) ne porte rien de Clock-OS. Changer de campagne garde donc les jauges de la précédente ; un `.gmos` réimporté ailleurs arrive sans elles. Hors du chantier § 331 (décision de David du 07/12 : pas d'étage « campagne »). Toucher à la sauvegarde demande les précautions du filet (deux pertes de campagnes). **Spécifié le 12/12 : § 350** — et la sauvegarde automatique ne contient pas non plus les jauges. ✅ **Livré le 13/12** (§ 350, commits `1cfeaed4` et `c4e8b267`), à essayer par David.
 
@@ -16967,10 +16971,62 @@ David : « Spécifie le chantier du calendrier sur la tablette », sur le consta
   changer la couleur et l'opacité de la grille, pinguer depuis la table, baisser le son d'une
   carte vidéo, poser une zone de danger.
 
+### 353 · La taille des chiffres et du code (`.font-mono`) — 13/12/2026
+
+- **Demande** (13/12) : « Spécifie le chantier font-mono », sur le constat du § 1 bis du 07/12
+  (§ 331). Spécification :
+  [`2026-12-13-taille-des-chiffres-font-mono.md`](2026-12-13-taille-des-chiffres-font-mono.md).
+- **Ce que la lecture du code a trouvé** : depuis le 05/09 (`7dd541f3`), la règle du curseur
+  « Chiffres et code » est hors couche et se calcule en `1em` du parent ; tout texte en chasse
+  fixe qui porte sa propre taille s'affiche à celle de son parent. Environ 345 lignes dans 145
+  fichiers (la séance et le cockpit en tête) ; les écrans de la refonte ont été acceptés avec le
+  défaut. Tailwind écrit ses tailles `font-size: var(--text-…)` : redéclarer les paliers sur le
+  texte en chasse fixe suffit à les faire multiplier par le curseur.
+- **Décisions de David (13/12)** : corriger la règle (toutes les tailles écrites d'un coup) ; le
+  curseur multiplie **tous** les chiffres, tailles écrites comprises ; inventaire mesuré et
+  captures avant/après relus par David **avant** de régénérer les captures de référence et de
+  commiter.
+- **Plan** : 10 critères, 6 tâches. T1 l'inventaire avant (e2e seulement), T2 la règle corrigée
+  (`src/index.css`, 19 paliers jumeaux gardés par un essai), T3 l'inventaire après — **arrêt pour
+  la relecture de David** —, T4 ses retouches et la régénération des captures, T5 le guide 93,
+  T6 son essai.
+- **T1 fait le 13/12** (« Enchaîne T1, GM-OS est fermé ») : `e2e/inventaireDesChiffres.spec.ts`
+  relève les 20 panneaux. 136 éléments en chasse fixe, 103 avec une taille écrite, **les 103**
+  affichés à la taille de leur parent (13,6 px). La correction les ramènera presque tous à
+  7–10 px — leurs tailles d'avant le 05/09 — et en fera grandir un (`text-3xl`). Les captures de
+  référence échouent toutes (40/40) avant toute modification, faute du Zenbook en écran principal
+  à 200 % : l'inventaire prend ses propres captures pour comparer avant et après.
+- **T2 fait le 13/12** (« Enchaîne T2, GM-OS est fermé ») : la règle vit dans `@layer base`, avec
+  les 19 paliers redéclarés et multipliés par le curseur ; garde `electron/paliersDeLaChasseFixe.test.ts`
+  ; témoins dans l'application (rouges avant, verts après). Les sept tailles en pixels de la
+  tablette restent en pixels — mon choix, **accepté par David le 13/12** (la tablette n'obéit à aucune
+  bande). Contre-épreuve 5/5 et 3/3 dans l'application, suite complète verte (1 116 fichiers,
+  13 165 essais).
+- **T3 fait le 13/12** (« Enchaîne T3, GM-OS est fermé ») : relevé après — **0** chiffre à une
+  autre taille que la sienne ; les 103 changent et eux seuls ; presque tous rapetissent (jusqu'à
+  7 px), le minuteur de Clock-OS grandit. Liste et vignettes avant / après :
+  `2026-12-13-taille-des-chiffres-font-mono/inventaire.md` et 13 planches `.jpg`. Trouvé en
+  chemin : l'essai d'accueil de la tablette échoue depuis le 25/11 (§ 1 bis).
+- **Relu le 13/12** : « J'accepte tel quel, enchaîne T4 ». **T4 : aucune retouche**, rien
+  d'écrit dans `src/`. La régénération des captures de référence **attend l'écran** : l'écran
+  principal est l'externe 1 920 × 1 080, pas le Zenbook à 200 % (des références prises ainsi
+  sortiraient en 1 440 × 900 et échoueraient toutes au retour du Zenbook) ; elles datent du
+  13/10, 250 commits de `src/` plus tôt — une nouvelle base à relire, pas le seul effet du
+  chantier, déjà établi par l'inventaire.
+- **Régénération laissée de côté** (13/12, « Laisse la régénération de côté, enchaîne T5 ») :
+  les références périmées sont notées au § 1 bis.
+- **T5 fait le 13/12** : guide 93, la ligne « Chiffres et code » (le curseur multiplie la taille
+  que chaque chiffre a déjà) et un encadré daté sur le défaut du 05/09 au 13/12, ce qui a
+  rapetissé ou grandi, l'exception de la tablette. `guidesDuManuel` et `paliersDeLaChasseFixe`
+  verts (33 essais).
+- **État** : **livré, à essayer par David** (T6 : le cockpit en séance, une fiche, le combat, une
+  tablette ; le curseur « Chiffres et code » bougé puis remis). Commité et poussé le 13/12.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 288 | **La taille des chiffres et du code (`.font-mono`)** | § 353 ; spécifié le 13/12 (10 critères, 6 tâches, trois décisions de David) : la règle du curseur « Chiffres et code » écrase depuis le 05/09 la taille écrite de tout texte en chasse fixe (≈ 345 lignes, 145 fichiers) ; correction d'une règle, curseur sur tous les chiffres, inventaire et captures relus par David avant le commit ; T1 (l'inventaire avant : 103 chiffres sur 103 à la taille de leur parent), T2 (la règle corrigée) et T3 (l'inventaire après, vignettes) faits le 13/12 ; **relu et accepté tel quel** ; T4 sans retouche (régénération des références laissée de côté, § 1 bis) ; T5 (guide 93) fait ; **livré, à essayer par David** | T6 : le cockpit en séance, une fiche, le combat, une tablette ; le curseur « Chiffres et code » bougé puis remis | David |
 | 287 | **La carte projetée et les échos des autres fenêtres** | § 352 ; spécifié le 13/12 (10 critères, 5 tâches, trois décisions de David) : couleur et opacité de la grille, volume d'une carte vidéo et zones de danger partent seuls au projecteur et au Player Hub ; le meneur ne prend plus d'une fenêtre secondaire que pings et jetons déplacés (liste blanche), et elle n'envoie que cela ; tablettes non touchées, rien d'enregistré ne change ; T1 (ce qui part seul), T2 (la liste blanche chez le meneur), T3 (la fenêtre secondaire n'envoie que pings et jetons) et T4 (le guide 22) faits le 13/12 ; **livré, à essayer par David** | T5 — l'essai de David au projecteur : couleur, opacité, ping, son, zone | — |
 | 286 | **Le calendrier du jeu sur la tablette** | § 351 ; spécifié le 13/12 (12 critères, 9 tâches, trois décisions de David) : la date calculée chez le meneur part aux tablettes, au Player Hub d'Electron (qui gardait le calendrier de son ouverture) et, pour les noms des heures, à l'Écran de table ; jamais le calendrier ; fête et nom de l'heure compris ; T1 (la lecture pure), T2 (le cadran du meneur la suit), T3 (le transport aux tablettes), T4 (le cadran de la tablette la lit), T5 (le Player Hub suit), T6 (les heures nommées de l'Écran de table), T7 (l'e2e meneur → tablette) et T8 (les guides) faits le 13/12 ; **livré, à essayer par David** | T9 — l'essai de David : une tablette ou la Fire en Rêve de Dragon, puis un autre calendrier | — |
 | 285 | **Clock-OS voyage avec la campagne** | § 350 ; spécifié le 12/12 (13 critères, 10 tâches, six décisions de David) : tout Clock-OS suit la campagne sauf la bibliothèque des calendriers ; minuteur en pause quand on quitte la campagne ; sauvegarde, `.gmos` et purge ; les jauges, absentes de toute sauvegarde jusqu'au 13/12, y sont depuis T4 ; T1 (logique pure de l'échange), T2 (le magasin, la migration), T3 (le déclencheur, fenêtre du meneur, après relecture), T4 (tout Clock-OS dans la sauvegarde complète et automatique), T5 (l'archive `.gmos`, copie comprise), T6 (la purge), T7 (fin de scène, rappels, clôture), T8 (le guide) et T9 (l'e2e) faits ; **livré, à essayer par David** | T10 — l'essai de David : changer de campagne et revenir, exporter et réimporter | — |
