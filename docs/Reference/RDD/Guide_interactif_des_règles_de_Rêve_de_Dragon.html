@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Rêve de Dragon — Manuel interactif des règles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e0a458;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.14rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 40%, transparent);
+      --mint-border: color-mix(in srgb, var(--positive) 40%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 40%, transparent);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Hero */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-md) 0 var(--space-md);
+    }
+    .hero-lede {
+      max-width: 66ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Quick chapter index */
+    .chapter-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .chapter-num {
+      color: var(--tertiary);
+    }
+
+    /* Section anatomy */
+    .rule-section {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--hairline);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .rule-section.reveal-pending {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .rule-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-head {
+      margin-bottom: var(--space-lg);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .section-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Editorial layout: asymmetric 2-col for prose + interactive lab */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col {
+      max-width: 65ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose-col p.muted {
+      color: var(--on-surface-variant);
+    }
+    .prose-col h3, .panel h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+    .prose-col h3:first-child, .panel h3:first-child {
+      margin-top: 0;
+    }
+
+    /* Midnight panel (Treatment 1) */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Badges and pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: var(--mint-border);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+
+    /* Controls & forms */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .field-val {
+      color: var(--primary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"], select {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Key figures */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.85rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-value-mono {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .kpi-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--hairline);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline-strong);
+      font-weight: 500;
+    }
+    td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    tr.row-highlight td {
+      background: var(--brass-tint);
+      color: var(--on-surface);
+    }
+
+    /* Callouts & citations from rules */
+    .callout {
+      border-left: 2px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-md) 0;
+    }
+    .callout-sky {
+      border-left-color: var(--tertiary);
+    }
+    .callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+    .callout-sky .callout-title {
+      color: var(--tertiary);
+    }
+
+    /* Lists */
+    .rule-list {
+      margin: var(--space-sm) 0 var(--space-md);
+      padding-left: var(--space-lg);
+    }
+    .rule-list li {
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .rule-list li strong {
+      color: var(--on-surface);
+    }
+
+    /* Resolution spectrum bar */
+    .spectrum-bar {
+      display: flex;
+      height: 28px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--hairline);
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+    .seg-part { background: var(--data-3); }
+    .seg-sig { background: var(--data-2); }
+    .seg-norm { background: var(--data-1); }
+    .seg-fail { background: var(--data-context); }
+    .seg-fumble { background: var(--error); }
+
+    .spectrum-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+
+    /* Combat 7-phase stepper */
+    .phase-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .phase-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 54px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .phase-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .phase-btn.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .phase-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .phase-name {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    /* TMR Hex Map */
+    .tmr-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .tmr-hex {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .tmr-hex:hover {
+      opacity: 0.88;
+    }
+    .hex-plaine { fill: var(--surface-container); stroke: var(--outline); stroke-width: 1.2; }
+    .hex-foret { fill: var(--primary-container); stroke: var(--outline); stroke-width: 1.2; }
+    .hex-cite { fill: var(--surface-container-high); stroke: var(--primary); stroke-width: 1.4; }
+    .hex-humide { fill: var(--sky-tint); stroke: var(--tertiary); stroke-width: 1.5; }
+    .hex-active { stroke: var(--primary); stroke-width: 3; }
+
+    /* Fatigue matrix (0 to -7) */
+    .fatigue-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .fatigue-row {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .fatigue-malus {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: right;
+    }
+    .fatigue-malus.active-malus {
+      color: var(--error);
+      font-weight: 600;
+    }
+    .fatigue-cells {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    .fatigue-cell {
+      height: 16px;
+      border-radius: 2px;
+      background: var(--background);
+      border: var(--hairline);
+    }
+    .fatigue-cell.filled {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .fatigue-cell.filled-danger {
+      background: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Ethylisme track */
+    .ethyl-track {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+      margin: var(--space-md) 0;
+    }
+    .ethyl-step {
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .ethyl-step.is-reached {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .ethyl-step.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .ethyl-step.is-coma {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Zodiac wheel */
+    .wheel-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .zodiac-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+    .zodiac-sector {
+      cursor: pointer;
+      transition: fill var(--dur-micro) var(--ease-out);
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.inline-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.inline-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+    details.inline-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .page-footer {
+      padding: var(--space-xl) 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container query adaptation inside panels */
+    .panel-container { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .phase-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .ethyl-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* Page-level responsive breakpoints */
+    @media (max-width: 900px) {
+      .split-grid, .split-grid-balanced {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 0 var(--space-md) var(--space-2xl);
+      }
+      .hero-inner {
+        padding: 0 var(--space-md);
+      }
+      .phase-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ethyl-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="coord-label">
+        <i data-lucide="compass" aria-hidden="true" style="width:14px;height:14px;"></i>
+        Observatoire du Multirêve · Édition de Référence
+      </p>
+      <h1 class="title">Rêve de <em>Dragon</em> — Atlas des Règles</h1>
+      <p class="deck-brass">Système universel, voyage initiatique, combat en 7 phases et magie des Terres Médianes</p>
+      <p class="hero-lede">
+        Dans un multivers songé collectivement par les Grands Rêveurs, chaque geste obéit à une mécanique précise :
+        un d100 croisant caractéristique et difficulté, une fatigue qui pèse sur le corps comme sur l’esprit,
+        et un cheminement mental périlleux à travers la carte des Terres Médianes du Rêve.
+      </p>
+
+      <nav class="chapter-index" aria-label="Accès rapide aux chapitres">
+        <a class="chapter-link" href="#sec-resolution"><span class="chapter-num">01</span> Résolution &amp; Tâches</a>
+        <a class="chapter-link" href="#sec-creation"><span class="chapter-num">02</span> Création &amp; Archétype</a>
+        <a class="chapter-link" href="#sec-combat"><span class="chapter-num">03</span> Combat &amp; Round</a>
+        <a class="chapter-link" href="#sec-magie"><span class="chapter-num">04</span> Haut-Rêve &amp; TMR</a>
+        <a class="chapter-link" href="#sec-sante"><span class="chapter-num">05</span> Santé &amp; Fatigue</a>
+        <a class="chapter-link" href="#sec-ethylisme"><span class="chapter-num">06</span> Éthylisme</a>
+        <a class="chapter-link" href="#sec-astrologie"><span class="chapter-num">07</span> Astrologie &amp; Heures</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- SECTION 1 : SYSTEME DE RESOLUTION UNIVERSEL & POINTS DE TACHE -->
+    <section id="sec-resolution" class="rule-section">
+      <div class="section-head">
+        <h2 class="section-title">01. Le système de résolution universel <em>et les points de tâche</em></h2>
+        <p class="section-subtitle">Un seul jet de d100 pour tout entreprendre — courir, chanter, tricher ou soigner</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose-col">
+          <p>
+            Le cœur des règles de <em>Rêve de Dragon</em> repose sur le croisement de deux valeurs sur la
+            <strong>table de résolution</strong> : la <strong>Caractéristique</strong> sollicitée et un
+            <strong>ajustement final</strong>. Cet ajustement additionne le niveau de compétence du voyageur,
+            la difficulté de l’entreprise (imposée par le Gardien des Rêves ou choisie en mêlée) et les éventuels
+            malus d’état général.
+          </p>
+          <p>
+            À difficulté <strong>0</strong>, les chances de réussite égalent <strong>5 × Caractéristique %</strong>
+            (ainsi, 11 en Volonté à 0 donne 55 %). Chaque cran de difficulté négatif de −1 à −8 retire une demi-caractéristique
+            (à −2, une Vie de 14 donne 56 % ; à −3, 49 % ; un Lancer de 10 à −6 tombe à 20 %). Au-delà de −8,
+            les chances sont divisées par deux à chaque palier supplémentaire.
+          </p>
+
+          <div class="callout">
+            <p class="callout-title">Les 6 issues d’un jet de d100</p>
+            <p style="margin-bottom:0;">
+              <strong>Réussite particulière</strong> (cinquième inférieur du seuil : déclenche bonus de combat et gain d’expérience),
+              <strong>Réussite significative</strong> (moitié inférieure du seuil), <strong>Réussite normale</strong>,
+              <strong>Échec</strong>, <strong>Échec particulier</strong> et <strong>Échec total</strong> (sanctionné par une maladresse en combat ou deux Queues de Dragon en Hautes Terres).
+            </p>
+          </div>
+
+          <h3>Points de tâche &amp; Qualité</h3>
+          <p>
+            Les actions longues — soins complets d’une blessure grave, fabrication ou partie de <em>Tisonnier</em> —
+            emploient les <strong>points de tâche</strong> : le personnage enchaîne les jets à une périodicité donnée
+            (souvent 1 heure) pour accumuler des points selon la qualité de ses réussites jusqu’à atteindre le total requis.
+            Dans les arts (musique, cuisine), la règle des <strong>points de qualité</strong> exige au moins +1 pour
+            améliorer le moral des compagnons.
+          </p>
+        </div>
+
+        <div class="panel panel-container">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h3 style="margin:0;">Laboratoire de Résolution d100</h3>
+            <span class="badge">Table officielle</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:var(--space-md);">
+            <button type="button" class="btn" onclick="applyResolutionPreset(13, 3, -6, 0, 'Nitouche · Survie en cité · diff -6')">Nitouche · Survie (-3)</button>
+            <button type="button" class="btn" onclick="applyResolutionPreset(14, 0, -2, 0, 'Brucelin · 1er pot de vin · diff -2')">Brucelin · Taverne (-2)</button>
+            <button type="button" class="btn" onclick="applyResolutionPreset(10, -6, 0, 0, 'Nitouche · Fléchettes · base -6')">Fléchettes (-6)</button>
+          </div>
+
+          <div class="controls-grid" style="margin-bottom:var(--space-md);">
+            <div class="field">
+              <label for="res-carac">Caractéristique <span id="res-carac-val" class="field-val">13</span></label>
+              <input id="res-carac" type="range" min="1" max="20" value="13" oninput="updateResolution()">
+            </div>
+            <div class="field">
+              <label for="res-comp">Compétence <span id="res-comp-val" class="field-val">+3</span></label>
+              <input id="res-comp" type="range" min="-11" max="10" value="3" oninput="updateResolution()">
+            </div>
+            <div class="field">
+              <label for="res-diff">Difficulté <span id="res-diff-val" class="field-val">-6</span></label>
+              <input id="res-diff" type="range" min="-10" max="6" value="-6" oninput="updateResolution()">
+            </div>
+            <div class="field">
+              <label for="res-etat">État / Circonstances <span id="res-etat-val" class="field-val">0</span></label>
+              <input id="res-etat" type="range" min="-7" max="2" value="0" oninput="updateResolution()">
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom:var(--space-md);">
+            <div class="kpi-tile">
+              <div class="kpi-label">Ajustement final</div>
+              <div class="kpi-value-mono" id="res-adj">-3</div>
+              <div class="kpi-note" id="res-preset-label">Nitouche · Survie en cité</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Seuil de réussite</div>
+              <div class="kpi-value" id="res-pct">45 %</div>
+              <div class="kpi-note" id="res-range-note">01 à 45 sur 1d100</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Particulière / Signif.</div>
+              <div class="kpi-value-mono" id="res-spec">09 / 22</div>
+              <div class="kpi-note" id="res-fumble-note">Échec total : 99–00</div>
+            </div>
+          </div>
+
+          <div class="spectrum-bar" aria-label="Répartition des issues sur 1d100">
+            <div id="bar-part" class="seg-part" style="width:9%;"></div>
+            <div id="bar-sig" class="seg-sig" style="width:13%;"></div>
+            <div id="bar-norm" class="seg-norm" style="width:23%;"></div>
+            <div id="bar-fail" class="seg-fail" style="width:53%;"></div>
+            <div id="bar-fumble" class="seg-fumble" style="width:2%;"></div>
+          </div>
+          <div class="spectrum-legend" style="margin-bottom:var(--space-md);">
+            <span><span class="legend-dot" style="background:var(--data-3);"></span>Particulière</span>
+            <span><span class="legend-dot" style="background:var(--data-2);"></span>Significative</span>
+            <span><span class="legend-dot" style="background:var(--data-1);"></span>Normale</span>
+            <span><span class="legend-dot" style="background:var(--data-context);"></span>Échec</span>
+            <span><span class="legend-dot" style="background:var(--error);"></span>Échec total</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="rollD100()">
+              <i data-lucide="dices" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Lancer 1d100
+            </button>
+            <button type="button" class="btn" onclick="addTaskRoll()">
+              <i data-lucide="hammer" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Simuler +1 jet de tâche
+            </button>
+            <button type="button" class="btn" onclick="resetTaskProgress()">Réinitialiser tâche</button>
+          </div>
+
+          <div class="observation-well" id="res-roll-output" aria-live="polite">
+            Prêt pour le jet. Cliquez sur « Lancer 1d100 » pour tester l’ajustement actuel.
+          </div>
+
+          <div style="margin-top:var(--space-md);">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-label); font-size:var(--label-size); color:var(--on-surface-variant); margin-bottom:var(--space-xs);">
+              <span>Avancement de tâche (objectif : 6 pts)</span>
+              <span id="task-pts-label">0 / 6 pts (0 jets)</span>
+            </div>
+            <div class="spectrum-bar" style="height:14px; margin:0;">
+              <div id="task-progress-fill" class="seg-part" style="width:0%; transition:width var(--dur-short) var(--ease-out);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : CREATION & ARCHETYPE -->
+    <section id="sec-creation" class="rule-section">
+      <div class="section-head">
+        <h2 class="section-title">02. Création du voyageur <em>et mémoire d’archétype</em></h2>
+        <p class="section-subtitle">Quatre étapes pour s’incarner — et une chaîne infinie de rêves antérieurs</p>
+      </div>
+
+      <div class="split-grid-balanced">
+        <div class="prose-col">
+          <p>
+            Avant toute chose, le joueur tranche un choix définitif : son personnage sera-t-il
+            <strong>haut-rêvant</strong> (magicien ayant reçu le don dans l’enfance et devant réserver des points
+            pour le Draconic et ses sorts) ou <strong>vrai-rêvant</strong> (non haut-rêvant) ? Un adulte n’aura
+            pratiquement aucune chance d’éveiller ce don par la suite.
+          </p>
+
+          <h3>Les 4 étapes sur la feuille de personnage</h3>
+          <ol class="rule-list">
+            <li><strong>Caractéristiques :</strong> attributs primaires (dont TAILLE, CONSTITUTION, FORCE, DEXTÉRITÉ, EMPATHIE, INTELLECT, VOLONTÉ, CHANCE, RÊVE) et quatre caractéristiques dérivées dont la <strong>Vie</strong> (moyenne de TAILLE + CONSTITUTION) et le <strong>Seuil de Rêve</strong>.</li>
+            <li><strong>Compétences :</strong> savoir-faire généraux et martiaux, plafonnés à <strong>+3 maximum à la création</strong> (ex. Survie en cité +3, mais Jeu à −11 par défaut si non appris).</li>
+            <li><strong>Points et seuils :</strong> Endurance, Points de Vie, Rêve initial (= caractéristique RÊVE), Sustentation et modificateur aux dommages (<em>+dom</em>) selon la TAILLE.</li>
+            <li><strong>Signes particuliers :</strong> heure de naissance (décisive en astrologie), âge (mieux vaut être jeune), taille et poids, couleur des yeux et cheveux, et score de <strong>Beauté</strong> (distinct de l’Apparence).</li>
+          </ol>
+
+          <div class="callout callout-sky">
+            <p class="callout-title">L’Archétype, l’immortalité onirique et l’expérience</p>
+            <p style="margin-bottom:0;">
+              Quand un voyageur meurt, le Dragon qui le rêvait en particulier se réveille — mais le personnage se réveille
+              dans un autre rêve. Sa feuille d’<strong>Archétype</strong> compile toutes les compétences apprises dans ses vies passées.
+              Les <strong>réussites particulières</strong> octroient des points d’expérience (partagés entre compétence et caractéristique,
+              mais jamais en TAILLE ni directement dans les 4 dérivées) ; lors d’une <em>quête d’archétype</em>, un souvenir déclencheur
+              libère un apport massif d’expérience issu d’une incarnation antérieure.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h3 style="margin:0;">Calculateur de Gabarit &amp; Vie</h3>
+            <span class="badge badge-brass">Table TAILLE 1–32</span>
+          </div>
+
+          <div class="controls-grid" style="margin-bottom:var(--space-md);">
+            <div class="field">
+              <label for="char-taille">TAILLE <span id="char-taille-val" class="field-val">9</span></label>
+              <input id="char-taille" type="range" min="1" max="32" value="9" oninput="updateCharacterCalc()">
+            </div>
+            <div class="field">
+              <label for="char-const">CONSTITUTION <span id="char-const-val" class="field-val">13</span></label>
+              <input id="char-const" type="range" min="6" max="20" value="13" oninput="updateCharacterCalc()">
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:var(--space-md);">
+            <button type="button" class="btn" onclick="setCharPreset(9, 13, 'Nitouche · TAILLE 9 · 1,69 m')">Exemple : Nitouche</button>
+            <button type="button" class="btn" onclick="setCharPreset(13, 15, 'Brucelin · TAILLE 13')">Exemple : Brucelin</button>
+            <button type="button" class="btn" onclick="setCharPreset(22, 16, 'Créature massive · TAILLE 22')">Colosse (200 kg)</button>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom:var(--space-md);">
+            <div class="kpi-tile">
+              <div class="kpi-label">Poids indicatif</div>
+              <div class="kpi-value-mono" id="calc-poids">61–65 kg</div>
+              <div class="kpi-note" id="calc-char-note">Nitouche (1,69 m)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Modif. Dommages</div>
+              <div class="kpi-value" id="calc-dom">0</div>
+              <div class="kpi-note">En mêlée (+dom)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Sustentation / jour</div>
+              <div class="kpi-value" id="calc-sust">2</div>
+              <div class="kpi-note" id="calc-sc">Structure (SC) : 3</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Caractéristique Vie</div>
+              <div class="kpi-value" id="calc-vie">11</div>
+              <div class="kpi-note">Moy. (TAILLE + CONST)</div>
+            </div>
+          </div>
+
+          <div class="panel-low">
+            <div class="coord-label" style="margin-bottom:var(--space-xs);">Règle d’expérience (exemple source)</div>
+            <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+              Sur un jet d’EMPATHIE / Survie en cité à −6 (ajustement −3), une réussite particulière rapporte
+              <strong>3 points d’expérience</strong> : 2 en Survie en cité (la plus grosse part) et 1 en EMPATHIE.
+              S’ils avaient concerné une caractéristique dérivée (comme la Vie), ils auraient été répartis entre TAILLE et CONSTITUTION (sauf TAILLE, toujours exclue).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : COMBAT & DEROULEMENT DU ROUND -->
+    <section id="sec-combat" class="rule-section">
+      <div class="section-head">
+        <h2 class="section-title">03. Le combat et la chorégraphie <em>du round</em></h2>
+        <p class="section-subtitle">Six secondes décisives : priorité des armes, difficulté libre et inversion des rôles</p>
+      </div>
+
+      <div class="panel panel-container" style="margin-bottom:var(--space-xl);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <h3 style="margin:0;">Les 7 phases d’un round (~6 secondes)</h3>
+          <span class="badge badge-brass">Cliquez sur une phase</span>
+        </div>
+
+        <div class="phase-strip" role="tablist" aria-label="Phases du round de combat">
+          <button type="button" class="phase-btn is-active" onclick="selectCombatPhase(0)" id="phase-tab-0">
+            <span class="phase-idx">01</span>
+            <span class="phase-name">Intention</span>
+          </button>
+          <button type="button" class="phase-btn" onclick="selectCombatPhase(1)" id="phase-tab-1">
+            <span class="phase-idx">02</span>
+            <span class="phase-name">Ciblage Sorts</span>
+          </button>
+          <button type="button" class="phase-btn" onclick="selectCombatPhase(2)" id="phase-tab-2">
+            <span class="phase-idx">03</span>
+            <span class="phase-name">Initiative</span>
+          </button>
+          <button type="button" class="phase-btn" onclick="selectCombatPhase(3)" id="phase-tab-3">
+            <span class="phase-idx">04</span>
+            <span class="phase-name">Attaque</span>
+          </button>
+          <button type="button" class="phase-btn" onclick="selectCombatPhase(4)" id="phase-tab-4">
+            <span class="phase-idx">05</span>
+            <span class="phase-name">Parade / Esquive</span>
+          </button>
+          <button type="button" class="phase-btn" onclick="selectCombatPhase(5)" id="phase-tab-5">
+            <span class="phase-idx">06</span>
+            <span class="phase-name">Encaissement</span>
+          </button>
+          <button type="button" class="phase-btn" onclick="selectCombatPhase(6)" id="phase-tab-6">
+            <span class="phase-idx">07</span>
+            <span class="phase-name">Déplacements</span>
+          </button>
+        </div>
+
+        <div class="observation-well" id="combat-phase-detail" style="font-family:var(--font-body);">
+          <strong style="color:var(--primary);">Phase 1 — Déclaration d’intention :</strong>
+          Chaque joueur (puis le Gardien des Rêves pour les PNJ) annonce ce que tente son personnage et précise sa cible
+          (tir, lancer, mêlée ou montée en TMR). Une action déclarée peut être <em>annulée</em> en cours de round, mais jamais <em>modifiée</em>.
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose-col">
+          <h3>Inversion des rôles &amp; Difficulté libre</h3>
+          <p>
+            Soient deux combattants, <strong>Aah</strong> et <strong>Bhé</strong>. Aah gagne l’initiative et attaque.
+            S’il échoue son jet, il devient aussitôt le <strong>défenseur dans le même round</strong>, et Bhé contre-attaque !
+            Si Aah réussit, il a simplement trouvé une ouverture : Bhé peut parer (avec son arme, une seule action par arme) ou esquiver
+            (une seule esquive par round, sauf <em>rapidité</em>). Si Bhé défend avec succès, il riposte à son tour dans le même round.
+          </p>
+          <p>
+            En mêlée, la <strong>difficulté libre</strong> appartient à l’attaquant : plus il s’impose une difficulté sévère (par exemple −5),
+            plus il réduit ses propres chances de passer, mais plus il impose une parade ardue à son adversaire !
+          </p>
+
+          <h3>Armures, encombrement et localisation</h3>
+          <p>
+            Aucune localisation n’est visée a priori en mêlée : les blessures affectent l’ensemble du corps, et la table de localisation
+            n’intervient qu’a posteriori pour l’ambiance (une blessure critique touchant plus vraisemblablement tête ou poitrine).
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Armure</th>
+                  <th class="num">Encombrement</th>
+                  <th class="num">Prix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Drap matelassé</td><td class="num">—</td><td class="num">4 s</td></tr>
+                <tr><td>Cuir souple</td><td class="num">—</td><td class="num">6 s</td></tr>
+                <tr><td>Cuir épais</td><td class="num">2</td><td class="num">10 s</td></tr>
+                <tr><td>Cuir / métal</td><td class="num">4</td><td class="num">20 s</td></tr>
+                <tr><td>Mailles de fer</td><td class="num">6</td><td class="num">50 s</td></tr>
+                <tr><td>Plaques de fer</td><td class="num">8</td><td class="num">100 s</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h3 style="margin:0;">Simulateur Tactique · Difficulté Libre</h3>
+            <span class="badge">Mêlée Aah vs Bhé</span>
+          </div>
+
+          <div class="controls-grid" style="margin-bottom:var(--space-md);">
+            <div class="field">
+              <label for="cbt-atk">Attaque Aah (Carac+Comp) <span id="cbt-atk-val" class="field-val">13 / +2</span></label>
+              <input id="cbt-atk" type="range" min="8" max="18" value="15" oninput="updateCombatSim()">
+            </div>
+            <div class="field">
+              <label for="cbt-def">Défense Bhé (Carac+Comp) <span id="cbt-def-val" class="field-val">12 / +1</span></label>
+              <input id="cbt-def" type="range" min="8" max="18" value="13" oninput="updateCombatSim()">
+            </div>
+            <div class="field">
+              <label for="cbt-diff">Difficulté libre imposée <span id="cbt-diff-val" class="field-val">-3</span></label>
+              <input id="cbt-diff" type="range" min="-8" max="0" value="-3" oninput="updateCombatSim()">
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom:var(--space-md);">
+            <div class="kpi-tile">
+              <div class="kpi-label">Ouverture Aah</div>
+              <div class="kpi-value" id="cbt-p-atk">52 %</div>
+              <div class="kpi-note">Sinon Bhé riposte</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Parade Bhé</div>
+              <div class="kpi-value-mono" id="cbt-p-def">45 %</div>
+              <div class="kpi-note">À même difficulté</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Touche nette</div>
+              <div class="kpi-value" style="color:var(--primary);" id="cbt-p-hit">28.6 %</div>
+              <div class="kpi-note" id="cbt-optimal-note">Optimum : -4 (29.2 %)</div>
+            </div>
+          </div>
+
+          <div class="observation-well" style="padding:var(--space-sm);">
+            <div class="coord-label" style="margin-bottom:var(--space-xs);">Courbe de touche nette P(ouverture) × (1 − P(parade)) selon la difficulté (0 à −8)</div>
+            <svg id="combat-curve-svg" viewBox="0 0 460 190" style="width:100%; height:auto; display:block;" role="img" aria-label="Graphique de probabilité de touche nette en mêlée selon la difficulté libre">
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : HAUT-REVE & TERRES MEDIANES DU REVE -->
+    <section id="sec-magie" class="rule-section">
+      <div class="section-head">
+        <h2 class="section-title">04. La magie du Haut-Rêve <em>et les Terres Médianes</em></h2>
+        <p class="section-subtitle">Voyage mental sur 189 cases, quatre voies du Draconic et dangers des Hautes Terres</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose-col">
+          <p>
+            Dans un monde qui n’est qu’un songe, changer la réalité exige de parler aux Grands Rêveurs dans leur langue :
+            le <strong>Draconic</strong>. La magie distingue trois strates : les <strong>Basses Terres</strong> (la réalité vécue
+            et les songes nocturnes), les <strong>Terres Médianes du Rêve (TMR)</strong> — une carte symbolique de
+            <strong>189 cases</strong> où le magicien projette son <em>demi-rêve</em> comme un pion — et les <strong>Hautes Terres</strong>,
+            source draconique terrifiante où l’on ne s’aventure qu’involontairement durant le sommeil pour recharger ses points de rêve.
+          </p>
+
+          <h3>Les 4 Voies du Draconic</h3>
+          <div class="btn-row" style="margin-bottom:var(--space-sm);">
+            <button type="button" class="btn btn-active" id="voie-btn-oniros" onclick="selectVoie('oniros')">Oniros</button>
+            <button type="button" class="btn" id="voie-btn-hypnos" onclick="selectVoie('hypnos')">Hypnos</button>
+            <button type="button" class="btn" id="voie-btn-narcos" onclick="selectVoie('narcos')">Narcos</button>
+            <button type="button" class="btn" id="voie-btn-thanatos" onclick="selectVoie('thanatos')">Thanatos</button>
+          </div>
+          <div class="panel-low" id="voie-detail-box" style="margin-bottom:var(--space-md);">
+            <strong style="color:var(--primary);">Oniros — Le Rêve pur :</strong>
+            Agit directement sur la matière physique par zones circonscrites et permet la transmutation définitive des
+            six éléments (air, terre, eau, feu, bois, métal), ainsi que des sorts comme la <em>Bulle Volante</em>.
+          </div>
+
+          <h3>Lancer, fatiguer, cibler et récupérer</h3>
+          <ul class="rule-list">
+            <li><strong>Fatigue différée :</strong> chaque case traversée ou round passé en TMR coûte <strong>1 point de fatigue</strong> (doublé en cas d’<em>Inertie draconique</em>), mais tous les points sont notés d’un bloc seulement à la descente.</li>
+            <li><strong>Jet de sort :</strong> une fois sur la case requise (rencontre et case humide résolues avec le <em>rêve actuel r</em>), le haut-rêvant lance <code>RÊVE (grand R) / Draconic - Difficulté</code> (plus bonus/malus astrologique de ±4 pour un rituel).</li>
+            <li><strong>Ciblage ou Réserve :</strong> le sort prend effet au tout début du round suivant (phase 2) sur une cible vue et désignée du doigt ; payer <strong>+1 point de rêve</strong> le met en réserve dans sa case.</li>
+            <li><strong>Récupération (1ddr) :</strong> dormir 1 heure complète avec <code>r &lt; Seuil de Rêve</code> déclenche un jet en Hautes Terres. Un échec coûte 1 ou 2 <em>Queues de Dragon</em> ; une particulière offre une <em>Tête de Dragon</em>.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h3 style="margin:0;">Plateau Tactique des TMR (Extrait interactif)</h3>
+            <span class="badge">Cliquez sur une case adjacente</span>
+          </div>
+
+          <div class="observation-well" style="padding:var(--space-sm); margin-bottom:var(--space-md);">
+            <svg id="tmr-map-svg" class="tmr-svg" viewBox="0 0 460 250" role="img" aria-label="Carte tactique interactive d'un secteur des Terres Médianes du Rêve">
+            </svg>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom:var(--space-md);">
+            <div class="kpi-tile">
+              <div class="kpi-label">Case actuelle</div>
+              <div class="kpi-value-mono" id="tmr-case-name">Plaine d’Or</div>
+              <div class="kpi-note" id="tmr-case-type">Terrain sec · Rêve libre</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Rêve actuel (r)</div>
+              <div class="kpi-value" id="tmr-r-val">13</div>
+              <div class="kpi-note" id="tmr-seuil-note">RÊVE : 14 · Seuil : 13</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Fatigue accumulée</div>
+              <div class="kpi-value" style="color:var(--primary);" id="tmr-fat-val">0</div>
+              <div class="kpi-note" id="tmr-rounds-note">0 round en TMR</div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="castTmrSpell(false)">Lancer Sort (-2r)</button>
+            <button type="button" class="btn" onclick="castTmrSpell(true)">Mettre en Réserve (-3r)</button>
+            <button type="button" class="btn" onclick="sleepRecoveryTmr()">Sommeil Hautes Terres (1ddr)</button>
+            <button type="button" class="btn" onclick="resetTmrSim()">Redescendre / Reset</button>
+          </div>
+
+          <div class="observation-well" id="tmr-log" aria-live="polite">
+            Demi-rêve positionné en Plaine d’Or. Cliquez sur les cases voisines pour déplacer votre pion (1 pt de fatigue par case).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : SANTE, ENDURANCE, FATIGUE & SUSTENTATION -->
+    <section id="sec-sante" class="rule-section">
+      <div class="section-head">
+        <h2 class="section-title">05. Santé, fatigue <em>et endurance vitale</em></h2>
+        <p class="section-subtitle">Trois jauges imbriquées qui dictent l’état général, l’évanouissement et la convalescence</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose-col">
+          <p>
+            Le voyageur s’use par couches successives. La <strong>Fatigue</strong> remplit d’abord la ligne <strong>0</strong>
+            sans conséquence ; dès la première case de la ligne <strong>−1</strong>, toutes ses actions (y compris la magie)
+            subissent un malus de −1, puis −2, jusqu’à <strong>−7</strong>. Tableau plein, il tombe assommé de fatigue.
+          </p>
+          <p>
+            L’<strong>Endurance</strong> mesure les réserves profondes (coups, noyade, course, famine, alcool). À zéro point
+            d’Endurance, le personnage s’écroule évanoui et perd immédiatement <strong>1 point de Vie</strong>. Sans dormir,
+            on regagne 1 PE toutes les 5 minutes jusqu’à la moitié de son maximum ; une heure de sommeil complet restaure
+            tout… sauf limite due aux blessures :
+          </p>
+          <ul class="rule-list">
+            <li><strong>Points de Vie perdus :</strong> chaque PV manquant inflige <strong>−1 à tous les jets</strong> et bloque <strong>2 PE</strong> maximum. À 0 PV : coma ; sous le seuil négatif de Constitution : mort et réveil du Dragon.</li>
+            <li><strong>Blessures graves :</strong> chaque blessure grave divise par 2 le plafond de récupération d’Endurance (avec une grave : 1/4 éveillé, 1/2 en dormant).</li>
+            <li><strong>Herbes de soin &amp; Sommeil :</strong> les 10 grandes herbes offrent de +1 à +10 à la guérison. De jour (incluant l’heure de la Lyre), on ne dort que s’il reste au moins un segment de fatigue plein ; de nuit (incluant le Vaisseau), tout le monde peut dormir.</li>
+            <li><strong>Famine &amp; Soif :</strong> manquer d’eau coûte 3, 6 puis 12 PE (puis −1 PV/heure à zéro d’endurance).</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h3 style="margin:0;">Moniteur de Feuille de Route</h3>
+            <span class="badge badge-mint" id="health-status-badge">État : Indemne</span>
+          </div>
+
+          <div class="controls-grid" style="margin-bottom:var(--space-md);">
+            <div class="field">
+              <label for="hlt-fat">Cases de fatigue <span id="hlt-fat-val" class="field-val">0 / 48</span></label>
+              <input id="hlt-fat" type="range" min="0" max="48" value="4" oninput="updateHealthMonitor()">
+            </div>
+            <div class="field">
+              <label for="hlt-pv">PV perdus <span id="hlt-pv-val" class="field-val">0</span></label>
+              <input id="hlt-pv" type="range" min="0" max="12" value="0" oninput="updateHealthMonitor()">
+            </div>
+            <div class="field">
+              <label for="hlt-graves">Blessures graves <span id="hlt-graves-val" class="field-val">0</span></label>
+              <input id="hlt-graves" type="range" min="0" max="3" value="0" oninput="updateHealthMonitor()">
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom:var(--space-md);">
+            <div class="kpi-tile">
+              <div class="kpi-label">Malus État Général</div>
+              <div class="kpi-value" style="color:var(--primary);" id="hlt-malus">0</div>
+              <div class="kpi-note" id="hlt-malus-detail">Fatigue 0 + PV 0</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Endurance max (éveillé)</div>
+              <div class="kpi-value-mono" id="hlt-end-awake">11 / 23</div>
+              <div class="kpi-note">Base 23 PE · 1 PE / 5 min</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Endurance max (sommeil)</div>
+              <div class="kpi-value-mono" id="hlt-end-sleep">23 / 23</div>
+              <div class="kpi-note">Après 1 h complète</div>
+            </div>
+          </div>
+
+          <div class="coord-label" style="margin-bottom:var(--space-xs);">Tableau de Fatigue (Lignes 0 à -7 · 6 cases par segment)</div>
+          <div class="fatigue-rows" id="fatigue-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : ETHYLISME -->
+    <section id="sec-ethylisme" class="rule-section">
+      <div class="section-head">
+        <h2 class="section-title">06. L’éthylisme <em>et l’épreuve de la taverne</em></h2>
+        <p class="section-subtitle">Jets de Vie, perte d’endurance, moral changeant et jet « Qui a bu boira »</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose-col">
+          <p>
+            Dans les auberges comme <em>L’Ardoise magique</em>, chaque dose alcoolisée impose un <strong>jet d’éthylisme</strong>
+            sous la caractéristique <strong>Vie</strong>, ajusté négativement par la <strong>force</strong> du breuvage
+            (par exemple −2 pour un pot de vin) et le cumul des <em>doses sans effet</em> déjà encaissées.
+          </p>
+          <ul class="rule-list">
+            <li><strong>Réussite :</strong> le compteur de <em>doses sans effet</em> augmente de +1 (rendant le verre suivant plus traître).</li>
+            <li><strong>Échec :</strong> le <strong>degré d’éthylisme</strong> monte de +1 et les <em>doses sans effet</em> retombent à 0.</li>
+            <li><strong>Effets des degrés 0 à 7 :</strong> le degré 0 (<em>éméché</em>) n’inflige ni malus ni perte de PE. Dès le degré 1 (<em>gris</em>) jusqu’au degré 7 (<em>ivre mort</em>), chaque nouveau palier fait perdre <strong>1d6 points d’Endurance</strong> et ajoute un <strong>malus cumulatif de −1</strong> (jusqu’à −7).</li>
+            <li><strong>Moral &amp; « Qui a bu boira » :</strong> aux degrés 0 et 1, un jet de moral peut faire monter ou descendre le Moral d’un point (vin gai ou vin triste). Dès le degré 1, il faut réussir un jet de <strong>VOLONTÉ / moral à −(éthylisme)</strong> pour avoir le droit de s’arrêter de boire !</li>
+          </ul>
+          <p class="muted">
+            Tomber à 0 PE par éthylisme provoque un <strong>sommeil éthylique</strong> (−1 PV, impossible à réveiller avant 1 h complète).
+            En dormant, le buveur récupère un degré par heure, mais son Endurance plafonne à Max − (2 × degré restant).
+          </p>
+        </div>
+
+        <div class="panel panel-container">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h3 style="margin:0;">Simulateur : L’Ardoise Magique</h3>
+            <span class="badge badge-brass" id="eth-badge">Sobre</span>
+          </div>
+
+          <div class="controls-grid" style="margin-bottom:var(--space-md);">
+            <div class="field">
+              <label for="eth-vie">Vie du buveur <span id="eth-vie-val" class="field-val">14</span></label>
+              <input id="eth-vie" type="range" min="8" max="18" value="14" oninput="syncEthylInputs()">
+            </div>
+            <div class="field">
+              <label for="eth-vol">VOLONTÉ <span id="eth-vol-val" class="field-val">11</span></label>
+              <input id="eth-vol" type="range" min="7" max="18" value="11" oninput="syncEthylInputs()">
+            </div>
+            <div class="field">
+              <label for="eth-force">Force du breuvage</label>
+              <select id="eth-force">
+                <option value="-1">Cervoise légère (-1)</option>
+                <option value="-2" selected>Pot de vin de table (-2)</option>
+                <option value="-4">Eau-de-vie forte (-4)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ethyl-track" id="eth-track"></div>
+
+          <div class="kpi-grid" style="margin-bottom:var(--space-md);">
+            <div class="kpi-tile">
+              <div class="kpi-label">Endurance restante</div>
+              <div class="kpi-value" id="eth-end-val">26 / 26</div>
+              <div class="kpi-note" id="eth-doses-note">Doses sans effet : 0</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Malus actions</div>
+              <div class="kpi-value-mono" id="eth-malus-val">0</div>
+              <div class="kpi-note" id="eth-moral-note">Moral : +2</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Prochain jet de Vie</div>
+              <div class="kpi-value-mono" id="eth-next-pct">56 %</div>
+              <div class="kpi-note">Force + doses sans effet</div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:var(--space-md);">
+            <button type="button" class="btn btn-primary" id="eth-drink-btn" onclick="drinkDose()">Commander une dose</button>
+            <button type="button" class="btn" onclick="sleepOneHourEthyl()">Dormir 1 heure (-1 degré)</button>
+            <button type="button" class="btn" onclick="resetEthylSim()">Nouvelle soirée</button>
+          </div>
+
+          <div class="observation-well" id="eth-log" aria-live="polite" style="font-size:0.86rem; line-height:1.5;">
+            Brucelin (Vie 14, Volonté 11, Moral +2) s’installe à l’auberge. Cliquez sur « Commander une dose » pour jouer le premier verre.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 : ASTROLOGIE & HEURES DRACONIQUES -->
+    <section id="sec-astrologie" class="rule-section">
+      <div class="section-head">
+        <h2 class="section-title">07. Astrologie, heures draconiques <em>et Château Dormant</em></h2>
+        <p class="section-subtitle">Douze heures de 120 minutes rythment le voyage, la chance et les rituels</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h3 style="margin:0;">Cadran des 12 Heures Draconiques</h3>
+            <span class="badge" id="astro-period-badge">Jour · 120 min / hdr</span>
+          </div>
+
+          <div class="controls-grid" style="margin-bottom:var(--space-md);">
+            <div class="field">
+              <label for="astro-birth">Heure de naissance du voyageur</label>
+              <select id="astro-birth" onchange="updateAstroWheel()">
+              </select>
+            </div>
+            <div class="field">
+              <label for="astro-now">Heure courante (ou cliquez le cadran)</label>
+              <select id="astro-now" onchange="updateAstroWheel()">
+              </select>
+            </div>
+          </div>
+
+          <div class="wheel-wrap" style="margin-bottom:var(--space-md);">
+            <svg id="zodiac-wheel-svg" class="zodiac-svg" viewBox="0 0 380 380" role="img" aria-label="Roue astrologique interactive des 12 heures draconiques">
+            </svg>
+          </div>
+
+          <div class="observation-well" id="astro-readout" style="font-size:0.88rem;">
+            Sélectionnez une heure de naissance et une heure courante.
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <h3>Le temps des Voyageurs : 1 hdr = 2 heures</h3>
+          <p>
+            Une journée compte <strong>12 heures draconiques</strong> (<em>hdr</em>) de <strong>120 minutes</strong> chacune.
+            C’est pourquoi une vitesse de marche choisie à <strong>4 km/hdr</strong> équivaut en réalité à 2 km/h.
+            La frontière entre jour et nuit obéit à deux heures crépusculaires : la <strong>Lyre</strong> compte comme
+            <em>de jour</em> (sommeil soumis à la fatigue), tandis que le <strong>Vaisseau</strong> compte comme <em>de nuit</em>
+            (sommeil naturellement hypnotique permettant à chacun de rêver).
+          </p>
+
+          <h3>Influence astrologique (±4)</h3>
+          <p>
+            L’heure de naissance du voyageur détermine ses affinités célestes. L’ajustement astrologique (allant jusqu’à <strong>±4</strong>)
+            modifie directement les <strong>appels à la Chance</strong>, certains jeux comme le <em>Tisonnier</em>, et la difficulté
+            de tous les <strong>Rituels du Haut-Rêve</strong>. Certaines heures sont particulièrement redoutées, comme l’indiquent
+            les règles : <em>Couronne (−2)</em> et <em>Araignée (−2)</em> sont à éviter.
+          </p>
+
+          <div class="panel-low" style="margin-top:var(--space-md);">
+            <div class="coord-label" style="margin-bottom:var(--space-xs);">Fin de l’heure du Château Dormant : Un Nouveau Jour</div>
+            <p style="margin:0 0 var(--space-sm); font-size:0.93rem; color:var(--on-surface-variant);">
+              À l’issue de la 12<sup>e</sup> heure, quatre vérifications automatiques ouvrent la journée suivante :
+            </p>
+            <ul class="rule-list" style="margin-bottom:0; font-size:0.93rem;">
+              <li>Jets de <strong>Moral routiniers</strong> des voyageurs.</li>
+              <li>Éventuelle récupération d’un point de <strong>Chance</strong>.</li>
+              <li>Perte de <strong>1 point de rêve</strong> si les points actuels dépassent le Seuil de Rêve.</li>
+              <li>Perte de <strong>1 point de rêve</strong> sur les enchantements non permanents (potions magiques).</li>
+            </ul>
+          </div>
+
+          <details class="inline-drawer">
+            <summary>
+              <i data-lucide="footprints" aria-hidden="true" style="width:15px;height:15px;"></i>
+              Convertisseur rapide de marche (km/hdr vs km/h)
+            </summary>
+            <div class="field" style="margin-top:var(--space-xs);">
+              <label for="march-speed">Allure choisie en début d’heure draconique <span id="march-speed-val" class="field-val">6 km/hdr</span></label>
+              <input id="march-speed" type="range" min="2" max="10" step="2" value="6" oninput="updateMarchSpeed()">
+            </div>
+            <p id="march-speed-out" style="margin:var(--space-sm) 0 0; font-family:var(--font-label); font-size:var(--label-size); color:var(--tertiary);">
+              6 km parcourus en 120 minutes = 3,0 km/h réels (allure standard de voyage).
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 : TABLEAU DE SYNTHESE DES FORMULES -->
+    <section id="sec-synthese" class="rule-section" style="border-bottom:none;">
+      <div class="section-head">
+        <h2 class="section-title">08. Mémento des formules <em>et repères chiffrés</em></h2>
+        <p class="section-subtitle">Les constantes essentielles de la table de jeu</p>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap" style="border-top:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Mécanique</th>
+                <th>Formule / Seuil de base</th>
+                <th>Conséquence critique ou limite</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Jet universel (d100)</strong></td>
+                <td style="font-family:var(--font-label);">Carac × (5 + Ajustement / 2) %</td>
+                <td>Particulière = 1/5<sup>e</sup> du seuil ; Échec total = maladresse / 2 Queues</td>
+              </tr>
+              <tr>
+                <td><strong>Vie (dérivée)</strong></td>
+                <td style="font-family:var(--font-label);">Moyenne (TAILLE + CONSTITUTION)</td>
+                <td>Sert aux jets d’encaissement, de poison et d’éthylisme</td>
+              </tr>
+              <tr>
+                <td><strong>Round de combat</strong></td>
+                <td style="font-family:var(--font-label);">~6 secondes · 7 phases</td>
+                <td>Tir &gt; Lancer &gt; Mêlée ; Initiative = Facteur + 1d6 + État général</td>
+              </tr>
+              <tr>
+                <td><strong>Déplacement combat</strong></td>
+                <td style="font-family:var(--font-label);">12 m normal · 24 m course</td>
+                <td>Aucune attaque le même round ; course = sans défense vs tir</td>
+              </tr>
+              <tr>
+                <td><strong>Lancer de sort</strong></td>
+                <td style="font-family:var(--font-label);">RÊVE / Voie Draconic − R−</td>
+                <td>1 case TMR = 1 pt de fatigue (en bloc à la descente) ; Réserve = +1 r</td>
+              </tr>
+              <tr>
+                <td><strong>Endurance &amp; Fatigue</strong></td>
+                <td style="font-family:var(--font-label);">1 PE / 5 min (max 50 %) · 1 h sommeil = 100 %</td>
+                <td>−1 à −7 dès ligne −1 ; 0 PE = évanoui (−1 PV) ; −1 PV = −2 PE max</td>
+              </tr>
+              <tr>
+                <td><strong>Éthylisme</strong></td>
+                <td style="font-family:var(--font-label);">Vie − Force − Doses sans effet</td>
+                <td>Degrés 1–7 : −1d6 PE et −1 cumulatif ; Volonté / moral −(éthylisme)</td>
+              </tr>
+              <tr>
+                <td><strong>Temps &amp; Astrologie</strong></td>
+                <td style="font-family:var(--font-label);">1 heure draconique = 120 minutes</td>
+                <td>Rituels et Chance ajustés jusqu’à ±4 ; bilan quotidien à Château Dormant</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <p style="margin:0;">
+          Synthèse interactive réalisée d’après les règles de référence de <em>Rêve de Dragon</em> :
+          <em>Livre du Voyageur</em> (2.2), <em>Livre du Haut-Rêve</em> (2.2), <em>Livre des Mondes</em> (2.1),
+          <em>Traité de Flore et de Faune</em>, scénario <em>À la claire fontaine</em> (2.0), et notes techniques sur les systèmes de combat et de résolution.
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       1. RESOLUTION UNIVERSELLE & POINTS DE TACHE
+       ============================================================ */
+    var taskPoints = 0;
+    var taskRolls = 0;
+
+    function computeThreshold(carac, adj) {
+      var clampedAdj = Math.max(-15, Math.min(10, adj));
+      var pct;
+      if (clampedAdj >= -8) {
+        pct = Math.floor(carac * (5 + clampedAdj * 0.5));
+      } else {
+        var baseAtMinus8 = carac;
+        var extraSteps = -8 - clampedAdj;
+        pct = Math.floor(baseAtMinus8 / Math.pow(2, extraSteps));
+      }
+      if (pct < 1) pct = 1;
+      if (pct > 99) pct = 99;
+      return pct;
+    }
+
+    function getThresholds(carac, adj) {
+      var normal = computeThreshold(carac, adj);
+      var part = Math.max(1, Math.ceil(normal / 5));
+      var sig = Math.max(part, Math.floor(normal / 2));
+      var fumbleStart = normal >= 50 ? 99 : (normal >= 20 ? 97 : 95);
+      if (fumbleStart <= normal) fumbleStart = 100;
+      var failPartStart = Math.min(fumbleStart - 1, Math.max(normal + 1, Math.floor(normal + (100 - normal) * 0.65)));
+      return {
+        normal: normal,
+        part: part,
+        sig: sig,
+        failPartStart: failPartStart,
+        fumbleStart: fumbleStart
+      };
+    }
+
+    function applyResolutionPreset(carac, comp, diff, etat, label) {
+      var cEl = document.getElementById('res-carac');
+      var kEl = document.getElementById('res-comp');
+      var dEl = document.getElementById('res-diff');
+      var eEl = document.getElementById('res-etat');
+      var pEl = document.getElementById('res-preset-label');
+      if (!cEl || !kEl || !dEl || !eEl) return;
+      cEl.value = carac;
+      kEl.value = comp;
+      dEl.value = diff;
+      eEl.value = etat;
+      if (pEl) pEl.textContent = label;
+      updateResolution();
+    }
+
+    function formatSigned(n) {
+      return n > 0 ? '+' + n : String(n);
+    }
+
+    function updateResolution() {
+      var cEl = document.getElementById('res-carac');
+      var kEl = document.getElementById('res-comp');
+      var dEl = document.getElementById('res-diff');
+      var eEl = document.getElementById('res-etat');
+      if (!cEl || !kEl || !dEl || !eEl) return;
+
+      var carac = parseInt(cEl.value, 10);
+      var comp = parseInt(kEl.value, 10);
+      var diff = parseInt(dEl.value, 10);
+      var etat = parseInt(eEl.value, 10);
+      var adj = comp + diff + etat;
+
+      var cVal = document.getElementById('res-carac-val');
+      var kVal = document.getElementById('res-comp-val');
+      var dVal = document.getElementById('res-diff-val');
+      var eVal = document.getElementById('res-etat-val');
+      if (cVal) cVal.textContent = String(carac);
+      if (kVal) kVal.textContent = formatSigned(comp);
+      if (dVal) dVal.textContent = formatSigned(diff);
+      if (eVal) eVal.textContent = formatSigned(etat);
+
+      var t = getThresholds(carac, adj);
+      var adjEl = document.getElementById('res-adj');
+      var pctEl = document.getElementById('res-pct');
+      var rngEl = document.getElementById('res-range-note');
+      var specEl = document.getElementById('res-spec');
+      var fumEl = document.getElementById('res-fumble-note');
+      if (adjEl) adjEl.textContent = formatSigned(adj);
+      if (pctEl) pctEl.textContent = t.normal + ' %';
+      if (rngEl) rngEl.textContent = '01 à ' + (t.normal < 10 ? '0' + t.normal : t.normal) + ' sur 1d100';
+      if (specEl) specEl.textContent = (t.part < 10 ? '0' + t.part : t.part) + ' / ' + (t.sig < 10 ? '0' + t.sig : t.sig);
+      if (fumEl) fumEl.textContent = 'Échec total : ' + t.fumbleStart + '–00';
+
+      var wPart = t.part;
+      var wSig = Math.max(0, t.sig - t.part);
+      var wNorm = Math.max(0, t.normal - t.sig);
+      var wFumble = 101 - t.fumbleStart;
+      var wFail = Math.max(0, 100 - t.normal - wFumble);
+
+      var b1 = document.getElementById('bar-part');
+      var b2 = document.getElementById('bar-sig');
+      var b3 = document.getElementById('bar-norm');
+      var b4 = document.getElementById('bar-fail');
+      var b5 = document.getElementById('bar-fumble');
+      if (b1) b1.style.width = wPart + '%';
+      if (b2) b2.style.width = wSig + '%';
+      if (b3) b3.style.width = wNorm + '%';
+      if (b4) b4.style.width = wFail + '%';
+      if (b5) b5.style.width = wFumble + '%';
+    }
+
+    function evaluateD100(roll, t) {
+      if (roll <= t.part) return { label: `Réussite Particulière`, pts: 3, tone: 'var(--positive)', note: `Bonus maximal (finesse/force/rapidité) + expérience potentielle.` };
+      if (roll <= t.sig) return { label: `Réussite Significative`, pts: 2, tone: 'var(--tertiary)', note: `Succès franc (+2 points de tâche).` };
+      if (roll <= t.normal) return { label: `Réussite Normale`, pts: 1, tone: 'var(--primary)', note: `Action accomplie (+1 point de tâche).` };
+      if (roll >= t.fumbleStart) return { label: `Échec Total`, pts: -1, tone: 'var(--error)', note: `Maladresse en combat ou retour draconique grave !` };
+      if (roll >= t.failPartStart) return { label: `Échec Particulier`, pts: 0, tone: 'var(--warning)', note: `Revers sérieux sans perte définitive.` };
+      return { label: `Échec Simple`, pts: 0, tone: 'var(--on-surface-variant)', note: `Tentative infructueuse.` };
+    }
+
+    function rollD100() {
+      var cEl = document.getElementById('res-carac');
+      var kEl = document.getElementById('res-comp');
+      var dEl = document.getElementById('res-diff');
+      var eEl = document.getElementById('res-etat');
+      var out = document.getElementById('res-roll-output');
+      if (!cEl || !kEl || !dEl || !eEl || !out) return;
+
+      var carac = parseInt(cEl.value, 10);
+      var adj = parseInt(kEl.value, 10) + parseInt(dEl.value, 10) + parseInt(eEl.value, 10);
+      var t = getThresholds(carac, adj);
+      var roll = Math.floor(Math.random() * 100) + 1;
+      var res = evaluateD100(roll, t);
+      var rollStr = roll === 100 ? '00' : (roll < 10 ? '0' + roll : String(roll));
+
+      out.innerHTML = `<span style="color:${res.tone}; font-weight:600;">Jet : ${rollStr} (seuil ${t.normal} %) → ${res.label}</span><br><span style="color:var(--on-surface-variant);">${res.note}</span>`;
+    }
+
+    function addTaskRoll() {
+      var cEl = document.getElementById('res-carac');
+      var kEl = document.getElementById('res-comp');
+      var dEl = document.getElementById('res-diff');
+      var eEl = document.getElementById('res-etat');
+      var out = document.getElementById('res-roll-output');
+      var lbl = document.getElementById('task-pts-label');
+      var fill = document.getElementById('task-progress-fill');
+      if (!cEl || !kEl || !dEl || !eEl || !out || !lbl || !fill) return;
+
+      var carac = parseInt(cEl.value, 10);
+      var adj = parseInt(kEl.value, 10) + parseInt(dEl.value, 10) + parseInt(eEl.value, 10);
+      var t = getThresholds(carac, adj);
+      var roll = Math.floor(Math.random() * 100) + 1;
+      var res = evaluateD100(roll, t);
+      taskRolls += 1;
+      if (res.pts > 0) taskPoints += res.pts;
+      if (res.pts < 0 && taskPoints > 0) taskPoints -= 1;
+
+      var capped = Math.min(6, taskPoints);
+      lbl.textContent = `${taskPoints} / 6 pts (${taskRolls} jet${taskRolls > 1 ? 's' : ''})`;
+      fill.style.width = Math.round((capped / 6) * 100) + '%';
+
+      var statusMsg = taskPoints >= 6
+        ? `Tâche achevée en ${taskRolls} périodes !`
+        : `Progression : ${res.pts >= 0 ? '+' + res.pts : res.pts} pt(s).`;
+      out.innerHTML = `<span style="color:${res.tone}; font-weight:600;">Période #${taskRolls} — Tirage ${roll} → ${res.label}</span><br><span style="color:var(--on-surface-variant);">${statusMsg}</span>`;
+    }
+
+    function resetTaskProgress() {
+      taskPoints = 0;
+      taskRolls = 0;
+      var lbl = document.getElementById('task-pts-label');
+      var fill = document.getElementById('task-progress-fill');
+      var out = document.getElementById('res-roll-output');
+      if (lbl) lbl.textContent = `0 / 6 pts (0 jets)`;
+      if (fill) fill.style.width = '0%';
+      if (out) out.textContent = `Compteur de points de tâche remis à zéro.`;
+    }
+
+    /* ============================================================
+       2. TABLE DE TAILLE & CREATION DE PERSONNAGE
+       ============================================================ */
+    var TAILLE_TABLE = [
+      { t: 1, p: `moins de 1 kg`, dom: `-5`, sc: `0,5`, sust: `0,1` },
+      { t: 2, p: `1–5 kg`, dom: `-4`, sc: `0,5`, sust: `0,3` },
+      { t: 3, p: `6–10 kg`, dom: `-3`, sc: `1`, sust: `0,5` },
+      { t: 4, p: `11–20 kg`, dom: `-3`, sc: `1`, sust: `1` },
+      { t: 5, p: `21–30 kg`, dom: `-2`, sc: `1`, sust: `1` },
+      { t: 6, p: `31–40 kg`, dom: `-1`, sc: `2`, sust: `2` },
+      { t: 7, p: `41–50 kg`, dom: `-1`, sc: `2`, sust: `2` },
+      { t: 8, p: `51–60 kg`, dom: `0`, sc: `2`, sust: `2` },
+      { t: 9, p: `61–65 kg`, dom: `0`, sc: `3`, sust: `2` },
+      { t: 10, p: `66–70 kg`, dom: `0`, sc: `3`, sust: `3` },
+      { t: 11, p: `71–75 kg`, dom: `0`, sc: `3`, sust: `3` },
+      { t: 12, p: `76–80 kg`, dom: `+1`, sc: `4`, sust: `3` },
+      { t: 13, p: `81–90 kg`, dom: `+1`, sc: `4`, sust: `3` },
+      { t: 14, p: `91–100 kg`, dom: `+2`, sc: `4`, sust: `4` },
+      { t: 15, p: `101–110 kg`, dom: `+2`, sc: `5`, sust: `4` },
+      { t: 16, p: `111–120 kg`, dom: `+3`, sc: `5`, sust: `4` },
+      { t: 17, p: `121–130 kg`, dom: `+3`, sc: `5`, sust: `5` },
+      { t: 18, p: `131–140 kg`, dom: `+4`, sc: `6`, sust: `5` },
+      { t: 19, p: `141–150 kg`, dom: `+4`, sc: `6`, sust: `5` },
+      { t: 20, p: `151–160 kg`, dom: `+4`, sc: `6`, sust: `6` },
+      { t: 21, p: `161–180 kg`, dom: `+5`, sc: `7`, sust: `6` },
+      { t: 22, p: `181–200 kg`, dom: `+5`, sc: `7`, sust: `7` },
+      { t: 23, p: `201–300 kg`, dom: `+6`, sc: `7`, sust: `8` },
+      { t: 24, p: `301–400 kg`, dom: `+6`, sc: `8`, sust: `9` },
+      { t: 25, p: `401–500 kg`, dom: `+7`, sc: `8`, sust: `10` },
+      { t: 26, p: `501–600 kg`, dom: `+7`, sc: `8`, sust: `11` },
+      { t: 27, p: `601–700 kg`, dom: `+8`, sc: `9`, sust: `12` },
+      { t: 28, p: `701–800 kg`, dom: `+8`, sc: `9`, sust: `13` },
+      { t: 29, p: `801–900 kg`, dom: `+9`, sc: `9`, sust: `14` },
+      { t: 30, p: `901–1000 kg`, dom: `+9`, sc: `10`, sust: `15` },
+      { t: 31, p: `1001–1500 kg`, dom: `+10`, sc: `10`, sust: `16` },
+      { t: 32, p: `1501–2000 kg`, dom: `+11`, sc: `10`, sust: `17` }
+    ];
+
+    function setCharPreset(t, c, label) {
+      var tEl = document.getElementById('char-taille');
+      var cEl = document.getElementById('char-const');
+      var nEl = document.getElementById('calc-char-note');
+      if (!tEl || !cEl) return;
+      tEl.value = t;
+      cEl.value = c;
+      if (nEl) nEl.textContent = label;
+      updateCharacterCalc();
+    }
+
+    function updateCharacterCalc() {
+      var tEl = document.getElementById('char-taille');
+      var cEl = document.getElementById('char-const');
+      if (!tEl || !cEl) return;
+
+      var t = parseInt(tEl.value, 10);
+      var c = parseInt(cEl.value, 10);
+      var row = TAILLE_TABLE[t - 1] || TAILLE_TABLE[8];
+      var vie = Math.floor((t + c) / 2);
+
+      var tv = document.getElementById('char-taille-val');
+      var cv = document.getElementById('char-const-val');
+      var pEl = document.getElementById('calc-poids');
+      var dEl = document.getElementById('calc-dom');
+      var sEl = document.getElementById('calc-sust');
+      var scEl = document.getElementById('calc-sc');
+      var vEl = document.getElementById('calc-vie');
+
+      if (tv) tv.textContent = String(t);
+      if (cv) cv.textContent = String(c);
+      if (pEl) pEl.textContent = row.p;
+      if (dEl) dEl.textContent = row.dom;
+      if (sEl) sEl.textContent = row.sust;
+      if (scEl) scEl.textContent = `Structure (SC) : ${row.sc}`;
+      if (vEl) vEl.textContent = String(vie);
+    }
+
+    /* ============================================================
+       3. COMBAT : 7 PHASES & COURBE DE DIFFICULTE LIBRE
+       ============================================================ */
+    var COMBAT_PHASES = [
+      {
+        title: `Phase 1 — Déclaration d’intention`,
+        body: `Chaque joueur (puis le Gardien des Rêves pour les PNJ) annonce ce que tente son personnage et précise sa cible (tir, lancer, mêlée ou montée en TMR). Une action déclarée peut être <em>annulée</em> en cours de round, mais jamais <em>modifiée</em>.`
+      },
+      {
+        title: `Phase 2 — Ciblage et effet des sorts`,
+        body: `Un sort dont le jet a réussi au round précédent se concrétise tout au début du round suivant, avant les tirs et les lancers. Le haut-rêvant pointe du doigt sa cible visible et à portée (faute de quoi le sort se retourne sur lui-même).`
+      },
+      {
+        title: `Phase 3 — Priorité & Initiative`,
+        body: `Les armes de <strong>tir</strong> ont priorité sur les armes de <strong>lancer</strong>, qui précèdent la <strong>mêlée</strong> (si l’arme est prête ; préparer une arme prend 1 round). Au sein d’une même catégorie : <code>Facteur d’initiative + 1d6 + État général</code>. En mêlée, une égalité donne un round nul en garde.`
+      },
+      {
+        title: `Phase 4 — Jet d’attaque (et difficulté libre)`,
+        body: `En mêlée, l’attaquant choisit sa propre difficulté. S’il échoue son jet, il devient immédiatement le <strong>défenseur</strong> dans le même round et l’adversaire attaque à son tour ! Une réussite particulière confère un bonus (finesse, force ou rapidité).`
+      },
+      {
+        title: `Phase 5 — Parade ou Esquive`,
+        body: `Si l’attaquant trouve une ouverture, le défenseur tente une parade ou une esquive à la <strong>même difficulté</strong> (1 action par arme et 1 esquive max par round, sauf rapidité). Si la défense réussit, aucun dégât n’est subi et le défenseur devient attaquant à son tour.`
+      },
+      {
+        title: `Phase 6 — Encaissement & Blessure`,
+        body: `Si la défense échoue, le défenseur joue un jet d’encaissement ajusté au <code>+dom</code> de l’attaquant (et réduit par son armure) afin de déterminer la gravité de la blessure reçue, avant de contre-attaquer s’il reste conscient.`
+      },
+      {
+        title: `Phase 7 — Déplacements de fin de round`,
+        body: `Les déplacements réels (12 m normal, 24 m en course) sont actualisés en fin de round. Aucune attaque n’est possible durant un round où l’on se déplace (sauf 2 à 3 m de mouvement de combat). En course, aucune défense contre les projectiles n’est permise.`
+      }
+    ];
+
+    function selectCombatPhase(idx) {
+      for (var i = 0; i < 7; i++) {
+        var btn = document.getElementById('phase-tab-' + i);
+        if (btn) {
+          if (i === idx) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+      var box = document.getElementById('combat-phase-detail');
+      var p = COMBAT_PHASES[idx];
+      if (box && p) {
+        box.innerHTML = `<strong style="color:var(--primary);">${p.title} :</strong> ${p.body}`;
+      }
+    }
+
+    function updateCombatSim() {
+      var aEl = document.getElementById('cbt-atk');
+      var dEl = document.getElementById('cbt-def');
+      var diffEl = document.getElementById('cbt-diff');
+      if (!aEl || !dEl || !diffEl) return;
+
+      var atkTotal = parseInt(aEl.value, 10);
+      var defTotal = parseInt(dEl.value, 10);
+      var diff = parseInt(diffEl.value, 10);
+
+      var aCarac = Math.min(16, Math.max(8, atkTotal - 2));
+      var aComp = atkTotal - aCarac;
+      var dCarac = Math.min(16, Math.max(8, defTotal - 1));
+      var dComp = defTotal - dCarac;
+
+      var av = document.getElementById('cbt-atk-val');
+      var dv = document.getElementById('cbt-def-val');
+      var diffv = document.getElementById('cbt-diff-val');
+      if (av) av.textContent = `${aCarac} / +${aComp}`;
+      if (dv) dv.textContent = `${dCarac} / +${dComp}`;
+      if (diffv) diffv.textContent = String(diff);
+
+      var pAtk = computeThreshold(aCarac, aComp + diff);
+      var pDef = computeThreshold(dCarac, dComp + diff);
+      var pHit = (pAtk / 100) * (1 - pDef / 100) * 100;
+
+      var bestDiff = 0;
+      var bestHit = -1;
+      var points = [];
+      for (var df = 0; df >= -8; df--) {
+        var pa = computeThreshold(aCarac, aComp + df);
+        var pd = computeThreshold(dCarac, dComp + df);
+        var ph = (pa / 100) * (1 - pd / 100) * 100;
+        if (ph > bestHit) {
+          bestHit = ph;
+          bestDiff = df;
+        }
+        points.push({ df: df, pa: pa, pd: pd, ph: ph });
+      }
+
+      var paEl = document.getElementById('cbt-p-atk');
+      var pdEl = document.getElementById('cbt-p-def');
+      var phEl = document.getElementById('cbt-p-hit');
+      var optEl = document.getElementById('cbt-optimal-note');
+      if (paEl) paEl.textContent = pAtk + ' %';
+      if (pdEl) pdEl.textContent = pDef + ' %';
+      if (phEl) phEl.textContent = pHit.toFixed(1) + ' %';
+      if (optEl) optEl.textContent = `Optimum : ${bestDiff} (${bestHit.toFixed(1)} %)`;
+
+      renderCombatCurve(points, diff);
+    }
+
+    function renderCombatCurve(points, currentDiff) {
+      var svg = document.getElementById('combat-curve-svg');
+      if (!svg) return;
+      var padL = 38;
+      var padR = 16;
+      var padT = 16;
+      var padB = 28;
+      var w = 460 - padL - padR;
+      var h = 190 - padT - padB;
+
+      var html = '';
+      for (var gy = 0; gy <= 100; gy += 25) {
+        var y = padT + h - (gy / 100) * h;
+        html += `<line x1="${padL}" y1="${y}" x2="${padL + w}" y2="${y}" stroke="var(--outline-variant)" stroke-dasharray="3,3" stroke-width="1"/>`;
+        html += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${gy}%</text>`;
+      }
+
+      var atkPath = '';
+      var defPath = '';
+      var hitPath = '';
+      for (var i = 0; i < points.length; i++) {
+        var pt = points[i];
+        var x = padL + (i / 8) * w;
+        var ya = padT + h - (pt.pa / 100) * h;
+        var yd = padT + h - (pt.pd / 100) * h;
+        var yh = padT + h - (pt.ph / 100) * h;
+        atkPath += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + ya.toFixed(1) + ' ';
+        defPath += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + yd.toFixed(1) + ' ';
+        hitPath += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + yh.toFixed(1) + ' ';
+      }
+
+      html += `<path d="${atkPath}" fill="none" stroke="var(--data-2)" stroke-width="1.5" opacity="0.8"/>`;
+      html += `<path d="${defPath}" fill="none" stroke="var(--data-4)" stroke-width="1.5" opacity="0.8"/>`;
+      html += `<path d="${hitPath}" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>`;
+
+      var selIdx = Math.abs(currentDiff);
+      var selPt = points[selIdx];
+      var sx = padL + (selIdx / 8) * w;
+      var sy = padT + h - (selPt.ph / 100) * h;
+      html += `<line x1="${sx}" y1="${padT}" x2="${sx}" y2="${padT + h}" stroke="var(--primary)" stroke-width="1" stroke-dasharray="2,2"/>`;
+      html += `<circle cx="${sx}" cy="${sy}" r="5" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5"/>`;
+
+      for (var j = 0; j < points.length; j++) {
+        var lx = padL + (j / 8) * w;
+        html += `<text x="${lx}" y="${padT + h + 16}" text-anchor="middle" fill="${j === selIdx ? 'var(--primary)' : 'var(--on-surface-variant)'}" font-family="var(--font-label)" font-size="10">${points[j].df}</text>`;
+      }
+
+      html += `<text x="${padL + 4}" y="${padT + 10}" fill="var(--data-1)" font-family="var(--font-label)" font-size="10">● Touche nette</text>`;
+      html += `<text x="${padL + 106}" y="${padT + 10}" fill="var(--data-2)" font-family="var(--font-label)" font-size="10">— Ouverture Aah</text>`;
+      html += `<text x="${padL + 218}" y="${padT + 10}" fill="var(--data-4)" font-family="var(--font-label)" font-size="10">— Parade Bhé</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    /* ============================================================
+       4. HAUT-REVE & CARTE TACTIQUE DES TMR
+       ============================================================ */
+    var VOIES_DATA = {
+      oniros: {
+        title: `Oniros — Le Rêve pur`,
+        text: `Agit directement sur la matière physique par zones circonscrites et permet la transmutation définitive des six éléments (air, terre, eau, feu, bois, métal), ainsi que des sorts comme la <em>Bulle Volante</em> (maintien par EMPATHIE, sinon chute de 50 m/round).`
+      },
+      hypnos: {
+        title: `Hypnos — Le Sommeil et l’Illusion`,
+        text: `Gouverne l’esprit, le sommeil et les illusions sensorielles. Une illusion disparaît dès qu’un autre sens la contredit (ex. le caillou-pomme de Nitouche touché par Brucelin devient un flou verdâtre). Exige souvent l’heure de naissance d’une cible humanoïde.`
+      },
+      narcos: {
+        title: `Narcos — La Torpeur et l’Enchantement`,
+        text: `Voie des objets magiques et des potions. La matière inerte étant poreuse au rêve, le haut-rêvant enchaîne quatre rituels : <em>Enchantement</em> (conférer du rêve), <em>Permanence</em>, <em>Maîtrise</em> et <em>Écaille</em> (Efficacité, etc.).`
+      },
+      thanatos: {
+        title: `Thanatos — La Voie Noire`,
+        text: `Voie périlleuse touchant au réveil, à la mort et aux courants lourds du cauchemar. Un échec en magie ou un retour draconique y expose le haut-rêvant aux pires Souffles de Dragon et aux entités thanataires.`
+      }
+    };
+
+    function selectVoie(key) {
+      var keys = ['oniros', 'hypnos', 'narcos', 'thanatos'];
+      for (var i = 0; i < keys.length; i++) {
+        var b = document.getElementById('voie-btn-' + keys[i]);
+        if (b) {
+          if (keys[i] === key) b.classList.add('btn-active');
+          else b.classList.remove('btn-active');
+        }
+      }
+      var box = document.getElementById('voie-detail-box');
+      var info = VOIES_DATA[key];
+      if (box && info) {
+        box.innerHTML = `<strong style="color:var(--primary);">${info.title} :</strong> ${info.text}`;
+      }
+    }
+
+    var TMR_HEXES = [
+      { id: 0, col: 0, row: 0, name: `Plaine d’Or`, type: `Plaine`, humide: false, spell: `Sorts d’Oniros (zone)` },
+      { id: 1, col: 1, row: 0, name: `Forêt de Soie`, type: `Forêt`, humide: false, spell: `Illusions d’Hypnos` },
+      { id: 2, col: 2, row: 0, name: `Marais Sombre`, type: `Case humide`, humide: true, spell: `Maîtrise requise (r)` },
+      { id: 3, col: 3, row: 0, name: `Cité Cristal`, type: `Cité`, humide: false, spell: `Rituels de Narcos` },
+      { id: 4, col: 0, row: 1, name: `Colline Nord`, type: `Colline`, humide: false, spell: `Lecture draconique` },
+      { id: 5, col: 1, row: 1, name: `Lac des Songes`, type: `Case humide`, humide: true, spell: `Maîtrise requise (r)` },
+      { id: 6, col: 2, row: 1, name: `Cité d’Ébène`, type: `Cité`, humide: false, spell: `Enchantement / Écaille` },
+      { id: 7, col: 3, row: 1, name: `Gouffre Gris`, type: `Gouffre`, humide: false, spell: `Voie de Thanatos` }
+    ];
+    var tmrCurrent = 0;
+    var tmrDreamPts = 13;
+    var tmrDreamMax = 14;
+    var tmrSeuil = 13;
+    var tmrFatigue = 0;
+    var tmrRounds = 0;
+
+    function hexCenter(col, row) {
+      var r = 46;
+      var dx = r * 1.65;
+      var dy = r * 1.48;
+      var x = 86 + col * dx + (row % 2 === 1 ? dx * 0.5 : 0);
+      var y = 78 + row * dy;
+      return { x: x, y: y, r: r };
+    }
+
+    function hexPoints(cx, cy, r) {
+      var pts = [];
+      for (var i = 0; i < 6; i++) {
+        var ang = (Math.PI / 180) * (60 * i - 30);
+        pts.push((cx + r * Math.cos(ang)).toFixed(1) + ',' + (cy + r * Math.sin(ang)).toFixed(1));
+      }
+      return pts.join(' ');
+    }
+
+    function isNeighborHex(aId, bId) {
+      if (aId === bId) return false;
+      var a = hexCenter(TMR_HEXES[aId].col, TMR_HEXES[aId].row);
+      var b = hexCenter(TMR_HEXES[bId].col, TMR_HEXES[bId].row);
+      var dist = Math.hypot(a.x - b.x, a.y - b.y);
+      return dist < 96;
+    }
+
+    function renderTmrMap() {
+      var svg = document.getElementById('tmr-map-svg');
+      if (!svg) return;
+      var html = '';
+      for (var i = 0; i < TMR_HEXES.length; i++) {
+        var hx = TMR_HEXES[i];
+        var c = hexCenter(hx.col, hx.row);
+        var cls = 'tmr-hex ';
+        if (hx.humide) cls += 'hex-humide';
+        else if (hx.type === 'Cité') cls += 'hex-cite';
+        else if (hx.type === 'Forêt') cls += 'hex-foret';
+        else cls += 'hex-plaine';
+        if (i === tmrCurrent) cls += ' hex-active';
+
+        html += `<g onclick="moveTmrHex(${i})">`;
+        html += `<polygon class="${cls}" points="${hexPoints(c.x, c.y, c.r - 3)}"/>`;
+        html += `<text x="${c.x}" y="${c.y - 4}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="10.5" font-weight="600">${hx.name}</text>`;
+        html += `<text x="${c.x}" y="${c.y + 11}" text-anchor="middle" fill="${hx.humide ? 'var(--tertiary)' : 'var(--on-surface-variant)'}" font-family="var(--font-label)" font-size="8.5">${hx.type}</text>`;
+        if (i === tmrCurrent) {
+          html += `<circle cx="${c.x}" cy="${c.y + 24}" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5"/>`;
+        }
+        html += `</g>`;
+      }
+      svg.innerHTML = html;
+
+      var cur = TMR_HEXES[tmrCurrent];
+      var cn = document.getElementById('tmr-case-name');
+      var ct = document.getElementById('tmr-case-type');
+      var rv = document.getElementById('tmr-r-val');
+      var fv = document.getElementById('tmr-fat-val');
+      var rn = document.getElementById('tmr-rounds-note');
+      if (cn) cn.textContent = cur.name;
+      if (ct) ct.textContent = `${cur.type} · ${cur.spell}`;
+      if (rv) rv.textContent = String(tmrDreamPts);
+      if (fv) fv.textContent = String(tmrFatigue);
+      if (rn) rn.textContent = `${tmrRounds} round${tmrRounds > 1 ? 's' : ''} en TMR`;
+    }
+
+    function moveTmrHex(targetId) {
+      var log = document.getElementById('tmr-log');
+      if (targetId === tmrCurrent) return;
+      if (!isNeighborHex(tmrCurrent, targetId)) {
+        if (log) log.textContent = `Déplacement impossible en un round : cliquez sur une case adjacente au pion.`;
+        return;
+      }
+      tmrCurrent = targetId;
+      tmrFatigue += 1;
+      tmrRounds += 1;
+      var cur = TMR_HEXES[tmrCurrent];
+      var msg = `Demi-rêve déplacé vers ${cur.name} (+1 fatigue accumulée en bloc).`;
+      if (cur.humide) {
+        var pct = computeThreshold(tmrDreamPts, 0);
+        var roll = Math.floor(Math.random() * 100) + 1;
+        if (roll <= pct) {
+          msg += ` Case humide maîtrisée avec r=${tmrDreamPts} (${roll} ≤ ${pct} %).`;
+        } else {
+          msg += ` Échec de maîtrise humide (${roll} > ${pct} %) : concentration rompue, descente forcée !`;
+        }
+      }
+      renderTmrMap();
+      if (log) log.textContent = msg;
+    }
+
+    function castTmrSpell(reserve) {
+      var log = document.getElementById('tmr-log');
+      var cost = reserve ? 3 : 2;
+      if (tmrDreamPts < cost) {
+        if (log) log.textContent = `Points de rêve insuffisants (r=${tmrDreamPts}) pour ce sort (${cost}r requis).`;
+        return;
+      }
+      var pct = computeThreshold(tmrDreamMax, -1);
+      var roll = Math.floor(Math.random() * 100) + 1;
+      tmrRounds += 1;
+      tmrFatigue += 1;
+
+      if (roll <= pct) {
+        tmrDreamPts -= cost;
+        var cur = TMR_HEXES[tmrCurrent];
+        var actionTxt = reserve
+          ? `Sort mis en réserve dans ${cur.name} (+1r payé). Il reste latent jusqu’au retour du demi-rêve.`
+          : `Sort réussi (${roll} ≤ ${pct} %) ! Ciblage et effet au tout début du round suivant (descente avec ${tmrFatigue} pts de fatigue notés en bloc).`;
+        renderTmrMap();
+        if (log) log.innerHTML = `<span style="color:var(--positive);">${actionTxt}</span>`;
+      } else {
+        renderTmrMap();
+        if (log) log.innerHTML = `<span style="color:var(--error);">Jet de RÊVE 14 / Draconic (-1) manqué (${roll} > ${pct} %). Le sort échoue sans dépense de rêve.</span>`;
+      }
+    }
+
+    function sleepRecoveryTmr() {
+      var log = document.getElementById('tmr-log');
+      if (tmrDreamPts >= tmrSeuil) {
+        if (log) log.textContent = `r (${tmrDreamPts}) ≥ Seuil (${tmrSeuil}) : sommeil ordinaire en Basses Terres (aucune montée en Hautes Terres).`;
+        return;
+      }
+      var pct = computeThreshold(tmrDreamMax, 0);
+      var roll = Math.floor(Math.random() * 100) + 1;
+      if (roll <= Math.ceil(pct / 5)) {
+        tmrDreamPts = Math.min(tmrDreamMax + 2, tmrDreamPts + 5);
+        renderTmrMap();
+        if (log) log.innerHTML = `<span style="color:var(--positive);">Réussite Particulière en Hautes Terres (${roll}) ! +5r récupérés et gain d’une Tête de Dragon.</span>`;
+      } else if (roll <= pct) {
+        tmrDreamPts = Math.min(tmrDreamMax, tmrDreamPts + 4);
+        renderTmrMap();
+        if (log) log.innerHTML = `<span style="color:var(--tertiary);">Rêve de Dragon maîtrisé (${roll} ≤ ${pct} %) : +4r récupérés (r = ${tmrDreamPts}).</span>`;
+      } else {
+        var queues = roll >= 96 ? 2 : 1;
+        renderTmrMap();
+        if (log) log.innerHTML = `<span style="color:var(--error);">Échec face au Rêve de Dragon (${roll} > ${pct} %) : 0 point regagné et ${queues} Queue(s) de Dragon !</span>`;
+      }
+    }
+
+    function resetTmrSim() {
+      tmrCurrent = 0;
+      tmrDreamPts = 13;
+      tmrFatigue = 0;
+      tmrRounds = 0;
+      renderTmrMap();
+      var log = document.getElementById('tmr-log');
+      if (log) log.textContent = `Nouvelle montée en TMR : demi-rêve en Plaine d’Or, r = 13, fatigue = 0.`;
+    }
+
+    /* ============================================================
+       5. SANTE, FATIGUE & ENDURANCE
+       ============================================================ */
+    function updateHealthMonitor() {
+      var fatEl = document.getElementById('hlt-fat');
+      var pvEl = document.getElementById('hlt-pv');
+      var grEl = document.getElementById('hlt-graves');
+      if (!fatEl || !pvEl || !grEl) return;
+
+      var fat = parseInt(fatEl.value, 10);
+      var pvLost = parseInt(pvEl.value, 10);
+      var graves = parseInt(grEl.value, 10);
+
+      var fv = document.getElementById('hlt-fat-val');
+      var pvv = document.getElementById('hlt-pv-val');
+      var gv = document.getElementById('hlt-graves-val');
+      if (fv) fv.textContent = `${fat} / 48`;
+      if (pvv) pvv.textContent = String(pvLost);
+      if (gv) gv.textContent = String(graves);
+
+      var fatLine = fat === 0 ? 0 : Math.floor((fat - 1) / 6);
+      var fatMalus = fat <= 6 ? 0 : -fatLine;
+      var totalMalus = fatMalus - pvLost;
+
+      var baseEnd = 23;
+      var capByPv = Math.max(0, baseEnd - pvLost * 2);
+      var divisor = Math.pow(2, graves);
+      var capSleep = Math.floor(capByPv / divisor);
+      var capAwake = Math.floor(capByPv / (divisor * 2));
+
+      var mEl = document.getElementById('hlt-malus');
+      var mdEl = document.getElementById('hlt-malus-detail');
+      var eaEl = document.getElementById('hlt-end-awake');
+      var esEl = document.getElementById('hlt-end-sleep');
+      var bEl = document.getElementById('health-status-badge');
+
+      if (mEl) mEl.textContent = totalMalus === 0 ? '0' : String(totalMalus);
+      if (mdEl) mdEl.textContent = `Fatigue ${fatMalus} + PV -${pvLost}`;
+      if (eaEl) eaEl.textContent = `${capAwake} / ${baseEnd}`;
+      if (esEl) esEl.textContent = `${capSleep} / ${baseEnd}`;
+
+      if (bEl) {
+        bEl.className = 'badge ';
+        if (pvLost >= 11) {
+          bEl.className += 'badge-error';
+          bEl.textContent = `État : Coma / Critique`;
+        } else if (fat === 48) {
+          bEl.className += 'badge-error';
+          bEl.textContent = `État : Assommé de fatigue`;
+        } else if (totalMalus <= -4 || graves >= 2) {
+          bEl.className += 'badge-error';
+          bEl.textContent = `État : Très affaibli`;
+        } else if (totalMalus < 0 || graves > 0) {
+          bEl.className += 'badge-brass';
+          bEl.textContent = `État : Fatigué / Blessé`;
+        } else {
+          bEl.className += 'badge-mint';
+          bEl.textContent = `État : Opérationnel`;
+        }
+      }
+
+      var grid = document.getElementById('fatigue-grid');
+      if (!grid) return;
+      var html = '';
+      var filledCount = 0;
+      for (var row = 0; row < 8; row++) {
+        var rowActive = (fat > row * 6) && row > 0;
+        html += `<div class="fatigue-row">`;
+        html += `<div class="fatigue-malus ${rowActive ? 'active-malus' : ''}">${row === 0 ? '0' : '-' + row}</div>`;
+        html += `<div class="fatigue-cells">`;
+        for (var col = 0; col < 6; col++) {
+          filledCount += 1;
+          var isFilled = filledCount <= fat;
+          var cls = 'fatigue-cell';
+          if (isFilled) cls += row >= 4 ? ' filled-danger' : ' filled';
+          html += `<div class="${cls}"></div>`;
+        }
+        html += `</div></div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    /* ============================================================
+       6. ETHYLISME (L'ARDOISE MAGIQUE)
+       ============================================================ */
+    var ETHYL_STATES = [
+      `0 · Éméché`,
+      `1 · Gris`,
+      `2 · Gai`,
+      `3 · Pompette`,
+      `4 · Ivre`,
+      `5 · Bu`,
+      `6 · Fait`,
+      `7 · Ivre mort`
+    ];
+    var ethDegree = -1;
+    var ethNoEffect = 0;
+    var ethEndurance = 26;
+    var ethEndMax = 26;
+    var ethMoral = 2;
+    var ethMoralChecked = false;
+    var ethMustDrink = false;
+
+    function renderEthylState() {
+      var track = document.getElementById('eth-track');
+      if (track) {
+        var html = '';
+        for (var i = 0; i < ETHYL_STATES.length; i++) {
+          var cls = 'ethyl-step';
+          if (i < ethDegree) cls += ' is-reached';
+          if (i === ethDegree) cls += (ethEndurance <= 0 ? ' is-coma' : ' is-current');
+          html += `<div class="${cls}">${ETHYL_STATES[i]}</div>`;
+        }
+        track.innerHTML = html;
+      }
+
+      var badge = document.getElementById('eth-badge');
+      if (badge) {
+        badge.className = 'badge ';
+        if (ethEndurance <= 0) {
+          badge.className += 'badge-error';
+          badge.textContent = `Sommeil éthylique (-1 PV)`;
+        } else if (ethDegree < 0) {
+          badge.className += 'badge-mint';
+          badge.textContent = `Sobre`;
+        } else if (ethDegree === 0) {
+          badge.className += 'badge-brass';
+          badge.textContent = `Éméché (malus 0)`;
+        } else {
+          badge.className += 'badge-error';
+          badge.textContent = `${ETHYL_STATES[ethDegree]} (malus -${ethDegree})`;
+        }
+      }
+
+      var vieEl = document.getElementById('eth-vie');
+      var forceEl = document.getElementById('eth-force');
+      var vie = vieEl ? parseInt(vieEl.value, 10) : 14;
+      var force = forceEl ? parseInt(forceEl.value, 10) : -2;
+      var pct = computeThreshold(vie, force - ethNoEffect);
+
+      var ev = document.getElementById('eth-end-val');
+      var dn = document.getElementById('eth-doses-note');
+      var mv = document.getElementById('eth-malus-val');
+      var mn = document.getElementById('eth-moral-note');
+      var np = document.getElementById('eth-next-pct');
+      var btn = document.getElementById('eth-drink-btn');
+
+      if (ev) ev.textContent = `${ethEndurance} / ${ethEndMax}`;
+      if (dn) dn.textContent = `Doses sans effet : ${ethNoEffect}`;
+      if (mv) mv.textContent = ethDegree <= 0 ? '0' : `-${ethDegree}`;
+      if (mn) mn.textContent = `Moral : ${ethMoral >= 0 ? '+' + ethMoral : ethMoral}`;
+      if (np) np.textContent = `${pct} %`;
+      if (btn) btn.disabled = ethEndurance <= 0;
+    }
+
+    function syncEthylInputs() {
+      var vieEl = document.getElementById('eth-vie');
+      var volEl = document.getElementById('eth-vol');
+      var vv = document.getElementById('eth-vie-val');
+      var volv = document.getElementById('eth-vol-val');
+      if (vieEl && vv) vv.textContent = vieEl.value;
+      if (volEl && volv) volv.textContent = volEl.value;
+      renderEthylState();
+    }
+
+    function drinkDose() {
+      if (ethEndurance <= 0) return;
+      var vieEl = document.getElementById('eth-vie');
+      var volEl = document.getElementById('eth-vol');
+      var forceEl = document.getElementById('eth-force');
+      var log = document.getElementById('eth-log');
+      if (!vieEl || !volEl || !forceEl || !log) return;
+
+      var vie = parseInt(vieEl.value, 10);
+      var vol = parseInt(volEl.value, 10);
+      var force = parseInt(forceEl.value, 10);
+
+      var adj = force - ethNoEffect;
+      var pct = computeThreshold(vie, adj);
+      var roll = Math.floor(Math.random() * 100) + 1;
+      var lines = [];
+
+      if (roll <= pct) {
+        ethNoEffect += 1;
+        lines.push(`Jet d’éthylisme (${vie} à ${adj} = ${pct} %) : ${roll} → Réussite ! Aucun degré pris, doses sans effet = ${ethNoEffect}.`);
+      } else {
+        if (ethDegree < 7) ethDegree += 1;
+        ethNoEffect = 0;
+        lines.push(`Jet d’éthylisme (${vie} à ${adj} = ${pct} %) : ${roll} → Échec ! Passage au degré ${ETHYL_STATES[ethDegree]}.`);
+
+        if (ethDegree >= 1) {
+          var peLoss = Math.floor(Math.random() * 6) + 1;
+          ethEndurance = Math.max(0, ethEndurance - peLoss);
+          lines.push(`Perte de 1d6 = ${peLoss} PE (reste ${ethEndurance} PE) ; malus aux actions désormais à -${ethDegree}.`);
+        }
+
+        if (!ethMoralChecked && (ethDegree === 0 || ethDegree === 1)) {
+          var mRoll = Math.floor(Math.random() * 20) + 1;
+          var mTarget = 10 + ethMoral;
+          if (mRoll <= mTarget) {
+            ethMoral += 1;
+            ethMoralChecked = true;
+            lines.push(`Jet de moral éthylique réussi : vin gai ! Moral passe à +${ethMoral}.`);
+          } else if (ethDegree === 1) {
+            ethMoral -= 1;
+            ethMoralChecked = true;
+            lines.push(`Jet de moral éthylique échoué : vin triste… Moral descend à ${ethMoral >= 0 ? '+' + ethMoral : ethMoral}.`);
+          }
+        }
+
+        if (ethEndurance <= 0) {
+          lines.push(`Zéro d’Endurance : sommeil éthylique immédiat (-1 PV, impossible à réveiller avant 1 heure) !`);
+        } else if (ethDegree >= 1) {
+          var qPct = computeThreshold(vol, ethMoral - ethDegree);
+          var qRoll = Math.floor(Math.random() * 100) + 1;
+          if (qRoll <= qPct) {
+            ethMustDrink = false;
+            lines.push(`« Qui a bu boira » (${vol} à ${ethMoral - ethDegree} = ${qPct} %) : ${qRoll} → Réussi ! Libre de s’arrêter.`);
+          } else {
+            ethMustDrink = true;
+            lines.push(`« Qui a bu boira » (${vol} à ${ethMoral - ethDegree} = ${qPct} %) : ${qRoll} → Échec ! Le voyageur continue à boire…`);
+          }
+        }
+      }
+
+      renderEthylState();
+      log.innerHTML = lines.join('<br>');
+    }
+
+    function sleepOneHourEthyl() {
+      var log = document.getElementById('eth-log');
+      if (ethDegree < 0) {
+        if (log) log.textContent = `Le personnage est déjà sobre.`;
+        return;
+      }
+      ethDegree -= 1;
+      var penalty = ethDegree >= 0 ? (ethDegree + 1) * 2 : 0;
+      ethEndurance = Math.max(1, ethEndMax - penalty);
+      renderEthylState();
+      if (log) {
+        var label = ethDegree >= 0 ? ETHYL_STATES[ethDegree] : `Sobre`;
+        log.textContent = `Après 1 heure de sommeil : rétrograde à ${label}. Endurance remontée à ${ethEndurance} / ${ethEndMax} (plafond -2 PE par degré restant).`;
+      }
+    }
+
+    function resetEthylSim() {
+      ethDegree = -1;
+      ethNoEffect = 0;
+      ethEndurance = ethEndMax;
+      ethMoral = 2;
+      ethMoralChecked = false;
+      ethMustDrink = false;
+      renderEthylState();
+      var log = document.getElementById('eth-log');
+      if (log) log.textContent = `Nouvelle soirée à l’Ardoise Magique : compteur remis à zéro.`;
+    }
+
+    /* ============================================================
+       7. ASTROLOGIE & CADRAN DES 12 HEURES DRACONIQUES
+       ============================================================ */
+    var DRACONIC_HOURS = [
+      { idx: 1, name: `Vaisseau`, period: `Nuit (crépuscule)`, warning: `` },
+      { idx: 2, name: `Sirène`, period: `Nuit`, warning: `` },
+      { idx: 3, name: `Faucon`, period: `Nuit`, warning: `` },
+      { idx: 4, name: `Couronne`, period: `Nuit`, warning: `Heure défavorable (-2)` },
+      { idx: 5, name: `Dragon`, period: `Nuit`, warning: `` },
+      { idx: 6, name: `Épée`, period: `Nuit`, warning: `` },
+      { idx: 7, name: `Lyre`, period: `Jour (crépuscule)`, warning: `` },
+      { idx: 8, name: `Serpent`, period: `Jour`, warning: `` },
+      { idx: 9, name: `Poisson Acrobate`, period: `Jour`, warning: `` },
+      { idx: 10, name: `Araignée`, period: `Jour`, warning: `Heure défavorable (-2)` },
+      { idx: 11, name: `Roseau`, period: `Jour`, warning: `` },
+      { idx: 12, name: `Château Dormant`, period: `Jour (fin de cycle)`, warning: `Clôture du jour` }
+    ];
+
+    function initAstroSelects() {
+      var bSel = document.getElementById('astro-birth');
+      var nSel = document.getElementById('astro-now');
+      if (!bSel || !nSel) return;
+      var opts = '';
+      for (var i = 0; i < DRACONIC_HOURS.length; i++) {
+        var h = DRACONIC_HOURS[i];
+        opts += `<option value="${i}">${h.idx}. ${h.name}</option>`;
+      }
+      bSel.innerHTML = opts;
+      nSel.innerHTML = opts;
+      bSel.value = '4'; // Dragon (Nitouche)
+      nSel.value = '7'; // Serpent
+      updateAstroWheel();
+    }
+
+    function setCurrentHour(idx) {
+      var nSel = document.getElementById('astro-now');
+      if (nSel) {
+        nSel.value = String(idx);
+        updateAstroWheel();
+      }
+    }
+
+    function getAstroAdjustment(birthIdx, nowIdx) {
+      var diff = (nowIdx - birthIdx + 12) % 12;
+      if (diff === 0) return { mod: 4, desc: `Conjonction exacte sur l’heure natale (+4 aux Rituels et à la Chance)` };
+      if (diff === 4 || diff === 8) return { mod: 2, desc: `Aspect harmonique majeur (+2)` };
+      if (diff === 2 || diff === 10) return { mod: 1, desc: `Aspect favorable (+1)` };
+      if (diff === 6) return { mod: -4, desc: `Opposition diamétrale (-4 aux Rituels et à la Chance)` };
+      if (diff === 3 || diff === 9) return { mod: -2, desc: `Aspect tendu (-2)` };
+      return { mod: 0, desc: `Influence neutre (0)` };
+    }
+
+    function updateAstroWheel() {
+      var bSel = document.getElementById('astro-birth');
+      var nSel = document.getElementById('astro-now');
+      var svg = document.getElementById('zodiac-wheel-svg');
+      var readout = document.getElementById('astro-readout');
+      var badge = document.getElementById('astro-period-badge');
+      if (!bSel || !nSel || !svg) return;
+
+      var birthIdx = parseInt(bSel.value, 10);
+      var nowIdx = parseInt(nSel.value, 10);
+      var cx = 190;
+      var cy = 190;
+      var rOuter = 166;
+      var rInner = 76;
+
+      var html = `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>`;
+      html += `<circle cx="${cx}" cy="${cy}" r="${rInner}" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>`;
+
+      for (var i = 0; i < 12; i++) {
+        var a0 = ((i * 30) - 105) * (Math.PI / 180);
+        var a1 = (((i + 1) * 30) - 105) * (Math.PI / 180);
+        var am = (a0 + a1) / 2;
+
+        var x1 = cx + rOuter * Math.cos(a0);
+        var y1 = cy + rOuter * Math.sin(a0);
+        var x2 = cx + rOuter * Math.cos(a1);
+        var y2 = cy + rOuter * Math.sin(a1);
+        var x3 = cx + rInner * Math.cos(a1);
+        var y3 = cy + rInner * Math.sin(a1);
+        var x4 = cx + rInner * Math.cos(a0);
+        var y4 = cy + rInner * Math.sin(a0);
+
+        var d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${rInner} ${rInner} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
+
+        var fillCol = i < 6 ? 'var(--surface-container-low)' : 'var(--surface-container)';
+        var strokeCol = 'var(--outline-variant)';
+        var strokeW = '1';
+
+        if (i === birthIdx) {
+          fillCol = 'var(--sky-tint)';
+          strokeCol = 'var(--tertiary)';
+          strokeW = '1.8';
+        }
+        if (i === nowIdx) {
+          fillCol = 'var(--brass-tint)';
+          strokeCol = 'var(--primary)';
+          strokeW = '2.4';
+        }
+
+        var tx = cx + 123 * Math.cos(am);
+        var ty = cy + 123 * Math.sin(am);
+        var hr = DRACONIC_HOURS[i];
+        var shortName = hr.name.length > 10 ? hr.name.slice(0, 9) + '…' : hr.name;
+
+        html += `<g onclick="setCurrentHour(${i})">`;
+        html += `<path class="zodiac-sector" d="${d}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${strokeW}"/>`;
+        html += `<text x="${tx.toFixed(1)}" y="${(ty - 3).toFixed(1)}" text-anchor="middle" fill="${i === nowIdx ? 'var(--primary)' : 'var(--tertiary)'}" font-family="var(--font-label)" font-size="10" font-weight="600">${hr.idx}</text>`;
+        html += `<text x="${tx.toFixed(1)}" y="${(ty + 9).toFixed(1)}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="8.5">${shortName}</text>`;
+        html += `</g>`;
+      }
+
+      var nowH = DRACONIC_HOURS[nowIdx];
+      var birthH = DRACONIC_HOURS[birthIdx];
+      var astro = getAstroAdjustment(birthIdx, nowIdx);
+      var modStr = astro.mod > 0 ? '+' + astro.mod : String(astro.mod);
+
+      html += `<text x="${cx}" y="${cy - 10}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9.5">AJUSTEMENT</text>`;
+      html += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-size="28">${modStr}</text>`;
+      html += `<text x="${cx}" y="${cy + 30}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="9">${nowH.name.toUpperCase()}</text>`;
+
+      svg.innerHTML = html;
+
+      if (badge) badge.textContent = `${nowH.period} · 120 min`;
+      if (readout) {
+        var warnTxt = nowH.warning ? ` Note : ${nowH.warning}.` : '';
+        readout.innerHTML = `<strong style="color:var(--primary);">Heure ${nowH.idx} (${nowH.name})</strong> pour un voyageur né à l’heure de <strong>${birthH.name}</strong> :<br>${astro.desc}.${warnTxt}`;
+      }
+    }
+
+    function updateMarchSpeed() {
+      var el = document.getElementById('march-speed');
+      var val = document.getElementById('march-speed-val');
+      var out = document.getElementById('march-speed-out');
+      if (!el || !val || !out) return;
+      var k = parseInt(el.value, 10);
+      val.textContent = `${k} km/hdr`;
+      out.textContent = `${k} km parcourus en 120 minutes = ${(k / 2).toFixed(1)} km/h réels.`;
+    }
+
+    /* ============================================================
+       INITIALISATION & REVEAL AU DEFILEMENT
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', function () {
+      updateResolution();
+      updateCharacterCalc();
+      selectCombatPhase(0);
+      updateCombatSim();
+      selectVoie('oniros');
+      renderTmrMap();
+      updateHealthMonitor();
+      syncEthylInputs();
+      initAstroSelects();
+      updateMarchSpeed();
+
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+
+      if ('IntersectionObserver' in window) {
+        var sections = document.querySelectorAll('.rule-section');
+        var io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.remove('reveal-pending');
+              entries[i].target.classList.add('is-visible');
+              io.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.08 });
+
+        for (var j = 1; j < sections.length; j++) {
+          sections[j].classList.add('reveal-pending');
+          io.observe(sections[j]);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

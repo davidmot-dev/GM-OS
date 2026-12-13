@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KILL MAGAZINE - Sang sur le Celluloïd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Oswald:wght@400;700&display=swap');
+
+        :root {
+            --neon-red: #ff2a2a;
+            --dark-bg: #050505;
+            --off-white: #e0e0e0;
+            --scanline-color: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--off-white);
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9)),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 1px,
+                    var(--scanline-color) 1px,
+                    var(--scanline-color) 2px
+                );
+            background-size: 100% 100%, 100% 4px;
+        }
+
+        .font-headline {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .kill-header {
+            border-bottom: 4px solid var(--neon-red);
+            text-shadow: 0 0 10px rgba(255, 42, 42, 0.5);
+        }
+
+        .glitch-text {
+            position: relative;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 red;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-1 3s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 blue;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(20px, 9999px, 10px, 0); }
+            100% { clip: rect(50px, 9999px, 90px, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(90px, 9999px, 100px, 0); }
+            100% { clip: rect(10px, 9999px, 40px, 0); }
+        }
+
+        .sidebar-ad {
+            border: 1px solid #333;
+            background: #0f0f0f;
+            transition: all 0.3s ease;
+        }
+        .sidebar-ad:hover {
+            border-color: var(--neon-red);
+            box-shadow: 0 0 15px rgba(255, 42, 42, 0.2);
+        }
+
+        .highlight-box {
+            background: rgba(255, 42, 42, 0.1);
+            border-left: 3px solid var(--neon-red);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <!-- Top Bar Info -->
+    <div class="max-w-6xl mx-auto flex justify-between text-xs text-gray-500 mb-2 border-b border-gray-800 pb-1">
+        <span>LOS ANGELES // SECTEUR 4</span>
+        <span>19 MAI 2037 // 04:12 AM</span>
+        <span class="text-red-500">NIVEAU DE SMOG : CRITIQUE (53°)</span>
+    </div>
+
+    <!-- Magazine Header -->
+    <header class="max-w-6xl mx-auto mb-12">
+        <div class="flex items-end justify-between kill-header pb-4">
+            <div>
+                <h1 class="text-8xl font-black font-headline tracking-tighter text-white glitch-text" data-text="KILL">KILL</h1>
+                <p class="text-red-500 font-bold tracking-widest text-sm mt-[-10px] ml-1">TOUTE L'ACTUALITÉ DIGNE D'ÊTRE TUÉE</p>
+            </div>
+            <div class="text-right hidden md:block">
+                <div class="bg-white text-black px-2 py-1 font-bold text-lg rotate-[-2deg] inline-block mb-2">SEULEMENT 10$</div>
+                <div class="text-xs text-gray-400">PRIX SPÉCIAL ABONNÉS WALLACE CORP</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Main Article -->
+        <main class="lg:col-span-8">
+            <article>
+                <h2 class="text-4xl md:text-5xl font-bold font-headline mb-4 leading-tight text-white">
+                    SANG SUR LE CELLULOÏD : <br>
+                    <span class="text-red-500">LA DERNIÈRE MÉMOIRE DE LILITH TYRELL</span>
+                </h2>
+                
+                <div class="flex items-center gap-4 text-sm text-gray-400 mb-8 border-y border-gray-800 py-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-gray-700 rounded-full overflow-hidden">
+                           <!-- Avatar placeholder -->
+                           <svg class="w-full h-full text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                        </div>
+                        <span class="font-bold text-white">Par Jack "Ink" Mallory</span>
+                    </div>
+                    <span>•</span>
+                    <span>Correspondant Indépendant</span>
+                    <span>•</span>
+                    <span class="text-red-400">SECTEUR 4</span>
+                </div>
+
+                <div class="prose prose-invert prose-lg max-w-none space-y-6 text-gray-300">
+                    <p class="first-letter:text-5xl first-letter:font-bold first-letter:text-red-500 first-letter:float-left first-letter:mr-3 first-letter:mt-[-10px]">
+                        L'héritage Tyrell vient de s'éteindre définitivement, non pas dans le faste d'une tour dorée, mais sur le sol froid d'un laboratoire de mémoire désaffecté. <strong class="text-white">Lilith Tyrell</strong>, la nièce du légendaire Eldon et architecte controversée des souvenirs artificiels, a été retrouvée morte la nuit dernière. Une balle dans la tête. Une fin brutale pour celle qui passait sa vie à fabriquer de faux débuts.
+                    </p>
+                    
+                    <p>
+                        Mais ce n'est pas le corps de la scientifique qui inquiète les autorités ce matin. C'est qui — et quoi — a disparu de la scène de crime.
+                    </p>
+
+                    <h3 class="text-2xl font-headline text-white mt-8 border-l-4 border-red-600 pl-4">L'Enlèvement : Une Fugue Contre-Nature</h3>
+                    
+                    <p>
+                        La police reste muette, mais les rapports qui filtrent du périmètre sont terrifiants. <span class="text-red-400 font-bold">Sarah Tyrell</span>, la fille de la victime, manque à l'appel. Selon nos sources, elle n'aurait pas été emmenée par un gang ordinaire, mais par <strong>Leah</strong>, l'officier du LAPD (matricule LH3-7.93) portée disparue depuis la fusillade du Snake Pit.
+                    </p>
+
+                    <div class="highlight-box p-4 my-6 rounded-sm">
+                        <p class="font-bold text-red-100 m-0 text-sm">
+                            /// ALERTE LAPD EN COURS :<br>
+                            Une Blade Runner Nexus-9 en cavale, traînant une enfant humaine à travers le Kipple ? On nage en plein cauchemar logistique.
+                        </p>
+                    </div>
+
+                    <p>
+                        Certains témoins affirment avoir vu la suspecte se diriger vers les collines, là où les lettres en ruine d'Hollywood surveillent encore la ville. Cherchait-elle une extraction ?
+                    </p>
+
+                    <h3 class="text-2xl font-headline text-white mt-8 border-l-4 border-red-600 pl-4">Le Martyr de l'Underground</h3>
+                    
+                    <p>
+                        Le carnage du Kipple a laissé une dépouille intrigante. Un colosse albinos connu dans les bas-fonds sous le nom de <strong>Styles</strong>.
+                    </p>
+                    <p>
+                        L'autopsie confirmera ce que la rue savait déjà : Styles était une "Peau de robot", un modèle de combat <strong>Nexus-8</strong> survivant de la Prohibition. Mais il n'était pas un simple vagabond. Des graffitis frais retrouvés près de la scène le lient directement au <em>Replicant Underground</em>, ce réseau de résistance que le LAPD prétend avoir démantelé il y a des années. Il semble que Styles soit mort en protégeant la fuite de l'officier Leah, sacrifiant sa vie synthétique pour une cause qui nous dépasse.
+                    </p>
+
+                    <h3 class="text-2xl font-headline text-white mt-8 border-l-4 border-red-600 pl-4">Des Ombres Corporatistes ?</h3>
+                    
+                    <p>
+                        C'est ici que l'encre devient dangereuse. Si la version officielle parle d'une "intervention policière qui a mal tourné", les habitants du Secteur 4 racontent une autre histoire. Ils parlent de Spinners noirs, sans matricules, surgissant du smog avec une puissance de feu militaire.
+                    </p>
+                    <p>
+                        On ne peut rien affirmer sans preuves, mais ce genre d'équipement ne s'achète pas chez le prêteur sur gages du coin. Disons simplement que certains "intérêts corporatistes majeurs", très investis dans la technologie Nexus-9, auraient pu vouloir nettoyer ce désordre avant qu'il ne tache leur image de marque. Si une équipe de nettoyage a effectivement été envoyée, était-ce pour effacer des erreurs de production ?
+                    </p>
+                    <p class="text-xl font-bold text-white mt-8">
+                        Pour l'instant, la réplicante "Leah", dont le modant était Lilith Tyrell, court toujours. Et quelque part, une orpheline humaine est entre les mains d'une machine qui croit peut-être être sa "mère".
+                    </p>
+                </div>
+            </article>
+            
+            <!-- Comments Section Mockup -->
+            <div class="mt-16 border-t border-gray-800 pt-8 opacity-70">
+                <h4 class="font-headline text-xl mb-4 text-gray-500">COMMENTAIRES DU RÉSEAU (3)</h4>
+                <div class="space-y-4">
+                    <div class="text-sm">
+                        <span class="text-red-500 font-bold">User_9921:</span> C'est des conneries. Les N-9 ne se rebellent pas. C'est dans leur code.
+                    </div>
+                    <div class="text-sm">
+                        <span class="text-red-500 font-bold">Kipple_Rat:</span> J'ai vu le Spinner noir. Il avait le logo Shimago sur le flanc. J'vous jure.
+                    </div>
+                    <div class="text-sm">
+                        <span class="text-red-500 font-bold">[SUPPRIMÉ PAR MODÉRATEUR]:</span> **************************
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-4 space-y-8">
+            <!-- Wanted Poster Style Box -->
+            <div class="bg-gray-900 border border-red-900 p-4 relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-red-600 text-black font-bold text-xs px-2 py-1">RECHERCHÉE</div>
+                <h3 class="text-red-500 font-headline text-2xl mb-2">SUSPECTE: LEAH</h3>
+                <div class="w-full h-64 bg-gray-800 mb-2 relative group overflow-hidden border border-gray-700">
+                    <!-- Image de Leah avec effets de surveillance -->
+                    <!-- REMPLACEZ src="..." PAR LE CHEMIN DE VOTRE PHOTO LOCALE - https://placehold.co/400x500/1a1a1a/ff2a2a?text=INSERT+PHOTO+LEAH -->
+                    <img src="https://i.ibb.co/S71ZXt2z/Blade-Runner-RPG-Starter-Handouts-220801-10.jpg"
+                         alt="Mugshot Leah" 
+                         class="w-full h-full object-cover filter grayscale contrast-125 sepia-[.3] opacity-80"
+                         onerror="this.src='https://placehold.co/400x500/1a1a1a/ff2a2a?text=SIGNAL+LOST'">
+                    
+                    <!-- Scanline Overlay -->
+                    <div class="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] z-10 bg-[length:100%_4px,3px_100%] pointer-events-none"></div>
+                    
+                    <!-- HUD Elements overlay on photo -->
+                    <div class="absolute bottom-2 left-2 text-[10px] text-red-500 font-mono z-20 bg-black/50 px-1">
+                        CAM_2B // REC
+                    </div>
+                </div>
+                <ul class="text-xs space-y-2 font-mono text-gray-400">
+                    <li><span class="text-gray-500">MODÈLE:</span> NEXUS-9</li>
+                    <li><span class="text-gray-500">MATRICULE:</span> LH3-7.93</li>
+                    <li><span class="text-gray-500">STATUT:</span> DANGEREUSE / ARMÉE</li>
+                    <li><span class="text-gray-500">DERNIÈRE POS.:</span> SECTEUR 4</li>
+                </ul>
+                <button class="w-full mt-4 bg-red-900/30 border border-red-600 text-red-500 text-xs py-2 hover:bg-red-600 hover:text-black transition-colors uppercase tracking-widest">
+                    SIGNALER APERÇU
+                </button>
+            </div>
+
+            <!-- Ad 1 -->
+            <div class="sidebar-ad p-6 text-center">
+                <h4 class="text-gray-500 text-xs tracking-[0.3em] mb-2">PUBLICITÉ</h4>
+                <div class="border-2 border-white p-4">
+                    <h3 class="text-2xl font-bold font-headline mb-1">WALLACE CORP</h3>
+                    <p class="text-xs mb-4">La perfection n'est plus un rêve.</p>
+                    <div class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 to-yellow-600 mb-2">NEXUS-9</div>
+                    <p class="text-xs text-gray-400">Plus humain que l'humain.</p>
+                </div>
+            </div>
+
+            <!-- Ad 2 -->
+            <div class="sidebar-ad p-6 text-center bg-blue-900/10 border-blue-900/30">
+                <h3 class="text-xl font-headline text-blue-300 mb-2">ARCADIA</h3>
+                <p class="text-xs text-blue-100 leading-relaxed mb-4">
+                    Le paradis n'est pas un lieu que vous imaginez.<br>
+                    Le paradis vous attend...<br>
+                    <strong>OFF-WORLD.</strong>
+                </p>
+                <button class="text-xs border border-blue-400 text-blue-400 px-4 py-1 hover:bg-blue-400 hover:text-black transition-colors">
+                    RÉSERVER
+                </button>
+            </div>
+
+            <!-- News Ticker Vertical -->
+            <div class="font-mono text-xs text-gray-500 border-t border-gray-800 pt-4">
+                <h5 class="text-white font-bold mb-2">EN BREF //</h5>
+                <ul class="space-y-3">
+                    <li class="hover:text-red-400 cursor-pointer transition-colors">>>> Cours du synthétique en hausse de 4%</li>
+                    <li class="hover:text-red-400 cursor-pointer transition-colors">>>> Émeutes signalées dans le Secteur 5</li>
+                    <li class="hover:text-red-400 cursor-pointer transition-colors">>>> Météo: Pluies acides prévues toute la semaine</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="max-w-6xl mx-auto mt-20 border-t border-gray-800 py-8 text-center text-xs text-gray-600">
+        <p>KILL MAGAZINE © 2037. TOUS DROITS RÉSERVÉS.</p>
+        <p class="mt-2">UNE FILIALE DE WALLACE MEDIA GROUP.</p>
+    </footer>
+
+</body>
+</html>

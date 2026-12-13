@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Comprendre l’univers de Rêve de Dragon — Carnet du Voyageur débutant</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic & Focus */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.5rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.14rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 40%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --mint-border: color-mix(in srgb, var(--data-3) 35%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 12%, transparent);
+      --coral-border: color-mix(in srgb, var(--data-4) 38%, transparent);
+      --surface-translucent: color-mix(in srgb, var(--surface-container-high) 70%, transparent);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em.brass-word {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .muted-note {
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+    .prose strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Layout shell */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      margin-top: var(--space-sm);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+      margin: var(--space-lg) 0 0 0;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Landmark navigation strip */
+    .atlas-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--panel-highlight);
+    }
+    .atlas-nav a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .atlas-nav a:hover {
+      color: var(--tertiary);
+      background: var(--sky-tint);
+      border-color: var(--sky-border);
+    }
+
+    /* Core Nocturne panels & wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: var(--mint-border);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: var(--coral-border);
+    }
+
+    /* Sections */
+    .chapter {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chapter-title {
+      font-size: var(--headline-size);
+    }
+
+    /* Interactive button controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .control-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  border-color var(--dur-short) var(--ease-in-out);
+    }
+    .control-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .control-btn[aria-pressed="true"],
+    .control-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Asymmetric split grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Paradox quote / epigraph */
+    .paradox-callout {
+      border-left: 2px solid var(--primary);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      margin: var(--space-md) 0;
+      max-width: 58ch;
+    }
+    .paradox-callout blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.32rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .paradox-callout figcaption {
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    /* Cosmogony SVG interactive strata */
+    .cosmo-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .cosmo-ring {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  stroke var(--dur-short) var(--ease-out),
+                  fill var(--dur-short) var(--ease-out);
+    }
+    .cosmo-ring:hover {
+      opacity: 0.95;
+    }
+    .detail-heading {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.65rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+
+    /* Timeline Ages cards */
+    .ages-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .age-step-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .age-step-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .age-step-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .age-step-btn[aria-pressed="true"] {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: var(--panel-highlight);
+    }
+    .age-step-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .age-facts {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .age-fact-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+
+    /* Comparison two-column cards */
+    .card-wrapper { container-type: inline-size; }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .role-list {
+      margin: var(--space-md) 0 0 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+    .role-list li strong {
+      color: var(--on-surface);
+    }
+
+    /* Draconic Ways + Elements */
+    .elements-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .element-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: var(--hairline);
+      color: var(--on-surface);
+    }
+    .element-chip.seventh {
+      border-color: var(--brass-border);
+      background: var(--brass-tint);
+      color: var(--primary);
+    }
+
+    /* Clock SVG */
+    .clock-svg {
+      width: 100%;
+      max-width: 410px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .clock-wedge {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  fill var(--dur-short) var(--ease-out);
+    }
+    .clock-wedge:hover {
+      opacity: 0.92;
+    }
+
+    /* Filterable bestiary & customs grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .lore-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .lore-card:hover {
+      border-color: var(--outline);
+      transform: translateY(-2px);
+    }
+    .lore-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .lore-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lore-card-body {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+    .lore-card-tip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      margin: 0;
+    }
+
+    /* Beginner reflexes list */
+    .reflex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .reflex-num {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Container query adaptation */
+    @container (min-width: 520px) {
+      .hero-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @container (max-width: 519px) {
+      .hero-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .hero-stats-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-stat-value {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 820px) {
+      .hero-inner,
+      .split-grid,
+      .split-grid-reverse,
+      .ages-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .age-fact-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div>
+        <p class="deck-brass">Introduction à l’univers · Édition pour Voyageurs débutants</p>
+        <h1 class="title hero-title">Le monde n’est qu’un <em class="brass-word">songe</em> des Dragons</h1>
+        <p class="hero-lede">
+          Bienvenue dans <em>Rêve de Dragon</em>, le jeu de rôle médiéval-fantastique onirique créé par Denis Gerfaud.
+          Ici, point de règles ni de lancers de dés : ce carnet vous explique comment fonctionne le monde,
+          d’où vient la magie, comment l’on voyage d’un rêve à l’autre et quel état d’esprit adopter pour votre première partie.
+        </p>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="hero-stats-grid">
+          <div class="panel">
+            <span class="coord-label">Cosmologie</span>
+            <div class="hero-stat-value">0 dragon</div>
+            <p class="muted-note" style="margin:0;">À combattre sur les routes : les Dragons ne se rêvent pas eux-mêmes ; ils dorment hors du monde.</p>
+          </div>
+          <div class="panel">
+            <span class="coord-label">Époque actuelle</span>
+            <div class="hero-stat-value">3<sup>e</sup> Âge</div>
+            <p class="muted-note" style="margin:0;">Un monde morcelé aux allures de Renaissance, né après deux réveils collectifs catastrophiques.</p>
+          </div>
+          <div class="panel">
+            <span class="coord-label">Géographie</span>
+            <div class="hero-stat-value">Multirêve</div>
+            <p class="muted-note" style="margin:0;">Aucune carte globale figée : une infinité de contrées parallèles reliées par des passages étranges.</p>
+          </div>
+          <div class="panel">
+            <span class="coord-label">Rythme du temps</span>
+            <div class="hero-stat-value">12 heures</div>
+            <p class="muted-note" style="margin:0;">La journée compte 12 heures draconiques de 120 minutes, ponctuées par une nuit hypnotique.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <nav class="atlas-nav" aria-label="Sommaire du carnet">
+      <a href="#cosmogonie">1. Les Dragons &amp; le Rêve</a>
+      <a href="#trois-ages">2. Les Trois Âges</a>
+      <a href="#multireve">3. Multirêve &amp; Passages</a>
+      <a href="#haut-reve">4. Vrai-Rêvants &amp; Haut-Rêvants</a>
+      <a href="#temps">5. Heures Draconiques</a>
+      <a href="#habitants">6. Peuples, Bêtes &amp; Coutumes</a>
+      <a href="#reflexes">7. Réflexes de débutant</a>
+    </nav>
+
+    <!-- SECTION 1 : COSMOGONIE -->
+    <section id="cosmogonie" class="chapter">
+      <div class="chapter-head">
+        <span class="coord-label">Chapitre I · Fondations du monde</span>
+        <h2 class="title chapter-title">Vous n’affrontez pas de dragons : vous êtes leur <em class="brass-word">rêve</em></h2>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose">
+          <p>
+            Dans beaucoup de récits fantastiques, le dragon est un monstre gardant un trésor au fond d’une caverne.
+            Dans <em>Rêve de Dragon</em>, il n’y a <strong>aucun dragon dans le bestiaire du monde actuel</strong>.
+            Le titre désigne littéralement <em>le rêve que font les Dragons</em> : quelque part, dans une réalité inaccessible,
+            d’immenses entités appelées les <strong>Grands Rêveurs</strong> dorment profondément.
+          </p>
+          <p>
+            Tout ce qui existe — les montagnes, les auberges, les épées, les aubergistes grognons, les fleurs des forêts et votre propre personnage —
+            n’existe que parce que les Dragons le rêvent. Chaque être est rêvé à la fois par <strong>l’ensemble collectif des Dragons</strong>
+            et par <strong>un Dragon en particulier</strong>, le sien.
+          </p>
+          <p>
+            Le point de vue crucial à saisir en tant que joueur est que <strong>le monde est vécu de l’intérieur</strong>.
+            Pour votre personnage, la terre est dure sous ses bottes, le pain nourrit, le vin réchauffe et les blessures font mal.
+            Seule une poignée de sages, de magiciens et de Voyageurs aguerris a compris la nature onirique de l’existence.
+          </p>
+
+          <figure class="paradox-callout">
+            <blockquote>« Comment le monde pourrait-il n’être qu’un rêve ? La terre n’est-elle pas solide, le soleil lumineux, le pain nourrissant, le vin réconfortant ? »</blockquote>
+            <figcaption>Réaction ordinaire des habitants face aux sages — Livre des Mondes</figcaption>
+          </figure>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-md);">
+            <span class="coord-label">Anatomie du rêve · Cliquer sur un cercle</span>
+            <span class="badge badge-brass" id="cosmo-badge">Strate 1 / 4</span>
+          </div>
+
+          <div class="observation-well">
+            <svg class="cosmo-svg" viewBox="0 0 400 320" role="img" aria-label="Schéma des quatre strates du rêve des Dragons">
+              <!-- Outer ring: Grands Rêveurs -->
+              <circle id="ring-0" class="cosmo-ring" cx="200" cy="160" r="142"
+                fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5"
+                onclick="selectCosmo(0)" />
+              <text x="200" y="38" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" letter-spacing="1.2">1. LES GRANDS RÊVEURS</text>
+
+              <!-- Ring 2: Rêve Collectif -->
+              <circle id="ring-1" class="cosmo-ring" cx="200" cy="160" r="106"
+                fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"
+                onclick="selectCosmo(1)" />
+              <text x="200" y="76" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" letter-spacing="1.2">2. LE RÊVE COLLECTIF</text>
+
+              <!-- Ring 3: Dragon Personnel -->
+              <circle id="ring-2" class="cosmo-ring" cx="200" cy="160" r="71"
+                fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"
+                onclick="selectCosmo(2)" />
+              <text x="200" y="114" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="10.5" letter-spacing="1">3. DRAGON PERSONNEL</text>
+
+              <!-- Core: Vécu Intérieur -->
+              <circle id="ring-3" class="cosmo-ring" cx="200" cy="160" r="36"
+                fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"
+                onclick="selectCosmo(3)" />
+              <text x="200" y="157" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">4. VÉCU</text>
+              <text x="200" y="171" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9.5">INTÉRIEUR</text>
+            </svg>
+          </div>
+
+          <div class="btn-row" style="margin-top:var(--space-md);">
+            <button type="button" class="control-btn is-active" id="cosmo-btn-0" aria-pressed="true" onclick="selectCosmo(0)">Grands Rêveurs</button>
+            <button type="button" class="control-btn" id="cosmo-btn-1" aria-pressed="false" onclick="selectCosmo(1)">Rêve Collectif</button>
+            <button type="button" class="control-btn" id="cosmo-btn-2" aria-pressed="false" onclick="selectCosmo(2)">Dragon Personnel</button>
+            <button type="button" class="control-btn" id="cosmo-btn-3" aria-pressed="false" onclick="selectCosmo(3)">Vécu Intérieur</button>
+          </div>
+
+          <div id="cosmo-detail" style="margin-top:var(--space-md);">
+            <h3 class="detail-heading" id="cosmo-title">Les Grands Rêveurs (les Dragons)</h3>
+            <p class="prose" id="cosmo-desc" style="margin:0; color:var(--on-surface-variant);">
+              Personne ne sait véritablement à quoi ressemblent les Dragons, malgré les vieilles fresques les dépeignant comme de gigantesques bêtes ailées crachant le feu. Ils dorment hors de portée du monde et rêvent l’univers en continu : s’ils s’éveillent tous ensemble, le monde disparaît.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : LES TROIS ÂGES -->
+    <section id="trois-ages" class="chapter">
+      <div class="chapter-head">
+        <span class="coord-label">Chapitre II · Mémoire du monde</span>
+        <h2 class="title chapter-title">Deux réveils collectifs ont sculpté les <em class="brass-word">Trois Âges</em></h2>
+        <p class="prose muted-note">
+          Dans <em>Rêve de Dragon</em>, les ères historiques ne sont pas mesurées par des dynasties royales, mais par les grands cataclysmes survenus lorsque la majorité des Dragons s’est éveillée en sursaut.
+        </p>
+      </div>
+
+      <div class="ages-grid">
+        <div class="age-step-list" role="group" aria-label="Sélectionner un Âge">
+          <button type="button" class="age-step-btn" id="age-btn-0" aria-pressed="true" onclick="selectAge(0)">
+            <span class="coord-label">Premier Âge</span>
+            <span class="age-step-title">Le Temps des Dragons &amp; des Gnomes</span>
+            <span class="muted-note">L’éveil de la magie et le premier cataclysme</span>
+          </button>
+          <button type="button" class="age-step-btn" id="age-btn-1" aria-pressed="false" onclick="selectAge(1)">
+            <span class="coord-label">Deuxième Âge</span>
+            <span class="age-step-title">L’Âge d’or des Haut-Rêvants</span>
+            <span class="muted-note">Arts, cités idéales et démesure magique</span>
+          </button>
+          <button type="button" class="age-step-btn" id="age-btn-2" aria-pressed="false" onclick="selectAge(2)">
+            <span class="coord-label">Troisième Âge · Époque du jeu</span>
+            <span class="age-step-title">L’Âge des Voyageurs</span>
+            <span class="muted-note">Un monde morcelé aux airs de Renaissance</span>
+          </button>
+        </div>
+
+        <div class="panel" id="age-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="badge badge-brass" id="age-badge">Premier Âge</span>
+            <span class="coord-label" id="age-era-tag">Origines mythiques</span>
+          </div>
+          <h3 class="detail-heading" id="age-title" style="margin-top:var(--space-md);">Le Temps des Dragons &amp; des Gnomes</h3>
+          <p class="prose" id="age-summary" style="color:var(--on-surface-variant);">
+            À l’aube du rêve, les Dragons se rêvaient encore parfois eux-mêmes au cœur d’un monde peuplé d’Humains, de Gnomes et de créatures insolites. Tout bascula lorsque les Gnomes, les plus industrieux de tous, découvrirent les gemmes — dites « larmes de joie des Dragons » — et percèrent la langue draconique pour murmurer des changements au rêve.
+          </p>
+          <div class="age-facts">
+            <div class="age-fact-row">
+              <span class="coord-label">Rapport aux Dragons</span>
+              <span id="age-fact-dragons">Présents dans les légendes en chair et en os ; encore proches de leur création.</span>
+            </div>
+            <div class="age-fact-row">
+              <span class="coord-label">Place de la magie</span>
+              <span id="age-fact-magic">Naissance du Draconic et des premiers enchantements grâce aux gemmes.</span>
+            </div>
+            <div class="age-fact-row">
+              <span class="coord-label">Comment il s’achève</span>
+              <span id="age-fact-end">Terrorisés de perdre la maîtrise de leur propre songe, les Dragons se réveillent en masse : neuf dixièmes des créatures périssent.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : LE MULTIRÊVE ET LES PASSAGES -->
+    <section id="multireve" class="chapter">
+      <div class="chapter-head">
+        <span class="coord-label">Chapitre III · Géographie onirique</span>
+        <h2 class="title chapter-title">Le <em class="brass-word">Multirêve</em> : pas de carte unique, mais des routes entre les mondes</h2>
+      </div>
+
+      <div class="split-grid-reverse">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <span class="coord-label">Schéma des passages oniriques</span>
+            <span class="badge" id="passage-badge">Déchirure du rêve</span>
+          </div>
+
+          <div class="observation-well">
+            <svg viewBox="0 0 460 250" width="100%" role="img" aria-label="Carte conceptuelle reliant deux rêves à travers les Limbes">
+              <!-- Limbes background -->
+              <rect x="10" y="10" width="440" height="230" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+              <text x="230" y="34" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5" letter-spacing="1.2">LES LIMBES · NÉANT ENTRE LES RÊVES</text>
+
+              <!-- Dream A -->
+              <path d="M 35 125 C 35 72, 118 58, 152 94 C 176 120, 168 188, 114 202 C 62 214, 35 178, 35 125 Z"
+                fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="100" y="122" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="17">Rêve d’origine</text>
+              <text x="100" y="142" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9.5">AUBERGES · CITÉS · ROUTES</text>
+
+              <!-- Dream B -->
+              <path d="M 294 118 C 296 68, 388 64, 420 108 C 442 146, 424 202, 362 204 C 306 206, 290 162, 294 118 Z"
+                fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="362" y="122" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="17">Nouveau rêve</text>
+              <text x="362" y="142" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9.5">AUTRE CONTRÉE · AUTRES LOIS</text>
+
+              <!-- Passage 0: Déchirure -->
+              <g id="path-0" opacity="1">
+                <path d="M 156 105 Q 230 58 298 102" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="6 4" />
+                <polygon points="154,96 164,106 154,116 146,106" fill="var(--primary)" />
+                <polygon points="298,92 308,102 298,112 288,102" fill="var(--primary)" />
+                <text x="230" y="72" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">SAUT INSTANTANÉ</text>
+              </g>
+
+              <!-- Passage 1: Blurêve -->
+              <g id="path-1" opacity="0.22">
+                <path d="M 162 148 C 202 156, 250 132, 294 148" fill="none" stroke="var(--tertiary)" stroke-width="4" />
+                <text x="228" y="168" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">SENTIER PHYSIQUE</text>
+              </g>
+
+              <!-- Passage 2: Gris-rêve -->
+              <g id="path-2" opacity="0.22">
+                <path d="M 135 190 Q 230 225 322 192" fill="none" stroke="var(--data-3)" stroke-width="2.5" stroke-dasharray="2 5" />
+                <text x="230" y="220" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="10">BRUME DU RÉVEIL</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-row" style="margin-top:var(--space-md);">
+            <button type="button" class="control-btn is-active" id="pass-btn-0" aria-pressed="true" onclick="selectPassage(0)">Déchirure du rêve</button>
+            <button type="button" class="control-btn" id="pass-btn-1" aria-pressed="false" onclick="selectPassage(1)">Le Blurêve</button>
+            <button type="button" class="control-btn" id="pass-btn-2" aria-pressed="false" onclick="selectPassage(2)">Le Gris-Rêve</button>
+          </div>
+
+          <div style="margin-top:var(--space-md);">
+            <h3 class="detail-heading" id="passage-title">La Déchirure du rêve</h3>
+            <p class="prose" id="passage-desc" style="margin:0; color:var(--on-surface-variant);">
+              Quand un Dragon a le sommeil agité, son rêve peut se déchirer. Ces failles — souvent situées en mer ou au détour d’un bois — fonctionnent comme des portes invisibles vers un autre monde parallèle. On les franchit parfois sans même s’en rendre compte, et rien ne garantit de pouvoir revenir en arrière.
+            </p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            Dans <em>Rêve de Dragon</em>, le mot <strong>« rêve »</strong> a un double sens : il désigne le songe nocturne,
+            mais aussi <strong>chaque monde ou contrée</strong> rêvé par les Dragons. Parce que les Dragons rêvent une infinité d’univers parallèles,
+            on parle de <strong>Multirêve</strong> plutôt que d’une planète unique.
+          </p>
+          <p>
+            Il n’existe donc <strong>aucune carte générale du monde</strong>. Chaque région possède ses villages, ses forêts impénétrables
+            et ses cités fortifiées ; mais au-delà de l’horizon, derrière les marais dont on ne revient pas, commence souvent un autre rêve.
+          </p>
+          <p>
+            La plupart des paysans et des bourgeois ne quittent jamais leur clocher : chacun sait que partir sur les routes expose à ne jamais retrouver son foyer.
+            Les personnages que vous incarnez sont des <strong>Voyageurs</strong> — ceux qui osent marcher d’un village à l’autre et d’un rêve à l’autre.
+          </p>
+          <div class="panel" style="margin-top:var(--space-lg); background:var(--surface-container-low);">
+            <span class="coord-label" style="color:var(--data-4);">Avertissement des Limbes</span>
+            <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant); font-size:0.95rem;">
+              Quitter un rêve pour rejoindre un autre rêve prolonge le voyage. Mais s’égarer hors du sentier jusque dans les <strong>Limbes</strong> — l’espace vide entre les songes — fait courir l’angoisse suprême : cesser définitivement d’exister, nulle part.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : VRAI-RÊVANTS VS HAUT-RÊVANTS & LES 4 VOIES -->
+    <section id="haut-reve" class="chapter">
+      <div class="chapter-head">
+        <span class="coord-label">Chapitre IV · Rôle &amp; Magie</span>
+        <h2 class="title chapter-title"><em class="brass-word">Vrai-Rêvant</em> ou <em class="brass-word">Haut-Rêvant</em> : deux façons d’habiter le songe</h2>
+        <p class="prose muted-note">
+          Avant de partir à l’aventure, tout joueur choisit le rapport de son personnage au rêve. Les deux rôles sont aussi riches l’un que l’autre, et l’on conseille souvent aux débutants de découvrir d’abord le monde en Vrai-Rêvant.
+        </p>
+      </div>
+
+      <div class="compare-grid">
+        <article class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="badge badge-mint">La grande majorité</span>
+            <span class="coord-label">Sans magie draconique</span>
+          </div>
+          <h3 class="detail-heading" style="margin-top:var(--space-md);">Le Vrai-Rêvant (non haut-rêvant)</h3>
+          <p class="prose muted-note">
+            Combattant, troubadour, voleur, herboriste, marchand, cuisinier ou simple curieux : le Vrai-Rêvant vit pleinement la réalité tangible du monde sans chercher à plier le rêve des Dragons.
+          </p>
+          <ul class="role-list">
+            <li><strong>Savoir-faire concrets :</strong> Il compte sur son adresse, ses sens, sa débrouillardise, ses chansons, sa connaissance des plantes ou de l’alchimie.</li>
+            <li><strong>Regard social :</strong> Il inspire naturellement plus de confiance dans les auberges et les cités, là où les mages sont parfois redoutés.</li>
+            <li><strong>Contact avec la magie :</strong> S’il boit une potion enchantée ou manie une lame magique, il touche malgré tout au rêve — ce qui n’est jamais anodin pour un esprit non préparé.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="badge badge-brass">Don de l’enfance</span>
+            <span class="coord-label">Pratiquant du Draconic</span>
+          </div>
+          <h3 class="detail-heading" style="margin-top:var(--space-md);">Le Haut-Rêvant (magicien)</h3>
+          <p class="prose muted-note">
+            Héritier d’un don rarissime apparu durant l’enfance, le Haut-Rêvant comprend la langue des Dragons — le <em>Draconic</em> — et sait projeter son esprit dans les <strong>Terres Médianes du Rêve</strong>.
+          </p>
+          <ul class="role-list">
+            <li><strong>Chuchoter aux Dragons :</strong> Pour lancer un sort, il chemine mentalement à travers des plaines, forêts ou cités intérieures afin de suggérer aux Grands Rêveurs une autre version du réel.</li>
+            <li><strong>Une magie dangereuse :</strong> Titiller l’esprit des Dragons peut réveiller leurs humeurs : faux pas, <em>Queues de Dragon</em> (obsessions, insomnies) ou terribles <em>Souffles</em>.</li>
+            <li><strong>Méfiance du Troisième Âge :</strong> Parce que les magiciens ont précipité la fin du Second Âge, beaucoup cachent leur art ou voyagent prudemment.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Interactive 4 ways of Draconic -->
+      <div class="panel" style="margin-top:var(--space-sm);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-md);">
+          <div>
+            <span class="coord-label">Les quatre voies de compréhension du Draconic</span>
+            <h3 class="detail-heading" style="margin:var(--space-xs) 0 0 0;">Comment les Haut-Rêvants modifient le monde</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="control-btn is-active" id="way-btn-0" aria-pressed="true" onclick="selectWay(0)">Oniros</button>
+            <button type="button" class="control-btn" id="way-btn-1" aria-pressed="false" onclick="selectWay(1)">Hypnos</button>
+            <button type="button" class="control-btn" id="way-btn-2" aria-pressed="false" onclick="selectWay(2)">Narcos</button>
+            <button type="button" class="control-btn" id="way-btn-3" aria-pressed="false" onclick="selectWay(3)">Thanatos</button>
+          </div>
+        </div>
+
+        <div class="observation-well" style="margin-top:var(--space-md);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <strong id="way-title" style="font-family:var(--font-headline); font-size:1.4rem; font-weight:500; color:var(--primary);">Oniros · La Voie des Éléments et des Zones</strong>
+            <span class="badge badge-brass" id="way-tag">Le rêve pur</span>
+          </div>
+          <p id="way-desc" style="margin:var(--space-sm) 0 0 0; color:var(--on-surface-variant); max-width:72ch;">
+            Oniros est le rêve à l’état pur, identique pour tous les êtres qui dorment. Ses praticiens façonnent la matière et les phénomènes naturels en créant des zones de chaleur, de brouillard, de lumière ou de transmutation élémentale.
+          </p>
+          <div id="way-extra" style="margin-top:var(--space-md);">
+            <span class="coord-label">Les sept éléments symboliques du monde (sans chimie moderne)</span>
+            <div class="elements-strip">
+              <span class="element-chip">Air</span>
+              <span class="element-chip">Terre</span>
+              <span class="element-chip">Eau</span>
+              <span class="element-chip">Feu</span>
+              <span class="element-chip">Bois</span>
+              <span class="element-chip">Métal</span>
+              <span class="element-chip seventh">Le Septième (la matière vivante)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : LE TEMPS ET LES HEURES DRACONIQUES -->
+    <section id="temps" class="chapter">
+      <div class="chapter-head">
+        <span class="coord-label">Chapitre V · Cycle des jours</span>
+        <h2 class="title chapter-title">Douze <em class="brass-word">Heures Draconiques</em> rythment la marche et les songes</h2>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose">
+          <p>
+            Une journée dans <em>Rêve de Dragon</em> dure exactement autant que la nôtre : vingt-quatre fois soixante minutes.
+            Mais faute d’horloges mécaniques précises, les habitants découpent la journée en <strong>douze moments symboliques</strong>
+            appelés les <strong>Heures Draconiques</strong>, durant chacun <strong>120 minutes</strong> (deux de nos heures).
+          </p>
+          <p>
+            Dire qu’on arrive en vue d’une cité à « l’heure des Épées » situe la scène en fin d’après-midi ; dire que l’on se couche à « l’heure du Serpent » évoque la nuit avancée.
+            Votre <strong>heure de naissance</strong> compte aussi dans votre identité, notamment pour l’astrologie et la durée de certains prodiges d’Oniros.
+          </p>
+          <p>
+            Particularité merveilleuse de cet univers : <strong>la nuit est naturellement hypnotique</strong>.
+            Dès que tombe l’heure crépusculaire du Vaisseau, tout voyageur peut s’endormir et rêver — même s’il n’a éprouvé aucune fatigue physique dans sa journée.
+          </p>
+          <div class="panel" style="background:var(--surface-container-low); margin-top:var(--space-md);">
+            <span class="coord-label">Note pour votre cadran</span>
+            <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant); font-size:0.94rem;">
+              Cliquez sur les secteurs du cadran ci-contre pour découvrir les heures draconiques attestées dans les récits du jeu (comme le <em>Château Dormant</em>, passage d’un jour à l’autre, ou le crépuscule du <em>Vaisseau</em>).
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <span class="coord-label">Cadran des 12 périodes · 120 min par heure</span>
+            <span class="badge" id="clock-badge">Nuit hypnotique</span>
+          </div>
+
+          <div class="observation-well">
+            <svg id="draconic-clock" class="clock-svg" viewBox="0 0 360 360" role="img" aria-label="Cadran des douze heures draconiques"></svg>
+          </div>
+
+          <div style="margin-top:var(--space-md);">
+            <h3 class="detail-heading" id="clock-title">L’heure du Château Dormant</h3>
+            <p id="clock-desc" style="margin:0; color:var(--on-surface-variant); font-size:0.96rem;">
+              C’est le basculement d’un jour à l’autre, au cœur de la nuit. À la fin du Château Dormant, le cycle nocturne se renouvelle et les excès de rêve retombent doucement vers leur équilibre.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : PEUPLES, BÊTES & COUTUMES -->
+    <section id="habitants" class="chapter">
+      <div class="chapter-head">
+        <span class="coord-label">Chapitre VI · Rencontres sur la route</span>
+        <h2 class="title chapter-title">Entre poésie, frissons et fantaisie <em class="brass-word">baroque</em></h2>
+        <p class="prose muted-note">
+          Le ton de <em>Rêve de Dragon</em> mêle merveilles de contes de fées, terreurs nocturnes et humour décalé. Voici un aperçu des créatures, peuples et coutumes que vous pouvez croiser sans prévenir.
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="Filtrer les fiches d’univers">
+        <button type="button" class="control-btn is-active" id="filter-all" aria-pressed="true" onclick="filterLore('all')">Tout explorer</button>
+        <button type="button" class="control-btn" id="filter-peoples" aria-pressed="false" onclick="filterLore('peoples')">Humanoïdes</button>
+        <button type="button" class="control-btn" id="filter-creatures" aria-pressed="false" onclick="filterLore('creatures')">Faune &amp; Cauchemars</button>
+        <button type="button" class="control-btn" id="filter-culture" aria-pressed="false" onclick="filterLore('culture')">Coutumes &amp; Saveurs</button>
+      </div>
+
+      <div class="card-grid" id="lore-grid"></div>
+    </section>
+
+    <!-- SECTION 7 : RÉFLEXES DU DÉBUTANT -->
+    <section id="reflexes" class="chapter">
+      <div class="chapter-head">
+        <span class="coord-label">Chapitre VII · Avant de chausser vos bottes</span>
+        <h2 class="title chapter-title">Cinq <em class="brass-word">repères</em> pour savourer votre première partie</h2>
+      </div>
+
+      <div class="reflex-grid">
+        <article class="panel">
+          <span class="reflex-num">01</span>
+          <h3 class="detail-heading" style="font-size:1.35rem;">Vous êtes vulnérable, pas invincible</h3>
+          <p class="muted-note" style="margin:0;">
+            Contrairement aux héros invulnérables d’autres jeux, un Voyageur reste fragile. Même un adversaire modeste peut s’avérer dangereux : parlementer, ruser, observer et fuir à temps font partie intégrante de l’aventure.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="reflex-num">02</span>
+          <h3 class="detail-heading" style="font-size:1.35rem;">L’aventure est un voyage, pas une chasse aux monstres</h3>
+          <p class="muted-note" style="margin:0;">
+            On ne parcourt pas les routes pour accumuler de l’or ou nettoyer des donjons. Le sel du jeu réside dans la découverte de villages insolites, l’entraide entre compagnons et les mystères de chaque contrée.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="reflex-num">03</span>
+          <h3 class="detail-heading" style="font-size:1.35rem;">Jouez la sincérité de votre personnage</h3>
+          <p class="muted-note" style="margin:0;">
+            Même si vous savez en tant que joueur que tout est un rêve de Dragons, votre personnage croit dur comme fer à son monde, à sa fatigue, à la chaleur de l’auberge et à l’amitié de sa troupe.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="reflex-num">04</span>
+          <h3 class="detail-heading" style="font-size:1.35rem;">Attendez-vous à l’étrange et au cocasse</h3>
+          <p class="muted-note" style="margin:0;">
+            Une cité où toutes les femmes portent un masque, des moines cherchant à faire tousser les Dragons à grands coups d’explosifs, des oiseaux répétant les plaintes d’un critique culinaire : accueillez l’insolite avec curiosité.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="reflex-num">05</span>
+          <h3 class="detail-heading" style="font-size:1.35rem;">La mort elle-même n’est qu’un réveil</h3>
+          <p class="muted-note" style="margin:0;">
+            Si votre Voyageur périt, son Dragon se réveille. Quand ce Dragon se rendort, il peut rêver une nouvelle incarnation dans un autre récit — portant parfois de vagues réminiscences d’une vie qui n’était déjà qu’un songe.
+          </p>
+        </article>
+
+        <article class="panel" style="background:var(--surface-container-low); border-color:var(--brass-border);">
+          <span class="coord-label" style="color:var(--primary);">Pour la première table</span>
+          <h3 class="detail-heading" style="font-size:1.35rem;">Faites confiance au Gardien des Rêves</h3>
+          <p class="muted-note" style="margin:0;">
+            Pas besoin de maîtriser l’encyclopédie du jeu avant de commencer : le Gardien des Rêves (le meneur de jeu) est là pour décrire le monde et gérer les détails techniques tandis que vous incarnez votre Voyageur.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span class="coord-label">Sources &amp; Références documentaires</span>
+      <p style="margin:0; max-width:85ch;">
+        Synthèse rédigée d’après les ouvrages de Denis Gerfaud et les éditions Scriptarium (<em>Livre du Voyageur</em>, <em>Livre du Haut-Rêve</em>, <em>Livre des Mondes</em>, <em>Traité de Flore et de Faune</em>, <em>À la Claire Fontaine</em>), ainsi que les présentations et ressources de la communauté francophone (<em>Le Fix</em>, <em>Geek-It</em>, forums <em>Scriptarium</em>, <em>Garajeux</em> et <em>David Boyer</em>).
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    const COSMO_LAYERS = [
+      {
+        badge: `Strate 1 / 4`,
+        title: `Les Grands Rêveurs (les Dragons)`,
+        desc: `Personne ne sait véritablement à quoi ressemblent les Dragons, malgré les vieilles fresques les dépeignant comme de gigantesques bêtes ailées crachant le feu. Ils dorment hors de portée du monde et rêvent l’univers en continu : s’ils s’éveillent tous ensemble, le monde disparaît.`
+      },
+      {
+        badge: `Strate 2 / 4`,
+        title: `Le Rêve Collectif (l’Univers partagé)`,
+        desc: `L’ensemble des paysages, des lois physiques, des cités et des habitants est rêvé collectivement par tous les Dragons. Ainsi, même si un Dragon isolé se réveille, le reste du monde continue d’exister dans l’imagination endormie de tous les autres.`
+      },
+      {
+        badge: `Strate 3 / 4`,
+        title: `Votre Dragon Personnel (le fil de vie)`,
+        desc: `Simultanément, chaque créature est rêvée par un Dragon en particulier. Quand un personnage meurt, le choc de ce cauchemar réveille son Dragon — ou le réveil du Dragon provoque sa mort. Mais le Dragon garde le souvenir de sa créature et peut, en se rendormant, la rêver de nouveau dans une autre vie.`
+      },
+      {
+        badge: `Strate 4 / 4`,
+        title: `Le Regard Intérieur (la vie vécue)`,
+        desc: `Le monde est toujours perçu de l’intérieur du rêve. Pour les habitants, rien n’a l’apparence d’une illusion : la pluie mouille, l’acier tranche, la faim tenaille et les rencontres comptent. Rire de celui qui dit « tout n’est qu’un rêve » est la réaction la plus naturelle qui soit.`
+      }
+    ];
+
+    function selectCosmo(index) {
+      const item = COSMO_LAYERS[index];
+      if (!item) return;
+      const badge = document.getElementById('cosmo-badge');
+      const title = document.getElementById('cosmo-title');
+      const desc = document.getElementById('cosmo-desc');
+      if (badge) badge.textContent = item.badge;
+      if (title) title.textContent = item.title;
+      if (desc) desc.textContent = item.desc;
+
+      for (let i = 0; i < COSMO_LAYERS.length; i++) {
+        const ring = document.getElementById('ring-' + i);
+        const btn = document.getElementById('cosmo-btn-' + i);
+        const active = i === index;
+        if (ring) {
+          ring.setAttribute('stroke', active ? 'var(--primary)' : 'var(--outline)');
+          ring.setAttribute('stroke-width', active ? '2.5' : '1.5');
+        }
+        if (btn) {
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+    }
+
+    const AGES_DATA = [
+      {
+        badge: `Premier Âge`,
+        era: `Origines mythiques`,
+        title: `Le Temps des Dragons & des Gnomes`,
+        summary: `À l’aube du rêve, les Dragons se rêvaient encore parfois eux-mêmes au cœur d’un monde peuplé d’Humains, de Gnomes et de créatures insolites. Tout bascula lorsque les Gnomes, les plus industrieux de tous, découvrirent les gemmes — dites « larmes de joie des Dragons » — et percèrent la langue draconique pour murmurer des changements au rêve.`,
+        dragons: `Présents dans les légendes en chair et en os ; encore proches de leur création.`,
+        magic: `Naissance du Draconic et des premiers enchantements grâce aux gemmes.`,
+        end: `Terrorisés de perdre la maîtrise de leur propre songe, les Dragons se réveillent en masse : neuf dixièmes des créatures périssent.`
+      },
+      {
+        badge: `Deuxième Âge`,
+        era: `Apogée & Démesure`,
+        title: `L’Âge d’or des Haut-Rêvants`,
+        summary: `Après le premier cataclysme, les Dragons se rendormirent mais ne se rêvèrent plus eux-mêmes. Des cités savantes comme Narsis la belle fleurirent autour des sciences, de la beauté et du haut-rêve. Devenus trop nombreux et trop entreprenants, les magiciens finirent par harceler les Grands Rêveurs de leurs modifications incessantes.`,
+        dragons: `Désormais invisibles dans le monde physique ; connus seulement des sages.`,
+        magic: `Rayonnement des haut-rêvants, cités idéales, rapières d’Esparlongue et grands ouvrages.`,
+        end: `Les manipulations répétées provoquent un second réveil collectif des Dragons et un nouveau bouleversement du monde.`
+      },
+      {
+        badge: `Troisième Âge · Présent`,
+        era: `Époque où vous jouez`,
+        title: `L’Âge des Voyageurs`,
+        summary: `Les Dragons se sont rendormis et le Troisième Âge s’ouvre sur un monde fragmenté, presque à l’aube d’une Renaissance, fait de cités fortifiées, de routes forestières et de contrées isolées. La mémoire du Second Âge pèse encore : les haut-rêvants sont souvent regardés avec crainte ou hostilité.`,
+        dragons: `On ne les croise jamais, sinon à travers les accidents oniriques ou les cauchemars.`,
+        magic: `Subtile, risquée et souvent mal vue ; la chasse aux haut-rêvants existe selon les lieux.`,
+        end: `L’histoire reste à écrire : les Voyageurs traversent les déchirures d’un rêve à l’autre.`
+      }
+    ];
+
+    function selectAge(index) {
+      const age = AGES_DATA[index];
+      if (!age) return;
+      const badge = document.getElementById('age-badge');
+      const era = document.getElementById('age-era-tag');
+      const title = document.getElementById('age-title');
+      const summary = document.getElementById('age-summary');
+      const fDragons = document.getElementById('age-fact-dragons');
+      const fMagic = document.getElementById('age-fact-magic');
+      const fEnd = document.getElementById('age-fact-end');
+
+      if (badge) badge.textContent = age.badge;
+      if (era) era.textContent = age.era;
+      if (title) title.textContent = age.title;
+      if (summary) summary.textContent = age.summary;
+      if (fDragons) fDragons.textContent = age.dragons;
+      if (fMagic) fMagic.textContent = age.magic;
+      if (fEnd) fEnd.textContent = age.end;
+
+      for (let i = 0; i < AGES_DATA.length; i++) {
+        const btn = document.getElementById('age-btn-' + i);
+        if (btn) btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      }
+    }
+
+    const PASSAGES_DATA = [
+      {
+        badge: `Déchirure du rêve`,
+        title: `La Déchirure du rêve`,
+        desc: `Quand un Dragon a le sommeil agité, son rêve peut se déchirer. Ces failles — souvent situées en mer ou au détour d’un bois — fonctionnent comme des portes invisibles vers un autre monde parallèle. On les franchit parfois sans même s’en rendre compte, et rien ne garantit de pouvoir revenir en arrière.`
+      },
+      {
+        badge: `Le Blurêve`,
+        title: `La route du Blurêve`,
+        desc: `Le Blurêve prend la forme d’une véritable route physique traversant les Limbes qui séparent deux mondes. On l’emprunte à pied d’un rêve à l’autre — parfois même en suivant des créatures habituées à ces passages — mais il ne faut surtout pas s’écarter du chemin.`
+      },
+      {
+        badge: `Le Gris-Rêve`,
+        title: `La brume du Gris-Rêve`,
+        desc: `Le Gris-Rêve donne aux Voyageurs l’étrange sensation de s’éveiller dans une autre contrée après un entre-deux cotonneux. Les souvenirs de l’intervalle restent flous, un peu comme ce que ressent un personnage entre deux séances de jeu.`
+      }
+    ];
+
+    function selectPassage(index) {
+      const p = PASSAGES_DATA[index];
+      if (!p) return;
+      const badge = document.getElementById('passage-badge');
+      const title = document.getElementById('passage-title');
+      const desc = document.getElementById('passage-desc');
+      if (badge) badge.textContent = p.badge;
+      if (title) title.textContent = p.title;
+      if (desc) desc.textContent = p.desc;
+
+      for (let i = 0; i < PASSAGES_DATA.length; i++) {
+        const pathEl = document.getElementById('path-' + i);
+        const btn = document.getElementById('pass-btn-' + i);
+        const active = i === index;
+        if (pathEl) pathEl.setAttribute('opacity', active ? '1' : '0.2');
+        if (btn) {
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+    }
+
+    const WAYS_DATA = [
+      {
+        title: `Oniros · La Voie des Éléments et des Zones`,
+        tag: `Le rêve pur`,
+        desc: `Oniros est le rêve à l’état pur, identique pour tous les êtres qui dorment. Ses praticiens façonnent la matière et les phénomènes naturels en créant des zones de chaleur, de brouillard, de lumière, de silence ou de transmutation élémentale.`,
+        showElements: true
+      },
+      {
+        title: `Hypnos · La Voie des Illusions et des Songes`,
+        tag: `Suggestion & Mirages`,
+        desc: `Hypnos agit sur la perception, l’imaginaire et l’esprit : invisibilité, métamorphose illusoire d’apparence, vision à distance dans un miroir, peur subite ou illusion apaisante d’un grand repos qui efface réellement la fatigue.`,
+        showElements: false
+      },
+      {
+        title: `Narcos · La Voie de la Torpeur et de l’Enchantement`,
+        tag: `Matière enchantée`,
+        desc: `« Épouse d’Hypnos et mère du rêve », Narcos insuffle le rêve au cœur de la matière inerte. C’est la voie des potions d’herbes enchantées, des gemmes alliées et des objets magiques capables à leur tour de rêver.`,
+        showElements: false
+      },
+      {
+        title: `Thanatos · La Voie des Cauchemars`,
+        tag: `Voie sombre & redoutée`,
+        desc: `Lorsque le sommeil des Dragons vire au cauchemar, surgissent des ombres et des entités non incarnées. Thanatos touche à ces forces obscures et permet même d’invoquer ou de combattre des esprits de cauchemar — au prix d’une réputation sinistre.`,
+        showElements: false
+      }
+    ];
+
+    function selectWay(index) {
+      const w = WAYS_DATA[index];
+      if (!w) return;
+      const title = document.getElementById('way-title');
+      const tag = document.getElementById('way-tag');
+      const desc = document.getElementById('way-desc');
+      const extra = document.getElementById('way-extra');
+      if (title) title.textContent = w.title;
+      if (tag) tag.textContent = w.tag;
+      if (desc) desc.textContent = w.desc;
+      if (extra) extra.style.display = w.showElements ? 'block' : 'none';
+
+      for (let i = 0; i < WAYS_DATA.length; i++) {
+        const btn = document.getElementById('way-btn-' + i);
+        const active = i === index;
+        if (btn) {
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+    }
+
+    const CLOCK_HOURS = [
+      {
+        label: `Château Dormant`,
+        short: `Château`,
+        span: `Cœur de la nuit · Passage du jour`,
+        night: true,
+        desc: `L’heure du Château Dormant marque le basculement d’un jour à l’autre, au plus profond de la nuit. C’est un repère majeur du cycle draconique, où les songes s’apaisent et se renouvellent.`
+      },
+      {
+        label: `Période nocturne`,
+        short: `Nuit`,
+        span: `120 min · Cycle nocturne`,
+        night: true,
+        desc: `Une des douze périodes de 120 minutes composant la journée draconique. La nuit reste naturellement hypnotique : tout voyageur peut y dormir et rêver sans effort.`
+      },
+      {
+        label: `Heure du Dragon`,
+        short: `Dragon`,
+        span: `120 min · Repère astral`,
+        night: true,
+        desc: `Mentionnée parmi les douze heures draconiques ; elle sert notamment d’horloge naturelle de naissance pour certains haut-rêvants et rythme la durée de leurs prodiges d’Oniros.`
+      },
+      {
+        label: `Période matinale`,
+        short: `Matin`,
+        span: `120 min · Lever du jour`,
+        night: false,
+        desc: `Au matin, les voyageurs lèvent le camp, préparent leur repas et reprennent la route à leur cadence de marche, chaque heure draconique couvrant deux heures de marche réelle.`
+      },
+      {
+        label: `Heure du Faucon`,
+        short: `Faucon`,
+        span: `120 min · Journée`,
+        night: false,
+        desc: `Dans certains monastères singuliers, l’« office du Faucon » rythme la vie quotidienne de la communauté — allant parfois jusqu’à ponctuer la journée d’expériences bruyantes !`
+      },
+      {
+        label: `Heure de la Lyre`,
+        short: `Lyre`,
+        span: `120 min · Journée`,
+        night: false,
+        desc: `L’une des douze heures draconiques du cycle diurne, souvent associée dans les exemples aux heures claires où l’on voyage, commerce ou joue de la musique.`
+      },
+      {
+        label: `Période méridienne`,
+        short: `Zénith`,
+        span: `120 min · Plein jour`,
+        night: false,
+        desc: `Au cœur de la journée, les voyageurs traversent plaines, forêts et bourgades sous le soleil du rêve — un soleil tout aussi chaud et lumineux que le nôtre.`
+      },
+      {
+        label: `Période d’après-midi`,
+        short: `Route`,
+        span: `120 min · Après-midi`,
+        night: false,
+        desc: `Faute d’horloges mécaniques courantes, seuls douze grands moments privilégiés découpent le passage du temps sur les routes du Troisième Âge.`
+      },
+      {
+        label: `Heure des Épées`,
+        short: `Épées`,
+        span: `120 min · Fin d’après-midi`,
+        night: false,
+        desc: `Fin d’après-midi dans les récits de voyageurs — c’est par exemple à l’heure des Épées que l’on aperçoit de loin les remparts d’une cité comme Narsis avant la tombée du soir.`
+      },
+      {
+        label: `Heure du Vaisseau`,
+        short: `Vaisseau`,
+        span: `120 min · Crépuscule`,
+        night: true,
+        desc: `Heure crépusculaire considérée comme faisant partie de la nuit. À partir du Vaisseau, l’atmosphère devient naturellement hypnotique et propice au sommeil.`
+      },
+      {
+        label: `Heure du Serpent`,
+        short: `Serpent`,
+        span: `120 min · Soirée nocturne`,
+        night: true,
+        desc: `Heure nocturne où l’on monte le camp, où l’on se glisse sous l’abri de fortune et où un compagnon veille tandis que les autres s’abandonnent au rêve.`
+      },
+      {
+        label: `Période tardive`,
+        short: `Veille`,
+        span: `120 min · Fin de nuit`,
+        night: true,
+        desc: `Dernier tour de garde avant que ne s’achève la nuit et que le cycle du Château Dormant ne fasse basculer le monde dans un nouveau lendemain.`
+      }
+    ];
+
+    let selectedClockIndex = 0;
+
+    function buildClockSvg() {
+      const svg = document.getElementById('draconic-clock');
+      if (!svg) return;
+      const cx = 180;
+      const cy = 180;
+      const rOuter = 148;
+      const rInner = 64;
+      let html = '';
+
+      CLOCK_HOURS.forEach((h, idx) => {
+        const startDeg = idx * 30 - 105;
+        const endDeg = startDeg + 30;
+        const a1 = (startDeg * Math.PI) / 180;
+        const a2 = (endDeg * Math.PI) / 180;
+        const x1o = cx + rOuter * Math.cos(a1);
+        const y1o = cy + rOuter * Math.sin(a1);
+        const x2o = cx + rOuter * Math.cos(a2);
+        const y2o = cy + rOuter * Math.sin(a2);
+        const x2i = cx + rInner * Math.cos(a2);
+        const y2i = cy + rInner * Math.sin(a2);
+        const x1i = cx + rInner * Math.cos(a1);
+        const y1i = cy + rInner * Math.sin(a1);
+
+        const d = [
+          `M ${x1o.toFixed(1)} ${y1o.toFixed(1)}`,
+          `A ${rOuter} ${rOuter} 0 0 1 ${x2o.toFixed(1)} ${y2o.toFixed(1)}`,
+          `L ${x2i.toFixed(1)} ${y2i.toFixed(1)}`,
+          `A ${rInner} ${rInner} 0 0 0 ${x1i.toFixed(1)} ${y1i.toFixed(1)}`,
+          'Z'
+        ].join(' ');
+
+        const midDeg = startDeg + 15;
+        const aMid = (midDeg * Math.PI) / 180;
+        const rText = 110;
+        const tx = cx + rText * Math.cos(aMid);
+        const ty = cy + rText * Math.sin(aMid);
+
+        const isSelected = idx === selectedClockIndex;
+        const fill = isSelected
+          ? 'var(--primary-container)'
+          : (h.night ? 'var(--surface-container-low)' : 'var(--surface-container-high)');
+        const stroke = isSelected ? 'var(--primary)' : 'var(--outline-variant)';
+        const textFill = isSelected ? 'var(--primary)' : (h.night ? 'var(--tertiary)' : 'var(--on-surface)');
+
+        html += `<g class="clock-wedge" onclick="selectClock(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectClock(${idx});}" role="button" tabindex="0" aria-label="${h.label}">`;
+        html += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${isSelected ? '2' : '1'}" />`;
+        html += `<text x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="middle" fill="${textFill}" font-family="var(--font-label)" font-size="9.5">${h.short}</text>`;
+        html += `</g>`;
+      });
+
+      html += `<circle cx="${cx}" cy="${cy}" r="${rInner - 4}" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />`;
+      html += `<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="18">12 Heures</text>`;
+      html += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">120 MIN / HEURE</text>`;
+      svg.innerHTML = html;
+    }
+
+    function selectClock(index) {
+      const h = CLOCK_HOURS[index];
+      if (!h) return;
+      selectedClockIndex = index;
+      buildClockSvg();
+
+      const badge = document.getElementById('clock-badge');
+      const title = document.getElementById('clock-title');
+      const desc = document.getElementById('clock-desc');
+      if (badge) {
+        badge.textContent = h.night ? `Nuit hypnotique · 120 min` : `Cycle diurne · 120 min`;
+        badge.className = h.night ? 'badge' : 'badge badge-brass';
+      }
+      if (title) title.textContent = `${h.label} (${h.span})`;
+      if (desc) desc.textContent = h.desc;
+    }
+
+    const LORE_ENTRIES = [
+      {
+        cat: `peoples`,
+        badge: `Humanoïde`,
+        badgeClass: `badge-mint`,
+        title: `Les Gnomes`,
+        body: `Peuple industrieux à l’origine de la magie : en observant les gemmes — larmes de joie des Dragons — ils comprirent le Draconic au Premier Âge et déclenchèrent sans le vouloir la colère des Grands Rêveurs.`,
+        tip: `Mémoire du Premier Âge`
+      },
+      {
+        cat: `peoples`,
+        badge: `Humanoïde`,
+        badgeClass: `badge-mint`,
+        title: `Les Ogres`,
+        body: `Géants anthropophages, mais souvent doux, pacifiques, voire timides dans leur quotidien. Ils peinent sincèrement à comprendre pourquoi les humains trouvent normal de manger des agneaux et pas des voyageurs.`,
+        tip: `Un paradoxe typique de Gerfaud`
+      },
+      {
+        cat: `peoples`,
+        badge: `Humanoïde`,
+        badgeClass: `badge-mint`,
+        title: `Groins, Chafouins & Chèvres-Pieds`,
+        body: `Humains à tête porcine (les Groins), malicieux Chafouins, ou tribus de Chèvres-Pieds campant dans d’anciennes mines de minerai bleu : le Multirêve regorge d’avatars excentriques rêvés par des Dragons fantaisistes.`,
+        tip: `Peuples excentriques des routes`
+      },
+      {
+        cat: `peoples`,
+        badge: `Humanoïde`,
+        badgeClass: `badge-mint`,
+        title: `Sagouins & Zimadjes`,
+        body: `Les Sagouins sont écailleux et coquets (leurs femelles arborent des perruques de ficelle tressée), tandis que les minuscules Zimadjes, hauts de 80 cm, surgissent avec une facétie désarmante même au cœur d’un piège.`,
+        tip: `Fantaisie jusqu’au péril`
+      },
+      {
+        cat: `creatures`,
+        badge: `Faune étrange`,
+        badgeClass: `badge`,
+        title: `Le Bandersnatch`,
+        body: `Aussi appelé jabberwock : un gigantesque crapaud de trois tonnes à tête de cheval et ailes de chauve-souris, capable de bonds de douze mètres et pratiquement immunisé à la magie.`,
+        tip: `Fléau des terres sauvages`
+      },
+      {
+        cat: `creatures`,
+        badge: `Faune étrange`,
+        badgeClass: `badge`,
+        title: `Baffreux, Brolutes & Tournedents`,
+        body: `Du petit hippopotame vert-de-gris caché dans la vase des marais (le Baffreux) à la Brolute rieuse que certains chasseurs apprivoisent pour franchir les déchirures, la nature onirique surprend toujours.`,
+        tip: `Faune du Traité de Flore et de Faune`
+      },
+      {
+        cat: `creatures`,
+        badge: `Cauchemar`,
+        badgeClass: `badge-coral`,
+        title: `Entités de Cauchemar`,
+        body: `Rêvées par tout le monde et par personne lorsque le sommeil des Dragons se trouble (Darquoines, Chiens de la mort, Esprits thanataires). Pour les atteindre, un combattant doit d’abord s’accorder à leur flux onirique.`,
+        tip: `Terreurs des ruines anciennes`
+      },
+      {
+        cat: `culture`,
+        badge: `Cité & Coutume`,
+        badgeClass: `badge-brass`,
+        title: `Narsis et les masques`,
+        body: `Fondée au Second Âge par Tarnufle comme une cité idéale dédiée aux lettres et au haut-rêve, Narsis impose au Troisième Âge une règle stricte : toutes les femmes doivent porter un masque en rue.`,
+        tip: `Chaque cité a ses lois absurdes ou poétiques`
+      },
+      {
+        cat: `culture`,
+        badge: `Philosophie`,
+        badgeClass: `badge-brass`,
+        title: `Les Frères de la Poudre`,
+        body: `Des moines persuadés que si le monde souffre, c’est parce que les Dragons ont la gorge encrassée : ils fabriquent donc des explosions spectaculaires pour « inspirer aux Dragons une grande toux » salvatrice.`,
+        tip: `Humour métaphysique du monde`
+      },
+      {
+        cat: `culture`,
+        badge: `Auberge & Table`,
+        badgeClass: `badge-brass`,
+        title: `Tripotée, Grabuge & Danses`,
+        body: `La vie de Voyageur passe aussi par les plaisirs simples : déguster une soupe végétarienne (Tripotée) ou un poisson mijoté (Grabuge), écouter un barde ou danser la serpentine et la callipyge.`,
+        tip: `Chaleur des haltes entre deux périls`
+      }
+    ];
+
+    let currentLoreFilter = 'all';
+
+    function renderLoreCards() {
+      const grid = document.getElementById('lore-grid');
+      if (!grid) return;
+      const items = currentLoreFilter === 'all'
+        ? LORE_ENTRIES
+        : LORE_ENTRIES.filter((entry) => entry.cat === currentLoreFilter);
+
+      grid.innerHTML = items.map((item) => `
+        <article class="panel lore-card">
+          <div>
+            <div class="lore-card-head">
+              <h3 class="lore-card-title">${item.title}</h3>
+              <span class="badge ${item.badgeClass}">${item.badge}</span>
+            </div>
+            <p class="lore-card-body" style="margin-top:var(--space-sm);">${item.body}</p>
+          </div>
+          <p class="lore-card-tip">${item.tip}</p>
+        </article>
+      `).join('');
+    }
+
+    function filterLore(category) {
+      currentLoreFilter = category;
+      renderLoreCards();
+
+      const map = {
+        all: 'filter-all',
+        peoples: 'filter-peoples',
+        creatures: 'filter-creatures',
+        culture: 'filter-culture'
+      };
+      Object.keys(map).forEach((key) => {
+        const btn = document.getElementById(map[key]);
+        const active = key === category;
+        if (btn) {
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectCosmo(0);
+      selectAge(0);
+      selectPassage(0);
+      selectWay(0);
+      selectClock(0);
+      renderLoreCards();
+    });
+  </script>
+</body>
+</html>
