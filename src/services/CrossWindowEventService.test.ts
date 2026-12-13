@@ -454,10 +454,12 @@ describe('flux de la carte — ce qu’une fenêtre secondaire peut dire', () =>
         const { projectedPings: _p, pings: _q, ...inchange } = avant;
         expect(etat).toMatchObject(inchange);
 
-        // La rediffusion porte la couleur du meneur, pas celle de l'écho.
+        // La rediffusion ne porte que pings et jetons (revue du 13/12) : ni la couleur de l'écho,
+        // ni la carte, ni le brouillard. La couleur du meneur part seule quand il la change (T1).
         vi.advanceTimersByTime(60);
         const rediffusion = channel().posted.filter(m => m.type === 'map').at(-1);
-        expect(rediffusion?.payload).toMatchObject({ projectedGridColor: '#ff0000', projectedPings: [ping] });
+        expect(Object.keys(rediffusion?.payload ?? {}).sort()).toEqual(['projectedPings', 'projectedTokens']);
+        expect(rediffusion?.payload).toMatchObject({ projectedPings: [ping] });
     });
 
     it('la règle du meneur part vers les fenêtres quand elle change', () => {

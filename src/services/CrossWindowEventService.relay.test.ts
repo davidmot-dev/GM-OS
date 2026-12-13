@@ -492,4 +492,100 @@ describe('relais — la carte projetée et les échos', () => {
 
         expect(chargesRecuesParLeMeneur()[0]).toEqual({ projectedTokens: [{ ...jeton, x: 99 }] });
     });
+
+    /*
+     * Revue du 13/12 (§ 352), point 2 : l'aller était allégé, pas le retour. 50 ms après le ping
+     * d'un joueur, le meneur renvoyait à toutes les fenêtres la carte entière — brouillard compris.
+     */
+    it('après le ping d’un joueur, le meneur ne renvoie que pings et jetons', async () => {
+        await ouvrir('hub');
+        relais.delivered.length = 0;
+
+        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
+        await settleWithRelayTimer();
+
+        const renvois = relais.delivered.filter(d => d.to === 2 && d.type === 'map')
+            .map(d => JSON.parse(d.message).payload as Record<string, unknown>);
+        expect(renvois.length).toBeGreaterThan(0);
+        for (const charge of renvois) {
+            expect(Object.keys(charge).sort()).toEqual(['projectedPings', 'projectedTokens']);
+        }
+        expect(renvois.at(-1)!.projectedPings).toContainEqual(ping);
+        expect(carteDuHub.getState().projectedFogDataUrl).toBe('data:image/png;base64,BROUILLARD');
+    });
+
+    /*
+     * Revue du 13/12, point 3 : le minuteur d'une fenêtre secondaire (33 ms) envoyait l'état du
+     * moment du geste. Si le meneur avait déplacé un jeton entre-temps, la fenêtre lui renvoyait
+     * l'ancienne position, et le meneur la reprenait.
+     */
+    it('un jeton déplacé par le meneur pendant le délai d’une fenêtre ne revient pas en arrière', async () => {
+        await ouvrir('hub');
+        const autre = { ...jeton, id: 'pnj-1', name: 'PNJ', x: 40 };
+        carteDuMeneur.setState({ tokens: [jeton, autre], projectedTokens: [jeton, autre] });
+        await settleWithRelayTimer();
+
+        // Le joueur pingue (envoyé tout de suite), puis déplace son jeton dans les 33 ms : différé.
+        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
+        carteDuHub.setState(s => ({ projectedTokens: s.projectedTokens.map(t => t.id === 'pj-1' ? { ...t, x: 99 } : t) }));
+        // Pendant ce délai, le meneur déplace le PNJ ; la fenêtre le reçoit avant son envoi différé.
+        carteDuMeneur.setState(s => ({
+            tokens: s.tokens.map(t => t.id === 'pnj-1' ? { ...t, x: 77 } : t),
+            projectedTokens: s.projectedTokens.map(t => t.id === 'pnj-1' ? { ...t, x: 77 } : t),
+        }));
+        await settleWithRelayTimer();
+
+        expect(carteDuMeneur.getState().tokens.find(t => t.id === 'pnj-1')!.x).toBe(77);
+        expect(carteDuHub.getState().projectedTokens.find(t => t.id === 'pnj-1')!.x).toBe(77);
+    });
+
+    it('un ping fait avant l’état partagé part dès que la fenêtre peut parler', async () => {
+        roleDeLaFenetre2 = 'hub';
+        relais.reset();
+        const meneur = await chargerUneFenetre(relais, 1);
+        const hub = await chargerUneFenetre(relais, 2);
+        carteDuMeneur = meneur.carte;
+        carteDuHub = hub.carte;
+        // Le Player Hub s'ouvre avant le meneur : son annonce reste sans réponse.
+        hub.service.init(false);
+        await settle();
+        meneur.service.init(true);
+        await settle();
+
+        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
+        await settleWithRelayTimer();
+        expect(chargesRecuesParLeMeneur()).toEqual([]);
+
+        // Le meneur parle (la grille) : la fenêtre a l'état partagé, puis bouge un jeton.
+        carteDuMeneur.setState({ projectionTarget: 'hub', projectedGridColor: '#abcdef', tokens: [jeton], projectedTokens: [jeton] });
+        await settleWithRelayTimer();
+        carteDuHub.setState(s => ({ projectedTokens: s.projectedTokens.map(t => ({ ...t, x: 99 })) }));
+        await settleWithRelayTimer();
+
+        expect(carteDuMeneur.getState().pings).toContainEqual(ping);
+    });
+
+    it('un jeton déplacé avant l’état partagé part avec le geste suivant', async () => {
+        roleDeLaFenetre2 = 'hub';
+        relais.reset();
+        const meneur = await chargerUneFenetre(relais, 1);
+        const hub = await chargerUneFenetre(relais, 2);
+        carteDuMeneur = meneur.carte;
+        carteDuHub = hub.carte;
+        hub.service.init(false);
+        await settle();
+        meneur.service.init(true);
+        await settle();
+
+        carteDuHub.setState({ projectedTokens: [{ ...jeton, x: 99 }] });
+        await settleWithRelayTimer();
+        // Le meneur ne parle que de la grille : les jetons de la fenêtre restent à envoyer.
+        carteDuMeneur.setState({ projectionTarget: 'hub', projectedGridColor: '#abcdef' });
+        await settleWithRelayTimer();
+        relais.delivered.length = 0;
+        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
+        await settleWithRelayTimer();
+
+        expect(chargesRecuesParLeMeneur()).toContainEqual({ projectedPings: [ping], projectedTokens: [{ ...jeton, x: 99 }] });
+    });
 });

@@ -191,9 +191,15 @@ class CrossWindowEventService {
                     // electron/relayPolicy.ts, `relayAudience`). C'est donc à lui
                     // de rediffuser la version qui fait autorité — et seulement
                     // le flux concerné.
+                    //
+                    // Revue du 13/12 (§ 352) : seulement pings et jetons, les deux seules
+                    // choses qu'une fenêtre peut avoir changées. Renvoyer `broadcastMapState()`
+                    // faisait repartir vers toutes les fenêtres, après chaque ping, la carte
+                    // entière et l'image du brouillard (plusieurs centaines de kilooctets).
                     if (this.mapRelayTimer) clearTimeout(this.mapRelayTimer);
                     this.mapRelayTimer = setTimeout(() => {
-                        this.broadcastMapState();
+                        const carte = useMapStore.getState();
+                        this.broadcast('map', { projectedPings: carte.projectedPings, projectedTokens: carte.projectedTokens });
                     }, 50);
                     break;
                 case 'whiteboard':
@@ -360,7 +366,8 @@ class CrossWindowEventService {
                         // so the GM map stays up to date with slave-driven movements.
                         // NOTE: We do NOT add tokens/pings to the payload here, because this
                         // payload is only applied locally on Master. The relay to other slaves
-                        // is done via broadcastFullState() which reads from the already-updated store.
+                        // is done by the `mapRelayTimer` (pings and tokens only, 13/12), which
+                        // reads from the already-updated store.
                         if (this.isMainInstance) {
                             const projectedTokens = payload.projectedTokens;
                             if (projectedTokens) {
@@ -422,11 +429,16 @@ class CrossWindowEventService {
         let pingsConnus = prevState.projectedPings;
         let jetonsConnus = prevState.projectedTokens;
 
-        useMapStore.subscribe((state) => {
+        useMapStore.subscribe((state, precedent) => {
             // CRITICAL: Avoid infinite loops by not re-broadcasting remote updates
             if (this.isApplyingRemoteUpdate) {
-                pingsConnus = state.projectedPings;
-                jetonsConnus = state.projectedTokens;
+                /*
+                  Revue du 13/12 : seulement ce que le message a changé. Un message du meneur qui
+                  ne porte que la grille ne fait pas « connaître » un ping que la fenêtre n'a
+                  pas encore pu envoyer (elle n'avait pas l'état partagé) : il partira ensuite.
+                */
+                if (state.projectedPings !== precedent.projectedPings) pingsConnus = state.projectedPings;
+                if (state.projectedTokens !== precedent.projectedTokens) jetonsConnus = state.projectedTokens;
                 return;
             }
 
@@ -453,15 +465,21 @@ class CrossWindowEventService {
                   d'autre d'elle (`ceQueLeMeneurPrendDUneFenetre`) : le reste ne ferait que peser.
                 */
                 if (!this.isMainInstance) {
+                    /*
+                      Revue du 13/12 : l'état d'à présent, pas celui du geste. Différé de 33 ms,
+                      l'envoi portait les jetons d'avant une mise à jour du meneur arrivée entre-
+                      temps, et le meneur reprenait leurs anciennes positions. Et rien n'est
+                      « connu » tant que l'envoi n'est pas parti (refusé avant l'état partagé).
+                    */
+                    const actuel = useMapStore.getState();
                     const payload: CarteEntreFenetres = {};
-                    if (state.projectedPings !== pingsConnus) payload.projectedPings = state.projectedPings;
-                    if (state.projectedTokens !== jetonsConnus) payload.projectedTokens = state.projectedTokens;
-                    pingsConnus = state.projectedPings;
-                    jetonsConnus = state.projectedTokens;
-                    prevState = state;
-                    if (Object.keys(payload).length > 0) {
+                    if (actuel.projectedPings !== pingsConnus) payload.projectedPings = actuel.projectedPings;
+                    if (actuel.projectedTokens !== jetonsConnus) payload.projectedTokens = actuel.projectedTokens;
+                    prevState = actuel;
+                    if (Object.keys(payload).length > 0 && this.broadcast('map', payload)) {
                         lastMapBroadcast = Date.now();
-                        this.broadcast('map', payload);
+                        pingsConnus = actuel.projectedPings;
+                        jetonsConnus = actuel.projectedTokens;
                     }
                     return;
                 }
