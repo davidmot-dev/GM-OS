@@ -15,6 +15,12 @@
 | **Réserves communes** | Les réserves de survie du groupe (Air, Eau, Nourriture, Énergie) ne s'affichent pas sur la tablette |
 | **Modules du jeu** | **MU/TH/UR 6000**, **Détecteur de mouvement M314**, **Combat spatial**, **La colonie** |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Dana Okoro sur la tablette](captures/jeu-alien-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Dana Okoro, sur la tablette](captures/jeu-alien-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -30,6 +36,12 @@ Fiche › **Lancer un test**.
    - l'encadré **« Équipement porté »** : les effets des objets que vous portez et qui visent ce jet,
      avec leur condition (« sous l'eau »). **Rien n'est coché d'office** : cochez ce qui joue ici.
 3. **Lancer** : chaque **6** est une réussite.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Dana Okoro, composantes choisies](captures/jeu-alien-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-alien-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Forcer le jet
 
@@ -54,6 +66,8 @@ votre fiche perd un point.
 Panique »** : 1D6 + Niveau de Stress. Le **total remonte à Maman**, qui lit la ligne de la table.
 Jusqu'au test, le résultat est **provisoire** ; à 10 ou plus, l'action est annulée, même avec des
 six.
+
+![Un jet sur la tablette à 360 px : deux six, un 1 de Stress, et le test de Panique (6 + 4 = 10) qui annule l'action](../User%20Guides/captures/jeu-alien-panique-tablette-360.jpg)
 
 ---
 
@@ -82,6 +96,8 @@ Maman ouvre chaque module **séparément**, personnage par personnage, pendant l
 Un terminal privé, à trame CRT. Boutons rapides : **HELP**, **STATUS**, **LIST**, **HACK**,
 **CLEAR** ; le champ « Commande ou /M votre question » pour le reste.
 
+![Le terminal MU/TH/UR 6000 ouvert dans Modules du jeu, sur une tablette en paysage](../User%20Guides/captures/jeu-alien-module-joueur.jpg)
+
 | Commande | Ce qu'elle fait |
 | :--- | :--- |
 | **/M votre question** | une question privée à Maman ; elle attend sa réponse, que vous seul recevez |
@@ -107,6 +123,8 @@ sans nom, nature ni position des pions immobiles. **Un écho n'accorde aucune li
   aucune batterie et ne rescanne pas.
 - La **batterie** se teste après chaque scan ; vide, plus de scan.
 
+![Le détecteur chez le porteur, à 360 px : un écho dans le cône, le cap à 90°, les boutons de 15° et les bips](../User%20Guides/captures/jeu-alien-a11-joueur-360.jpg)
+
 ### Combat spatial
 
 Pendant un affrontement entre vaisseaux, vous voyez **votre vaisseau en entier**, ses postes et vos
@@ -119,6 +137,8 @@ ingénieur.
   (Stress +1)** ou **Valider le jet**. Un 1 de Stress déclenche la **Panique spatiale**.
 - L'adversaire reste un **contact non identifié** tant que son transpondeur est coupé et qu'aucun
   vaisseau du groupe ne l'a verrouillé.
+
+![La tablette d'un opérateur-senseurs à 360 px : ses dés, son ordre, un contact non identifié](../User%20Guides/captures/jeu-alien-spatial-tablette.jpg)
 
 ### La colonie
 

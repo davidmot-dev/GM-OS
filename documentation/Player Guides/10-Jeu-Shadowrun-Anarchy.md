@@ -15,6 +15,12 @@
 | **Réserves communes** | La **Réserve de planification**, que vous dépensez ; la **Réserve de menace**, visible, tenue par le meneur |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Iron sur la tablette](captures/jeu-shadowrun-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Iron, sur la tablette](captures/jeu-shadowrun-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Planification et menace
@@ -68,6 +74,12 @@ rend le test impossible.
 | trois et plus | **désastre** : le test échoue ; **+2 points d'Anarchy** |
 
 **Relancer — 1 point d'Anarchy** relance tous les dés ; la complication du premier jet **reste**.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet d'Iron, composantes choisies](captures/jeu-shadowrun-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-shadowrun-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### En opposition
 

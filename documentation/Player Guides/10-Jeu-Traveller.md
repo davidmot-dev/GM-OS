@@ -15,6 +15,12 @@
 | **Réserves communes** | Aucune |
 | **Modules du jeu** | **Vaisseau, sauts, commerce, combat et atlas** : la vue de l'équipage, en consultation |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Kathya sur la tablette](captures/jeu-traveller-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Kathya, sur la tablette](captures/jeu-traveller-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -39,6 +45,12 @@ Fiche › **Lancer un test**.
 
 Quand l'Arbitre vous **demande un test**, la tablette s'ouvre déjà composée **et** préparée (même
 difficulté, mêmes MD) : vous pouvez encore changer, et c'est vous qui lancez.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Kathya, composantes choisies](captures/jeu-traveller-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-traveller-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Le résultat
 

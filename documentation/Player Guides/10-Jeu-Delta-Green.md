@@ -15,6 +15,12 @@
 | **Réserves communes** | Aucune |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Agent Daryl sur la tablette](captures/jeu-delta-green-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Agent Daryl, sur la tablette](captures/jeu-delta-green-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -40,6 +46,12 @@ caractéristique × 5.
 
 Un jet de compétence **raté** coche sa case d'amélioration tout seul (sauf Inconcevable et
 compétence à 0 %).
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet d'Agent Daryl, composantes choisies](captures/jeu-delta-green-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-delta-green-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ---
 

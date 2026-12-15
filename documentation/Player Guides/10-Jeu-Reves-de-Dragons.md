@@ -19,6 +19,12 @@
 > Voyageur », au poste du meneur). Tant qu'elle ne l'est pas, les cartes du Voyageur ne paraissent
 > pas sous le jet.
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Aldaran le Voyageur sur la tablette](captures/jeu-reves-de-dragons-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Aldaran le Voyageur, sur la tablette](captures/jeu-reves-de-dragons-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -38,6 +44,12 @@ Fiche › **Lancer un test**.
 **Quand l'astrologie est active**, les jets de CHANCE, les appels à la chance et les rituels sont
 réservés au gardien : lui seul connaît le véritable ajustement astral. Vos actions ordinaires
 restent à vous.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet d'Aldaran le Voyageur, composantes choisies](captures/jeu-reves-de-dragons-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-reves-de-dragons-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ---
 
@@ -66,6 +78,8 @@ Rêve de Dragon.
 
 Pour un **haut-rêvant**. Le gardien ouvre l'accès pendant la séance ; vous retrouvez le module
 dans l'onglet **Modules du jeu** et vous ne recevez que **votre** carnet.
+
+![La carte et le carnet privés d'un haut-rêvant sur la tablette](../User%20Guides/captures/jeu-reves-de-dragons-tmr-joueur.jpg)
 
 - **La carte officielle en couleur** des Terres Médianes, avec la position de votre demi-rêve et
   vos repères. Sur un petit écran, faites défiler la carte horizontalement.

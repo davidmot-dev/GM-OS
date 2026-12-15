@@ -15,6 +15,12 @@
 | **Réserves communes** | Aucune |
 | **Modules du jeu** | Six registres du chevalier : **Phase d'hiver**, **Passions et afflictions**, **Honneur et faveurs**, **Écurie**, **Famille**, **Tournois et vie de cour** |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Sire Évrain sur la tablette](captures/jeu-pendragon-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Sire Évrain, sur la tablette](captures/jeu-pendragon-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -34,6 +40,12 @@ Fiche › **Lancer un test** : le même panneau que celui du meneur, avec la mê
      ensemble) ou, pour un trait ou une passion, le **conflit intérieur** ;
    - la case **Test de Gloire** : le d20 contre votre Gloire divisée par 1 000.
 3. **Lancer.**
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Sire Évrain, composantes choisies](captures/jeu-pendragon-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-pendragon-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Le résultat
 
@@ -99,6 +111,14 @@ depuis la tablette : les décisions se confirment au poste du meneur.
 | **Écurie et combat monté** | Vos cinq chevaux et la monture du jour, leur robe, âge, personnalité, tours et armure, vos poulains | Consulter. Les décisions d'écurie et d'élevage sont au meneur. |
 | **Famille et succession** | Votre lignée, ses liens, la chronique de famille (sans les événements privés) | **Proposer une précision au MJ** : elle apparaît « Proposition à examiner » jusqu'à sa décision. |
 | **Tournois et vie de cour** | Les lices et les résultats d'épreuves, la table du festin et ses invités, la chronique de cour | Consulter. Tournois, joutes et festins se jouent au poste du meneur. |
+
+Trois vues du chevalier (vrais composants, rendus hors ligne avec une chevalière fictive) :
+
+![Passions et afflictions, vue du joueur](../User%20Guides/captures/jeu-pendragon-passions-hors-ligne.png)
+
+![Honneur et faveurs, vue du joueur : seule la valeur publique, sans les fautes secrètes](../User%20Guides/captures/jeu-pendragon-honneur-hors-ligne.png)
+
+![Le festin vu du chevalier, sur un écran étroit](../User%20Guides/captures/jeu-pendragon-festin-hors-ligne.png)
 
 ---
 

@@ -60,3 +60,14 @@ guides dans [User Guides](../User%20Guides/00-Index-des-guides.md).
   code, pas la page du meneur.
 - Chaque page finit par sa date, ses sources dans le code, et ce qui n'a **pas** été essayé sur une
   tablette réelle.
+- **Les captures** vivent dans [`captures/`](./captures/) (ajoutées le 15/12/2026). Après `npm run
+  build`, depuis PowerShell :
+  - les quatre vues de la fiche d'un jeu (`jeu-<jeu>-tablette-{synthese,test,resultat,ma-fiche}.jpg`) :
+    `npx playwright test e2e/capturesDesGuidesDesJoueurs.spec.ts -g "<Jeu>"` (sans `-g`, les 22
+    jeux, environ six minutes) ; le personnage de démonstration de chaque jeu est dans
+    `e2e/personnagesDesJeux.ts`, qu'un nouveau pilote complète ;
+  - le guide commun (`tablette-des-joueurs*.jpg`) :
+    `$env:GMOS_SORTIE_CAPTURES_MANUEL="<dépôt>\documentation\Player Guides\captures"` puis
+    `npx playwright test e2e/capturesDuManuel.spec.ts --grep "la séance commence|tablette-des-joueurs"`.
+  Les captures des modules (Alien, Dune, NOC, Pendragon…) sont celles du manuel du meneur,
+  liées depuis `../User Guides/captures/` : `e2e/capturesDesJeux.spec.ts` les refait.

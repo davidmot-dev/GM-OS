@@ -17,6 +17,12 @@
 
 La **Santé mentale** porte son icône partout où elle s'affiche, tablette comprise.
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Edith Marsh sur la tablette](captures/jeu-cthulhu-hack-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Edith Marsh, sur la tablette](captures/jeu-cthulhu-hack-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Pourquoi c'est le meneur qui lance
@@ -32,6 +38,9 @@ votre écran, comme les autres.
 ## Lancer un test
 
 Fiche › **Lancer un test**. Deux rangées de gros boutons :
+
+<!-- captures-tablette -->
+![L'onglet Lancer un test d'Edith Marsh : Sauvegardes et le reste du jet](captures/jeu-cthulhu-hack-tablette-test.jpg)
 
 ### Sauvegardes
 
@@ -80,6 +89,8 @@ sont sous le jet, sur son pupitre. Une ressource sauvée retrouve le dé qu'elle
 Sous les boutons, la tablette affiche le suivi de votre personnage : pertes du Hors Jeu, armure et
 points d'armure, durées des effets en cours (en Moments, minutes, heures), Folie passagère ou Choc.
 **Tout est en lecture** : c'est le meneur qui applique et confirme.
+
+![Le suivi et l'état Confus lus sur la tablette, à 360 px](../User%20Guides/captures/jeu-cthulhu-hack-tablette-360.jpg)
 
 ---
 

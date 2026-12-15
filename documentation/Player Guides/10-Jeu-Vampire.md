@@ -14,6 +14,12 @@
 | **Après le jet** | **Relancer** par la Volonté (trois dés au plus), **Tirer la Compulsion** sur un échec bestial |
 | **Cartes / réserves / modules** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Nadia sur la tablette](captures/jeu-vampire-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Nadia, sur la tablette](captures/jeu-vampire-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -45,6 +51,12 @@ Fiche › **Lancer un test**.
 Chaque dé de Soif porte son nom sous le dé (« Soif », « Soif · 1 », « Soif · 10 »). Un échec bestial
 propose **Tirer la Compulsion** : Soif, Domination, Destruction, Paranoïa ou Compulsion de clan, et
 son malus.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Nadia, composantes choisies](captures/jeu-vampire-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-vampire-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ---
 

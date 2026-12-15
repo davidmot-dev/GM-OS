@@ -18,6 +18,12 @@
 Les **Points d'Humanité** et de **Promotion** portent leur icône (empreinte, chevrons) partout où
 ils s'affichent, tablette comprise.
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Agent Kessler sur la tablette](captures/jeu-blade-runner-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Agent Kessler, sur la tablette](captures/jeu-blade-runner-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -35,6 +41,12 @@ Fiche › **Lancer un test**.
    - **Souvenir clé**, une fois par séance, si votre fiche en porte un : un avantage d'office. La
      case disparaît une fois servie.
 3. **Lancer**. Chaque dé à **6 ou plus** réussit ; à **10 ou plus**, il compte **deux** réussites.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet d'Agent Kessler, composantes choisies](captures/jeu-blade-runner-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-blade-runner-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Forcer le jet
 

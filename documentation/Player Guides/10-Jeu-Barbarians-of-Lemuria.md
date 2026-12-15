@@ -14,6 +14,12 @@
 | **Réserves communes** | Aucune |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Krongar de Valgard sur la tablette](captures/jeu-barbarians-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Krongar de Valgard, sur la tablette](captures/jeu-barbarians-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -40,6 +46,12 @@ Fiche › **Lancer un test**.
 | **Échec** | 8 ou moins |
 | **Échec automatique** | un double 1, quel que soit le total |
 | **Échec critique** | un double 1 que **vous** choisissez d'aggraver |
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Krongar de Valgard, composantes choisies](captures/jeu-barbarians-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-barbarians-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Après le jet : les points d'héroïsme
 

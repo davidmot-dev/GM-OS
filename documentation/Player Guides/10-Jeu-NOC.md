@@ -14,6 +14,12 @@
 | **Réserves communes** | Le **Fiel** (0 à 5), que vous voyez et faites monter ; la **Menace**, visible, tenue par la Loi |
 | **Modules du jeu** | **Bureau de l'Administration**, **Sources et factions**, **Archives et cladogrammes**, **Éveil et Transcendance** — en consultation |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Ilya Vorn sur la tablette](captures/jeu-noc-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Ilya Vorn, sur la tablette](captures/jeu-noc-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Le Fiel et la Menace
@@ -59,6 +65,12 @@ Fiche › **Lancer un test**.
 Le panneau annonce vos **malus de péril** avant le lancer : à 5 Blessures ou 5 Trauma, **Choqué**
 (−1 au Domaine) ; à 8, **Blessure lourde** ou **Traumatisé** (−1 au Talent). Ils se cumulent.
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet d'Ilya Vorn, composantes choisies](captures/jeu-noc-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-noc-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
+
 ### Le résultat
 
 - Chaque **8, 9 ou 10** élève le niveau d'un point.
@@ -80,6 +92,8 @@ Au-dessus, la carte **Réseau et Faveurs de la Cabale** suit chaque Contact de l
 Faveurs par Contact) : nommez les Contacts, cochez ceux que vous sollicitez, puis dépensez une
 **petite** (1), **grande** (3) ou **énorme** (5) faveur. La Loi juge le délai. Un Héros
 **bouleversé** ne peut pas dépenser de Faveur.
+
+![Réseau et Faveurs de la Cabale sur la tablette, à 360 px](../User%20Guides/captures/jeu-noc-tablette-360.jpg)
 
 « Nouveau scénario » recharge les Domaines, les Atouts et les pistes de la Cabale.
 
@@ -109,6 +123,15 @@ vous a été transmis.
 | **Sources et factions de la Cabale** | **Sources partagées** par la Loi et **Relations de faction** : vos pistes par faction, distinctes de la Traque globale de votre fiche. |
 | **Archives et cladogrammes** | **Mes archives** : les pièces révélées à votre Héros, dans la version que la Loi vous a transmise (documents reçus, images privées comprises). Une nouvelle version n'efface pas celle que vous avez déjà reçue. |
 | **Éveil et Transcendance** | **Mes révélations et créations** : votre parcours d'Éveil et ce que la Loi vous a transmis (révélations, Merveilles, Prodiges). Ni notes privées ni dossier d'un autre Héros. |
+
+Les quatre vues du joueur, à 360 px (rendues hors ligne avec les vrais composants) :
+
+| | |
+| :---: | :---: |
+| ![Bureau de l'Administration : le document reçu, aux ornements de NOC](../User%20Guides/captures/jeu-noc-administration-joueur.png) | ![Sources et factions : sources partagées, pistes de Cabale et du Héros](../User%20Guides/captures/jeu-noc-sources-joueur.png) |
+| *Bureau de l'Administration* | *Sources et factions de la Cabale* |
+| ![Archives : la version reçue d'une pièce](../User%20Guides/captures/jeu-noc-archives-joueur.png) | ![Éveil : la création transmise au Héros, en lecture seule](../User%20Guides/captures/jeu-noc-eveil-joueur.png) |
+| *Archives et cladogrammes* | *Éveil et Transcendance* |
 
 ---
 

@@ -32,7 +32,7 @@ Touchez la carte du vôtre.
 - Vous ne voyez pas votre personnage ? Le meneur ne l'a pas mis dans le groupe de la séance.
 - **Quitter la session**, en haut, vous fait sortir avant d'avoir choisi (avec confirmation).
 
-![L'accueil : les personnages de la séance](../User%20Guides/captures/tablette-des-joueurs.jpg)
+![L'accueil : les personnages de la séance](captures/tablette-des-joueurs.jpg)
 
 ---
 
@@ -69,7 +69,14 @@ Dans chaque onglet, faites défiler la liste ; les boutons d'action restent acce
 de la barre du bas. Touchez une entrée (indice, PNJ, lieu, objet) pour l'ouvrir en grand, puis
 **Fermer**.
 
-![Direct en paysage : la projection, les horloges et les chroniques](../User%20Guides/captures/tablette-des-joueurs-direct.jpg)
+![Direct, en paysage : les repères du haut, l'horloge, les Chroniques de séance et la barre du bas (rien n'est projeté à ce moment)](captures/tablette-des-joueurs-direct.jpg)
+
+| | |
+| :---: | :---: |
+| ![Archives : les indices révélés](captures/tablette-des-joueurs-archives.jpg) | ![PNJ : le trombinoscope des personnages rendus publics](captures/tablette-des-joueurs-pnj.jpg) |
+| *Archives* | *PNJ* |
+| ![Lieux : l'Atlas des lieux découverts et leurs plans](captures/tablette-des-joueurs-lieux.jpg) | |
+| *Lieux* | |
 
 ---
 
@@ -109,7 +116,7 @@ Star Trek, la réserve collégiale de Pénombre, la Jauge de Traque de Nephilim�
 - Une réserve **sans** boutons est seulement montrée : c'est le meneur qui la tient (la Menace,
   par exemple).
 
-![La fiche sur la tablette](../User%20Guides/captures/tablette-des-joueurs-fiche.jpg)
+![La fiche d'un personnage de jeu générique : portrait, points de vie, valeurs, description et notes. Un jeu avec un pilote ajoute ses onglets en haut](captures/tablette-des-joueurs-fiche.jpg)
 
 ---
 
@@ -176,7 +183,7 @@ que le meneur ouvre pour une scène.
 - Touchez une carte pour la voir en grand avec son texte ; touchez à nouveau pour fermer.
 - Une carte **scellée** reste anonyme, même pour vous.
 
-![La main et la pioche](../User%20Guides/captures/tablette-des-joueurs-cartes.jpg)
+![La main et la pioche](captures/tablette-des-joueurs-cartes.jpg)
 
 ---
 
@@ -213,6 +220,8 @@ Entrée envoie, Maj + Entrée passe à la ligne. Un message reçu pendant que vo
 s'annonce en bas de l'écran cinq secondes : touchez l'annonce pour l'ouvrir. Après une veille ou
 un rechargement, vos messages reviennent (les vôtres seulement).
 
+![La messagerie ouverte sur le canal du meneur : votre message, sa réponse, et la saisie en bas](captures/tablette-des-joueurs-messages.jpg)
+
 ### Notes
 
 Le bouton **Notes** ouvre vos notes privées. Elles s'enregistrent seules, une seconde et demie
@@ -222,6 +231,11 @@ et vous suivent d'une séance à l'autre. **Le meneur peut les lire** ; les autr
 L'onglet **Feedback MJ** recueille votre avis sur la séance : trois notes en étoiles (plaisir de
 jeu, histoire, combat/action), un commentaire, puis **Transmettre au MJ**. **Modifier mon
 feedback** permet d'y revenir.
+
+| | |
+| :---: | :---: |
+| ![Les notes privées, enregistrées seules](captures/tablette-des-joueurs-notes.jpg) | ![Le Feedback MJ : trois notes en étoiles et un commentaire](captures/tablette-des-joueurs-feedback.jpg) |
+| *Notes privées* | *Feedback MJ* |
 
 ---
 
@@ -247,6 +261,8 @@ dépend de l'arme ou se choisit au pupitre du meneur : la page de votre jeu le p
 - **Jeter** : confirmation demandée, puis l'objet disparaît, de votre sac comme de la fiche que
   voit le meneur.
 - Touchez un objet pour le voir en grand.
+
+![Le sac : un objet, sa quantité, sa description, Donner et Jeter](captures/tablette-des-joueurs-inventaire.jpg)
 
 ---
 

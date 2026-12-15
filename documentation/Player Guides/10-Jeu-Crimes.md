@@ -16,6 +16,12 @@
 | **Réserves communes** | Aucune |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Léonce Varin sur la tablette](captures/jeu-crimes-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Léonce Varin, sur la tablette](captures/jeu-crimes-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -38,6 +44,12 @@ Fiche › **Lancer un test**.
 3. **Lancer**.
 
 Il n'y a ni difficulté à régler ni dés à acheter.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Léonce Varin, composantes choisies](captures/jeu-crimes-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-crimes-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Le résultat
 

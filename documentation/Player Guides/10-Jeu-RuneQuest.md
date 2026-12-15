@@ -15,6 +15,12 @@
 | **Réserves communes** | Aucune |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Vasana sur la tablette](captures/jeu-runequest-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Vasana, sur la tablette](captures/jeu-runequest-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -45,6 +51,12 @@ Fiche › **Lancer un test**.
 | **Échec critique** | les 5 % du haut ; **00 toujours** |
 
 À 56 % : un 02 est critique, un 11 spécial, un 57 un échec, un 99 un échec critique.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Vasana, composantes choisies](captures/jeu-runequest-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-runequest-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ---
 

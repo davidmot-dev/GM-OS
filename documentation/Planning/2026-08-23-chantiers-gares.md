@@ -438,6 +438,9 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**15/12/2026 — La vue synthétique de la tablette écrit « undefined » dans un champ vide (vu au § 355).** `src/components/hub/HubCharacterSheet.tsx`, rendu des champs de section : `affiche` vaut `valeursVues[field.id] ?? field.defaultValue`, puis s'écrit `String(affiche)` (et `String(value)` pour une jauge). Un champ texte sans valeur **ni** `defaultValue` s'écrit donc « undefined » sous les yeux du joueur ; les champs qui ont une valeur par défaut restent vides. Visible dans les captures `documentation/Player Guides/captures/jeu-{alien,blade-runner,crimes,noc,star-trek,symbaroum}-tablette-synthese.jpg`. Un PJ réel dont la fiche n'a pas rempli tous ses champs le verra aussi. Correction possible : écrire `''` (ou un tiret) quand la valeur est `undefined`.
+✅ **Corrigé le 15/12** (David : « Corrigé le defaut », GM-OS fermé) : `texteDuChamp` dans `HubCharacterSheet.tsx` écrit une chaîne vide pour `undefined` ou `null`, au champ comme à la jauge. Essai `src/components/hub/HubCharacterSheet.champsVides.test.tsx` rouge d'abord (« Grade » et « Tension » écrivaient « undefined »), vert ensuite ; `src/components/hub` 13 fichiers, 84 essais ; `npx tsc -b`, eslint ; `npm run build`, puis les captures des six jeux refaites et relues : plus aucun « undefined ».
+
 ✅ **Corrigé le 13/12** (« Corrige les deux pings simultanés, GM-OS est fermé ») : le meneur réunit ses pings et ceux de la fenêtre par identifiant (`reunirLesPings`), écarte ceux qui ont passé leurs trois secondes (`DUREE_D_UN_PING`, `src/modules/map/dureeDUnPing.ts`, horloge commune aux fenêtres d'une même machine) et programme lui-même le retrait de chaque ping reçu — il s'éteint même si sa fenêtre se ferme. Trois essais au relais rouges d'abord ; contre-épreuve 3/3. — **13/12/2026 — Deux pings presque simultanés : celui du meneur disparaît (revue du § 352).** `CrossWindowEventService.ts`, `applyRemoteUpdate` : le meneur remplace `pings` et `projectedPings` par la liste que la fenêtre secondaire envoie. Si le meneur pingue et qu'un joueur pingue dans les quelques millisecondes où le ping du meneur n'est pas encore arrivé au projecteur, la liste du joueur ne le contient pas : il disparaît chez le meneur puis partout. Ancien, rare ; correction possible : fusionner les pings par identifiant. Laissé par David le 13/12 (« Corrige les points 1 à 3 »).
 
 **13/12/2026 — Deux commits partis sur `production` sans passer par la validation.** Le push de Claude Code envoyait `0730ff10..18bdcf26` (validation complète réussie, 21:46:48) ; quatre secondes plus tard, `git ls-remote` donnait `7d53d05a` : `47dc91a6` (relecture des corpus 2d20 et YZE) et `7d53d05a` (ligne 279), commités juste avant, étaient partis. Un envoi de quatre secondes ne passe pas par `npm run validate` (dix minutes) : poussé avec `--no-verify` ou hors du crochet. Ni `scripts/hooks/pre-push` ni `post-commit` ne poussent. Codex tournait sur la machine ; l'auteur n'a pas pu être lu (`gh` non connecté). Sans dommage ce jour-là : la validation réussie lisait déjà le contenu de `47dc91a6`, et `7d53d05a` ne touche que le registre. **À vérifier par David** côté Codex : AGENTS.md interdit toute écriture git sans sa demande.
@@ -17101,10 +17104,47 @@ tablette des joueurs tu mettras la documentation à jours. »
 - **Reste** : **aucune page n'a été relue sur une tablette réelle** ; David peut en donner une à un
   joueur et noter ce qui ne colle pas. BRP SRD est à reprendre quand son pilote sera fini.
 
+### 355 · Les captures des guides des joueurs — 15/12/2026
+
+David : « je voudrais que tu raajoutes des captures d'écran aux Player Guides » ; il a choisi
+« les deux, en deux temps » : d'abord les captures de tablette existantes, puis un essai qui
+photographie une vraie tablette pour chaque pilote.
+
+- **Temps 1** : le guide commun `01-La-tablette-du-joueur.md` reçoit ses 11 captures régénérées
+  dans `documentation/Player Guides/captures/tablette-des-joueurs*.jpg` (Direct, Archives, PNJ,
+  Lieux, inventaire, cartes, fiche, messages, notes, Feedback), par `e2e/capturesDuManuel.spec.ts`.
+  Sept pages de jeu lient les vues joueur déjà prises pour le manuel du meneur
+  (`../User Guides/captures/`) : Alien (Panique, MU/TH/UR, M314, combat spatial), Dune (jet à
+  360 px, plateau), NOC (Cabale, quatre modules), Cthulhu Hack (suivi), Torg (échange de cartes),
+  Rêve de Dragon (TMR), Pendragon (passions, honneur, festin). Écartées parce qu'elles montrent la
+  vue du meneur : hiver de Pendragon, équipage LCARS, Voies de COC, jet demandé au joueur.
+- **Temps 2** : nouvel essai `e2e/capturesDesGuidesDesJoueurs.spec.ts` : par jeu, une campagne,
+  une séance et un PJ semés, la fiche HTML et le thème copiés, une tablette Edge à 768×1024 ;
+  quatre captures, `jeu-<jeu>-tablette-{synthese,test,resultat,ma-fiche}.jpg`, **86 pour 22
+  jeux**. Cthulhu Hack et Symbaroum n'ont pas de panneau de jet sur la tablette (Sauvegardes) :
+  une capture de l'onglet, pas de `resultat`. Chaque page `10-Jeu-*.md` reçoit deux tableaux :
+  synthèse | Ma fiche à la fin d'« En bref », jet préparé | jet lancé dans « Lancer un test »
+  (repère `<!-- captures-tablette -->`). Les personnages de démonstration sont sortis de
+  `e2e/capturesDesJeux.spec.ts` vers `e2e/personnagesDesJeux.ts`, partagé par les deux essais ;
+  les scènes restent dans le premier (`SCENES_DES_JEUX`). La façon de les refaire est dans
+  `00-Index.md` § « Tenir ces guides à jour ».
+- **Vérifié** : les 22 jeux de l'essai passent (5,6 min) ; les 86 captures relues sur planches
+  (thème du jeu, jet et bilan, vraie fiche) ; le guide commun, 12 essais passés et ses 11 captures
+  relues ; liens des 26 pages contrôlés par script, 114 images, 0 manquante, aucune capture
+  inutilisée ; `capturesDesJeux.spec.ts` après l'extraction : Vampire passe (sortie vers un
+  dossier temporaire) ; mêmes 12 erreurs de types qu'avant l'extraction dans les e2e (hors
+  `tsc -b`). Ni `src/` ni `electron/` touchés.
+- **Constaté** : la vue synthétique affiche « undefined » dans des champs d'identité vides
+  (Alien, Blade Runner, Crimes, NOC, Star Trek, Symbaroum) — c'est l'application, pas la capture ;
+  noté au § 1 bis, **corrigé le même jour** à la demande de David, et les six captures refaites.
+- **Reste** : Maléfices et BRP SRD n'ont pas de personnage de démonstration, donc pas de capture ;
+  les captures ont été prises en 768×1024 dans Edge, pas sur une vraie tablette.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices et BRP SRD attendent un personnage de démonstration | — |
 | 289 | **Les guides des joueurs** | § 354 ; livré le 14/12 : `documentation/Player Guides/`, un guide commun et 24 pages de jeux ; consigne de mise à jour posée (AGENTS, `finir-un-pilote`, 53) | Donner une page à un joueur, tablette en main, et noter les écarts | — |
 | 288 | **La taille des chiffres et du code (`.font-mono`)** | § 353 ; spécifié le 13/12 (10 critères, 6 tâches, trois décisions de David) : la règle du curseur « Chiffres et code » écrase depuis le 05/09 la taille écrite de tout texte en chasse fixe (≈ 345 lignes, 145 fichiers) ; correction d'une règle, curseur sur tous les chiffres, inventaire et captures relus par David avant le commit ; T1 (l'inventaire avant : 103 chiffres sur 103 à la taille de leur parent), T2 (la règle corrigée) et T3 (l'inventaire après, vignettes) faits le 13/12 ; **relu et accepté tel quel** ; T4 sans retouche (régénération des références laissée de côté, § 1 bis) ; T5 (guide 93) fait ; **livré, à essayer par David** | T6 : le cockpit en séance, une fiche, le combat, une tablette, un document avec du code ; le curseur « Chiffres et code » bougé puis remis (revue du 13/12 : le code des documents suit de nouveau le curseur) | David |
 | 287 | **La carte projetée et les échos des autres fenêtres** | § 352 ; spécifié le 13/12 (10 critères, 5 tâches, trois décisions de David) : couleur et opacité de la grille, volume d'une carte vidéo et zones de danger partent seuls au projecteur et au Player Hub ; le meneur ne prend plus d'une fenêtre secondaire que pings et jetons déplacés (liste blanche), et elle n'envoie que cela ; tablettes non touchées, rien d'enregistré ne change ; T1 (ce qui part seul), T2 (la liste blanche chez le meneur), T3 (la fenêtre secondaire n'envoie que pings et jetons) et T4 (le guide 22) faits le 13/12 ; **livré, à essayer par David** | T5 — l'essai de David au projecteur : couleur, opacité, ping, son, zone (revue du 13/12 : le meneur ne renvoie plus que pings et jetons, l'envoi différé d'une fenêtre n'est plus périmé ; deux pings presque simultanés gardés tous deux) | — |

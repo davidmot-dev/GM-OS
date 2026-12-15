@@ -15,6 +15,12 @@
 | **Cartes sous le jet** | Endurance et agonie, Corruption et Stigmates, Le tour de combat, Bourse, Règles optionnelles (en lecture) |
 | **Réserves communes / modules** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Éléna des Brumes sur la tablette](captures/jeu-symbaroum-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Éléna des Brumes, sur la tablette](captures/jeu-symbaroum-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -36,6 +42,9 @@ Fiche › **Lancer un test**.
    - **Tirage** : « Deux dés, le meilleur / le pire » — pour la cécité ou certains Talents (vous
      aveuglé : le pire ; votre ennemi aveuglé : le meilleur).
 3. **Lancer** : sous ou égal au seuil, c'est réussi. Le 1 et le 20 n'ont pas d'effet de base.
+
+<!-- captures-tablette -->
+![L'onglet Lancer un test d'Éléna des Brumes : Sauvegardes et le reste du jet](captures/jeu-symbaroum-tablette-test.jpg)
 
 ---
 

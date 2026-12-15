@@ -15,6 +15,12 @@
 | **Réserves communes** | L'**Impulsion** (0 à 6), que vous dépensez ; la **Menace**, visible, tenue par le meneur |
 | **Modules du jeu** | **LCARS — Passerelle** (votre console) et **Bataille spatiale et tâches étendues** (en consultation) |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Enseigne T’Vael sur la tablette](captures/jeu-star-trek-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Enseigne T’Vael, sur la tablette](captures/jeu-star-trek-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## L'Impulsion et la Menace
@@ -56,6 +62,12 @@ Fiche › **Lancer un test**.
 
 Ce que la réserve d'Impulsion, pleine, ne peut pas garder reste sur le test : **Dépenser un
 point** ou **Verser à la réserve**.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet d'Enseigne T’Vael, composantes choisies](captures/jeu-star-trek-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-star-trek-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Après le lancer
 

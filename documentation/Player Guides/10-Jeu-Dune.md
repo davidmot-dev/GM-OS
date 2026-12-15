@@ -15,6 +15,12 @@
 | **Cartes du jeu** | Dune : principes, atouts et progression |
 | **Module du jeu** | **Dune : conflits et Maison** — le plateau de zones, en consultation |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Irulan Vaeth sur la tablette](captures/jeu-dune-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Irulan Vaeth, sur la tablette](captures/jeu-dune-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## L'Impulsion, sous vos yeux
@@ -41,6 +47,14 @@ Fiche › **Lancer un test**.
    - **Un dé vaut 1** (Détermination) : un dé de la réserve devient un 1, avant le jet.
 3. **Lancer les dés** : deux d20, plus les dés achetés — **1, 2 puis 3** points d'Impulsion. **Dont en
    Menace** permet de payer tout ou partie en Menace (le meneur la reçoit).
+
+![Préparer le jet sur la tablette, à 360 px](../User%20Guides/captures/jeu-dune-tablette-360.jpg)
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet d'Irulan Vaeth, composantes choisies](captures/jeu-dune-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-dune-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Après le jet
 
@@ -92,6 +106,8 @@ Quand le meneur vous ouvre l'accès, l'onglet **Modules du jeu** propose le **pl
 
 **Vous consultez, le meneur commande** : il déplace les atouts et neutralise ce qui doit l'être.
 Les zones et atouts cachés, et les **désirs** non révélés, ne sont pas envoyés à votre tablette.
+
+![Une intrigue vue de la tablette : les désirs restent à découvrir](../User%20Guides/captures/jeu-dune-plateau-tablette.jpg)
 
 ---
 

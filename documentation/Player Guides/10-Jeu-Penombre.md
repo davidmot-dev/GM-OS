@@ -15,6 +15,12 @@
 | **Réserves communes** | La **Réserve collégiale** (jusqu'à 10), que vous dépensez ensemble |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Lancine sur la tablette](captures/jeu-penombre-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Lancine, sur la tablette](captures/jeu-penombre-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Vos jetons et la réserve collégiale
@@ -65,6 +71,12 @@ Fiche › **Lancer un test**.
 | 12-15 | 3 |
 | 16-19 | 4 |
 | 20 | 5 |
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Lancine, composantes choisies](captures/jeu-penombre-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-penombre-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Quand les succès manquent
 

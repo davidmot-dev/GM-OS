@@ -1,0 +1,238 @@
+import { test, expect, chromium, type Browser, type Page } from '@playwright/test';
+import AdmZip from 'adm-zip';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { lancerGmOs, attendreLHydratation, presenterLaTablette, type GmOsLance } from './lancerGmOs';
+import { PERSONNAGES_DES_JEUX, type PersonnageDeDemonstration } from './personnagesDesJeux';
+import type { useSessionOSStore } from '../src/modules/session/useSessionOSStore';
+import type { useRessourcesDeTableStore } from '../src/modules/table/useRessourcesDeTableStore';
+import { PORT_FICHES_PAR_DEFAUT } from '../electron/portsDeGmOs';
+
+/**
+ * **Les captures des guides des joueurs** — demande de David, 2026-12-15 :
+ * « je voudrais que tu rajoutes des captures d'écran aux Player Guides ».
+ *
+ * Pour chaque pilote exporté qui a un personnage de démonstration
+ * (`personnagesDesJeux.ts`), une **vraie tablette** (Edge, 768 × 1024, tactile)
+ * rejoint la séance du meneur, choisit ce personnage et photographie ce que voit
+ * le joueur, et seulement cela :
+ *
+ *   - `jeu-<slug>-tablette-synthese.jpg`  la fiche, onglet Vue synthétique ;
+ *   - `jeu-<slug>-tablette-test.jpg`      le panneau de jet, composantes retenues ;
+ *   - `jeu-<slug>-tablette-resultat.jpg`  le même panneau, dés lancés ;
+ *   - `jeu-<slug>-tablette-ma-fiche.jpg`  la fiche du jeu (HTML), si le jeu en a une.
+ *
+ * Les captures du manuel des jeux (`capturesDesJeux.spec.ts`) sont prises **chez le
+ * meneur** : elles montrent des blocs que `pourLesJoueurs` cache à la tablette. Un
+ * guide des joueurs ne peut pas s'en servir.
+ *
+ *   npm run build
+ *   npx playwright test e2e/capturesDesGuidesDesJoueurs.spec.ts            tous les jeux
+ *   npx playwright test e2e/capturesDesGuidesDesJoueurs.spec.ts -g "Dune"  un seul
+ *
+ * Sortie : `documentation/Player Guides/captures/` (`GMOS_SORTIE_CAPTURES_JOUEURS`).
+ * Pilotes : `Export Dirvers/` (`GMOS_PILOTES_DES_JEUX`). Les dés sont tirés pour de
+ * vrai : le résultat change d'une prise à l'autre. *Une capture qu'on publie sans la
+ * relire ne documente rien.*
+ */
+
+const ICI = path.dirname(fileURLToPath(import.meta.url));
+const PILOTES = path.resolve(process.env.GMOS_PILOTES_DES_JEUX ?? path.join(ICI, '..', 'Export Dirvers'));
+const SORTIE = path.resolve(process.env.GMOS_SORTIE_CAPTURES_JOUEURS
+    ?? path.join(ICI, '..', 'documentation', 'Player Guides', 'captures'));
+const DEMO = path.join(ICI, 'donnees', 'campagne-de-demo.json');
+const LARGEUR = 768;
+const HAUTEUR = 1024;
+/** La clé qui dit qu'une fiche de Voyageur (Rêve de Dragon) a été reprise : sans elle, pas de test. */
+const CLE_REPRISE_RDD = '__rddReprise231';
+
+interface Pilote {
+    gameDriver: { id: string; name: string; corpusId?: string; templateId: string };
+    sheetTemplate?: { id: string; reglesDeFiche?: string };
+}
+
+function lireLesPilotes(): Pilote[] {
+    if (!fs.existsSync(PILOTES)) return [];
+    return fs.readdirSync(PILOTES)
+        .filter(n => n.endsWith('.gmos-driver'))
+        .map(n => JSON.parse(new AdmZip(path.join(PILOTES, n)).readAsText('state.json')) as Pilote);
+}
+
+const PILOTES_LUS = lireLesPilotes();
+const JEUX = PERSONNAGES_DES_JEUX
+    .map(p => ({ perso: p, pilote: PILOTES_LUS.find(pl => pl.gameDriver.corpusId === p.corpusId) }))
+    .filter((j): j is { perso: PersonnageDeDemonstration; pilote: Pilote } => !!j.pilote);
+
+const campagneDe = (slug: string) => `guide-jeu-${slug}`;
+const personnageDe = (slug: string) => `guide-pj-${slug}`;
+const JOUEUR = 'guide-joueur-des-jeux';
+
+/** La semence : la campagne de démonstration, plus une campagne et un personnage par jeu. */
+function ecrireLaSemence(): string {
+    const semence = JSON.parse(fs.readFileSync(DEMO, 'utf8'));
+    const s = semence.modules.sessionOS;
+    for (const { perso, pilote } of JEUX) {
+        s.campaigns.push({
+            id: campagneDe(perso.slug), name: `Démo · ${pilote.gameDriver.name}`, system: pilote.gameDriver.id,
+            description: 'Campagne fictive des guides des joueurs.', activeLocationIds: [],
+            ...(perso.groupe ? { groupe: { sheetData: perso.groupe } } : {}),
+        });
+        s.customGameDrivers.push(pilote.gameDriver);
+        if (pilote.sheetTemplate) s.customSheetTemplates.push(pilote.sheetTemplate);
+    }
+    s.players.push({
+        id: JOUEUR, realName: 'Joueuse', avatarUrl: '', isOnline: false,
+        characters: JEUX.map(({ perso, pilote }) => ({
+            id: personnageDe(perso.slug), name: perso.personnage, portraitUrl: '',
+            campaignId: campagneDe(perso.slug), templateId: pilote.gameDriver.templateId,
+            systemId: pilote.gameDriver.id,
+            ...(perso.corpusId === 'reves de dragons' ? { hp: 12, maxHp: 12 } : {}),
+            // Le Voyageur se joue une fois sa fiche reprise par le meneur : la tablette n'offre le test qu'après.
+            sheetData: pilote.sheetTemplate?.reglesDeFiche === 'rdd-231'
+                ? { ...perso.sheetData, [CLE_REPRISE_RDD]: 1 } : perso.sheetData,
+        })),
+    });
+    const chemin = path.join(os.tmpdir(), `gmos-semence-des-guides-${process.pid}.json`);
+    fs.writeFileSync(chemin, JSON.stringify(semence));
+    return chemin;
+}
+
+type Fenetre = {
+    useSessionOSStore: typeof useSessionOSStore;
+    useRessourcesDeTableStore: typeof useRessourcesDeTableStore;
+};
+
+let gmos: GmOsLance;
+let navigateur: Browser;
+
+/*
+  Pas de mode série : un jeu qui échoue ne doit pas priver les suivants de leurs
+  captures. Avec un seul worker (`playwright.config.ts`), Playwright relance alors
+  l'application et rejoue `beforeAll` avant le jeu suivant.
+*/
+test.describe.configure({ mode: 'default' });
+test.skip(JEUX.length === 0, `aucun pilote exporté dans « ${PILOTES} » — rien d'honnête à photographier`);
+
+test.beforeAll(async () => {
+    test.setTimeout(120_000);
+    fs.mkdirSync(SORTIE, { recursive: true });
+    gmos = await lancerGmOs({
+        semence: ecrireLaSemence(),
+        /*
+          L'instance jetable part d'un corpus VIDE. « Ma fiche » a besoin du moteur
+          des fiches et, pour chaque jeu, de sa correspondance (`fiche/`) et de sa
+          peau (`theme/`) — jamais de ses règles.
+        */
+        preparerLeProfil: profil => {
+            const fiches = path.join(profil, 'corpus', 'fiches');
+            fs.mkdirSync(fiches, { recursive: true });
+            fs.copyFileSync(path.join(ICI, '..', 'docs', 'fiches', 'Character_Sheet_Manager.html'),
+                path.join(fiches, 'Character_Sheet_Manager.html'));
+            for (const { perso } of JEUX) for (const dossier of ['fiche', 'theme']) {
+                const source = path.join(ICI, '..', 'docs', 'systems', perso.corpusId, dossier);
+                if (fs.existsSync(source)) fs.cpSync(source, path.join(profil, 'corpus', 'systems', perso.corpusId, dossier), { recursive: true });
+            }
+        },
+    });
+    await attendreLHydratation(gmos);
+    const fenetre = await gmos.application.browserWindow(gmos.fenetre);
+    await fenetre.evaluate(w => { w.unmaximize(); w.setContentSize(1440, 900); });
+    await fenetre.evaluate(w => w.webContents.setAudioMuted(true));
+    await expect(gmos.fenetre.locator('[data-ecran-d-accueil]')).toHaveCount(0, { timeout: 15_000 });
+    navigateur = await chromium.launch({ channel: 'msedge', args: ['--mute-audio'] });
+});
+
+test.afterAll(async () => {
+    await navigateur?.close();
+    await gmos?.fermer();
+});
+
+async function photographier(page: Page, nom: string, cible?: ReturnType<Page['locator']>): Promise<void> {
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(600);
+    const options = { path: path.join(SORTIE, `${nom}.jpg`), type: 'jpeg' as const, quality: 82, animations: 'disabled' as const, caret: 'hide' as const, scale: 'css' as const };
+    if (cible) await cible.screenshot(options); else await page.screenshot(options);
+}
+
+for (const { perso, pilote } of JEUX) {
+    test(pilote.gameDriver.name, async () => {
+        test.setTimeout(240_000);
+        const campagne = campagneDe(perso.slug), personnage = personnageDe(perso.slug);
+
+        // Chez le meneur : la campagne du jeu, ses réserves, et une séance où ce personnage est présent.
+        await gmos.fenetre.evaluate(({ campagne, personnage, reserves }) => {
+            const f = window as unknown as Fenetre;
+            if (reserves) f.useRessourcesDeTableStore.setState(s => ({ reserves: { ...s.reserves, [campagne]: reserves } }));
+            const s = f.useSessionOSStore.getState();
+            s.setActiveCampaign(campagne);
+            f.useSessionOSStore.setState(e => ({ sessions: [{ ...e.sessions[0], id: `guide-${campagne}`, campaignId: campagne,
+                status: 'active', sessionEntityIds: [personnage], publicSummary: '' }] }));
+        }, { campagne, personnage, reserves: perso.reserves });
+
+        const contexte = await navigateur.newContext({ viewport: { width: LARGEUR, height: HAUTEUR }, isMobile: true, hasTouch: true,
+            locale: 'fr-FR', serviceWorkers: 'block', reducedMotion: 'reduce' });
+        try {
+            // Le serveur de fiches garde son port standard dans la page : le router vers CELUI du profil jetable.
+            await contexte.route('**/*', route => {
+                const u = new URL(route.request().url());
+                if (['data:', 'blob:'].includes(u.protocol)) return route.continue();
+                if (u.hostname !== '127.0.0.1') return route.abort();
+                if (u.port === String(PORT_FICHES_PAR_DEFAUT) || u.port === String(gmos.ports.fiches)) {
+                    u.port = String(gmos.ports.fiches); return route.continue({ url: u.href });
+                }
+                return u.port === String(gmos.ports.sync) ? route.continue() : route.abort();
+            });
+            await presenterLaTablette(contexte, `guide-${perso.slug}`);
+            const tablette = await contexte.newPage();
+            await tablette.goto(`http://127.0.0.1:${gmos.ports.sync}/?window=tablet&sync=${gmos.ports.sync}`);
+            await tablette.getByRole('button', { name: new RegExp(perso.personnage) }).click();
+            await expect(tablette.getByText('Connecté', { exact: true })).toBeVisible({ timeout: 15_000 });
+            await tablette.getByTitle('Fiche Personnage', { exact: true }).click();
+            await expect(tablette.getByRole('heading', { name: perso.personnage, exact: true })).toBeVisible();
+
+            await photographier(tablette, `jeu-${perso.slug}-tablette-synthese`);
+
+            const ongletTest = tablette.getByRole('tab', { name: 'Lancer un test', exact: true });
+            if (await ongletTest.count()) await ongletTest.click();
+            const panneau = tablette.locator('#fiche-joueur-test [data-panneau-de-jet]').first();
+            const avecPanneau = await ongletTest.count() > 0
+                && await panneau.waitFor({ timeout: 10_000 }).then(() => true, () => false);
+            if (await ongletTest.count() && !avecPanneau) {
+                // Cthulhu Hack : le joueur ne lance pas, l'onglet porte ses Sauvegardes et ses Ressources.
+                await photographier(tablette, `jeu-${perso.slug}-tablette-test`);
+            } else if (avecPanneau && perso.composantes) {
+                for (const [i, champ] of perso.composantes.entries()) await panneau.locator('select').nth(i).selectOption(champ);
+                for (let i = 0; i < (perso.desAchetes ?? 0); i++) {
+                    await panneau.locator('div', { has: tablette.getByText('Dés', { exact: true }) }).last().locator('button').nth(1).click();
+                }
+                // Un panneau plus haut que l'écran se photographierait coupé : la page s'allonge le temps des deux prises.
+                await tablette.setViewportSize({ width: LARGEUR, height: 3200 });
+                await photographier(tablette, `jeu-${perso.slug}-tablette-test`, panneau);
+                await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+                await tablette.waitForTimeout(1_500);
+                await photographier(tablette, `jeu-${perso.slug}-tablette-resultat`, panneau);
+                await tablette.setViewportSize({ width: LARGEUR, height: HAUTEUR });
+            } else {
+                test.info().annotations.push({ type: 'sans test', description: `${pilote.gameDriver.name} : pas d'onglet « Lancer un test » ou pas de composantes` });
+            }
+
+            const ongletFiche = tablette.getByRole('tab', { name: 'Ma fiche', exact: true });
+            if (await ongletFiche.count()) {
+                await ongletFiche.click();
+                const cadre = tablette.locator('#fiche-joueur-fiche iframe').first();
+                await expect(cadre).toBeVisible({ timeout: 30_000 });
+                // Le moteur des fiches pèse plus de dix mégaoctets : on attend que la fiche ait du texte.
+                await expect.poll(async () => (await cadre.contentFrame().locator('body').innerText().catch(() => '')).trim().length,
+                    { timeout: 90_000 }).toBeGreaterThan(40);
+                await tablette.waitForTimeout(2_000);
+                await photographier(tablette, `jeu-${perso.slug}-tablette-ma-fiche`);
+            } else {
+                test.info().annotations.push({ type: 'sans fiche', description: `${pilote.gameDriver.name} : pas d'onglet « Ma fiche »` });
+            }
+        } finally {
+            await contexte.close();
+        }
+    });
+}

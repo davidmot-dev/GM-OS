@@ -15,6 +15,12 @@
 | **Réserves communes** | Aucune |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Falberg sur la tablette](captures/jeu-degenesis-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Falberg, sur la tablette](captures/jeu-degenesis-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -47,6 +53,12 @@ Chaque **Traumatisme** de votre fiche retire un dé, sans rien régler.
 
 Au combat, chaque déclencheur ajoute **+1 dégât** : le panneau le rappelle. Sur un échec, il
 compte les 6, qui départagent une confrontation.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Falberg, composantes choisies](captures/jeu-degenesis-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-degenesis-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ---
 

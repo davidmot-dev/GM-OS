@@ -14,6 +14,12 @@
 | **Cartes du jeu** | Votre **main de Cartes du Destin**, votre **Réserve**, le **Moment critique**, la **carte de Cosm**, les échanges |
 | **Réserves communes / modules** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Mara Quill sur la tablette](captures/jeu-torg-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Mara Quill, sur la tablette](captures/jeu-torg-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -38,6 +44,12 @@ Fiche › **Lancer un test**.
 | 0 à 4 | **Succès Simple** |
 | moins de 0 | **Échec** |
 | premier dé à **1** | **Échec automatique**, rien ne le modifie |
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Mara Quill, composantes choisies](captures/jeu-torg-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-torg-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Après le premier dé
 
@@ -89,6 +101,8 @@ les cartes : la tablette tient la main, elle ne joue pas l'effet à votre place.
 **Échanger une carte** : une pour une — hors rounds de main à main, en rounds de Réserve à Réserve.
 Quand on vous propose un échange, vous **choisissez votre carte en retour**, puis acceptez : les
 deux cartes changent de porteur ensemble.
+
+![Un échange proposé : le joueur choisit sa carte en retour sur la tablette (illustrations remplacées pour la capture)](../User%20Guides/captures/jeu-torg-echange-tablette.jpg)
 
 Ce qui bloque : un **KO** bloque le jeu et les échanges ; **Déconnecté** bloque les Possibilités et
 les cartes Drame/Héros.

@@ -15,6 +15,12 @@
 | **Réserves communes** | Aucune |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Amelia Steele sur la tablette](captures/jeu-coc-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Amelia Steele, sur la tablette](captures/jeu-coc-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -47,6 +53,12 @@ attaques). Si vous jouez au **blues**, son état joue sur la VOL et les interact
 
 La **marge** s'affiche sous le résultat : une fouille peut donner un, deux ou trois indices selon
 qu'elle dépasse 10, 15 ou 20.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet d'Amelia Steele, composantes choisies](captures/jeu-coc-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-coc-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Les capacités de Voies
 

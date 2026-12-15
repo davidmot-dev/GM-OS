@@ -15,6 +15,12 @@
 | **Réserves communes** | Aucune |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Vanille sur la tablette](captures/jeu-argyropee-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu de Vanille, sur la tablette](captures/jeu-argyropee-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -44,6 +50,12 @@ Fiche › **Lancer un test**.
 
 **En opposition**, chaque lancer est une manche : une réussite vaut 1 succès, une critique 2, et
 le premier à 5 l'emporte. Le panneau tient le compte manche par manche.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Vanille, composantes choisies](captures/jeu-argyropee-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-argyropee-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Après le jet : le Panache
 

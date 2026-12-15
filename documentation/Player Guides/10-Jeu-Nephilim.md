@@ -16,6 +16,12 @@
 | **Réserves communes** | Six, sous l'en-tête : la **Jauge de Traque** (à vous de la remplir), et en lecture le Seuil RK, l'Intensité de la Traque, le Lieu magique, la Conjonction et son Intensité |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique d'Aurore Delisle sur la tablette](captures/jeu-nephilim-tablette-synthese.jpg) | ![Ma fiche : la fiche du jeu d'Aurore Delisle, sur la tablette](captures/jeu-nephilim-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Les réserves de la table
@@ -68,6 +74,12 @@ Fiche › **Lancer un test**.
 | un **double** réussi (11, 22… 99) | **Réussite critique** |
 | au-dessus | **Échec** |
 | un **double** raté, ou **00** | **Maladresse** |
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet d'Aurore Delisle, composantes choisies](captures/jeu-nephilim-tablette-test.jpg) | ![Le même panneau après Lancer : les dés et le bilan](captures/jeu-nephilim-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
 
 ### Après le jet
 
