@@ -113,6 +113,25 @@ async function reglerLesPersonnalites(allumees: boolean): Promise<void> {
         .toBe(allumees);
 }
 
+/**
+ * **La barre latérale à une place fixe** (2026-12-15). L'application ne la
+ * fait jamais défiler : c'est le clic de Playwright qui amène le module en vue,
+ * et il défile *depuis là où l'essai précédent l'a laissée*. Light-OS lancé
+ * seul sortait donc une rangée plus bas qu'au fil de la série (1 % des
+ * pixels), et un panneau échouait ou passait selon ce qui avait tourné avant.
+ * On place le bouton du module au milieu de la barre — une position qui ne
+ * dépend que de la mise en page, jamais de l'histoire.
+ *
+ * **Avant le clic, pas après** : le module est alors déjà en vue, Playwright
+ * ne fait plus défiler la barre, et la souris reste sur le bouton cliqué.
+ * Centré après le clic, le pointeur restait où il était et allumait au survol
+ * le module que le défilement amenait dessous (Dice-OS, Cartographie).
+ */
+async function centrerLeModuleDansLaBarre(panneau: string): Promise<void> {
+    await gmos.fenetre.getByRole('button', { name: new RegExp(`^${panneau}$`) }).first()
+        .evaluate(bouton => bouton.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
+}
+
 for (const [serie, allumees, suffixe] of [
     ['les écrans de référence', false, ''],
     ['les écrans de référence — personnalités', true, '-personnalite'],
@@ -122,6 +141,17 @@ for (const [serie, allumees, suffixe] of [
 
         for (const panneau of LES_PANNEAUX) {
             test(panneau, async () => {
+                /*
+                  Cortex IA s'ouvre **par-dessus** le module en cours : sa capture
+                  montrait celui que l'essai précédent avait laissé — Nexus Wiki au
+                  fil de la série, le Tableau de bord si l'application venait d'être
+                  relancée après un échec (2026-12-15). On pose Nexus Wiki soi-même.
+                */
+                if (panneau === 'Cortex IA') {
+                    await centrerLeModuleDansLaBarre('Nexus Wiki');
+                    await ouvrirLeModule(gmos, 'Nexus Wiki');
+                }
+                await centrerLeModuleDansLaBarre(panneau);
                 await ouvrirLeModule(gmos, panneau);
                 await expect.poll(() => gmos.fenetre.locator('main').last().innerText(), { timeout: 15_000 }).not.toBe('');
                 /* Les modules chargés à la demande, leurs images et leurs polices. */
