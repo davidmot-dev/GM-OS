@@ -51,6 +51,14 @@ import { IconeDuChamp } from '../socle/IconeDuChamp';
 
 type OngletDuJoueur = 'synthese' | 'test' | 'fiche' | 'groupe';
 
+/**
+ * Ce qu'un champ de la vue synthétique écrit : rien quand la fiche ne l'a pas
+ * rempli et que le gabarit ne lui donne pas de valeur par défaut. `String()`
+ * écrivait « undefined » sous les yeux du joueur (registre, § 1 bis, 15/12/2026).
+ */
+const texteDuChamp = (valeur: unknown): string =>
+    valeur === undefined || valeur === null ? '' : String(valeur);
+
 interface HubCharacterSheetProps {
     onClose: () => void;
     /** La demande dont on a touché « Lancer » hors de la fiche : la fiche s'ouvre dessus (T8). */
@@ -558,7 +566,7 @@ const HubCharacterSheetContent: React.FC<ContentProps> = ({
                                                 <span className="text-ui-9 font-black text-app-text/30 uppercase tracking-widest"><IconeDuChamp nom={field.icone} />{field.label}</span>
                                                 {field.type === 'gauge' ? (
                                                     <div className="space-y-2 mt-1">
-                                                        <span className="text-lg font-black text-app-text font-mono">{String(value)}</span>
+                                                        <span className="text-lg font-black text-app-text font-mono">{texteDuChamp(value)}</span>
                                                         <div className="h-1 bg-app-bg/40 rounded-full overflow-hidden">
                                                             <div className="h-full bg-accent" style={{ '--gauge-width': `${(Number(value) / 100) * 100}%`, width: 'var(--gauge-width)' } as React.CSSProperties} />
                                                         </div>
@@ -569,7 +577,7 @@ const HubCharacterSheetContent: React.FC<ContentProps> = ({
                                                     </span>
                                                 ) : (
                                                     <span className="text-sm font-black text-app-text block mt-1 truncate">
-                                                        {String(affiche)}
+                                                        {texteDuChamp(affiche)}
                                                         {plafond !== undefined && <span className={`ml-1 font-mono text-ui-10 ${Number(affiche) > plafond ? 'text-etat-danger' : 'text-app-text/40'}`}>/ {plafond}</span>}
                                                     </span>
                                                 )}
