@@ -6,6 +6,8 @@ tout ce que le meneur décide de projeter.
 
 Deux guides le couvrent : celui-ci monte la table, le
 [guide détaillé](./62-Tablette-des-joueurs-reglages-fins.md) explique ce qu'un joueur y fait.
+Pour les joueurs eux-mêmes, les [guides des joueurs](../Player%20Guides/00-Index.md) expliquent
+la tablette avec leurs mots, et jeu par jeu.
 
 Les tablettes suivent les couleurs du PC. Le halo de l'onglet sélectionné dépend
 du thème ; les thèmes sans halo et le mode léger gardent la sélection par sa couleur.

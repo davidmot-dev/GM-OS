@@ -28,6 +28,14 @@ cas de doute, demande à David avant d'agir.**
 > et une page `54-Jeu-….md` par jeu. **Un pilote nouveau ou amélioré s'y reporte**, captures
 > comprises (`e2e/capturesDesJeux.spec.ts`) — voir la passation, § 4.
 
+> **Guides des joueurs :** [`documentation/Player Guides/`](documentation/Player%20Guides/00-Index.md)
+> explique la tablette **aux joueurs** — un guide commun et une page `10-Jeu-….md` par pilote.
+> **Un nouveau pilote y reçoit sa page ; un pilote amélioré ou un nouveau module du jeu qui change
+> la tablette des joueurs** (bloc du jet montré ou caché par `pourLesJoueurs`, réserve visible ou
+> manipulable, vue joueur d'un module, carte) **met sa page à jour dans la même livraison.**
+> Vérifier la garde dans le code avant d'écrire ce qui reste au meneur. Consigne de David du
+> 14/12/2026.
+
 > **Synthèse des améliorations des pilotes — document vivant :**
 > [`documentation/Planning/2026-10-20-ameliorations-tous-les-pilotes.md`](documentation/Planning/2026-10-20-ameliorations-tous-les-pilotes.md).
 > **À chaque amélioration mise en place, actualiser la section du pilote et la vue d'ensemble

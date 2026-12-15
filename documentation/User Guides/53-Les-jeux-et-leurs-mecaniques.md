@@ -587,6 +587,10 @@ Un pilote **nouveau ou amélioré** se reporte ici, dans le même mouvement :
    (`MISES_EN_SCENE`).
 4. **Une mécanique nouvelle dans le code** doit avoir sa ligne sur cette page : le test
    `electron/manuelDesJeux.test.ts` échoue tant qu'elle n'y est pas.
+5. **Reprendre le guide des joueurs** du jeu,
+   [`../Player Guides/10-Jeu-….md`](../Player%20Guides/00-Index.md), dès que la tablette change :
+   un bloc du jet montré ou caché aux joueurs, une réserve, un module du jeu et sa vue joueur, une
+   carte. Un nouveau pilote y reçoit sa page et sa ligne d'index (consigne de David du 14/12/2026).
 
 *Relu le 2026-10-15 : les deux modules Alien, leurs accès indépendants et la coupure générale,
 puis six parcours sur le vrai transport Electron/Edge du PC. Appareils physiques à éprouver.*

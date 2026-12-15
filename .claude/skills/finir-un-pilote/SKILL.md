@@ -137,6 +137,13 @@ C'est une consigne de David (13/10 et 20/10), pas une option :
    attendu ». La règle complète est en fin de document (« Mise à jour obligatoire »).
 3. **Registre** : un nouveau § et une ligne de « La vue d'un coup d'œil » — voir le skill
    **`clore-la-session`** pour la numérotation et la forme.
+4. **Guide des joueurs** (consigne de David du 14/12/2026) : si la livraison change ce que le
+   joueur voit ou fait sur sa tablette — un bloc du panneau de jet montré ou caché
+   (`pourLesJoueurs`), une réserve visible ou manipulable, une vue joueur de module du jeu, une
+   carte —, reprendre `documentation/Player Guides/10-Jeu-<Jeu>.md` (la créer pour un nouveau
+   pilote, sur le modèle des autres) et sa ligne de `00-Index.md`. Un **nouveau module du jeu**
+   qui a une vue joueur y entre toujours. Vérifier la garde dans le code avant d'écrire ce qui
+   reste au meneur.
 
 ## 8 · Rendre la main
 
