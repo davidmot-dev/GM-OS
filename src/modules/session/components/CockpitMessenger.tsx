@@ -87,10 +87,16 @@ export const CockpitMessenger: React.FC = () => {
     return (
         <div className="flex flex-col gap-2 bg-app-surface/20 rounded-xl border border-app-border/30 overflow-hidden backdrop-blur-md shadow-inner">
             {/* Header / Filter Selector */}
-            <div className="flex items-center justify-between px-3 py-2 border-b border-app-border/20 bg-app-surface/40">
-                <div className="flex items-center gap-2 text-app-text/60">
+            {/*
+              Le titre reste sur une ligne (15/12/2026) : dans la colonne étroite du tableau
+              de bord, le sélecteur de canal ne rétrécissait pas et « Centre de liaison »
+              passait sur trois lignes. Quand la place manque, le sélecteur passe à la ligne,
+              à droite, sans être écrasé (un sélecteur qui cède ne montrait plus que « T. »).
+            */}
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-3 py-2 border-b border-app-border/20 bg-app-surface/40">
+                <div className="flex items-center gap-2 shrink-0 text-app-text/60">
                     <MessageSquare size={14} className="text-accent" />
-                    <span className="text-ui-10 font-bold uppercase tracking-wider">{t('modules:session.messenger.title')}</span>
+                    <span className="text-ui-10 font-bold uppercase tracking-wider whitespace-nowrap">{t('modules:session.messenger.title')}</span>
                 </div>
                 
                 {/*
@@ -100,7 +106,7 @@ export const CockpitMessenger: React.FC = () => {
                   était invisible et inatteignable. Le navigateur dessine la liste d'un
                   `<select>` par-dessus tout, et la fait défiler.
                 */}
-                <label className="flex items-center gap-1 px-2 py-1 rounded-md bg-app-bg/40 border border-app-border/30 hover:border-accent/40 focus-within:border-accent/60 transition-colors">
+                <label className="ml-auto flex items-center gap-1 px-2 py-1 rounded-md bg-app-bg/40 border border-app-border/30 hover:border-accent/40 focus-within:border-accent/60 transition-colors">
                     <Filter size={10} className="text-accent/60 shrink-0" aria-hidden />
                     <span className="sr-only">{t('modules:session.messenger.player_label')}</span>
                     <select
