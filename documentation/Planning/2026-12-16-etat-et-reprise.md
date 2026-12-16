@@ -150,3 +150,12 @@ voudrais que tu fasses un nettoyage, tu ne jette rien, tu archives » (registre 
   ouvert. C'était le cas de `tmp/cartes-tarot-ombres`, qui contient un `venv`. Il s'est déplacé
   élément par élément. Avant de retirer un dossier, compter ce qu'il contient : un dossier
   « vide » peut contenir des sous-dossiers.
+- **Second passage** (David : « tu finis le nettoyage »). Ce que le code nomme mais où il ne fait
+  qu'écrire part aussi : 21 dossiers de `scratch/`, 5 d'`output/` et `test-results/`. Ce qu'un
+  outil lit, ou qu'une note lie, reste en place. Les 16 documents d'avril à septembre que rien ne
+  citait vont dans `Planning/Archive/`. L'archive compte 581 entrées, 8 645 fichiers et 2,75 Go.
+  Il reste `tmp/` 10 entrées, `scratch/` 5 et `output/` 30.
+- Piège : **« nommé par le code » ne veut pas dire « lu par le code ».** La plupart des chemins
+  de `scratch/` et d'`output/` sont des sorties qu'un outil recrée. Seuls quelques-uns sont des
+  entrées. Les trier ligne par ligne ne suffit pas : une lecture faite plus loin dans le script,
+  à travers une variable (`travail`, `TMP`), ne se voit pas sur la ligne du chemin.

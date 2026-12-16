@@ -17369,14 +17369,36 @@ l'archive hors du dépôt ; archiver aussi le travail ancien de Codex.
   - Fins de ligne et BOM gardés à l'identique dans les fichiers réécrits (registre :
     CRLF partout).
   - GM-OS et Vite étaient arrêtés pendant les déplacements.
-- **Reste** : commiter le nettoyage, sur demande de David ; diagnostiquer les dossiers illisibles
-  (§ 1 bis).
+- **Second passage, le même jour** (David : « tu finis le nettoyage »).
+  - La règle s'affine : ce que le code nomme mais où il ne fait qu'**écrire** part aussi, puisque
+    l'outil ou l'essai le recrée. Ce qu'un outil **lit** reste : ateliers des studios de fiches
+    dans `tmp/`, `scratch/reve-de-dragon-sources`, `scratch/reve-de-dragon-r0`,
+    `scratch/torg-fiche`, `output/clips` (pilotes d'entrée), `output/fiches`, `output/identites`
+    et `output/modules-noc`.
+  - Ont été archivés 21 dossiers de `scratch/`, 5 d'`output/` et `test-results/`. Six autres
+    étaient partis et sont revenus, parce que des notes les lient (`coc-a1-a3`, `coc-a4-a6`,
+    `studio`, `torg-ameliorations`, `verification-np-c2-c3`, `scratch/lcars-v1`).
+  - Les 16 documents d'avril à septembre du Planning que rien ne citait vont dans
+    `Planning/Archive/` : spécifications et plans de la v5, et l'analyse en PDF. Leurs liens
+    internes sont recalés.
+  - Restent volontairement : `sessions/` (sauvegardes de campagnes de David), `Stitch/` (atelier
+    de maquettes, encore servi en décembre), `dist/` et `dist-electron/` (le build des essais),
+    les pièces jointes des chantiers sous `Planning/` (`tablettes/`, `stitch/`, `graphe-trame/`…,
+    citées par des dizaines de notes) et les documents de chantier datés, que les skills et le
+    registre désignent.
+  - **Totaux de l'archive** : 581 entrées, 8 645 fichiers, 2,75 Go. Il reste `tmp/` 10 entrées,
+    `scratch/` 5 et `output/` 30.
+  - **Vérifié** : 23 liens relatifs cassés, les mêmes qu'avant le nettoyage ; GM-OS et Vite
+    arrêtés.
+- **Reste** : commiter le second passage, sur demande de David ; diagnostiquer les dossiers
+  illisibles (§ 1 bis) ; savoir de David si `antigravity.skill` et `tablet_hub_icon.png`
+  (racine, suivis, cités nulle part) servent encore.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 292 | **Le nettoyage des fichiers de travail** | § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (554 entrées, 7 871 fichiers, 2,42 Go, inventaire avec empreintes) ; 129 notes d'avant décembre dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | Commiter le nettoyage (2 349 fichiers suivis de `tmp/` et `scratch/` partis, 129 notes déplacées) | David |
+| 292 | **Le nettoyage des fichiers de travail** | § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (581 entrées, 8 645 fichiers, 2,75 Go, inventaire avec empreintes, second passage compris) ; 129 notes d'avant décembre et 16 documents anciens dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | Commiter le second passage du nettoyage ; dire si `antigravity.skill` et `tablet_hub_icon.png` servent encore | David |
 | 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (14 fichiers e2e, Cosm de Torg compris ; écrans de référence 40/40 verts, Zenbook principal ; captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
 | 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |
 | 289 | **Les guides des joueurs** | § 354 ; livré le 14/12 : `documentation/Player Guides/`, un guide commun et 24 pages de jeux ; consigne de mise à jour posée (AGENTS, `finir-un-pilote`, 53) | Donner une page à un joueur, tablette en main, et noter les écarts | — |

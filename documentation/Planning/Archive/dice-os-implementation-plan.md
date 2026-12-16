@@ -13,13 +13,13 @@ Migration du module de lancer de dés vers l'architecture GM-OS v5 (React, TypeS
 
 ### Coeur du Module (Logic)
 
-#### [MODIFY] [DiceEngine.ts](../../src/modules/dice/DiceEngine.ts)
+#### [MODIFY] [DiceEngine.ts](../../../src/modules/dice/DiceEngine.ts)
 
 - Implémenter les interfaces `IRollResult`, `IDiceRoll`, `IQuickRoll`.
 - Porter la logique de calcul (Std, Pool, YZE, Rolemaster, etc.) dans des fonctions pures et testables.
 - Ajouter le support pour les dés multi-digit (d66, etc.).
 
-#### [NEW] [useDiceStore.ts](../../src/stores/useDiceStore.ts)
+#### [NEW] [useDiceStore.ts](../../../src/stores/useDiceStore.ts)
 
 - Créer un store Zustand pour l'historique et les Quick Rolls.
 - Gérer la persistance via `appBridge` (Bridge vers le système de fichiers).
