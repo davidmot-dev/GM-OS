@@ -77,3 +77,35 @@ parti.
   `sys.stdout.reconfigure(encoding='utf-8')`.
 - **Dans le Bash de l'agent, un chemin `C:/…` dans `PATH` se coupe au deux-points.** Écrire
   `/c/…`.
+
+## Suite du 16/12 — la recette automatique et le guide des essais
+
+**Ce que la suite a produit** (David : « peux-tu faire les tests UAT avec Playwright et me donner
+un guide pour les tests, pour être plus efficace ? » ; registre § 356, ligne 291) :
+
+- `scripts/lancer-la-recette.ps1` : la recette en un geste, treize fichiers e2e, une instance
+  jetable, les captures dans `output\recette\<date-heure>\`.
+- Deux essais neufs : `e2e/carteProjeteeEtEchos.spec.ts` (287) et
+  `e2e/jetDeMaleficesSurLaTablette.spec.ts`.
+- `e2e/relaisEntreFenetres.spec.ts` remis à jour : il était périmé depuis la revue du 13/12.
+- Le guide : `documentation/Planning/2026-12-16-guide-des-essais.md`.
+- **71 essais sur 71 verts.**
+- Les commits du matin (`585f90ff`, `0d63b147`) sont poussés : le « non commité » plus haut ne
+  vaut plus. **Les fichiers de cette suite ne sont pas commités.**
+
+**Par quoi reprendre** : la partie « à l'œil » du guide, par David, en une séance (poste seul,
+projecteur, vraie tablette). Puis reporter ses lignes au registre. Pour les écrans de référence,
+relancer `.\scripts\lancer-la-recette.ps1 -Filtre ecrans` une fois le Zenbook en principal.
+
+**Ce qu'il ne faut pas repayer** (détail au § 4 du guide) :
+
+- Un e2e qui attend une valeur **par défaut** ne prouve pas la réception (`#ffffff`).
+- Une donnée fabriquée doit avoir la forme du vrai geste : un champ refusé fait rejeter **tout**
+  le message entre fenêtres (`lireChamps` rend `null`).
+- Une revue qui change un comportement relance les e2e du module, pas seulement Vitest.
+- Playwright ne vérifie pas les types des essais, et `tsc -b` ne couvre pas `e2e/`.
+- PowerShell 5.1 :
+  - `@x` sur une chaîne seule la découpe en lettres ;
+  - sous `Stop`, la première ligne qu'un outil Node écrit sur sa sortie d'erreur arrête le
+    script (la construction a été coupée en plein milieu ; Vite a fini seul).
+

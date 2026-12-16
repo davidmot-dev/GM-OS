@@ -488,7 +488,8 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
     « 6 sur 13 — Réussite » avec la relance par le Destin.
   - Guides mis à jour : la page des joueurs 10 (tableau du test, avertissement retiré) et le manuel
     du meneur 54.
-- **Reste.** L'essai de David sur une vraie tablette, avec un PJ de Maléfices.
+- **Reste.** L'essai de David sur une vraie tablette, avec un PJ de Maléfices. Le geste est prouvé en Edge par
+  `e2e/jetDeMaleficesSurLaTablette.spec.ts` (recette du 16/12, § 356) : reste le Wi-Fi d'une vraie tablette.
 
 **15/12/2026 — La vue synthétique de la tablette écrit « undefined » dans un champ vide (vu au § 355).** `src/components/hub/HubCharacterSheet.tsx`, rendu des champs de section : `affiche` vaut `valeursVues[field.id] ?? field.defaultValue`, puis s'écrit `String(affiche)` (et `String(value)` pour une jauge). Un champ texte sans valeur **ni** `defaultValue` s'écrit donc « undefined » sous les yeux du joueur ; les champs qui ont une valeur par défaut restent vides. Visible dans les captures `documentation/Player Guides/captures/jeu-{alien,blade-runner,crimes,noc,star-trek,symbaroum}-tablette-synthese.jpg`. Un PJ réel dont la fiche n'a pas rempli tous ses champs le verra aussi. Correction possible : écrire `''` (ou un tiret) quand la valeur est `undefined`.
 ✅ **Corrigé le 15/12** (David : « Corrigé le defaut », GM-OS fermé) : `texteDuChamp` dans `HubCharacterSheet.tsx` écrit une chaîne vide pour `undefined` ou `null`, au champ comme à la jauge. Essai `src/components/hub/HubCharacterSheet.champsVides.test.tsx` rouge d'abord (« Grade » et « Tension » écrivaient « undefined »), vert ensuite ; `src/components/hub` 13 fichiers, 84 essais ; `npx tsc -b`, eslint ; `npm run build`, puis les captures des six jeux refaites et relues : plus aucun « undefined ».
@@ -17224,14 +17225,61 @@ photographie une vraie tablette pour chaque pilote.
     des Sauvegardes au lieu du jet de Maléfices. ✅ Corrigé le même jour à la demande de David, et
     les captures du test et du résultat ont été prises après : quatre captures pour Maléfices.
 
+### 356 · La recette automatique et le guide des essais — 16/12/2026
+
+- **Demande** (16/12) : « peux-tu faire les tests UAT avec Playwright et me donner un guide pour
+  les tests, pour être plus efficace ? »
+- **Le guide** : [`2026-12-16-guide-des-essais.md`](2026-12-16-guide-des-essais.md). D'abord la
+  recette automatique, puis ce qui reste à l'œil, regroupé par installation (le poste seul, le
+  projecteur et le Player Hub, une vraie tablette), et une ligne par essai pour rendre le
+  résultat. Il se termine par les pièges, pour l'agent qui ajoute un essai.
+- **Le script** : `scripts/lancer-la-recette.ps1`. Il construit l'application, puis lance treize
+  fichiers e2e qui couvrent les chantiers 284 à 290 et le § 1 bis du 16/12, sur une instance
+  jetable. Les captures vont dans `output\recette\<date-heure>\`, jamais dans `documentation\`.
+  Les écrans de référence ne tournent que si le Zenbook est l'écran principal. Options
+  `-SansBuild` et `-Filtre`.
+- **Deux essais neufs** :
+  - `e2e/carteProjeteeEtEchos.spec.ts` (287, C8). Couleur, opacité, volume et zone de danger,
+    réglés seuls, arrivent au Player Hub. Le ping d'un joueur ne ramène pas l'ancienne grille
+    chez le meneur.
+  - `e2e/jetDeMaleficesSurLaTablette.spec.ts` (§ 1 bis du 16/12). Une tablette Edge avec
+    Clémence Aubertin et le pilote 2.3.0 : pas de Sauvegardes ni de Tirage, la Chance de la
+    fiche cochée d'office, aucun « fléau ». La relance fait tomber `points_destin` à 0 **chez le
+    meneur**.
+- **Deux faux rouges, causés par l'essai** :
+  - Le Hub ne recevait ni l'opacité, ni le volume, ni la zone. L'essai attendait `#ffffff`, la
+    couleur par défaut du magasin : il passait avant que le Hub écoute. Et sa zone de danger,
+    sans `width`, `height` ni `rotation`, faisait rejeter tout le message par le contrôle
+    d'arrivée (`contratsEntreFenetres.ts`, règle `effets`). Le vrai geste
+    (`useMapInteraction.ts`) donne toujours ces trois champs. Établi par un journal des mises à
+    jour posé dans le Hub ; rien à corriger dans `src/`.
+  - `relaisEntreFenetres`, « la règle du meneur se voit au Player Hub » : l'essai du 12/12
+    attendait que le meneur renvoie toute la carte après le message d'une fenêtre. La revue du
+    13/12 (§ 352) a supprimé ce renvoi exprès, sans relancer cet e2e. L'essai est mis à jour : la
+    règle revient au geste suivant du meneur. Son import de type `MagasinDuHub`, jamais exporté
+    par `magasinsDuHub.ts` (cassé depuis `513e4d94`, 08/10), est remplacé par `typeof useMapStore`.
+- **Une conséquence du § 352 à connaître** : une fenêtre secondaire dont la copie s'écarte de
+  celle du meneur ne se répare plus à son propre ping. Elle se répare au prochain geste du meneur
+  sur ce réglage, ou en rouvrant la fenêtre. Ce n'est pas un défaut : c'est le prix, voulu, de ne
+  plus renvoyer le brouillard à chaque ping. Il est écrit dans le guide.
+- **Vérifié** :
+  - recette complète, **71 essais sur 71 verts** (70 au premier passage, puis le 71ᵉ, mis à jour,
+    vert seul) ;
+  - `npx tsc -b` 0 ; eslint 0 sur les trois essais ;
+  - types des trois essais vérifiés à part, puisque `tsc -b` ne couvre pas `e2e/`.
+  - Écrans de référence **non lancés** : le Zenbook n'était pas l'écran principal.
+- **Reste** : la partie « à l'œil » du guide, par David. Les écrans de référence, la prochaine
+  fois que le Zenbook sera principal.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (13 fichiers e2e, captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
 | 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |
 | 289 | **Les guides des joueurs** | § 354 ; livré le 14/12 : `documentation/Player Guides/`, un guide commun et 24 pages de jeux ; consigne de mise à jour posée (AGENTS, `finir-un-pilote`, 53) | Donner une page à un joueur, tablette en main, et noter les écarts | — |
 | 288 | **La taille des chiffres et du code (`.font-mono`)** | § 353 ; spécifié le 13/12 (10 critères, 6 tâches, trois décisions de David) : la règle du curseur « Chiffres et code » écrase depuis le 05/09 la taille écrite de tout texte en chasse fixe (≈ 345 lignes, 145 fichiers) ; correction d'une règle, curseur sur tous les chiffres, inventaire et captures relus par David avant le commit ; T1 (l'inventaire avant : 103 chiffres sur 103 à la taille de leur parent), T2 (la règle corrigée) et T3 (l'inventaire après, vignettes) faits le 13/12 ; **relu et accepté tel quel** ; T4 sans retouche (régénération des références laissée de côté, § 1 bis) ; T5 (guide 93) fait ; **livré, à essayer par David** | T6 : le cockpit en séance, une fiche, le combat, une tablette, un document avec du code ; le curseur « Chiffres et code » bougé puis remis (revue du 13/12 : le code des documents suit de nouveau le curseur) | David |
-| 287 | **La carte projetée et les échos des autres fenêtres** | § 352 ; spécifié le 13/12 (10 critères, 5 tâches, trois décisions de David) : couleur et opacité de la grille, volume d'une carte vidéo et zones de danger partent seuls au projecteur et au Player Hub ; le meneur ne prend plus d'une fenêtre secondaire que pings et jetons déplacés (liste blanche), et elle n'envoie que cela ; tablettes non touchées, rien d'enregistré ne change ; T1 (ce qui part seul), T2 (la liste blanche chez le meneur), T3 (la fenêtre secondaire n'envoie que pings et jetons) et T4 (le guide 22) faits le 13/12 ; **livré, à essayer par David** | T5 — l'essai de David au projecteur : couleur, opacité, ping, son, zone (revue du 13/12 : le meneur ne renvoie plus que pings et jetons, l'envoi différé d'une fenêtre n'est plus périmé ; deux pings presque simultanés gardés tous deux) | — |
+| 287 | **La carte projetée et les échos des autres fenêtres** | § 352 ; prouvé de bout en bout par la recette du 16/12 (§ 356) ; spécifié le 13/12 (10 critères, 5 tâches, trois décisions de David) : couleur et opacité de la grille, volume d'une carte vidéo et zones de danger partent seuls au projecteur et au Player Hub ; le meneur ne prend plus d'une fenêtre secondaire que pings et jetons déplacés (liste blanche), et elle n'envoie que cela ; tablettes non touchées, rien d'enregistré ne change ; T1 (ce qui part seul), T2 (la liste blanche chez le meneur), T3 (la fenêtre secondaire n'envoie que pings et jetons) et T4 (le guide 22) faits le 13/12 ; **livré, à essayer par David** | T5 — l'essai de David au projecteur : couleur, opacité, ping, son, zone (revue du 13/12 : le meneur ne renvoie plus que pings et jetons, l'envoi différé d'une fenêtre n'est plus périmé ; deux pings presque simultanés gardés tous deux) | — |
 | 286 | **Le calendrier du jeu sur la tablette** | § 351 ; spécifié le 13/12 (12 critères, 9 tâches, trois décisions de David) : la date calculée chez le meneur part aux tablettes, au Player Hub d'Electron (qui gardait le calendrier de son ouverture) et, pour les noms des heures, à l'Écran de table ; jamais le calendrier ; fête et nom de l'heure compris ; T1 (la lecture pure), T2 (le cadran du meneur la suit), T3 (le transport aux tablettes), T4 (le cadran de la tablette la lit), T5 (le Player Hub suit), T6 (les heures nommées de l'Écran de table), T7 (l'e2e meneur → tablette) et T8 (les guides) faits le 13/12 ; **livré, à essayer par David** | T9 — l'essai de David : une tablette ou la Fire en Rêve de Dragon, puis un autre calendrier | — |
 | 285 | **Clock-OS voyage avec la campagne** | § 350 ; spécifié le 12/12 (13 critères, 10 tâches, six décisions de David) : tout Clock-OS suit la campagne sauf la bibliothèque des calendriers ; minuteur en pause quand on quitte la campagne ; sauvegarde, `.gmos` et purge ; les jauges, absentes de toute sauvegarde jusqu'au 13/12, y sont depuis T4 ; T1 (logique pure de l'échange), T2 (le magasin, la migration), T3 (le déclencheur, fenêtre du meneur, après relecture), T4 (tout Clock-OS dans la sauvegarde complète et automatique), T5 (l'archive `.gmos`, copie comprise), T6 (la purge), T7 (fin de scène, rappels, clôture), T8 (le guide) et T9 (l'e2e) faits ; **livré, à essayer par David** | T10 — l'essai de David : changer de campagne et revenir, exporter et réimporter | — |
 | 284 | **L'échelle des cartes et les portées des pilotes** | § 349 ; spécifié le 12/12 (22 critères, 22 tâches, décisions de David prises) ; T1 à T8 faits le 12/12 (le socle de l'échelle, le nom du fichier, la grille repérée, le genre de l'Atlas et l'ordre des sources, la lecture des exports VTT, l'échelle rangée par carte, la sauvegarde et l'archive `.gmos`, une seule règle de portée pour le pupitre et le Cortex, la portée relative à l'arme, la consigne et les contrôles de la Forge) ; T11 (dessins Stitch gardés par David), T12 (le panneau « Échelle ») et T13 (la grille décalée, la grille proposée visible), T14 (la règle de mesure), T15 (les cercles de portée) et T16 (le pupitre : bande et arme), à essayer par David, T17 (le Cortex : « environ », portées non calculées dites), T18 (règle et cercles à la table, à essayer), T19 (règle de la tablette, à essayer sur une vraie tablette) et T20 (import d'un export Dungeondraft avec son échelle, à essayer), faits le 12/12 ; T21 (bloc `tactical` de 24 pilotes relu contre le livre, livré dans `Export Dirvers/corriges/`, à réimporter) et T22 (guide de Map-OS et ses captures, manuel des jeux, synthèse des pilotes) faits le 12/12 — **livré, à essayer par David** | Essayer règle, cercles et pupitre (24 pilotes réimportés le 12/12) | — |
