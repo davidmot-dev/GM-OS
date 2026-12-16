@@ -37,6 +37,7 @@ $Essais = @(
     @{ Fichier = 'e2e/calendrierSurLaTablette.spec.ts';     Chantier = '286 · calendrier sur la tablette' },
     @{ Fichier = 'e2e/calendrierReveDeDragon.spec.ts';      Chantier = '286 · calendrier de Rêve de Dragon' },
     @{ Fichier = 'e2e/clockOsParCampagne.spec.ts';          Chantier = '285 · Clock-OS par campagne' },
+    @{ Fichier = 'e2e/clockSuitLeCosm.spec.ts';             Chantier = '267 · Clock-OS suit le Cosm de Torg' },
     @{ Fichier = 'e2e/mapOs.spec.ts';                       Chantier = '284 · Map-OS' },
     @{ Fichier = 'e2e/capturesEchelleDesCartes.spec.ts';    Chantier = '284 · échelle des cartes' },
     @{ Fichier = 'e2e/capturesDuGuideMapOs.spec.ts';        Chantier = '284 · guide de Map-OS (pilote Pendragon)' },

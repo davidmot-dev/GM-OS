@@ -50,6 +50,7 @@ essai de la carte projetée était rouge, et c'était l'essai qui avait tort.*
 | 288 · chiffres | `inventaireDesChiffres` (+ `ecransDeReference` si le Zenbook est principal) | Chaque chiffre en chasse fixe a la taille de son parent. Les écrans de référence, dont le Centre de liaison, n'ont pas bougé. |
 | 286 · calendrier | `calendrierSurLaTablette`, `calendrierReveDeDragon` | La tablette montre la date du meneur, la suit et se tait quand l'horloge est cachée. Les mois lunaires et les heures draconiques s'affichent. |
 | 285 · Clock-OS | `clockOsParCampagne` | Changer de campagne change les jauges chez le meneur et sur la tablette ; revenir les rend. |
+| 267 · Cosm de Torg | `clockSuitLeCosm` | Avec le vrai pilote Torg : le Cosm de la campagne (Aysle) donne le sablier ; une scène mixte (Empire du Nil et Orrorsh) donne le gousset, Prime Terre la mécanique moderne ; la scène close ramène le sablier ; un instrument choisi à la main reste choisi. |
 | 284 · échelle | `mapOs`, `capturesEchelleDesCartes`, `capturesDuGuideMapOs` | La carte, la grille, la règle, les cercles de portée et la distance au pupitre (pilote Pendragon). |
 | Jets | `jetsDemandesEtCaches` | Le meneur demande un jet, la tablette visée le lance, la demande se clôt et revient à la reconnexion. Un jet caché ne part pas aux tablettes. |
 | Maléfices (§ 1 bis du 16/12) | `jetDeMaleficesSurLaTablette` | Une tablette avec Clémence Aubertin offre le jet de Maléfices, pas des Sauvegardes. Pas de Tirage, la Chance de la fiche est cochée d'office, aucun « fléau » n'apparaît, et la relance coûte un point de Destin **sur la fiche du meneur**. |
@@ -58,6 +59,8 @@ essai de la carte projetée était rouge, et c'était l'essai qui avait tort.*
 ### Le résultat du 16/12
 
 **71 essais sur 71 verts** (8,8 minutes, Zenbook non principal : écrans de référence sautés).
+Puis, le Zenbook en principal : **écrans de référence 40 sur 40**, sans image à régénérer ; et
+l'essai du Cosm de Torg, ajouté à la recette, **1 sur 1**.
 
 Il a fallu une seconde passe. Le premier passage a trouvé un rouge dans `relaisEntreFenetres`
 (« la règle du meneur se voit au Player Hub ») : l'essai datait du 12/12, et la revue du 13/12
@@ -80,7 +83,7 @@ essaie sur une **campagne de test**, pas sur ta campagne en cours.
 
 Pour chaque essai : le geste, ce que tu dois voir, et la ligne du registre qu'il ferme.
 
-### A · Le poste seul (≈ 15 min)
+### A · Le poste seul (≈ 20 min)
 
 1. **Les chiffres — 288, T6.**
    - Ouvre le cockpit en séance, une fiche, le combat et un document qui contient du code.
@@ -101,6 +104,13 @@ Pour chaque essai : le geste, ce que tu dois voir, et la ligne du registre qu'il
    - Lance un rituel avec un PJ disciple et un PNJ.
    - Chaque participant tire sa lame d'effets, et elle s'écrit sur **sa** fiche.
    - Le PJ disciple fait sa confrontation sur sa propre fiche.
+
+5. **Clock-OS suit le Cosm de Torg — 267.**
+   - Dans une campagne Torg, laisse l'instrument de Clock-OS sur « Automatique » et choisis un
+     Cosm au cockpit : l'horloge prend l'instrument de ce Cosm.
+   - Ouvre une scène en cours d'un autre Cosm : l'horloge change, chez toi **et sur la Fire**
+     (garde-la allumée pour la partie C).
+   - Ferme la scène : l'instrument du Cosm de la campagne revient.
 
 ### B · Le projecteur et le Player Hub (≈ 10 min) — 287, T5
 
