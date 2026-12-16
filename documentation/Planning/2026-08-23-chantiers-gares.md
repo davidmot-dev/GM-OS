@@ -625,7 +625,7 @@ crée cinq cases ; pour le profil CORPS, Vigueur 3, le maximum calculé et le li
 L'assertion `[VAM-A01] conformité Santé` de `outils/campagnes-de-recette/vampire.test.ts` échoue
 effectivement (5 au lieu de 6), parmi 104 réussites. **Aucun correctif applicatif** ; le lot conserve
 l'état natif et expose l'écart dans COR-02. [Livraison et preuve](2026-11-17-campagne-recette-vampire.md).
-→ **Corrigé par le pilote 2.1.0 le 17/11 (§ 261)** : santé en points, Vigueur 3 naît à 6/6. ✅ **Essayé par David le 18/11** (« j'ai fait les tests de vampire marque comme fait ») ; marqué le 07/12. Reste, hors de l'application : l'assertion de la recette compte encore `data.boxes`, à réécrire sur `data.max` par son auteur (§ 329).
+→ **Corrigé par le pilote 2.1.0 le 17/11 (§ 261)** : santé en points, Vigueur 3 naît à 6/6. ✅ **Essayé par David le 18/11** (« j'ai fait les tests de vampire marque comme fait ») ; marqué le 07/12. La recette a suivi le 16/12 (§ 356, David : « Refaire le lot en 2.3.0 ») : lot régénéré avec le pilote 2.3.0, l'assertion VAM-A01 vérifie la Santé en points et réussit ; ✅ plus rien ne reste.
 
 **15/11/2026 — Un essai Shadowrun échoue par intermittence dans la suite complète.**
 `src/modules/session/components/fields/PanneauDeJet.shadowrun.test.tsx` › « une blessure grave impose le
@@ -17233,9 +17233,9 @@ photographie une vraie tablette pour chaque pilote.
   recette automatique, puis ce qui reste à l'œil, regroupé par installation (le poste seul, le
   projecteur et le Player Hub, une vraie tablette), et une ligne par essai pour rendre le
   résultat. Il se termine par les pièges, pour l'agent qui ajoute un essai.
-- **Le script** : `scripts/lancer-la-recette.ps1`. Il construit l'application, puis lance treize
-  fichiers e2e qui couvrent les chantiers 284 à 290 et le § 1 bis du 16/12, sur une instance
-  jetable. Les captures vont dans `output\recette\<date-heure>\`, jamais dans `documentation\`.
+- **Le script** : `scripts/lancer-la-recette.ps1`. Il construit l'application, puis lance quatorze
+  fichiers e2e qui couvrent les chantiers 284 à 290, le Cosm de Torg (267, ajouté le 16/12 à la
+  demande de David) et le § 1 bis du 16/12, sur une instance jetable. Les captures vont dans `output\recette\<date-heure>\`, jamais dans `documentation\`.
   Les écrans de référence ne tournent que si le Zenbook est l'écran principal. Options
   `-SansBuild` et `-Filtre`.
 - **Deux essais neufs** :
@@ -17267,15 +17267,54 @@ photographie une vraie tablette pour chaque pilote.
     vert seul) ;
   - `npx tsc -b` 0 ; eslint 0 sur les trois essais ;
   - types des trois essais vérifiés à part, puisque `tsc -b` ne couvre pas `e2e/`.
-  - Écrans de référence **non lancés** : le Zenbook n'était pas l'écran principal.
-- **Reste** : la partie « à l'œil » du guide, par David. Les écrans de référence, la prochaine
-  fois que le Zenbook sera principal.
+  - Écrans de référence **non lancés** au premier passage : le Zenbook n'était pas l'écran
+    principal.
+- **Suite du 16/12** (David : « Ajoute l'essai du Cosm de Torg au guide, fais le point 3 et le
+  point 4 ») :
+  - **Écrans de référence : 40 sur 40 verts**, Zenbook en principal, sans aucune image à
+    régénérer (Centre de liaison compris).
+  - **Cosm de Torg** : `e2e/clockSuitLeCosm.spec.ts`, qui existait depuis le § 332, entre dans la
+    recette ; 1/1 vert. Son essai à l'œil est au guide (partie A, point 5 ; la Fire en partie C).
+  - **Recette Vampire (VAM-A01)** : ce n'était pas une assertion à réécrire. Le lot
+    `output/campagnes-tests/vampire/` avait été fabriqué le 17/11 avec le pilote **2.0.0**, et son
+    personnage CORPS portait encore cinq cases. Lancé le 16/12, l'essai avait **deux** échecs :
+    VAM-A01, et « la correspondance échange les valeurs du personnage livré sans lier les dégâts »
+    (la fiche lie les dégâts case par case depuis `c218370a`, § 261-262). Le lanceur exige un
+    nombre exact d'échecs : la recette ne passait plus.
+  - **Lot refait avec le pilote 2.3.0** (David : « Refaire le lot en 2.3.0 ») :
+    - L'ancien lot est conservé dans `output/campagnes-tests/vampire-2026-11-17-pilote-2.0.0/`.
+    - `vampire.mjs` lit `Vampire-2.3.0` (157 champs) ; les textes du lot ne parlent plus de VAM-A01
+      comme d'un échec.
+    - Le cahier réécrit les cas qui décrivaient l'ancien pilote : COR-01 à COR-05, COR-09, FIC-01
+      et IMP-01. Ils décrivent la Santé en points (cases sans « X »), les dégâts superficiels
+      divisés par deux, les aggravés, la fiche HTML liée case par case et la régénération à l'étape
+      « Préparer ». **Ces cas sont NON TESTÉS** : l'essai de David du 18/11 portait sur l'ancien
+      lot.
+    - L'assertion VAM-A01 vérifie la Santé 6 sur 6 en points ; celle de la correspondance vérifie
+      les dix cases (« X/ » aller et retour).
+    - Le lanceur et le vérificateur n'admettent plus aucun échec.
+  - **Un avertissement de la Forge sur le pilote 2.3.0** : sa fiche ne dit pas où sont les armes
+    et leur portée (`tactical.armes`) ; au pupitre, le meneur tape la portée de chaque tir. L'essai
+    le nomme au lieu d'exiger zéro remarque, et `ANOMALIES-CONNUES.md` le dit.
+  - **Vérifié** : chaîne complète, générateur → `vampire-executer-tests.mjs` → vérificateur.
+    - 121 contrôles sur 121 (cinq fichiers de la configuration dédiée).
+    - 31 images et 2 WAV décodés hors ligne ; structure acceptée par l'utilitaire du greffon.
+    - Planches de rendus regardées ; textes changés relus ; relecture consignée sur la nouvelle
+      empreinte.
+    - Emballé : campagne `79750dc8…`, ZIP `9cf7b20b…` (3 038 098 octets), une seule campagne,
+      aucune anomalie.
+    - Régénéré une seconde fois le 16/12 à la demande de David (« Régénère la campagne de recette
+      Vampire avec le pilote 2.3.0 ») : même campagne à l'octet près (génération reproductible),
+      121 sur 121, ZIP `84c92199…` (3 038 104 octets ; seul le rapport du jour change).
+      2026-11-17-campagne-recette-vampire.md réécrit pour décrire le lot courant.
+- **Reste** : la partie « à l'œil » du guide, par David ; les cas du corps de la recette Vampire,
+  réécrits le 16/12, à jouer s'il le souhaite.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (13 fichiers e2e, captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
+| 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (14 fichiers e2e, Cosm de Torg compris ; écrans de référence 40/40 verts, Zenbook principal ; captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
 | 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |
 | 289 | **Les guides des joueurs** | § 354 ; livré le 14/12 : `documentation/Player Guides/`, un guide commun et 24 pages de jeux ; consigne de mise à jour posée (AGENTS, `finir-un-pilote`, 53) | Donner une page à un joueur, tablette en main, et noter les écarts | — |
 | 288 | **La taille des chiffres et du code (`.font-mono`)** | § 353 ; spécifié le 13/12 (10 critères, 6 tâches, trois décisions de David) : la règle du curseur « Chiffres et code » écrase depuis le 05/09 la taille écrite de tout texte en chasse fixe (≈ 345 lignes, 145 fichiers) ; correction d'une règle, curseur sur tous les chiffres, inventaire et captures relus par David avant le commit ; T1 (l'inventaire avant : 103 chiffres sur 103 à la taille de leur parent), T2 (la règle corrigée) et T3 (l'inventaire après, vignettes) faits le 13/12 ; **relu et accepté tel quel** ; T4 sans retouche (régénération des références laissée de côté, § 1 bis) ; T5 (guide 93) fait ; **livré, à essayer par David** | T6 : le cockpit en séance, une fiche, le combat, une tablette, un document avec du code ; le curseur « Chiffres et code » bougé puis remis (revue du 13/12 : le code des documents suit de nouveau le curseur) | David |
@@ -17299,7 +17338,7 @@ photographie une vraie tablette pour chaque pilote.
 | 270 | **Relecture du corpus de Cthulhu Hack** | § 335 ; 18 fiches sur 18 relues le 09/12 contre la réédition v1v3, 13 corrigées ; borne de l'invite de la Forge tenue après raccourci ; le pilote est conforme ; ✅ **doublon des fiches de déclin retiré le 09/12** (§ 337) ; corpus de NOC relu (§ 336) ; ligne remise à jour le 13/12 | — | — |
 | 269 | **Relecture du corpus de Rêve de Dragon** | § 334 ; 16 fiches sur 16 relues le 08/12 contre le livre 2.3.1, 13 corrigées ; borne de l'invite de la Forge tenue ; le jet du pilote était déjà juste ; ✅ **les deux écarts portés au pilote 2.1.0 le 09/12** (§ 337 : `aiInstructions`, Destinée bornée à 0-7 et Moral à −3/+3), réimporté et essayé par David ; corpus de Cthulhu Hack relu (§ 335) ; ligne remise à jour le 13/12 | — | — |
 | 268 | **Relecture du corpus de Nephilim** | § 333 ; 21 fiches sur 21 relues le 08/12 contre le livre et l'errata, 17 corrigées ; borne de l'invite de la Forge tenue ; ✅ **les deux écarts portés au pilote 2.1.0 le 09/12** (§ 337 : description de la jauge de Traque, suite d'une critique sur une approche), réimporté et essayé par David ; ligne remise à jour le 13/12 | — | — |
-| 267 | **Clock-OS suit le Cosm en cours de Torg** | § 332 ; livré et poussé le 08/12 (`724e4631`) : « Automatique » prend la famille du Cosm de la scène en cours, sinon de la campagne, chez le meneur, sur les tablettes, au Player Hub et sur l'Écran de table | Essai de David : un Cosm au cockpit, puis une scène en cours d'un autre Cosm | — |
+| 267 | **Clock-OS suit le Cosm en cours de Torg** | § 332 ; dans la recette du 16/12 (§ 356), 1/1 vert ; livré et poussé le 08/12 (`724e4631`) : « Automatique » prend la famille du Cosm de la scène en cours, sinon de la campagne, chez le meneur, sur les tablettes, au Player Hub et sur l'Écran de table | Essai de David : un Cosm au cockpit, puis une scène en cours d'un autre Cosm | — |
 | 266 | **Clock-OS — instruments visuels par famille de jeu** | § 331 ; **clos le 08/12**, essayé et approuvé par David sur la Fire, planches et Cosms de Torg compris ; T1 à T14 (07 et 08/12), dont les variantes de Torg par Cosm : horloge et minuteur séparés, choisis chacun dans une galerie à aperçus ; sept familles dessinées et suivies selon le jeu, **jusqu'aux tablettes, au Player Hub et, depuis l'essai sur la Fire du 08/12, à l'Écran de table** ; la roue de Rêve de Dragon porte les symboles du livre et le disque des aspects ; jauges réservoir et secteurs, signe ⚠ dès l'urgence ; une planche par famille sur deux thèmes ; mesuré hors ligne, sous mouvement réduit et dix minutes d'endurance sur PC ; manuel à jour | — (hors chantier : la ligne de la synthèse des pilotes ; le calendrier aux tablettes est devenu le § 351, livré le 13/12) | — |
 | 265 | **Le poids du moteur des fiches** | § 330 ; livré le 07/12 (56 → 13,6 Mo, cahier v1.1, greffon GM-OS Studio 0.1.1) ; ✅ **testé et approuvé par David le 07/12** | — | — |
 | 264 | **Vampire — l'armure et les blessures incapacitantes** | § 329 ; livré le 06/12, fini le 07/12 (e2e et captures du manuel) ; ✅ **testé et approuvé par David le 07/12** | — | — |
@@ -17370,7 +17409,7 @@ photographie une vraie tablette pour chaque pilote.
 | 199 | **Combat-OS — jet des adversaires et dégâts (Blade Runner, Dune, Alien, Cthulhu Hack)** | § 263 ; 🟢 **livré le 19/11, recette faite par David le 22/11** — T0 à T22 faits, T19 : quatre pilotes validés, captures finales relues, rien d'autre à réimporter. Détail : T0 à T4 faits le 19/11 (« Calculer » ne coche que la cible, essayé par David ; « Dernier jet » ne prend plus des succès pour des dégâts ; logique de l’attaque d’un adversaire ; jauges de la carte visibles ; audit, puis T21 / T22 : « Calculer » passe par la fiche d’un PJ, la console tient `hp`, « Calculer » et console masqués pour Dune ; T5 : la porte « Attaquer », visible jeu par jeu à partir de T9 ; T6 : dernière attaque retenue ; T7 : « Appliquer à [cible] » — lot 2 complet ; T8 : pilote Blade Runner 2.1.0, bestiaire relié ; T9 : « Attaquer » pour Blade Runner ; T20 : santé des créatures alignée — Blade Runner complet ; T10 à T12 : « Attaquer » une créature ou un humain d'Alien, coup préparé sur la cible — Alien complet ; T13 : bestiaire de Cthulhu Hack relu au livre ; T14 à T17 : pilote Cthulhu Hack 1.2.0, « Riposte », Armure des adversaires — Cthulhu Hack complet ; Blade Runner 2.1.0 et Cthulhu Hack 1.2.0 réimportés par David le 19/11 ; T18 : « Attaquer » un PNJ de Dune, attaque Dune sur la cible — Dune complet) ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 198 | **Vampire V5 — pilote 2.2.0, bestiaire et équipement** | 🟢 § 262 ; 23 créatures conformes rendues jouables (Santé du livre, groupements nommés), catalogue de 30 objets, corpus rectifié (p. 370) — 17/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 197 | **Vampire V5 — pilote 2.1.0, dégâts case par case** | 🟢 § 261 ; « / » et « X », Affaibli −2 dés, torpeur, régénération, cases de la fiche HTML reliées ; santé en points, VAM-A01 corrigé — 17/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
-| 196 | **Vampire V5 — campagne de recette** | 🟢 § 260 ; Le registre des absents, 12 séances, 6 ateliers, 53 cas ; 104 contrôles réussis, un échec Santé VAM-A01 — 17/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
+| 196 | **Vampire V5 — campagne de recette** | 🟢 § 260 ; Le registre des absents, 12 séances, 6 ateliers, 53 cas ; 104 contrôles réussis, un échec Santé VAM-A01 — 17/11 ; ✅ **essais validés par David le 06/12** (§ 321) ; **régénéré le 16/12 avec le pilote 2.3.0 : 121 contrôles sur 121** (§ 356) | — | — |
 | 195 | **Vampire V5 — pilote 2.0.0** | 🟢 § 259 ; jet à dés de Soif, Volonté et Exaltation, fiche du livre, fiche HTML reliée, corpus relu 24/24 — 17/11 ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 194 | **Vampire V5 — quatre ateliers visuels** | 🟢 § 258 ; thème, bannière, fiche / X et identité livrés le 17/11, contrôlés localement ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |
 | 193 | **Vampire V5 — index et table des matières** | 🟢 § 257 ; documents livrés le 16/11 : 174 + 552 entrées, six pages vérifiées visuellement ; ✅ **essais validés par David le 06/12** (§ 321) | — | — |

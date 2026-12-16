@@ -1,4 +1,5 @@
-// Lie le rapport aux octets réellement testés ; garde l'assertion VAM-A01 en échec.
+// Lie le rapport aux octets réellement testés. Depuis le lot 2.3.0 (16/12/2026), aucun échec
+// n'est toléré : VAM-A01, l'anomalie du lot 2.0.0, est corrigé et son assertion doit réussir.
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -14,12 +15,11 @@ if(run.stdout)process.stdout.write(run.stdout);if(run.stderr)process.stderr.writ
 assert.ok(fs.existsSync(report),'Rapport de test absent');
 const r=JSON.parse(fs.readFileSync(report,'utf8'));
 const failed=r.testResults.flatMap(s=>s.assertionResults??[]).filter(t=>t.status==='failed');
-assert.equal(failed.length,1,'Tout nouvel échec bloque la livraison');
-assert.ok(failed[0].fullName.includes('[VAM-A01]'),'Échec non autorisé par le registre des anomalies');
-assert.equal(r.numFailedTests,1);assert.equal(r.numPendingTests,0);assert.equal(run.status,1,'La suite conserve bien son code d’échec');
+assert.deepEqual(failed.map(t=>t.fullName),[],'Tout échec bloque la livraison');
+assert.equal(r.numFailedTests,0);assert.equal(r.numPendingTests,0);assert.equal(run.status,0,'La suite doit réussir');
 assert.equal(empreinte(fs.readFileSync(archive)),before,'Archive modifiée pendant les essais');
 const sources=['outils/campagnes-de-recette/vampire.test.ts','outils/campagnes-de-recette/vitest-vampire.config.mts'];
 const binding={archive:pr.campagne,rapportSha256:empreinte(fs.readFileSync(report)),sources:sources.map(fichier=>({fichier,sha256:empreinte(fs.readFileSync(fichier))})),
- controles:r.numTotalTests,reussis:r.numPassedTests,echecs:r.numFailedTests,conformiteGlobale:false,anomalies:[{id:'VAM-A01',statut:'ÉCHEC CONSTATÉ',test:failed[0].fullName,attendu:6,observe:5}],importElectron:false,hubReseau:false};
+ controles:r.numTotalTests,reussis:r.numPassedTests,echecs:r.numFailedTests,conformiteAutomatique:true,conformiteGlobale:false,anomalies:[],anomaliesCorrigees:[{id:'VAM-A01',lot:'2026-11-17, pilote 2.0.0',corrigePar:'pilote 2.1.0'}],importElectron:false,hubReseau:false};
 fs.writeFileSync(path.join(dir,'verification-tests-liaison.json'),JSON.stringify(binding,null,2)+'\n');
-console.log(`${r.numPassedTests} contrôles réussis ; 1 ÉCHEC conservé : VAM-A01, cinq cases au lieu de six. Le lot reste PRÉPARÉ, pas déclaré conforme en application.`);
+console.log(`${r.numPassedTests} contrôles réussis sur ${r.numTotalTests}, aucun échec. Le lot reste PRÉPARÉ : import Electron et recette humaine non exécutés.`);

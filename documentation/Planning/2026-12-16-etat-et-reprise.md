@@ -109,3 +109,22 @@ relancer `.\scripts\lancer-la-recette.ps1 -Filtre ecrans` une fois le Zenbook en
   - sous `Stop`, la première ligne qu'un outil Node écrit sur sa sortie d'erreur arrête le
     script (la construction a été coupée en plein milieu ; Vite a fini seul).
 
+### Suite : Cosm de Torg, écrans de référence, recette Vampire
+
+David : « Ajoute l'essai du Cosm de Torg au guide, fais le point 3 et le point 4 » (registre § 356).
+
+- Le Cosm de Torg est dans le guide (partie A, point 5) et dans la recette
+  (`e2e/clockSuitLeCosm.spec.ts`, 1/1).
+- Écrans de référence, Zenbook principal : 40/40, aucune image à refaire.
+- **La recette Vampire est refaite avec le pilote 2.3.0** (David : « Refaire le lot en 2.3.0 »).
+  - Le lot du 17/11 venait du pilote 2.0.0 ; il est conservé à part.
+  - 121 contrôles sur 121.
+  - Les cas du corps sont réécrits ; ils sont NON TESTÉS.
+  - La Forge avertit que la fiche 2.3.0 ne dit pas où sont les armes.
+  - Lot emballé : `output/campagnes-tests/vampire/Vampire-Le-registre-des-absents-Recette.zip`.
+  - Régénéré une seconde fois à la demande de David (« Régénère la campagne de recette Vampire
+    avec le pilote 2.3.0 ») : même campagne à l'octet près, 121 sur 121, ZIP `84c92199…`. Le
+    document `2026-11-17-campagne-recette-vampire.md` décrit désormais le lot courant.
+- Piège : **une recette garde le pilote de sa fabrication.** Un pilote corrigé ensuite laisse le
+  lot rouge sans que rien ne le signale, tant que personne ne le relance. Relancer
+  `vampire-executer-tests.mjs` (et ses pareils) après chaque nouvelle version d'un pilote.

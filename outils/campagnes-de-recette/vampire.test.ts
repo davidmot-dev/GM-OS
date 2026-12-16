@@ -28,8 +28,9 @@ describe('Vampire — campagne réellement livrée',()=>{
  it('manifeste natif, pilote et unique archive de campagne',()=>{
   expect(nexusService.validateManifest(m)).toEqual([]);expect(m.campaignId).toBe(s.campaign.id);
   expect(fs.readdirSync(dir).filter(f=>f.endsWith('.gmos'))).toEqual([nom]);
-  expect(pilote.id).toBe('custom-1794902116143');expect(pilote.version).toBe('2.0.0');expect(fiche.id).toBe('tpl-1794902116144');
-  expect(controlerLePilote(pilote,fiche)).toEqual([]);expect(fiche.sections.flatMap(x=>x.fields)).toHaveLength(137);
+  expect(pilote.id).toBe('custom-1794902116143');expect(pilote.version).toBe('2.3.0');expect(fiche.id).toBe('tpl-1794902116144');
+  // Pilote 2.3.0 (portées du § 349) : un seul avertissement connu, la fiche ne dit pas où sont les armes.
+  expect(controlerLePilote(pilote,fiche)).toEqual([expect.objectContaining({gravite:'avertissement',ou:'tactical.armes'})]);expect(fiche.sections.flatMap(x=>x.fields)).toHaveLength(157);
   expect(modulesDuPilote(pilote,'systems/vampire').modules).toEqual([]);
  });
  it('tous les médias sont embarqués avec leur empreinte et sans chemin privé',()=>{
@@ -61,7 +62,7 @@ describe('Vampire — campagne réellement livrée',()=>{
  });
  it('tous les champs du pilote ont leur type et leurs bornes, PNJ compris',()=>{
   const fields=new Map(fiche.sections.flatMap(x=>x.fields).map(f=>[f.id,f]));
-  for(const p of [...pcs,...s.entities]){expect(Object.keys(p.sheetData!)).toHaveLength(137);for(const [key,value]of Object.entries(p.sheetData!)){const f=fields.get(key)!;expect(f,key).toBeDefined();expect(typeof value).toBe(['number','gauge','rating'].includes(f.type)?'number':f.type==='checkbox'?'boolean':'string');if(typeof value==='number'){if(f.min!==undefined)expect(value).toBeGreaterThanOrEqual(f.min);if(f.max!==undefined)expect(value).toBeLessThanOrEqual(f.max);}}
+  for(const p of [...pcs,...s.entities]){expect(Object.keys(p.sheetData!)).toHaveLength(157);for(const [key,value]of Object.entries(p.sheetData!)){const f=fields.get(key)!;expect(f,key).toBeDefined();expect(typeof value).toBe(['number','gauge','rating'].includes(f.type)?'number':f.type==='checkbox'?'boolean':'string');if(typeof value==='number'){if(f.min!==undefined)expect(value).toBeGreaterThanOrEqual(f.min);if(f.max!==undefined)expect(value).toBeLessThanOrEqual(f.max);}}
    expect(p.sheetData!.sante).toBe(santeDeDepart(pilote.combat!.santeDeDepart,k=>valeurDuChamp(p.sheetData!,k)));
    expect(p.sheetData!.volonte).toBe(Number(p.sheetData!.resolution)+Number(p.sheetData!.sang_froid));
   }
@@ -70,11 +71,13 @@ describe('Vampire — campagne réellement livrée',()=>{
  it('la santé sérialisée provient du constructeur réel, sans état interne inventé',()=>{
   for(const p of [...pcs,...s.entities]){const g={...fiche,sections:fiche.sections.map(x=>({...x,fields:x.fields.map(f=>({...f,defaultValue:p.sheetData![f.id]}))}))};expect(p.healthSystem).toEqual(naissanceDansLeJeu(pilote,g).healthSystem);}
  });
- it('[VAM-A01] conformité Santé : le profil CORPS doit avoir six cases, pas les cinq génériques',()=>{
-  // Assertion conservée en ÉCHEC tant que le pilote choisit boxes sans casesDeSante.
-  // L'emballage signale explicitement cet unique défaut connu, il ne l'annonce pas réussi.
+ it('[VAM-A01] conformité Santé : le profil CORPS naît à Vigueur + 3, en points, sans dégât',()=>{
+  // VAM-A01 (lot du 17/11, pilote 2.0.0 : cinq cases génériques) est corrigé par le pilote 2.1.0 ;
+  // lot régénéré le 16/12 avec le 2.3.0. L'assertion garde le nom de l'anomalie qu'elle surveille.
   const attendu=santeDeDepart(pilote.combat!.santeDeDepart,k=>valeurDuChamp(corps.sheetData!,k));
-  expect((corps.healthSystem!.data.boxes as unknown[]).length).toBe(attendu);
+  expect(attendu).toBe(6);
+  expect(corps.healthSystem).toMatchObject({type:'hp',data:{current:attendu,max:attendu}});
+  expect(corps.sheetData!.sante_degats).toBe('');
  });
  it.each([
   [{attribut:'dexterite',competence:'melee'},{},5,2],
@@ -121,10 +124,14 @@ describe('Vampire — campagne réellement livrée',()=>{
  it('les dix résultats de Compulsion suivent les classes du livre',()=>{
   expect(Array.from({length:10},(_,i)=>compulsionAleatoire(i+1).nom)).toEqual(['Soif','Soif','Soif','Domination','Domination','Destruction','Destruction','Paranoïa','Paranoïa','Compulsion de clan']);
  });
- it('la correspondance échange les valeurs du personnage livré sans lier les dégâts / X',()=>{
+ it('la correspondance échange les valeurs du personnage livré, dégâts case par case compris',()=>{
   const table=lireLaCorrespondance(fs.readFileSync('docs/systems/vampire/fiche/correspondance.json','utf8'))!;
   const html=versLaFiche(rec,table);expect(html['skills.melee']).toBe(2);expect(html['specialties.melee']).toBe('Couteaux');expect(html['tracks.hunger']).toBe(2);
-  expect(Object.keys(html).some(k=>k.startsWith('damage.'))).toBe(false);
+  // Depuis le 17/11 au soir (c218370a, § 261-262), les dix cases de Santé suivent « Dégâts de Santé ».
+  expect(Array.from({length:10},(_,i)=>html[`damage.health.${i+1}`])).toEqual(Array(10).fill('intact'));
+  const blesse=versLaFiche({...rec,sheetData:{...rec.sheetData!,sante_degats:'X/'}},table);
+  expect([1,2,3].map(i=>blesse[`damage.health.${i}`])).toEqual(['aggravated','superficial','intact']);
+  expect(versGmOs(blesse,table).sheetData.sante_degats).toBe('X/');
   const retour=versGmOs({...html,'skills.melee':4,'specialties.melee':'Contrôle de recette'},table).sheetData;
   expect(retour.melee).toBe(4);expect(retour.melee_specialites).toBe('Contrôle de recette');expect(rec.sheetData!.melee).toBe(2);
  });
