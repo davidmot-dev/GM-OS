@@ -66,6 +66,11 @@ guides dans [User Guides](../User%20Guides/00-Index-des-guides.md).
     `npx playwright test e2e/capturesDesGuidesDesJoueurs.spec.ts -g "<Jeu>"` (sans `-g`, les 22
     jeux, environ six minutes) ; le personnage de démonstration de chaque jeu est dans
     `e2e/personnagesDesJeux.ts`, qu'un nouveau pilote complète ;
+  - **Maléfices** (ajouté le 16/12/2026) : son pilote n'est pas au premier niveau
+    d'`Export Dirvers/` (le fichier `Maléfice_driver_…` qui s'y trouve contient Alien). Copier
+    `Export Dirvers\corriges\Malefices-2.3.0.gmos-driver` seul dans un dossier, puis
+    `$env:GMOS_PILOTES_DES_JEUX="<ce dossier>"` avant la commande ci-dessus. BRP SRD n'a pas de
+    personnage : c'est un système de référence (décision de David, 16/12) ;
   - le guide commun (`tablette-des-joueurs*.jpg`) :
     `$env:GMOS_SORTIE_CAPTURES_MANUEL="<dépôt>\documentation\Player Guides\captures"` puis
     `npx playwright test e2e/capturesDuManuel.spec.ts --grep "la séance commence|tablette-des-joueurs"`.

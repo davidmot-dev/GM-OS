@@ -310,4 +310,46 @@ export const PERSONNAGES_DES_JEUX: PersonnageDeDemonstration[] = [
             approuvees: ['provocation'],
         },
     },
+    {
+        /*
+          Maléfices (2026-12-16, demande de David) : Clémence Aubertin, photographe à Montmartre en
+          1902. Composée sur la création du livre de base (fiche de règles « Composition de la fiche
+          de personnage », p. 129-134) : Spiritualité et Rationalité se partagent 22 points, quatre
+          lames du Destin avec leur orientation (cinq seulement avec la Roue de la Fortune), un point
+          de Destin ; Fluide et modificateurs de pratique laissés à leurs valeurs de départ (5, 0, 0),
+          faute d'avoir relu l'effet de chaque lame. Ni la Chance ni la Mort parmi les lames : le jet reste celui
+          du livre, sans exception. La section du meneur est remplie EXPRÈS : la tablette ne doit
+          jamais la montrer (`caviarderPourLesJoueurs`, § 345). Aucune lame ne porte la Constitution
+          sous 9 : les Aptitudes physiques ne baissent pas.
+          Le pilote n'est pas au premier niveau d'`Export Dirvers/` (le fichier `Maléfice_driver_…`
+          qui s'y trouve contient Alien) : captures avec `GMOS_PILOTES_DES_JEUX` sur un dossier qui
+          ne contient que `corriges/Malefices-2.3.0.gmos-driver`.
+        */
+        corpusId: 'malefices', slug: 'malefices', personnage: 'Clémence Aubertin',
+        sheetData: {
+            nom: 'Aubertin', prenom: 'Clémence', lieu_date_naissance: 'Nancy, le 14 mars 1871', age: 31,
+            nationalite: 'Française', profession: 'Photographe', residence: 'Paris, rue Lepic (Montmartre)',
+            milieu_social: 'Petite bourgeoisie',
+            constitution_score: 13, constitution_depart: 14,
+            aptitudes_physiques: 9, perception: 13, habilete: 12, culture_generale: 11,
+            spiritualite: 9, rationalite: 13,
+            lame_destin_1: 'VI. Le Médium — positive : elle voit ce que la plaque révèle',
+            lame_destin_2: 'XIV. L’Archiviste — positive : rien ne se perd dans ses carnets',
+            lame_destin_3: 'XVIII. La Lune Noire — négative : un deuil jamais fait',
+            lame_destin_4: 'IV. Adam — positive : l’esprit pratique',
+            lame_destin_5: '',
+            points_destin: 1,
+            enfance: 'Fille d’un imprimeur lorrain, partie de Nancy pour Paris après la mort de son frère.',
+            vie_adulte: 'Apprentie chez un portraitiste du boulevard, puis son propre atelier depuis 1898.',
+            loisirs: 'Les promenades au cimetière de Montmartre, les cours publics de la Sorbonne.',
+            singularite: 'Ne se sépare jamais de son appareil à soufflet.',
+            orientation_politique: 'Républicaine modérée.',
+            orientation_religieuse: 'Baptisée, ne pratique plus.',
+            position_fantastique: 'Sceptique, mais une plaque de 1899 montre une silhouette qu’elle ne s’explique pas.',
+            autres_elements: 'Vend des portraits mortuaires pour payer le loyer de l’atelier.',
+            lame_secrete: 'XX. Le Grand Livre', fluide: 5, modificateur_magie_blanche: 0, modificateur_magie_noire: 0,
+            notes: 'La silhouette de la plaque de 1899 est celle de son frère.',
+        },
+        composantes: ['perception'],
+    },
 ];

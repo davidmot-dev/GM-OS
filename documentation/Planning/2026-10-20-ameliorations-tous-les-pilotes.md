@@ -995,6 +995,22 @@ PNJ lit la Détermination de sa fiche, alors qu'un PNJ la remplace par 3 Menace 
 
 ## Maléfices
 
+🟢 **16/12/2026 — corrigé le même jour (registre, § 1 bis du 16/12) ; essai sur vraie tablette attendu.**
+
+- **La tablette** offre le panneau de jet de Maléfices : `reglePropre` est posé pour `jet.malefices`.
+- **Le pupitre** reste en Sauvegarde.
+- **Le menu Tirage** (avantage, désavantage) est retiré du panneau, chez le meneur comme sur la tablette.
+- **Un échec** ne s'écrit plus « 1 fléau ».
+- **Vérifié.** Huit essais neufs, rouges avant le correctif. Les quatre captures de tablette de Clémence Aubertin sont prises après le correctif.
+
+🔴 **16/12/2026 — sur la tablette, le joueur reçoit des Sauvegardes au lieu du jet de Maléfices (registre, § 1 bis du 16/12) : constaté, pas corrigé.**
+
+- **Comment c'est apparu.** Le défaut est visible depuis que Maléfices a son personnage de démonstration (Clémence Aubertin, `e2e/personnagesDesJeux.ts`, § 355). L'onglet « Lancer un test » montre une carte par capacité, avec Normal, Avantage et Désavantage.
+- **La cause.** `estUneSauvegarde` (`src/modules/dice/lectureDuPilote.ts`) ne reconnaît que `jet.pendragon` comme un d20 jugé par son jeu.
+- **Ce qui n'est pas touché.** Le panneau de jet du meneur, essayé par David le 09/12, lit bien `jet.malefices`.
+- **Ce qui reste à vérifier.** Le pupitre applique la même règle.
+- **Reste.** Poser `reglePropre` pour `jet.malefices`, puis refaire les captures de test.
+
 🟠 **12/12/2026 — portées du pilote 2.3.0 (registre § 349, [chantier de l’échelle des cartes et des portées](2026-12-12-echelle-des-cartes-et-portees.md), T21) : livré, réimporté par David le 12/12, essai attendu.** Mesure selon la portée de l’arme ; la fiche n’a pas de champ de portée des armes : la portée se tape au pupitre (la Forge l’avertit). Source : p. 227, 230 (combat à distance) ; une portée s’écrit « 5/30 » (pistolet), « 50/200 » (fusil de guerre). Fichier `Export Dirvers/corriges/Malefices-2.3.0.gmos-driver`, réimporté avec « Remplacer » le 12/12 ; seul le bloc `tactical` et la version changent (contrôlé par `outils/portees/finir_les_portees.mjs` et `outils/portees/portees.test.ts`). Décrit dans la [page du jeu](../User%20Guides/54-Jeu-Malefices.md).
 
 **09/12/2026 — pilote 2.0.0 livré, réimporté et essayé par David le même jour (registre § 340 à § 342).** David exporte le pilote forgé le jour même ; le contrôle le trouve **sans jet** (le groupe `jet` de la Forge avait échoué en silence, voir les améliorations communes), avec une initiative à 27 au lieu de 13, cinq champs en double et les secrets du meneur visibles. Demande : « tout d'un coup, section réservée au MJ ». Le [pilote 2.0.0](../../Export%20Dirvers/corriges/Malefices_driver_gmos_finir.gmos-driver), écrit par `outils/malefices/finir_malefices.py`, garde ses identifiants : réimporter avec **Remplacer**.

@@ -73,8 +73,12 @@ reporter, puis choisit ce report dans l'attaque.
 d'Antonin se jette sous 15 − 2 = 13 ; un 10 la réussit. L'attaque d'Antonin, moyenne 13 et
 biographie +1, se jette ensuite sous 13 + 1 − 3 = 11.
 
-Depuis la **tablette**, le joueur lance une capacité telle quelle ; le résultat est jugé de même,
-lames et Constitution comprises.
+Depuis la **tablette**, le joueur a **le même panneau** (depuis le 16/12/2026) : capacité,
+biographie, modificateur, Affrontement, lames de la Chance et de la Mort, relance par le Destin ;
+le résultat est jugé de même, Constitution comprise. Jusque-là, la tablette ne proposait que la
+capacité, en « Sauvegarde » avec Avantage et Désavantage, que le meneur lançait telle quelle. Le
+panneau n'offre plus de **Tirage** (avantage, désavantage) : le livre n'en a pas. Un échec ne
+s'affiche plus « 1 fléau ».
 
 ## La confrontation au surnaturel (p. 237-239) — chez le meneur seul
 

@@ -15,6 +15,12 @@
 | **Réserves communes** | Aucune |
 | **Modules du jeu** | Aucun |
 
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Clémence Aubertin sur la tablette](captures/jeu-malefices-tablette-synthese.jpg) | ![Ma fiche : la fiche Maléfices de Clémence Aubertin, sur la tablette](captures/jeu-malefices-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
 ---
 
 ## Lancer un test
@@ -32,6 +38,14 @@ Fiche › **Lancer un test**.
    - sous une **Constitution de 9**, vos Aptitudes physiques baissent d'elles-mêmes : la carte
      affiche « Constitution −N ».
 3. **Lancer**.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet de Clémence Aubertin : Perception 13, biographie et modificateur à 0](captures/jeu-malefices-tablette-test.jpg) | ![Le même panneau après Lancer : le d20, le degré et la relance par le Destin](captures/jeu-malefices-tablette-resultat.jpg) |
+| *Le jet préparé* | *Le jet lancé* |
+
+Il n'y a ni avantage ni désavantage : Maléfices ne double pas son d20.
 
 | Le dé | Résultat |
 | :--- | :--- |
@@ -96,4 +110,9 @@ avec l'arme.
 
 *Page écrite le 2026-12-14 d'après le pilote 2.3.0 : la section « Fiche du meneur (secret) » est
 retirée de la vue joueur (`sectionsDuJoueur`) et les cartes de confrontation et de Grand Art sont
-masquées sur la tablette (`regleMalefices && !pourLesJoueurs`). Non essayée sur tablette réelle.*
+masquées sur la tablette (`regleMalefices && !pourLesJoueurs`). Non essayée sur tablette réelle.
+Captures ajoutées le 2026-12-16 (Clémence Aubertin, `e2e/personnagesDesJeux.ts`), qui montrent le
+haut de la vue synthétique et la première page de Ma fiche ; la section du meneur de ce personnage
+est remplie exprès, pour qu'une capture la trahisse si elle partait vers la tablette. Jusqu'au
+16/12, l'onglet Lancer un test montrait des Sauvegardes (Normal, Avantage, Désavantage) au lieu
+de ce panneau ; corrigé ce jour-là (registre, § 1 bis du 16/12), captures du test prises après.*

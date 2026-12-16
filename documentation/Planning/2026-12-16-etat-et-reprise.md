@@ -18,14 +18,56 @@
 - **Non commité** : `scripts/hooks/pre-push`, `scripts/hooks/pre-push.test.mjs`, le registre, la
   note du 15/12 et celle-ci.
 
+- **Les commits.** Crochet et essai dans `44bfd31a`, documentation dans `68f76542` : les deux sont
+  poussés et validés, le distant égale le local.
+- **Le personnage de démonstration de Maléfices** (registre § 355, suite du 16/12). David : « pour
+  Maléfices mais pas BRP SRD qui est un système de référence ».
+  - Clémence Aubertin est ajoutée à `e2e/personnagesDesJeux.ts`.
+  - Deux captures dans `Player Guides/captures/` (vue synthétique et Ma fiche), et
+    `10-Jeu-Malefices.md` illustré.
+  - `00-Index.md` dit comment les refaire : `GMOS_PILOTES_DES_JEUX` sur une copie seule de
+    `corriges/Malefices-2.3.0.gmos-driver`.
+- **Un défaut trouvé en chemin** (§ 1 bis du 16/12, et synthèse des pilotes, section Maléfices).
+  - Sur la tablette, Maléfices offre des Sauvegardes (Avantage, Désavantage) au lieu de son jet.
+    La cause : `estUneSauvegarde` ne reconnaît que Pendragon comme un d20 jugé par son jeu.
+  - Non corrigé : cela touche `src/`.
+  - La page du guide signale l'écart, et l'onglet de test n'est pas photographié.
+- **Non commité** : `e2e/personnagesDesJeux.ts`, les deux captures, `10-Jeu-Malefices.md`,
+  `00-Index.md`, le registre, la synthèse des pilotes et cette note.
+
 ## Par quoi reprendre
 
-Si David le demande : commiter le crochet et son essai (un commit `fix(git)`), puis la
-documentation. Le premier push qui suivra passera par le nouveau crochet : ne rien commiter
-pendant sa validation, et vérifier par `git ls-remote origin refs/heads/production` qu'il a bien
-envoyé ce qu'il annonce.
+**Le jet de Maléfices sur la tablette est corrigé** (David : « GM-OS est fermé, corrige le jet de
+Maléfices » ; registre, § 1 bis du 16/12).
+
+- La tablette a le panneau de jet : `reglePropre` est posé pour `jet.malefices`
+  (`lectureDuPilote.ts`).
+- Le pupitre reste en Sauvegarde (`DiceBoard.tsx`).
+- Le menu Tirage est retiré du panneau pour Maléfices (`PanneauDeJet.tsx`).
+- « 1 fléau » ne s'écrit plus sous un échec (`malefices.ts`, `grandJeuDeMalefices.ts`).
+- Huit essais neufs.
+- Les quatre captures de Clémence Aubertin sont prises, et les guides 10 et 54 sont à jour.
+- **Non commité.**
+
+Premier geste : l'essai de David sur une vraie tablette, avec un PJ de Maléfices. Il doit voir le
+panneau de jet complet, sans Avantage ni Désavantage, et la relance par le Destin.
+
+Le crochet `pre-push` corrigé a déjà servi une fois, sans rien bloquer (`40c60e69..68f76542`) ;
+au prochain push, toujours vérifier par `git ls-remote origin refs/heads/production` ce qui est
+parti.
 
 ## Ce qu'il ne faut pas repayer
+
+- **Un d20 « sous ou égal » est pris pour une Sauvegarde** (`estUneSauvegarde`) tant que son jeu
+  ne pose pas `reglePropre`. Un pilote neuf qui juge son d20 lui-même (Pendragon, Maléfices) doit
+  y être ajouté, et le pupitre vérifié : sans garde, un pilote en `count-success` y tombe en
+  réserve de dés.
+- **`fails` compte des « fléaux »** (les 1 d'une réserve), que le panneau affiche. Une règle de jeu
+  qui rend un seul d20 met `fails: 0`, même sur un échec.
+
+- **Le fichier `Export Dirvers/Maléfice_driver_gmos_1796818172056` contient Alien.** Le pilote de
+  Maléfices est `corriges/Malefices-2.3.0.gmos-driver` : à toujours lire `gameDriver.name` dans le
+  `state.json` avant de se fier à un nom de fichier.
 
 - **Le message d'un push ne dit pas ce qui est parti.** `0730ff10..18bdcf26` s'affiche même quand
   GitHub reçoit un commit plus récent. Seul `git ls-remote` fait foi.

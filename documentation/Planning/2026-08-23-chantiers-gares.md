@@ -438,6 +438,58 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**16/12/2026 — Sur la tablette, Maléfices offre des Sauvegardes au lieu de son jet (vu au § 355).** ✅ **Corrigé le même jour — voir la fin de l'entrée.**
+- **Ce qui se voit.** Dans la capture de Clémence Aubertin, l'onglet « Lancer un test » montre
+  « Sauvegardes », une carte par capacité, avec Normal, Avantage et Désavantage. Ce ne sont pas des
+  règles de Maléfices. La page `Player Guides/10-Jeu-Malefices.md` décrit pourtant le panneau de
+  jet : biographie, modificateur, lames de la Chance et de la Mort, Affrontement, relance par le
+  Destin.
+- **La cause.** `estUneSauvegarde` (`src/modules/dice/lectureDuPilote.ts:49`) prend tout jet
+  « un d20, sous ou égal » pour une Sauvegarde. La seule exception est un jeu qui juge son dé
+  lui-même (`reglePropre`). `decrireLeJetDuPilote` ne pose ce drapeau que pour `jet.pendragon`,
+  pas pour `jet.malefices`. Sur la tablette, `HubCharacterSheet.tsx` (`jetDuJoueur`) écarte donc le
+  panneau de jet, et `lireLesJetsDeLaFiche` offre les capacités en Sauvegardes. C'est le défaut que
+  Pendragon a payé le 02/12.
+- **Ce que la recette n'a pas vu.** Le pupitre (`DiceBoard`) applique la même règle et est à
+  vérifier. Le panneau de jet du meneur passe par `resoudreLeJetDeFiche`, qui lit
+  `jet.malefices` : c'est lui que David a essayé le 09/12.
+- **Correction probable.** Poser `reglePropre` aussi pour `jet.malefices`, avec un essai à la
+  manière de Pendragon. Puis refaire les captures de test et de résultat.
+- **État.** Non corrigé : cela touche `src/`, à faire sur demande de David.
+
+✅ **Corrigé le 16/12/2026.** David : *« GM-OS est fermé, corrige le jet de Maléfices »*.
+- **La tablette.** `decrireLeJetDuPilote` (`lectureDuPilote.ts`) pose `reglePropre` pour
+  `jet.malefices`, comme pour Pendragon. La tablette offre donc le panneau de jet : capacité,
+  biographie, modificateur, Affrontement, Chance et Mort, relance par le Destin. Les Sauvegardes
+  ne sont plus proposées, et une demande composée par le meneur part en test.
+- **Le pupitre.** Il reste en Sauvegarde pour Maléfices (`DiceBoard`, garde explicite), comme
+  depuis le 09/12 ; sans cette garde, il serait tombé en réserve de dés.
+- **L'ancien chemin.** Une Sauvegarde demandée n'est plus résolue pour le pilote 2.3.0.
+  `resoudreLeJetDeFiche` garde le jugement de Maléfices pour un pilote qui nommerait le moteur
+  `sauvegarde`.
+- **Deux défauts du même panneau, vus sur les captures et corrigés avec lui.**
+  - Le menu **Tirage** (avantage, désavantage) s'offrait aussi chez le meneur : Maléfices en est
+    retiré, comme Torg, RuneQuest et COC (`avantagePossible`, `PanneauDeJet.tsx`).
+  - Chaque échec s'écrivait **« 1 fléau »** : `resultatDeMalefices` et `resultatDeConfrontation`
+    rendaient `fails: 1`, que le panneau compte comme les 1 d'une réserve. Ils rendent `fails: 0`,
+    comme Pendragon.
+- **Vérifié.**
+  - Essais neufs, rouges avant les correctifs :
+    - `lectureDuPilote.test.ts`, 4 essais : pas une Sauvegarde, pas de capacités en Sauvegardes,
+      demande en test, et sans `malefices` le même d20 reste une Sauvegarde ;
+    - `maleficesAuPupitre.test.tsx` : le pupitre en Sauvegarde ;
+    - `PanneauDeJet.malefices.test.tsx`, 3 essais : pas de Tirage, particulière à 3 sous 13,
+      pas de fléau.
+  - `jetDepuisLaFiche.test.ts` adapté : le pilote 2.3.0 n'est plus résolu en Sauvegarde, et un
+    pilote `engine: 'sauvegarde'` garde les trois règles.
+  - Dés, panneau, tablette, synchronisation et combat : 343 fichiers et 3 603 essais. `npx tsc -b`
+    et eslint sont propres.
+  - `npm run build`, puis l'essai des captures (Edge en 768×1024) : quatre captures relues, dont
+    « 6 sur 13 — Réussite » avec la relance par le Destin.
+  - Guides mis à jour : la page des joueurs 10 (tableau du test, avertissement retiré) et le manuel
+    du meneur 54.
+- **Reste.** L'essai de David sur une vraie tablette, avec un PJ de Maléfices.
+
 **15/12/2026 — La vue synthétique de la tablette écrit « undefined » dans un champ vide (vu au § 355).** `src/components/hub/HubCharacterSheet.tsx`, rendu des champs de section : `affiche` vaut `valeursVues[field.id] ?? field.defaultValue`, puis s'écrit `String(affiche)` (et `String(value)` pour une jauge). Un champ texte sans valeur **ni** `defaultValue` s'écrit donc « undefined » sous les yeux du joueur ; les champs qui ont une valeur par défaut restent vides. Visible dans les captures `documentation/Player Guides/captures/jeu-{alien,blade-runner,crimes,noc,star-trek,symbaroum}-tablette-synthese.jpg`. Un PJ réel dont la fiche n'a pas rempli tous ses champs le verra aussi. Correction possible : écrire `''` (ou un tiret) quand la valeur est `undefined`.
 ✅ **Corrigé le 15/12** (David : « Corrigé le defaut », GM-OS fermé) : `texteDuChamp` dans `HubCharacterSheet.tsx` écrit une chaîne vide pour `undefined` ou `null`, au champ comme à la jauge. Essai `src/components/hub/HubCharacterSheet.champsVides.test.tsx` rouge d'abord (« Grade » et « Tension » écrivaient « undefined »), vert ensuite ; `src/components/hub` 13 fichiers, 84 essais ; `npx tsc -b`, eslint ; `npm run build`, puis les captures des six jeux refaites et relues : plus aucun « undefined ».
 
@@ -17150,12 +17202,33 @@ photographie une vraie tablette pour chaque pilote.
   noté au § 1 bis, **corrigé le même jour** à la demande de David, et les six captures refaites.
 - **Reste** : Maléfices et BRP SRD n'ont pas de personnage de démonstration, donc pas de capture ;
   les captures ont été prises en 768×1024 dans Edge, pas sur une vraie tablette.
+- ✅ **16/12/2026 — Maléfices a son personnage.** David : *« Crée un personnage de démonstration pour
+  Maléfices mais pas BRP SRD qui est un système de référence »*. **BRP SRD n'en aura pas**
+  (décision de David).
+  - **Le personnage.** Clémence Aubertin, photographe à Montmartre en 1902, ajoutée à
+    `e2e/personnagesDesJeux.ts`. Elle est composée sur la fiche de règles « Composition de la fiche
+    de personnage » :
+    - Spiritualité 9 et Rationalité 13, qui se partagent 22 points ;
+    - quatre lames du Destin avec leur orientation, sans la Chance ni la Mort ;
+    - un point de Destin ;
+    - Fluide et modificateurs de pratique à leurs valeurs de départ ;
+    - une section du meneur remplie exprès.
+  - **Le pilote.** Il n'est pas au premier niveau d'`Export Dirvers/`, car le fichier
+    `Maléfice_driver_gmos_1796818172056` contient Alien : la recette du 09/12 l'avait déjà écarté.
+    Les captures sont prises avec `GMOS_PILOTES_DES_JEUX` sur une copie seule de
+    `corriges/Malefices-2.3.0.gmos-driver`. La procédure est dans `Player Guides/00-Index.md`.
+  - **Les captures.** L'essai passe (1 test, 22 s). `10-Jeu-Malefices.md` reçoit la vue synthétique
+    et Ma fiche. Les valeurs ont été relues sur la fiche agrandie : Constitution 13, Spiritualité 9,
+    Rationalité 13.
+  - **Un défaut trouvé en chemin, porté au § 1 bis (16/12).** L'onglet « Lancer un test » montrait
+    des Sauvegardes au lieu du jet de Maléfices. ✅ Corrigé le même jour à la demande de David, et
+    les captures du test et du résultat ont été prises après : quatre captures pour Maléfices.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices et BRP SRD attendent un personnage de démonstration | — |
+| 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |
 | 289 | **Les guides des joueurs** | § 354 ; livré le 14/12 : `documentation/Player Guides/`, un guide commun et 24 pages de jeux ; consigne de mise à jour posée (AGENTS, `finir-un-pilote`, 53) | Donner une page à un joueur, tablette en main, et noter les écarts | — |
 | 288 | **La taille des chiffres et du code (`.font-mono`)** | § 353 ; spécifié le 13/12 (10 critères, 6 tâches, trois décisions de David) : la règle du curseur « Chiffres et code » écrase depuis le 05/09 la taille écrite de tout texte en chasse fixe (≈ 345 lignes, 145 fichiers) ; correction d'une règle, curseur sur tous les chiffres, inventaire et captures relus par David avant le commit ; T1 (l'inventaire avant : 103 chiffres sur 103 à la taille de leur parent), T2 (la règle corrigée) et T3 (l'inventaire après, vignettes) faits le 13/12 ; **relu et accepté tel quel** ; T4 sans retouche (régénération des références laissée de côté, § 1 bis) ; T5 (guide 93) fait ; **livré, à essayer par David** | T6 : le cockpit en séance, une fiche, le combat, une tablette, un document avec du code ; le curseur « Chiffres et code » bougé puis remis (revue du 13/12 : le code des documents suit de nouveau le curseur) | David |
 | 287 | **La carte projetée et les échos des autres fenêtres** | § 352 ; spécifié le 13/12 (10 critères, 5 tâches, trois décisions de David) : couleur et opacité de la grille, volume d'une carte vidéo et zones de danger partent seuls au projecteur et au Player Hub ; le meneur ne prend plus d'une fenêtre secondaire que pings et jetons déplacés (liste blanche), et elle n'envoie que cela ; tablettes non touchées, rien d'enregistré ne change ; T1 (ce qui part seul), T2 (la liste blanche chez le meneur), T3 (la fenêtre secondaire n'envoie que pings et jetons) et T4 (le guide 22) faits le 13/12 ; **livré, à essayer par David** | T5 — l'essai de David au projecteur : couleur, opacité, ping, son, zone (revue du 13/12 : le meneur ne renvoie plus que pings et jetons, l'envoi différé d'une fenêtre n'est plus périmé ; deux pings presque simultanés gardés tous deux) | — |
