@@ -8,6 +8,16 @@
 # Il est desormais versionne ici, et `core.hooksPath` pointe sur ce dossier
 # (voir `scripts/installer-les-hooks.mjs`, lance par `npm install`).
 
+# Ce que git annonce qu'il va pousser, lu AVANT la validation (une ligne par
+# branche : <ref locale> <commit local> <ref distante> <commit distant>).
+#
+# ⛔ 2026-12-13 : deux commits faits PENDANT la validation sont partis avec le
+# push. Le crochet avait valide 18bdcf26, git a affiche 0730ff10..18bdcf26, et
+# GitHub a recu 7d53d05a. Par HTTPS, git confie au transport le NOM de la
+# branche, pas le commit valide : le nom est relu au moment d'envoyer. D'ou la
+# relecture en fin de crochet. Essai : scripts/hooks/pre-push.test.mjs.
+A_POUSSER=$(cat)
+
 # validate.sh/validate.ps1 integration in git hook
 echo ""
 echo "=================================================="
@@ -25,6 +35,31 @@ if [ $result -ne 0 ]; then
   echo "❌ [Local CI] La validation pre-push a echoue !"
   echo "❌ Veuillez corriger les erreurs avant de pousser votre code."
   echo "💡 Astuce: Pour bypasser en cas d'urgence, utilisez: git push --no-verify"
+  echo ""
+  exit 1
+fi
+
+# Une branche qui a bouge pendant la validation partirait sans avoir ete
+# validee : refuser. Une suppression (commit local fait de zeros) n'a rien a relire.
+BOUGE=$(printf '%s\n' "$A_POUSSER" | while read -r ref_locale commit_local ref_distante commit_distant; do
+  [ -z "$ref_locale" ] && continue
+  case "$commit_local" in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+  actuel=$(git rev-parse --verify --quiet "$ref_locale")
+  if [ "$actuel" != "$commit_local" ]; then
+    [ -n "$actuel" ] && actuel=$(echo "$actuel" | cut -c1-8)
+    echo "   $ref_locale : valide $(echo "$commit_local" | cut -c1-8), maintenant ${actuel:-(introuvable)}"
+  fi
+done)
+
+if [ -n "$BOUGE" ]; then
+  echo ""
+  echo "❌ [Local CI] La branche a bouge pendant la validation :"
+  echo "$BOUGE"
+  echo "❌ Ce qui partirait n'est pas ce qui a ete valide. Relancez le push"
+  echo "   (et ne commitez pas tant qu'il valide)."
   echo ""
   exit 1
 fi
