@@ -295,7 +295,7 @@ plan confondu, tient dans la section ⭐ ci-dessous. **Commencer par elle.**
 > `outils/alien` : MU/TH/UR avec effets et codes, détecteur dont le meneur règle
 > l'intensité. David : *« c'est un bon début documente »*. Prototype accepté
 > comme point de départ ; essais réseau réels et liaison au pilote à reprendre.
-> [État du 13/10](2026-10-13-etat-et-reprise.md),
+> [État du 13/10](Archive/2026-10-13-etat-et-reprise.md),
 > [guide d'utilisation](../../outils/alien/README.md).
 
 > **15/10 — Alien et Tablet Hub (§ 135).** David : *« le module externe beta
@@ -437,6 +437,19 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 | La **séquence de storyboard qui s'exécute à moitié** | 12/09 → **descendue du § 1 bis le 10/10** (accord de David : « ok ») | Jamais reproduite : le journal compte ~80 moments depuis l'instrumentation, **73 depuis le 22/09, tous les effets à « joue »** ; seul écart, « Interrogatoire » le 20/09, une musique supprimée (donnée, signalée à l'écran). À regarder en séance : si un moment manque un effet, **un avertissement s'affiche** et `main.log` porte `[Storyboard] Moment « … » incomplet — <effet> : introuvable / module non chargé`. *Introuvable* = une donnée à refaire ; *module non chargé* = un défaut de code |
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
+
+**16/12/2026 — 24 dossiers aux noms illisibles à la racine du dépôt (vu au nettoyage, § 357).**
+- **Ce qui se voit.** Entre le 18/10 et le 09/12, 24 dossiers sont apparus à la racine de
+  `GM-OS-v5`, sous des noms faits de caractères abîmés (par exemple `ԁ춦ɜ`). Chacun ne contenait que
+  `Microsoft\Spelling\neutral`, sans aucun fichier.
+- **Piste, pas vérifiée.** C'est l'arborescence que le correcteur orthographique de Windows écrit
+  sous le dossier de profil d'une application Chromium. Un processus lancé depuis la racine du dépôt
+  (un Electron d'essai, probablement) a reçu un chemin de profil abîmé, et l'a pris pour un
+  chemin relatif. Si ce chemin de profil est celui des données, il touche au verrou du chemin de
+  données. À diagnostiquer avant de corriger.
+- **Les témoins.** Les 24 dossiers sont archivés dans
+  `C:\Projet_David\GM-OS-archives\2026-12-16\GM-OS-v5\racine-dossiers-illisibles\`, avec leurs
+  noms et dates d'origine (`NOMS-D-ORIGINE.csv`).
 
 **16/12/2026 — Sur la tablette, Maléfices offre des Sauvegardes au lieu de son jet (vu au § 355).** ✅ **Corrigé le même jour — voir la fin de l'entrée.**
 - **Ce qui se voit.** Dans la capture de Clémence Aubertin, l'onglet « Lancer un test » montre
@@ -10627,7 +10640,7 @@ refonte des tablettes terminée. T5 enregistré dans **`e920abc1`** ; la documen
 de clôture archive ses preuves et consigne l'autorisation de pousser la série.
 Aucun détail par appareil n'est inventé. Les indications « non commité » et
 « T6 à faire » des paragraphes précédents sont historiques.
-[Validation T6](2026-10-07-T6-validation-tablettes.md), [note du jour](2026-10-07-etat-et-reprise.md).
+[Validation T6](2026-10-07-T6-validation-tablettes.md), [note du jour](Archive/2026-10-07-etat-et-reprise.md).
 
 ---
 
@@ -10931,7 +10944,7 @@ zéro erreur et 361 avertissements**, dont **quatre effets**. Types, constructio
 pour un autre joueur pendant le signal. Captures temporaires séparées du manuel.
 Lots 9 à 13 maintenant **commités sur demande de David** sous `38bd33c6`, `020bae8e`,
 `b5a110e0`, `db052c6f` et `af2d6b2c`, puis documents communs sous `861eaca4` ;
-**push réussi avec le hook complet**, suivi dans la [note du jour](2026-10-08-etat-et-reprise.md).
+**push réussi avec le hook complet**, suivi dans la [note du jour](Archive/2026-10-08-etat-et-reprise.md).
 Les dés sont repris dans le [quatorzième lot](2026-10-08-lint-deroule-des-des.md).
 Le signal et l'identifiant ajustent l'état au rendu ; les effets gardent les
 échéances et nettoient les anciens rappels. Deux secondes de maintien et cinq
@@ -11145,7 +11158,7 @@ et une directive inutile. Types, construction et **23 nouveaux cas ciblés
 dans quatre fichiers** passent. **7 147 tests dans 560 fichiers** passent,
 un fichier et quatre tests ignorés ; `git diff --check` propre.
 Lot 24 réalisé, validé et documenté, **18 fichiers Codex non commités**
-(13 de code/tests, cinq documents). [État du 09/10](2026-10-09-etat-et-reprise.md).
+(13 de code/tests, cinq documents). [État du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 Reprendre **Relais et archives (10)**, puis calcul/recherche/audio (9),
 messages d'erreur (5), dé du Hub (1) après coordination, tests et diagnostics
 ciblés. Préserver les modifications étrangères. Dernier local et poussé `10cce98e`.
@@ -11171,7 +11184,7 @@ Codex non commités** (sept de code/tests, cinq documents). Reprendre
 **Calcul, recherche et audio (9)**, puis messages d'erreur (5), dé du Hub (1)
 après coordination, tests (219) et diagnostics ciblés. Dernier local `2215836b`,
 dernier poussé `10cce98e`. Préserver les fichiers étrangers et garder la
-migration PDF du § 1 bis séparée. [État du 09/10](2026-10-09-etat-et-reprise.md).
+migration PDF du § 1 bis séparée. [État du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 **09/10, demande suivante :** David demande « commit, pousse et passe à l'étape
 suivante (GM-OS est éteint) ». Lot 25 commité en **`567f94de`**, 12 fichiers
@@ -11199,7 +11212,7 @@ Codex non commités** (huit de code/tests, cinq documents). Reprendre
 **Messages d'erreur (5)**, puis dé du Hub (1) après coordination, tests (219)
 et diagnostics ciblés. Dernier local et poussé `567f94de`. Préserver les
 fichiers étrangers et garder la migration PDF du § 1 bis séparée.
-[État du 09/10](2026-10-09-etat-et-reprise.md).
+[État du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 **09/10, demande suivante :** David demande « commit, pousse et passe à l'étape
 suivante (GM-OS est éteint) ». Les 13 fichiers Codex du lot 26 sont commités en
@@ -11232,7 +11245,7 @@ Codex non commités** (onze de code/tests, cinq documents). Dernier local et
 poussé **`b612123a`**. Reprendre les simulations/fixtures par contrats communs,
 en relisant relais et persistance partagée (33 + 12 `any`), puis les diagnostics
 ciblés. Préserver les fichiers étrangers ; garder la migration PDF séparée.
-[État du 09/10](2026-10-09-etat-et-reprise.md).
+[État du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 **09/10, demande suivante :** David demande « commit, pousse et passe à l'étape
 suivante (GM-OS est éteint) ». Les 16 fichiers Codex du lot 27 sont commités en
@@ -11266,7 +11279,7 @@ cinq documents). Dernier local et poussé **`8e6a0939`**. Reprendre **la couture
 des fiches (38)**, puis purge/détenteurs (28) et autres groupes de tests par
 contrat, avant les diagnostics ciblés. Captures du manuel (27) distinctes.
 Préserver les fichiers étrangers ; la migration PDF reste séparée au § 1 bis.
-[État du 09/10](2026-10-09-etat-et-reprise.md).
+[État du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 **09/10, demande suivante :** David demande « commit et passe à l'étape suivante
 (GM-OS est éteint) ». Les neuf fichiers Codex du lot 28 sont commités en
@@ -11302,7 +11315,7 @@ code/tests, cinq documents). Dernier local **`853a9a28`**, dernier poussé
 **`8e6a0939`**. Reprendre **purge/détenteurs (28)**, puis autres groupes de tests
 par contrat ; captures du manuel (27) distinctes, puis diagnostics ciblés.
 Préserver les fichiers étrangers et garder la migration PDF séparée au § 1 bis.
-[État du 09/10](2026-10-09-etat-et-reprise.md).
+[État du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 **09/10, demande suivante :** David demande « commit et passe à l'étape suivante
 (GM-OS est éteint) ». Les huit fichiers Codex du lot 29 couture sont commités
@@ -11326,7 +11339,7 @@ test et cinq documents. Dernier local **`c282f2f7`**, dernier poussé **`8e6a093
 Reprendre **contexte Oracle (12)**, puis enregistrement SyncServer (9) et autres
 tests par contrat ; captures du manuel (27) distinctes, puis diagnostics ciblés.
 Préserver les fichiers étrangers ; migration PDF séparée au § 1 bis.
-[État du 09/10](2026-10-09-etat-et-reprise.md).
+[État du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 **09/10, demande suivante :** David demande « commit et passe à l'étape suivante
 (GM-OS est éteint) ». Les six fichiers du lot 30 sont commités en **`e377d82c`**,
@@ -11349,7 +11362,7 @@ Construction et suite complète restent celles du lot 29, sans nouveau passage.
 (9)**, puis autres groupes par contrat (extraction JSON 8, RAGService 7) et
 diagnostics ciblés. Captures du manuel distinctes, migration PDF au § 1 bis.
 Préserver les fichiers étrangers et les cas de santé absente des tests Oracle.
-[État du 09/10](2026-10-09-etat-et-reprise.md).
+[État du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 **09/10, demande suivante :** David demande « essaie de regrouper les erreurs
 "any" pour accélérer un peu les corrections sans pour autant perdre en qualité ».
@@ -11375,7 +11388,7 @@ Dernier local **`e377d82c`**, dernier poussé **`8e6a0939`**. Reprendre règles/
 fixtures (16), archives/session (7 avertissements, 8 annotations), inventaires/
 catalogues (7), captures du manuel (27), puis diagnostics ciblés. Préserver les
 fichiers étrangers ; migration PDF séparée au § 1 bis.
-[État du 09/10](2026-10-09-etat-et-reprise.md).
+[État du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 **09/10 — lots 31–32 publiés, lot 33 règles/jets/fixtures réalisé.** À la demande
 de David, quinze fichiers Codex sont commités et poussés sous **`d0fd965b`**.
@@ -11750,7 +11763,7 @@ Empreintes des 19 fichiers étrangers inchangées.
 **22 fichiers Codex**, 20 du paquet et deux documents, à livrer avec le titre
 `feat(theme): completer les icones et ornements de Blade Runner` et l'attribution
 Codex. Base locale `59d4bbb0` ; le commit fait foi pour son identifiant.
-[Note du jour](2026-10-10-etat-et-reprise.md).
+[Note du jour](Archive/2026-10-10-etat-et-reprise.md).
 David peut juger dans GM-OS avec les personnalités allumées et un changement
 de campagne. Vitrine seulement sur accord, puisqu'elle lit ses sauvegardes.
 Matière/ornements réalisés ; éventuelle évolution des noms à décider séparément.
@@ -11806,7 +11819,7 @@ de la première version est retenue ; ce n'est pas une clôture du chantier.
 Guide, architecture et reprise écrits. Aucun commit ou push demandé pour
 ce lot. [Étude et décisions](2026-10-13-integration-foundry-vtt.md),
 [architecture](../../outils/alien/ARCHITECTURE.md),
-[note de reprise](2026-10-13-etat-et-reprise.md).
+[note de reprise](Archive/2026-10-13-etat-et-reprise.md).
 
 **Premier geste à la reprise.** Essayer le serveur local avec deux appareils,
 juger les effets et sons, puis définir la liaison au pilote Alien et à la
@@ -11830,7 +11843,7 @@ prioritaires : gestion des dossiers, file des demandes, arrêt et reconnexion.
 **Propositions, pas décisions validées ni fonctions livrées.** Lots A0–A4 ;
 prochaine étape : discuter le parcours, puis moteur et hôte (A0/A1).
 Aucun code, service réseau ou paquet modifié. Prototype commité depuis
-l'ancienne note (`98ed80a6`). [Reprise](2026-10-15-etat-et-reprise.md).
+l'ancienne note (`98ed80a6`). [Reprise](Archive/2026-10-15-etat-et-reprise.md).
 
 **Précision du 15/10 : le placeholder est générique.** David : *« je voudrais
 avoir un placeholder générique sur Tablet Hub ou je pourrais mettre des
@@ -11998,7 +12011,7 @@ Node**, types/lint/build ; **21 captures** avec le vrai hôte en mémoire, 360/7
 Manuel et captures actualisés ; essais Electron et sur matériel réel non lancés.
 Prochaine étape : essai en répétition/tablettes, puis adaptateur détecteur.
 Base **67900d3c**, deuxième tranche commitée depuis : **a128c7af**. Aucun service ou paquet installé,
-aucune donnée personnelle lue. [Détails de reprise](2026-10-15-etat-et-reprise.md).
+aucune donnée personnelle lue. [Détails de reprise](Archive/2026-10-15-etat-et-reprise.md).
 
 **Troisième tranche, suite du 15/10.** David : *« on fait l’étape 3 »*, puis
 *« Non, il est fermé. »* Le module `alien-detecteur` est enregistré dans les mêmes
@@ -12038,7 +12051,7 @@ MU/TH/UR 0.4/données v3 : suppression confirmée et ordre des dossiers, file de
 privées avec contenu/statut, questions et HACK indépendants, traitement ciblé et migration
 v1/v2. Détecteur 0.2/données v2 : préréglages nommés par campagne, rappel en veille sans
 faux écho. Prototype autonome adapté aussi ; préparation portable des dossiers conservée.
-Manuel 53/54 Alien/61 et captures actualisés. [Reprise du 16/10](2026-10-16-etat-et-reprise.md).
+Manuel 53/54 Alien/61 et captures actualisés. [Reprise du 16/10](Archive/2026-10-16-etat-et-reprise.md).
 Étape 5 mise en version à la demande suivante de David (« commit et pousse »), sous
 `feat(alien): classer les dossiers et gerer les demandes et prereglages` ; `git log` donne
 l’identifiant. Reste la recette matérielle, à partager avec David pour la restitution réelle.
@@ -12171,7 +12184,7 @@ Instructions reprises intégralement, un skill, exemples, icône et validateur f
 deux lignes anglaises STYLE / AVOID (60 / 15 mots). Modes jeu, campagne en complément ou
 remplacement et correction d’une génération ratée. Aucun serveur ni accès automatique à GM-OS.
 Archive inspectée, 14 contrôles réussis, skill distant relu ; **pas encore essayé avec les
-références de David**. [Livraison, identifiants et reprise](2026-10-17-etat-et-reprise-codex-identite-visuelle.md).
+références de David**. [Livraison, identifiants et reprise](Archive/2026-10-17-etat-et-reprise-codex-identite-visuelle.md).
 Commit et push demandés ensuite par David ; fichiers des autres chantiers préservés.
 
 ### 138 · RPG Banner Builder — plugin privé — 17/10/2026
@@ -12182,7 +12195,7 @@ Skill de création/retouche avec l’outil d’images disponible, contraintes 4:
 palette cohérente avec le jeu, références historiques incluses. Outil hors ligne de recadrage,
 aperçu d’en-tête et export JPG/WebP 2400 × 600 sous 500 Ko. **11 contrôles réussis** sur images
 synthétiques ; archive et skill/outil distants relus. Aucun essai de génération artistique.
-[Livraison et reprise](2026-10-17-etat-et-reprise-codex-bannieres.md). Commit et push demandés par David.
+[Livraison et reprise](Archive/2026-10-17-etat-et-reprise-codex-bannieres.md). Commit et push demandés par David.
 
 ### 139 · GM-OS Studio — six ateliers réunis — 17/10/2026
 
@@ -12192,7 +12205,7 @@ créé dans son compte, privé, version 0.1.0 : accueil + thème, fiche HTML, id
 sommaire et cartes. Menu conversationnel, accès direct et parcours nouveau jeu ; méthodes,
 contrats et références conservés, outils inclus. **12 contrôles du paquet et des outils réussis**,
 sept skills distants relus. Les anciens plugins restent disponibles ; pas d’essai conversationnel
-complet des six productions. [Livraison et reprise](2026-10-17-etat-et-reprise-codex-gmos-studio.md).
+complet des six productions. [Livraison et reprise](Archive/2026-10-17-etat-et-reprise-codex-gmos-studio.md).
 Commit et push demandés par David.
 
 ### 140 · Fiche Nephilim — sept pages de personnage et Sciences occultes — 17/10/2026
@@ -12226,27 +12239,27 @@ partie du code ? », après étude de l’aide TMR de Cyol/Kroc hébergée par S
 [Paquet d’étude](../../outils/reve-de-dragon/reference-cyol/README.md) : cinq originaux, cinq
 extraits (26 fonctions), provenance SHA-256 et index des 74 fonctions ; corps, empreintes et
 syntaxe vérifiés. **Aucune intégration ni règle activée.** Outils annexes et architecture mécanique
-proposée consignés dans la [reprise du 18/10](2026-10-18-etat-et-reprise-codex-tmr-sources.md).
+proposée consignés dans la [reprise du 18/10](Archive/2026-10-18-etat-et-reprise-codex-tmr-sources.md).
 Écart de seuil à vérifier contre le livre ; fonctions queues/souffles/têtes encore `TODO`.
 
 **18/10, clôture — nouvelle attribution de David : « bonne nuit, tu t’occuperas de la partie
 Rêve de Dragons ». Codex prend désormais tout le volet RdD (R0–R8 : pilote, règles et module
 TMR)**, en coordination avec Claude pour les fichiers communs. Cette décision remplace la
 répartition précédente ; l’ordre et le périmètre détaillé restent à préciser. Reprise dans la
-[note du 18/10](2026-10-18-etat-et-reprise-codex-tmr-sources.md).
+[note du 18/10](Archive/2026-10-18-etat-et-reprise-codex-tmr-sources.md).
 
 **18/10 — Codex : R0, R1, R2 et première boucle R8 intégrés et poussés dans `94e0aaed`.**
 Fiches consolidées 2.3.1, fatigue/état, blessures/soins et module externe TMR privé raccordé
 aux ressources de la seule fiche. Carte officielle en couleur embarquée ; crédits Cyol/Kroc
 et Scriptarium. Validation pré-push : **8 233 tests réussis, 4 ignorés**, types, lint et build.
 R8 conserve des rencontres, maîtrises et sorts à arbitrer ; le module n'est pas un moteur
-complet de magie. [Reprise du raccord](2026-10-18-etat-et-reprise-codex-rdd-r8-raccord.md).
+complet de magie. [Reprise du raccord](Archive/2026-10-18-etat-et-reprise-codex-rdd-r8-raccord.md).
 
 **Suite autorisée par David : « Commence R3 et R4 », GM-OS confirmé fermé.** Carnet de tâches
 collectives et assistant de repos/Château Dormant développés ; six recettes PC/tablette réussies,
 suite globale de 8 249 tests puis contrôles ciblés verts. Tranche PJ utilisable, étapes nocturnes
 R5/R6/R7 et maîtrise du Rêve de Dragon encore arbitrées. Non commité/non poussé.
-[Périmètre, sources et état](2026-10-18-etat-et-reprise-codex-rdd-r3-r4.md).
+[Périmètre, sources et état](Archive/2026-10-18-etat-et-reprise-codex-rdd-r3-r4.md).
 Pas d'installation, de données personnelles ouvertes ni de nouvelle publication automatique.
 
 **Essai de David, 18/10 : « ok ca marche commit » après activation du module TMR.**
@@ -12262,7 +12275,7 @@ envoi. Le module TMR conserve sa frontière avec les fiches. R3/R4 est commité 
 construction et lint sans erreur.** Guides et cinq captures actualisés ; tranche PJ validée
 par le MJ, tablettes en consultation des compteurs et de leurs prédictions. Non commité/non
 poussé, sans nouvelle demande de publication. Les essais en partie restent à David.
-[Reprise R5–R7](2026-10-19-etat-et-reprise-codex-rdd-r5-r6-r7.md).
+[Reprise R5–R7](Archive/2026-10-19-etat-et-reprise-codex-rdd-r5-r6-r7.md).
 **Demande suivante de David : « commit et pousse » (19/10).** Publication du lot sur la branche
 actuelle autorisée, après les contrôles du hook ; les modifications locales étrangères au lot
 restent exclues du commit. Le journal Git fait foi pour la publication effective.
@@ -12276,7 +12289,7 @@ navigateur reproductibles dans `outils/reve-de-dragon/fiche-voyageur/`. Validate
 essais hors ligne et impression de cinq pages réussis. **Intégration au moteur et correspondance
 avec le pilote encore à faire** ; fatigue selon Endurance manuelle. Aucun code applicatif ni
 module TMR modifié. David demande ensuite **« commit et pousse »** pour cette livraison.
-[Reprise de la fiche](2026-10-19-etat-et-reprise-codex-rdd-fiche-html.md).
+[Reprise de la fiche](Archive/2026-10-19-etat-et-reprise-codex-rdd-fiche-html.md).
 
 **19/10 — raccord de Claude dans `fef92b06`, après choix de David : « Tout, comme Nephilim ».**
 Gabarit intégré au moteur v11 ; 813 clés couvertes (84 champs historiques, 714 nouveaux,
@@ -12296,7 +12309,7 @@ correspondance et pilote inchangés. Contrôle des 483 champs numériques et des
 sur les cinq pages ; migration fictive v11 → v12 sans perte, 81 tests ciblés, types et lint
 ciblé verts. Captures du moteur isolé relues ; rendu dans la fenêtre GM-OS à juger par David
 après relance. **Non commité, non poussé**.
-[Reprise et liste des largeurs](2026-10-19-etat-et-reprise-codex-rdd-champs-numeriques.md).
+[Reprise et liste des largeurs](Archive/2026-10-19-etat-et-reprise-codex-rdd-champs-numeriques.md).
 
 ### 142 · Chantier Nephilim — Sciences occultes au jet, Vécus du livre, errata — 18/10/2026
 
@@ -12339,13 +12352,13 @@ conservation refusée au PJ seul. Ne pas annoncer ces corrections comme dévelop
 
 Ordre proposé : D0/D1 et paiements D2/D4, puis D3/D6, D5, D8 et D7 complet. **Ordre et périmètre
 à choisir par David ; aucun développement autorisé.** Aucun code applicatif ni donnée modifié,
-aucun commit/push. [Note de reprise](2026-10-19-etat-et-reprise-codex-dune.md).
+aucun commit/push. [Note de reprise](Archive/2026-10-19-etat-et-reprise-codex-dune.md).
 
 ### 144 · Crimes — fiche HTML raccordée au pilote — 19/10/2026
 
 David a créé le pilote **Crimes** dans la Forge (corpus `docs/systems/crime/`, 19 fiches de
 règles, `relu: false`) et la fiche HTML avec le Studio (Codex, gabarit `crimes-fr`, 197 clés,
-[reprise](2026-10-19-etat-et-reprise-codex-crimes-fiche-html.md)) : *« peux-tu faire le
+[reprise](Archive/2026-10-19-etat-et-reprise-codex-crimes-fiche-html.md)) : *« peux-tu faire le
 raccord »* (Claude Code).
 
 - **La fiche GM-OS du pilote était générique** : « Compétence 1 » à « Compétence 12 », un seul
@@ -13471,7 +13484,7 @@ C:\Projet_David\GM-OS-v5\docs\Reference\COC ».
   Texte sur matière 11,14 / 13,11 ; secondaire 4,77 / 5,62 ; accent sur matière 6,73.
   Vingt SVG décodés ; planches 1440/390 px examinées, zéro erreur JS et aucun débordement.
   Rapports et script reproductible dans `theme/apercu/` ; ce sont des démonstrations hors ligne,
-  **pas des captures de GM-OS**. [Reprise](2026-10-31-etat-et-reprise-codex-theme-coc.md).
+  **pas des captures de GM-OS**. [Reprise](Archive/2026-10-31-etat-et-reprise-codex-theme-coc.md).
 - **Limites** : Exo 2 / Source Sans 3 approchent les polices NatomPro / HypatiaSansPro ; replis
   système sur les planches. Le contrat ne sépare pas les titres prune et les filets orange :
   l’orange est repris dans le cadre. Illustrations et pages sources non embarquées.
@@ -13488,7 +13501,7 @@ C:\Projet_David\GM-OS-v5\docs\Reference\COC ».
   `docs/fiches/COC/coc2-fiche-personnage-interactive.html`, modèle `coc2-fr`,
   **deux pages, 189 zones / 151 clés**, trente cases de capacités et deux pistes de vingt
   hotspots numériques. PDF et fonds préservés, format natif 473,386 × 609,449 points.
-  [Bilan](2026-10-31-fiche-coc-studio.md), [reprise](2026-10-31-etat-et-reprise-codex-fiche-coc.md).
+  [Bilan](2026-10-31-fiche-coc-studio.md), [reprise](Archive/2026-10-31-etat-et-reprise-codex-fiche-coc.md).
 - Première page : identité, sept caractéristiques et notes, combat, avantages/désavantages,
   équipement, trois armes, protection, séquelles et santé. Deuxième : six Voies de cinq rangs
   avec case/nom/description, échelle indépendante ; aucun portrait ou calcul de règle inventé.
@@ -13516,7 +13529,7 @@ David : « GM-OS Studio fais la bannière et l’identité visuelle de COC ».
   sans détail supplémentaire. JPEG final et simulations d’en-tête 1188/700 × 54 px examinés ;
   pont central lisible, bords calmes. Simulations hors GM-OS. Invite exacte, empreintes,
   contrôles et source conservés dans `output/bannieres/coc/`.
-  [Reprise](2026-10-31-etat-et-reprise-codex-banniere-identite-coc.md).
+  [Reprise](Archive/2026-10-31-etat-et-reprise-codex-banniere-identite-coc.md).
 - **Reste** : sélectionner le JPEG dans « Bannière de l’en-tête » et copier Style / À éviter
   dans l’identité visuelle du pilote, puis jugement de David en situation. Aucun pilote,
   campagne, profil personnel, `src/` ou `electron/` modifié ; aucun commit demandé.
@@ -13548,7 +13561,7 @@ ce pilote et ces règles, pour les joueurs de mon export fourni ».
   Santé/états et Héros/Blues/tests ; **24 nouveaux PJ** rattachés aux trois joueurs autorisés,
   quatre actes, seize scènes, huit lieux, douze PNJ et douze indices ; **70 cas humains vierges**.
   [Bilan](2026-10-31-campagne-recette-coc.md),
-  [reprise](2026-10-31-etat-et-reprise-codex-campagnes-coc.md).
+  [reprise](Archive/2026-10-31-etat-et-reprise-codex-campagnes-coc.md).
 - **Pilote réel** : COC 2.0.0 du § 193, d20, gabarit 162 champs, modèle coc2-fr au moteur 22.
   Variante 3d6 fournie à part, même ID : remplacement explicite puis retour au d20.
   Aucun module spécifique inventé. Profils aux valeurs choisies ; Voies officielles à compléter
@@ -13580,7 +13593,7 @@ David : « GM-OS Studio fait le TOC pour Shadowrun Anarchy », références dans
 - **Vérifié** : les deux pages du PDF TOC dédié, six colonnes examinées visuellement,
   premières/dernières entrées et ordre de lecture ; caractères de parsing nettoyés sans
   correction éditoriale. Vraies répétitions conservées. Rapport et empreintes à côté du fichier.
-  [Reprise](2026-10-31-etat-et-reprise-codex-toc-shadowrun-anarchy.md).
+  [Reprise](Archive/2026-10-31-etat-et-reprise-codex-toc-shadowrun-anarchy.md).
 - **Reste** : aucun reste de transcription ; utilisation/import du Markdown par David si souhaité.
   Aucun pilote, code applicatif ou fichier source modifié, aucun commit demandé.
 
@@ -13608,7 +13621,7 @@ Anarchy […] Fais l’ensemble de actions », références `docs/Reference/Shad
   sources disponible dans le manifeste ; blessures en trois degrés distincts 3/2/1.
   Aucun code applicatif, moteur permanent, pilote ou donnée personnelle modifié, aucun service
   ou paquet ajouté, aucun commit demandé.
-  [Reprise](2026-10-31-etat-et-reprise-codex-studio-shadowrun-anarchy.md).
+  [Reprise](Archive/2026-10-31-etat-et-reprise-codex-studio-shadowrun-anarchy.md).
 
 **Suite du 31/10 — David : « une bannière dans une ambiance plus cyberpunk et action ».**
 Variante originale produite et enseignes nettoyées par génération/édition natives ; poursuite,
@@ -13665,7 +13678,7 @@ David : « GM-OS Campagnes de test pour le jeu Shadowrun Anarchy ».
   partie complète et GM-06. Drain, rigging, planification et Matrice restent arbitrés ;
   aucune création novice officielle ou module spécifique revendiqué.
   [Livraison](2026-11-01-campagne-recette-shadowrun-anarchy.md) ;
-  [reprise](2026-11-01-etat-et-reprise-codex-campagnes-shadowrun-anarchy.md).
+  [reprise](Archive/2026-11-01-etat-et-reprise-codex-campagnes-shadowrun-anarchy.md).
 
 ### 199 · Analyse des améliorations RuneQuest, Degenesis, COC et Shadowrun — 01/11/2026
 
@@ -13693,7 +13706,7 @@ David : « peux-tu faire une analyse pour identifié les améliorations des nouv
   Aucun `src/`, `electron/`, pilote ou donnée personnelle modifié, aucun paquet, aucun Git
   d'écriture. Non commité. [Analyse](2026-11-01-analyse-nouveaux-pilotes.md),
   [preuves](2026-11-01-analyse-nouveaux-pilotes.json),
-  [reprise](2026-11-01-etat-et-reprise-codex-analyse-pilotes.md).
+  [reprise](Archive/2026-11-01-etat-et-reprise-codex-analyse-pilotes.md).
 
 ### 200 · Corriger GM-05 — secrets de séance conservés chez le MJ — 01/11/2026
 
@@ -13719,7 +13732,7 @@ David : « ok commence le point 1 corriger la fuite des secrets », puis « GM-O
 David : « On passe au point 2 affichage des PV », puis « GM-OS est fermé, tu peux corriger ».
 
 - **Livré :** la localisation et son journal ne reprennent plus les PV du lanceur. La ligne de cible affiche nom, zone et PV maximum sur sa fiche ; changement de cible et mise à jour Combat-OS reflétés sans relancer le D20. Valeur absente/vide/invalide inconnue, zéro explicite conservé ; détails au meneur seulement.
-- **Vérifications :** neuf tests rouges avant correction ; **89 tests ciblés passent**, lint et build/types réussis. Essai Electron isolé et capture : voir la [reprise](2026-11-01-etat-et-reprise-codex-runequest-pv-cible.md). Manuels 53/54, capture des suites et synthèse actualisés.
+- **Vérifications :** neuf tests rouges avant correction ; **89 tests ciblés passent**, lint et build/types réussis. Essai Electron isolé et capture : voir la [reprise](Archive/2026-11-01-etat-et-reprise-codex-runequest-pv-cible.md). Manuels 53/54, capture des suites et synthèse actualisés.
 - **Validation de David le 01/11 :** « ok c’est bon on fait RQ-A1 ». RQ-A2 coché/vert ; recette alignée séparément au § 202. Aucun paquet ni Git d’écriture ; données personnelles non lues.
 
 ### 202 · RQ-A1 — campagnes RuneQuest alignées sur 2.1.0 — 01/11/2026
@@ -13729,7 +13742,7 @@ David : « ok c'est bon on fait RQ-A1 » ; validation de RQ-A2 consignée au § 
 - **Livré :** trois archives 2.1.0, gabarit 320 champs, 21 PJ aux mêmes IDs pour les trois joueurs ; maxima et dégâts locaux séparés, C07/C08 corrigés ; 78 cas humains dont douze LOCAL, nouveau CSV vierge. Ancien ZIP, pilote, CSV et rapports 2.0.0 conservés à part, hors du ZIP courant.
 - **Vérifié :** 96 tests, lint et build/types passent ; un E2E Electron : ancien pilote conservé par Nexus puis remplacé explicitement, trois imports, sentinelles, PJ/PNJ/autonome, armure/plafond/soins, Porter le coup, persistance, remise à zéro de 02 sans changer note/blessure de 01 ; trois Hub, HTML/PM, zéro marqueur secret. Plugin structurel, 39 médias décodés, neuf rendus et sept captures examinés ; rapports liés aux SHA, refus d’un rapport périmé testé sur une copie jetable, ZIP rouvert.
 - **Sources/isolement :** export 2.1.0 et export des joueurs absents : pilote reconstruit par le générateur versionné depuis l'historique et relevé minimal autorisé réutilisé, absence signalée en provenance. Essais isolés/hors bac à sable déjà autorisés, aucun accès personnel, aucun src/ ou electron/ modifié par ce lot, aucun paquet ni Git d’écriture.
-- **Validation de David le 01/11 :** « ok c’est bien, c’est testé. Commit et pousse ». RQ-A1 coché/vert, publication Git demandée ; [confirmation](../../output/campagnes-tests/runequest/VALIDATION-DAVID.md). Aucun résultat individuel inventé, cahier/CSV initiaux et ZIP inchangés. RQ-A3 à A6 restent à faire. [Reprise et livraison](2026-11-01-etat-et-reprise-codex-runequest-recette-210.md).
+- **Validation de David le 01/11 :** « ok c’est bien, c’est testé. Commit et pousse ». RQ-A1 coché/vert, publication Git demandée ; [confirmation](../../output/campagnes-tests/runequest/VALIDATION-DAVID.md). Aucun résultat individuel inventé, cahier/CSV initiaux et ZIP inchangés. RQ-A3 à A6 restent à faire. [Reprise et livraison](Archive/2026-11-01-etat-et-reprise-codex-runequest-recette-210.md).
 
 ### 203 · Le catalogue d'équipement du pilote — plan — 02/11/2026
 
@@ -13775,7 +13788,7 @@ David, le 02/11 : **« on va continuer avec NP-C2 et NP-c3 des amélioration »*
 - **Reste :** aucun développement ou essai NP-C2/NP-C3 en attente ; validation globale de David le 03/11 : « ok tout est testé, commit et pousse ». Aucune nouvelle preuve instrumentée de tablette physique. Aucun profil personnel lu ni installation.
 - Ancres : `repriseDeFiche.ts`, `PanneauRepriseDeFiche.tsx`, `versionsDesDependances.ts`,
   `e2e/reprisesEtVariantesDesPilotes.spec.ts` ; [suivi et checklist](2026-11-03-np-c2-c3-reprises-droits-variantes.md),
-  [reprise Codex](2026-11-03-etat-et-reprise-codex-np-c2-c3.md). Manuel et synthèse actualisés.
+  [reprise Codex](Archive/2026-11-03-etat-et-reprise-codex-np-c2-c3.md). Manuel et synthèse actualisés.
 
 ### 205 · RuneQuest RQ-A3 et RQ-A4 — dégâts de l'attaque et rangs d'action — 03/11/2026
 
@@ -14067,7 +14080,7 @@ David : « c'est testé marque le. Maintenant fais un clips avec Playright des n
 - **Origine :** David : « on va commencer COC-A1, COC-A2 et COC-A3 », « GM-OS est fermé », puis « continue ». Validation et commit/push demandés le05/11 : « c'est bon c'est testé, tu peux commit et pousse ». Essais avec services locaux autorisés dans des profils jetables.
 - **Réalisé et validé par David le05/11 :** pilote **2.1.0**, DM de l’arme avec type/FOR/critique fixe et RD unique, DEF effective et suivi des conséquences confirmées, rôles PNJ/Pulp explicite et bandes. Identifiants et anciennes clés conservés. Les capacités PNJ restent appliquées selon leur contexte ; COC-A4/A5/A6 ne sont pas réalisés ici.
 - **Source :** livre original du NAS, lecture directe des p. 71–73, 88–92, 108–111 ; tables p. 72/108/110 rendues et relues. La référence locale de trois pages n’est pas le livre complet.
-- **Ancres :** [suivi détaillé](2026-11-04-coc-a1-a3.md), [reprise](2026-11-04-etat-et-reprise-codex-coc.md), [manuel](../User%20Guides/54-Jeu-COC.md), outils/coc/ameliorer_coc.mjs, src/modules/combat/coc.ts, e2e/cocAvance.spec.ts.
+- **Ancres :** [suivi détaillé](2026-11-04-coc-a1-a3.md), [reprise](Archive/2026-11-04-etat-et-reprise-codex-coc.md), [manuel](../User%20Guides/54-Jeu-COC.md), outils/coc/ameliorer_coc.mjs, src/modules/combat/coc.ts, e2e/cocAvance.spec.ts.
 - **Pilotes à réimporter :** [d20](../../Export%20Dirvers/corriges/coc/COC-2.1.0-d20.gmos-driver) ou [3d6](../../Export%20Dirvers/corriges/coc/COC-2.1.0-option-3d6.gmos-driver), avec **Remplacer**. Copies suivies dans output/coc-a1-a3/pilote/.
 - **Vérifié :** types et construction finale passent ; lint zéro erreur (un avertissement préexistant), ciblé final propre. **9 847 tests réussis**, 4 ignorés, 830 fichiers réussis/1 ignoré ; vingt nouveaux tests COC. Deux parcours Electron réussis (26,6 s et 29,6 s), import/remplacement 3d6 et retour au d20, dix captures relues ; 26 tests finaux du manuel. Le parcours a détecté et fait corriger le compteur de cases des PNJ de Galerie. Rapports dans output/coc-a1-a3/verification-{technique,electron}.json. Commit/push autorisés le05/11 avec A4/A5/A6.
 - **État :** 🟢 A1/A2/A3 validés par David le05/11. Synthèse actuelle avec A4/A5/A6 : seize acquis verts, zéro orange, zéro rouge.
@@ -14089,7 +14102,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Livré :** [MP4 de 3 min 29](../../output/clips/nephilim-mecanismes.mp4), H.264, 1440 × 900 ; WebM, rapport, repères et images dans output/clips/nephilim/. Curseur, surlignages et légendes françaises sans voix, inspirés des clips RuneQuest/Shadowrun.
 - **Scénario :** e2e/clipNephilim.spec.ts, pilote2.0.0 existant, personnage Aster et effets fictifs ; Vécus/Mnémos, métamorphe, Magie/Stase/critique/Sacrifice, pacte, Alchimie, lieu/Conjonction/Traque, santé et Chutes/expérience. Dés préparés, vrais gestes, profil jetable ; aucun src/electron modifié, aucun paquet installé.
 - **Vérifié :** build avant essais, lint propre, répétition accélérée puis tournage normal réussis ; treize assertions de fiche/réserves, douze scènes et dix-huit images du MP4 relues, début et fin compris. Manuel et synthèse liés au film. Les deux suites du manuel sont vérifiées après livraison des liens.
-- **Limites et reprise :** ouvrir le MP4 ; effets de démonstration non officiels clairement nommés, pas de voix ni d’essai de tablette physique. La montée immédiate de Traque est rappelée comme choix de David, distinct de l’errata. [Reprise](2026-11-05-etat-et-reprise-codex-clip-nephilim.md).
+- **Limites et reprise :** ouvrir le MP4 ; effets de démonstration non officiels clairement nommés, pas de voix ni d’essai de tablette physique. La montée immédiate de Traque est rappelée comme choix de David, distinct de l’errata. [Reprise](Archive/2026-11-05-etat-et-reprise-codex-clip-nephilim.md).
 - **Documentation corrigée :** notre remplacement global de la ligne150 avait touché l’ancien tableau de brillance ; « Lampe150 : 0 % » rétabli et validation COC reportée sur sa vraie ligne150. Aucun changement étranger inclus ; aucun commit/push demandé pour le clip.
 
 ### 217 · Clip Playwright — mécanismes de Crimes — 06/11/2026
@@ -14100,7 +14113,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Scénario :** e2e/clipCrimes.spec.ts, affaire et personnages fictifs, pilote complet retrouvé dans scratch/recette-pilotes et copié sans modification dans output/clips/crimes/pilote/. Archive étiquetée1.0.0, blocs complets présents. Garde choisie, dépassement, atteintes/repos, psychologie, indices privés puis partagés, attaque/munitions, contacts/fortune et développement.
 - **Vérifié :** construction avant essais, lint propre, répétition accélérée puis tournage normal réussis ; dix-sept assertions de fiches/indices, quinze images de scènes et dix-huit images du MP4 relues, début et fin compris. Manuel et synthèse liés au film ; tests finaux du manuel consignés au rapport.
 - **Défaut distinct :** après deux blessures appliquées, l’aperçu recalcule4 sur la cible diminuée, mais le reçu et la fiche gardent2, Physique3. Constat au §1bis, aucun correctif source. Le film montre le calcul avant application puis le suivi réel sur Combat-OS.
-- **Reprendre :** ouvrir le film ; [note de reprise](2026-11-06-etat-et-reprise-codex-clip-crimes.md). Aucun src/electron modifié, paquet installé ou profil personnel utilisé. Services locaux en profil jetable déjà autorisés. Aucun commit/push demandé pour ce clip ; les sorties Nephilim restent conservées.
+- **Reprendre :** ouvrir le film ; [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-crimes.md). Aucun src/electron modifié, paquet installé ou profil personnel utilisé. Services locaux en profil jetable déjà autorisés. Aucun commit/push demandé pour ce clip ; les sorties Nephilim restent conservées.
 
 ### 218 · Clip Playwright — Dune, mécanismes et module — 06/11/2026
 
@@ -14110,7 +14123,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Scénario :** e2e/clipDune.spec.ts, pilote Dune2.0.0 et Maison Vaëlan de la recette existante ; Lysa et deux autres personnages fictifs, dés préparés. Tests, achat/aide, Impulsion/Menace, maximes/Détermination, bafouer/récupérer et progression. Un seul module « Dune : conflits et Maison » porte les cinq arènes, Agent/Architecte, accès, Maison, déplacement adjacent, enquête et atouts.
 - **Vérifié :** build avant essais, lint, répétition accélérée puis tournage normal réussis ; assertions sur fiches, réserves, accès et sauvegarde native du module. Douze images de scènes et dix-huit images du MP4 relues, début et fin compris ; format contrôlé par ffprobe. Manuel et synthèse liés au film.
 - **Défaut distinct :** DonneesDeFicheSchema refuse _gmos_dune structuré ; constat reproduit au §1bis et dans constat-validation.json. Fixture scalaire puis suivi fictif préparé après hydratation, avant tournage. Aucun correctif source ni essai de réimport/rechargement annoncé ; les transports Hub ne sont pas rejoués.
-- **Reprendre :** ouvrir le film ; [note de reprise](2026-11-06-etat-et-reprise-codex-clip-dune.md). Aucun src/electron modifié, paquet installé ou profil personnel utilisé. Services locaux en profil jetable déjà autorisés. Aucun commit/push demandé pour ces clips ; Nephilim et Crimes conservés.
+- **Reprendre :** ouvrir le film ; [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-dune.md). Aucun src/electron modifié, paquet installé ou profil personnel utilisé. Services locaux en profil jetable déjà autorisés. Aucun commit/push demandé pour ces clips ; Nephilim et Crimes conservés.
 
 ### 219 · Clip Playwright — NOC et outils de Cabale — 06/11/2026
 
@@ -14120,7 +14133,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Scénario :** e2e/clipNoc.spec.ts, pilote NOC2.0.0 existant, trois Héros fictifs des Veilleurs du Palier. Talent/Domaine, test sans dé, 10 facultatif, Fiel/Menace ; réserves personnelles et apports de Cabale ; effets du Fiel ; pistes/Séquelles ; Extase et Soupçon au repos ; fiche de Cabale et grande Faveur ; Rouage hostile, début de séance et nouveau scénario.
 - **Modules :** aucun adaptateur indépendant NOC dans le catalogue actuel. Le film le constate et montre les outils propres au pilote, aux fiches, à Session-OS et à Dice-OS. Aucun module inventé ou ajouté ; les transports Hub ne sont pas rejoués.
 - **Vérifié :** build complet, lint, répétition accélérée et tournage normal réussis ; assertions sur fiches, Cabale, Faveurs et réserves de table. Treize images de scènes et dix-huit images du MP4 relues, titres compris ; format contrôlé par ffprobe. Manuel/synthèse liés au film ; tests du manuel consignés au rapport.
-- **Reprendre :** ouvrir le MP4 ; [note de reprise](2026-11-06-etat-et-reprise-codex-clip-noc.md). Aucun code applicatif ni pilote modifié, aucun paquet installé ou profil personnel utilisé. Services jetables déjà autorisés. Aucun commit/push demandé pour les clips ; films précédents et changements étrangers conservés.
+- **Reprendre :** ouvrir le MP4 ; [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-noc.md). Aucun code applicatif ni pilote modifié, aucun paquet installé ou profil personnel utilisé. Services jetables déjà autorisés. Aucun commit/push demandé pour les clips ; films précédents et changements étrangers conservés.
 
 ### 220 · Les chemins des livres — plan, étapes 0 à E — 06/11/2026
 
@@ -14190,7 +14203,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Scénario :** e2e/clipReveDeDragon.spec.ts, pilote2.0.0 inchangé, Nitouche et un Groin fictifs. Table de résolution et degrés, fatigue/entraînement, sept phases de Combat-OS, Château Dormant/potion/famine ; puis le module rdd-tmr : accès, carte officielle, montée, trajet G4–H4–I4–J4, rencontre préparée/révélée et maîtrise sur la fiche, sort en réserve, note et journal.
 - **Raccord TMR :** chaque trajet est prévisualisé puis payé sur la vraie fiche ; assertions sur rêve et fatigue après confirmation. Le module conserve position et notes, sans réserve parallèle. Le sort est payé dans Haut-Rêve avant la note sur la carte ; la sortie conserve le demi-rêve à J4.
 - **Vérifié :** build complet, lint, répétition et tournage normal réussis ; assertions sur compteurs de fiche et état natif du module. Treize scènes et dix-huit images du MP4 relues, titres compris ; format contrôlé par ffprobe. Manuel et synthèse liés au film ; contrôles du manuel consignés au rapport.
-- **Limites et reprise :** ouvrir le film ; [note de reprise](2026-11-06-etat-et-reprise-codex-clip-rdd.md). Sélection de mécanismes, pas une recette exhaustive : transport Hub, rechargement et tablettes physiques non rejoués. Aucun code applicatif/pilote modifié, paquet installé ou profil personnel utilisé. Services jetables déjà autorisés ; aucun commit/push demandé. Films précédents et chantiers étrangers conservés.
+- **Limites et reprise :** ouvrir le film ; [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-rdd.md). Sélection de mécanismes, pas une recette exhaustive : transport Hub, rechargement et tablettes physiques non rejoués. Aucun code applicatif/pilote modifié, paquet installé ou profil personnel utilisé. Services jetables déjà autorisés ; aucun commit/push demandé. Films précédents et chantiers étrangers conservés.
 
 ### 222 · Clip Playwright — Symbaroum — 06/11/2026
 
@@ -14199,7 +14212,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Livré :** [MP4 de 2 min 44](../../output/clips/symbaroum-mecanismes-et-outils.mp4), H.264, 1440 × 900 ; WebM, huit chapitres et rapports dans output/clips/symbaroum/. Curseur, surlignages et légendes françaises, sans voix ni musique.
 - **Scénario :** e2e/clipSymbaroum.spec.ts, Éléna des Brumes fictive, pilote 2.0.0 inchangé. Opposition au seuil ; Avantage tactique et dégâts ; Défense et protection ; agonie, Test de mort et soins ; Corruption, seuil et Stigmate ; fin de scène ; dérivées et progression ; bourse et voyage ; attaque parfaite optionnelle.
 - **Modules :** aucun module indépendant Symbaroum dans src/modules/modulesDuJeu/catalogue.ts. Les outils intégrés à la fiche sont filmés, sans inventer de module. Archive existante retrouvée dans scratch/recette-pilotes/, copiée à l’identique dans output/clips/symbaroum/pilote/ ; pas de réimport requis pour ce clip.
-- **Vérifié :** build, lint, répétition et tournage normal réussis ; assertions sur Endurance, Corruption, Expérience et bourse. Treize scènes et dix-huit images du MP4 relues, titres compris ; format contrôlé par ffprobe. Manuel, synthèse et [note de reprise](2026-11-06-etat-et-reprise-codex-clip-symbaroum.md) liés ; tests du manuel consignés au rapport.
+- **Vérifié :** build, lint, répétition et tournage normal réussis ; assertions sur Endurance, Corruption, Expérience et bourse. Treize scènes et dix-huit images du MP4 relues, titres compris ; format contrôlé par ffprobe. Manuel, synthèse et [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-symbaroum.md) liés ; tests du manuel consignés au rapport.
 - **Reste :** ouvrir le film. Jauge générique du cockpit restée à 10/10 après les soins sur la fiche : constat distinct au §1bis et capture dans constats/, sans correctif dans le film. Sélection de mécanismes, pas une recette exhaustive : toutes les options, Talents, création HTML, import/rechargement, Hub et tablettes physiques non rejoués. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services jetables déjà autorisés ; aucun commit/push demandé. Autres films et travaux étrangers conservés.
 
 ### 223 · Clip Playwright — Star Trek, LCARS et Opérations — 06/11/2026
@@ -14211,7 +14224,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **LCARS :** préparation des postes Science/Médecine et accès distinct ; vrai client Hub HTTP/WebSocket, sans appBridge, intégré à une iframe de tournage. Intervention scientifique reçue dans l’état natif ; rapport privé reçu dans le client ; alerte rouge reçue. Ni faux écran ni calcul automatique de dégâts/soins dans LCARS.
 - **Opérations :** vaisseaux fictifs préparés avant le titre ; dégâts appliqués après réussite annoncée à la table : 16 − Résistance4, Boucliers15 → 3, secousse et brèche. Tâche étendue : Fonction4 − obstacle1 = trois coches sur six ; défi et intervalles6 → 4.
 - **Vérifié :** build, lint, répétition et tournage normal réussis ; assertions sur Impulsion/Menace, Détermination, Stress, états natifs des modules et réception Hub. Quinze scènes et dix-huit images du MP4 relues, titres compris ; format ffprobe contrôlé. Manuel et synthèse liés ; tests du manuel consignés au rapport.
-- **Reste :** ouvrir le film ; [note de reprise](2026-11-06-etat-et-reprise-codex-clip-star-trek.md). Sélection de mécanismes : alternance des camps, toutes les consoles LCARS, son/médias privés, import/rechargement et appareils physiques non rejoués ; jet médical et jet d’attaque spatiale supposés résolus à la table. Les essais matériels LCARS restent ouverts. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services jetables déjà autorisés ; aucun commit/push demandé. Films précédents et changements étrangers conservés.
+- **Reste :** ouvrir le film ; [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-star-trek.md). Sélection de mécanismes : alternance des camps, toutes les consoles LCARS, son/médias privés, import/rechargement et appareils physiques non rejoués ; jet médical et jet d’attaque spatiale supposés résolus à la table. Les essais matériels LCARS restent ouverts. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services jetables déjà autorisés ; aucun commit/push demandé. Films précédents et changements étrangers conservés.
 
 ### 224 · COC : le catalogue d'équipement depuis le livre ; la Forge et les tableaux — 06/11/2026
 
@@ -14298,7 +14311,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Scénario :** e2e/clipDegenesis.spec.ts, Falberg/Kum/Usudi fictifs, valeurs d’exercice, pilote 2.3.0 inchangé copié depuis Export Dirvers/corriges/. Aucun module indépendant Degenesis au catalogue : outils intégrés filmés.
 - **Parcours :** test d’action, Égo et déclencheurs ; maxima ; combinaison, action complexe, confrontation et aide consommée ; adversaire préparé et initiative ; défense active et dégâts nets ; deux pistes de santé et pénalité des Traumatismes ; test du Germe, EX, nouveau jour ; Brûlure d’Argus, bonus d’initiative et Potentiel explicite.
 - **Vérifié :** build, lint, répétition et tournage normal réussis. Assertions sur Égo actuel/maximal, aides/reports, dégâts et pistes, Sporulation permanente/EX/stimulation ; seize scènes et dix-huit images du MP4 relues, titres compris, format ffprobe contrôlé. Manuel et synthèse liés ; tests du manuel consignés au rapport.
-- **Reste :** ouvrir le film. Le calculateur générique du PJ réduit les PV sans répartir les pistes Degenesis : constat distinct au §1bis ; le film utilise les commandes natives de santé. Voir aussi la [note de reprise](2026-11-06-etat-et-reprise-codex-clip-degenesis.md). Sélection de mécanismes, pas une recette exhaustive : autres défenses/propriétés, exposition, tous les Chakras, chirurgie, fiche HTML, import/rechargement et Hub non rejoués. La jauge Sporulation11/10 est préparée avant le titre ; les nouveaux tests du Germe après l’Argus restent à résoudre. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services jetables déjà autorisés ; aucun commit/push demandé. Films précédents et changements étrangers conservés.
+- **Reste :** ouvrir le film. Le calculateur générique du PJ réduit les PV sans répartir les pistes Degenesis : constat distinct au §1bis ; le film utilise les commandes natives de santé. Voir aussi la [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-degenesis.md). Sélection de mécanismes, pas une recette exhaustive : autres défenses/propriétés, exposition, tous les Chakras, chirurgie, fiche HTML, import/rechargement et Hub non rejoués. La jauge Sporulation11/10 est préparée avant le titre ; les nouveaux tests du Germe après l’Argus restent à résoudre. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services jetables déjà autorisés ; aucun commit/push demandé. Films précédents et changements étrangers conservés.
 
 ### 226 · Clip Playwright — Cthulhu Hack — 06/11/2026
 
@@ -14308,7 +14321,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Scénario :** e2e/clipCthulhuHack.spec.ts ; Edith Marsh et Nora Vale fictives, valeurs d’exercice et dés préparés, pilote1.1.0 inchangé copié depuis la campagne de recette. Aucun module indépendant Cthulhu Hack au catalogue : outils intégrés de la fiche, de Dice-OS, Combat-OS et Table-OS filmés.
 - **Parcours :** Sauvegardes et Avantage/Désavantage ; Fortune joueur/MJ ; enquête et dés d’usure ; Matériel, armure et PA restaurés par la Fortune ; déclin mental et Choc ; effets et Moments ; Hors Jeu standard, pertes permanentes et récupération ; variante Pulp ; les trois tables de Table-OS.
 - **Vérifié :** build, lint, répétition et tournage normal réussis ; assertions sur la Fortune, les dés/PA, la Santé mentale, les Moments et le Hors Jeu. Seize scènes et dix-huit images du MP4 relues, titres compris ; ffprobe vérifié. Tests du manuel dans le rapport.
-- **Reste :** ouvrir le film ; [note de reprise](2026-11-06-etat-et-reprise-codex-clip-cthulhu-hack.md). Sélection de mécanismes, sans recette exhaustive : tous les Chocs/Folies, soins spéciaux, épuisement mental définitif, sorts, fiche HTML, import/rechargement et transports Hub non rejoués. Le tirage libre dans Table-OS est une référence, sans ajout d’effet à la fiche. Indice et conséquences narratives sont joués par le MJ. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services locaux jetables déjà autorisés ; aucun commit/push demandé. Films précédents et changements étrangers conservés.
+- **Reste :** ouvrir le film ; [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-cthulhu-hack.md). Sélection de mécanismes, sans recette exhaustive : tous les Chocs/Folies, soins spéciaux, épuisement mental définitif, sorts, fiche HTML, import/rechargement et transports Hub non rejoués. Le tirage libre dans Table-OS est une référence, sans ajout d’effet à la fiche. Indice et conséquences narratives sont joués par le MJ. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services locaux jetables déjà autorisés ; aucun commit/push demandé. Films précédents et changements étrangers conservés.
 
 ### 227 · Clip Playwright — COC et joueur tactile — 06/11/2026
 
@@ -14318,7 +14331,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Parcours :** test d20, conditions et dés bonus/malus ; héros après test et DEF héroïque consommée ; Voie de Furtivité référencée et rang acquis ; choc de rang2, Enragé, Fascination et Blues conservé ; Figurant Pulp et bande ; critique fixe, RD et conséquence de santé ; joueur tactile sur le Hub ; réception MJ et fiche HTML synchronisée. Scénario e2e/clipCoc.spec.ts ; pilote2.2.0 d20 inchangé copié depuis Export Dirvers/corriges/coc/. Aucun module indépendant COC au catalogue : outils intégrés filmés.
 - **Tablette :** Vrai Hub HTTP/WebSocket dans un navigateur Edge jetable, contexte mobile/tactile, écran768×1024 sans appBridge ; 8 événements touchstart reçus. Choix de Furtif, jet reçu au MJ, héros11→10, puis échelle9 enregistrée depuis la fiche HTML et reçue chez le meneur. Le cadre de tournage affiche les réceptions après assertions sur les magasins réels ; aucune fausse interface Hub.
 - **Vérifié :** build, lint, répétition et tournage normal réussis ; assertions sur héros/DEF, Voies, choc/Blues, bande, DM/RD et santé, historique/journal et fiche côté MJ. Seize scènes et vingt-deux images du MP4 relues, titres et deux raccords compris ; ffprobe contrôlé. Tests du manuel au rapport. Montage reproductible : outils/clips/monter_clip_coc.mjs.
-- **Reste :** ouvrir le film ; [note de reprise](2026-11-06-etat-et-reprise-codex-clip-coc.md). Sélection de mécanismes, sans recette exhaustive : variante3d6, tous les états/Voies, Légende, poursuites, soins et thérapie, import/rechargement non rejoués. Valeurs et dés d’exercice préparés. Le résultat de CON du guetteur est renseigné comme joué à la table. Aucun appareil physique utilisé. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services locaux jetables déjà autorisés ; aucun commit/push demandé. Clips précédents et changements étrangers conservés.
+- **Reste :** ouvrir le film ; [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-coc.md). Sélection de mécanismes, sans recette exhaustive : variante3d6, tous les états/Voies, Légende, poursuites, soins et thérapie, import/rechargement non rejoués. Valeurs et dés d’exercice préparés. Le résultat de CON du guetteur est renseigné comme joué à la table. Aucun appareil physique utilisé. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services locaux jetables déjà autorisés ; aucun commit/push demandé. Clips précédents et changements étrangers conservés.
 
 ### 228 · Clip Playwright — Alien et joueur tactile — 06/11/2026
 
@@ -14328,7 +14341,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Parcours :** réserve de base et Stress, forçage et Point de Récit en mode Cinéma ; Panique provisoire puis Figé10 annulant l’action ; Air8 testé à six dés et ramené à6 ; Conestoga du catalogue, poste Senseurs et ordres secrets ; M314 raccordé au plan privé et batterie ; vrai Hub tactile, test et question /M ; réponse privée du MJ ; lecture des échos et ordre spatial du joueur ; révélation et historique MJ. Scénario e2e/clipAlien.spec.ts ; pilote1.9.0 copié sans modification depuis l’export de David, aucun réimport nécessaire. Les trois modules réels sont intégrés : MU/TH/UR6000, Détecteur de mouvement, Combat spatial.
 - **Tablette :** Vrai Hub HTTP/WebSocket dans Edge jetable, contexte mobile/tactile 768×1024 sans appBridge ; 15 événements touchstart reçus. Test reçu au MJ, question /M reçue, réponse du meneur lue, écho sans noms privés et ordre de verrouillage reçu côté MJ. Touchers par tap(), saisies et choix par contrôles HTML ; pas de clavier tactile natif filmé. Deux séquences tactiles alternent avec le pupitre MJ ; quatre raccords contrôlés.
 - **Vérifié :** build, lint, répétition et tournage normal ; assertions sur Stress/Récit/Panique/Air, trois modules, événements tactiles et échanges réels. Dix-huit scènes et vingt-huit images du MP4 relues, titres et quatre raccords compris ; ffprobe contrôlé. Montage reproductible : outils/clips/monter_clip_alien.mjs.
-- **Reste :** ouvrir le film ; [note de reprise](2026-11-06-etat-et-reprise-codex-clip-alien.md). Démonstration ciblée : pas de recette exhaustive du pilote, ni combat spatial complet (arrêt après révélation), ni blessures/soins, xénomorphes, équipement/catalogue, fin d’acte ou progression complète. Personnages et dés du panneau préparés ; test de batterie M314 aléatoire. Aucun appareil physique utilisé. Aucun code applicatif/pilote modifié ou profil personnel utilisé. Services locaux jetables déjà autorisés, aucun paquet installé ni commit/push demandé. Clips précédents et changements étrangers conservés.
+- **Reste :** ouvrir le film ; [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-alien.md). Démonstration ciblée : pas de recette exhaustive du pilote, ni combat spatial complet (arrêt après révélation), ni blessures/soins, xénomorphes, équipement/catalogue, fin d’acte ou progression complète. Personnages et dés du panneau préparés ; test de batterie M314 aléatoire. Aucun appareil physique utilisé. Aucun code applicatif/pilote modifié ou profil personnel utilisé. Services locaux jetables déjà autorisés, aucun paquet installé ni commit/push demandé. Clips précédents et changements étrangers conservés.
 
 ### 229 · Clip Playwright — Barbarians of Lemuria et joueur tactile — 06/11/2026
 
@@ -14338,7 +14351,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Parcours :** carrière et difficulté, annulation des bonus/malus et choix des deux meilleurs ou pires dés ; succès héroïque acheté sans promotion au légendaire ; double six héroïque puis légendaire ; Faveur divine gardant le second jet même moins bon, échec critique choisi et point accordé une fois ; réussite simple quand seul un double six pouvait réussir ; ordre de réaction ; attaque et héroïsme depuis le vrai Hub tactile ; fiche HTML et réception MJ. Scénario e2e/clipBol.spec.ts ; pilote 2.0.0 inchangé copié depuis Export Dirvers/corriges/. Aucun module indépendant dédié au catalogue : outils intégrés du panneau, de la fiche HTML et de Dice-OS.
 - **Tablette :** Vrai Hub HTTP/WebSocket dans Edge jetable, contexte mobile/tactile 768×1024 sans appBridge ; 6 touchstart relevés dans le client principal. Attaque Agilité1 + Mêlée2 − Défense1 : dés5+4, total11 reçu chez le MJ ; héroïsme3→2 ; fiche HTML Barbare/héroïsme2 et Vitalité11 reçue côté MJ. Touchers par tap(), saisies et sélections par contrôles HTML ; aucun clavier tactile natif filmé. Deux raccords MJ/tablette contrôlés.
 - **Vérifié :** build, lint, répétition et tournage normal ; assertions sur bonus/malus, héroïsme, doubles, Faveur divine, réaction, événements tactiles et synchronisation réelle. Seize scènes et vingt images du MP4 relues, titres et deux raccords compris ; ffprobe contrôlé. Montage reproductible : outils/clips/monter_clip_bol.mjs.
-- **Reste :** ouvrir le film ; [note de reprise](2026-11-06-etat-et-reprise-codex-clip-bol.md). Démonstration ciblée, sans combat complet ni recette exhaustive : magie, foi, alchimie, dégâts/armure, usages narratifs de l’héroïsme, récupération et progression ne sont pas rejoués. Personnage et dés d’exercice préparés. La Vitalité à 11 est saisie manuellement ; aucun calcul de dégâts revendiqué. Aucun appareil physique utilisé. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services locaux jetables déjà autorisés ; aucun commit/push demandé. Clips précédents et changements étrangers conservés.
+- **Reste :** ouvrir le film ; [note de reprise](Archive/2026-11-06-etat-et-reprise-codex-clip-bol.md). Démonstration ciblée, sans combat complet ni recette exhaustive : magie, foi, alchimie, dégâts/armure, usages narratifs de l’héroïsme, récupération et progression ne sont pas rejoués. Personnage et dés d’exercice préparés. La Vitalité à 11 est saisie manuellement ; aucun calcul de dégâts revendiqué. Aucun appareil physique utilisé. Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services locaux jetables déjà autorisés ; aucun commit/push demandé. Clips précédents et changements étrangers conservés.
 
 ### 230 · Clip Playwright — Blade Runner et joueur tactile — 07/11/2026
 
@@ -14348,7 +14361,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Parcours :** D10/D8, seuils de six et dix, soutien apportant son dé ; forçage humain avec relance volontaire d’une réussite, deux forçages du réplicant et crâne payé une seule fois ; souvenir clé consommé pour la séance ; stress subi puis objet fétiche ; blessure mortelle préparée, sauvegarde, stabilisations Round→Quart→hors de danger, soins et guérison en cours ; échange des cartes3/7 et protection2D8 ; test et forçage mental depuis le vrai Hub tactile ; Humanité HTML et réception MJ. Scénario e2e/clipBladeRunner.spec.ts ; pilote 2.0.0 inchangé copié depuis le fichier de recette de scratch/recette-br/. Aucun module indépendant dédié au catalogue : outils intégrés du panneau, de la fiche HTML et de Dice-OS.
 - **Tablette :** Vrai Hub HTTP/WebSocket dans Edge jetable, contexte mobile/tactile 768×1024 sans appBridge ; 6 touchstart relevés dans le client principal. Le test mental et son forçage sont reçus chez le MJ ; Sang-froid5→4, Santé7 conservée ; Humanité4 saisie dans la fiche HTML et reçue côté MJ. Touchers par tap(), sélections HTML ; aucun clavier tactile natif filmé. Deux raccords MJ/tablette contrôlés.
 - **Vérifié :** build, lint, répétition et tournage normal ; assertions sur réussites, forçages, coûts, usages de séance, stress, blessures, cartes, protection et échanges tactiles réels. Dix-huit scènes et vingt-deux images du MP4 relues, titres et deux raccords compris ; ffprobe contrôlé. Montage reproductible : outils/clips/monter_clip_blade_runner.mjs.
-- **Reste :** ouvrir le film ; [note de reprise](2026-11-07-etat-et-reprise-codex-clip-blade-runner.md). Exercices ciblés, sans combat complet ni recette exhaustive : les effets critiques de stress/Brisé, mort, premiers secours, main secourable, récupération, poursuites, fin de guérison et progression ne sont pas rejoués. Plaie mortelle et cartes3/7 préparées avant le générique ; dés d’exercice choisis. Humanité à4 saisie manuellement, sans bilan de fin de session. Le compteur de PV générique reste à8 malgré la Santé à7 : constat de raccord séparé. Aucun appareil physique utilisé. Le rechargement/import du suivi de blessure n’est pas testé : la semence refuse ce JSON structuré, posé après chargement pour le tournage (constat hors périmètre consigné au registre). Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services locaux jetables déjà autorisés ; aucun commit/push demandé. Clips précédents et changements étrangers conservés.
+- **Reste :** ouvrir le film ; [note de reprise](Archive/2026-11-07-etat-et-reprise-codex-clip-blade-runner.md). Exercices ciblés, sans combat complet ni recette exhaustive : les effets critiques de stress/Brisé, mort, premiers secours, main secourable, récupération, poursuites, fin de guérison et progression ne sont pas rejoués. Plaie mortelle et cartes3/7 préparées avant le générique ; dés d’exercice choisis. Humanité à4 saisie manuellement, sans bilan de fin de session. Le compteur de PV générique reste à8 malgré la Santé à7 : constat de raccord séparé. Aucun appareil physique utilisé. Le rechargement/import du suivi de blessure n’est pas testé : la semence refuse ce JSON structuré, posé après chargement pour le tournage (constat hors périmètre consigné au registre). Aucun code applicatif ou pilote modifié, paquet installé ou profil personnel utilisé. Services locaux jetables déjà autorisés ; aucun commit/push demandé. Clips précédents et changements étrangers conservés.
 
 ### 231 · Torg Eternity — Atouts, échanges, Lois et Sbires — 07/11/2026
 
@@ -14359,7 +14372,7 @@ GM-OS déclaré fermé ; services locaux d'essai déjà autorisés en profil jet
 - **Ancres :** `gestesDesAtoutsTorg.ts`, `echangesDeTorg.ts` et `deckSlice.ts` ; `SuitesDeTorg.tsx`, `suitesDeTorg.ts`, `impactDeTorg.ts`, `useCombatStore.applyDamage`, `SbiresDuVilain.tsx`. [Suivi détaillé](2026-11-07-torg-ameliorations.md), manuels 53/54 et captures actualisés ; synthèse à cinq lignes vertes après les essais de David.
 - **Pilote :** [Torg-Eternity-2.0.0.gmos-driver](../../Export%20Dirvers/corriges/Torg-Eternity-2.0.0.gmos-driver), scripts `outils/torg/finir_torg.mjs` et `verifier_pilote.mjs`. Identifiants du pilote et du modèle, ainsi que les trois paquets, conservés ; dix nouvelles cases fausses par défaut. Contrôle du pilote sans constat, vrai jet préparé niveau 11/1d20/ND 10.
 - **Sources :** livre de base et *Empire du Nil* v1, chemins dans `livres.json`, imprimée +2 = PDF ; tables des Bonus et Dommages relues en image. Critique étendu 2–4 corrigé (seul le 1 échoue toujours), faux exemple de dé brut retiré, Déconnexion limitée aux dépenses de Possibilités et Drame/Héros. Trois fiches métier intégralement relues sur seize ; trois autres corrigées ponctuellement, laissées non relues ; empreintes d'origine conservées.
-- **Vérifié :** voir le [suivi](2026-11-07-torg-ameliorations.md), la [note de reprise](2026-11-07-etat-et-reprise-codex-torg.md) et le [rapport des contrôles](../../output/torg-ameliorations/verification-automatique.json). Build et types réussis ; lint global 2 679 fichiers sans erreur (un avertissement préexistant) ; **10 070 tests réussis, quatre sautés, zéro échec**. Recette Electron/Hub finale : un test réussi, import, réimport, coûts, échange tactile, Sbires, dégâts ordinaires, Lois et persistance. Captures du manuel : un test réussi, dix images de base et quatre nouvelles images relues.
+- **Vérifié :** voir le [suivi](2026-11-07-torg-ameliorations.md), la [note de reprise](Archive/2026-11-07-etat-et-reprise-codex-torg.md) et le [rapport des contrôles](../../output/torg-ameliorations/verification-automatique.json). Build et types réussis ; lint global 2 679 fichiers sans erreur (un avertissement préexistant) ; **10 070 tests réussis, quatre sautés, zéro échec**. Recette Electron/Hub finale : un test réussi, import, réimport, coûts, échange tactile, Sbires, dégâts ordinaires, Lois et persistance. Captures du manuel : un test réussi, dix images de base et quatre nouvelles images relues.
 - **Reste :** aucun essai de TORG-A0 à A4 en attente après le retour de David. Les autres Lois et effets narratifs des cartes, les conditions fictionnelles, Défaite et la correction manuelle d'Annulation restent à la table. Treize fiches métier et l'inventaire restent à relire entièrement ; cette relecture est distincte des améliorations validées. Aucune donnée personnelle touchée par les recettes automatiques. Aucun commit/push demandé dans cette validation.
 
 ### 232 · GM-OS Studio — fiche PJ Torg vierge — 07/11/2026
@@ -14399,7 +14412,7 @@ David : « peux-tu faire un clips avec Playright les mécanismes particulier de 
 - **Livré :** [MP4 de 2 min 58](../../output/clips/torg-mecanismes-et-tablette.mp4) et [WebM](../../output/clips/torg-mecanismes-et-tablette.webm), huit chapitres, légendes françaises, curseur et repère tactile ; sans voix ni musique. Mara Quill, Teo Vale et la partie sont fictifs ; profils jetables, dés préparés. Les améliorations TORG-A0 à A4 validées par David restent au vert (§ 231/234).
 - **Montré :** d20 explosif, Table des Bonus et Possibilité ; Ingénieux avec coût et fréquence ; vraie carte d’Action *Gardez la pose !* (13-N), Un de plus ! ; Réserve d’Action, échange atomique Monologue/Plan de secours ; fiche HTML ; Pan-Pacifica/Ténacité, Tharkold/Sbires/Souffrance. Les JPEG viennent du dépôt ; le paquet de Cosm est présent mais sa distribution n’est pas filmée. Effets imprimés laissés à l’arbitrage de la table, sans automatisme inventé.
 - **Tablette :** vrai Hub HTTP/WebSocket sans appBridge, Edge jetable 768×1024 avec mobile/tactile ; 14 `touchstart`, 18 `touchmove`. Appuis `tap()` et glissement Chromium ; sélection et saisie HTML, sans clavier tactile natif ni matériel physique. Jet et Possibilité 3→2, échange des deux cartes et défense d’Esquive HTML à 9 reçus et vérifiés au MJ.
-- **Ancres :** `e2e/clipTorg.spec.ts`, `outils/clips/monter_clip_torg.mjs`, [livraison, chapitres et rapports](../../output/clips/torg/README.md), [note de reprise](2026-11-07-etat-et-reprise-codex-clip-torg.md). Tournages bruts et montage conservés ; attentes techniques de connexion/ouverture retirées. Manuel 54 et synthèse des pilotes actualisés.
+- **Ancres :** `e2e/clipTorg.spec.ts`, `outils/clips/monter_clip_torg.mjs`, [livraison, chapitres et rapports](../../output/clips/torg/README.md), [note de reprise](Archive/2026-11-07-etat-et-reprise-codex-clip-torg.md). Tournages bruts et montage conservés ; attentes techniques de connexion/ouverture retirées. Manuel 54 et synthèse des pilotes actualisés.
 - **Vérifié :** `npm run build`, eslint des deux scripts, répétition puis tournage normal Playwright réussis ; assertions de réception. MP4 H.264 et WebM VP9 1440×900 de 178,2 s, sans piste audio ; décodage intégral du MP4 sans erreur. Quatorze scènes et vingt-six images du MP4 relues, dont les trois raccords. Aucun code applicatif ou pilote modifié, paquet installé ou donnée personnelle utilisée.
 - **Reste :** regarder le clip ; aucun reste de fabrication. Sélection de mécanismes, sans recette exhaustive ou appareil physique essayé. Aucun commit/push demandé.
 
@@ -14412,7 +14425,7 @@ David : « peux-tu créer une campagne de test pour TORG dans le même style que
 - **Recette :** 63 cas humains NON TESTÉS, matrice, CSV vierge, états de référence, préparation des cartes et reproduction. Jet/Table des Bonus/Possibilités, critiques, santé/annulation, cartes/Atouts, Lois, Sbires/Horde et fiche HTML. Aucun module indépendant Torg compatible ; outils natifs, pas de module inventé.
 - **Vérifié :** suite ciblée Vitest avec quatre workers, utilitaire Nexus du plugin, build/lint et import réel en instance jetable ; une seule campagne ajoutée, anciens profils/PJ/avatars fictifs et paquets sentinelles conservés. Trois Hub 360/768/1180 sans appBridge : jets, dépenses et HTML reçus au MJ ; rechargement et restauration locale de SANTE sans perte d’une note de fiction ni de XP 17 du principal. Aucun marqueur privé fictif reçu (GM-05). 41 SVG + un JPEG, trois WAV décodés ; neuf rendus et six captures applicatives relus. Rapports liés aux SHA du lot final.
 - **Limites :** dix cartes Destin disponibles après l’ajout de David le 08/11, pas de Relation ; régler explicitement le nombre du paquet à dix dans Deck-OS (le pilote fourni déclare encore cinq) ; paquet complet requis pour certains cas, sans carte officielle inventée. Fin de scène/Acte vise les neuf PJ de campagne, pas les seuls trois de séance : distribution manuelle aux principaux pour la fiction, constat au § 1 bis. Corpus partiellement relu seulement ; matériel, partie humaine et sorties IA/TTS non éprouvés.
-- **Ancres :** [suivi détaillé](2026-11-08-campagne-recette-torg.md), [note de reprise](2026-11-08-etat-et-reprise-codex-campagne-torg.md), `outils/campagnes-de-recette/torg*`, `emballer-torg.mjs`, `e2e/campagneDeRecetteTorg.spec.ts`. Aucun code applicatif modifié, paquet installé ou donnée personnelle utilisée ; services locaux déjà autorisés, chemins et ports jetables. Aucun commit/push demandé.
+- **Ancres :** [suivi détaillé](2026-11-08-campagne-recette-torg.md), [note de reprise](Archive/2026-11-08-etat-et-reprise-codex-campagne-torg.md), `outils/campagnes-de-recette/torg*`, `emballer-torg.mjs`, `e2e/campagneDeRecetteTorg.spec.ts`. Aucun code applicatif modifié, paquet installé ou donnée personnelle utilisée ; services locaux déjà autorisés, chemins et ports jetables. Aucun commit/push demandé.
 - **Reste :** importer l’unique campagne et suivre le cahier ; recette humaine de David et paquet complet de cartes pour les cas dépendants.
 
 ### 237 · Argyropée fini — pilote 2.0.0, test, action complexe, opposition, corpus relu — 08/11/2026
@@ -14890,7 +14903,7 @@ d'Alien ? » ; choix : « Les trois modules, focus sur le M314 ».
   décodés en entier ; 31 images, six raccords et la dernière séquence relus ; 28 tests
   du manuel réussis (`electron/manuelDesJeux.test.ts`, `--maxWorkers=4`).
   [Dossier et limites](../../output/clips/alien-modules-2026-11-15/README.md),
-  [état et reprise](2026-11-15-etat-et-reprise-codex-film-modules-alien.md).
+  [état et reprise](Archive/2026-11-15-etat-et-reprise-codex-film-modules-alien.md).
 - **Reste** : rien pour la vidéo. A11/T9 sur appareil physique et A12 restent à essayer
   par David. Commit demandé le 15/11 (« ok commit »), aucun push demandé ; aucun fichier
   applicatif modifié.
@@ -15263,7 +15276,7 @@ rythme plus vif conservé, aucun geste accéléré. Aucun changement du produit 
 
 **Livré : MP4 r2 de 16 min 47 s.** [Film](../../output/videos-explicatives/crimes/2026-11-23-r2/livraison/Crimes-2-GM-OS-1.0.0.mp4),
 [notice et limites](../../output/videos-explicatives/crimes/2026-11-23-r2/livraison/LIRE-MOI.md),
-[note de livraison](2026-11-23-video-explicative-crimes.md) et [reprise](2026-11-23-etat-et-reprise-video-crimes.md).
+[note de livraison](2026-11-23-video-explicative-crimes.md) et [reprise](Archive/2026-11-23-etat-et-reprise-video-crimes.md).
 Trente-huit séquences, soixante-seize cartes et neuf chapitres : fiche HTML, garde/dépassement,
 atteintes/récupération, psychologie, dossier d’enquête, échange complet PJ/PNJ, contacts,
 fortune, progression et rechargement réel. Build fixé et 34 contrôles ciblés passés ; répétition
@@ -15750,14 +15763,14 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   existante pour reprendre son solde avant toute dépense. [Notice](../../output/modules-noc/eveil/LIRE-MOI.md).
 - **Restant :** import Electron, vraie persistance/redémarrage et export/import `.gmos`, vrai
   Hub/tablettes et essai de David. Commit M4 demandé ensuite le 29/11 ; données et changements étrangers préservés.
-  [État et reprise](2026-11-29-etat-et-reprise-codex-noc-eveil.md).
+  [État et reprise](Archive/2026-11-29-etat-et-reprise-codex-noc-eveil.md).
 
 ### 294 · NOC — vidéo explicative des quatre modules — 29–30/11/2026
 
 David : « GM-OS Vidéos explicatives — des modules du jeu NOC ». **Film livré le 30/11 :**
 [MP4 de 19 min 08 s](../../output/videos-explicatives/noc/2026-11-29-r1/livraison/NOC-Les-quatre-modules.mp4),
 [notice et campagne](../../output/videos-explicatives/noc/2026-11-29-r1/livraison/LIRE-MOI.md),
-[état de reprise](2026-11-30-etat-et-reprise-video-noc.md).
+[état de reprise](Archive/2026-11-30-etat-et-reprise-video-noc.md).
 
 Pilote 2.4.0 inchangé, copie de la recette « Le neuvième timbre », trois Héros/douze PNJ/39 médias ;
 import Nexus en mémoire vérifié, santé/équipements/Cabale conservés, valeurs préparées explicites.
@@ -17310,10 +17323,60 @@ photographie une vraie tablette pour chaque pilote.
 - **Reste** : la partie « à l'œil » du guide, par David ; les cas du corps de la recette Vampire,
   réécrits le 16/12, à jouer s'il le souhaite.
 
+### 357 · Le nettoyage des fichiers de travail — 16/12/2026
+
+David : « il y a énormément de fichier de travail que tu utilises et consulte pour GM-OS, je
+voudrais que tu fasses un nettoyage, tu ne jette rien, tu archives ». Ses choix : archiver
+`tmp/` et `scratch/`, l'ancien `output/`, les notes du Planning et la racine du dépôt ; ranger
+l'archive hors du dépôt ; archiver aussi le travail ancien de Codex.
+
+- **L'archive est hors du dépôt** : `C:\Projet_David\GM-OS-archives\2026-12-16\`. Rien n'a été
+  supprimé. Les éléments ont été déplacés sur le même disque, et l'arborescence d'origine est
+  gardée sous `GM-OS-v5\`. Le mode d'emploi est dans `LIRE-MOI.md`, avec deux inventaires :
+  `INVENTAIRE-ENTREES.csv` (554 entrées) et `INVENTAIRE-FICHIERS.csv` (7 871 fichiers,
+  2,42 Go, une empreinte SHA-256 par fichier).
+- **La règle de tri.** Une entrée de `tmp/`, `scratch/` ou `output/` est partie quand son dernier
+  changement datait d'avant le 02/12 et qu'aucun outil, essai ou script du dépôt ne la nommait,
+  pour la lire ou pour y écrire.
+  - `tmp/` passe de 443 entrées à 10, et `scratch/` de 144 à 26.
+  - `output/` n'a pas bougé : toutes ses entrées sont soit nommées par le code, soit récentes. Les
+    vidéos explicatives (≈ 7 Go) en font partie.
+  - Deux dossiers d'`output/` étaient partis ; ils sont revenus parce que des notes les lient.
+  - Un fichier `ARCHIVE-2026-12-16.md` dans `tmp/` et dans `scratch/` dit où est le reste.
+- **La racine du dépôt.**
+  - `crash.log` (201 Mo), `debug.log` et `e2e-resultats/` (166 Mo, recréé par les essais) sont
+    archivés.
+  - 24 dossiers vides aux noms illisibles sont archivés comme témoins (défaut au § 1 bis du
+    16/12).
+- **Les notes du Planning.**
+  - Les 129 notes « état et reprise » d'avant le 01/12, Codex compris, vont dans
+    `documentation/Planning/Archive/`.
+  - Leurs liens sont réécrits : 440 dans 133 fichiers (registre, synthèse des pilotes, notes,
+    mémoires de Claude, `outils/noc/eveil/verifier-livraison.mjs`, quatre relevés de
+    `graphe-trame/`).
+  - Les liens de ces notes vers le reste du dépôt suivent leur nouvelle profondeur.
+  - Les notes de décembre, la passation, le registre et les documents de chantier restent en
+    place.
+- **Ce que git voit.**
+  - Les 129 notes déplacées, que git reconnaîtra comme des renommages au commit.
+  - 2 349 fichiers suivis de `tmp/` (2 340) et de `scratch/` (9) qui sont partis dans l'archive :
+    ils restent dans l'historique.
+  - `Export Dirvers/`, les suppressions de `docs/Reference` et la note du 13/12 ne sont pas à moi
+    et n'ont pas été touchés.
+- **Vérifié.**
+  - Liens relatifs des `.md` du dépôt : 3 357, dont 23 cassés avant le nettoyage comme après ;
+    aucun n'est cassé par lui.
+  - Fins de ligne et BOM gardés à l'identique dans les fichiers réécrits (registre :
+    CRLF partout).
+  - GM-OS et Vite étaient arrêtés pendant les déplacements.
+- **Reste** : commiter le nettoyage, sur demande de David ; diagnostiquer les dossiers illisibles
+  (§ 1 bis).
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 292 | **Le nettoyage des fichiers de travail** | § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (554 entrées, 7 871 fichiers, 2,42 Go, inventaire avec empreintes) ; 129 notes d'avant décembre dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | Commiter le nettoyage (2 349 fichiers suivis de `tmp/` et `scratch/` partis, 129 notes déplacées) | David |
 | 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (14 fichiers e2e, Cosm de Torg compris ; écrans de référence 40/40 verts, Zenbook principal ; captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
 | 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |
 | 289 | **Les guides des joueurs** | § 354 ; livré le 14/12 : `documentation/Player Guides/`, un guide commun et 24 pages de jeux ; consigne de mise à jour posée (AGENTS, `finir-un-pilote`, 53) | Donner une page à un joueur, tablette en main, et noter les écarts | — |

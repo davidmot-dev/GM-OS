@@ -427,7 +427,7 @@ au pilote viendraient ensuite. Aucun serveur n'a été lancé pour cette étude.
 **Retour sur cette version :** *« c'est un bon début documente »*. Le guide
 d'utilisation et la note d'architecture sont complétés ; le chantier reste
 ouvert dans le [registre, § 135](2026-08-23-chantiers-gares.md#135--accessoires-alien--muthur-et-détecteur-de-tension--13102026).
-La [note de reprise du 13/10](2026-10-13-etat-et-reprise.md) distingue les
+La [note de reprise du 13/10](Archive/2026-10-13-etat-et-reprise.md) distingue les
 contrôles réalisés des essais matériels encore nécessaires.
 
 Livraison : [`index.html`](../../outils/alien/index.html), styles et scripts

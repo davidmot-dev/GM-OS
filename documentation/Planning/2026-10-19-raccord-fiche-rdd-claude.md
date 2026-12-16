@@ -1,7 +1,7 @@
 # RdD — la fiche HTML du Livret du voyageur raccordée à GM-OS, 19/10/2026
 
 Claude Code, à la demande de David : *« la fiche html de reve de dragon est là, il faut la connecter à
-la fiche GM-OS »* — la reprise que la [note de Codex](2026-10-19-etat-et-reprise-codex-rdd-fiche-html.md)
+la fiche GM-OS »* — la reprise que la [note de Codex](Archive/2026-10-19-etat-et-reprise-codex-rdd-fiche-html.md)
 laissait à Claude (§ 7 du cahier des charges des fiches). Choix de David : **« Tout, comme
 Nephilim »** — chaque clé de la fiche HTML remonte dans GM-OS.
 

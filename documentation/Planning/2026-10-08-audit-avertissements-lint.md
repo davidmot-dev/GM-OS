@@ -328,7 +328,7 @@ Publication demandée le 08/10 : **« commit, pousse et passe à l'étape suivan
 (GM-OS est éteint) »**. Les lots 9 à 13 sont maintenant commités sous `38bd33c6`,
 `020bae8e`, `b5a110e0`, `db052c6f` et `af2d6b2c` ; leurs mentions antérieures
 « non commités » décrivent l'état avant cette demande. La
-[note du jour](2026-10-08-etat-et-reprise.md) suit l'envoi avec le hook complet
+[note du jour](Archive/2026-10-08-etat-et-reprise.md) suit l'envoi avec le hook complet
 et la reprise des dés. L'inventaire JSON initial reste inchangé.
 
 Le push réussit jusqu'à **`861eaca4`**, après types, lint à 361 avertissements,
@@ -597,7 +597,7 @@ une directive inutile. **23 nouveaux cas ciblés dans quatre fichiers** passent.
 Types et construction passent ; **7 147 tests dans 560 fichiers** passent,
 un fichier et quatre tests ignorés ; `git diff --check` propre. Règles
 et inventaire JSON initial inchangés. Aucun profil réel, appareil ou réseau
-sollicité. Contrôles définitifs et reprise dans la [note du 09/10](2026-10-09-etat-et-reprise.md).
+sollicité. Contrôles définitifs et reprise dans la [note du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 Lot 24 réalisé, validé et documenté, **18 fichiers Codex non commités**
 (13 de code/tests, cinq documents) ; reprendre **Relais et archives (10)**, puis calcul/
@@ -630,7 +630,7 @@ quatre tests ignorés ; `git diff --check` propre. Lot 25 réalisé, validé et
 documenté, **12 fichiers Codex non commités** (sept de code/tests, cinq documents).
 Reprendre **Calcul, recherche et audio (9)**, puis messages d'erreur (5),
 dé du Hub (1) après coordination, tests (219) et diagnostics ciblés. La
-migration PDF v1/v2 reste séparée ; état de reprise dans la [note du 09/10](2026-10-09-etat-et-reprise.md).
+migration PDF v1/v2 reste séparée ; état de reprise dans la [note du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 ## Vingt-sixième lot — calcul, recherche et audio, 09/10
 
@@ -659,7 +659,7 @@ quatre tests ignorés ; `git diff --check` propre. Lot 26 réalisé, validé et
 documenté, **13 fichiers Codex non commités** (huit de code/tests, cinq documents).
 Reprendre **Messages d'erreur (5)**, puis dé du Hub (1) après coordination,
 tests (219) et diagnostics ciblés. La migration PDF v1/v2 reste séparée ; état
-de reprise dans la [note du 09/10](2026-10-09-etat-et-reprise.md).
+de reprise dans la [note du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 ## Vingt-septième lot — messages d'erreur et Hub, 09/10
 
@@ -690,7 +690,7 @@ code/tests, cinq documents). Reprendre les simulations et fixtures de tests
 par contrats communs, puis mémoïsation/directive. Le prochain groupe à
 relire est le relais et la persistance partagée (33 + 12 avertissements).
 Les captures du manuel sont distinctes ; la migration PDF v1/v2 reste séparée.
-État courant dans la [note du 09/10](2026-10-09-etat-et-reprise.md).
+État courant dans la [note du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 ## Vingt-huitième lot — tests du relais et de la persistance, 09/10
 
@@ -723,7 +723,7 @@ Lot 28 réalisé, validé et documenté, **neuf fichiers Codex non commités** (
 cinq documents). Reprendre la couture des fiches (38), puis purge/détenteurs
 (28) et les autres groupes de tests par contrat, avant mémoïsation/directive.
 Les captures du manuel (27) et la migration PDF restent des sujets distincts.
-État courant dans la [note du 09/10](2026-10-09-etat-et-reprise.md).
+État courant dans la [note du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 ## Vingt-neuvième lot — couture des fiches, 09/10
 
@@ -757,7 +757,7 @@ Lot 29 réalisé, validé et documenté, **huit fichiers Codex non commités** (
 code/tests, cinq documents). Reprendre purge/détenteurs (28), puis les autres
 groupes de tests par contrat, avant mémoïsation/directive. Captures du manuel
 (27) et migration PDF distinctes. État courant dans la
-[note du 09/10](2026-10-09-etat-et-reprise.md).
+[note du 09/10](Archive/2026-10-09-etat-et-reprise.md).
 
 ## Trentième lot — purge/détenteurs, 09/10
 

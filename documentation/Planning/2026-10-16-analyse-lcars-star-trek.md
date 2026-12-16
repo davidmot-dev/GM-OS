@@ -469,7 +469,7 @@ sans les travaux des autres chantiers. Aucun push demandé.
 - [Catalogue](../../src/modules/modulesDuJeu/catalogue.ts), [registres des vues](../../src/modules/modulesDuJeu/vuesDuRegistre.tsx), [moteurs](../../electron/modulesDuJeu/registre.ts) et [service natif](../../electron/modulesDuJeu/service.ts).
 - [Pupitre commun](../../src/modules/modulesDuJeu/ModulesDuJeuMJ.tsx), [protocole](../../src/modules/modulesDuJeu/protocole.ts), sauvegardes et transport des modules.
 - [Rôles de passerelle](../../docs/systems/star-trek/rules/les-roles-de-passerelle-et-roles-militaires.md), [assistance du vaisseau](../../docs/systems/star-trek/rules/l-assistance-du-vaisseau-spatial.md) et inventaire local : notes générées non relues, pistes pour une vérification ultérieure.
-- [Intention du thème Star Trek](../../docs/systems/star-trek/theme/intention.md) et [reprise du jour](2026-10-16-etat-et-reprise.md).
+- [Intention du thème Star Trek](../../docs/systems/star-trek/theme/intention.md) et [reprise du jour](Archive/2026-10-16-etat-et-reprise.md).
 
 Le registre et la reprise du jour sont déjà modifiés par un autre travail à l’ouverture
 de cette analyse. Cette note autonome évite d’écrire dans ses fichiers ; leur raccordement

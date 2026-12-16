@@ -312,7 +312,7 @@ A0–A7 Electron/combat/Hub à trois tailles réussie, neuf captures relues et i
 Objectifs absents du flux public, remise privée retrouvée à la reconnexion ; réponses
 du bilan et achats conservés sans double attribution. Voir le
 [bilan A6/A7](2026-10-21-alien-a6-a7.md) et la
-[passation du 22/10](2026-10-22-etat-et-reprise-codex-alien-a6-a7.md).
+[passation du 22/10](Archive/2026-10-22-etat-et-reprise-codex-alien-a6-a7.md).
 **Essais A6/A7 validés par David le 22/10** : « ca marche pour A6 et A7, commit et pousse, après tu fais A8, GM-OS est fermé ». Commit `3cffff3d` poussé après typage, lint global, 8 590 tests et build réussis ; A8 engagé ensuite.
 
 **A8 livré et contrôlé le 22/10 :** mode discret optionnel du M314, zones et pions privés,
@@ -322,7 +322,7 @@ dans MU/TH/UR. Export **1.8.0** incluant A0–A7, **49 champs et 46 liens** cons
 recette réelle A8 et quatre parcours existants Electron/Hub réussis, six captures relues.
 Les Tours écoulés sont reportés explicitement dans A5 ; détection et combat restent arbitrés
 par Maman. Voir le [bilan A8](2026-10-22-alien-a8.md) et la
-[passation](2026-10-22-etat-et-reprise-codex-alien-a8.md). **Essai A8 de David validé le 23/10** (« ca marche A8 est testé ») ;
+[passation](Archive/2026-10-22-etat-et-reprise-codex-alien-a8.md). **Essai A8 de David validé le 23/10** (« ca marche A8 est testé ») ;
 réalisation A8 commitée dans `8b314bf5` avec les exports corrigés A4–A8, à la demande
 de David du 22/10 (« commit tout ce qu'il reste sous ta responsabilité »), et poussée depuis.
 
@@ -537,8 +537,8 @@ générateurs `outils/coc/ameliorer_coc.mjs` puis `etendre_coc.mjs`), à réimpo
 `custom-1793122664880`, corpus `coc`) ; le thème `coc` (accepté 0/0, § 190), la fiche HTML
 `coc2-fr` (deux pages, 151 clés, § 191, [bilan](2026-10-31-fiche-coc-studio.md)), la bannière et
 l'identité d'images (§ 192), faits par Codex
-([thème](2026-10-31-etat-et-reprise-codex-theme-coc.md), [fiche](2026-10-31-etat-et-reprise-codex-fiche-coc.md),
-[bannière](2026-10-31-etat-et-reprise-codex-banniere-identite-coc.md)).
+([thème](Archive/2026-10-31-etat-et-reprise-codex-theme-coc.md), [fiche](Archive/2026-10-31-etat-et-reprise-codex-fiche-coc.md),
+[bannière](Archive/2026-10-31-etat-et-reprise-codex-banniere-identite-coc.md)).
 
 | Priorité | Amélioration | Réalisation |
 | --- | --- | --- |
@@ -774,8 +774,8 @@ manquait est écrit (`calculerUnPjDeDegenesis.test.ts`).
 
 **Livré le 30/10 :** le pilote forgé par David (`Degenesis_driver_gmos_1793367219023`) ; le thème
 `degenesis` (accepté 0/0), la fiche HTML `degenesis-fr` (129 clés) et la bannière, faits par Codex
-([fiche](2026-10-30-etat-et-reprise-codex-fiche-degenesis.md), [thème](2026-10-30-etat-et-reprise-codex-theme-degenesis.md),
-[bannière](2026-10-30-etat-et-reprise-codex-banniere-identite-degenesis.md)).
+([fiche](Archive/2026-10-30-etat-et-reprise-codex-fiche-degenesis.md), [thème](Archive/2026-10-30-etat-et-reprise-codex-theme-degenesis.md),
+[bannière](Archive/2026-10-30-etat-et-reprise-codex-banniere-identite-degenesis.md)).
 
 **Recette livrée le 30/10 :** [La Station des Cendres et deux laboratoires](2026-10-30-campagne-recette-degenesis.md), registre § 189 ; 21 nouveaux PJ pour les trois joueurs de l’export, 66 cas humains **NON TESTÉS**. **67 tests passent** ; imports natifs, remplacement isolé, trois Hub et Égo persisté éprouvés en instance jetable. **GM-05 confirmé dans le rapport initial** : douze secrets de séance transmis, assertion historique conservée ; corrigé et validé au § 200. Validation globale de David le 01/11 ; les résultats détaillés par appareil ne sont pas fournis.
 
@@ -1099,7 +1099,7 @@ déclarée par le pilote remplace `menace` codé en dur. **19 tests ciblés, typ
 Menace 2 → Marqué +3, Nora 2 → 1 Faveurs, archives versionnées et Progression 4 → 2 vérifiés,
 avec rechargement final repris sur une instance identique. 56 cartes et 28 résultats du MP4
 examinés, décodage intégral et chapitres contrôlés ; visionnage humain continu non exécuté.
-Les limites du film (Hub physique, redémarrage et aller-retour par interface) restent distinctes de la validation globale des modules déclarée par David le 04/12. [État et reprise](2026-11-30-etat-et-reprise-video-noc.md). Aucun git d’écriture.
+Les limites du film (Hub physique, redémarrage et aller-retour par interface) restent distinctes de la validation globale des modules déclarée par David le 04/12. [État et reprise](Archive/2026-11-30-etat-et-reprise-video-noc.md). Aucun git d’écriture.
 
 **Modules externes commencés le 28/11/2026 — registre § 290 :**
 [spécification NOC-M1 et feuille de route des quatre modules](2026-11-28-noc-modules-externes.md).
@@ -1316,8 +1316,8 @@ vérifiée ; **GM-05 transversal reste en échec**. Essais humains, import globa
 matériel restant à faire. Aucun changement de pilote ou du code applicatif dans le lot.
 
 **Références actuelles :** [audit et livraison du 24/10](2026-10-24-reve-de-dragon-finir.md) contre le livre 2.3.1 (registre § 168),
-[bilan R5–R7](2026-10-19-etat-et-reprise-codex-rdd-r5-r6-r7.md),
-[livret numérique corrigé](2026-10-19-etat-et-reprise-codex-rdd-champs-numeriques.md) et
+[bilan R5–R7](Archive/2026-10-19-etat-et-reprise-codex-rdd-r5-r6-r7.md),
+[livret numérique corrigé](Archive/2026-10-19-etat-et-reprise-codex-rdd-champs-numeriques.md) et
 [manuel](../User%20Guides/54-Jeu-Reves-de-Dragons.md).
 L'[analyse R0–R8 du 17/10](2026-10-17-reve-de-dragon-propositions.md) est historique :
 ses lots ne sont plus tous « à faire ».
@@ -1396,8 +1396,8 @@ Sources : [inventaire du lot](../../output/campagnes-tests/runequest/inventaire.
 
 | Priorité / lot proposé | Constat vérifié au 01/11 | Amélioration proposée et critère de recette |
 | --- | --- | --- |
-| 🟢 P1 · RQ-A1 — Recette alignée sur 2.1.0 | **Livré le 01/11**, registre § 202 : trois archives avec pilote 2.1.0/320 champs et sept compteurs de dégâts ; C07 bras 0/3, C08 tête −4/4 ; 21 PJ, 78 cas dont douze LOCAL ; ancien ZIP/CSV/rapports conservés à part | 96 tests passent ; pilote historique 2.0.0 conservé par Nexus puis remplacé explicitement par 2.1.0 ; imports, armure/plafond/soins, PJ/PNJ/autonome, Porter le coup, persistance et remplacement isolé de 02, trois Hub et zéro fuite éprouvés ; validation de David le 01/11 : « ok c’est bien, c’est testé. Commit et pousse ». [Confirmation](../../output/campagnes-tests/runequest/VALIDATION-DAVID.md). [Reprise](2026-11-01-etat-et-reprise-codex-runequest-recette-210.md) |
-| 🟢 P0 · RQ-A2 — PV affichés du bon combattant | **Livré et validé par David le 01/11**, registre § 201 : localisation/journal sans PV du lanceur ; nom de cible + zone + PV maximum de sa fiche, actualisés au changement de cible et de fiche ; valeur absente inconnue, zéro conservé ; détails au meneur seulement | 89 tests ciblés, lint et build/types réussis ; essai Electron et capture dans la [reprise](2026-11-01-etat-et-reprise-codex-runequest-pv-cible.md). David : « ok c’est bon on fait RQ-A1 » ; nouvel essai d’intégration au § 202 |
+| 🟢 P1 · RQ-A1 — Recette alignée sur 2.1.0 | **Livré le 01/11**, registre § 202 : trois archives avec pilote 2.1.0/320 champs et sept compteurs de dégâts ; C07 bras 0/3, C08 tête −4/4 ; 21 PJ, 78 cas dont douze LOCAL ; ancien ZIP/CSV/rapports conservés à part | 96 tests passent ; pilote historique 2.0.0 conservé par Nexus puis remplacé explicitement par 2.1.0 ; imports, armure/plafond/soins, PJ/PNJ/autonome, Porter le coup, persistance et remplacement isolé de 02, trois Hub et zéro fuite éprouvés ; validation de David le 01/11 : « ok c’est bien, c’est testé. Commit et pousse ». [Confirmation](../../output/campagnes-tests/runequest/VALIDATION-DAVID.md). [Reprise](Archive/2026-11-01-etat-et-reprise-codex-runequest-recette-210.md) |
+| 🟢 P0 · RQ-A2 — PV affichés du bon combattant | **Livré et validé par David le 01/11**, registre § 201 : localisation/journal sans PV du lanceur ; nom de cible + zone + PV maximum de sa fiche, actualisés au changement de cible et de fiche ; valeur absente inconnue, zéro conservé ; détails au meneur seulement | 89 tests ciblés, lint et build/types réussis ; essai Electron et capture dans la [reprise](Archive/2026-11-01-etat-et-reprise-codex-runequest-pv-cible.md). David : « ok c’est bon on fait RQ-A1 » ; nouvel essai d’intégration au § 202 |
 | 🟢 P1 · RQ-A3 — Résultat d'attaque jusqu'au coup | Le résultat spécial/critique est connu, mais « Porter le coup » reçoit une zone et un nombre ; la routine retire toujours l'armure. Dégâts d'arme, bonus, empalement/lacération/écrasement et parade restent à préparer à la table | Ajouter un aperçu selon arme et résultat de combat, avec bypass d'armure explicite sur critique et validation des effets. À dégâts et zone identiques, l'attaque ordinaire retire l'armure ; le critique l'ignore. Préserver le plafond d'un membre et ne pas appliquer deux fois bonus, soins ou dégâts totaux. **Livré le 03/11** (registre § 205, pilote 2.2.0) : bloc « Dégâts » au jet d'une arme de la feuille — arme, type spécial d'après le nom (p. 208-212), bonus entier/moitié/aucun, bonus déjà compris détecté ; tables attaque/parade (p. 199) et attaque/esquive (p. 201) ; durabilité qui bloque ; « Porter le coup » prérempli, zone modifiable, armure ignorée sur critique (`DamageImpact.sansArmure`), plafond du membre gardé, un seul port ; test de lacération (p. 204). Durabilités et échecs critiques annoncés, non écrits (choix de David). `degatsDeRuneQuest.ts`, 16 + 10 essais. **Essai de David validé le 03/11** |
 | 🟢 P1 · RQ-A4 — Rang d'action selon l'action | Le pilote trie RA DEX + RA TAI ; les RA d'armes sont stockés mais pas inclus dans une préparation d'action. Un tir ou un sort n'utilise pas automatiquement le même total qu'une mêlée | Préparer intention, arme/sort, délais et RA final ; distinguer mêlée et tir/magie, départager par DEX et gérer la limite 12. À RA final 13, ne pas présenter l'action comme exécutée durant le round courant ; conserver la décision de report du MJ. **Livré le 03/11** (registre § 205, pilote 2.2.0, `combat.initiative.mode: 'rangs-d-action'`) : panneau de Combat-OS dessiné dans Stitch ; RA de l'arme de la fiche (un total, Vasana p. 85), DEX seule au tir, magie spirituelle/runique/sorcellerie (p. 194, 386), préparation +5, déplacement, surprise ; ordre par RA puis DEX, simultané à DEX égale ; au-delà de 12 : hors du round, « Reporter », « Poursuivre » (sort) ou « Renoncer », décision gardée. `rangsDActionDeRuneQuest.ts`, 9 + 8 essais. **Essai de David validé le 03/11** |
 | 🟢 P2 · RQ-A5 — Dérivés explicables | PV maximum, zones, bonus de dégâts, ENC, vitesse de guérison et modificateurs de catégorie restent principalement saisis | Proposer un calcul depuis les caractéristiques, avec détail et dérogation explicite. Une modification de CON/TAI prépare les nouveaux maxima et zones sans soigner gratuitement ni effacer les dégâts subis ; comparer plusieurs valeurs frontières aux tables relues du livre. **Livré le 03/11** (registre § 206, pilote 2.3.0, `jet.runequest.derives`) : carte « Attributs calculés » à côté du test, dessinée dans Stitch et validée ; PV, sept zones, PM, bonus aux dégâts, dégâts spirituels, guérison, ENC, RA de DEX et de TAI, sept catégories (p. 54-59, relues) ; modificateurs d'armes de la feuille = Manipulation (p. 59) ; détail et page par ligne, « Appliquer » ou « Appliquer tout » ; PV/PM actuels suivent le maximum sans soigner, `degats_<zone>` intacts ; compétences inchangées, écart annoncé (choix de David). Cas témoin Vasana retrouvé ; ENC en demi arrondi au plus proche (le livre ne dit rien). `derivesDeRuneQuest.ts`, 12 essais. **Essai de David validé le 03/11** (pilote 2.3.0 réimporté) |
@@ -1443,7 +1443,7 @@ Passion avec leurs suites (tourment, désespoir) ; les tests d'expérience coch�
 **Validation globale des fonctions déjà livrées par David le 01/11/2026**, citation et portée dans le plan à cocher ; les propositions ci-dessous restent séparées.
 
 **Préparation de Shadowrun : Anarchy 2.0**, ateliers Studio du 31/10/2026 ;
-[reprise](2026-10-31-etat-et-reprise-codex-studio-shadowrun-anarchy.md), registre **§ 196**.
+[reprise](Archive/2026-10-31-etat-et-reprise-codex-studio-shadowrun-anarchy.md), registre **§ 196**.
 **Pilote fini le 01/11/2026**, 2.0.0, registre **§ 197**, contre le livre de base
 `sran2_01anarchyv2_web_v1` (PDF = imprimée + 2) ; [manuel](../User%20Guides/54-Jeu-Shadowrun-Anarchy.md).
 Références : PDF PJ d’une page, quatre pages example et trois illustrations dans
@@ -1902,7 +1902,7 @@ propres :
 | 🟠 **Échelle des cartes et portées** — livré le 12/12/2026 (registre § 349, [spécification](2026-12-12-echelle-des-cartes-et-portees.md)), essai de David attendu | Les 23 pilotes de ce document (Within excepté) et BRP SRD | Une seule fonction des portées (`porteeEntre`) pour la règle de Map-OS, les cercles, le pupitre de dés et le Cortex ; chaque carte a son échelle (mètres par case, carte VTT importée) ; chaque pilote dit **comment son jeu compte** (`tactical.mesure` : distance, arme, zones, abstraite) et, pour les jeux à portée d’arme, **où la fiche range les armes** (`tactical.armes`, motif `{n}` pour les champs numérotés). Contrôles de la Forge : une bande sans facteur doit avoir sa distance, `tactical.armes` absent est averti. Lot des 24 pilotes dans `Export Dirvers/corriges/` ([consignes](../../Export%20Dirvers/corriges/LISEZ-MOI-portees.md)), page 53 (« Les portées : comment chaque jeu compte ») et une section par page 54. Reste : essai par David (pilotes réimportés le 12/12) ; erreur `dice.logic` antérieure du pilote BRP (« d100-low » avec `defaultDice` 2d10) laissée en l’état |
 | 🟢 Documentation et recette | Tous | Page 53, page 54 du jeu et captures conformes aux fonctions réellement livrées. **Recette du 24/10** (registre § 171) : les onze jeux rejoués sur leur dernier pilote et comparés au manuel ; six captures et deux légendes mises à jour ; l'essai des captures photographie désormais en pixels CSS. Within n'a pas de page : son pilote est retiré |
 
-**Format des futures campagnes d’essais — décision du 01/11/2026.** David demande d’appliquer à toutes les prochaines créations une campagne complète, généralement **10 à 15 séances**, dans **un seul .gmos**, avec intrigue suivie, arcs, conséquences et fins ; ateliers de recette intégrés dans un acte hors fiction de la même Trame. Le plugin [GM-OS Campagnes de test](https://chatgpt.com/plugins/plugins_6ae484c30bd4819186676a390b1b74bf) **0.2.0 est publié et relu** ; procédure locale synchronisée. États de référence pour une restauration locale/manuelle des seuls champs d’essai ; Nexus Remplacer concerne toute la campagne. Les anciens lots et leur validation restent inchangés ; plusieurs campagnes seulement sur demande explicite. Douze tests structurels et paquet vérifiés, pas de nouvelle campagne créée par cette mise à jour. [Reprise](2026-11-01-etat-et-reprise-codex-plugin-campagne-complete.md).
+**Format des futures campagnes d’essais — décision du 01/11/2026.** David demande d’appliquer à toutes les prochaines créations une campagne complète, généralement **10 à 15 séances**, dans **un seul .gmos**, avec intrigue suivie, arcs, conséquences et fins ; ateliers de recette intégrés dans un acte hors fiction de la même Trame. Le plugin [GM-OS Campagnes de test](https://chatgpt.com/plugins/plugins_6ae484c30bd4819186676a390b1b74bf) **0.2.0 est publié et relu** ; procédure locale synchronisée. États de référence pour une restauration locale/manuelle des seuls champs d’essai ; Nexus Remplacer concerne toute la campagne. Les anciens lots et leur validation restent inchangés ; plusieurs campagnes seulement sur demande explicite. Douze tests structurels et paquet vérifiés, pas de nouvelle campagne créée par cette mise à jour. [Reprise](Archive/2026-11-01-etat-et-reprise-codex-plugin-campagne-complete.md).
 
 **Priorités transversales réévaluées le 01/11 (les quatre nouveaux pilotes).**
 Les validations du 22–24/10 ci-dessus restent des acquis dans leur périmètre ; elles ne

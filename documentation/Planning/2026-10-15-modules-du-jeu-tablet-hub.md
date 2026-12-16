@@ -172,7 +172,7 @@ GM-OS est fermé »*, puis *« continue »*. Étapes précédentes poussées jus
 MU/TH/UR 0.4/données v3 : classement et suppression de dossiers, file privée avec traitement
 ciblé des questions/piratages et migration v1/v2. Détecteur 0.2/données v2 : préréglages nommés
 réservés au MJ, sauvegardés par campagne, rappel en veille. Le prototype autonome reçoit les
-mêmes gestes. Le contrat commun reste v1. Voir la [reprise du 16/10](2026-10-16-etat-et-reprise.md).
+mêmes gestes. Le contrat commun reste v1. Voir la [reprise du 16/10](Archive/2026-10-16-etat-et-reprise.md).
 
 Le socle commun est maintenant raccordé au vrai module MU/TH/UR. Le plan Alien
 [détaille ses améliorations](2026-10-15-alien-tablet-hub.md) ; son ancien A1

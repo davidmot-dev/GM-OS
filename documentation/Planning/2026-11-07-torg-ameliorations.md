@@ -64,7 +64,7 @@ sans raccord automatique à un coup. La relecture intégrale du corpus est un ch
 Les gardes KO/Déconnecté de ce lot portent sur les cartes et les Atouts ; le meneur contrôle
 ces états avant un jet ordinaire ou une Annulation.
 
-Suivi au registre § 231 ; [note de reprise](2026-11-07-etat-et-reprise-codex-torg.md).
+Suivi au registre § 231 ; [note de reprise](Archive/2026-11-07-etat-et-reprise-codex-torg.md).
 
 ## Suite — fiche PJ demandée à GM-OS Studio
 

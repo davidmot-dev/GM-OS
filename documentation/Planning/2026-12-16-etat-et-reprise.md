@@ -128,3 +128,25 @@ David : « Ajoute l'essai du Cosm de Torg au guide, fais le point 3 et le point 
 - Piège : **une recette garde le pilote de sa fabrication.** Un pilote corrigé ensuite laisse le
   lot rouge sans que rien ne le signale, tant que personne ne le relance. Relancer
   `vampire-executer-tests.mjs` (et ses pareils) après chaque nouvelle version d'un pilote.
+
+### Suite : le nettoyage des fichiers de travail
+
+David : « il y a énormément de fichier de travail que tu utilises et consulte pour GM-OS, je
+voudrais que tu fasses un nettoyage, tu ne jette rien, tu archives » (registre § 357).
+
+- **Archive hors du dépôt** : `C:\Projet_David\GM-OS-archives\2026-12-16\`. Elle contient
+  554 entrées, soit 7 871 fichiers et 2,42 Go. Son `LIRE-MOI.md` et ses deux inventaires donnent
+  les chemins d'origine et une empreinte par fichier.
+  - `tmp/` passe de 443 entrées à 10, et `scratch/` de 144 à 26.
+  - `output/` reste entier : toutes ses entrées sont soit utilisées, soit récentes.
+  - `crash.log`, `debug.log` et `e2e-resultats/` sont archivés.
+- **Notes du Planning** : les 129 notes « état et reprise » d'avant le 01/12 sont dans
+  `Planning/Archive/`. 440 liens sont réécrits, et aucun lien relatif n'est cassé.
+- **Défaut constaté** (§ 1 bis) : 24 dossiers aux noms illisibles à la racine. Ils ne contenaient
+  que `Microsoft\Spelling\neutral` ; ils sont archivés comme témoins.
+- **Par quoi reprendre** : commiter le nettoyage, sur demande de David. Git verra 129 renommages
+  et 2 349 fichiers suivis de `tmp/` et `scratch/` partis dans l'archive.
+- Piège : **un dossier peut refuser d'être renommé** (« accès refusé ») quand un fichier y est
+  ouvert. C'était le cas de `tmp/cartes-tarot-ombres`, qui contient un `venv`. Il s'est déplacé
+  élément par élément. Avant de retirer un dossier, compter ce qu'il contient : un dossier
+  « vide » peut contenir des sous-dossiers.

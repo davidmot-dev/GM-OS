@@ -36,4 +36,4 @@ Sources, scripts, build fixé, bruts, répétition, images finales et rapports r
 
 Electron et FFmpeg nécessitent l’escalade locale autorisée dans cet environnement. Ne pas contourner les protections GPU du lanceur ; leur désactivation avait laissé la fiche vide. Le moteur HTML de 44 Mo demande une attente explicite de son bouton de création et le contrôle de l’identité de l’iframe. Le tournage attend la disparition réelle de l’accueil avant sa mire.
 
-Registre § 272 et ligne 208, synthèse Crimes et sa ligne de vue d’ensemble actualisés. [État de reprise](2026-11-23-etat-et-reprise-video-crimes.md). Aucun commit ni push pour ce film ; les nombreux autres changements du dépôt ne sont pas à reprendre dans sa livraison.
+Registre § 272 et ligne 208, synthèse Crimes et sa ligne de vue d’ensemble actualisés. [État de reprise](Archive/2026-11-23-etat-et-reprise-video-crimes.md). Aucun commit ni push pour ce film ; les nombreux autres changements du dépôt ne sont pas à reprendre dans sa livraison.

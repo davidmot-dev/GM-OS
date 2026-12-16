@@ -1,8 +1,8 @@
 # Vidéo explicative Star Trek — préparation, 23/11/2026
 
-**Historique de préparation, désormais terminé.** Le film final de 11 min 04 s est livré : [note de livraison](2026-11-23-video-explicative-star-trek.md) et [état de reprise](2026-11-23-etat-et-reprise-video-star-trek.md). Les mentions « reste à faire » ci-dessous décrivent les étapes antérieures.
+**Historique de préparation, désormais terminé.** Le film final de 11 min 04 s est livré : [note de livraison](2026-11-23-video-explicative-star-trek.md) et [état de reprise](Archive/2026-11-23-etat-et-reprise-video-star-trek.md). Les mentions « reste à faire » ci-dessous décrivent les étapes antérieures.
 
-**Historique de préparation, désormais terminé.** Le film final de 11 min 04 s est livré : [note de livraison](2026-11-23-video-explicative-star-trek.md) et [état de reprise](2026-11-23-etat-et-reprise-video-star-trek.md). Les mentions « reste à faire » ci-dessous décrivent les étapes antérieures.
+**Historique de préparation, désormais terminé.** Le film final de 11 min 04 s est livré : [note de livraison](2026-11-23-video-explicative-star-trek.md) et [état de reprise](Archive/2026-11-23-etat-et-reprise-video-star-trek.md). Les mentions « reste à faire » ci-dessous décrivent les étapes antérieures.
 
 Demande de David : GM-OS Vidéos explicatives sur Star Trek. Préférence : textes français sans voix, rythme légèrement plus rapide que le réglage initial, gestes à vitesse réelle.
 

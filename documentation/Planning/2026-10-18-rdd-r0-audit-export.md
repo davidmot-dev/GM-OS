@@ -1,9 +1,9 @@
 # Rêve de Dragon — R0, audit de l'export du 18/10/2026
 
-> **Suite réalisée :** [consolidation R0 et export complet](2026-10-18-etat-et-reprise-codex-rdd-r0.md).
+> **Suite réalisée :** [consolidation R0 et export complet](Archive/2026-10-18-etat-et-reprise-codex-rdd-r0.md).
 > Les copies partielles ci-dessous sont l'historique de l'audit, pas le dernier livrable.
 
-Suite du registre § 141 et de la [reprise TMR](2026-10-18-etat-et-reprise-codex-tmr-sources.md).
+Suite du registre § 141 et de la [reprise TMR](Archive/2026-10-18-etat-et-reprise-codex-tmr-sources.md).
 David demande « on reprend ce qu'il faut faire sur Rêve de Dragon », confirme « Non, GM-OS
 est fermé », puis indique avoir fait l'export. L'archive retrouvée est bien **Rêve de Dragon**.
 **Édition de référence choisie par David le 18/10 : « Version 2.3.1 ».** Les synthèses

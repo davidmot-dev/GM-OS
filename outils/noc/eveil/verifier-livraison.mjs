@@ -50,7 +50,7 @@ const rapport = { date: '2026-11-29', module: manifeste.id, version: manifeste.v
 fs.writeFileSync(`${sortie}/verification-livraison.json`, JSON.stringify(rapport, null, 2));
 const supplement = ['documentation/Planning/2026-08-23-chantiers-gares.md', 'documentation/Planning/2026-10-20-ameliorations-tous-les-pilotes.md',
     'documentation/Planning/2026-11-28-noc-modules-externes.md', 'documentation/Planning/2026-11-28-noc-eveil-et-transcendance.md',
-    'documentation/Planning/2026-11-29-etat-et-reprise-codex-noc-eveil.md', 'documentation/Planning/2026-11-28-noc-eveil/prompt-stitch.md',
+    'documentation/Planning/Archive/2026-11-29-etat-et-reprise-codex-noc-eveil.md', 'documentation/Planning/2026-11-28-noc-eveil/prompt-stitch.md',
     'documentation/Planning/2026-11-28-noc-eveil/atelier-stitch.png', 'Export Dirvers/corriges/NOC-2.4.0.gmos-driver',
     'documentation/User Guides/captures/jeu-noc-eveil-pupitre.png', 'documentation/User Guides/captures/jeu-noc-eveil-joueur.png'];
 const dans = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? dans(`${d}/${e.name}`) : [`${d}/${e.name}`]);

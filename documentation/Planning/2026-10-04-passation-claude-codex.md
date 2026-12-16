@@ -16,7 +16,7 @@ registre (§ 3). Il dit **comment** travailler et se passer la main sans rien pe
    suit.
 2. **Ce document.**
 3. **La dernière note d'état et de reprise** : le fichier `documentation/Planning/AAAA-MM-JJ-etat-et-reprise.md`
-   le plus récent (au 2026-10-04 : [`2026-10-04-etat-et-reprise.md`](./2026-10-04-etat-et-reprise.md)).
+   le plus récent (au 2026-10-04 : [`2026-10-04-etat-et-reprise.md`](Archive/2026-10-04-etat-et-reprise.md)).
 4. **Le registre des chantiers** : [`2026-08-23-chantiers-gares.md`](./2026-08-23-chantiers-gares.md),
    section ⭐ en tête, puis la section du chantier qu'on reprend.
 5. **`git status`, `git log --oneline -15`** — et lire les commits que l'autre a faits depuis la
@@ -246,6 +246,13 @@ que les deux partent du même endroit.
   un saccadé continu, demander l'installation avant de lire le graphe audio**.
 
 ---
+
+- **Les fichiers de travail anciens sont archivés hors du dépôt** (16/12/2026, demande de David,
+  registre § 357). Ce qui était dans `tmp/` et `scratch/` avant le 02/12, et qu'aucun outil ne
+  nommait, est dans `C:\Projet_David\GM-OS-archives\2026-12-16\GM-OS-v5\`, sous son chemin
+  d'origine. Chercher d'abord dans `INVENTAIRE-ENTREES.csv`, puis remettre le dossier en place s'il
+  en faut un. Les notes « état et reprise » d'avant le 01/12 sont dans
+  `documentation/Planning/Archive/`. Une nouvelle note du jour reste dans `Planning/`.
 
 ## 9 · Ce que ce document ne remplace pas
 

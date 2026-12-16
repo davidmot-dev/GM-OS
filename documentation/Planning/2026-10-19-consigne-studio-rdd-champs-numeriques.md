@@ -3,7 +3,7 @@
 > **État après reprise du 19/10/2026** : retouche réalisée, contrôlée et intégrée au moteur
 > **v12** par Codex, à la demande de David « Oui, reprends cette retouche », GM-OS confirmé
 > fermé. Le texte ci-dessous conserve la consigne initiale. Ne pas relancer le raccord du
-> pilote : la correspondance n'a pas changé. [État et vérifications](2026-10-19-etat-et-reprise-codex-rdd-champs-numeriques.md).
+> pilote : la correspondance n'a pas changé. [État et vérifications](Archive/2026-10-19-etat-et-reprise-codex-rdd-champs-numeriques.md).
 
 Rédigée le 2026-10-19 pour David, après ses captures : dans GM-OS, sur la page 1 du Livret du
 voyageur, **les chiffres des caractéristiques sont coupés** (« 11 », « 14 ») et **le sélecteur

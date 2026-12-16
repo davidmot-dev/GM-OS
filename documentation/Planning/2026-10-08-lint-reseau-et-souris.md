@@ -2,7 +2,7 @@
 
 > Publication demandée le 08/10 : **« commit, pousse et passe à l'étape suivante
 > (GM-OS est éteint) »**. Ce lot est maintenant commité sous **`b5a110e0`**.
-> La [note du jour](2026-10-08-etat-et-reprise.md) suit l'envoi et la reprise.
+> La [note du jour](Archive/2026-10-08-etat-et-reprise.md) suit l'envoi et la reprise.
 > Les mentions « non commité » ci-dessous décrivent l'état avant cette demande.
 
 David demande le 08/10 **« passe à l'étape suivante (GM-OS est éteint) »**.

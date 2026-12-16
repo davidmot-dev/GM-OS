@@ -1,6 +1,6 @@
 # GM-05 — correction des secrets de séance, 01/11/2026
 
-> **Actualisation du 01/11 :** David valide GM-05 et les autres essais en attente des fonctions livrées. NP-C1 est coché ; le texte ci-dessous conserve l’état de livraison initial. RQ-A2 est repris au registre § 201 ; [reprise courante](2026-11-01-etat-et-reprise-codex-runequest-pv-cible.md).
+> **Actualisation du 01/11 :** David valide GM-05 et les autres essais en attente des fonctions livrées. NP-C1 est coché ; le texte ci-dessous conserve l’état de livraison initial. RQ-A2 est repris au registre § 201 ; [reprise courante](Archive/2026-11-01-etat-et-reprise-codex-runequest-pv-cible.md).
 
 David : « ok commence le point 1 corriger la fuite des secrets », puis
 **« GM-OS est fermé, tu peux corriger »**.
