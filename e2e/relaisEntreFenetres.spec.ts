@@ -1,10 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
 import { lancerGmOs, attendreLHydratation, ouvrirLeModule, CAMPAGNE_TEMOIN, type GmOsLance } from './lancerGmOs';
-import type { MagasinDuHub } from '../src/utils/magasinsDuHub';
+import type { useMapStore } from '../src/modules/map/useMapStore';
+import type { useWhiteboardStore } from '../src/modules/whiteboard/useWhiteboardStore';
 
 type Magasins = {
-    useMapStore: MagasinDuHub<'useMapStore'>;
-    useWhiteboardStore: MagasinDuHub<'useWhiteboardStore'>;
+    useMapStore: typeof useMapStore;
+    useWhiteboardStore: typeof useWhiteboardStore;
 };
 let gmos: GmOsLance;
 let hub: Page;
@@ -89,8 +90,16 @@ test('la règle du meneur se voit au Player Hub, et s’en va quand il la pose',
     await expect.poll(() => gmos.fenetre.evaluate(() =>
         (window as unknown as Magasins).useMapStore.getState().projectedMesure?.regle?.texte ?? null,
     )).toBe('36 m — Moyenne (−2)');
-    // Le meneur rediffuse l'état qui fait autorité : la règle revient au Hub.
-    await expect(hub.locator('[data-libelle-de-la-regle]')).toHaveText('36 m — Moyenne (−2)');
+    /*
+      La copie du Hub n'est plus réparée par un renvoi de toute la carte : depuis la revue du 13/12
+      (§ 352), le meneur ne renvoie après le message d'une fenêtre que pings et jetons — la carte
+      entière emportait le brouillard à chaque ping. Elle l'est au geste suivant du meneur.
+      (Essai mis à jour par la recette du 16/12, qui l'a trouvé rouge.)
+    */
+    await gmos.fenetre.evaluate(m => {
+        (window as unknown as Magasins).useMapStore.setState({ projectedMesure: { ...m, regle: { ...m.regle, texte: '40 m — Longue (−4)' } } });
+    }, mesure);
+    await expect(hub.locator('[data-libelle-de-la-regle]')).toHaveText('40 m — Longue (−4)');
 
     await gmos.fenetre.evaluate(() => {
         (window as unknown as Magasins).useMapStore.setState({ projectedMesure: null });
