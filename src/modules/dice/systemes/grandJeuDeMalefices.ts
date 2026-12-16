@@ -222,7 +222,8 @@ export function resultatDeConfrontation(r: ResultatDeConfrontation): RollResult 
         rolls: [],
         modifier: 0,
         successes: r.reussie ? 1 : 0,
-        fails: r.reussie ? 0 : 1,
+        // Un échec n'est pas un « fléau » (les 1 d'une réserve) : voir `resultatDeMalefices`.
+        fails: 0,
         tagSuccess: r.reussie,
         degre: r.reussie ? (r.critique ? 'reussite-particuliere' : 'reussite-normale') : 'echec-normal',
         libelleDuDegre: issue,

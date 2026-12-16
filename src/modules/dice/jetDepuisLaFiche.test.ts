@@ -83,9 +83,24 @@ describe('la ressource demandée par un joueur', () => {
     });
 });
 
+/*
+  Depuis le 16/12, le pilote de Maléfices n'est plus lu comme une Sauvegarde (`lectureDuPilote`,
+  `reglePropre`) : la tablette offre son panneau de jet. Seul un pilote qui NOMME le moteur
+  `sauvegarde` passe encore ici ; il garde le jugement de Maléfices, pas l'avantage.
+*/
 describe('Maléfices depuis la tablette (2026-12-09)', () => {
+    it('le pilote 2.3.0 ne passe plus par une Sauvegarde demandée (16/12)', () => {
+        const pilote23 = {
+            dice: { defaultDice: '1d20', engine: 'standard' },
+            jet: { sens: 'sous-ou-egal', reserve: { max: 1, faces: 20 }, seuil: [{ sectionId: 'capacites' }],
+                malefices: { lames: ['lame_destin_1'], destin: 'points_destin' } },
+        };
+        const gabarit = { sections: [{ id: 'capacites', fields: [{ id: 'habilete', label: 'Habileté' }] }] };
+        expect(resoudreLeJetDeFiche(demande({ champ: 'habilete' }), { name: 'Annette', sheetData: { habilete: 9 } }, pilote23, gabarit)).toBe(null);
+    });
+
     const piloteM = {
-        dice: { defaultDice: '1d20', engine: 'standard' },
+        dice: { defaultDice: '1d20', engine: 'sauvegarde' },
         jet: { sens: 'sous-ou-egal', reserve: { max: 1, faces: 20 }, seuil: [{ sectionId: 'capacites' }],
             malefices: { lames: ['lame_destin_1'], destin: 'points_destin' } },
     };

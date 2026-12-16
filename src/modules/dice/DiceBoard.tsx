@@ -303,12 +303,16 @@ const DiceBoard: React.FC = () => {
                   invérifiables l'un par l'autre.*
                 */
                 setMode('yze-echelonne');
-            } else if (estUneSauvegarde(decrireLeJetDuPilote(activeDriver))) {
+            } else if (estUneSauvegarde(decrireLeJetDuPilote(activeDriver)) || activeDriver.jet?.malefices) {
                 /*
                   **Un d20 sous une valeur de la fiche : la Sauvegarde.** Nommée
                   ou seulement décrite — voir `lectureDuPilote`. Le pilote de
                   Cthulhu Hack la décrivait parfaitement, et tombait plus bas
                   dans « count-success » : réserve de dés, seuil 8.
+                  **Maléfices** (2026-12-16) n'est plus lu comme une Sauvegarde,
+                  pour que la tablette offre son panneau de jet ; au pupitre, son
+                  d20 sous la capacité reste celui-ci, comme depuis le 09/12
+                  (`maleficesAuPupitre.test.tsx`).
                 */
                 setMode('sauvegarde');
                 setTarget(activeDriver.dice.successThreshold || 10);

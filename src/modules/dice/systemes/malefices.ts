@@ -294,7 +294,9 @@ export function resultatDeMalefices(test: TestDeMalefices): JetDeMalefices {
         rolls: [{ val: test.de, sides: 20, isCritMin: test.de === 1, isCritMax: test.de === 20 }],
         modifier: 0,
         successes: reussi ? 1 : 0,
-        fails: reussi ? 0 : 1,
+        // `fails` compte les « fléaux » (les 1 d'une réserve), que le panneau affiche :
+        // un échec n'en est pas un (16/12, « 1 fléau » s'écrivait sous chaque échec).
+        fails: 0,
         tagSuccess: reussi,
         degre: DEGRES[test.issue],
         libelleDuDegre: LIBELLES_DE_MALEFICES[test.issue] + lame,

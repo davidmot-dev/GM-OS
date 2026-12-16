@@ -105,6 +105,8 @@ export function resoudreLeJetDeFiche(
           Maléfices (2026-12-09) : le d20 juge la réussite particulière et les lames de la
           Chance et de la Mort lues sur la fiche (p. 224). Le jeu n'a ni avantage ni
           désavantage : la demande est lancée telle quelle, sous la capacité.
+          Depuis le 16/12, le pilote de Maléfices n'est plus une Sauvegarde : sa tablette
+          offre le panneau de jet. Seul un pilote qui nomme le moteur `sauvegarde` passe ici.
         */
         if (pilote?.jet?.malefices) {
             // Pilote 2.1.0 : les Aptitudes physiques baissées par la Constitution (p. 230).

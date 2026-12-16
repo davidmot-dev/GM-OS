@@ -63,8 +63,15 @@ export function lireLaNotation(notation: string | undefined): { nombre?: number;
 /** La description du jet d'un pilote — sa réserve fait foi, sa notation en repli. */
 export function decrireLeJetDuPilote(pilote: {
     dice?: { engine?: string; defaultDice?: string };
-    jet?: { sens?: string; reserve?: { max?: number; faces?: number }; desEchelonnes?: unknown; pendragon?: unknown };
+    jet?: { sens?: string; reserve?: { max?: number; faces?: number }; desEchelonnes?: unknown; pendragon?: unknown; malefices?: unknown };
 }): DescriptionDuJet {
+    /*
+      **Maléfices aussi juge son d20** — 2026-12-16 (registre, § 1 bis du 16/12) : réussite
+      particulière au tiers du seuil, Chance et Mort, biographie, relance par le Destin
+      (`systemes/malefices.ts`). Lu comme une Sauvegarde, la tablette offrait au joueur
+      Normal, Avantage et Désavantage, qui ne sont pas des règles du jeu. Le pupitre, lui,
+      reste en Sauvegarde pour ce jeu (`DiceBoard`).
+    */
     const notation = lireLaNotation(pilote.dice?.defaultDice);
     return {
         engine: pilote.dice?.engine,
@@ -72,6 +79,6 @@ export function decrireLeJetDuPilote(pilote: {
         faces: pilote.jet?.reserve?.faces ?? notation.faces,
         nombre: pilote.jet?.reserve?.max ?? notation.nombre,
         echelonne: !!pilote.jet?.desEchelonnes,
-        ...(pilote.jet?.pendragon ? { reglePropre: true } : {}),
+        ...(pilote.jet?.pendragon || pilote.jet?.malefices ? { reglePropre: true } : {}),
     };
 }

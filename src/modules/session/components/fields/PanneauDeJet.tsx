@@ -1530,10 +1530,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
      * La liste des moteurs qui résolvent eux-mêmes vit dans `DiceEngine`, et
      * nulle part ailleurs : recopiée ici, elle dériverait.
      */
-    const avantagePossible = descripteur.tableDeBonus || regleRuneQuest || regleCoc
+    const avantagePossible = descripteur.tableDeBonus || regleRuneQuest || regleCoc || regleMalefices
         // Torg n'a pas d'avantage : son dé se relance quand il explose, il ne se double pas.
         // RuneQuest non plus : ses chances se règlent en pourcentage (p. 142, 144).
         // COC règle son dé bonus et son dé malus à l'étape « Préparer » (p. 59).
+        // Maléfices non plus (16/12) : biographie et circonstances, de −3 à +3 (p. 222-224).
         ? false
         : descripteur.desEchelonnes
         // Sur les dés échelonnés, le livre les décrit explicitement : un
