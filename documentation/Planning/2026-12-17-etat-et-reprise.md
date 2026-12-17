@@ -153,3 +153,21 @@ commité.
   et sont remis à leur place après le push. Arkeos n'est **pas corrigé** : son groupe « Dés et
   composition du jet » dépasse encore le plafond, et bloquera le prochain push tant qu'il sera sur
   le disque dans cet état.
+
+## Suite : le corpus d'Arkeos relu (`/relire-un-corpus Arkeos`)
+
+- **20 fiches sur 20** relues contre le *Manuel du Héros* (PDF = imprimée + 1), **sept corrigées**,
+  treize conformes, toutes `relu: true` (registre § 359). Les erreurs : le dé de Fortune recopié
+  d'une coquille du livre (« 2-4 » pour Neutre, p. 46), la table d10 dite absente (elle est p. 47),
+  les échelles Danger et Difficulté interverties, des mises dites « secrètes », l'abri lu comme une
+  taille, l'Automatique chromé pris pour une protection, les conditions de soins prises pour des
+  complications.
+- **Le blocage des pushs est levé** : le groupe « Dés et composition du jet » est passé de 21 736 à
+  environ 20 030 caractères, sous le plafond de 21 024. 62 fichiers d'essai de la Forge verts.
+- **Par quoi reprendre** : demander à David s'il faut versionner `docs/systems/arkeos/`. Aujourd'hui
+  il n'est pas suivi par git, et le corpus ne survit que sur ce disque.
+- Piège : **le livre peut avoir tort.** La table du d6 imprime « 2-4 » ; le carnet l'a recopiée
+  fidèlement. Une plage qui chevauche sa voisine se signale, elle ne se recopie pas.
+- Piège : chaque page du PDF porte en filigrane le nom et l'adresse de l'acheteur. Les extraits de
+  travail (`scratch/arkeos-audit/`, hors git) ont été effacés après la relecture ; aucune fiche ne
+  la contient.

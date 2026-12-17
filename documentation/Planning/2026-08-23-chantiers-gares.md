@@ -17529,14 +17529,54 @@ etc… », puis, après l'arborescence sur papier : « non c'est bien, commence 
     versionné, en cours d'écriture le 17/12, ni de Claude ni de ce commit) a un groupe « Dés et
     composition du jet » de 21 736 caractères pour un plafond de 21 024. David : « on attend la fin
     d'arkeos ». Ni push forcé, ni Arkeos déplacé.
-  - **Reste** : pousser `b7cfe240` une fois Arkeos fini ou corrigé. Le script n'est pas dans la
+  - **Poussé le 17/12** (`b7cfe240` et `42f9b3e3`) : David a choisi de mettre Arkeos de côté le
+    temps du push (24 fichiers relevés par empreintes, déplacés puis remis, 0 écart). Arkeos relu et
+    sous le plafond depuis (§ 359).
+  - **Reste** : le script n'est pas dans la
     validation du push : une note sans en-tête ne bloque rien, `clore-la-session` la rattrape.
+
+### 359 · Le corpus d'Arkeos relu contre le livre — 17/12/2026
+
+David : *« /relire-un-corpus Arkeos »*.
+
+- **Relu 20 sur 20** contre le *Manuel du Héros* (`livres.json` : NAS, PDF = imprimée + 1, mesuré
+  sur 105 pages ; texte sans couche doublée). Règles lues p. 3-64, tables rendues en image (p. 36,
+  37, 45, 46, 51, 57, 58, 62). **Sept fiches corrigées, treize conformes**, toutes `relu: true`,
+  empreintes intactes, note de pied datée et paginée.
+- Corrigé :
+  - **le dé de Fortune** : le livre imprime « 1-2 Bonne, 2-4 Neutre, 5-6 Mauvaise » (p. 46, coquille
+    vérifiée sur l'image) ; trois fiches l'avaient recopié. Elles disent « 3 à 4 » et signalent la
+    coquille ;
+  - **la table des effets au d10** (Bonne et Mauvaise Fortune, p. 47), dite absente ou incomplète par
+    deux fiches : elle est entière ;
+  - **les échelles inversées** de `le-danger-cache-et-la-division-des-mises.md` : Difficulté 4 à 12,
+    Danger (Difficulté plus Complications) 4 à 24 (p. 37) ;
+  - **la pose des cartes** : « au moins une face visible et une face cachée » (p. 37), pas « la
+    Difficulté cachée et les Complications visibles » ; les mises sont posées **à découvert** sur la
+    carte visée (p. 44), pas secrètes ;
+  - **les dégâts** : derrière un abri, l'arme se lit contre la colonne Abris (p. 57-59) ;
+    l'Automatique chromé réduit les Touches qu'il inflige, ce n'est pas une protection (p. 21) ;
+  - **les conditions de soins** (Trousse 2, Hôpital de campagne 4, Hôpital 6, p. 62) ne sont pas une
+    liste de complications : le livre ne leur donne pas de signe ;
+  - l'inventaire : marge, abris, dé de Fortune.
+- **Budget de la Forge** : le groupe « Dés et composition du jet » passait de 21 736 caractères à
+  environ 20 030, sous le plafond de 21 024. Il a fallu raccourcir les deux fiches, et remplacer leurs
+  renvois « (section « … ») » par la page imprimée. Le blocage de tous les pushs (§ 358) est levé.
+- Pas de pilote Arkeos (ni dans `Export Dirvers/`, ni dans le code) : aucune règle à porter à
+  `finir-un-pilote`.
+- **Vérifié** : `npx vitest run src/modules/forge --maxWorkers=4` : 62 fichiers, 1 042 essais verts,
+  dont `corpusDerivable.test.ts` (203). Aucune adresse du filigrane du livre dans les fiches, fins
+  de ligne LF conservées. État d'avant gardé dans le scratchpad de la session, copie du PDF effacée.
+- **Reste** : le corpus `docs/systems/arkeos/` n'est **pas versionné** ; le commiter demande
+  l'accord de David. Arkeos n'a ni pilote, ni page dans `Cerveau/Jeux/`, ni ligne dans la synthèse
+  des pilotes (pas de pilote à suivre).
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 4 faites le 17/12 (étape 4, option C : en-têtes descriptifs sur 459 notes, trois bases, un tableau par page de jeu et de module ; commit `b7cfe240` local, push en attente de la fin d'Arkeos) (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Pousser `b7cfe240` quand Arkeos est fini | Corpus `docs/systems/arkeos/` en cours, non versionné |
+| 294 | **Le corpus d'Arkeos relu** | § 359 ; fait le 17/12 : 20 fiches sur 20 contre le *Manuel du Héros*, 7 corrigées (dé de Fortune et coquille « 2-4 » du livre, table d10 dite absente, échelles Danger/Difficulté inversées, abris, soins), groupe du jet sous le plafond de la Forge | Décider s'il faut versionner `docs/systems/arkeos/` | Accord de David |
+| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 4 faites le 17/12 (étape 4, option C : en-têtes descriptifs sur 459 notes, trois bases, un tableau par page de jeu et de module ; commits `b7cfe240` et `42f9b3e3` poussés le 17/12, Arkeos mis de côté le temps du push) (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Recharger Obsidian et compter les notes d'Alien (33) | — |
 | 292 | **Le nettoyage des fichiers de travail** | § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (581 entrées, 8 645 fichiers, 2,75 Go, inventaire avec empreintes, second passage compris) ; 129 notes d'avant décembre et 16 documents anciens dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | Commiter le second passage du nettoyage ; dire si `antigravity.skill` et `tablet_hub_icon.png` servent encore | David |
 | 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (14 fichiers e2e, Cosm de Torg compris ; écrans de référence 40/40 verts, Zenbook principal ; captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
 | 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |
