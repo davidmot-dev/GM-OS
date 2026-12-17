@@ -1,0 +1,56 @@
+---
+title: Deck-OS — les cartes
+date: 2026-12-17
+tags: [cerveau, module]
+---
+
+# Deck-OS — les cartes
+
+Les paquets de cartes du jeu, les mains des joueurs, le don entre joueurs (Torg, Blade Runner…).
+
+> [!NOTE]
+> Cette page **relie** ; elle ne dit pas ce qui reste. L'état fait foi dans le [registre](../../Planning/2026-08-23-chantiers-gares.md).
+
+**Pour qui :** Le meneur et les joueurs (onglet Cartes de la tablette).
+
+## Les guides
+
+- [Deck-OS](../../User%20Guides/37-Deck-OS-les-cartes.md)
+
+## Le code
+
+- `src/modules/session/components/DeckPlayer.tsx`
+- `src/modules/session/components/DeckLibrary.tsx`
+- `src/modules/session/logic/mainsDuPaquet.ts`
+- `src/modules/session/logic/paquetsDuJeu.ts`
+- `src/types/deck.types.ts`
+- `src/components/hub/HubMainDeCartes.tsx`
+
+## La documentation technique
+
+- [Deck-OS_Technical_Doc.md](../../Technical%20Docs/Deck-OS_Technical_Doc.md)
+- [deck-os-technical.md](../../Technical%20Docs/deck-os-technical.md)
+
+## Les essais de bout en bout
+
+- [deckOs.spec.ts](../../../e2e/deckOs.spec.ts)
+
+## Dans le [registre](../../Planning/2026-08-23-chantiers-gares.md)
+
+Les sections qui en parlent (titre seulement ; l'état est dans la section).
+
+- § 60 · ⛔ La tablette offrait les paquets d'un autre jeu (2026-09-14)
+- § 231 · Torg Eternity — Atouts, échanges, Lois et Sbires — 07/11/2026
+
+## Les pièges
+
+- Cinq décisions de David (quatrième tas, le paquet détient la vérité…) : voir les [décisions](../Decisions/INDEX.md).
+- Trois couches d'autorisation : « réservé aux rôles » signalait une déclaration oubliée, pas un refus à tort.
+- La liste « Donner à » du meneur ne filtre **pas** par connexion, exprès. Un paquet se filtre par jeu **et** par ouverture : règle unique dans `paquetsDuJeu.ts` ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 60).
+- Torg : rôles `action` et `destin` ; la carte d'Action se décrit une fois.
+
+## Les leçons qui s'y appliquent
+
+[tablettes et réseau](../Lecons/Tablettes-et-reseau.md)
+
+Related: [Clock-OS — horloges, jauges et calendriers](Clock-OS.md) · [Tablettes, Player Hub et télécommande](Tablettes.md)

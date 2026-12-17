@@ -1,0 +1,68 @@
+---
+title: Combat-OS
+date: 2026-12-17
+tags: [cerveau, module]
+---
+
+# Combat-OS
+
+Initiative, rounds, cartes de combattant, jet des adversaires et calcul des dégâts.
+
+> [!NOTE]
+> Cette page **relie** ; elle ne dit pas ce qui reste. L'état fait foi dans le [registre](../../Planning/2026-08-23-chantiers-gares.md).
+
+**Pour qui :** Le meneur ; les tablettes voient leur personnage.
+
+## Les guides
+
+- [⚔️ Combat-OS](../../User%20Guides/30-Combat-OS.md)
+- [🎮 Interface de combat adaptative](../../User%20Guides/31-Combat-OS-cartes-de-combattant.md)
+- [⚔️ Cohésion Combat-OS ↔ Forge](../../User%20Guides/32-Combat-OS-et-la-Forge.md)
+- [⚡ Calculateur de dégâts](../../User%20Guides/33-Calcul-des-degats.md)
+
+## Le code
+
+- `src/modules/combat`
+- `src/modules/combat/useCombatStore.ts`
+- `src/modules/tactical-ai`
+
+## La documentation technique
+
+- [Combat_Projection_Technical_Doc.md](../../Technical%20Docs/Combat_Projection_Technical_Doc.md)
+- [tactical-ai-tagging.md](../../Technical%20Docs/tactical-ai-tagging.md)
+
+## Les dossiers de chantier
+
+- [2026-11-21-recette-combat-os-263.md](../../Planning/2026-11-21-recette-combat-os-263.md)
+
+## Les essais de bout en bout
+
+- [combatOs.spec.ts](../../../e2e/combatOs.spec.ts)
+- [combatDesAdversaires.spec.ts](../../../e2e/combatDesAdversaires.spec.ts)
+- [combatSpatialAlien.spec.ts](../../../e2e/combatSpatialAlien.spec.ts)
+- [clipDuCombatRuneQuest.spec.ts](../../../e2e/clipDuCombatRuneQuest.spec.ts)
+
+## Dans le [registre](../../Planning/2026-08-23-chantiers-gares.md)
+
+Les sections qui en parlent (titre seulement ; l'état est dans la section).
+
+- § 9 · L'atelier des adversaires, 2026-09-03
+- § 263 · Combat-OS — le jet des adversaires et le calcul des dégâts — 19/11/2026
+- § 267 · Combat-OS — le jet des adversaires pour les autres jeux — 20/11/2026
+- § 315 · RuneQuest — le combat spirituel dans Combat-OS (clos, essayé par David) — 04/12/2026
+- § 316 · RuneQuest — frapper un esprit, et le butin de l'esprit vaincu — 04/12/2026
+- § 317 · RuneQuest — les blessures qui durent — 05/12/2026
+- § 319 · RuneQuest — possession et exorcisme — 05/12/2026
+
+## Les pièges
+
+- Un meneur ne joue pas deux combats à la fois, il alterne : 48 fichiers lisent `useCombatStore` en supposant une seule instance ; le plateau se gare sous sa scène.
+- Le combat appartient à une scène ; s'il y en a plusieurs en cours, un bandeau demande, jamais une fenêtre bloquante.
+- Coups localisés de RuneQuest : membre au double par coup, zones vitales en cumulé.
+- La densité de l'interface n'est calibrée que sur le combat (axe N.3).
+
+## Les leçons qui s'y appliquent
+
+[pilotes et jets](../Lecons/Pilotes-et-jets.md)
+
+Related: [Dice-OS — le pupitre de dés](Dice-OS.md) · [Map-OS — le plateau](Map-OS.md) · [La Trame — actes et scènes](Trame.md) · [NPC-OS — les personnages](NPC-OS.md)

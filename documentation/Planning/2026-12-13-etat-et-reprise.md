@@ -73,3 +73,37 @@ Le code d'un `pre` multiplié deux fois est corrigé depuis (voir « Suite du 13
 - **Piège** : une règle de taille en `em` posée sur une liste d'éléments se multiplie dès que
   deux d'entre eux s'imbriquent. La couche `utilities` passe devant `base` quelle que soit la
   spécificité du sélecteur.
+
+## Suite du 13/12 — captures de référence et commit du reste
+
+- **Registre, trois entrées mises à jour** : la grille projetée livrée au § 352 (T1 à T4, T5 à
+  l'écran, ligne 287) ; le constat `.font-mono` livré au § 353 (T1 à T5, T6 à l'écran,
+  ligne 288) ; la ligne 190 (la colonie est livrée et approuvée au § 326).
+- **Captures de référence régénérées** (David : « j'ai modifié l'écran principal pour que tu
+  puisse refaire les captures de références »), commit `f6a875c4`.
+  - Le Zenbook était en écran principal. La comparaison donnait 20 écarts sur 40, chacun sur
+    1 à 3 % des pixels.
+  - Chaque image de différence a été relue : toutes les différences viennent de changements
+    livrés.
+  - Après `--update-snapshots` (18 images réécrites), le contrôle passe à **40 sur 40**.
+  - C'est noté au § 1 bis et à la tâche T4 de `2026-12-13-taille-des-chiffres-font-mono.md`.
+- **Le reste des fichiers est commité** (David : « s'il reste des choses à commiter, même qui
+  ne sont pas de toi, fais-le et pousse une dernière fois ») :
+  - `3cdea213` : tables et maquettes Pendragon, note de la vidéo Maléfices ;
+  - `b8ae884f` : sources des plugins `gmos-videos` et `karic-sites` ;
+  - `cac1827c` : fiches de Blacksat et d'« À la claire fontaine » ;
+  - `9e27ef8b` : `docs/Reference`, dont les PDF de `_Pendragon` et `_Pénombre` sont retirés
+    du dépôt.
+  - Le push `f6a875c4..9e27ef8b` est passé, validation complète réussie.
+  - Volontairement **hors des commits** : `Export Dirvers/` (consigne), les PDF, vidéos et
+    sons de `docs/Reference/` (environ 250 Mo, « jamais de PDF dans le dépôt ») et `tmp/`. Ils
+    restent sur le disque.
+- **Par quoi reprendre** : les essais de David à l'écran, lignes 288 à 284, 282 et 267 du
+  registre. Ensuite, les trois constats notés au § 1 bis ce soir :
+  - le libellé « Centre de liaison » coupé en trois lignes ;
+  - la capture d'Effets Sonores qui dépend de la machine ;
+  - la position de la barre latérale, qui change d'un passage à l'autre.
+- **Piège** : les captures de référence exigent le Zenbook en écran principal, mis à 200 %.
+  Sinon, les 40 tests échouent tous sur la taille (1 440 × 900 au lieu de 1 441 × 901). Relire
+  les images de différence *avant* de lancer `--update-snapshots` : cette commande accepte
+  tout, y compris une régression.

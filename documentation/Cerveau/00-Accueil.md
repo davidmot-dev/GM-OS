@@ -28,47 +28,48 @@ cliquables. Ce coffre n'a rien à voir avec le Nexus Wiki, le coffre du jeu que 
 
 ## 🧩 Les modules
 
-Une page par module viendra à l'étape 3. En attendant, chaque nom mène à son guide.
+Une page par module : guides, code, essais, sections du registre et pièges. [L'index des modules](Modules/INDEX.md) les décrit d'une ligne.
 
-- **À la table** : [Session-OS](../User%20Guides/10-Session-OS-le-cockpit.md) · [Trame](../User%20Guides/11-Trame-actes-et-scenes.md) · [Forge de campagne](../User%20Guides/12-Forge-de-campagne.md) · [Storyboard](../User%20Guides/13-Storyboard-les-moments.md) · [Journal](../User%20Guides/14-Journal-de-seance.md) · [Scène en cours](../User%20Guides/15-Scene-en-cours.md)
-- **Personnages** : [NPC-OS](../User%20Guides/20-NPC-OS-les-personnages.md) · [PNJ en direct](../User%20Guides/21-Generer-un-PNJ-en-direct.md) · [Fiches HTML](../User%20Guides/63-Fiche-de-personnage-HTML.md) · [Forge des systèmes](../User%20Guides/50-Forge-des-systemes.md) · [Formules de fiche](../User%20Guides/51-Formules-de-fiche.md)
-- **Plateau** : [Map-OS](../User%20Guides/22-Map-OS-le-plateau.md) · [calques et effets](../User%20Guides/23-Map-OS-calques-et-effets.md) · [Image-OS](../User%20Guides/24-Image-OS-la-regie-visuelle.md) · [Indices](../User%20Guides/25-Indices.md) · [Favoris](../User%20Guides/26-Favoris.md) · [Tableau blanc](../User%20Guides/27-Tableau-blanc.md) · [Navigateur](../User%20Guides/28-Navigateur-integre.md)
-- **Règles et jets** : [Dice-OS](../User%20Guides/34-Dice-OS-le-pupitre.md) · [Projeter un jet](../User%20Guides/35-Projeter-un-jet.md) · [Combat-OS](../User%20Guides/30-Combat-OS.md) · [Calcul des dégâts](../User%20Guides/33-Calcul-des-degats.md) · [Clock-OS](../User%20Guides/36-Clock-OS-horloges-et-jauges.md) · [Deck-OS](../User%20Guides/37-Deck-OS-les-cartes.md) · [Table-OS](../User%20Guides/40-Table-OS-tables-aleatoires.md) · [Butin](../User%20Guides/41-Butin-distribuer-en-seance.md)
-- **Ambiance** : [Tour de contrôle audio](../User%20Guides/70-Tour-de-controle-audio.md) · [Music-OS](../User%20Guides/71-Music-OS.md) · [Ambient-OS](../User%20Guides/72-Ambient-OS.md) · [Sound-OS](../User%20Guides/73-Sound-OS-bruitages.md) · [Voice-OS](../User%20Guides/74-Voice-OS-la-voix.md) · [Light-OS](../User%20Guides/75-Light-OS-les-lumieres.md) · [Ulanzi](../User%20Guides/76-Afficheur-de-table-Ulanzi.md)
-- **Tablettes** : [du meneur](../User%20Guides/60-Tablette-du-meneur.md) · [des joueurs](../User%20Guides/61-Tablette-des-joueurs.md) · [de la table](../User%20Guides/64-Tablette-de-la-table.md) · [guides des joueurs](../Player%20Guides/00-Index.md)
-- **Savoir et IA** : [Oracle](../User%20Guides/80-Oracle-poser-une-question.md) · [NotebookLM](../User%20Guides/81-Oracle-le-pont-NotebookLM.md) · [Cortex-OS](../User%20Guides/82-Cortex-OS.md) · [Nexus Wiki](../User%20Guides/84-Nexus-Wiki-coffre-Obsidian.md)
-- **Socle** : [Nexus-OS](../User%20Guides/90-Nexus-OS-emporter-une-campagne.md) · [Sauvegarde](../User%20Guides/91-Sauvegarde-automatique.md) · [Media Hub](../User%20Guides/92-Media-Hub.md) · [Réglages et thème](../User%20Guides/93-Reglages-et-theme-du-jeu.md) · [Recherche](../User%20Guides/94-Recherche-universelle.md)
+- **À la table** : [Session-OS et la scène en cours](Modules/Session-OS.md) · [La Trame — actes et scènes](Modules/Trame.md) · [La Forge de campagne](Modules/Forge-de-campagne.md) · [Storyboard — les moments](Modules/Storyboard.md) · [Le Journal de séance](Modules/Journal.md)
+- **Personnages** : [NPC-OS — les personnages](Modules/NPC-OS.md) · [Les fiches de personnage HTML](Modules/Fiches-de-personnage.md) · [La Forge des systèmes et le corpus des règles](Modules/Forge-des-systemes.md)
+- **Plateau** : [Map-OS — le plateau](Modules/Map-OS.md) · [Image-OS — la régie visuelle](Modules/Image-OS.md) · [Indices, favoris, tableau blanc et navigateur](Modules/Outils-du-plateau.md)
+- **Règles et jets** : [Dice-OS — le pupitre de dés](Modules/Dice-OS.md) · [Combat-OS](Modules/Combat-OS.md) · [Clock-OS — horloges, jauges et calendriers](Modules/Clock-OS.md) · [Deck-OS — les cartes](Modules/Deck-OS.md) · [Table-OS, le butin, le bestiaire et l'équipement](Modules/Table-OS-et-butin.md)
+- **Ambiance** : [Music-OS, Ambient-OS, Sound-OS et la tour de contrôle](Modules/Audio.md) · [Voice-OS — la voix](Modules/Voice-OS.md) · [Light-OS — les lumières](Modules/Light-OS.md) · [L'afficheur de table Ulanzi](Modules/Ulanzi.md)
+- **Tablettes** : [Tablettes, Player Hub et télécommande](Modules/Tablettes.md) · [Les modules du jeu](Modules/Modules-du-jeu.md)
+- **Savoir et IA** : [L'Oracle, Cortex-OS et l'IA](Modules/Oracle-et-IA.md)
+- **Socle** : [Nexus-OS, sauvegarde et données](Modules/Donnees-et-sauvegarde.md) · [Interface, thème, réglages et Media Hub](Modules/Interface.md)
 - **Architecture** : [vue d'ensemble](../Architecture/Architecture_Overview.md) · [magasins d'état](../Architecture/Stores.md) · [contrat des modules du jeu](../Architecture/Contrat-des-modules-du-jeu.md) · [index technique](../Technical%20Docs/00_Index_Technique.md)
+- **Les guides d'utilisation**, écran par écran : [index des guides](../User%20Guides/00-Index-des-guides.md).
 
 ## 🎲 Les jeux
 
-[Synthèse des pilotes](../Planning/2026-10-20-ameliorations-tous-les-pilotes.md) · [Les jeux et leurs mécaniques](../User%20Guides/53-Les-jeux-et-leurs-mecaniques.md) · [Cahier des charges d'un thème](../Architecture/Cahier-des-charges-theme-de-jeu.md) · [Flux des constructeurs](../Architecture/Flux-des-constructeurs.md)
+[L'index des jeux](Jeux/INDEX.md) · [Synthèse des pilotes](../Planning/2026-10-20-ameliorations-tous-les-pilotes.md) · [Les jeux et leurs mécaniques](../User%20Guides/53-Les-jeux-et-leurs-mecaniques.md) · [Cahier des charges d'un thème](../Architecture/Cahier-des-charges-theme-de-jeu.md) · [Flux des constructeurs](../Architecture/Flux-des-constructeurs.md)
 
-| Jeu | Pour le meneur | Pour les joueurs |
-| --- | --- | --- |
-| Alien | [manuel](../User%20Guides/54-Jeu-Alien.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Alien.md) |
-| Argyropée | [manuel](../User%20Guides/54-Jeu-Argyropee.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Argyropee.md) |
-| Barbarians of Lemuria | [manuel](../User%20Guides/54-Jeu-Barbarians-of-Lemuria.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Barbarians-of-Lemuria.md) |
-| Blade Runner | [manuel](../User%20Guides/54-Jeu-Blade-Runner.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Blade-Runner.md) |
-| L'Appel de Cthulhu | [manuel](../User%20Guides/54-Jeu-COC.md) | [guide des joueurs](../Player%20Guides/10-Jeu-COC.md) |
-| Crimes | [manuel](../User%20Guides/54-Jeu-Crimes.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Crimes.md) |
-| Cthulhu Hack | [manuel](../User%20Guides/54-Jeu-Cthulhu-Hack.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Cthulhu-Hack.md) |
-| Degenesis | [manuel](../User%20Guides/54-Jeu-Degenesis.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Degenesis.md) |
-| Delta Green | [manuel](../User%20Guides/54-Jeu-Delta-Green.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Delta-Green.md) |
-| Dune | [manuel](../User%20Guides/54-Jeu-Dune.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Dune.md) |
-| Maléfices | [manuel](../User%20Guides/54-Jeu-Malefices.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Malefices.md) |
-| NOC | [manuel](../User%20Guides/54-Jeu-NOC.md) | [guide des joueurs](../Player%20Guides/10-Jeu-NOC.md) |
-| Nephilim | [manuel](../User%20Guides/54-Jeu-Nephilim.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Nephilim.md) |
-| Pendragon | [manuel](../User%20Guides/54-Jeu-Pendragon.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Pendragon.md) |
-| Pénombre | [manuel](../User%20Guides/54-Jeu-Penombre.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Penombre.md) |
-| Rêve de Dragon | [manuel](../User%20Guides/54-Jeu-Reves-de-Dragons.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Reves-de-Dragons.md) |
-| RuneQuest | [manuel](../User%20Guides/54-Jeu-RuneQuest.md) | [guide des joueurs](../Player%20Guides/10-Jeu-RuneQuest.md) |
-| Shadowrun Anarchy | [manuel](../User%20Guides/54-Jeu-Shadowrun-Anarchy.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Shadowrun-Anarchy.md) |
-| Star Trek | [manuel](../User%20Guides/54-Jeu-Star-Trek.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Star-Trek.md) |
-| Symbaroum | [manuel](../User%20Guides/54-Jeu-Symbaroum.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Symbaroum.md) |
-| Torg | [manuel](../User%20Guides/54-Jeu-Torg.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Torg.md) |
-| Traveller | [manuel](../User%20Guides/54-Jeu-Traveller.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Traveller.md) |
-| Vampire | [manuel](../User%20Guides/54-Jeu-Vampire.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Vampire.md) |
+| Jeu | Dans le cerveau | Pour le meneur | Pour les joueurs |
+| --- | --- | --- | --- |
+| Alien | [page du jeu](Jeux/Alien.md) | [manuel](../User%20Guides/54-Jeu-Alien.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Alien.md) |
+| Argyropée | [page du jeu](Jeux/Argyropee.md) | [manuel](../User%20Guides/54-Jeu-Argyropee.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Argyropee.md) |
+| Barbarians of Lemuria | [page du jeu](Jeux/Barbarians-of-Lemuria.md) | [manuel](../User%20Guides/54-Jeu-Barbarians-of-Lemuria.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Barbarians-of-Lemuria.md) |
+| Blade Runner | [page du jeu](Jeux/Blade-Runner.md) | [manuel](../User%20Guides/54-Jeu-Blade-Runner.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Blade-Runner.md) |
+| L'Appel de Cthulhu | [page du jeu](Jeux/COC.md) | [manuel](../User%20Guides/54-Jeu-COC.md) | [guide des joueurs](../Player%20Guides/10-Jeu-COC.md) |
+| Crimes | [page du jeu](Jeux/Crimes.md) | [manuel](../User%20Guides/54-Jeu-Crimes.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Crimes.md) |
+| Cthulhu Hack | [page du jeu](Jeux/Cthulhu-Hack.md) | [manuel](../User%20Guides/54-Jeu-Cthulhu-Hack.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Cthulhu-Hack.md) |
+| Degenesis | [page du jeu](Jeux/Degenesis.md) | [manuel](../User%20Guides/54-Jeu-Degenesis.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Degenesis.md) |
+| Delta Green | [page du jeu](Jeux/Delta-Green.md) | [manuel](../User%20Guides/54-Jeu-Delta-Green.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Delta-Green.md) |
+| Dune | [page du jeu](Jeux/Dune.md) | [manuel](../User%20Guides/54-Jeu-Dune.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Dune.md) |
+| Maléfices | [page du jeu](Jeux/Malefices.md) | [manuel](../User%20Guides/54-Jeu-Malefices.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Malefices.md) |
+| NOC | [page du jeu](Jeux/NOC.md) | [manuel](../User%20Guides/54-Jeu-NOC.md) | [guide des joueurs](../Player%20Guides/10-Jeu-NOC.md) |
+| Nephilim | [page du jeu](Jeux/Nephilim.md) | [manuel](../User%20Guides/54-Jeu-Nephilim.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Nephilim.md) |
+| Pendragon | [page du jeu](Jeux/Pendragon.md) | [manuel](../User%20Guides/54-Jeu-Pendragon.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Pendragon.md) |
+| Pénombre | [page du jeu](Jeux/Penombre.md) | [manuel](../User%20Guides/54-Jeu-Penombre.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Penombre.md) |
+| Rêve de Dragon | [page du jeu](Jeux/Reves-de-Dragons.md) | [manuel](../User%20Guides/54-Jeu-Reves-de-Dragons.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Reves-de-Dragons.md) |
+| RuneQuest | [page du jeu](Jeux/RuneQuest.md) | [manuel](../User%20Guides/54-Jeu-RuneQuest.md) | [guide des joueurs](../Player%20Guides/10-Jeu-RuneQuest.md) |
+| Shadowrun Anarchy | [page du jeu](Jeux/Shadowrun-Anarchy.md) | [manuel](../User%20Guides/54-Jeu-Shadowrun-Anarchy.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Shadowrun-Anarchy.md) |
+| Star Trek | [page du jeu](Jeux/Star-Trek.md) | [manuel](../User%20Guides/54-Jeu-Star-Trek.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Star-Trek.md) |
+| Symbaroum | [page du jeu](Jeux/Symbaroum.md) | [manuel](../User%20Guides/54-Jeu-Symbaroum.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Symbaroum.md) |
+| Torg | [page du jeu](Jeux/Torg.md) | [manuel](../User%20Guides/54-Jeu-Torg.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Torg.md) |
+| Traveller | [page du jeu](Jeux/Traveller.md) | [manuel](../User%20Guides/54-Jeu-Traveller.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Traveller.md) |
+| Vampire | [page du jeu](Jeux/Vampire.md) | [manuel](../User%20Guides/54-Jeu-Vampire.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Vampire.md) |
 
 ## 📚 Tous les documents
 
@@ -79,8 +80,10 @@ Une page par module viendra à l'étape 3. En attendant, chaque nom mène à son
 
 ## 🧠 Les leçons et ⚖️ les décisions
 
-À venir à l'étape 3 : les pièges payés, rangés par thème, et les décisions de David, datées. Ils
-vivent aujourd'hui dans la mémoire privée de Claude, que Codex ne lit pas.
+- [Les leçons](Lecons/INDEX.md), les pièges payés, par thème : [données et persistance](Lecons/Donnees-et-persistance.md) · [essais et vérification](Lecons/Essais-et-verification.md) · [Windows et outillage](Lecons/Windows-et-outillage.md) · [git et push](Lecons/Git-et-push.md) · [tablettes et réseau](Lecons/Tablettes-et-reseau.md) · [lire un livre de jeu](Lecons/Lire-un-livre-de-jeu.md) · [interface et Stitch](Lecons/Interface-et-Stitch.md) · [IA, Oracle et Forge](Lecons/IA-et-Oracle.md) · [pilotes et jets](Lecons/Pilotes-et-jets.md) · [méthode](Lecons/Methode.md).
+- [Les décisions de David](Decisions/INDEX.md), datées, avec l'endroit où chacune est écrite : à ne pas rouvrir sans lui.
+
+Elles vivaient dans la mémoire privée de Claude, que Codex ne lit pas. **Une leçon ou une décision nouvelle s'écrit ici aussi**, dans la même livraison que le registre.
 
 ## ✍️ Les notes de David
 

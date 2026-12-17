@@ -1,0 +1,60 @@
+---
+title: Les fiches de personnage HTML
+date: 2026-12-17
+tags: [cerveau, module]
+---
+
+# Les fiches de personnage HTML
+
+La fiche HTML d'un jeu, affichée et alimentée par GM-OS, un fichier par PJ.
+
+> [!NOTE]
+> Cette page **relie** ; elle ne dit pas ce qui reste. L'état fait foi dans le [registre](../../Planning/2026-08-23-chantiers-gares.md).
+
+**Pour qui :** Le meneur et les joueurs (sur la tablette).
+
+## Les guides
+
+- [📄 La fiche de personnage HTML](../../User%20Guides/63-Fiche-de-personnage-HTML.md)
+- [🧮 Moteur de calcul des fiches](../../User%20Guides/51-Formules-de-fiche.md)
+
+## Le code
+
+- `src/modules/fiches`
+- `docs/fiches/Character_Sheet_Manager.html`
+- `outils/fiches/alleger_les_fonds.mjs`
+
+## La documentation technique
+
+- [Character_Sheet_Technical_Doc.md](../../Technical%20Docs/Character_Sheet_Technical_Doc.md)
+- [Flux-des-constructeurs.md](../../Architecture/Flux-des-constructeurs.md)
+
+## Les essais de bout en bout
+
+- [transformationDuPersonnage.spec.ts](../../../e2e/transformationDuPersonnage.spec.ts)
+
+## Dans le [registre](../../Planning/2026-08-23-chantiers-gares.md)
+
+Les sections qui en parlent (titre seulement ; l'état est dans la section).
+
+- § 140 · Fiche Nephilim — sept pages de personnage et Sciences occultes — 17/10/2026
+- § 144 · Crimes — fiche HTML raccordée au pilote — 19/10/2026
+- § 280 · Traveller — les chiffres de la fiche HTML lisibles — 27/11/2026
+- § 281 · Crimes, Dune et Star Trek — les chiffres des fiches HTML lisibles — 27/11/2026
+- § 330 · Le poids du moteur des fiches (livré, essayé par David le 07/12) — 07/12/2026
+- § 343 · Maléfices relié : fiches au moteur, correspondance, pilote 2.1.0 ; min et max dans les formules — 09/12/2026
+- § 348 · Le portrait d'un personnage prend le style de son jeu — 11/12/2026
+
+## Les pièges
+
+- La couture est `window.RPGSheet` + `postMessage` ; la fiche est un moteur qui garde sa bibliothèque.
+- Toucher au moteur, c'est lancer aussi les gardes `electron/` et `alleger_les_fonds.mjs` (push refusé le 07/12).
+- La dernière écriture gagne entre GM-OS et la fiche (décision du 03/10).
+- Une saisie part vers la fiche HTML après « Sauvegarder » : à un « ça ne se répercute pas », demander d'abord si la fiche a été sauvegardée (Nephilim, 17/10).
+- Un champ nombre affiche 0 au lieu de vide : un niveau de compétence se saisit en texte (Traveller).
+
+## Les leçons qui s'y appliquent
+
+[interface et Stitch](../Lecons/Interface-et-Stitch.md) · [pilotes et jets](../Lecons/Pilotes-et-jets.md)
+
+Related: [NPC-OS — les personnages](NPC-OS.md) · [La Forge des systèmes et le corpus des règles](Forge-des-systemes.md) · [Tablettes, Player Hub et télécommande](Tablettes.md)

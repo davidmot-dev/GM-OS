@@ -73,3 +73,31 @@ leurs réglages sont archivés (`C:\Projet_David\GM-OS-archives\2026-12-17\`).
   Il faut les remplacer par des parenthèses dans le texte du lien.
 - Piège : **les dossiers qui commencent par un point** (`.agents/`, `.claude/`) sont invisibles
   dans Obsidian. Un lien vers eux marche sur GitHub et dans VS Code, mais pas dans le coffre.
+
+## Suite : l'étape 3, les pages du cerveau
+
+David : « fait l'étape 3 », puis « tu prends toutes les notes, tu partages le cerveau avec codex.
+commit et pousse l'étape 3 ». `AGENTS.md` et la passation (§ 1, point 6) y renvoient Codex.
+
+- **Modules** : 25 pages dans `documentation/Cerveau/Modules/`, avec un `INDEX.md` par famille.
+  Chacune donne ses guides, son code, sa documentation technique, ses dossiers de chantier, ses
+  essais e2e, les titres des sections du registre qui en parlent et ses pièges.
+- **Jeux** : 23 pages dans `documentation/Cerveau/Jeux/`. Chacune donne son dernier pilote de
+  `corriges/`, son manuel 54, son guide des joueurs 10, son corpus et `livres.json`, sa recette,
+  ses dossiers, ses essais et ses sections du registre, puis ses pièges.
+- **Leçons** : 10 pages par thème dans `documentation/Cerveau/Lecons/`, soit 76 leçons sorties de
+  la mémoire de Claude, chacune avec sa source.
+- **Décisions** : `documentation/Cerveau/Decisions/INDEX.md`, datées et sourcées.
+- **L'accueil** mène à tout cela.
+- **Vérifié** :
+  - le générateur refuse tout lien ou chemin de code absent, et n'en a trouvé aucun ;
+  - `vault_lint.py documentation` donne les mêmes chiffres qu'à l'étape 2, et aucune erreur dans
+    `Cerveau/` ;
+  - sur tout le dépôt, 5 187 liens relatifs, dont 13 cassés, tous anciens.
+- **Par quoi reprendre** : que David parcoure le cerveau dans Obsidian (vue graphique, une page de
+  module, une page de jeu) et dise ce qui manque ; puis le commit, s'il le demande.
+- Piège : **sous Git Bash, `sed -i` retire les CRLF d'un fichier**, même quand il ne remplace
+  rien. Il l'a fait sur le registre. Remède : modifier les fichiers CRLF (registre, README de la
+  documentation, guide des essais) par Python, avec `newline=""`, et recompter les `\r` après.
+- Piège : **les listes générées vieillissent.** Les sections, dossiers et essais d'une page ont
+  été trouvés par nom le 17/12, et ne se mettent pas à jour seuls.

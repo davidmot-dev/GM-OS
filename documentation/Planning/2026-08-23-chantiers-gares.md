@@ -17455,14 +17455,52 @@ etc… », puis, après l'arborescence sur papier : « non c'est bien, commence 
       `architecture.md` de BMAD ;
     - User Guides, Player Guides et Technical Docs ont un index sous un autre nom
       (`00-Index…`), que l'outil ne reconnaît pas.
-- **Reste** : étape 3 (une page par module et par jeu ; les leçons et décisions sorties de la
-  mémoire de Claude) ; commit sur demande de David.
+- **Étapes 1 et 2 commitées et poussées** le 17/12 (`ae56e397`).
+- **Étape 3, faite le 17/12** — David : « fait l'étape 3 ».
+  - `documentation/Cerveau/Modules/` : 25 pages de module, rangées par famille comme l'accueil
+    (Session-OS, Trame, Forge de campagne, Storyboard, Journal, NPC-OS, fiches HTML, Forge des
+    systèmes, Map-OS, Image-OS, outils du plateau, Dice-OS, Combat-OS, Clock-OS, Deck-OS, Table-OS
+    et butin, audio, Voice-OS, Light-OS, Ulanzi, tablettes, modules du jeu, Oracle et IA, données
+    et sauvegarde, interface). Chacune : à quoi il sert, pour qui, guides, code, documentation
+    technique, dossiers de chantier, essais e2e, **titres** des sections du registre qui en
+    parlent (pas leur état), pièges, leçons.
+  - `documentation/Cerveau/Jeux/` : 23 pages de jeu : dernier pilote de `corriges/`, manuel 54,
+    guide des joueurs 10, section de la synthèse des pilotes, corpus et `livres.json`, `outils/`,
+    recette, dossiers de `Planning/`, essais e2e et sections du registre, retrouvés par le nom ;
+    puis les pièges propres au jeu. BRP SRD n'a pas de page (système de référence, décision du
+    16/12).
+  - `documentation/Cerveau/Lecons/` : 10 pages par thème (données et persistance, essais, Windows
+    et outillage, git et push, tablettes et réseau, lire un livre de jeu, interface et Stitch, IA
+    et Oracle, pilotes et jets, méthode), 76 leçons sorties de la mémoire privée de Claude, chacune
+    avec sa source.
+  - `documentation/Cerveau/Decisions/INDEX.md` : les décisions de David, datées, avec l'endroit où
+    chacune est écrite (travail des agents, données et essais, produit, les sept de la Trame, les
+    cinq de Deck-OS, les deux de la Forge de campagne). Le § 5 de la passation reste la source
+    pour le produit.
+  - `00-Accueil.md` mène à ces pages : modules par famille, colonne « Dans le cerveau » du tableau
+    des jeux, leçons et décisions à la place de l'annonce de l'étape 3.
+  - Les pages sont générées par un script du dossier de travail de Claude, qui **refuse** un lien
+    ou un chemin de code qui n'existe pas ; elles sont en LF.
+  - **Vérifié** : le générateur rend 0 lien ni chemin manquant ; `vault_lint.py` sur
+    `documentation/` donne les mêmes chiffres qu'après l'étape 2 (7 liens cassés anciens, 4
+    doublons, 5 dossiers sans accueil, 5 modèles que rien ne cite), aucun dans `Cerveau/` ; sur
+    tout le dépôt, 5 187 liens relatifs, 13 cassés, tous anciens, aucun nouveau. Ni `src/` ni
+    `electron/` touchés.
+  - ⚠️ Une page du cerveau vieillit comme une mémoire : une leçon ou une décision nouvelle s'y
+    écrit dans la même livraison que le registre. Les listes générées (sections, dossiers, essais)
+    ne se mettent pas à jour seules.
+- **Partagé avec Codex, le 17/12** — David : « tu prends toutes les notes, tu partages le
+  cerveau avec codex. commit et pousse l'étape 3 ». `AGENTS.md` et le § 1 de la passation (point
+  6 de l'ordre de lecture) renvoient aux pages, aux leçons et aux décisions. Le commit prend
+  aussi les notes qui n'étaient pas de Claude : la suite du 13/12 et les quatre notes karic-sites
+  (14 et 15/12), que les pages de jeu citent.
+- **Reste** : l'étape 4 n'existe que si David tranche « registre ou en-têtes ».
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 et 2 faites le 17/12 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Étape 3 : une page par module et par jeu, les leçons et décisions | — |
+| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 3 faites le 17/12 (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Étape 4 seulement si David tranche « registre ou en-têtes » | — |
 | 292 | **Le nettoyage des fichiers de travail** | § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (581 entrées, 8 645 fichiers, 2,75 Go, inventaire avec empreintes, second passage compris) ; 129 notes d'avant décembre et 16 documents anciens dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | Commiter le second passage du nettoyage ; dire si `antigravity.skill` et `tablet_hub_icon.png` servent encore | David |
 | 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (14 fichiers e2e, Cosm de Torg compris ; écrans de référence 40/40 verts, Zenbook principal ; captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
 | 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |

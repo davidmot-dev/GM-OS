@@ -56,6 +56,10 @@ cas de doute, demande à David avant d'agir.**
 > la porte d'entrée est [`documentation/Cerveau/00-Accueil.md`](documentation/Cerveau/00-Accueil.md). Il **relie**
 > les documents, il ne tient pas l'état (le registre reste seul). ⛔ **`documentation/Cerveau/Notes-de-David/`
 > est à David : le lire, n'y jamais écrire.** Liens relatifs en Markdown, jamais de `[[...]]`.
+> **Codex aussi s'en sert** : une page par module (`Cerveau/Modules/`) et par jeu (`Cerveau/Jeux/`) à
+> lire avant d'y toucher ; les [leçons](documentation/Cerveau/Lecons/INDEX.md) et les
+> [décisions de David](documentation/Cerveau/Decisions/INDEX.md), sorties de la mémoire privée de Claude.
+> Une leçon ou une décision nouvelle s'y écrit, par l'un ou l'autre agent.
 
 ## Ce qui est interdit, et pourquoi
 

@@ -21,6 +21,12 @@ registre (§ 3). Il dit **comment** travailler et se passer la main sans rien pe
    section ⭐ en tête, puis la section du chantier qu'on reprend.
 5. **`git status`, `git log --oneline -15`** — et lire les commits que l'autre a faits depuis la
    dernière note.
+6. **Le cerveau** (depuis le 17/12/2026) : [`Cerveau/00-Accueil.md`](../Cerveau/00-Accueil.md).
+   Avant de toucher un module ou un jeu, lire sa page (`Cerveau/Modules/…`, `Cerveau/Jeux/…`) :
+   elle mène aux guides, au code, aux essais et aux sections du registre, et donne les pièges. Les
+   [leçons](../Cerveau/Lecons/INDEX.md) et les [décisions de David](../Cerveau/Decisions/INDEX.md)
+   y sont recopiées de la mémoire de Claude : c'est **la copie que Codex peut lire**. Une leçon ou
+   une décision nouvelle s'y ajoute, quel que soit l'agent.
 
 > ⛔ **Ne jamais annoncer qu'une chose « reste à faire » sans l'avoir vérifiée dans le code.** Le
 > 31/08, Claude a annoncé à David cinq chantiers déjà faits, d'après une mémoire de session
