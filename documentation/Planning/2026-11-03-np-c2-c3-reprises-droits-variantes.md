@@ -1,3 +1,10 @@
+---
+title: "NP-C2 et NP-C3 — reprise des fiches, droits et variantes"
+date: 2026-11-03
+type: chantier
+jeux: ["Nephilim Légende"]
+modules: ["Fiches-de-personnage"]
+---
 # NP-C2 et NP-C3 — reprise des fiches, droits et variantes
 
 David, le 02/11/2026 : **« on va continuer avec NP-C2 et NP-c3 des amélioration »**.

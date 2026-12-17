@@ -1,3 +1,10 @@
+---
+title: "Reprise — Alien A0/A1, 20 octobre 2026"
+date: 2026-10-20
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # Reprise — Alien A0/A1, 20 octobre 2026
 
 David a choisi A0/A1 et confirmé « Non, GM-OS est fermé. », puis déposé son export.

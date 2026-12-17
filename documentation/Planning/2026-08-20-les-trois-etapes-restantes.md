@@ -1,3 +1,10 @@
+---
+title: "Les étapes restantes du plan de trame — procédure d'exécution"
+date: 2026-08-20
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Les étapes restantes du plan de trame — procédure d'exécution
 
 **Nature de ce document : ~~référence vivante~~ → RÉCIT CLOS le 2026-08-21.** Les trois étapes sont

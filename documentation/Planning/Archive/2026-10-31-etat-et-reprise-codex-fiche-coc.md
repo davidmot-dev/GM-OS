@@ -1,3 +1,10 @@
+---
+title: "État et reprise — Codex, fiche COC2 — 31/10/2026"
+date: 2026-10-31
+type: note-du-jour
+jeux: ["Chroniques Oubliées Contemporain"]
+modules: ["Fiches-de-personnage"]
+---
 # État et reprise — Codex, fiche COC2 — 31/10/2026
 
 ## Produit

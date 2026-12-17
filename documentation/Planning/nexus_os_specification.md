@@ -1,3 +1,9 @@
+---
+title: "Blueprint : Nexus-OS — Système de Packaging & Portabilité Totale"
+type: chantier
+jeux: []
+modules: ["Donnees-et-sauvegarde"]
+---
 # Blueprint : Nexus-OS — Système de Packaging & Portabilité Totale
 
 Ce document définit la spécification technique exhaustive pour le module **Nexus-OS**, responsable de l'archivage, de l'exportation et de la restauration complète (données + médias) des campagnes et des systèmes de jeu.

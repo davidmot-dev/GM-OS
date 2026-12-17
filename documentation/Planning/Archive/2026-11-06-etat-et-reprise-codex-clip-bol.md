@@ -1,3 +1,10 @@
+---
+title: "Clip Barbarians of Lemuria et joueur tactile — état et reprise Codex, 06/11/2026"
+date: 2026-11-06
+type: note-du-jour
+jeux: ["Barbarians of Lemuria"]
+modules: []
+---
 # Clip Barbarians of Lemuria et joueur tactile — état et reprise Codex, 06/11/2026
 
 David demande un clip Playwright des mécanismes particuliers de Barbarians of Lemuria,

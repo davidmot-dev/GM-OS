@@ -1,3 +1,10 @@
+---
+title: "Reprise Codex — NP-C2 / NP-C3 — 03/11/2026"
+date: 2026-11-03
+type: note-du-jour
+jeux: ["Nephilim Légende"]
+modules: []
+---
 # Reprise Codex — NP-C2 / NP-C3 — 03/11/2026
 
 David demande de continuer NP-C2 et NP-C3 le 02/11 ; il confirme GM-OS fermé.

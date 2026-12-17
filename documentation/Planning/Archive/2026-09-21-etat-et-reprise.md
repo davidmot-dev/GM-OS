@@ -1,3 +1,10 @@
+---
+title: "État et reprise — le 2026-09-21, **les étiquettes du Media Hub**"
+date: 2026-09-21
+type: note-du-jour
+jeux: []
+modules: ["Tablettes", "Interface"]
+---
 # État et reprise — le 2026-09-21, **les étiquettes du Media Hub**
 
 > **Base saine.** `tsc -b` propre, **5 703 essais Vitest** (446 fichiers, 1 ignoré), E2E de la

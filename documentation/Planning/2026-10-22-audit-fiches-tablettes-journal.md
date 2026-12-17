@@ -1,3 +1,10 @@
+---
+title: "Audit — fiches, tablettes et journal (sujet commun 5)"
+date: 2026-10-22
+type: audit
+jeux: []
+modules: ["Journal", "Fiches-de-personnage", "Tablettes"]
+---
 # Audit — fiches, tablettes et journal (sujet commun 5)
 
 > 22/10/2026, Claude Code, à la demande de David (*« on va faire le sujet 5 et 6 »*, puis « Audit

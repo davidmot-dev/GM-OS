@@ -1,3 +1,10 @@
+---
+title: "Pendragon — vidéo explicative du pilote et des six modules"
+date: 2026-12-04
+type: video
+jeux: ["Pendragon"]
+modules: []
+---
 # Pendragon — vidéo explicative du pilote et des six modules
 
 Demande de David : « Pendragon et ses modules ». Instance jetable et services locaux 4100/4101 autorisés, puis GM-OS confirmé fermé avant la correction ci-dessous. Préparation et prises dans `output/videos-explicatives/pendragon/2026-12-04-r1/` (dossier de travail exclu de Git).

@@ -1,3 +1,10 @@
+---
+title: "Chantiers garés — le registre qui se rappelle d'un coup"
+date: 2026-08-23
+type: registre
+jeux: []
+modules: []
+---
 # Chantiers garés — le registre qui se rappelle d'un coup
 
 **Nature de ce document : registre vivant, pas instantané daté.** Contrairement
@@ -17494,13 +17501,35 @@ etc… », puis, après l'arborescence sur papier : « non c'est bien, commence 
   6 de l'ordre de lecture) renvoient aux pages, aux leçons et aux décisions. Le commit prend
   aussi les notes qui n'étaient pas de Claude : la suite du 13/12 et les quatre notes karic-sites
   (14 et 15/12), que les pages de jeu citent.
-- **Reste** : l'étape 4 n'existe que si David tranche « registre ou en-têtes ».
+- **Étape 4, tranchée et faite le 17/12.** David, devant les trois options (A : le registre seul,
+  sans tableaux ; B : l'état passe dans les en-têtes ; C : les en-têtes décrivent, le registre seul
+  dit l'état) : « c ».
+  - `scripts/cerveau/en-tetes-des-notes.mjs` pose sur les 459 notes de `Planning/` et
+    `Planning/Archive/` un en-tête `title`, `date`, `type` (note-du-jour, chantier, recette, vidéo,
+    audit, maquette, site, passation, registre, synthèse, guide, index), `jeux`, `modules`. Les
+    valeurs sont déduites du nom du fichier et du titre. Il garde les fins de ligne de chaque
+    fichier, n'écrase jamais une valeur posée, et vérifie quand on le lance sans argument.
+  - Trois faux positifs corrigés avant écriture : « NotebookLM » ou « modules » dans un titre ne
+    suffisent plus (nom du fichier seulement), « après-midi » n'est plus du MIDI.
+  - `documentation/Cerveau/Tableaux/` : trois bases d'Obsidian (par jeu, 23 vues ; par module, 25 ;
+    par type, 13). Chaque page de jeu et de module a son propre tableau, en bas. Syntaxe prise dans
+    la documentation officielle d'Obsidian (aucune clé de tri n'y est documentée : on trie d'un clic).
+  - La règle est écrite dans le skill `clore-la-session` (§ 1, point 0), la passation (§ 7),
+    `AGENTS.md`, et la page des décisions.
+  - **Vérifié** : le script en mode vérification donne 459 notes, 0 sans en-tête complet ; les 459
+    en-têtes se lisent en YAML (`jeux` et `modules` en listes) ; `vault_lint.py` : 0 erreur
+    d'en-tête, mêmes chiffres qu'avant ; diff des notes : +3 176 lignes, 0 retirée ; les 98 notes
+    en CRLF le restent (trois mélangeaient déjà CRLF et LF avant) ; 13 liens cassés sur 5 196 dans
+    le dépôt, tous anciens ; ESLint passe sur le script.
+  - **Reste** : l'essai de David dans Obsidian (ouvrir une base, une page de jeu). Le script n'est
+    pas dans la validation du push : une note sans en-tête ne bloque rien, `clore-la-session` la
+    rattrape.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 3 faites le 17/12 (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Étape 4 seulement si David tranche « registre ou en-têtes » | — |
+| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 4 faites le 17/12 (étape 4, option C : en-têtes descriptifs sur 459 notes, trois bases, un tableau par page de jeu et de module ; non commitée) (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Essai de David dans Obsidian : une base, une page de jeu ; commit sur demande | — |
 | 292 | **Le nettoyage des fichiers de travail** | § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (581 entrées, 8 645 fichiers, 2,75 Go, inventaire avec empreintes, second passage compris) ; 129 notes d'avant décembre et 16 documents anciens dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | Commiter le second passage du nettoyage ; dire si `antigravity.skill` et `tablet_hub_icon.png` servent encore | David |
 | 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (14 fichiers e2e, Cosm de Torg compris ; écrans de référence 40/40 verts, Zenbook principal ; captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
 | 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |

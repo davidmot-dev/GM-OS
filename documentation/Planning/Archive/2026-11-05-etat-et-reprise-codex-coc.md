@@ -1,3 +1,10 @@
+---
+title: "Reprise Codex — COC-A1 à A6 — 05/11/2026"
+date: 2026-11-05
+type: note-du-jour
+jeux: ["Chroniques Oubliées Contemporain"]
+modules: []
+---
 # Reprise Codex — COC-A1 à A6 — 05/11/2026
 
 David confirme : **« c'est bon c'est testé, tu peux commit et pousse »**. Les six lots COC

@@ -1,3 +1,10 @@
+---
+title: "Analyse — LCARS de Star Trek dans le Tablet Hub"
+date: 2026-10-16
+type: audit
+jeux: ["Star Trek Adventures"]
+modules: ["Tablettes"]
+---
 # Analyse — LCARS de Star Trek dans le Tablet Hub
 
 **16/10/2026 — analyse initiale, premier prototype (§ 16), puis sept postes complets en test (§ 17).**

@@ -1,3 +1,10 @@
+---
+title: "Dixième lot du lint — extinction du fondu croisé"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Dixième lot du lint — extinction du fondu croisé
 
 > Publication demandée le 08/10 : **« commit, pousse et passe à l'étape suivante

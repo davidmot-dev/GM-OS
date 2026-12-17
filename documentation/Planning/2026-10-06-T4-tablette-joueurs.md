@@ -1,3 +1,10 @@
+---
+title: "T4 — début du lot joueurs J1, 2026-10-06"
+date: 2026-10-06
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # T4 — début du lot joueurs J1, 2026-10-06
 
 David : « commit et push T3, met à jour la documentation, et commence T4 », puis

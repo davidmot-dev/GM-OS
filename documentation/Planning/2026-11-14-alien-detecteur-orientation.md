@@ -1,3 +1,10 @@
+---
+title: "Détecteur Alien : immobilité et orientation — spécification, 14/11/2026"
+date: 2026-11-14
+type: chantier
+jeux: ["Alien"]
+modules: []
+---
 # Détecteur Alien : immobilité et orientation — spécification, 14/11/2026
 
 > Demande de David (14/11) : « ok on va commencer », après la présentation des deux

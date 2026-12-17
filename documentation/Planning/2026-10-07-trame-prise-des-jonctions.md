@@ -1,3 +1,10 @@
+---
+title: "Trame — faciliter la prise des extrémités, 07/10/2026"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame — faciliter la prise des extrémités, 07/10/2026
 
 David dit **« j'ai beaucoup de difficulté à déplacer les extrémités, peux-tu

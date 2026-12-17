@@ -1,3 +1,10 @@
+---
+title: "Trame — documentation et enregistrement du 07/10/2026"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame — documentation et enregistrement du 07/10/2026
 
 David demande **« document, commit et push »** après la réalisation des six

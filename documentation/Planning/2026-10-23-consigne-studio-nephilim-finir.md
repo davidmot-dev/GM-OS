@@ -1,3 +1,10 @@
+---
+title: "Consigne pour Character Sheet HTML Studio — Nephilim, trois champs du 23/10"
+date: 2026-10-23
+type: chantier
+jeux: ["Nephilim Légende"]
+modules: ["Fiches-de-personnage"]
+---
 # Consigne pour Character Sheet HTML Studio — Nephilim, trois champs du 23/10
 
 Rédigée le 2026-10-23 pour David (chantier : [2026-10-17-chantier-nephilim.md](2026-10-17-chantier-nephilim.md),

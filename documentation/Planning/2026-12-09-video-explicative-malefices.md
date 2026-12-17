@@ -1,3 +1,10 @@
+---
+title: "Vidéo explicative Maléfices — préparation du 09/12, livraison du 10/12/2026"
+date: 2026-12-09
+type: video
+jeux: ["Maléfices"]
+modules: []
+---
 # Vidéo explicative Maléfices — préparation du 09/12, livraison du 10/12/2026
 
 ## Livraison finale

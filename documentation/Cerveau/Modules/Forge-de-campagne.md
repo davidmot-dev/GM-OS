@@ -35,6 +35,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Un homonyme de campagne (à la casse près) s'annonce avant d'écrire. Éprouvée le 16/08 sur « Le secret de Milo » : 3 actes, 29 scènes, 43 PNJ.
 - Une campagne forgée restait invisible et l'import ne se refermait plus ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 146).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "La Forge de campagne"
+    filters:
+      and:
+        - 'modules.contains("Forge-de-campagne")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [IA, Oracle et Forge](../Lecons/IA-et-Oracle.md)

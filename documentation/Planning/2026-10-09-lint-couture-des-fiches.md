@@ -1,3 +1,10 @@
+---
+title: "Vingt-neuvième lot du lint — couture des fiches"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: ["Fiches-de-personnage"]
+---
 # Vingt-neuvième lot du lint — couture des fiches
 
 David demande **« commit et passe à l'étape suivante (GM-OS est éteint) »**.

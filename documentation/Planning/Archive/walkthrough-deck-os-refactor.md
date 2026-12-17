@@ -1,3 +1,9 @@
+---
+title: "Walkthrough Historique : Refonte Deck-OS & Session-OS (31 Mars 2026)"
+type: chantier
+jeux: []
+modules: ["Session-OS", "Deck-OS", "Interface"]
+---
 # Walkthrough Historique : Refonte Deck-OS & Session-OS (31 Mars 2026)
 
 Ce document archive la refonte majeure du module **Deck-OS** et l'amélioration de l'accessibilité globale de **Session-OS**.

@@ -1,3 +1,10 @@
+---
+title: "Vidéo Nephilim — livraison et reprise"
+date: 2026-11-20
+type: video
+jeux: ["Nephilim Légende"]
+modules: []
+---
 # Vidéo Nephilim — livraison et reprise
 
 **Livrée le 20 novembre 2026.** Aucun travail restant pour cette demande, aucun commit demandé ni exécuté.

@@ -1,3 +1,10 @@
+---
+title: "Exploration : utiliser les modules Foundry VTT depuis GM-OS"
+date: 2026-10-13
+type: chantier
+jeux: []
+modules: []
+---
 # Exploration : utiliser les modules Foundry VTT depuis GM-OS
 
 **13/10/2026 — étude de faisabilité, aucune intégration réalisée.**

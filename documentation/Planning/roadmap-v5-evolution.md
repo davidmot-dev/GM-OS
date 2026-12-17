@@ -1,3 +1,9 @@
+---
+title: "🗺️ Roadmap : Évolution GM-OS (Electron, série 6.x)"
+type: chantier
+jeux: []
+modules: []
+---
 # 🗺️ Roadmap : Évolution GM-OS (Electron, série 6.x)
 
 > [!WARNING]

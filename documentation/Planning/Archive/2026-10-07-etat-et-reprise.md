@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 2026-10-07"
+date: 2026-10-07
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 2026-10-07
 
 **Lint global remis en service le 07/10** : demande **« corrige le lint global »**,

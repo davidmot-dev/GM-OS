@@ -1,3 +1,9 @@
+---
+title: "🏗️ Blueprint : Forge des Règles (Édition GM-OS)"
+type: chantier
+jeux: []
+modules: ["Forge-des-systemes"]
+---
 # 🏗️ Blueprint : Forge des Règles (Édition GM-OS)
 
 Ce document contient l'architecture complète pour intégrer la Forge des Règles dans un projet GM-OS existant utilisant déjà le MCP NotebookLM.

@@ -1,3 +1,10 @@
+---
+title: "Clock-OS voyage avec la campagne — spécification, 12/12/2026"
+date: 2026-12-12
+type: chantier
+jeux: []
+modules: ["Clock-OS"]
+---
 # Clock-OS voyage avec la campagne — spécification, 12/12/2026
 
 > Demande de David (12/12) : « Spécifie le chantier Clock-OS qui voyage avec la campagne », après

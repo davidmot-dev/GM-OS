@@ -1,3 +1,10 @@
+---
+title: "Les modules du jeu sur la tablette du meneur — plan"
+date: 2026-11-07
+type: chantier
+jeux: []
+modules: ["Tablettes", "Modules-du-jeu"]
+---
 # Les modules du jeu sur la tablette du meneur — plan
 
 **07/11/2026.** David : *« peux-tu me faire le plan pour activer les modules de jeu dans la

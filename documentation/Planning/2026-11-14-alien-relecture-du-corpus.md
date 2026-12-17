@@ -1,3 +1,10 @@
+---
+title: "Alien — relecture du corpus contre les livres, 14/11/2026"
+date: 2026-11-14
+type: chantier
+jeux: ["Alien"]
+modules: ["Forge-des-systemes"]
+---
 # Alien — relecture du corpus contre les livres, 14/11/2026
 
 > David : « On va faire le 3 et le 4 », puis « on commence le point 4 ». Point 4 : relire les

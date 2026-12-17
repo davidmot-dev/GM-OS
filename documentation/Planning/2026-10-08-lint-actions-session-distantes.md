@@ -1,3 +1,10 @@
+---
+title: "Troisième lot du lint — actions Session reçues des tablettes"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: ["Session-OS", "Tablettes"]
+---
 # Troisième lot du lint — actions Session reçues des tablettes
 
 David demande le 08/10 **« commit, pousse et passe à l'étape suivante (GM-OS est

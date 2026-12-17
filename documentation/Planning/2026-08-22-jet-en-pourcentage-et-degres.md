@@ -1,3 +1,10 @@
+---
+title: "Le jet en pourcentage et les six degrés de réussite"
+date: 2026-08-22
+type: chantier
+jeux: []
+modules: ["Dice-OS"]
+---
 # Le jet en pourcentage et les six degrés de réussite
 
 **Nature de ce document : ~~référence vivante~~ → RÉCIT CLOS le 2026-08-22 au soir**, sauf son § 6 (deux

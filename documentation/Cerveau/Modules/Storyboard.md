@@ -48,6 +48,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Le moment est une parenthèse : il referme ce qu'il a ouvert, carte et projection comprises ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 114). `PAD_03` existe dans chaque atmosphère ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 115).
 - Le storyboard ne vise pas les tablettes.
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Storyboard — les moments"
+    filters:
+      and:
+        - 'modules.contains("Storyboard")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [tablettes et réseau](../Lecons/Tablettes-et-reseau.md)

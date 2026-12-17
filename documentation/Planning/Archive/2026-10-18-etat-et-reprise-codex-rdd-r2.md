@@ -1,3 +1,10 @@
+---
+title: "Rêve de Dragon — R2 encaissement, blessures et états, 18/10/2026"
+date: 2026-10-18
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # Rêve de Dragon — R2 encaissement, blessures et états, 18/10/2026
 
 Suite de [R1](2026-10-18-etat-et-reprise-codex-rdd-r1.md), registre § 141.

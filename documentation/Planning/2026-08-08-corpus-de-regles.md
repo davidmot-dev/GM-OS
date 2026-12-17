@@ -1,3 +1,10 @@
+---
+title: "Corpus de règles — socles génériques et systèmes dérivés"
+date: 2026-08-08
+type: chantier
+jeux: []
+modules: ["Forge-des-systemes"]
+---
 # Corpus de règles — socles génériques et systèmes dérivés
 
 **Date :** 2026-08-08

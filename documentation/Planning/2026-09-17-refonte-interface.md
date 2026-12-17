@@ -1,3 +1,10 @@
+---
+title: "Refonte de l'interface — le plan"
+date: 2026-09-17
+type: chantier
+jeux: []
+modules: ["Interface"]
+---
 # Refonte de l'interface — le plan
 
 > **Architecture** : `documentation/Architecture/Refonte-Interface.md`. Ce

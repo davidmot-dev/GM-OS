@@ -1,3 +1,10 @@
+---
+title: "Migration PDF — lot 39 — 09/10/2026"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: []
+---
 # Migration PDF — lot 39 — 09/10/2026
 
 David demande « commit et passe à l'étape suivante (GM-OS est éteint) ».

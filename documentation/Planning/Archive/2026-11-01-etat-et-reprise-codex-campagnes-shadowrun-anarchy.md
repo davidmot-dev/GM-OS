@@ -1,3 +1,10 @@
+---
+title: "Reprise Codex — campagnes Shadowrun Anarchy, 01/11/2026"
+date: 2026-11-01
+type: note-du-jour
+jeux: ["Shadowrun Anarchy"]
+modules: []
+---
 # Reprise Codex — campagnes Shadowrun Anarchy, 01/11/2026
 
 ## Produit

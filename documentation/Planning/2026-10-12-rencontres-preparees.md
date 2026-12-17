@@ -1,3 +1,10 @@
+---
+title: "Les rencontres préparées — plan du 12/10/2026"
+date: 2026-10-12
+type: chantier
+jeux: []
+modules: []
+---
 # Les rencontres préparées — plan du 12/10/2026
 
 **Né du débriefing de la première séance jouée** (11/10). Combat-OS n'a pas servi, et David l'a dit

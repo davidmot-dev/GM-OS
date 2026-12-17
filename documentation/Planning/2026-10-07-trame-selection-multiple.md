@@ -1,3 +1,10 @@
+---
+title: "Trame — sélectionner et déplacer plusieurs cartes, 07/10/2026"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame — sélectionner et déplacer plusieurs cartes, 07/10/2026
 
 David demande **« Maintenant je voudrais savoir si je pouvais sélectionner

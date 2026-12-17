@@ -1,3 +1,10 @@
+---
+title: "Pénombre — campagne de test : Le Dernier Accord de Bellombre"
+date: 2026-11-22
+type: recette
+jeux: ["Pénombre"]
+modules: []
+---
 # Pénombre — campagne de test : Le Dernier Accord de Bellombre
 
 Livraison du 22/11/2026 par Codex, via GM-OS Campagnes de test. **LOT PRÉPARÉ**, pas de recette humaine ou de manipulation des données de David.

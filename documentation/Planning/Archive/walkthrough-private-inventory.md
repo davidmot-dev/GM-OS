@@ -1,3 +1,9 @@
+---
+title: "Walkthrough : Inventaire Privé & Pont Magique Lore"
+type: chantier
+jeux: []
+modules: []
+---
 # Walkthrough : Inventaire Privé & Pont Magique Lore
 
 ## 📝 Résumé

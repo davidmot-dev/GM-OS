@@ -1,3 +1,10 @@
+---
+title: "État et reprise Codex — campagne Torg, 08/11/2026"
+date: 2026-11-08
+type: note-du-jour
+jeux: ["Torg Eternity"]
+modules: []
+---
 # État et reprise Codex — campagne Torg, 08/11/2026
 
 ## Produit

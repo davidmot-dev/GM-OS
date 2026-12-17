@@ -1,3 +1,10 @@
+---
+title: "Vingt-cinquième lot du lint — relais et archives"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: []
+---
 # Vingt-cinquième lot du lint — relais et archives
 
 David demande **« commit et passe à l'étape suivante (GM-OS est éteint) »**.

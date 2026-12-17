@@ -1,3 +1,10 @@
+---
+title: "Traveller — jets demandés préparés (TRV-A1) et dégâts d'une attaque (TRV-A2) — spécification, 27/11/2026"
+date: 2026-11-27
+type: chantier
+jeux: ["Traveller"]
+modules: ["Dice-OS", "Combat-OS"]
+---
 # Traveller — jets demandés préparés (TRV-A1) et dégâts d'une attaque (TRV-A2) — spécification, 27/11/2026
 
 > Demande de David (27/11) : « Commit - pousse, commence TRV-A1 et TRR-A2 » (TRV-A2), après la revue

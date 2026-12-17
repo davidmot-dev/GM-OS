@@ -1,3 +1,10 @@
+---
+title: "Vingt-sixième lot du lint — calcul, recherche et audio"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: ["Audio"]
+---
 # Vingt-sixième lot du lint — calcul, recherche et audio
 
 David demande **« commit, pousse et passe à l'étape suivante (GM-OS est éteint) »**.

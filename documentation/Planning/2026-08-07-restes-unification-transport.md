@@ -1,3 +1,10 @@
+---
+title: "Restes après l'unification du transport — plan d'action"
+date: 2026-08-07
+type: chantier
+jeux: []
+modules: []
+---
 # Restes après l'unification du transport — plan d'action
 
 > État au **2026-08-07**, branche `feature/tablet-hub-pwa`, HEAD `4036726`, poussée.

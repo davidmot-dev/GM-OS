@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 2026-08-24"
+date: 2026-08-24
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 2026-08-24
 
 **Instantané daté.** Ce qui a été fait, ce qui reste, et par quoi reprendre.

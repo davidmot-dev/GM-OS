@@ -1,0 +1,257 @@
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Alien"
+    filters:
+      and:
+        - 'jeux.contains("Alien")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Argyropée"
+    filters:
+      and:
+        - 'jeux.contains("Argyropée")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Barbarians of Lemuria"
+    filters:
+      and:
+        - 'jeux.contains("Barbarians of Lemuria")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Blade Runner"
+    filters:
+      and:
+        - 'jeux.contains("Blade Runner")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Chroniques Oubliées Contemporain"
+    filters:
+      and:
+        - 'jeux.contains("Chroniques Oubliées Contemporain")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Crimes"
+    filters:
+      and:
+        - 'jeux.contains("Crimes")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Cthulhu Hack"
+    filters:
+      and:
+        - 'jeux.contains("Cthulhu Hack")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Degenesis"
+    filters:
+      and:
+        - 'jeux.contains("Degenesis")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Delta Green"
+    filters:
+      and:
+        - 'jeux.contains("Delta Green")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Dune"
+    filters:
+      and:
+        - 'jeux.contains("Dune")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Maléfices"
+    filters:
+      and:
+        - 'jeux.contains("Maléfices")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "NOC"
+    filters:
+      and:
+        - 'jeux.contains("NOC")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Nephilim Légende"
+    filters:
+      and:
+        - 'jeux.contains("Nephilim Légende")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Pendragon"
+    filters:
+      and:
+        - 'jeux.contains("Pendragon")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Pénombre"
+    filters:
+      and:
+        - 'jeux.contains("Pénombre")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Rêve de Dragon"
+    filters:
+      and:
+        - 'jeux.contains("Rêve de Dragon")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "RuneQuest"
+    filters:
+      and:
+        - 'jeux.contains("RuneQuest")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Shadowrun Anarchy"
+    filters:
+      and:
+        - 'jeux.contains("Shadowrun Anarchy")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Star Trek Adventures"
+    filters:
+      and:
+        - 'jeux.contains("Star Trek Adventures")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Symbaroum"
+    filters:
+      and:
+        - 'jeux.contains("Symbaroum")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Torg Eternity"
+    filters:
+      and:
+        - 'jeux.contains("Torg Eternity")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Traveller"
+    filters:
+      and:
+        - 'jeux.contains("Traveller")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Vampire La Mascarade V5"
+    filters:
+      and:
+        - 'jeux.contains("Vampire La Mascarade V5")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules

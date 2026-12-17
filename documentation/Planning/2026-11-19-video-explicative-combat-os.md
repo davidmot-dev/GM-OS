@@ -1,3 +1,10 @@
+---
+title: "Combat-OS en détail — vidéo livrée le 19 novembre 2026"
+date: 2026-11-19
+type: video
+jeux: []
+modules: ["Combat-OS"]
+---
 # Combat-OS en détail — vidéo livrée le 19 novembre 2026
 
 **Livrée :** [Combat-OS-en-detail.mp4](../../output/videos-explicatives/combat-os/2026-11-19-r1/livraison/Combat-OS-en-detail.mp4), **23 min 53 s**, 62 800 571 octets, 13 chapitres. [Consignes et limites](../../output/videos-explicatives/combat-os/2026-11-19-r1/livraison/LIRE-MOI.md). Textes français incrustés, aucune voix ni piste audio. Aucun commit demandé pour ce film.

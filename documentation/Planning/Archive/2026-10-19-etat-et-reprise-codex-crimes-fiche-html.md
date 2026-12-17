@@ -1,3 +1,10 @@
+---
+title: "Reprise — fiche HTML Crimes, 19 octobre 2026"
+date: 2026-10-19
+type: note-du-jour
+jeux: ["Crimes"]
+modules: ["Fiches-de-personnage"]
+---
 # Reprise — fiche HTML Crimes, 19 octobre 2026
 
 David a demandé à l’atelier Fiche de GM-OS Studio : « crée moi la fiche de personnage html à partir ce fichier », avec `Crime - PJ Sheet.pdf` (deux pages).

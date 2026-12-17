@@ -1,3 +1,10 @@
+---
+title: "Gabarits de l’Atelier de campagne"
+date: 2026-08-15
+type: chantier
+jeux: []
+modules: []
+---
 # Gabarits de l’Atelier de campagne
 
 **Date :** 2026-08-15 · **Généré** depuis `src/modules/forge/campagne/gabaritsDeCampagne.ts`

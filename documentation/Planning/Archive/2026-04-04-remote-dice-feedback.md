@@ -1,3 +1,10 @@
+---
+title: "Walkthrough : Synchronisation & Retour Visuel des Dés (Remote MJ)"
+date: 2026-04-04
+type: chantier
+jeux: []
+modules: ["Dice-OS"]
+---
 # Walkthrough : Synchronisation & Retour Visuel des Dés (Remote MJ)
 
 **Date** : 4 Avril 2026

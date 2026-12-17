@@ -1,3 +1,10 @@
+---
+title: "Trame — commentaires, accroches multiples et trajets manuels"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame — commentaires, accroches multiples et trajets manuels
 
 David demande **« met en place ces nouvelles options »** après la clôture de

@@ -1,3 +1,10 @@
+---
+title: "Reprise — synthèse des améliorations de tous les pilotes, 20 octobre 2026"
+date: 2026-10-20
+type: note-du-jour
+jeux: []
+modules: []
+---
 # Reprise — synthèse des améliorations de tous les pilotes, 20 octobre 2026
 
 David a demandé un document général avec une section par pilote. Livrable :

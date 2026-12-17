@@ -1,3 +1,10 @@
+---
+title: "Le catalogue d'équipement du pilote — plan, 02/11/2026"
+date: 2026-11-02
+type: chantier
+jeux: []
+modules: ["Table-OS-et-butin"]
+---
 # Le catalogue d'équipement du pilote — plan, 02/11/2026
 
 Registre § 203. Demande de David, après la relecture de *Colonial Marines* (§ 185) : *« Est-ce qu'on ne

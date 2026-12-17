@@ -1,3 +1,10 @@
+---
+title: "Crimes - améliorations proposées après lecture du manuel et de NotebookLM"
+date: 2026-10-19
+type: chantier
+jeux: ["Crimes"]
+modules: []
+---
 # Crimes - améliorations proposées après lecture du manuel et de NotebookLM
 
 Analyse de Codex, **19/10/2026**, sur la demande de David d'examiner le pilote Crimes,

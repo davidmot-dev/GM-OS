@@ -1,3 +1,10 @@
+---
+title: "Argyropée — Les Comptes de la marée"
+date: 2026-11-09
+type: recette
+jeux: ["Argyropée"]
+modules: []
+---
 # Argyropée — Les Comptes de la marée
 
 Demande de David le 09/11/2026 : « peux-tu faire une campagne test pour Argyropee? »

@@ -1,3 +1,10 @@
+---
+title: "Combat-OS — le jet des adversaires et le calcul des dégâts — spécification, 19/11/2026"
+date: 2026-11-19
+type: chantier
+jeux: []
+modules: ["Dice-OS", "Combat-OS"]
+---
 # Combat-OS — le jet des adversaires et le calcul des dégâts — spécification, 19/11/2026
 
 > Demande de David (19/11) : « j'aimerais que l'on travaille un peu mieux l'ergonomie surtout du

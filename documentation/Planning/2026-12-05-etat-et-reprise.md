@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 05/12/2026 (Claude Code)"
+date: 2026-12-05
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 05/12/2026 (Claude Code)
 
 ## Ce que la session a produit

@@ -1,3 +1,10 @@
+---
+title: "Jets demandés et jets cachés — idées reprises de GM Codex — spécification, 11/11/2026"
+date: 2026-11-11
+type: chantier
+jeux: []
+modules: ["Dice-OS"]
+---
 # Jets demandés et jets cachés — idées reprises de GM Codex — spécification, 11/11/2026
 
 > Demande de David (10/11) : « peux-tu examiner cette application et me dire s'il y a des

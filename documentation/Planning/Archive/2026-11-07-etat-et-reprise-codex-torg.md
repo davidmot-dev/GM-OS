@@ -1,3 +1,10 @@
+---
+title: "Torg Eternity — état et reprise Codex du 07/11/2026"
+date: 2026-11-07
+type: note-du-jour
+jeux: ["Torg Eternity"]
+modules: []
+---
 # Torg Eternity — état et reprise Codex du 07/11/2026
 
 ## Produit

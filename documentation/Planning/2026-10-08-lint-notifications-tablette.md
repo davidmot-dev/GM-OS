@@ -1,3 +1,10 @@
+---
+title: "Treizième lot du lint — notifications de la tablette"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # Treizième lot du lint — notifications de la tablette
 
 > Publication demandée le 08/10 : **« commit, pousse et passe à l'étape suivante

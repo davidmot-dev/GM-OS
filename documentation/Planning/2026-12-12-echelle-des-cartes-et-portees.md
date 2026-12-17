@@ -1,3 +1,10 @@
+---
+title: "L'échelle des cartes et les portées des pilotes — spécification, 12/12/2026"
+date: 2026-12-12
+type: chantier
+jeux: []
+modules: ["Map-OS"]
+---
 # L'échelle des cartes et les portées des pilotes — spécification, 12/12/2026
 
 > Demande de David (12/12) : « Il y a dans la majorité des pilotes des règles concernant les

@@ -1,3 +1,10 @@
+---
+title: "Shadowrun : Anarchy 2.0 — quatre ateliers Studio, 31/10/2026"
+date: 2026-10-31
+type: note-du-jour
+jeux: ["Shadowrun Anarchy"]
+modules: []
+---
 # Shadowrun : Anarchy 2.0 — quatre ateliers Studio, 31/10/2026
 
 David : « fais le thème, la fiche de personnage, la bannière et l’identité visuelle de

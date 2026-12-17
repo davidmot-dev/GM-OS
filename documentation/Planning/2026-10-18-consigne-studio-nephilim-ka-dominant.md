@@ -1,3 +1,10 @@
+---
+title: "Consigne pour Character Sheet HTML Studio — Nephilim, le Ka dominant"
+date: 2026-10-18
+type: chantier
+jeux: ["Nephilim Légende"]
+modules: ["Fiches-de-personnage"]
+---
 # Consigne pour Character Sheet HTML Studio — Nephilim, le Ka dominant
 
 Rédigée le 2026-10-18 pour David (chantier : [2026-10-17-chantier-nephilim.md](2026-10-17-chantier-nephilim.md),

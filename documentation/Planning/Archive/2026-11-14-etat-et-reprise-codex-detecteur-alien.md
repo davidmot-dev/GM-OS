@@ -1,3 +1,10 @@
+---
+title: "État et reprise — détecteur Alien, 14/11/2026"
+date: 2026-11-14
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # État et reprise — détecteur Alien, 14/11/2026
 
 ## Produit

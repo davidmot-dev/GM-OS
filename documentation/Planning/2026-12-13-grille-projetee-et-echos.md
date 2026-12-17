@@ -1,3 +1,10 @@
+---
+title: "La carte projetée et les échos des autres fenêtres — spécification, 13/12/2026"
+date: 2026-12-13
+type: chantier
+jeux: []
+modules: ["Map-OS"]
+---
 # La carte projetée et les échos des autres fenêtres — spécification, 13/12/2026
 
 > Demande de David (13/12) : « Spécifie le chantier de la grille projetée », après le point du

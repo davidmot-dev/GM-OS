@@ -1,3 +1,10 @@
+---
+title: "État et reprise — le plan du 08/08 est clos, sauf une étape"
+date: 2026-08-20
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — le plan du 08/08 est clos, sauf une étape
 
 **Nature de ce document : instantané daté.** Vrai le soir du 2026-08-20, faux le lendemain par

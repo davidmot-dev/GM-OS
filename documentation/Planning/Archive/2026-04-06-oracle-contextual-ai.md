@@ -1,3 +1,10 @@
+---
+title: "Walkthrough : Oracle IA Contextuel (Session-Aware)"
+date: 2026-04-06
+type: chantier
+jeux: []
+modules: ["Session-OS", "Oracle-et-IA"]
+---
 # Walkthrough : Oracle IA Contextuel (Session-Aware)
 
 **Date :** 6 Avril 2026

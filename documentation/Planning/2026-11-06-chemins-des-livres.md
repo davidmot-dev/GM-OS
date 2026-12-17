@@ -1,3 +1,10 @@
+---
+title: "Les chemins des livres — plan du 06/11/2026"
+date: 2026-11-06
+type: chantier
+jeux: []
+modules: []
+---
 # Les chemins des livres — plan du 06/11/2026
 
 **Demande de David, le 06/11/2026**, après la transcription du bestiaire du livre de base d'Alien :

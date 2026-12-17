@@ -1,3 +1,10 @@
+---
+title: "État et reprise — le 2026-09-27, **les thèmes réparés, le filet posé, Stitch fait, la phase 1 commencée**"
+date: 2026-09-27
+type: note-du-jour
+jeux: []
+modules: ["Interface"]
+---
 # État et reprise — le 2026-09-27, **les thèmes réparés, le filet posé, Stitch fait, la phase 1 commencée**
 
 > **Base saine.** `tsc -b` propre, **6 119 essais Vitest** (476 fichiers, 1 ignoré), les **20

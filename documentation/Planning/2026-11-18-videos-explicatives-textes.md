@@ -1,3 +1,10 @@
+---
+title: "GM-OS Vidéos explicatives 0.2.0 — textes à lire"
+date: 2026-11-18
+type: chantier
+jeux: []
+modules: []
+---
 # GM-OS Vidéos explicatives 0.2.0 — textes à lire
 
 David : **« modifie le plugin GM-OS vidéo explicatives, en remplaçant la voix par des texte

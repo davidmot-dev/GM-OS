@@ -1,3 +1,10 @@
+---
+title: "T3 — prompts M1 et M2, 2026-10-05"
+date: 2026-10-05
+type: maquette
+jeux: []
+modules: ["Tablettes", "Interface"]
+---
 # T3 — prompts M1 et M2, 2026-10-05
 
 David : « fait M1 et M2 ». Maquettes meneur, aucune intégration T4.

@@ -1,3 +1,10 @@
+---
+title: "🔱 Intégration de Gemma 4 (26B MoE) : GM-OS Local-First"
+date: 2026-04-07
+type: chantier
+jeux: []
+modules: []
+---
 # 🔱 Intégration de Gemma 4 (26B MoE) : GM-OS Local-First
 
 L'intégration de **Gemma 4** est terminée. GM-OS v6 dispose désormais d'une architecture agnostique, privilégiant le model local (Gemma 4 via Ollama) tout en conservant une compatibilité transparente avec le Cloud (Gemini) pour les tâches multimodales lourdes.

@@ -1,3 +1,10 @@
+---
+title: "État et reprise — analyse Alien — 19/10/2026"
+date: 2026-10-19
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # État et reprise — analyse Alien — 19/10/2026
 
 Lire AGENTS.md et la passation. Base : `ed44c680`.

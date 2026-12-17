@@ -1,3 +1,10 @@
+---
+title: "État et reprise — plugin de bannières, 17/10/2026"
+date: 2026-10-17
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — plugin de bannières, 17/10/2026
 
 David : « fais moi la même chose (un plugin) pour créer les bannières ».

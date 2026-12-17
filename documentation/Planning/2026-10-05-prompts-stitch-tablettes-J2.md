@@ -1,3 +1,10 @@
+---
+title: "T3 — prompts du lot joueurs J2, 2026-10-05"
+date: 2026-10-05
+type: maquette
+jeux: []
+modules: ["Tablettes", "Interface"]
+---
 # T3 — prompts du lot joueurs J2, 2026-10-05
 
 David : « on fait J2 ». Archives, PNJ, Lieux, notifications et messagerie.

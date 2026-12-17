@@ -1,3 +1,10 @@
+---
+title: "NOC-M4 — état et reprise Codex — 29/11/2026"
+date: 2026-11-29
+type: note-du-jour
+jeux: ["NOC"]
+modules: []
+---
 # NOC-M4 — état et reprise Codex — 29/11/2026
 
 ## Produit

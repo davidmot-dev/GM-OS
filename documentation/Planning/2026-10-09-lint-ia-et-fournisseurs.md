@@ -1,3 +1,10 @@
+---
+title: "Vingt-quatrième lot du lint — IA et fournisseurs"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # Vingt-quatrième lot du lint — IA et fournisseurs
 
 David demande **« commit, pousse et passe à l'étape suivante (GM-OS est

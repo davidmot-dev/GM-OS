@@ -1,3 +1,10 @@
+---
+title: "Shadowrun Anarchy — SR-A4, SR-A5 et SR-A6 — 04/11/2026"
+date: 2026-11-04
+type: chantier
+jeux: ["Shadowrun Anarchy"]
+modules: []
+---
 # Shadowrun Anarchy — SR-A4, SR-A5 et SR-A6 — 04/11/2026
 
 David : « on va commencer SR-A4, SR-A5 et SR-A6 ». GM-OS confirmé fermé ; l’accord déjà

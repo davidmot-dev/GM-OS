@@ -1,3 +1,10 @@
+---
+title: "Intégrer LCARS dans GM-OS"
+date: 2026-10-16
+type: chantier
+jeux: ["Star Trek Adventures"]
+modules: []
+---
 # Intégrer LCARS dans GM-OS
 
 **Plan du 16/10/2026 — L1 à L7 logiciel réalisées, version 0.5.0.** Demande de David :

@@ -1,3 +1,10 @@
+---
+title: "État et reprise — la journée où l'Oracle a cessé de répondre de mémoire"
+date: 2026-08-22
+type: note-du-jour
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # État et reprise — la journée où l'Oracle a cessé de répondre de mémoire
 
 **Nature de ce document : instantané daté.** Vrai le soir du 2026-08-22, faux le lendemain par

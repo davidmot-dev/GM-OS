@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 2026-09-05"
+date: 2026-09-05
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 2026-09-05
 
 > **Base saine, vérifiée après le dernier chantier de la soirée** : `npm run validate` complet

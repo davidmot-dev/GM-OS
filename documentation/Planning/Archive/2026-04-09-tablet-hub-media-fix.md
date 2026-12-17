@@ -1,3 +1,10 @@
+---
+title: "🚀 Walkthrough : Stabilisation du Hub Média & Déduplication (Tablet Hub)"
+date: 2026-04-09
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # 🚀 Walkthrough : Stabilisation du Hub Média & Déduplication (Tablet Hub)
 
 Ce walkthrough détaille les corrections apportées pour garantir l'affichage des images générées et locales sur les tablettes, ainsi que le nettoyage de l'interface visuelle.

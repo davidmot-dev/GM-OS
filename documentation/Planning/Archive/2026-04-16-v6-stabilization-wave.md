@@ -1,3 +1,10 @@
+---
+title: "🌊 Rapport de Vague : Stabilisation Hub & Projections (v6.3.2)"
+date: 2026-04-16
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # 🌊 Rapport de Vague : Stabilisation Hub & Projections (v6.3.2)
 
 **Phase** : Stabilisation Post-Alpha  

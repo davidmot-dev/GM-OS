@@ -1,3 +1,10 @@
+---
+title: "RdD — fiche HTML du Livret du voyageur, 19/10/2026"
+date: 2026-10-19
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: ["Fiches-de-personnage"]
+---
 # RdD — fiche HTML du Livret du voyageur, 19/10/2026
 
 > **Actualisation après livraison :** le raccord a été commité par Claude dans `fef92b06`.

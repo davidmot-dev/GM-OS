@@ -1,3 +1,10 @@
+---
+title: "Pendragon — état et reprise, 04/12/2026"
+date: 2026-12-04
+type: note-du-jour
+jeux: ["Pendragon"]
+modules: []
+---
 # Pendragon — état et reprise, 04/12/2026
 
 Vidéo demandée par David avec GM-OS Vidéos explicatives, instance jetable autorisée. [Livraison et bilan](2026-12-04-video-explicative-pendragon.md). Film : `output/videos-explicatives/pendragon/2026-12-04-r1/livraison/Pendragon-et-ses-modules.mp4`, 26 min 32 s, 12 chapitres, sans audio. SRT, transcription, sources, rapports, pilote et copie initiale de campagne joints.

@@ -1,3 +1,9 @@
+---
+title: "Blueprint : Tactical Combat Assistant (Cortex AI)"
+type: chantier
+jeux: []
+modules: ["Combat-OS", "Oracle-et-IA"]
+---
 # Blueprint : Tactical Combat Assistant (Cortex AI)
 
 **Status : Implementé (v6.2.3-dev - 9 Avril 2026)**

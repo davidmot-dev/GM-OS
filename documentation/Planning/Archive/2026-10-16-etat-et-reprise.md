@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 16/10/2026"
+date: 2026-10-16
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 16/10/2026
 
 Lire AGENTS.md puis la [passation](../2026-10-04-passation-claude-codex.md).

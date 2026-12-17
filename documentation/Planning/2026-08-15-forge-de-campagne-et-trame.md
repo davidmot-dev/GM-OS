@@ -1,3 +1,10 @@
+---
+title: "Forge de campagne — dérivée du corpus, structurée en actes"
+date: 2026-08-15
+type: chantier
+jeux: []
+modules: ["Trame", "Forge-de-campagne", "Forge-des-systemes"]
+---
 # Forge de campagne — dérivée du corpus, structurée en actes
 
 **Date :** 2026-08-15

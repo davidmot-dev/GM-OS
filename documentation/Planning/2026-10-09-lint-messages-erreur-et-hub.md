@@ -1,3 +1,10 @@
+---
+title: "Vingt-septième lot du lint — messages d'erreur et dé du Hub"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # Vingt-septième lot du lint — messages d'erreur et dé du Hub
 
 David demande **« commit, pousse et passe à l'étape suivante (GM-OS est éteint) »**.

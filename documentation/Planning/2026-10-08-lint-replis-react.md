@@ -1,3 +1,10 @@
+---
+title: "Neuvième lot du lint — replis des vignettes, ambiances et tables"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Neuvième lot du lint — replis des vignettes, ambiances et tables
 
 > Publication demandée le 08/10 : **« commit, pousse et passe à l'étape suivante

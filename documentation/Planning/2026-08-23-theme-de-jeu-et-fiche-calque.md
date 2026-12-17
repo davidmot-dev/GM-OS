@@ -1,3 +1,10 @@
+---
+title: "Le thème appartient au jeu, et la fiche EST la vraie"
+date: 2026-08-23
+type: chantier
+jeux: []
+modules: ["Fiches-de-personnage", "Interface"]
+---
 # Le thème appartient au jeu, et la fiche EST la vraie
 
 **2026-08-23 — conception. Aucune ligne de code écrite.**

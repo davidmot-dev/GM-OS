@@ -1,3 +1,10 @@
+---
+title: "La Fire HD 8 comme interface de GM-OS — spécification, 15/11/2026"
+date: 2026-11-15
+type: chantier
+jeux: []
+modules: ["Tablettes", "Interface"]
+---
 # La Fire HD 8 comme interface de GM-OS — spécification, 15/11/2026
 
 > Demande de David (15/11) : « j'ai une vieille Fire Tablet d'Amazon et j'aurais voulu savoir si tu

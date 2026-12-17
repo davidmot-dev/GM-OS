@@ -1,3 +1,10 @@
+---
+title: "Dune — améliorations proposées après lecture du livre et de NotebookLM"
+date: 2026-10-19
+type: chantier
+jeux: ["Dune"]
+modules: []
+---
 # Dune — améliorations proposées après lecture du livre et de NotebookLM
 
 > **Repris le 25/10/2026** : David demande de finir les améliorations du pilote.

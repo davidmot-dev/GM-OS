@@ -1,3 +1,10 @@
+---
+title: "Pénombre — index de repérage et table des matières"
+date: 2026-11-21
+type: chantier
+jeux: ["Pénombre"]
+modules: []
+---
 # Pénombre — index de repérage et table des matières
 
 Demande de David du 21 novembre 2026, via GM-OS Studio : « fais-moi l’index et la table of content de pénombre », sources dans `docs/Reference/Pénombre/`.

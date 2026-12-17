@@ -1,3 +1,10 @@
+---
+title: "Clip Cthulhu Hack — reprise Codex — 06/11/2026"
+date: 2026-11-06
+type: note-du-jour
+jeux: ["Cthulhu Hack"]
+modules: []
+---
 # Clip Cthulhu Hack — reprise Codex — 06/11/2026
 
 David : « peux-tu faire un clips avec Playright les mécanismes particulier de Cthulhu Hack en intégrant également les modules du jeu si nécessaire ».

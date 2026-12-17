@@ -1,3 +1,10 @@
+---
+title: "Reprise Codex — COC-A4/A5/A6 — 04/11/2026"
+date: 2026-11-04
+type: note-du-jour
+jeux: ["Chroniques Oubliées Contemporain"]
+modules: []
+---
 # Reprise Codex — COC-A4/A5/A6 — 04/11/2026
 
 **État actuel — 05/11 :** David confirme le 05/11/2026 : « c'est bon c'est testé, tu peux commit et pousse ». COC-A1 à COC-A6 sont validés ; commit et push autorisés sur production.

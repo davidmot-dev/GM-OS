@@ -1,3 +1,10 @@
+---
+title: "NOC — modules externes, premier lot « Bureau de l’Administration » — 28/11/2026"
+date: 2026-11-28
+type: chantier
+jeux: ["NOC"]
+modules: ["Modules-du-jeu"]
+---
 # NOC — modules externes, premier lot « Bureau de l’Administration » — 28/11/2026
 
 > **04/12/2026 — NOC-M1, NOC-M2, NOC-M3 et NOC-M4 testés et validés par David**, sur sa déclaration : « marque NOC-M1, NOC-M2, NOC-M3, NOC-M4 comme testé et commit l’ensemble ». Validation globale des modules livrés ; aucun relevé détaillé de gestes supplémentaire ni validation des 62 cas de recette n’est déduit de cette déclaration.

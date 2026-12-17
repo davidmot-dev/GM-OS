@@ -1,3 +1,10 @@
+---
+title: "Blade Runner — finir le pilote contre le livre de base"
+date: 2026-10-24
+type: chantier
+jeux: ["Blade Runner"]
+modules: []
+---
 # Blade Runner — finir le pilote contre le livre de base
 
 Claude Code, **24 octobre 2026**, à la demande de David : « on va finir Blade Runner le livre de règle

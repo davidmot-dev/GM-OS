@@ -1,3 +1,10 @@
+---
+title: "🗄️ Archive — la refonte v5, telle qu'elle était pensée en mars 2026"
+date: 2026-03-10
+type: chantier
+jeux: []
+modules: ["Interface"]
+---
 # 🗄️ Archive — la refonte v5, telle qu'elle était pensée en mars 2026
 
 > **Archivé le 2026-09-04, au terme de la revue des guides.** Ce document vivait dans

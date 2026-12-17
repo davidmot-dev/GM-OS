@@ -1,3 +1,10 @@
+---
+title: "Passation entre Claude Code et Codex — reprendre le travail de l'autre"
+date: 2026-10-04
+type: passation
+jeux: []
+modules: []
+---
 # Passation entre Claude Code et Codex — reprendre le travail de l'autre
 
 **Écrit le 2026-10-04 par Claude Code**, à la demande de David : *« je voudrais faire reprendre la
@@ -211,6 +218,11 @@ comme des fichiers ; ce document et le registre font foi en cas d'écart.
   l'application).
 - ⛔ **`docs/` est le corpus de l'Oracle** : un `.md` posé dans `docs/` entre dans ses réponses. Les
   plans, notes et prompts vont dans **`documentation/`**.
+- **Une note de `Planning/` commence par son en-tête** (David, 17/12/2026, option C) : `title`,
+  `date`, `type`, `jeux`, `modules`, qui la décrivent pour les tableaux du cerveau — ⛔ **jamais
+  de statut**, l'état vit au registre. `node scripts/cerveau/en-tetes-des-notes.mjs --ecrire` le
+  pose ; sans argument, il vérifie. Les valeurs de `jeux` et `modules` sont les noms des pages de
+  `Cerveau/Jeux/` et `Cerveau/Modules/`.
 
 ---
 

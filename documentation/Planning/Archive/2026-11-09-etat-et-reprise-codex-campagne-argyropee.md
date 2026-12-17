@@ -1,3 +1,10 @@
+---
+title: "État et reprise Codex — campagne Argyropée, 09/11/2026"
+date: 2026-11-09
+type: note-du-jour
+jeux: ["Argyropée"]
+modules: []
+---
 # État et reprise Codex — campagne Argyropée, 09/11/2026
 
 ## Produit

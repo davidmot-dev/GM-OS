@@ -1,3 +1,10 @@
+---
+title: "Maquettes du détecteur Alien — prompts proposés, 14/11/2026"
+date: 2026-11-14
+type: maquette
+jeux: ["Alien"]
+modules: ["Interface"]
+---
 # Maquettes du détecteur Alien — prompts proposés, 14/11/2026
 
 Ces deux textes sont le contenu exact proposé pour envoi à **Stitch (Google)**, dans le projet privé

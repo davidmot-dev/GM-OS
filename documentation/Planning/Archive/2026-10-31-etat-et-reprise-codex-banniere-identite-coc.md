@@ -1,3 +1,10 @@
+---
+title: "COC2 — bannière et identité d’images, reprise du 31/10/2026"
+date: 2026-10-31
+type: note-du-jour
+jeux: ["Chroniques Oubliées Contemporain"]
+modules: ["Image-OS"]
+---
 # COC2 — bannière et identité d’images, reprise du 31/10/2026
 
 Demande de David : « GM-OS Studio fais la bannière et l’identité visuelle de COC ».

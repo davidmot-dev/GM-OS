@@ -1,3 +1,10 @@
+---
+title: "Crimes 2 — vidéo explicative livrée le 23/11/2026"
+date: 2026-11-23
+type: video
+jeux: ["Crimes"]
+modules: []
+---
 # Crimes 2 — vidéo explicative livrée le 23/11/2026
 
 Demande de David : « GM-OS Vidéos explicatives — Crimes ». Préférences conservées : textes français sans voix, rythme un peu plus vif, gestes à vitesse réelle. Méthode du plugin GM-OS Vidéos explicatives appliquée.

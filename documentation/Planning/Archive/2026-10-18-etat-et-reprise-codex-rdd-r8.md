@@ -1,3 +1,10 @@
+---
+title: "Rêve de Dragon — démarrage R8, 18/10/2026"
+date: 2026-10-18
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # Rêve de Dragon — démarrage R8, 18/10/2026
 
 > Cette note conserve la livraison 0.1.0. La suite 0.2.0, raccord récupérable aux fiches,

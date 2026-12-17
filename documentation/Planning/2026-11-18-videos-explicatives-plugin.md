@@ -1,3 +1,10 @@
+---
+title: "GM-OS Vidéos explicatives — plugin livré le 18/11/2026"
+date: 2026-11-18
+type: chantier
+jeux: []
+modules: []
+---
 # GM-OS Vidéos explicatives — plugin livré le 18/11/2026
 
 David demande un plugin pour des vidéos par pilote : spécificités du système, comment faire

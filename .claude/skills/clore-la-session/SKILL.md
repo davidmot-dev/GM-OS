@@ -16,6 +16,10 @@ l'autre agent — et pour David. Le protocole complet est au § 4 de
 compléter par une section « Suite du … » plutôt que d'en créer une autre ; Codex suffixe la
 sienne, `…-etat-et-reprise-codex-<sujet>.md`). Trois choses, dans cet ordre :
 
+0. **Son en-tête** (décision de David du 17/12/2026, option C) : `title`, `date`, `type`, `jeux`,
+   `modules` — ce qui **décrit** la note, **jamais un statut**. `node scripts/cerveau/en-tetes-des-notes.mjs
+   --ecrire` le pose sur toute note de `Planning/` qui n'en a pas ; sans argument, il vérifie. Corriger
+   à la main une valeur fausse : le script ne réécrit jamais une valeur posée.
 1. **Ce que la session a produit**, avec les commits s'il y en a, et les fichiers clés.
 2. **Par quoi reprendre** : le premier geste concret, pas un thème.
 3. **Ce qu'il ne faut pas repayer** : les pièges payés pendant la session, avec leur remède.

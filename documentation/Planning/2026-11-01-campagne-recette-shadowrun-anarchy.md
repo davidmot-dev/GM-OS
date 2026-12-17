@@ -1,3 +1,10 @@
+---
+title: "Campagnes de recette — Shadowrun : Anarchy 2.0"
+date: 2026-11-01
+type: recette
+jeux: ["Shadowrun Anarchy"]
+modules: []
+---
 # Campagnes de recette — Shadowrun : Anarchy 2.0
 
 David, 01/11/2026 : « GM-OS Campagnes de test pour le jeu Shadowrun Anarchy ».

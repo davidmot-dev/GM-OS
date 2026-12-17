@@ -1,3 +1,10 @@
+---
+title: "Dix-septième lot du lint — sources de Storyboard"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: ["Storyboard"]
+---
 # Dix-septième lot du lint — sources de Storyboard
 
 David demande le 08/10 **« commit et passe à l'étape suivante (GM-OS est éteint) »**.

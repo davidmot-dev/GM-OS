@@ -1,3 +1,10 @@
+---
+title: "Loot-OS et le catalogue d'équipement du pilote — spécification, 19/11/2026"
+date: 2026-11-19
+type: chantier
+jeux: []
+modules: ["Table-OS-et-butin"]
+---
 # Loot-OS et le catalogue d'équipement du pilote — spécification, 19/11/2026
 
 > Demande de David (19/11) : « je voudrais faire le lien entre les équipements qui sont définis

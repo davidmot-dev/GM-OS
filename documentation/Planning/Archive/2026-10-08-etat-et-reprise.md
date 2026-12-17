@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 2026-10-08"
+date: 2026-10-08
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 2026-10-08
 
 **Suite Trame : édition avancée des liens**, demande de David

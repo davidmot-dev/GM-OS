@@ -1,3 +1,10 @@
+---
+title: "Lint — contrats de Session et du pont Electron, 08/10/2026"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: ["Session-OS"]
+---
 # Lint — contrats de Session et du pont Electron, 08/10/2026
 
 David : **« commit, pousse et passe à l'étape suivante (GM-OS est éteint) »**.

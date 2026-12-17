@@ -1,3 +1,9 @@
+---
+title: "Blueprint : Tablet HUB Refactoring [TERMINÉ]"
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # Blueprint : Tablet HUB Refactoring [TERMINÉ]
 
 ## 1. Vision & Objectifs

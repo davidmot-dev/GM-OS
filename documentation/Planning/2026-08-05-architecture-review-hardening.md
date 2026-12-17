@@ -1,3 +1,10 @@
+---
+title: "Revue d'architecture — plan de durcissement"
+date: 2026-08-05
+type: chantier
+jeux: []
+modules: []
+---
 # Revue d'architecture — plan de durcissement
 
 > Document de suivi vivant. Issu de la revue d'architecture complète du **2026-08-05**

@@ -1,3 +1,10 @@
+---
+title: "Consigne pour le Studio — Rêve de Dragon, les champs numériques"
+date: 2026-10-19
+type: chantier
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # Consigne pour le Studio — Rêve de Dragon, les champs numériques
 
 > **État après reprise du 19/10/2026** : retouche réalisée, contrôlée et intégrée au moteur

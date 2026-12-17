@@ -1,3 +1,10 @@
+---
+title: "L'écurie de Pendragon — spécification, 02/12/2026"
+date: 2026-12-02
+type: chantier
+jeux: ["Pendragon"]
+modules: []
+---
 # L'écurie de Pendragon — spécification, 02/12/2026
 
 > Demande de David (02/12) : « commit et fait l'écurie », à la suite de « passe aux chevaux » et des

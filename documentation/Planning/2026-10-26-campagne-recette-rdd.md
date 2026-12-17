@@ -1,3 +1,10 @@
+---
+title: "Campagnes de recette Rêve de Dragon — 26/10/2026"
+date: 2026-10-26
+type: recette
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # Campagnes de recette Rêve de Dragon — 26/10/2026
 
 David : « tu peux faire une campagne Reve de Dragon rattaché au même Joueurs, n’oublie pas

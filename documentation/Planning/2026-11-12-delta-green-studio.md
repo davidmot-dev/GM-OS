@@ -1,3 +1,10 @@
+---
+title: "Delta Green — préparation GM-OS Studio — 12/11/2026"
+date: 2026-11-12
+type: chantier
+jeux: ["Delta Green"]
+modules: []
+---
 # Delta Green — préparation GM-OS Studio — 12/11/2026
 
 David : « je suis en train de créé un pilote Delta Green, crée le theme, la bannière,

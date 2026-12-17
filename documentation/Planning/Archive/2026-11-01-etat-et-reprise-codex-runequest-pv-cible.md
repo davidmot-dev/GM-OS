@@ -1,3 +1,10 @@
+---
+title: "Reprise Codex — RuneQuest, PV de la cible — 01/11/2026"
+date: 2026-11-01
+type: note-du-jour
+jeux: ["RuneQuest"]
+modules: []
+---
 # Reprise Codex — RuneQuest, PV de la cible — 01/11/2026
 
 > **Suivi du 01/11 :** RQ-A2 validé par David ; RQ-A1 livré en 2.1.0/320 champs, 78 cas. Le texte ci-dessous conserve son état de livraison initial ; [reprise courante](2026-11-01-etat-et-reprise-codex-runequest-recette-210.md).

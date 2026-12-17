@@ -1,3 +1,9 @@
+---
+title: "🚀 Walkthrough : Optimisation de la Synchronisation Tablet Hub"
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # 🚀 Walkthrough : Optimisation de la Synchronisation Tablet Hub
 
 Ce walkthrough détaille les corrections apportées pour stabiliser l'expérience sur tablette et assurer une réactivité instantanée du monde de jeu.

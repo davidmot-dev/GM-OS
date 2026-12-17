@@ -1,3 +1,10 @@
+---
+title: "État et reprise — campagnes de recette, 26/10/2026"
+date: 2026-10-26
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — campagnes de recette, 26/10/2026
 
 Suite de la [note CH/NOC du 25/10](2026-10-25-etat-et-reprise-codex-campagnes-recette.md).

@@ -1,3 +1,10 @@
+---
+title: "Clip Blade Runner et joueur tactile — état et reprise Codex, 07/11/2026"
+date: 2026-11-07
+type: note-du-jour
+jeux: ["Blade Runner"]
+modules: []
+---
 # Clip Blade Runner et joueur tactile — état et reprise Codex, 07/11/2026
 
 David demande un clip Playwright des mécanismes particuliers de Blade Runner, avec les

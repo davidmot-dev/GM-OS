@@ -1,3 +1,10 @@
+---
+title: "État et reprise — séance du 2026-08-09 au 10"
+date: 2026-08-10
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — séance du 2026-08-09 au 10
 
 Écrit pour être lu à froid. **Où on en est, ce qui a changé cette nuit, et par quoi reprendre.**

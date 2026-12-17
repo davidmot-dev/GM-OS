@@ -1,3 +1,10 @@
+---
+title: "T0 — la tablette du meneur avant la refonte"
+date: 2026-10-05
+type: chantier
+jeux: []
+modules: ["Tablettes", "Interface"]
+---
 # T0 — la tablette du meneur avant la refonte
 
 Demandé par David le **2026-10-05** : « termine T0 côté meneur ». Périmètre : § 5 du

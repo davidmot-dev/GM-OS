@@ -1,3 +1,10 @@
+---
+title: "La refonte des tablettes — joueurs, puis meneur"
+date: 2026-10-04
+type: chantier
+jeux: []
+modules: ["Tablettes", "Interface"]
+---
 # La refonte des tablettes — joueurs, puis meneur
 
 **Ouvert le 2026-10-04**, à la demande de David : *« fais-moi un plan pour mettre à jour l'interface

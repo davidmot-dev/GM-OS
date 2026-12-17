@@ -1,0 +1,147 @@
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Toutes, par type"
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Notes du jour"
+    filters:
+      and:
+        - 'type == "note-du-jour"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Chantiers"
+    filters:
+      and:
+        - 'type == "chantier"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Recettes"
+    filters:
+      and:
+        - 'type == "recette"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Vidéos"
+    filters:
+      and:
+        - 'type == "video"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Audits"
+    filters:
+      and:
+        - 'type == "audit"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Maquettes et prompts"
+    filters:
+      and:
+        - 'type == "maquette"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Sites"
+    filters:
+      and:
+        - 'type == "site"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Passation"
+    filters:
+      and:
+        - 'type == "passation"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Registre"
+    filters:
+      and:
+        - 'type == "registre"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Synthèse"
+    filters:
+      and:
+        - 'type == "synthese"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Guides"
+    filters:
+      and:
+        - 'type == "guide"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: "Index"
+    filters:
+      and:
+        - 'type == "index"'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules

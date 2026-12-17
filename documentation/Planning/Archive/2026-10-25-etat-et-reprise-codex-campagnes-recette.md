@@ -1,3 +1,10 @@
+---
+title: "État et reprise — campagnes de recette, 25/10/2026"
+date: 2026-10-25
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — campagnes de recette, 25/10/2026
 
 Lire le [bilan](../2026-10-25-campagnes-de-recette.md) et le registre § 178.

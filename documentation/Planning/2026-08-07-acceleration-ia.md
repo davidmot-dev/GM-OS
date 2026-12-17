@@ -1,3 +1,10 @@
+---
+title: "Intégrations IA — préparation et partie"
+date: 2026-08-07
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # Intégrations IA — préparation et partie
 
 **Date :** 2026-08-07, consolidé le 2026-08-08

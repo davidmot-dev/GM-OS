@@ -1,3 +1,10 @@
+---
+title: "Historique : Résorption de la Dette Technique Phase 0 / v6.1"
+date: 2026-04-06
+type: chantier
+jeux: []
+modules: []
+---
 # Historique : Résorption de la Dette Technique Phase 0 / v6.1
 
 *Date : 6 Avril 2026*

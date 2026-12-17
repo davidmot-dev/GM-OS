@@ -1,3 +1,9 @@
+---
+title: "Expansion des Systèmes de Santé GM-OS v5"
+type: chantier
+jeux: []
+modules: []
+---
 # Expansion des Systèmes de Santé GM-OS v5
 
 ## Objectifs

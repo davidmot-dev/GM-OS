@@ -1,3 +1,9 @@
+---
+title: "Standard Technique : Build & Typage v6"
+type: chantier
+jeux: []
+modules: []
+---
 # Standard Technique : Build & Typage v6
 
 Ce document définit les règles de typage et de configuration TypeScript nécessaires pour maintenir la stabilité de GM-OS v6.

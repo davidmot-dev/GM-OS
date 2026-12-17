@@ -1,3 +1,10 @@
+---
+title: "Seizième lot du lint — contrats de projection des médias"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Seizième lot du lint — contrats de projection des médias
 
 David demande le 08/10 **« passe à l'étape suivante (GM-OS est éteint) »**.

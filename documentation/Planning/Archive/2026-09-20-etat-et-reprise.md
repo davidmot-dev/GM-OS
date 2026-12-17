@@ -1,3 +1,10 @@
+---
+title: "État et reprise — la journée du 2026-09-20, **Light-OS, puis le storyboard**"
+date: 2026-09-20
+type: note-du-jour
+jeux: []
+modules: ["Storyboard", "Light-OS"]
+---
 # État et reprise — la journée du 2026-09-20, **Light-OS, puis le storyboard**
 
 > **Base saine.** `tsc -b` propre, **5 646 essais Vitest** (444 fichiers, 1 ignoré), E2E de

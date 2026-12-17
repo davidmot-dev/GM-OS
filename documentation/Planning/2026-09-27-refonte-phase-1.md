@@ -1,3 +1,10 @@
+---
+title: "Refonte de l'interface — le plan de la phase 1"
+date: 2026-09-27
+type: chantier
+jeux: []
+modules: ["Interface"]
+---
 # Refonte de l'interface — le plan de la phase 1
 
 **Pour** : David, qui le relit avant qu'on code, et Claude Code, qui l'exécute. **Le 2026-09-27.**

@@ -1,3 +1,10 @@
+---
+title: "État et reprise — RdD, champs numériques — 19/10/2026"
+date: 2026-10-19
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # État et reprise — RdD, champs numériques — 19/10/2026
 
 Lire AGENTS.md et la passation du 04/10. Chantier : registre § 141, ligne 76.

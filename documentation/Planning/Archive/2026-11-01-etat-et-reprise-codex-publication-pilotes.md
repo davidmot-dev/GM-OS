@@ -1,3 +1,10 @@
+---
+title: "Publication Codex — GM-05 et RuneQuest — 01/11/2026"
+date: 2026-11-01
+type: note-du-jour
+jeux: ["RuneQuest"]
+modules: []
+---
 # Publication Codex — GM-05 et RuneQuest — 01/11/2026
 
 David : **« ok c'est bien, c'est testé. Commit et pousse »**. RQ-A1 est maintenant coché/vert,

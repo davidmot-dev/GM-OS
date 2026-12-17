@@ -1,3 +1,10 @@
+---
+title: "Prompts pour Stitch — phase 2 de la refonte (T2.1 et T2.2)"
+date: 2026-09-26
+type: maquette
+jeux: []
+modules: ["Interface"]
+---
 # Prompts pour Stitch — phase 2 de la refonte (T2.1 et T2.2)
 
 **Pour** : David, qui colle ces prompts dans Stitch avec les captures de la vitrine.

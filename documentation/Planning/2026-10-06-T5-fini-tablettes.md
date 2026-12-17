@@ -1,3 +1,10 @@
+---
+title: "T5 · Le fini des deux tablettes — 2026-10-06"
+date: 2026-10-06
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # T5 · Le fini des deux tablettes — 2026-10-06
 
 David demande **« commit, push et fais T5, GM-os est fermé »** après M2.

@@ -1,3 +1,10 @@
+---
+title: "RdD — R3 ouvrages et R4 repos, 18/10/2026"
+date: 2026-10-18
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # RdD — R3 ouvrages et R4 repos, 18/10/2026
 
 David : **« Commence R3 et R4 »**, puis **« Non, GM-OS est fermé. »** avant les écritures

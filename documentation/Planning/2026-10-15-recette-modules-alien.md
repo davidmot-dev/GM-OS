@@ -1,3 +1,10 @@
+---
+title: "Recette de l’intégration Alien — étapes 4 et 6"
+date: 2026-10-15
+type: recette
+jeux: ["Alien"]
+modules: ["Modules-du-jeu"]
+---
 # Recette de l’intégration Alien — étapes 4 et 6
 
 **Suite du 16/10 — étape 6 :** la [fiche matérielle adaptée aux appareils de David](2026-10-16-recette-materielle-alien.md)

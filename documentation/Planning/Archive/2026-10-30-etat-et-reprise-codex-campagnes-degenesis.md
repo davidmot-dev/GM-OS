@@ -1,3 +1,10 @@
+---
+title: "État et reprise — Codex, campagnes Degenesis — 30/10/2026"
+date: 2026-10-30
+type: note-du-jour
+jeux: ["Degenesis"]
+modules: []
+---
 # État et reprise — Codex, campagnes Degenesis — 30/10/2026
 
 ## Livré

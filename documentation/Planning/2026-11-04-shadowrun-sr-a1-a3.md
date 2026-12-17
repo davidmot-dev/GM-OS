@@ -1,3 +1,10 @@
+---
+title: "Shadowrun Anarchy — SR-A1, SR-A2 et SR-A3 — 04/11/2026"
+date: 2026-11-04
+type: chantier
+jeux: ["Shadowrun Anarchy"]
+modules: []
+---
 # Shadowrun Anarchy — SR-A1, SR-A2 et SR-A3 — 04/11/2026
 
 David : « on va commencer SR-A1, SR-A2 et SR-A3 ». GM-OS confirmé fermé ; ajout au registre

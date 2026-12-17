@@ -1,3 +1,10 @@
+---
+title: "Blade Runner — campagne de test Les Cendres d’Aurora"
+date: 2026-11-21
+type: recette
+jeux: ["Blade Runner"]
+modules: []
+---
 # Blade Runner — campagne de test Les Cendres d’Aurora
 
 Livraison du 21 novembre 2026, demandée avec le plugin GM-OS Campagnes de test. Statut **PRÉPARÉ** : aucune recette humaine ou partie jouée déclarée.

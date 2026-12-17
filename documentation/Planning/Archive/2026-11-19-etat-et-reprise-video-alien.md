@@ -1,3 +1,10 @@
+---
+title: "État et reprise — vidéo ALIEN — 19/11/2026"
+date: 2026-11-19
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # État et reprise — vidéo ALIEN — 19/11/2026
 
 Livraison terminée. [Vidéo 10 min 36 s et fichiers](../../../output/videos-explicatives/alien/2026-11-19-r1/livraison/LIRE-MOI.md). Détail et limites dans [la note de livraison](../2026-11-19-video-explicative-alien.md). Ne pas relancer un tournage pour retrouver le livrable.

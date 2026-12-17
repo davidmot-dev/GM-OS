@@ -1,3 +1,10 @@
+---
+title: "État et reprise — la Forge de campagne éprouvée, et douze défauts trouvés à la charge"
+date: 2026-08-17
+type: note-du-jour
+jeux: []
+modules: ["Forge-de-campagne"]
+---
 # État et reprise — la Forge de campagne éprouvée, et douze défauts trouvés à la charge
 
 **Date :** 2026-08-16, jusque tard dans la nuit

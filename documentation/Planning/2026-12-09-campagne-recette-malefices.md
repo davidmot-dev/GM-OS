@@ -1,3 +1,10 @@
+---
+title: "Maléfices — La Treizième Minute, campagne de recette"
+date: 2026-12-09
+type: recette
+jeux: ["Maléfices"]
+modules: []
+---
 # Maléfices — La Treizième Minute, campagne de recette
 
 Demande de David, le 09/12/2026 : « GM-OS Campagnes de test — Maléfice ». Réalisation Codex, avec le plugin GM-OS Campagnes de test et la checklist locale campagne-de-recette. Aucun code applicatif, profil personnel ou fichier d’un autre chantier modifié ; aucun service lancé, aucun paquet installé, aucun commit.

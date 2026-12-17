@@ -1,3 +1,10 @@
+---
+title: "Reprise Codex — Tarot des Ombres — 02/11/2026"
+date: 2026-11-02
+type: note-du-jour
+jeux: []
+modules: []
+---
 # Reprise Codex — Tarot des Ombres — 02/11/2026
 
 ## Produit et vérifié

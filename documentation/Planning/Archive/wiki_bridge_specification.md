@@ -1,3 +1,9 @@
+---
+title: "📘 Blueprint : Assistant de Liaison Wiki (Wiki Bridge)"
+type: chantier
+jeux: []
+modules: []
+---
 # 📘 Blueprint : Assistant de Liaison Wiki (Wiki Bridge)
 
 ## 1. Vision & Objectifs

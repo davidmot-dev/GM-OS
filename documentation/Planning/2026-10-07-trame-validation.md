@@ -1,3 +1,10 @@
+---
+title: "Trame — essai de David, 07/10/2026"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame — essai de David, 07/10/2026
 
 Après la livraison et le push, David confirme :

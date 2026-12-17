@@ -1,3 +1,10 @@
+---
+title: "Vampire V5 — Le registre des absents — 17/11/2026, régénéré le 16/12/2026"
+date: 2026-11-17
+type: recette
+jeux: ["Vampire La Mascarade V5"]
+modules: []
+---
 # Vampire V5 — Le registre des absents — 17/11/2026, régénéré le 16/12/2026
 
 Demande de David : **GM-OS Campagnes de test pour Vampire**. Registre § 260, ligne 196.

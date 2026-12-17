@@ -1,3 +1,10 @@
+---
+title: "Inventaire des écrans — la liste qui précède tout le reste"
+date: 2026-09-25
+type: chantier
+jeux: []
+modules: []
+---
 # Inventaire des écrans — la liste qui précède tout le reste
 
 > **Refonte de l'interface, étape 1.** Plan : [`2026-09-17-refonte-interface.md`](./2026-09-17-refonte-interface.md).

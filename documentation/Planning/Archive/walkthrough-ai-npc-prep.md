@@ -1,3 +1,9 @@
+---
+title: "Walkthrough : AI NPC Dialogue Prep"
+type: chantier
+jeux: []
+modules: ["NPC-OS"]
+---
 # Walkthrough : AI NPC Dialogue Prep
 
 Ce walkthrough documente la stabilisation et la promotion de la fonctionnalité **AI NPC Dialogue Prep**, un système d'interprétation assistée par IA permettant au MJ de générer des répliques et des motivations pour ses PNJs favoris en temps réel.

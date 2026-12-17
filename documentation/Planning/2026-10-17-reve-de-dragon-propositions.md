@@ -1,3 +1,10 @@
+---
+title: "Rêve de Dragon — propositions d’évolution et passation à Claude Code"
+date: 2026-10-17
+type: chantier
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # Rêve de Dragon — propositions d’évolution et passation à Claude Code
 
 Analyse et note de reprise de Codex, **17/10/2026**. Chantier : registre § 141, ligne 76.

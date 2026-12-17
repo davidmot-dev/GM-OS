@@ -54,6 +54,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Deux oracles mentaient depuis toujours ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 62) ; GM-OS refusait son propre format à l'import ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 64).
 - Les tables d'une campagne de recette s'importent à part, sans toucher aux tables de règles.
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Table-OS, le butin, le bestiaire et l'équipement"
+    filters:
+      and:
+        - 'modules.contains("Table-OS-et-butin")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [pilotes et jets](../Lecons/Pilotes-et-jets.md)

@@ -1,3 +1,10 @@
+---
+title: "Consigne pour Character Sheet HTML Studio — Nephilim, pages des Sciences occultes"
+date: 2026-10-17
+type: chantier
+jeux: ["Nephilim Légende"]
+modules: ["Fiches-de-personnage"]
+---
 # Consigne pour Character Sheet HTML Studio — Nephilim, pages des Sciences occultes
 
 Rédigée le 2026-10-17 pour David (chantier : [2026-10-17-chantier-nephilim.md](2026-10-17-chantier-nephilim.md)).

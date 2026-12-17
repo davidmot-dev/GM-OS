@@ -1,3 +1,9 @@
+---
+title: "Sanity Check Backlog : GM-OS v6 Stabilization"
+type: chantier
+jeux: []
+modules: []
+---
 # Sanity Check Backlog : GM-OS v6 Stabilization
 
 Ce document permet de suivre l'audit et la remise aux normes v6 de chaque module du projet.

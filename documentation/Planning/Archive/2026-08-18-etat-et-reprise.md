@@ -1,3 +1,10 @@
+---
+title: "État et reprise — la trame se joue, le journal produit enfin quelque chose"
+date: 2026-08-18
+type: note-du-jour
+jeux: []
+modules: ["Trame", "Journal"]
+---
 # État et reprise — la trame se joue, le journal produit enfin quelque chose
 
 **Date :** 2026-08-17, du matin au soir

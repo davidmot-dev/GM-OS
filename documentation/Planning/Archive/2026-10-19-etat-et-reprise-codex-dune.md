@@ -1,3 +1,10 @@
+---
+title: "État et reprise — analyse Dune — 19/10/2026"
+date: 2026-10-19
+type: note-du-jour
+jeux: ["Dune"]
+modules: []
+---
 # État et reprise — analyse Dune — 19/10/2026
 
 Lire AGENTS.md et la passation. Base : `ed44c680` ; registre § 143, ligne 79.

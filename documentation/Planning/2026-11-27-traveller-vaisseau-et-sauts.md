@@ -1,3 +1,10 @@
+---
+title: "Traveller — module « Vaisseau et sauts » (TRV-M1) — spécification, 27/11/2026"
+date: 2026-11-27
+type: chantier
+jeux: ["Traveller"]
+modules: []
+---
 # Traveller — module « Vaisseau et sauts » (TRV-M1) — spécification, 27/11/2026
 
 > Demande de David (27/11) : « oui, passe TRV-A6 en vert et commence TRV-M1 ».

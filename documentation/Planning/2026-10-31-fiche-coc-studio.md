@@ -1,3 +1,10 @@
+---
+title: "Fiche COC2 — atelier GM-OS Studio — 31/10/2026"
+date: 2026-10-31
+type: chantier
+jeux: ["Chroniques Oubliées Contemporain"]
+modules: ["Fiches-de-personnage"]
+---
 # Fiche COC2 — atelier GM-OS Studio — 31/10/2026
 
 David : « GM-OS Studio fais la fiches de personnage de COC, le fichiers de référence est ici

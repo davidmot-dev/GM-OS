@@ -1,3 +1,10 @@
+---
+title: "État et reprise — le 2026-09-22, **la trame devient un plan de scénario**"
+date: 2026-09-22
+type: note-du-jour
+jeux: []
+modules: ["Trame"]
+---
 # État et reprise — le 2026-09-22, **la trame devient un plan de scénario**
 
 > **Base saine.** `tsc -b` propre, **5 905 essais Vitest** (460 fichiers, 1 ignoré), **14 E2E de

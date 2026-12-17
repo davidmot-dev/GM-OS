@@ -1,3 +1,10 @@
+---
+title: "Rêve de Dragon — vidéo explicative GM-OS — 19/11/2026"
+date: 2026-11-19
+type: video
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # Rêve de Dragon — vidéo explicative GM-OS — 19/11/2026
 
 David invoque GM-OS Vidéos explicatives sur Rêves de Dragons, puis demande de continuer. Le plugin 0.2.0 applique son choix de textes français à l’écran, sans voix, avec temps de lecture.

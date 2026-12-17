@@ -1,3 +1,10 @@
+---
+title: "L'Oracle ouvre le livre à la page — spécification, 06/12/2026"
+date: 2026-12-06
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # L'Oracle ouvre le livre à la page — spécification, 06/12/2026
 
 > Demande de David (06/12) : « continue dans l'ordre proposé » ; la ligne 156 du registre (« Les

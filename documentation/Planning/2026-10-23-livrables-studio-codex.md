@@ -1,3 +1,10 @@
+---
+title: "Livrables GM-OS Studio — 23 octobre 2026"
+date: 2026-10-23
+type: chantier
+jeux: []
+modules: []
+---
 # Livrables GM-OS Studio — 23 octobre 2026
 
 David demande de committer les livrables restant sous la responsabilité de Codex.

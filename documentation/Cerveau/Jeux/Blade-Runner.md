@@ -43,6 +43,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Dés échelonnés : A = D12 … D = D6, un 10+ vaut deux ; le plafond de 2 D12 venait du SRD, pas du livre.
 - Un sélecteur zustand qui fabrique un tableau boucle à l'infini.
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce jeu, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Notes de Blade Runner"
+    filters:
+      and:
+        - 'jeux.contains("Blade Runner")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [pilotes et jets](../Lecons/Pilotes-et-jets.md) · [lire un livre de jeu](../Lecons/Lire-un-livre-de-jeu.md)

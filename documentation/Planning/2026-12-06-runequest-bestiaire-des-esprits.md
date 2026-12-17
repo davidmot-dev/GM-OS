@@ -1,3 +1,10 @@
+---
+title: "RuneQuest — le bestiaire des esprits — spécification, 06/12/2026"
+date: 2026-12-06
+type: chantier
+jeux: ["RuneQuest"]
+modules: ["Table-OS-et-butin"]
+---
 # RuneQuest — le bestiaire des esprits — spécification, 06/12/2026
 
 > Demande de David (06/12) : « continue dans l'ordre proposé » ; la ligne 251 du registre (combat

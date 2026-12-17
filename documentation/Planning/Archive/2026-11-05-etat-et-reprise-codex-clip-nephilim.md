@@ -1,3 +1,10 @@
+---
+title: "Clip des mécanismes de Nephilim — reprise Codex — 05/11/2026"
+date: 2026-11-05
+type: note-du-jour
+jeux: ["Nephilim Légende"]
+modules: []
+---
 # Clip des mécanismes de Nephilim — reprise Codex — 05/11/2026
 
 David : « peux-tu faire un clips avec Playright les mécanismes particulier de Nephilim ».

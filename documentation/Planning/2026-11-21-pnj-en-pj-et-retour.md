@@ -1,3 +1,10 @@
+---
+title: "Transformer un PNJ en personnage joueur, et l'inverse — spécification, 21/11/2026"
+date: 2026-11-21
+type: chantier
+jeux: []
+modules: ["NPC-OS"]
+---
 # Transformer un PNJ en personnage joueur, et l'inverse — spécification, 21/11/2026
 
 > Demande de David (21/11) : « je voudrais pouvoir transformer un PNJ en Personnage Joueur, et

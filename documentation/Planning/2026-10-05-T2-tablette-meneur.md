@@ -1,3 +1,10 @@
+---
+title: "T2 — habillage de la tablette du meneur, terminé"
+date: 2026-10-05
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # T2 — habillage de la tablette du meneur, terminé
 
 David a confirmé le 05/10/2026 que GM-OS est éteint. Le lot meneur suit le lot joueurs du

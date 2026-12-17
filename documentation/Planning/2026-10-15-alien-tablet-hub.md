@@ -1,3 +1,10 @@
+---
+title: "Alien — améliorer les accessoires et les intégrer au Tablet Hub"
+date: 2026-10-15
+type: chantier
+jeux: ["Alien"]
+modules: ["Tablettes"]
+---
 # Alien — améliorer les accessoires et les intégrer au Tablet Hub
 
 **15/10/2026 — plan et suivi. Registre § 135.** La sélection dans les pilotes et

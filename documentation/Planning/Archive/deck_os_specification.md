@@ -1,3 +1,9 @@
+---
+title: "Blueprint : Système de Gestion de Paquets de Cartes (Deck-OS)"
+type: chantier
+jeux: []
+modules: ["Deck-OS"]
+---
 # Blueprint : Système de Gestion de Paquets de Cartes (Deck-OS)
 
 Ce document archive la spécification complète et le plan d'implémentation pour le module **Deck-OS** de GM-OS v5, conçu pour une gestion fluide et immersive des cartes de jeu (Drama Decks, Criticals, Loot, etc.).

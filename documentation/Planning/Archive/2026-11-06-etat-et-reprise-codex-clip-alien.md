@@ -1,3 +1,10 @@
+---
+title: "Clip Alien et joueur sur tablette — état et reprise Codex, 06/11/2026"
+date: 2026-11-06
+type: note-du-jour
+jeux: ["Alien"]
+modules: ["Tablettes"]
+---
 # Clip Alien et joueur sur tablette — état et reprise Codex, 06/11/2026
 
 David demande un clip Playwright des mécanismes particuliers d’Alien, avec les modules

@@ -1,3 +1,10 @@
+---
+title: "Alien — étape 6 sur les appareils de David"
+date: 2026-10-16
+type: recette
+jeux: ["Alien"]
+modules: []
+---
 # Alien — étape 6 sur les appareils de David
 
 David, 16/10 : *« ok commence 6 alors, GM-OS est éteint »*. Matériel annoncé :

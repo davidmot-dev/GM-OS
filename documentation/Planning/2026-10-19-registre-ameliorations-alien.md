@@ -1,3 +1,10 @@
+---
+title: "Registre des améliorations d’Alien"
+date: 2026-10-19
+type: chantier
+jeux: ["Alien"]
+modules: []
+---
 # Registre des améliorations d’Alien
 
 **Ouvert le 19/10/2026**, à la demande de David : « consigne cela dans un registre

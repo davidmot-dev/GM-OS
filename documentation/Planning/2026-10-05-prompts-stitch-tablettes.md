@@ -1,3 +1,10 @@
+---
+title: "T3 — prompts Stitch pour les tablettes"
+date: 2026-10-05
+type: maquette
+jeux: []
+modules: ["Tablettes", "Interface"]
+---
 # T3 — prompts Stitch pour les tablettes
 
 ## Point de reprise après redémarrage de VS Code — 05/10/2026

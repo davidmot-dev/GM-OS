@@ -1,3 +1,10 @@
+---
+title: "Clock-OS — instruments visuels et configurations par pilote"
+date: 2026-12-05
+type: chantier
+jeux: []
+modules: ["Clock-OS"]
+---
 # Clock-OS — instruments visuels et configurations par pilote
 
 **Chantier préparé le 05/12/2026 par Codex, relu et corrigé par Claude Code le 07/12/2026 (§ 0). État : clos le 08/12/2026, T1 à T14 faites, essayé et approuvé par David ; registre § 331.**

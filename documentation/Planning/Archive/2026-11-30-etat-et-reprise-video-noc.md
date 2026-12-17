@@ -1,3 +1,10 @@
+---
+title: "Vidéo des quatre modules NOC — état et reprise, 30/11/2026"
+date: 2026-11-30
+type: note-du-jour
+jeux: ["NOC"]
+modules: []
+---
 # Vidéo des quatre modules NOC — état et reprise, 30/11/2026
 
 **Suite du 03/12 :** David demande le commit NOC/Traveller/campagnes. Le correctif, son test et

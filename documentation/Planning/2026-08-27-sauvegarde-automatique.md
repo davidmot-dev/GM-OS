@@ -1,3 +1,10 @@
+---
+title: "Sauvegarde automatique — le plan"
+date: 2026-08-27
+type: chantier
+jeux: []
+modules: ["Donnees-et-sauvegarde"]
+---
 # Sauvegarde automatique — le plan
 
 **Écrit le 2026-08-27, validé par David. Étapes 0 à 5 construites le 2026-08-28.**

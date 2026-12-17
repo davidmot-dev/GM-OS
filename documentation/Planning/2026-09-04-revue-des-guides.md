@@ -1,3 +1,10 @@
+---
+title: "La revue des guides — le plan à suivre petit à petit"
+date: 2026-09-04
+type: audit
+jeux: []
+modules: []
+---
 # La revue des guides — le plan à suivre petit à petit
 
 *Ouvert le 2026-09-04. Ce document est **le plan** ; les trouvailles vivent au § 12 du

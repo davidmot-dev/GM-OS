@@ -1,3 +1,9 @@
+---
+title: "🔱 Blueprint : Character Sheet Calculation Engine"
+type: chantier
+jeux: []
+modules: ["Fiches-de-personnage"]
+---
 # 🔱 Blueprint : Character Sheet Calculation Engine
 
 Ce document définit l'architecture du moteur de calcul dynamique pour les fiches de personnages de GM-OS, permettant d'automatiser les scores et les jets de dés via des formules complexes.

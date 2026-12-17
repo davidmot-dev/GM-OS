@@ -1,3 +1,10 @@
+---
+title: "ALIEN — vidéo explicative GM-OS — 19/11/2026"
+date: 2026-11-19
+type: video
+jeux: ["Alien"]
+modules: []
+---
 # ALIEN — vidéo explicative GM-OS — 19/11/2026
 
 David invoque GM-OS Vidéos explicatives sur Alien et demande d'accélérer un peu les vidéos. Film terminé : [vidéo — 10 min 36 s](../../output/videos-explicatives/alien/2026-11-19-r1/livraison/Alien-GM-OS-1.11.0.mp4), [fichiers et mode d'emploi](../../output/videos-explicatives/alien/2026-11-19-r1/livraison/LIRE-MOI.md).

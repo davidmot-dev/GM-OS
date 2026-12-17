@@ -1,3 +1,10 @@
+---
+title: "Dune — reprise des lots D0–D8, 25/10/2026"
+date: 2026-10-25
+type: chantier
+jeux: ["Dune"]
+modules: []
+---
 # Dune — reprise des lots D0–D8, 25/10/2026
 
 David : « Je voudrais finir les améliorations du driver Dune (ameliorations tous les pilotes) ».

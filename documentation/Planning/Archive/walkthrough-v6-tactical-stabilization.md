@@ -1,3 +1,9 @@
+---
+title: "Walkthrough : Stabilisation v6 & Éveil du Cortex Tactique"
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # Walkthrough : Stabilisation v6 & Éveil du Cortex Tactique
 
 **Date : 9 Avril 2026**

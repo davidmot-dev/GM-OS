@@ -1,3 +1,10 @@
+---
+title: "Lint — lot 37, mémoïsation des pilotes — 09/10/2026"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: []
+---
 # Lint — lot 37, mémoïsation des pilotes — 09/10/2026
 
 David demande « commit, pousse et passe à l'étape suivante (GM-OS est éteint) ».

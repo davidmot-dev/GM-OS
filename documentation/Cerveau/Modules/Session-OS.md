@@ -54,6 +54,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Les secrets du meneur ne partent pas vers la table ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 152, 200, 345) : à chaque champ neuf, se demander qui le reçoit.
 - Trois listes de ce qu'est une session, deux portes vers une scène : chercher les autres écrivains avant d'écrire ([méthode](../Lecons/Methode.md)).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Session-OS et la scène en cours"
+    filters:
+      and:
+        - 'modules.contains("Session-OS")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [données et persistance](../Lecons/Donnees-et-persistance.md) · [tablettes et réseau](../Lecons/Tablettes-et-reseau.md)

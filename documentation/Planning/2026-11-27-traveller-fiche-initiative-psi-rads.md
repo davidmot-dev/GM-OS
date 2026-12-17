@@ -1,3 +1,10 @@
+---
+title: "Traveller — fiche alignée partout (TRV-A3), initiative (TRV-A4), PSI et Rads (TRV-A5) — spécification, 27/11/2026"
+date: 2026-11-27
+type: chantier
+jeux: ["Traveller"]
+modules: ["Fiches-de-personnage", "Combat-OS"]
+---
 # Traveller — fiche alignée partout (TRV-A3), initiative (TRV-A4), PSI et Rads (TRV-A5) — spécification, 27/11/2026
 
 > Demande de David (27/11) : « Commit - pousse, commence TRV-A3 à TRV-A5 ».

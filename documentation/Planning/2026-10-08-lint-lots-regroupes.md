@@ -1,3 +1,10 @@
+---
+title: "Vingt-deuxième lot du lint — corrections regroupées par contrat"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Vingt-deuxième lot du lint — corrections regroupées par contrat
 
 David demande le 08/10 **« essaie de regrouper les erreurs "any" pour accélérer

@@ -1,3 +1,10 @@
+---
+title: "Campagnes de recette Degenesis — 30/10/2026"
+date: 2026-10-30
+type: recette
+jeux: ["Degenesis"]
+modules: []
+---
 # Campagnes de recette Degenesis — 30/10/2026
 
 David : « utilise le plugin GM-OS Campagnes de test et Crée les campagnes de test de Degenesis

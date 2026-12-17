@@ -1,3 +1,10 @@
+---
+title: "Trame en cartes — réalisation et reprise du 07/10/2026"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame en cartes — réalisation et reprise du 07/10/2026
 
 **Chantier § 124.** Demande : « reprendrre le chantier “Trame” ». Codex reprend

@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 2026-09-12"
+date: 2026-09-12
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 2026-09-12
 
 > ⛔ **PÉRIMÉ — ce document s'arrête à la mi-journée du 12.** La suite (les quatre constats,

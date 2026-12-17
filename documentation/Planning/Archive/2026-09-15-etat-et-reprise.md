@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 2026-09-15, au soir"
+date: 2026-09-15
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 2026-09-15, au soir
 
 > **Base saine.** `tsc -b` propre, **4 977 tests verts** (396 fichiers, 1 ignoré), **192 tests E2E**,

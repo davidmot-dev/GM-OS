@@ -1,3 +1,10 @@
+---
+title: "Traveller — dépenses et durées assistées (TRV-A6) — spécification, 27/11/2026"
+date: 2026-11-27
+type: chantier
+jeux: ["Traveller"]
+modules: []
+---
 # Traveller — dépenses et durées assistées (TRV-A6) — spécification, 27/11/2026
 
 > Demande de David (27/11) : « Commit - pousse, commence TRV-A6 ».

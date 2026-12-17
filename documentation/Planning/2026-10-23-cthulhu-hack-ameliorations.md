@@ -1,3 +1,10 @@
+---
+title: "Cthulhu Hack — améliorations du 23 octobre 2026"
+date: 2026-10-23
+type: chantier
+jeux: ["Cthulhu Hack"]
+modules: []
+---
 # Cthulhu Hack — améliorations du 23 octobre 2026
 
 David demande les améliorations du pilote et fournit le livre français

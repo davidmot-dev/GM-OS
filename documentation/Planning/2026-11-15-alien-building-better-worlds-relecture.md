@@ -1,3 +1,10 @@
+---
+title: "Alien — *Building Better Worlds* relu contre le livre, 15/11/2026"
+date: 2026-11-15
+type: chantier
+jeux: ["Alien"]
+modules: []
+---
 # Alien — *Building Better Worlds* relu contre le livre, 15/11/2026
 
 > David : « on va faire la même chose pour Building Better World pour Alien, tu peux regarder ? », puis

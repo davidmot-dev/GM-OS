@@ -1,3 +1,10 @@
+---
+title: "Le calendrier du jeu sur la tablette — spécification, 13/12/2026"
+date: 2026-12-13
+type: chantier
+jeux: []
+modules: ["Clock-OS", "Tablettes"]
+---
 # Le calendrier du jeu sur la tablette — spécification, 13/12/2026
 
 > Demande de David (13/12) : « Spécifie le chantier du calendrier sur la tablette », après le

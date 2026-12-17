@@ -1,3 +1,10 @@
+---
+title: "Crimes 2 — campagne de test « Les Heures rayées »"
+date: 2026-11-20
+type: recette
+jeux: ["Crimes"]
+modules: []
+---
 # Crimes 2 — campagne de test « Les Heures rayées »
 
 **Livrée le 20 novembre 2026**, demande de David : « GM-OS Campagnes de test — Crimes ».

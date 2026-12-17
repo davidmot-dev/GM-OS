@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 2026-10-06"
+date: 2026-10-06
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 2026-10-06
 
 **Clôture le 07/10 : T6 validé par David, T5 commité (`e920abc1`).**

@@ -1,3 +1,10 @@
+---
+title: "Clip NOC et outils intégrés — reprise Codex — 06/11/2026"
+date: 2026-11-06
+type: note-du-jour
+jeux: ["NOC"]
+modules: []
+---
 # Clip NOC et outils intégrés — reprise Codex — 06/11/2026
 
 David : « peux-tu faire un clips avec Playright les mécanismes particulier de NOC en intégrant également les modules du jeu ».

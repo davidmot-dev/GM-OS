@@ -1,3 +1,10 @@
+---
+title: "L'archive des médias prend ce que la campagne utilise — spécification, 06/12/2026"
+date: 2026-12-06
+type: chantier
+jeux: []
+modules: []
+---
 # L'archive des médias prend ce que la campagne utilise — spécification, 06/12/2026
 
 > Demande de David (06/12), ligne 78 du registre : à la question « que doit prendre l'archive des

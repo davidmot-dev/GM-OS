@@ -1,3 +1,10 @@
+---
+title: "L'onglet « Lancer un test » — prompts Stitch, 2026-10-22"
+date: 2026-10-22
+type: maquette
+jeux: []
+modules: ["Interface"]
+---
 # L'onglet « Lancer un test » — prompts Stitch, 2026-10-22
 
 **Pour** : David et Claude Code. **Demande de David, le 22/10** : *« dans les fiches de

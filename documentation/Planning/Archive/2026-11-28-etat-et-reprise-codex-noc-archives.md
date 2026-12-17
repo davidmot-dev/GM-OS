@@ -1,3 +1,10 @@
+---
+title: "NOC-M3 — état et reprise Codex — 28/11/2026"
+date: 2026-11-28
+type: note-du-jour
+jeux: ["NOC"]
+modules: []
+---
 # NOC-M3 — état et reprise Codex — 28/11/2026
 
 ## Ce qui est livré

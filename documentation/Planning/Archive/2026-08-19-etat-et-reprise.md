@@ -1,3 +1,10 @@
+---
+title: "État et reprise — Journal-OS a tourné pour de vrai, et neuf câbles manquaient"
+date: 2026-08-19
+type: note-du-jour
+jeux: []
+modules: ["Journal"]
+---
 # État et reprise — Journal-OS a tourné pour de vrai, et neuf câbles manquaient
 
 **Date :** 2026-08-18, soirée

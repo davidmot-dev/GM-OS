@@ -1,3 +1,10 @@
+---
+title: "💎 Walkthrough : UI Premium (Glassmorphism 2.0)"
+date: 2026-04-06
+type: chantier
+jeux: []
+modules: []
+---
 # 💎 Walkthrough : UI Premium (Glassmorphism 2.0)
 
 **Date :** 6 Avril 2026

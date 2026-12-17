@@ -1,3 +1,10 @@
+---
+title: "Lint global — remise en service du 07/10/2026"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: []
+---
 # Lint global — remise en service du 07/10/2026
 
 David demande **« corrige le lint global »**, puis confirme **« GM-OS est fermé »**

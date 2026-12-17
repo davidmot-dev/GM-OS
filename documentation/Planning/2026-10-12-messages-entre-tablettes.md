@@ -1,3 +1,10 @@
+---
+title: "Les messages entre tablettes — plan du 12/10/2026"
+date: 2026-10-12
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # Les messages entre tablettes — plan du 12/10/2026
 
 **Né du débriefing de la première séance jouée** (11/10) : *les messages entre joueurs

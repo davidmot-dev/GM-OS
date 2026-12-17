@@ -1,3 +1,9 @@
+---
+title: "Blueprint : Système d'Indices Interconnecté (Clues/Indices)"
+type: chantier
+jeux: []
+modules: ["Outils-du-plateau"]
+---
 # Blueprint : Système d'Indices Interconnecté (Clues/Indices)
 
 Ce document archive la spécification complète et l'implémentation finale pour la fonctionnalité "Indices" de GM-OS v5, livrée le 27 mars 2026.

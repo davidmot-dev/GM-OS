@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 16/11/2026"
+date: 2026-11-16
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 16/11/2026
 
 ## Vampire V5 : préparation documentaire de la Forge

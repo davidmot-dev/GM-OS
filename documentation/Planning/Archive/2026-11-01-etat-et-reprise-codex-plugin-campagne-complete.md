@@ -1,3 +1,10 @@
+---
+title: "Reprise Codex — plugin, campagne complète unique — 01/11/2026"
+date: 2026-11-01
+type: note-du-jour
+jeux: []
+modules: []
+---
 # Reprise Codex — plugin, campagne complète unique — 01/11/2026
 
 David, après la proposition d'une campagne complète de 10 à 15 séances :

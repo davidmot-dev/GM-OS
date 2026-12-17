@@ -1,3 +1,10 @@
+---
+title: "Améliorations possibles de tous les pilotes GM-OS"
+date: 2026-10-20
+type: synthese
+jeux: []
+modules: []
+---
 # Améliorations possibles de tous les pilotes GM-OS
 
 **Synthèse établie le 20 octobre 2026**, à la demande de David : « un document général qui

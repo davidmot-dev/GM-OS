@@ -1,3 +1,10 @@
+---
+title: "État et reprise — le 2026-10-04, **le manuel illustré, cinq défauts, et le plan des tablettes**"
+date: 2026-10-04
+type: note-du-jour
+jeux: []
+modules: ["Tablettes"]
+---
 # État et reprise — le 2026-10-04, **le manuel illustré, cinq défauts, et le plan des tablettes**
 
 > Branche `feature/tablet-hub-pwa`, **poussée jusqu'au commit qui range ce document**, pré-push

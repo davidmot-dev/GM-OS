@@ -1,3 +1,10 @@
+---
+title: "Chantier — les archives de campagne : la campagne, et ses médias"
+date: 2026-10-18
+type: chantier
+jeux: []
+modules: []
+---
 # Chantier — les archives de campagne : la campagne, et ses médias
 
 Ouvert le 2026-10-18. David, après avoir fini le scénario Blade Runner : *« au niveau de l'export,

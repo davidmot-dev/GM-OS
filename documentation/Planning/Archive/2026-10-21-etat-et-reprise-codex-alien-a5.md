@@ -1,3 +1,10 @@
+---
+title: "État et reprise — Alien A5"
+date: 2026-10-21
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # État et reprise — Alien A5
 
 **21/10/2026, Codex.** David demande « on va continuer avec A5 », puis confirme

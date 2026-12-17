@@ -1,3 +1,10 @@
+---
+title: "Rêve de Dragon — R0, audit de l'export du 18/10/2026"
+date: 2026-10-18
+type: audit
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # Rêve de Dragon — R0, audit de l'export du 18/10/2026
 
 > **Suite réalisée :** [consolidation R0 et export complet](Archive/2026-10-18-etat-et-reprise-codex-rdd-r0.md).

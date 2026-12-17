@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 2026-10-09"
+date: 2026-10-09
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 2026-10-09
 
 Reprise Codex à la demande de David : **« commit, pousse et passe à l'étape

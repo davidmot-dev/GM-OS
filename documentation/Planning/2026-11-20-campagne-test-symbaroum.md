@@ -1,3 +1,10 @@
+---
+title: "Symbaroum — campagne de test Les Cairns de Sève"
+date: 2026-11-20
+type: recette
+jeux: ["Symbaroum"]
+modules: []
+---
 # Symbaroum — campagne de test Les Cairns de Sève
 
 Livraison du 20/11/2026 à la demande de David, avec le plugin **GM-OS Campagnes de test**. Statut : **LOT PRÉPARÉ**, sans recette humaine ni import par la fenêtre Electron. Aucune modification du pilote ou du code de l’application, aucun service lancé et aucune commande Git d’écriture.

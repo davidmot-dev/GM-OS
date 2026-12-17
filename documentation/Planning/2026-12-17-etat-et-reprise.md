@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 17/12/2026"
+date: 2026-12-17
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 17/12/2026
 
 ## Le cerveau Obsidian, étape 1
@@ -101,3 +108,24 @@ commit et pousse l'étape 3 ». `AGENTS.md` et la passation (§ 1, point 6) y re
   documentation, guide des essais) par Python, avec `newline=""`, et recompter les `\r` après.
 - Piège : **les listes générées vieillissent.** Les sections, dossiers et essais d'une page ont
   été trouvés par nom le 17/12, et ne se mettent pas à jour seuls.
+
+## Suite : l'étape 4, les en-têtes et les tableaux
+
+David a choisi l'option C : « les en-têtes décrivent, le registre seul dit l'état ». Rien n'est
+commité.
+
+- `scripts/cerveau/en-tetes-des-notes.mjs` a posé un en-tête (`title`, `date`, `type`, `jeux`,
+  `modules`) sur les 459 notes de `Planning/` et `Planning/Archive/`. Lancé sans argument, il
+  vérifie.
+- `documentation/Cerveau/Tableaux/` : trois bases (par jeu, par module, par type). Chaque page de
+  jeu et de module a son tableau.
+- La règle est écrite dans `clore-la-session`, la passation (§ 7), `AGENTS.md` et les décisions.
+- **Vérifié** : 0 note sans en-tête, 459 en-têtes valides en YAML, aucune ligne de note retirée,
+  fins de ligne gardées, aucun lien cassé nouveau.
+- **Par quoi reprendre** : que David ouvre `Cerveau/Tableaux/Notes-par-jeu.base` et une page de jeu
+  dans Obsidian, et dise si les tableaux s'affichent et si les étiquettes sont justes.
+- Piège : **un mot du titre n'est pas un sujet.** « lu dans NotebookLM », « modules Foundry » ou
+  « après-midi » taguaient à tort Oracle, Modules du jeu ou Audio. Ces règles ne regardent plus que
+  le nom du fichier : relire un échantillon avant d'écrire en masse.
+- Piège : **la documentation des Bases ne décrit aucune clé de tri.** Je n'en ai pas inventé ; un
+  clic sur une colonne trie, et Obsidian enregistre lui-même son choix dans le fichier.

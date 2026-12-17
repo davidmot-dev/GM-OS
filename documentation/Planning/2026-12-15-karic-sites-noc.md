@@ -1,3 +1,10 @@
+---
+title: "Karic Sites JDR — NOC, 15 décembre 2026"
+date: 2026-12-15
+type: site
+jeux: ["NOC"]
+modules: []
+---
 > **État courant après correction du 15/12 : le guide fourni par David est rétabli à l’identique. La recomposition décrite plus bas est retirée du site et archivée.**
 
 # Karic Sites JDR — NOC, 15 décembre 2026

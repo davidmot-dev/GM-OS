@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 08/12/2026"
+date: 2026-12-08
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 08/12/2026
 
 > Claude Code. Chantier du jour : Clock-OS, instruments visuels par famille de jeu (registre § 331,

@@ -1,3 +1,10 @@
+---
+title: "État et reprise — Forge de campagne"
+date: 2026-08-15
+type: note-du-jour
+jeux: []
+modules: ["Forge-de-campagne"]
+---
 # État et reprise — Forge de campagne
 
 **Date :** 2026-08-15 (soirée)

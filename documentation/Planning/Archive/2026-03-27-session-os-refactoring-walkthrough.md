@@ -1,3 +1,10 @@
+---
+title: "🔱 Walkthrough : Refonte Architecturale de Session-OS"
+date: 2026-03-27
+type: chantier
+jeux: []
+modules: ["Session-OS", "Interface"]
+---
 # 🔱 Walkthrough : Refonte Architecturale de Session-OS
 
 **Date :** 27 Mars 2026

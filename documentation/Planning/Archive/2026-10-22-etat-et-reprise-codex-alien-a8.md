@@ -1,3 +1,10 @@
+---
+title: "État et reprise — Alien A8, 22/10/2026"
+date: 2026-10-22
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # État et reprise — Alien A8, 22/10/2026
 
 David : **« ca marche pour A6 et A7, commit et pousse, après tu fais A8, GM-OS est fermé »**.

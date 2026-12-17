@@ -1,3 +1,10 @@
+---
+title: "Trame — organisation automatique avec ELK, 07/10/2026"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame — organisation automatique avec ELK, 07/10/2026
 
 David demande un moteur pour mieux répartir les scènes, limiter le mélange des

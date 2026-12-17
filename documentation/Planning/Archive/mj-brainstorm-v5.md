@@ -1,3 +1,9 @@
+---
+title: "🏗️ Blueprint : MJ Brainstorm (Forge de Règles v5)"
+type: chantier
+jeux: []
+modules: ["Forge-des-systemes"]
+---
 # 🏗️ Blueprint : MJ Brainstorm (Forge de Règles v5)
 
 Ce module permet au MJ de transformer des documents bruts (via NotebookLM) en fiches de décision et de règles synthétiques, persistées dans le système RAG de GM-OS.

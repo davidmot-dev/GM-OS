@@ -1,3 +1,10 @@
+---
+title: "Traveller — « Combat spatial et abordages » (TRV-M3) — spécification, 28/11/2026"
+date: 2026-11-28
+type: chantier
+jeux: ["Traveller"]
+modules: ["Combat-OS"]
+---
 # Traveller — « Combat spatial et abordages » (TRV-M3) — spécification, 28/11/2026
 
 > Demande de David (28/11) : « commence TRV-M3 ».

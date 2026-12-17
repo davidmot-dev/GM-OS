@@ -1,3 +1,10 @@
+---
+title: "Quatrième lot du lint — accès aux magasins du Hub"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # Quatrième lot du lint — accès aux magasins du Hub
 
 David demande le 08/10 **« commit, pousse et passe à l'étape suivante (GM-OS est

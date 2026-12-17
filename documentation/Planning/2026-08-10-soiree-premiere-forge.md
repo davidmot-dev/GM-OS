@@ -1,3 +1,10 @@
+---
+title: "La première forge réelle — séance du 2026-08-10, après-midi et soirée"
+date: 2026-08-10
+type: chantier
+jeux: []
+modules: ["Forge-des-systemes"]
+---
 # La première forge réelle — séance du 2026-08-10, après-midi et soirée
 
 Écrit pour être lu à froid. Suite de `2026-08-10-etat-et-reprise.md`, dont le chemin critique était

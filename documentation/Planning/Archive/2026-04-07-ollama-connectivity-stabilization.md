@@ -1,3 +1,10 @@
+---
+title: "📜 Historique : Stabilisation Globale de la Connectivité Ollama (Windows)"
+date: 2026-04-07
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # 📜 Historique : Stabilisation Globale de la Connectivité Ollama (Windows)
 
 **Date :** 7 Avril 2026  

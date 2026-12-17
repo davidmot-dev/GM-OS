@@ -1,3 +1,10 @@
+---
+title: "Le graphe de la Trame en cartes — plan d'exécution"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Le graphe de la Trame en cartes — plan d'exécution
 
 **Préparé le 2026-10-07**, à la demande de David : « fais moi un plan exacte ».

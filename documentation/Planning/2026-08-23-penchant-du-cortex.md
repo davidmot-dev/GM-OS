@@ -1,3 +1,10 @@
+---
+title: "Le penchant du cortex — un réglage mesuré, pas choisi"
+date: 2026-08-23
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # Le penchant du cortex — un réglage mesuré, pas choisi
 
 **Nature de ce document : un relevé.** Les chiffres sont du **2026-08-23**, sur le corpus de ce

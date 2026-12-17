@@ -1,3 +1,10 @@
+---
+title: "État et reprise — le 2026-09-28, **le deuxième tour de Stitch : toute l'interface du meneur**"
+date: 2026-09-28
+type: note-du-jour
+jeux: []
+modules: ["Interface"]
+---
 # État et reprise — le 2026-09-28, **le deuxième tour de Stitch : toute l'interface du meneur**
 
 > **Base inchangée depuis le 27/09.** Aucun fichier de `src/` ni d'`electron/` n'a bougé : le

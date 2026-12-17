@@ -1,3 +1,10 @@
+---
+title: "Rêve de Dragon — R8, raccord aux fiches, 18/10/2026"
+date: 2026-10-18
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: ["Fiches-de-personnage"]
+---
 # Rêve de Dragon — R8, raccord aux fiches, 18/10/2026
 
 Complément livré ensuite : [carte officielle en couleur](2026-10-18-etat-et-reprise-codex-rdd-r8-carte-couleur.md).

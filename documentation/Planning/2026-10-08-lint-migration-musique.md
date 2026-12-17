@@ -1,3 +1,10 @@
+---
+title: "Vingtième lot du lint — migration persistante de Music-OS"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: ["Audio"]
+---
 # Vingtième lot du lint — migration persistante de Music-OS
 
 David demande le 08/10 **« commit et passe à l'étape suivante (GM-OS est éteint) »**.

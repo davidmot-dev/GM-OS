@@ -1,3 +1,10 @@
+---
+title: "Journal Historique : Unification & Nettoyage Hub (v6.3.2)"
+date: 2026-04-16
+type: chantier
+jeux: []
+modules: ["Journal", "Tablettes"]
+---
 # Journal Historique : Unification & Nettoyage Hub (v6.3.2)
 **Date :** 16 Avril 2026
 

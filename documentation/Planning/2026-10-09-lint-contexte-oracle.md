@@ -1,3 +1,10 @@
+---
+title: "Trente et unième lot du lint — contexte Oracle"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # Trente et unième lot du lint — contexte Oracle
 
 David demande **« commit et passe à l'étape suivante (GM-OS est éteint) »**.

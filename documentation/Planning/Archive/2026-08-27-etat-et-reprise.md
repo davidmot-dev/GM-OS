@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 2026-08-27"
+date: 2026-08-27
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 2026-08-27
 
 **Instantané daté.** Deux chantiers repris, tous les deux fermés.

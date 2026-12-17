@@ -1,3 +1,10 @@
+---
+title: "T4 J1 — Direct des joueurs, 2026-10-06"
+date: 2026-10-06
+type: chantier
+jeux: []
+modules: []
+---
 # T4 J1 — Direct des joueurs, 2026-10-06
 
 Suite de l'[accueil intégré](2026-10-06-T4-tablette-joueurs.md). David confirme à nouveau

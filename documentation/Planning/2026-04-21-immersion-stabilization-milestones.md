@@ -1,3 +1,10 @@
+---
+title: "🗺️ Roadmap & Jalons : Vague d'Immersion & Stabilisation (Avril 2026)"
+date: 2026-04-21
+type: chantier
+jeux: []
+modules: []
+---
 # 🗺️ Roadmap & Jalons : Vague d'Immersion & Stabilisation (Avril 2026)
 
 Ce document suit l'évolution des modules Immersion (Light-OS) et Social (Nexus) durant la phase de stabilisation v6.3.4.

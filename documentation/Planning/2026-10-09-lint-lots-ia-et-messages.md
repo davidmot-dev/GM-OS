@@ -1,3 +1,10 @@
+---
+title: "Lot 32 du lint — regrouper IA/RAG et messages"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # Lot 32 du lint — regrouper IA/RAG et messages
 
 David demande **« essaie de regrouper les erreurs "any" pour accélérer un peu

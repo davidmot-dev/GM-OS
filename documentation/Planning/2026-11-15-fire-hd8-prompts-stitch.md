@@ -1,3 +1,10 @@
+---
+title: "La Fire HD 8 — prompts Stitch, 15/11/2026"
+date: 2026-11-15
+type: maquette
+jeux: []
+modules: ["Tablettes", "Interface"]
+---
 # La Fire HD 8 — prompts Stitch, 15/11/2026
 
 Tâche **T3** de la [spécification](2026-11-15-fire-hd8-interface.md) (registre § 256). Cinq écrans,

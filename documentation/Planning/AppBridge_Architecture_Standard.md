@@ -1,3 +1,9 @@
+---
+title: "🛡️ Standard d'Architecture : Bridge GM-OS (Electron/Tauri)"
+type: chantier
+jeux: []
+modules: []
+---
 # 🛡️ Standard d'Architecture : Bridge GM-OS (Electron/Tauri)
 
 ## 1. Vision & Objectif

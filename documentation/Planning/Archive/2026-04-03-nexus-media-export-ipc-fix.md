@@ -1,3 +1,10 @@
+---
+title: "Walkthrough : Nexus-OS Media Export — Correction du Bug de Truncation IPC"
+date: 2026-04-03
+type: chantier
+jeux: []
+modules: ["Donnees-et-sauvegarde"]
+---
 # Walkthrough : Nexus-OS Media Export — Correction du Bug de Truncation IPC
 
 **Date :** 3 Avril 2026

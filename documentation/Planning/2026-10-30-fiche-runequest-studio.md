@@ -1,3 +1,10 @@
+---
+title: "RuneQuest — livraison de la fiche GM-OS Studio, 30/10/2026"
+date: 2026-10-30
+type: chantier
+jeux: ["RuneQuest"]
+modules: ["Fiches-de-personnage"]
+---
 # RuneQuest — livraison de la fiche GM-OS Studio, 30/10/2026
 
 Demande de David : « fais la fiche de personnage de Runequest, la feuille de personnage PDF est ici […] Runequest Reference ».

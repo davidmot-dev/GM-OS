@@ -1,3 +1,10 @@
+---
+title: "État et reprise — GM-OS Studio, 17/10/2026"
+date: 2026-10-17
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — GM-OS Studio, 17/10/2026
 
 David demande de réunir RPG Theme Builder, Character Sheet HTML Studio, RPG Visual Identity

@@ -1,3 +1,10 @@
+---
+title: "Pendragon — Le Serment des Trois Gués"
+date: 2026-12-02
+type: recette
+jeux: ["Pendragon"]
+modules: []
+---
 # Pendragon — Le Serment des Trois Gués
 
 Demande de David, le 02/12/2026 : « GM-OS Campagnes de test Pendragon ». Création par Codex avec le plugin GM-OS Campagnes de test 0.2.0 et la procédure locale campagne-de-recette.

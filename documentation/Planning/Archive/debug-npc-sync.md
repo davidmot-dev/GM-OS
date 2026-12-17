@@ -1,3 +1,9 @@
+---
+title: "Correctif Bug Synchronisation NPC Hub"
+type: chantier
+jeux: []
+modules: ["NPC-OS", "Tablettes"]
+---
 # Correctif Bug Synchronisation NPC Hub
 
 ## Analyse du problème

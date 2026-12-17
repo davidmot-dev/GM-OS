@@ -1,3 +1,10 @@
+---
+title: "Barbarians of Lemuria — Les Tambours du Soleil Creux"
+date: 2026-11-21
+type: recette
+jeux: ["Barbarians of Lemuria"]
+modules: []
+---
 # Barbarians of Lemuria — Les Tambours du Soleil Creux
 
 Livraison du 21/11/2026, à la demande de David avec **GM-OS Campagnes de test**. Statut : **LOT PRÉPARÉ**, sans import dans la fenêtre Electron ni recette humaine. Aucun code applicatif ou pilote modifié, aucun service lancé et aucune commande Git d’écriture.

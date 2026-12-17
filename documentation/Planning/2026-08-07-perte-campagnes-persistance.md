@@ -1,3 +1,10 @@
+---
+title: "Perte des campagnes du 2026-08-07 — cause, correctif, récupération"
+date: 2026-08-07
+type: chantier
+jeux: []
+modules: ["Donnees-et-sauvegarde"]
+---
 # Perte des campagnes du 2026-08-07 — cause, correctif, récupération
 
 > Branche `feature/tablet-hub-pwa`. Incident constaté le 2026-08-07 au matin, après le

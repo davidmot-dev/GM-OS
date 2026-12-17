@@ -1,3 +1,10 @@
+---
+title: "Rêve de Dragon — consolidation R0, 18/10/2026"
+date: 2026-10-18
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # Rêve de Dragon — consolidation R0, 18/10/2026
 
 Suite du registre § 141. David confirme la référence **2.3.1**, fournit les livres sur Z:,

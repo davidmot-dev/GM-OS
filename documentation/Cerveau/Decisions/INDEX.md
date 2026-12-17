@@ -32,6 +32,7 @@ La source fait foi en cas d'écart ; les décisions sur le produit les plus réc
 | 16/12/2026 | Le nettoyage archive hors du dépôt et ne jette rien. | [registre](../../Planning/2026-08-23-chantiers-gares.md) § 357 |
 | 16/12/2026 | BRP SRD est un système de référence : pas de personnage de démonstration. | [registre](../../Planning/2026-08-23-chantiers-gares.md) § 355 |
 | 17/12/2026 | Le cerveau Obsidian s'ouvre sur la racine du dépôt ; `documentation/Cerveau/Notes-de-David/` est à David, les agents n'y écrivent pas. | [registre](../../Planning/2026-08-23-chantiers-gares.md) § 358 |
+| 17/12/2026 | Étape 4, option C : **les en-têtes des notes décrivent, le registre seul dit l'état.** Un en-tête porte `title`, `date`, `type`, `jeux`, `modules`, jamais un statut ; les tableaux d'Obsidian se tirent de là. | [registre](../../Planning/2026-08-23-chantiers-gares.md) § 358, `scripts/cerveau/en-tetes-des-notes.mjs` |
 
 ## Les données et les essais
 

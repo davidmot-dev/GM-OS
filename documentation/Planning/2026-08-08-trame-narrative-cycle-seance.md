@@ -1,3 +1,10 @@
+---
+title: "Trame narrative et cycle de séance"
+date: 2026-08-08
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame narrative et cycle de séance
 
 **Date :** 2026-08-08

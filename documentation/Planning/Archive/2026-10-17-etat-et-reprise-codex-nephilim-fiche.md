@@ -1,3 +1,10 @@
+---
+title: "État et reprise — fiche Nephilim enrichie, 17/10/2026"
+date: 2026-10-17
+type: note-du-jour
+jeux: ["Nephilim Légende"]
+modules: ["Fiches-de-personnage"]
+---
 # État et reprise — fiche Nephilim enrichie, 17/10/2026
 
 **État actualisé au commit demandé :** intégration réalisée dans `6be8ff1a` par Claude Code ;

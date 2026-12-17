@@ -1,3 +1,10 @@
+---
+title: "Les icônes des notions de jeu (santé mentale, humanité, promotion) — spécification, 06/12/2026"
+date: 2026-12-06
+type: chantier
+jeux: []
+modules: []
+---
 # Les icônes des notions de jeu (santé mentale, humanité, promotion) — spécification, 06/12/2026
 
 > Demande de David (06/12), en traitant la ligne 12 du registre (refonte de l'interface, « À trancher

@@ -1,3 +1,10 @@
+---
+title: "Vidéo des trois modules Alien — état et reprise Codex, 15/11/2026"
+date: 2026-11-15
+type: note-du-jour
+jeux: ["Alien"]
+modules: ["Modules-du-jeu"]
+---
 # Vidéo des trois modules Alien — état et reprise Codex, 15/11/2026
 
 David : « tu me refait une vidéeo avec playwright sur l'utilisation du module externe

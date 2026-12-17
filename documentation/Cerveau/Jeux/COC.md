@@ -53,6 +53,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Le livre complet est sur le NAS ; `docs/Reference/COC/` n'en tenait qu'un extrait. Page PDF = imprimée + 3.
 - Le pilote forgé exigeait 10 réussites d'un d20 ; `libelleSur` doit viser un champ de la même section ; cases de santé alignées sur la fiche.
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce jeu, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Notes de Chroniques Oubliées Contemporain"
+    filters:
+      and:
+        - 'jeux.contains("Chroniques Oubliées Contemporain")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [pilotes et jets](../Lecons/Pilotes-et-jets.md) · [lire un livre de jeu](../Lecons/Lire-un-livre-de-jeu.md)

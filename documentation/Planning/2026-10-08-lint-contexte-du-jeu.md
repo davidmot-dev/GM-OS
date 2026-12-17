@@ -1,3 +1,10 @@
+---
+title: "Huitième lot du lint — contexte des chargements du jeu"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Huitième lot du lint — contexte des chargements du jeu
 
 David demande le 08/10 **« commit, pousse et passe à l'étape suivante (GM-OS est

@@ -1,3 +1,10 @@
+---
+title: "Septième lot du lint — saisies React"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Septième lot du lint — saisies React
 
 David demande le 08/10 **« commit, pousse et passe à l'étape suivante (GM-OS est

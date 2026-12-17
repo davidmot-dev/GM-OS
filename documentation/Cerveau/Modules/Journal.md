@@ -34,6 +34,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Le motif récurrent du module : plusieurs écrivains pour une même donnée (onzième lecteur dissident de la santé).
 - `tsc --noEmit` ne vérifie rien ici : `npx tsc -b` ([essais](../Lecons/Essais-et-verification.md)).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Le Journal de séance"
+    filters:
+      and:
+        - 'modules.contains("Journal")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [méthode](../Lecons/Methode.md) · [essais et vérification](../Lecons/Essais-et-verification.md)

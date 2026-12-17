@@ -1,3 +1,10 @@
+---
+title: "Chantier Nephilim — les Sciences occultes et les Vécus"
+date: 2026-10-17
+type: chantier
+jeux: ["Nephilim Légende"]
+modules: []
+---
 # Chantier Nephilim — les Sciences occultes et les Vécus
 
 Ouvert le 2026-10-17. David : *« note comme chantier Nephilim, prendre en compte la Magie, la

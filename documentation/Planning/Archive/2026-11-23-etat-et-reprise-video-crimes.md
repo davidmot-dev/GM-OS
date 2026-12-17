@@ -1,3 +1,10 @@
+---
+title: "État et reprise — vidéo Crimes — 23/11/2026"
+date: 2026-11-23
+type: note-du-jour
+jeux: ["Crimes"]
+modules: []
+---
 # État et reprise — vidéo Crimes — 23/11/2026
 
 **Terminé : vidéo explicative Crimes 2 livrée**, 16 min 47 s, textes français sans voix.

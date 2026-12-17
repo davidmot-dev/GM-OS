@@ -72,6 +72,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Les tablettes suivent le thème du PC ; le matériel est hétéroclite (de 360 à 1 180 px) (décision du 04/10, [registre](../../Planning/2026-08-23-chantiers-gares.md) § 123).
 - Tout pilote ou module qui change la tablette met à jour la page du jeu dans les guides des joueurs (consigne du 14/12).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Tablettes, Player Hub et télécommande"
+    filters:
+      and:
+        - 'modules.contains("Tablettes")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [tablettes et réseau](../Lecons/Tablettes-et-reseau.md)

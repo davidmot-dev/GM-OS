@@ -1,3 +1,10 @@
+---
+title: "Le plafond du RAG — la mesure, enfin"
+date: 2026-08-23
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # Le plafond du RAG — la mesure, enfin
 
 **Nature de ce document : un relevé.** Il ne propose rien qu'il n'ait mesuré, et il dit sa méthode

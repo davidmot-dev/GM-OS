@@ -59,7 +59,8 @@ cas de doute, demande à David avant d'agir.**
 > **Codex aussi s'en sert** : une page par module (`Cerveau/Modules/`) et par jeu (`Cerveau/Jeux/`) à
 > lire avant d'y toucher ; les [leçons](documentation/Cerveau/Lecons/INDEX.md) et les
 > [décisions de David](documentation/Cerveau/Decisions/INDEX.md), sorties de la mémoire privée de Claude.
-> Une leçon ou une décision nouvelle s'y écrit, par l'un ou l'autre agent.
+> Une leçon ou une décision nouvelle s'y écrit, par l'un ou l'autre agent. Une note de `Planning/` naît
+> avec son en-tête descriptif, **jamais un statut** (`node scripts/cerveau/en-tetes-des-notes.mjs --ecrire`).
 
 ## Ce qui est interdit, et pourquoi
 

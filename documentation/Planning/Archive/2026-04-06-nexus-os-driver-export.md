@@ -1,3 +1,10 @@
+---
+title: "Nexus-OS v2 : Export de Drivers (GameDrivers)"
+date: 2026-04-06
+type: chantier
+jeux: []
+modules: ["Donnees-et-sauvegarde"]
+---
 # Nexus-OS v2 : Export de Drivers (GameDrivers)
 
 **Date :** 06 Avril 2026

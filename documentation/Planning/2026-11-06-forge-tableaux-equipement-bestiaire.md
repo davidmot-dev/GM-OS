@@ -1,3 +1,10 @@
+---
+title: "La Forge écrit des tableaux lisibles — équipement et bestiaire — plan du 06/11/2026"
+date: 2026-11-06
+type: chantier
+jeux: []
+modules: ["Forge-des-systemes", "Table-OS-et-butin"]
+---
 # La Forge écrit des tableaux lisibles — équipement et bestiaire — plan du 06/11/2026
 
 **Statut** : plan tranché par David le 06/11 (§ « Décisions de David »). **F1, F5 et F2 livrés le

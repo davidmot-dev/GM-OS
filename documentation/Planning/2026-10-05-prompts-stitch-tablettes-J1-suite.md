@@ -1,3 +1,10 @@
+---
+title: "T3 — prompts Inventaire et Cartes, suite de J1"
+date: 2026-10-05
+type: maquette
+jeux: []
+modules: ["Tablettes", "Interface"]
+---
 # T3 — prompts Inventaire et Cartes, suite de J1
 
 David retient Accueil et Direct le 05/10/2026 : « je suis satisfait continue ».

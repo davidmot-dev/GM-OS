@@ -1,3 +1,10 @@
+---
+title: "RdD — R5, R6 et R7, 19/10/2026"
+date: 2026-10-19
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # RdD — R5, R6 et R7, 19/10/2026
 
 David : **« maintenant on va finir R5, R6, R7 »**, puis **« gm-os est fermé »**

@@ -1,3 +1,10 @@
+---
+title: "État et reprise — Alien A3"
+date: 2026-10-21
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # État et reprise — Alien A3
 
 **21/10/2026, Codex.** Suite de la demande « ok A2 est testé c'est bien, on fait A3 ».

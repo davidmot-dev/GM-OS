@@ -1,3 +1,10 @@
+---
+title: "État et reprise — nuit du 2026-09-17 au 18, **la journée et la soirée du 18**"
+date: 2026-09-18
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — nuit du 2026-09-17 au 18, **la journée et la soirée du 18**
 
 > **Base saine.** `tsc -b` propre, **5 418 tests Vitest** et **195 tests E2E** (192 de

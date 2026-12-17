@@ -1,3 +1,10 @@
+---
+title: "Trame — déplacer les connexions sur les quatre côtés"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame — déplacer les connexions sur les quatre côtés
 
 **07/10/2026, suite du chantier § 124.** David signale : « je n'arrive pas à déplacer

@@ -58,6 +58,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Un module neuf prend l'habillage du module existant du même jeu ; ses feuilles vivent dans `outils/`.
 - Piège Playwright : `getByLabel` sur un `<select>`.
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Les modules du jeu"
+    filters:
+      and:
+        - 'modules.contains("Modules-du-jeu")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [pilotes et jets](../Lecons/Pilotes-et-jets.md) · [interface et Stitch](../Lecons/Interface-et-Stitch.md)

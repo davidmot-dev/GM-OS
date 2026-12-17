@@ -1,3 +1,10 @@
+---
+title: "Jalon : Stabilisation de la Localisation - Forge de Règles"
+date: 2026-04-18
+type: chantier
+jeux: []
+modules: ["Forge-des-systemes"]
+---
 # Jalon : Stabilisation de la Localisation - Forge de Règles
 **Date :** 18 Avril 2026
 **Statut :** ✅ **CLOS le 2026-08-31**

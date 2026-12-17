@@ -1,3 +1,10 @@
+---
+title: "Fiabilité du Cortex Tactique et de ses entrées de combat"
+date: 2026-08-07
+type: chantier
+jeux: []
+modules: ["Combat-OS", "Oracle-et-IA"]
+---
 # Fiabilité du Cortex Tactique et de ses entrées de combat
 
 **Date :** 2026-08-07

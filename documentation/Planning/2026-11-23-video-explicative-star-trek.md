@@ -1,3 +1,10 @@
+---
+title: "Star Trek Adventures 2e — vidéo livrée le 23/11/2026"
+date: 2026-11-23
+type: video
+jeux: ["Star Trek Adventures"]
+modules: []
+---
 # Star Trek Adventures 2e — vidéo livrée le 23/11/2026
 
 [Film MP4 — 11 min 04 s](../../output/videos-explicatives/star-trek/2026-11-23-r1/livraison/Star-Trek-Adventures-2e-GM-OS.mp4) · [Notice](../../output/videos-explicatives/star-trek/2026-11-23-r1/livraison/LIRE-MOI.md) · [Rapport pédagogique](../../output/videos-explicatives/star-trek/2026-11-23-r1/livraison/verification-pedagogique.md).

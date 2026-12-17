@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 15/10/2026 — Alien et Tablet Hub"
+date: 2026-10-15
+type: note-du-jour
+jeux: ["Alien"]
+modules: ["Tablettes"]
+---
 # État et reprise — 15/10/2026 — Alien et Tablet Hub
 
 ## Demande

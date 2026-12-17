@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 01/11/2026"
+date: 2026-11-01
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 01/11/2026
 
 ## Ce que la session a produit

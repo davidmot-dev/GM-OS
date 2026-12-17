@@ -1,3 +1,10 @@
+---
+title: "État et reprise — le 2026-09-25, **la carte d'un moment, la garde qui manquait à la carte, et une trame qui se range**"
+date: 2026-09-25
+type: note-du-jour
+jeux: []
+modules: ["Trame", "Storyboard"]
+---
 # État et reprise — le 2026-09-25, **la carte d'un moment, la garde qui manquait à la carte, et une trame qui se range**
 
 > **Base saine.** `tsc -b` propre, **5 979 essais Vitest** (467 fichiers, 1 ignoré), la validation

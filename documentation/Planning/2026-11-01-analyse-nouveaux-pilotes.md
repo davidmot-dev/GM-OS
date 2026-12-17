@@ -1,3 +1,10 @@
+---
+title: "Analyse des améliorations — RuneQuest, Degenesis, COC et Shadowrun Anarchy"
+date: 2026-11-01
+type: audit
+jeux: ["Chroniques Oubliées Contemporain", "Degenesis", "RuneQuest", "Shadowrun Anarchy"]
+modules: []
+---
 # Analyse des améliorations — RuneQuest, Degenesis, COC et Shadowrun Anarchy
 
 David, le 01/11/2026 : « peux-tu faire une analyse pour identifié les améliorations des nouveaux

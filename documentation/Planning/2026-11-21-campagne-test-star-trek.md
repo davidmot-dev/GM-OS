@@ -1,3 +1,10 @@
+---
+title: "Star Trek Adventures 2e — Les Voix de Nacre"
+date: 2026-11-21
+type: recette
+jeux: ["Star Trek Adventures"]
+modules: ["Voice-OS"]
+---
 # Star Trek Adventures 2e — Les Voix de Nacre
 
 Livraison du 21/11/2026, à la demande de David avec **GM-OS Campagnes de test**, puis « continue ». **LOT PRÉPARÉ**, sans import dans la fenêtre Electron ni recette humaine. Aucune modification applicative, de pilote ou de données personnelles par cette livraison, aucun service réseau lancé, aucun Git d’écriture.

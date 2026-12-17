@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 2026-10-05"
+date: 2026-10-05
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 2026-10-05
 
 David a demandé : « termine T0 côté meneur ». Le relevé de la télécommande est dans

@@ -1,3 +1,10 @@
+---
+title: "La Forge Système, dérivée du corpus — plan du 2026-08-11"
+date: 2026-08-11
+type: chantier
+jeux: []
+modules: ["Forge-des-systemes"]
+---
 # La Forge Système, dérivée du corpus — plan du 2026-08-11
 
 Écrit pour être lu à froid. Fait suite à `2026-08-10-soiree-premiere-forge.md`, dont le § 1 quater

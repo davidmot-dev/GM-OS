@@ -1,3 +1,10 @@
+---
+title: "Améliorations possibles de NOC — 19/10/2026"
+date: 2026-10-19
+type: chantier
+jeux: ["NOC"]
+modules: []
+---
 # Améliorations possibles de NOC — 19/10/2026
 
 > **Repris le 25/10/2026** à la demande de David : voir le

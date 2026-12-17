@@ -1,3 +1,10 @@
+---
+title: "Rêve de Dragon — R1 fatigue et état général, 18/10/2026"
+date: 2026-10-18
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # Rêve de Dragon — R1 fatigue et état général, 18/10/2026
 
 Registre § 141, suite de la [consolidation R0](2026-10-18-etat-et-reprise-codex-rdd-r0.md).

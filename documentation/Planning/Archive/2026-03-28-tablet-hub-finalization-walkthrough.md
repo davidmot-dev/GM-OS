@@ -1,3 +1,10 @@
+---
+title: "Walkthrough : Finalisation du Tablet HUB & Deep Sync"
+date: 2026-03-28
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # Walkthrough : Finalisation du Tablet HUB & Deep Sync
 
 Ce document retrace la fin de la Phase 2 et le début de la Phase 3 de la refonte du Tablet Hub (28 Mars 2026).

@@ -1,3 +1,10 @@
+---
+title: "Campagnes de recette NOC — 25/10/2026"
+date: 2026-10-25
+type: recette
+jeux: ["NOC"]
+modules: []
+---
 # Campagnes de recette NOC — 25/10/2026
 
 David demande, après le lot Cthulhu Hack : **« tu peux faire une campagne NOC rattaché au même

@@ -1,3 +1,10 @@
+---
+title: "COC2 — campagnes de recette, 31/10/2026"
+date: 2026-10-31
+type: recette
+jeux: ["Chroniques Oubliées Contemporain"]
+modules: []
+---
 # COC2 — campagnes de recette, 31/10/2026
 
 Demande de David : « utilise le plugin GM-OS Campagnes de test et Crée les campagnes de test

@@ -1,3 +1,9 @@
+---
+title: "🔱 Blueprint : Refonte Architecturale de Session-OS"
+type: chantier
+jeux: []
+modules: ["Session-OS", "Interface"]
+---
 # 🔱 Blueprint : Refonte Architecturale de Session-OS
 
 Ce document détaille la stratégie de modernisation du module `Session-OS`, visant à décomposer le store monolithique et à simplifier le dashboard.

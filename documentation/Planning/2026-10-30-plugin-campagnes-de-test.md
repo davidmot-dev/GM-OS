@@ -1,3 +1,10 @@
+---
+title: "Plugin GM-OS Campagnes de test — livraison du 30/10/2026"
+date: 2026-10-30
+type: chantier
+jeux: []
+modules: []
+---
 # Plugin GM-OS Campagnes de test — livraison du 30/10/2026
 
 Demande de David : « Tu m'as créé des campagnes de Tests pour GM-OS, notamment pour Rêve de Dragon, Nephilim, Barbarian of Lemuria. Je voudrais que tu me crées un plugin pour systèmatiser cette création vers d'autres jeu. »

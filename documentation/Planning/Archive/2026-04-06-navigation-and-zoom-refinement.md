@@ -1,3 +1,10 @@
+---
+title: "📜 Historique : Raffinement de la Navigation & Zoom Tactique (6 Avril 2026)"
+date: 2026-04-06
+type: chantier
+jeux: []
+modules: []
+---
 # 📜 Historique : Raffinement de la Navigation & Zoom Tactique (6 Avril 2026)
 
 Ce document archive les travaux réalisés pour stabiliser l'expérience utilisateur du MJ dans Session-OS et Map-OS.

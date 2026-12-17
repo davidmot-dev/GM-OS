@@ -1,3 +1,10 @@
+---
+title: "Brancher le pilote dans les modules — état des lieux du 2026-08-14"
+date: 2026-08-14
+type: chantier
+jeux: []
+modules: ["Modules-du-jeu"]
+---
 # Brancher le pilote dans les modules — état des lieux du 2026-08-14
 
 Écrit pour être lu à froid. Fait suite à `2026-08-11-forge-systeme-derivee-du-corpus.md`, dont les

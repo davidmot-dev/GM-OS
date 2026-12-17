@@ -1,3 +1,10 @@
+---
+title: "Delta Green — index et table des matières — 12/11/2026"
+date: 2026-11-12
+type: chantier
+jeux: ["Delta Green"]
+modules: []
+---
 # Delta Green — index et table des matières — 12/11/2026
 
 David prépare un pilote Delta Green et demande à GM-OS Studio de créer l’index et la table des

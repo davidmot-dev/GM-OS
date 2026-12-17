@@ -1,3 +1,10 @@
+---
+title: "Guide des essais — la recette automatique, puis ce qui reste à l'œil"
+date: 2026-12-16
+type: guide
+jeux: []
+modules: []
+---
 # Guide des essais — la recette automatique, puis ce qui reste à l'œil
 
 > Demande de David, 16/12/2026 : « peux-tu faire les tests UAT avec Playwright et me donner un

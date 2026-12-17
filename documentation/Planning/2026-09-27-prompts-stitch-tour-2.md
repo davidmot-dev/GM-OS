@@ -1,3 +1,10 @@
+---
+title: "Prompts pour Stitch — le deuxième tour (prompts 10 à 17)"
+date: 2026-09-27
+type: maquette
+jeux: []
+modules: ["Interface"]
+---
 # Prompts pour Stitch — le deuxième tour (prompts 10 à 17)
 
 **Pour** : David, qui colle ces prompts dans Stitch avec les captures de la vitrine.

@@ -1,3 +1,10 @@
+---
+title: "Rappel d'un jet dû par une jauge — idées reprises de GM Codex, lot 2 — spécification, 11/11/2026"
+date: 2026-11-11
+type: chantier
+jeux: []
+modules: ["Dice-OS", "Clock-OS"]
+---
 # Rappel d'un jet dû par une jauge — idées reprises de GM Codex, lot 2 — spécification, 11/11/2026
 
 > Demande de David (11/11) : « tout est testé c'est bon, on va faire le lot 2 » — le lot 2 de

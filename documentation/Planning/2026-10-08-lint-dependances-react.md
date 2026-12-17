@@ -1,3 +1,10 @@
+---
+title: "Lint — premier lot : dépendances React, 08/10/2026"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Lint — premier lot : dépendances React, 08/10/2026
 
 David demande **« ok on commence suivant ton ordre »** après l'

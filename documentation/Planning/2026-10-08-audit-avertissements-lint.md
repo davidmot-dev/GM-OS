@@ -1,3 +1,10 @@
+---
+title: "Audit des 540 avertissements du lint — 08/10/2026"
+date: 2026-10-08
+type: audit
+jeux: []
+modules: []
+---
 # Audit des 540 avertissements du lint — 08/10/2026
 
 Demande de David : **« peux-tu revoir les 540 avertissements et me faire un

@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 17/11/2026"
+date: 2026-11-17
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 17/11/2026
 
 ## Vampire V5 — quatre ateliers GM-OS Studio livrés

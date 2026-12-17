@@ -1,3 +1,10 @@
+---
+title: "Traveller — « Garde Haute : armes lourdes, flottes et escadrons » (TRV-M5) — spécification, 28/11/2026"
+date: 2026-11-28
+type: chantier
+jeux: ["Traveller"]
+modules: []
+---
 # Traveller — « Garde Haute : armes lourdes, flottes et escadrons » (TRV-M5) — spécification, 28/11/2026
 
 > Demande de David (28/11) : « ok tout est bon, fais le lot de garde haute ensuite commit et pousse ».

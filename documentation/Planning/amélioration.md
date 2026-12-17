@@ -1,3 +1,9 @@
+---
+title: "🚀 GM-OS (Electron, série 6.x) : Roadmap & Stratégie"
+type: chantier
+jeux: []
+modules: []
+---
 # 🚀 GM-OS (Electron, série 6.x) : Roadmap & Stratégie
 
 > [!WARNING]

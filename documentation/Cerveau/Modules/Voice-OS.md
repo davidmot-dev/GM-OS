@@ -40,6 +40,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Six causes muettes derrière « le son se coupe ou sature » ; les calibrations se font sur la voix brute ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 7).
 - Le ducking pouvait ne jamais se brancher, et se taisait ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 23).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Voice-OS — la voix"
+    filters:
+      and:
+        - 'modules.contains("Voice-OS")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [Windows et outillage](../Lecons/Windows-et-outillage.md)

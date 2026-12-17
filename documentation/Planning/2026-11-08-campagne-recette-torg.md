@@ -1,3 +1,10 @@
+---
+title: "Torg — Les Balises de l’Aube, campagne de recette complète"
+date: 2026-11-08
+type: recette
+jeux: ["Torg Eternity"]
+modules: []
+---
 # Torg — Les Balises de l’Aube, campagne de recette complète
 
 David, 08/11/2026 : « peux-tu créer une campagne de test pour TORG dans le même style que pour COC ».

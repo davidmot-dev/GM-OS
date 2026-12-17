@@ -1,3 +1,10 @@
+---
+title: "Map-OS — vidéo détaillée livrée le 19/11/2026"
+date: 2026-11-19
+type: video
+jeux: []
+modules: ["Map-OS"]
+---
 # Map-OS — vidéo détaillée livrée le 19/11/2026
 
 **Livré : MP4 contrôlé de 18 min 42,48 s, 46 séquences et 13 chapitres.** David invoque GM-OS Vidéos explicatives « sur le module Map-OS en détail ». Préférences conservées : textes français, sans voix, rythme plus vif de la vidéo Alien. Dossier : `output/videos-explicatives/map-os/2026-11-19-r1/`.

@@ -1,3 +1,10 @@
+---
+title: "Symbaroum — audit du pilote et améliorations proposées"
+date: 2026-10-20
+type: chantier
+jeux: ["Symbaroum"]
+modules: []
+---
 # Symbaroum — audit du pilote et améliorations proposées
 
 Audit de Codex, **20 octobre 2026**, à la demande de David : « vérifier les améliorations

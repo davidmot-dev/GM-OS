@@ -1,3 +1,10 @@
+---
+title: "Walkthrough : Raffinement Inventaire & Stabilisation Hub (9 Avril 2026)"
+date: 2026-04-09
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # Walkthrough : Raffinement Inventaire & Stabilisation Hub (9 Avril 2026)
  
 Ce walkthrough détaille les améliorations apportées au Tablet Hub pour offrir une expérience plus fluide et robuste.

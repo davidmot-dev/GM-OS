@@ -1,3 +1,10 @@
+---
+title: "?tat et reprise ? 18/11/2026"
+date: 2026-11-18
+type: note-du-jour
+jeux: []
+modules: []
+---
 # ?tat et reprise ? 18/11/2026
 
 ## Delta Green ? vid?o explicative livr?e

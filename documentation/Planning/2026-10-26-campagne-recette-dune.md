@@ -1,3 +1,10 @@
+---
+title: "Campagnes de recette Dune — 26/10/2026"
+date: 2026-10-26
+type: recette
+jeux: ["Dune"]
+modules: []
+---
 # Campagnes de recette Dune — 26/10/2026
 
 David : « tu peux faire une campagne de Dune rattaché au même Joueurs, n’oublie pas de créer

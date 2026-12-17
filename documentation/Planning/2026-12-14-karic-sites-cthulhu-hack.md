@@ -1,3 +1,10 @@
+---
+title: "Karic Sites JDR — Cthulhu Hack, 14 décembre 2026"
+date: 2026-12-14
+type: site
+jeux: ["Cthulhu Hack"]
+modules: []
+---
 # Karic Sites JDR — Cthulhu Hack, 14 décembre 2026
 
 Demande de David : Karic Sites JDR pour Cthulhu Hack, vidéo `jMbVbyVWegw`, podcast `cthulhu_hack_et_la_mecanique_d` et références `docs/Reference/CH`. Après la maquette et la confirmation de la partie Tablette, David : **« ok publie »**. L’autorisation couvre les quatre pages WordPress, le guide externe et les commandes Git nécessaires dans son dépôt séparé.

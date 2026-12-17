@@ -1,3 +1,10 @@
+---
+title: "Correspondance fiche ↔ gabarit — Blade Runner"
+date: 2026-08-24
+type: chantier
+jeux: ["Blade Runner"]
+modules: ["Fiches-de-personnage"]
+---
 # Correspondance fiche ↔ gabarit — Blade Runner
 
 **Brouillon à vérifier par David.** Produit le 2026-08-24 pour répondre à une

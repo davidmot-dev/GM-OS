@@ -40,6 +40,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - « Ça reste en flash » ne veut pas dire « ce sera là » : le dossier des icônes s'est vidé le soir même, et un appareil qui vient de démarrer refuse les écritures.
 - Le pont des boutons passe par `mediaPort` ([les deux ports](../Lecons/Tablettes-et-reseau.md)).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "L'afficheur de table Ulanzi"
+    filters:
+      and:
+        - 'modules.contains("Ulanzi")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [tablettes et réseau](../Lecons/Tablettes-et-reseau.md)

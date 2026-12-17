@@ -1,3 +1,10 @@
+---
+title: "Vidéo Traveller — état et reprise, 01/12/2026"
+date: 2026-12-01
+type: note-du-jour
+jeux: ["Traveller"]
+modules: []
+---
 # Vidéo Traveller — état et reprise, 01/12/2026
 
 **Suite du 03/12 :** David demande le commit NOC/Traveller/campagnes. La livraison finale et ses

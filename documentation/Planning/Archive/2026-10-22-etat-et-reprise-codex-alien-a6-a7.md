@@ -1,3 +1,10 @@
+---
+title: "État et reprise — Alien A6/A7, 22/10/2026"
+date: 2026-10-22
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # État et reprise — Alien A6/A7, 22/10/2026
 
 **Travail commencé le 21/10/2026, poursuivi le 22/10, Codex.** David :

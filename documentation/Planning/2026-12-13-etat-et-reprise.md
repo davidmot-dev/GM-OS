@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 13/12/2026 (soir)"
+date: 2026-12-13
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 13/12/2026 (soir)
 
 > Claude Code. Sujets du soir : les deux constats Blade Runner du 07/11, la relecture des corpus

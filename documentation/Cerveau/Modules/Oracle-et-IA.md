@@ -53,6 +53,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Un modèle pour préparer, un autre pour jouer ; la contrainte de 20 lignes ne vaut que pour le modèle de séance (décision du 03/10).
 - L'Oracle ouvre le livre à la page ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 327).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "L'Oracle, Cortex-OS et l'IA"
+    filters:
+      and:
+        - 'modules.contains("Oracle-et-IA")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [IA, Oracle et Forge](../Lecons/IA-et-Oracle.md)

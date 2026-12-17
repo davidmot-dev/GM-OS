@@ -1,3 +1,10 @@
+---
+title: "État et reprise — plugin d’identité visuelle, 17/10/2026"
+date: 2026-10-17
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — plugin d’identité visuelle, 17/10/2026
 
 Note limitée au travail de Codex. Les développements GM-OS en cours dans `src/`, `electron/`

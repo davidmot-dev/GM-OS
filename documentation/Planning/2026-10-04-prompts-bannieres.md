@@ -1,3 +1,10 @@
+---
+title: "Les prompts des bannières de jeu — l'en-tête de Session-OS"
+date: 2026-10-04
+type: maquette
+jeux: []
+modules: ["Session-OS"]
+---
 # Les prompts des bannières de jeu — l'en-tête de Session-OS
 
 **Demandés par David** le 2026-10-03 (le prompt générique, Cthulhu Hack et Blade Runner) et le

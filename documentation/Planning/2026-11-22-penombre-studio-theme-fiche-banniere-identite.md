@@ -1,3 +1,10 @@
+---
+title: "Pénombre — quatre ateliers GM-OS Studio"
+date: 2026-11-22
+type: chantier
+jeux: ["Pénombre"]
+modules: ["Fiches-de-personnage", "Interface"]
+---
 # Pénombre — quatre ateliers GM-OS Studio
 
 Demande de David le 22 novembre 2026 : « fais-moi le thème, la fiche de personnage, la bannière et l’identité visuelle de pénombre », sources dans `docs/Reference/Pénombre/`. Ateliers accueil, thème, fiche, bannière et identité du plugin lus ; contrats courants du dépôt appliqués. La demande explicite de ces ateliers autorise cette production dans le dépôt. Aucune modification de l’application ou d’un pilote.

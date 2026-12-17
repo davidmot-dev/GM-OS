@@ -1,3 +1,10 @@
+---
+title: "Cadrage du dernier jet — lot 40 — 09/10/2026"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: ["Dice-OS"]
+---
 # Cadrage du dernier jet — lot 40 — 09/10/2026
 
 David demande « fais le 3 » : corriger le cadrage de la capture du dernier jet

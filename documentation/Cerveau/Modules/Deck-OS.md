@@ -49,6 +49,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - La liste « Donner à » du meneur ne filtre **pas** par connexion, exprès. Un paquet se filtre par jeu **et** par ouverture : règle unique dans `paquetsDuJeu.ts` ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 60).
 - Torg : rôles `action` et `destin` ; la carte d'Action se décrit une fois.
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Deck-OS — les cartes"
+    filters:
+      and:
+        - 'modules.contains("Deck-OS")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [tablettes et réseau](../Lecons/Tablettes-et-reseau.md)

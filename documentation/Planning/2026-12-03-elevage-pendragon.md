@@ -1,3 +1,10 @@
+---
+title: "L'élevage des chevaux de Pendragon — spécification, 03/12/2026"
+date: 2026-12-03
+type: chantier
+jeux: ["Pendragon"]
+modules: []
+---
 # L'élevage des chevaux de Pendragon — spécification, 03/12/2026
 
 > Demande de David (03/12) : « ok fait l'élevage », après « tout est testé » (§§ 310-311) ; c'était l'un

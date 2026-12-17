@@ -1,3 +1,10 @@
+---
+title: "T6 · Validation des tablettes par David — 2026-10-07"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # T6 · Validation des tablettes par David — 2026-10-07
 
 Après l'explication de T6 comme les essais sur les vrais appareils, David confirme :

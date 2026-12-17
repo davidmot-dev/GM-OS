@@ -1,3 +1,10 @@
+---
+title: "RuneQuest — frapper un esprit, et le butin de l'esprit vaincu — spécification, 04/12/2026"
+date: 2026-12-04
+type: chantier
+jeux: ["RuneQuest"]
+modules: ["Table-OS-et-butin"]
+---
 # RuneQuest — frapper un esprit, et le butin de l'esprit vaincu — spécification, 04/12/2026
 
 > Demande de David (04/12) : « Continue Runequest », après la clôture du combat spirituel

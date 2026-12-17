@@ -1,3 +1,10 @@
+---
+title: "Vingt-troisième lot du lint — interfaces et fiches"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: ["Fiches-de-personnage", "Interface"]
+---
 # Vingt-troisième lot du lint — interfaces et fiches
 
 Le 08/10, David demande **« commit et passe à l'étape suivante (GM-OS est

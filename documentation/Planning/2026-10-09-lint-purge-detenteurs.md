@@ -1,3 +1,10 @@
+---
+title: "Trentième lot du lint — tests de purge/détenteurs"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: ["Donnees-et-sauvegarde"]
+---
 # Trentième lot du lint — tests de purge/détenteurs
 
 David demande **« commit et passe à l'étape suivante (GM-OS est éteint) »**.

@@ -1,3 +1,10 @@
+---
+title: "RuneQuest — possession et exorcisme — spécification, 05/12/2026"
+date: 2026-12-05
+type: chantier
+jeux: ["RuneQuest"]
+modules: []
+---
 # RuneQuest — possession et exorcisme — spécification, 05/12/2026
 
 > Demande de David (05/12) : « On continue les modules RuneQuest ? », puis « Possession,

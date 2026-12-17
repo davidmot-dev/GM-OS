@@ -1,3 +1,10 @@
+---
+title: "Relecture du corpus de Crimes (C0) — 23 octobre 2026"
+date: 2026-10-23
+type: chantier
+jeux: ["Crimes"]
+modules: ["Forge-des-systemes"]
+---
 # Relecture du corpus de Crimes (C0) — 23 octobre 2026
 
 **Demande de David, le 23/10/2026** : *« on va commencer par C0 »*. Lot C0 du

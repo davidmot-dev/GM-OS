@@ -1,3 +1,10 @@
+---
+title: "Campagnes de recette ALIEN — 26/10/2026"
+date: 2026-10-26
+type: recette
+jeux: ["Alien"]
+modules: []
+---
 # Campagnes de recette ALIEN — 26/10/2026
 
 David : « tu peux faire une campagne Alien rattaché au même Joueurs, n’oublie pas de créer des

@@ -1,3 +1,10 @@
+---
+title: "L'écran « Scène en cours » — plan du 11/10/2026"
+date: 2026-10-11
+type: chantier
+jeux: []
+modules: []
+---
 # L'écran « Scène en cours » — plan du 11/10/2026
 
 **Né du débriefing de la première séance jouée** (11/10). Trois constats du § 1 bis du

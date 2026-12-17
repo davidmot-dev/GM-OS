@@ -1,3 +1,10 @@
+---
+title: "Delta Green — Les dossiers de la pluie"
+date: 2026-11-12
+type: recette
+jeux: ["Delta Green"]
+modules: []
+---
 # Delta Green — Les dossiers de la pluie
 
 Demande de David : « GM-OS Campagnes de test pour Delta Green », le 12/11/2026.

@@ -1,3 +1,9 @@
+---
+title: "Plan d'Implémentation : Dice-OS v5"
+type: chantier
+jeux: []
+modules: ["Dice-OS"]
+---
 # Plan d'Implémentation : Dice-OS v5
 
 Migration du module de lancer de dés vers l'architecture GM-OS v5 (React, TypeScript, Zustand, Tailwind).

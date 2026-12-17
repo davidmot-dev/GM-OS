@@ -1,3 +1,10 @@
+---
+title: "Reprise — Alien A2, 20 octobre 2026"
+date: 2026-10-20
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # Reprise — Alien A2, 20 octobre 2026
 
 David valide A0/A1 (« ok j'ai fais le test c'est bien »), demande de consigner les

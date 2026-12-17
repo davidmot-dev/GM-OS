@@ -1,3 +1,10 @@
+---
+title: "NOC, Traveller et campagnes de test — commits du 03/12/2026"
+date: 2026-12-03
+type: chantier
+jeux: ["NOC", "Traveller"]
+modules: []
+---
 # NOC, Traveller et campagnes de test — commits du 03/12/2026
 
 David : « commit NOC, Traveller et les campagnes de test ». Trois sujets séparés sur production,

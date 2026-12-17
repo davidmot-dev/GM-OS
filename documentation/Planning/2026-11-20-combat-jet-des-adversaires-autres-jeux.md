@@ -1,3 +1,10 @@
+---
+title: "Combat-OS — le jet des adversaires pour les autres jeux — spécification, 20/11/2026"
+date: 2026-11-20
+type: chantier
+jeux: []
+modules: ["Dice-OS", "Combat-OS"]
+---
 # Combat-OS — le jet des adversaires pour les autres jeux — spécification, 20/11/2026
 
 > Demande de David (20/11) : « est-ce que le module combat os a été revu pour tous les drivers ? »,

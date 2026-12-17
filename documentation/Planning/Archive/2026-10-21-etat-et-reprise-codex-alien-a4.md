@@ -1,3 +1,10 @@
+---
+title: "État et reprise — Alien A4"
+date: 2026-10-21
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # État et reprise — Alien A4
 
 **21/10/2026, Codex.** David demande « reprend le travail, on va reprendre avec A4 »

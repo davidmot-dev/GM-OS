@@ -1,3 +1,10 @@
+---
+title: "T1 — l'apparence du PC voyage jusqu'aux tablettes (2026-10-05)"
+date: 2026-10-05
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # T1 — l'apparence du PC voyage jusqu'aux tablettes (2026-10-05)
 
 David a demandé « fait la phase T1 » après les relevés T0. GM-OS était arrêté avant toute

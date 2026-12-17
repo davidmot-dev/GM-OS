@@ -1,3 +1,10 @@
+---
+title: "Rêve de Dragon — finir le pilote contre le livre 2.3.1"
+date: 2026-10-24
+type: chantier
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # Rêve de Dragon — finir le pilote contre le livre 2.3.1
 
 Claude Code, **24 octobre 2026**, à la demande de David : « on va finir reve de dragons, le manuel est

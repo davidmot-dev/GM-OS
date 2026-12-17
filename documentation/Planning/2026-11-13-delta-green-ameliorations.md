@@ -1,3 +1,10 @@
+---
+title: "Delta Green — les cinq suites du pilote, 13/11/2026"
+date: 2026-11-13
+type: chantier
+jeux: ["Delta Green"]
+modules: []
+---
 # Delta Green — les cinq suites du pilote, 13/11/2026
 
 > David : « tu veux bien faire les améliorations de Delta Green du fichier améliorations tous les pilotes ».

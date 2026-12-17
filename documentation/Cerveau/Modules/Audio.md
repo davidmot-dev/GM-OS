@@ -62,6 +62,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Le son saccadé venait de deux enceintes Bluetooth sur une seule radio ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 111) ; cent allers-retours IPC par seconde ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 110).
 - MIDI : « MIDI branché » ne prouve aucun flux ; le contrôleur est un Pocket Pad ; Windows MIDI Services tourne sur la préversion 26300. Demander d'abord si les pastilles déjà attribuées répondent.
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Music-OS, Ambient-OS, Sound-OS et la tour de contrôle"
+    filters:
+      and:
+        - 'modules.contains("Audio")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [Windows et outillage](../Lecons/Windows-et-outillage.md) · [données et persistance](../Lecons/Donnees-et-persistance.md)

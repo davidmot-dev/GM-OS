@@ -1,3 +1,10 @@
+---
+title: "RdD — la fiche HTML du Livret du voyageur raccordée à GM-OS, 19/10/2026"
+date: 2026-10-19
+type: chantier
+jeux: ["Rêve de Dragon"]
+modules: ["Fiches-de-personnage"]
+---
 # RdD — la fiche HTML du Livret du voyageur raccordée à GM-OS, 19/10/2026
 
 Claude Code, à la demande de David : *« la fiche html de reve de dragon est là, il faut la connecter à

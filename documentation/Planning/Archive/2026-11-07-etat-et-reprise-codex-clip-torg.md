@@ -1,3 +1,10 @@
+---
+title: "État et reprise Codex — clip Torg, 07/11/2026"
+date: 2026-11-07
+type: note-du-jour
+jeux: ["Torg Eternity"]
+modules: []
+---
 # État et reprise Codex — clip Torg, 07/11/2026
 
 ## Ce qui est livré

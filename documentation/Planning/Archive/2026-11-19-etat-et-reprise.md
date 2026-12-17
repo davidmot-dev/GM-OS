@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 19 novembre 2026"
+date: 2026-11-19
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 19 novembre 2026
 
 ## Vidéo Rêve de Dragon livrée

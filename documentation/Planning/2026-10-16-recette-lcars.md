@@ -1,3 +1,10 @@
+---
+title: "Recette LCARS native — L7"
+date: 2026-10-16
+type: recette
+jeux: ["Star Trek Adventures"]
+modules: []
+---
 # Recette LCARS native — L7
 
 David demande « fait L7 en automatique et ensuite commit et pousse (GM-OS est éteint) ».

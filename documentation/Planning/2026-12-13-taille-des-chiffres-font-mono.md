@@ -1,3 +1,10 @@
+---
+title: "La taille des chiffres et du code (`.font-mono`) — spécification, 13/12/2026"
+date: 2026-12-13
+type: chantier
+jeux: []
+modules: ["Interface"]
+---
 # La taille des chiffres et du code (`.font-mono`) — spécification, 13/12/2026
 
 > Demande de David (13/12) : « Spécifie le chantier font-mono », après le point du registre où

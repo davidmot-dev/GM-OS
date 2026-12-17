@@ -1,3 +1,9 @@
+---
+title: "Walkthrough : Refonte Tablet Hub & Messagerie Hub (v2.0)"
+type: chantier
+jeux: []
+modules: ["Dice-OS", "Tablettes", "Interface"]
+---
 # Walkthrough : Refonte Tablet Hub & Messagerie Hub (v2.0)
 
 Ce document retrace les modifications apportées pour améliorer l'immersion visuelle et la confidentialité des données sur les interfaces distantes (Tablet Hub & Player Hub).

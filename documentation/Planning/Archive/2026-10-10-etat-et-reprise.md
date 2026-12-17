@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 10/10/2026"
+date: 2026-10-10
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 10/10/2026
 
 ## Point de départ

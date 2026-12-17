@@ -1,3 +1,10 @@
+---
+title: "Accélération IA — ce qui reste, et dans quel ordre"
+date: 2026-08-22
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # Accélération IA — ce qui reste, et dans quel ordre
 
 **Nature de ce document : référence vivante, et la SEULE autorité sur l'état des axes restants.**

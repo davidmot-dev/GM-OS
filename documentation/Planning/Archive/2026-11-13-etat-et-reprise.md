@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 13/11/2026"
+date: 2026-11-13
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — 13/11/2026
 
 **Validation de David — 13/11/2026 :** « ok c’est bon tout est testé, corrige la doc, commit et pousse ». Les fonctions du pilote 2.1.0, la perte directe de SAN et les quatre boutons harmonisés sont validés. La relecture du corpus reste distincte : 1 fiche sur 18 relue ; les 17 autres ne sont pas déclarées relues par cet essai.

@@ -1,3 +1,10 @@
+---
+title: "T2 — habillage de la tablette des joueurs, terminé"
+date: 2026-10-05
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # T2 — habillage de la tablette des joueurs, terminé
 
 Le 05/10/2026, David a confirmé que T1 est testé et que GM-OS est fermé. T2 a commencé par

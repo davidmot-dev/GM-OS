@@ -1,3 +1,10 @@
+---
+title: "Traveller — La Part des absents"
+date: 2026-11-27
+type: recette
+jeux: ["Traveller"]
+modules: []
+---
 # Traveller — La Part des absents
 
 Demande de David du 27/11/2026 : « Traveller », via **GM-OS Campagnes de test**.

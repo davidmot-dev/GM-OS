@@ -1,3 +1,10 @@
+---
+title: "État et reprise — NOC, 25/10/2026"
+date: 2026-10-25
+type: note-du-jour
+jeux: ["NOC"]
+modules: []
+---
 # État et reprise — NOC, 25/10/2026
 
 David demande de finir les améliorations NOC et fournit le livre de base. Il confirme GM-OS fermé

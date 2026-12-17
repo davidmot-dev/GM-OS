@@ -1,3 +1,10 @@
+---
+title: "État et reprise — sources des outils RdD et TMR, 18/10/2026"
+date: 2026-10-18
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # État et reprise — sources des outils RdD et TMR, 18/10/2026
 
 Registre § 141, ligne 76. David fournit <https://scriptarium.org/RdD/tmr/>, demande d’étudier

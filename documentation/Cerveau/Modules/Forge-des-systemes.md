@@ -52,6 +52,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Un pilote forgé se vérifie par un jet préparé avant tout ([pilotes et jets](../Lecons/Pilotes-et-jets.md)).
 - Suppléments : le livre se choisit dans le panneau de gauche, invisible dans l'atelier ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 185). Colonial Marines : édition française du carnet, noms anglais inventés par le carnet.
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "La Forge des systèmes et le corpus des règles"
+    filters:
+      and:
+        - 'modules.contains("Forge-des-systemes")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [IA, Oracle et Forge](../Lecons/IA-et-Oracle.md) · [pilotes et jets](../Lecons/Pilotes-et-jets.md) · [lire un livre de jeu](../Lecons/Lire-un-livre-de-jeu.md)

@@ -1,3 +1,10 @@
+---
+title: "Recette de Combat-OS — le jet des adversaires et les dégâts (§ 263) — 21/11/2026"
+date: 2026-11-21
+type: recette
+jeux: []
+modules: ["Dice-OS", "Combat-OS"]
+---
 # Recette de Combat-OS — le jet des adversaires et les dégâts (§ 263) — 21/11/2026
 
 > Demande de David (21/11) : « fais moi un plan détaillé des gestes à faire pour tester les

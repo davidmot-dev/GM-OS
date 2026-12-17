@@ -1,3 +1,10 @@
+---
+title: "Sixième lot du lint — échanges entre fenêtres"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Sixième lot du lint — échanges entre fenêtres
 
 David demande le 08/10 **« commit, pousse et passe à l'étape suivante (GM-OS est

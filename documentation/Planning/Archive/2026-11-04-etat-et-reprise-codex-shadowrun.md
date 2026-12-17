@@ -1,3 +1,10 @@
+---
+title: "Reprise Codex — Shadowrun SR-A1 à SR-A6 — 04/11/2026"
+date: 2026-11-04
+type: note-du-jour
+jeux: ["Shadowrun Anarchy"]
+modules: []
+---
 # Reprise Codex — Shadowrun SR-A1 à SR-A6 — 04/11/2026
 
 ## Suite — validation des six lots et clip Playwright

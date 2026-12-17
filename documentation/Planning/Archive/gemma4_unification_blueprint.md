@@ -1,3 +1,9 @@
+---
+title: "🔱 Blueprint : Unification Intelligent Core (Gemma 4 & Local-First)"
+type: chantier
+jeux: []
+modules: []
+---
 # 🔱 Blueprint : Unification Intelligent Core (Gemma 4 & Local-First)
 
 Ce document définit la stratégie technique pour faire de **Gemma 4** (Google) le moteur d'intelligence artificiel principal de GM-OS v6, en exploitant l'architecture MoE (Mixture of Experts) via Ollama.

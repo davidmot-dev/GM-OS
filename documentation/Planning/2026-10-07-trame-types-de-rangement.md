@@ -1,3 +1,10 @@
+---
+title: "Trame — choix de la disposition automatique, 07/10/2026"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame — choix de la disposition automatique, 07/10/2026
 
 David valide la sélection multiple par **« ok c'est très bien »**, puis demande

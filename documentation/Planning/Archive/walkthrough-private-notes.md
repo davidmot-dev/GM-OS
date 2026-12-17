@@ -1,3 +1,9 @@
+---
+title: "Walkthrough : Notes Privées PJ & Synchronisation Nexus"
+type: chantier
+jeux: []
+modules: ["Donnees-et-sauvegarde"]
+---
 # Walkthrough : Notes Privées PJ & Synchronisation Nexus
 
 **Date :** 7 Avril 2026

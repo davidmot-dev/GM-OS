@@ -1,3 +1,9 @@
+---
+title: "🔱 Walkthrough : Character Sheet Calculation Engine"
+type: chantier
+jeux: []
+modules: ["Fiches-de-personnage"]
+---
 # 🔱 Walkthrough : Character Sheet Calculation Engine
 
 *Date : 8 Avril 2026*

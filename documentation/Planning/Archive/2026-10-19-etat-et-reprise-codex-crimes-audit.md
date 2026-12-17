@@ -1,3 +1,10 @@
+---
+title: "État et reprise - audit Crimes - 19/10/2026"
+date: 2026-10-19
+type: note-du-jour
+jeux: ["Crimes"]
+modules: []
+---
 # État et reprise - audit Crimes - 19/10/2026
 
 Lire AGENTS.md, la passation et le registre avant toute reprise. Base examinée : `b2437ed8`.

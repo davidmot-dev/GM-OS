@@ -1,3 +1,10 @@
+---
+title: "Cinquième lot du lint — messages et projections du Hub"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: ["Tablettes"]
+---
 # Cinquième lot du lint — messages et projections du Hub
 
 David demande le 08/10 **« commit, pousse et passe à l'étape suivante (GM-OS est

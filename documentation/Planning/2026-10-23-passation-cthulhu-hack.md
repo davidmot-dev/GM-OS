@@ -1,3 +1,10 @@
+---
+title: "Passation Cthulhu Hack — 23 octobre 2026"
+date: 2026-10-23
+type: passation
+jeux: ["Cthulhu Hack"]
+modules: []
+---
 # Passation Cthulhu Hack — 23 octobre 2026
 
 Lire [AGENTS.md](../../AGENTS.md), la passation générale, puis

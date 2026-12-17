@@ -1,3 +1,10 @@
+---
+title: "T0 — la tablette des joueurs avant la refonte"
+date: 2026-10-04
+type: chantier
+jeux: []
+modules: ["Tablettes", "Interface"]
+---
 # T0 — la tablette des joueurs avant la refonte
 
 Demandé par David le **2026-10-04** : « on peut commencer avec le 1er travail ? T0 joueurs ? ».

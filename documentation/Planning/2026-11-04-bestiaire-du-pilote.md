@@ -1,3 +1,10 @@
+---
+title: "Le bestiaire du pilote — plan, 04/11/2026"
+date: 2026-11-04
+type: chantier
+jeux: []
+modules: ["Table-OS-et-butin"]
+---
 # Le bestiaire du pilote — plan, 04/11/2026
 
 > **Garé le 04/11/2026** à la demande de David (« commit le plan et consigne le pour plus tard »),

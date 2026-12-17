@@ -1,3 +1,10 @@
+---
+title: "Reprise — audit Symbaroum, 20 octobre 2026"
+date: 2026-10-20
+type: note-du-jour
+jeux: ["Symbaroum"]
+modules: []
+---
 # Reprise — audit Symbaroum, 20 octobre 2026
 
 David a demandé de vérifier les améliorations possibles du pilote Symbaroum à l'aide du

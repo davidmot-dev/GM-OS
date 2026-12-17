@@ -1,3 +1,10 @@
+---
+title: "R8 — carte officielle en couleur, intégrée"
+date: 2026-10-18
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # R8 — carte officielle en couleur, intégrée
 
 David, 18/10/2026 : « pour le TMR je veux que tu prennes l'image officielle en couleur ».

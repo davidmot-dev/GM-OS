@@ -1,3 +1,10 @@
+---
+title: "Vampire V5 — les quatre ateliers GM-OS Studio"
+date: 2026-11-17
+type: chantier
+jeux: ["Vampire La Mascarade V5"]
+modules: []
+---
 # Vampire V5 — les quatre ateliers GM-OS Studio
 
 Livré le **17/11/2026**, depuis `docs/Reference/Vampire/`. David : « j'ai forgé le corpus du drivers Vampire,

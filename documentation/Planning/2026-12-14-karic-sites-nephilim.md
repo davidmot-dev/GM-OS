@@ -1,3 +1,10 @@
+---
+title: "Karic Sites JDR — Nephilim Légende, 14 décembre 2026"
+date: 2026-12-14
+type: site
+jeux: ["Nephilim Légende"]
+modules: []
+---
 # Karic Sites JDR — Nephilim Légende, 14 décembre 2026
 
 **Publié et vérifié**, après accord de David (« oui vas-y ») pour l’ensemble, le guide externe et les commandes Git nécessaires dans son dépôt séparé.

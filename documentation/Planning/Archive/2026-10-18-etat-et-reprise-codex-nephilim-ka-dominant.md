@@ -1,3 +1,10 @@
+---
+title: "Nephilim — ajout du Ka dominant par GM-OS Studio, 18/10/2026"
+date: 2026-10-18
+type: note-du-jour
+jeux: ["Nephilim Légende"]
+modules: []
+---
 # Nephilim — ajout du Ka dominant par GM-OS Studio, 18/10/2026
 
 Suite du registre § 140. David demande de **retoucher la fiche existante**, avec une seule

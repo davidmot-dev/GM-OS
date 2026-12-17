@@ -1,3 +1,10 @@
+---
+title: "Pendragon — PDR-M4 à PDR-M6, 03/12/2026"
+date: 2026-12-03
+type: chantier
+jeux: ["Pendragon"]
+modules: ["Modules-du-jeu"]
+---
 # Pendragon — PDR-M4 à PDR-M6, 03/12/2026
 
 > David : « fait les modules PDR-M4 à PDR-M6 ».

@@ -1,3 +1,10 @@
+---
+title: "Campagnes de recette — Cthulhu Hack, 25/10/2026"
+date: 2026-10-25
+type: recette
+jeux: ["Cthulhu Hack"]
+modules: []
+---
 # Campagnes de recette — Cthulhu Hack, 25/10/2026
 
 David demande de « générer une campagne complète » pour tester un pilote avec PNJ, lieux,

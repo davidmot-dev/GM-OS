@@ -1,3 +1,10 @@
+---
+title: "Passation à Claude Code — Clock-OS, 06/12/2026"
+date: 2026-12-06
+type: note-du-jour
+jeux: []
+modules: ["Clock-OS"]
+---
 # Passation à Claude Code — Clock-OS, 06/12/2026
 
 ## Ce qui est produit

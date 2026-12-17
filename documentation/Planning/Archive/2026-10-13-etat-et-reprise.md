@@ -1,3 +1,10 @@
+---
+title: "État et reprise — 13/10/2026 — Accessoires Alien"
+date: 2026-10-13
+type: note-du-jour
+jeux: ["Alien"]
+modules: []
+---
 # État et reprise — 13/10/2026 — Accessoires Alien
 
 Cette note porte sur le chantier Codex des accessoires Alien. Les autres

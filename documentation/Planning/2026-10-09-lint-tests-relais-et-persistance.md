@@ -1,3 +1,10 @@
+---
+title: "Vingt-huitième lot du lint — tests du relais et de la persistance"
+date: 2026-10-09
+type: chantier
+jeux: []
+modules: ["Donnees-et-sauvegarde"]
+---
 # Vingt-huitième lot du lint — tests du relais et de la persistance
 
 David demande **« commit, pousse et passe à l'étape suivante (GM-OS est éteint) »**.

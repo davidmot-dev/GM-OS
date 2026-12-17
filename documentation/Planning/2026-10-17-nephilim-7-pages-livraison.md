@@ -1,3 +1,10 @@
+---
+title: "Nephilim — livraison de la fiche enrichie à sept pages"
+date: 2026-10-17
+type: chantier
+jeux: ["Nephilim Légende"]
+modules: ["Fiches-de-personnage"]
+---
 # Nephilim — livraison de la fiche enrichie à sept pages
 
 Réalisée le 17/10/2026 avec GM-OS Studio, atelier Fiche. David demande un enrichissement de la fiche existante, sans changer ses deux premières pages ni ses clés.

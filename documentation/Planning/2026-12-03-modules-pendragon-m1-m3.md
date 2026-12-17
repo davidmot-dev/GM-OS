@@ -1,3 +1,10 @@
+---
+title: "Pendragon — PDR-M1 à PDR-M3, spécification du 03/12/2026"
+date: 2026-12-03
+type: chantier
+jeux: ["Pendragon"]
+modules: ["Modules-du-jeu"]
+---
 # Pendragon — PDR-M1 à PDR-M3, spécification du 03/12/2026
 
 > David, 03/12 : « fait les modules PDR-M1 à PDR-M3, tu dois utiliser un visuel propre à pendragon, si tu veux des inspirations, regarde les fichiers de référence ici : C:\Projet_David\GM-OS-v5\docs\Reference\Pendragon ».

@@ -1,3 +1,10 @@
+---
+title: "Procédure de constitution d'un corpus de règles avec NotebookLM"
+date: 2026-08-09
+type: chantier
+jeux: []
+modules: ["Forge-des-systemes", "Oracle-et-IA"]
+---
 # Procédure de constitution d'un corpus de règles avec NotebookLM
 
 **Écrit le 2026-08-09**, après la production manuelle du corpus Dune par David (17 fiches, les 13

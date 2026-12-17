@@ -1,3 +1,10 @@
+---
+title: "Onzième lot du lint — QR réseau et verrou de souris"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Onzième lot du lint — QR réseau et verrou de souris
 
 > Publication demandée le 08/10 : **« commit, pousse et passe à l'étape suivante

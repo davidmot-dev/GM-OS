@@ -1,3 +1,10 @@
+---
+title: "Torg Eternity — terminer les améliorations du pilote"
+date: 2026-11-07
+type: chantier
+jeux: ["Torg Eternity"]
+modules: []
+---
 # Torg Eternity — terminer les améliorations du pilote
 
 Demande de David du 07/11/2026 : « on va finir les amélioration de TORG des améliorations tous les pilotes ».

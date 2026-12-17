@@ -52,6 +52,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Les indices non révélés ne partent pas aux joueurs ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 153).
 - Le générateur d'image sur les indices a révélé trois pannes muettes ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 70).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Indices, favoris, tableau blanc et navigateur"
+    filters:
+      and:
+        - 'modules.contains("Outils-du-plateau")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [données et persistance](../Lecons/Donnees-et-persistance.md)

@@ -1,3 +1,10 @@
+---
+title: "RdD — reprise R5, R6 et R7, 18/10/2026"
+date: 2026-10-18
+type: note-du-jour
+jeux: ["Rêve de Dragon"]
+modules: []
+---
 # RdD — reprise R5, R6 et R7, 18/10/2026
 
 David : **« maintenant on va finir R5, R6, R7 »**. Base : commit local R3/R4

@@ -39,6 +39,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 
 - La recette a été régénérée avec le pilote 2.3.0 le 16/12 (`be11017c`) ; ce que David en a essayé se lit au registre.
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce jeu, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Notes de Vampire La Mascarade V5"
+    filters:
+      and:
+        - 'jeux.contains("Vampire La Mascarade V5")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [pilotes et jets](../Lecons/Pilotes-et-jets.md) · [lire un livre de jeu](../Lecons/Lire-un-livre-de-jeu.md)

@@ -1,3 +1,10 @@
+---
+title: "Clock-OS — les prompts Stitch des cinq prototypes (T2), 07/12/2026"
+date: 2026-12-07
+type: maquette
+jeux: []
+modules: ["Clock-OS", "Interface"]
+---
 # Clock-OS — les prompts Stitch des cinq prototypes (T2), 07/12/2026
 
 > David, 07/12 : « Ok commence ». Dossier : [Clock-OS — instruments par famille](2026-12-05-clock-os-instruments-par-pilote.md), § 0, § 3 bis et T2.

@@ -1,3 +1,10 @@
+---
+title: "Trame — options d'édition des liens"
+date: 2026-10-07
+type: chantier
+jeux: []
+modules: ["Trame"]
+---
 # Trame — options d'édition des liens
 
 **Prévu et demandé le 07/10/2026, suite du chantier § 124.** David demande ensuite

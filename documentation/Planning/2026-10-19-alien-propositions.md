@@ -1,3 +1,10 @@
+---
+title: "Alien — améliorations proposées après lecture du livre et de NotebookLM"
+date: 2026-10-19
+type: chantier
+jeux: ["Alien"]
+modules: []
+---
 # Alien — améliorations proposées après lecture du livre et de NotebookLM
 
 > **Suivi des améliorations :** le [registre dédié à Alien](2026-10-19-registre-ameliorations-alien.md)

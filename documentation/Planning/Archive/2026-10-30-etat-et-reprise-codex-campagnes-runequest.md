@@ -1,3 +1,10 @@
+---
+title: "Campagnes de recette RuneQuest — 30/10/2026, Codex"
+date: 2026-10-30
+type: note-du-jour
+jeux: ["RuneQuest"]
+modules: []
+---
 # Campagnes de recette RuneQuest — 30/10/2026, Codex
 
 > **Suivi du 01/11 :** RQ-A2 validé par David ; RQ-A1 livré en 2.1.0/320 champs, 78 cas. Le texte ci-dessous conserve son état de livraison initial ; [reprise courante](2026-11-01-etat-et-reprise-codex-runequest-recette-210.md).

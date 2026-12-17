@@ -1,3 +1,10 @@
+---
+title: "Star Trek Adventures — audit contre le livre et améliorations livrées"
+date: 2026-10-23
+type: chantier
+jeux: ["Star Trek Adventures"]
+modules: []
+---
 # Star Trek Adventures — audit contre le livre et améliorations livrées
 
 Claude Code, **23 octobre 2026**, à la demande de David : « on va faire toute les améliorations de

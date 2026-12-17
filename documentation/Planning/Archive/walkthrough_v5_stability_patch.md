@@ -1,3 +1,9 @@
+---
+title: "Walkthrough - V5 Stability Patch (28 Mars 2026)"
+type: chantier
+jeux: []
+modules: []
+---
 # Walkthrough - V5 Stability Patch (28 Mars 2026)
 
 Ce patch se concentre sur la robustesse du Tablet Hub, l'isolation des données par campagne et la maintenance du système de sessions.

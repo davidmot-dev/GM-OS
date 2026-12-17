@@ -1,3 +1,10 @@
+---
+title: "Quinzième lot du lint — fenêtre de projection"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Quinzième lot du lint — fenêtre de projection
 
 David demande le 08/10 **« passe à l'étape suivante (GM-OS est éteint) »**.

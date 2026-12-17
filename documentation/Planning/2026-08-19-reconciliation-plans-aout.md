@@ -1,3 +1,10 @@
+---
+title: "Réconciliation des plans d'août 2026"
+date: 2026-08-19
+type: chantier
+jeux: []
+modules: []
+---
 # Réconciliation des plans d'août 2026
 
 **Date :** 2026-08-19 · **mis à jour le 2026-08-22** (§ 3, § 4, § 5 — les statuts, jamais le récit)

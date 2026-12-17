@@ -1,3 +1,10 @@
+---
+title: "Karic Sites JDR — RuneQuest, 15 décembre 2026"
+date: 2026-12-15
+type: site
+jeux: ["RuneQuest"]
+modules: []
+---
 # Karic Sites JDR — RuneQuest, 15 décembre 2026
 
 Publication réalisée après l’accord de David « ok vas y µ ». [RuneQuest](https://davidmot.wordpress.com/jeux-de-role/runequest/), [découverte](https://davidmot.wordpress.com/jeux-de-role/runequest/decouvrir-le-monde/), [règles](https://davidmot.wordpress.com/jeux-de-role/runequest/regles/), [Tablette Player détaillée](https://davidmot.wordpress.com/jeux-de-role/runequest/tablette-player/) et [guide original](https://runequest-guide-karic.olivecondor64.chatgpt.site). [Dossier de livraison](../../output/sites/runequest/LISEZ-MOI.md).

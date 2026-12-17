@@ -1,3 +1,9 @@
+---
+title: "🧭 Guide : Configuration IA Locale (Ollama & Gemma 4)"
+type: chantier
+jeux: []
+modules: ["Oracle-et-IA"]
+---
 # 🧭 Guide : Configuration IA Locale (Ollama & Gemma 4)
 
 Ce guide vous accompagne dans la mise en place du moteur d'IA local de GM-OS v6. L'utilisation d'une IA locale garantit la **confidentialité totale** de vos données de campagne et une réactivité maximale sans dépendance au Cloud.

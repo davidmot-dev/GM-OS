@@ -53,6 +53,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Une saisie part vers la fiche HTML après « Sauvegarder » : à un « ça ne se répercute pas », demander d'abord si la fiche a été sauvegardée (Nephilim, 17/10).
 - Un champ nombre affiche 0 au lieu de vide : un niveau de compétence se saisit en texte (Traveller).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Les fiches de personnage HTML"
+    filters:
+      and:
+        - 'modules.contains("Fiches-de-personnage")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [interface et Stitch](../Lecons/Interface-et-Stitch.md) · [pilotes et jets](../Lecons/Pilotes-et-jets.md)

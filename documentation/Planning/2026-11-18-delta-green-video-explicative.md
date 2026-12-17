@@ -1,3 +1,10 @@
+---
+title: "Delta Green — vidéo explicative : préparation du 18/11/2026"
+date: 2026-11-18
+type: video
+jeux: ["Delta Green"]
+modules: []
+---
 # Delta Green — vidéo explicative : préparation du 18/11/2026
 
 Demande de David : **« [@GM-OS Vidéos explicatives] sur Delta Green »**.

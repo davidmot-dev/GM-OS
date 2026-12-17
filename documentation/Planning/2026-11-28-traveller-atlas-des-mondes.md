@@ -1,3 +1,10 @@
+---
+title: "Traveller — « Atlas des mondes » (TRV-M4) — spécification, 28/11/2026"
+date: 2026-11-28
+type: chantier
+jeux: ["Traveller"]
+modules: []
+---
 # Traveller — « Atlas des mondes » (TRV-M4) — spécification, 28/11/2026
 
 > Demande de David (28/11) : « ok tout est bon, fini TRV-M4, pour info j'ai rempli le corpus avec le

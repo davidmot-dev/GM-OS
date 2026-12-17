@@ -1,3 +1,10 @@
+---
+title: "Reprise Codex — RQ-A1, campagnes RuneQuest 2.1.0 — 01/11/2026"
+date: 2026-11-01
+type: note-du-jour
+jeux: ["RuneQuest"]
+modules: []
+---
 # Reprise Codex — RQ-A1, campagnes RuneQuest 2.1.0 — 01/11/2026
 
 > **Validation et publication demandées le 01/11 :** David : « ok c’est bien, c’est testé. Commit et pousse ». RQ-A1 coché/vert ; le texte ci-dessous conserve l’état de livraison initial. Confirmation sous output/campagnes-tests/runequest/VALIDATION-DAVID.md ; état Git dans la note de publication du jour.

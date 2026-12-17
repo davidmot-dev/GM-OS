@@ -1,3 +1,10 @@
+---
+title: "Dix-neuvième lot du lint — restauration de session"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: ["Session-OS"]
+---
 # Dix-neuvième lot du lint — restauration de session
 
 David demande le 08/10 **« commit et passe à l'étape suivante (GM-OS est éteint) »**.

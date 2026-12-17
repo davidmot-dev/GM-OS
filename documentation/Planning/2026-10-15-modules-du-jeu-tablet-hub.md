@@ -1,3 +1,10 @@
+---
+title: "Tablet Hub — un emplacement commun pour les modules du jeu"
+date: 2026-10-15
+type: chantier
+jeux: []
+modules: ["Tablettes", "Modules-du-jeu"]
+---
 # Tablet Hub — un emplacement commun pour les modules du jeu
 
 **15/10/2026 — orientation demandée par David ; contrat v1 formalisé,

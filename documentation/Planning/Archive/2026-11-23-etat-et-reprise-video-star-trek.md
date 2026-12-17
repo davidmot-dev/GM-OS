@@ -1,3 +1,10 @@
+---
+title: "État et reprise — vidéo Star Trek — 23/11/2026"
+date: 2026-11-23
+type: note-du-jour
+jeux: ["Star Trek Adventures"]
+modules: []
+---
 # État et reprise — vidéo Star Trek — 23/11/2026
 
 24/11 : David demande « commit ce que tu dois ». Sauvegarde sélective de la livraison Star Trek, scripts et rapports ; bruts, répétitions et traces gardés localement et exclus par le `.gitignore` du tournage. Les changements applicatifs parallèles sont laissés de côté. Le pilote de reproduction est lu dans la copie exacte livrée, pour ne pas dépendre d’un export modifié ultérieurement. Aucun push demandé.

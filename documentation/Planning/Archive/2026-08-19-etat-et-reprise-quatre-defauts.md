@@ -1,3 +1,10 @@
+---
+title: "État et reprise — la séance de test a tenu ses promesses, quatre fois"
+date: 2026-08-19
+type: note-du-jour
+jeux: []
+modules: []
+---
 # État et reprise — la séance de test a tenu ses promesses, quatre fois
 
 **Date :** 2026-08-19, soirée

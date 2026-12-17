@@ -1,3 +1,10 @@
+---
+title: "Douzième lot du lint — notes privées et retour de séance"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Douzième lot du lint — notes privées et retour de séance
 
 > Publication demandée le 08/10 : **« commit, pousse et passe à l'étape suivante

@@ -1,3 +1,10 @@
+---
+title: "Vingt-et-unième lot du lint — migrations persistantes des dés et gemmes"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Vingt-et-unième lot du lint — migrations persistantes des dés et gemmes
 
 David demande le 08/10 **« commit et passe à l'étape suivante (GM-OS est éteint) »**.

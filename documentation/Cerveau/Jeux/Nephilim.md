@@ -53,6 +53,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Corriger un pilote installé : export frais → scripts → Forge → réimport.
 - Une saisie part vers la fiche HTML après « Sauvegarder » : David a cru à un défaut le 17/10.
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce jeu, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Notes de Nephilim Légende"
+    filters:
+      and:
+        - 'jeux.contains("Nephilim Légende")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [pilotes et jets](../Lecons/Pilotes-et-jets.md) · [lire un livre de jeu](../Lecons/Lire-un-livre-de-jeu.md)

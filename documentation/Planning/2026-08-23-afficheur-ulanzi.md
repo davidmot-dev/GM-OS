@@ -1,3 +1,10 @@
+---
+title: "L'afficheur Ulanzi — quatre widgets, pas une bibliothèque par jeu"
+date: 2026-08-23
+type: chantier
+jeux: []
+modules: ["Ulanzi"]
+---
 # L'afficheur Ulanzi — quatre widgets, pas une bibliothèque par jeu
 
 **Nature de ce document : référence vivante de conception.** Il dit ce qu'on a décidé et *pourquoi*.

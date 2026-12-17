@@ -46,6 +46,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Il y a deux écrans PNJ distincts ; les confondre est un piège qui se retend (axe N.3, [registre](../../Planning/2026-08-23-chantiers-gares.md) § 2).
 - Le pilote de chaque personnage se lit dans le roster des joueurs ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 265).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce module, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "NPC-OS — les personnages"
+    filters:
+      and:
+        - 'modules.contains("NPC-OS")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [interface et Stitch](../Lecons/Interface-et-Stitch.md)

@@ -1,3 +1,10 @@
+---
+title: "RuneQuest — identité visuelle et bannière, 30/10/2026"
+date: 2026-10-30
+type: chantier
+jeux: ["RuneQuest"]
+modules: []
+---
 # RuneQuest — identité visuelle et bannière, 30/10/2026
 
 Demande de David : « fais la bannière et l'identité visuelle de Runequest », avec GM-OS Studio, après le thème et la fiche de personnage.

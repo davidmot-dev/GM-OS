@@ -1,3 +1,10 @@
+---
+title: "🗺️ GM-OS v5 - Jalon : Stabilisation UI & Cycle de Vie (2026-04-22)"
+date: 2026-04-22
+type: chantier
+jeux: []
+modules: []
+---
 # 🗺️ GM-OS v5 - Jalon : Stabilisation UI & Cycle de Vie (2026-04-22)
 
 Ce document récapitule les avancées sur la robustesse de l'interface et la gestion des campagnes.

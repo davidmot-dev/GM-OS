@@ -75,6 +75,28 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Colonial Marines : le carnet suit l'édition française et invente des noms anglais ; le livre fait foi.
 - Trois modules du jeu (MU/TH/UR, détecteur M314, combat spatial) : voir [modules du jeu](../Modules/Modules-du-jeu.md).
 
+## Toutes ses notes
+
+Dans Obsidian, le tableau ci-dessous liste les notes de `Planning/` dont l'en-tête cite ce jeu, avec leur date et leur type ; sur GitHub, il s'affiche comme un bloc de code. Les en-têtes décrivent les notes, ils ne disent pas l'état (décision de David du 17/12/2026).
+
+```base
+filters:
+  and:
+    - file.inFolder("documentation/Planning")
+views:
+  - type: table
+    name: "Notes de Alien"
+    filters:
+      and:
+        - 'jeux.contains("Alien")'
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+```
+
 ## Les leçons qui s'y appliquent
 
 [pilotes et jets](../Lecons/Pilotes-et-jets.md) · [lire un livre de jeu](../Lecons/Lire-un-livre-de-jeu.md)

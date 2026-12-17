@@ -1,3 +1,10 @@
+---
+title: "RuneQuest — le combat spirituel dans Combat-OS — spécification, 04/12/2026"
+date: 2026-12-04
+type: chantier
+jeux: ["RuneQuest"]
+modules: ["Combat-OS"]
+---
 # RuneQuest — le combat spirituel dans Combat-OS — spécification, 04/12/2026
 
 > Demande de David (04/12) : « spécifie le combat spirituel », après la liste d'idées de modules

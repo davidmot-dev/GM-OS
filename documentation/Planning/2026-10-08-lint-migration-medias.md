@@ -1,3 +1,10 @@
+---
+title: "Dix-huitième lot du lint — migration des médias intégrés"
+date: 2026-10-08
+type: chantier
+jeux: []
+modules: []
+---
 # Dix-huitième lot du lint — migration des médias intégrés
 
 David demande le 08/10 **« commit et passe à l'étape suivante (GM-OS est éteint) »**.

@@ -1,3 +1,10 @@
+---
+title: "Registre des améliorations de Crimes"
+date: 2026-10-19
+type: chantier
+jeux: ["Crimes"]
+modules: []
+---
 # Registre des améliorations de Crimes
 
 **Ouvert le 19/10/2026**, à la demande de David : « consigne cela dans un registre

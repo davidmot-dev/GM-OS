@@ -78,6 +78,14 @@ Une page par module : guides, code, essais, sections du registre et pièges. [L'
 - [Architecture](../Architecture/INDEX.md) · [Migration](../Migration/INDEX.md) · [Walkthroughs](../Walkthroughs/INDEX.md)
 - [Planning](../Planning/INDEX.md) et ses [archives](../Planning/Archive/INDEX.md)
 
+## 📊 Les tableaux
+
+Chaque note de `Planning/` a un en-tête qui la **décrit** (date, type, jeux, modules) ; Obsidian en
+tire des tableaux. Ils disent où sont les notes, **jamais ce qui reste** : l'état reste au registre.
+
+- [Les notes par jeu](Tableaux/Notes-par-jeu.base) · [par module](Tableaux/Notes-par-module.base) · [par type](Tableaux/Notes-par-type.base) (notes du jour, chantiers, recettes, vidéos…).
+- Chaque page de jeu et de module a aussi son tableau, en bas.
+
 ## 🧠 Les leçons et ⚖️ les décisions
 
 - [Les leçons](Lecons/INDEX.md), les pièges payés, par thème : [données et persistance](Lecons/Donnees-et-persistance.md) · [essais et vérification](Lecons/Essais-et-verification.md) · [Windows et outillage](Lecons/Windows-et-outillage.md) · [git et push](Lecons/Git-et-push.md) · [tablettes et réseau](Lecons/Tablettes-et-reseau.md) · [lire un livre de jeu](Lecons/Lire-un-livre-de-jeu.md) · [interface et Stitch](Lecons/Interface-et-Stitch.md) · [IA, Oracle et Forge](Lecons/IA-et-Oracle.md) · [pilotes et jets](Lecons/Pilotes-et-jets.md) · [méthode](Lecons/Methode.md).

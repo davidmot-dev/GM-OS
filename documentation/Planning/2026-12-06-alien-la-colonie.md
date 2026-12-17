@@ -1,3 +1,10 @@
+---
+title: "Alien — la colonie (*Building Better Worlds*) — spécification, 06/12/2026"
+date: 2026-12-06
+type: chantier
+jeux: ["Alien"]
+modules: []
+---
 # Alien — la colonie (*Building Better Worlds*) — spécification, 06/12/2026
 
 > Demande de David (06/12) : « continue dans l'ordre proposé » ; la ligne 190 du registre (§ 253-254)

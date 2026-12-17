@@ -1,3 +1,10 @@
+---
+title: "COC2 — reprise des campagnes de recette, 31/10/2026"
+date: 2026-10-31
+type: note-du-jour
+jeux: ["Chroniques Oubliées Contemporain"]
+modules: []
+---
 # COC2 — reprise des campagnes de recette, 31/10/2026
 
 ## Produit

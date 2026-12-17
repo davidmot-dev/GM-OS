@@ -1,3 +1,10 @@
+---
+title: "Fiche de personnage Degenesis — 30/10/2026, GM-OS Studio / Codex"
+date: 2026-10-30
+type: note-du-jour
+jeux: ["Degenesis"]
+modules: ["Fiches-de-personnage"]
+---
 # Fiche de personnage Degenesis — 30/10/2026, GM-OS Studio / Codex
 
 ## Ce que la session a produit

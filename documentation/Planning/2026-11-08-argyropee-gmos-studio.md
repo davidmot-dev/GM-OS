@@ -1,3 +1,10 @@
+---
+title: "Argyropée — GM-OS Studio, 08/11/2026"
+date: 2026-11-08
+type: chantier
+jeux: ["Argyropée"]
+modules: []
+---
 # Argyropée — GM-OS Studio, 08/11/2026
 
 Demande de David : « peux-tu faire la table des matière, l’index, le thème, la bannière,

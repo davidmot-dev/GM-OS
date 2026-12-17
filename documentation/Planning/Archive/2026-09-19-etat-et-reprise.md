@@ -1,3 +1,10 @@
+---
+title: "État et reprise — la journée du 2026-09-19, **Light-OS de bout en bout**"
+date: 2026-09-19
+type: note-du-jour
+jeux: []
+modules: ["Light-OS"]
+---
 # État et reprise — la journée du 2026-09-19, **Light-OS de bout en bout**
 
 > **Base saine.** `tsc -b` propre, **5 553 tests Vitest** (435 fichiers, 1 ignoré) et **193 tests
