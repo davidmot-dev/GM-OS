@@ -52,11 +52,11 @@ Le projet sépare strictement l'interface utilisateur de la logique système via
 
 Toute la documentation a été synchronisée pour la v6.2.6. Consultez l'index pour explorer les guides :
 
-👉 **[Index de la Documentation](./docs/README.md)**
+👉 **[Index de la Documentation](./documentation/README.md)** · 🧠 **[Cerveau de GM-OS](./documentation/Cerveau/00-Accueil.md)** (la porte d'entrée dans Obsidian ; le coffre s'ouvre sur ce dossier)
 
-- **[Roadmap Master v6](./doc./architecture/roadmap-v6.md)** : Suivi technique de la refonte.
-- **[Lessons Learned (Master)](./docs/dev/Lessons_Learned_Archive.md)** : Base de connaissances technique (v5 & v6).
-- **[Guide de Migration](./instructions.md)** : Règles d'or du standard de code GM-OS.
+- **[Roadmap Master v6](./documentation/Architecture/roadmap-v6.md)** : Suivi technique de la refonte.
+- **[Lessons Learned](./documentation/Lessons_Learned.md)** : Base de connaissances technique (v5 & v6).
+- **[Guide de Migration](./.agents/rules/instructions.md)** : Règles d'or du standard de code GM-OS.
 
 ---
 

@@ -82,7 +82,7 @@ pour *comment on s'en sert*, voir [les guides utilisateur](../User%20Guides/00-I
 
 ## 🔬 Analyses et études
 
-Le sous-dossier [`analysis/`](./analysis/) rassemble 23 études — explorations, comparatifs,
+Le sous-dossier [`analysis/`](./analysis/INDEX.md) rassemble 23 études — explorations, comparatifs,
 propositions. **Ce sont des documents de réflexion, pas des descriptions du produit** : plusieurs
 proposent des architectures qui n'ont jamais été construites. Les lire comme telles.
 

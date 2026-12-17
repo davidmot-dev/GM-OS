@@ -17394,10 +17394,75 @@ l'archive hors du dépôt ; archiver aussi le travail ancien de Codex.
   illisibles (§ 1 bis) ; savoir de David si `antigravity.skill` et `tablet_hub_icon.png`
   (racine, suivis, cités nulle part) servent encore.
 
+### 358 · Le cerveau Obsidian — 17/12/2026
+
+David : « je voudrais me servir d'obsidian comme cerveau pour GM-OS, pour les développements
+etc… », puis, après l'arborescence sur papier : « non c'est bien, commence ».
+
+- **Le plan en quatre étapes.**
+  1. Le coffre.
+  2. La navigation : pages d'accueil, liens cassés, doublons, notes que rien ne cite.
+  3. Une page par module et par jeu ; les leçons et les décisions sortent de la mémoire privée de
+     Claude.
+  4. Plus tard, et seulement si David tranche « registre ou en-têtes » : des tableaux tirés des
+     en-têtes des notes.
+- **La règle** : le cerveau **relie** et résume, il ne tient pas l'état. Le registre reste seul.
+- **Étape 1, faite le 17/12.**
+  - Coffre à la racine du dépôt : `.obsidian/app.json` (liens Markdown relatifs, nouvelles notes
+    et pièces jointes chez David, dossiers de build, de sortie et `docs/` masqués),
+    `core-plugins.json` (Sync coupé), `templates.json`, `daily-notes.json`.
+  - `.gitignore` : `/.obsidian/` ré-inclus pour ses réglages communs, `workspace.json` exclu,
+    anciens coffres locaux.
+  - `documentation/Cerveau/00-Accueil.md`, `Notes-de-David/LIRE-MOI.md` et cinq modèles.
+  - Renvois dans `AGENTS.md`, `documentation/README.md` (dont le lien « note du jour » qui visait
+    le 15/09) et le skill `clore-la-session`.
+- **Constats.**
+  - Le coffre du jeu (Nexus Wiki, lu par l'Oracle) est sur OneDrive, hors du dépôt : aucun
+    mélange.
+  - GM-OS ne charge aucun fichier de `documentation/` : écrire dans le coffre ne fait pas
+    recharger Vite.
+  - `node_modules` (≈ 81 000 fichiers) sera parcouru par Obsidian même masqué. Si c'est trop
+    lent, replier le coffre sur `documentation/`, au prix des 701 liens qui en sortent.
+- **Vérifié.**
+  - `vault_lint.py` sur `documentation/`, avant : 25 liens cassés, 10 doublons, 18 dossiers sans
+    accueil, 272 notes que rien ne cite. Après : voir la note du 17/12.
+  - `git check-ignore` : `app.json` versionné, `workspace.json` ignoré.
+  - Ni `src/` ni `electron/` touchés ; GM-OS tournait.
+- **Ouverture par David, le 17/12** (« c'est fait ») : le coffre `GM-OS-v5` est ouvert, les deux
+  anciens sont fermés. Obsidian a gardé tous les réglages. Ceux des anciens coffres sont archivés
+  dans `C:\Projet_David\GM-OS-archives\2026-12-17\`, avec un `LIRE-MOI.md`.
+- **Étape 2, faite le 17/12 : la navigation.**
+  - Pages d'accueil générées (titre de chaque note, classement par mois) : `Planning/INDEX.md`
+    (à lire d'abord, dossiers de chantier, catalogue), `Planning/Archive/INDEX.md`,
+    `Walkthroughs/INDEX.md`, `Architecture/INDEX.md`, `Migration/INDEX.md` et
+    `Technical Docs/analysis/INDEX.md`. Elles sont reliées depuis l'accueil du cerveau, le README
+    de la documentation et l'index technique ; les liens qui visaient des dossiers visent
+    désormais ces pages.
+  - 18 liens cassés réparés : espaces non encodés, `Stitch/` avec sa majuscule, le crochet
+    `pre-push` désormais dans `scripts/hooks/`, captures et sortie de Pendragon. S'y ajoutent les
+    4 liens du README racine, qui menaient à des dossiers disparus (`docs/README.md`,
+    `doc./architecture`).
+  - 6 copies identiques entre `Planning/Archive/` et `Walkthroughs/` : l'exemplaire de
+    `Walkthroughs/` est gardé, les copies sont archivées hors du dépôt. Aucun lien ne les visait.
+  - **Vérifié** : `vault_lint.py` sur `documentation/` passe de 25 liens cassés à 7, de 10 doublons
+    à 4, de 18 dossiers sans accueil à 5, et de 275 notes que rien ne cite à 5 (les modèles).
+    Sur tout le dépôt, aucun lien relatif n'est devenu cassé ; 6 ont été réparés.
+  - **Restent, assumés** :
+    - 7 liens vers des cibles disparues, que je n'invente pas : `TacticalService.ts`, trois
+      pilotes Rêve de Dragon « r0 » de `corriges/` (dossier vidé), et trois chemins de la
+      machine de Codex (`C:/Users/david/.codex/…`) ;
+    - 4 doublons légitimes : les `prompt-stitch.md` de chaque chantier, deux `DESIGN.md`, deux
+      `architecture.md` de BMAD ;
+    - User Guides, Player Guides et Technical Docs ont un index sous un autre nom
+      (`00-Index…`), que l'outil ne reconnaît pas.
+- **Reste** : étape 3 (une page par module et par jeu ; les leçons et décisions sorties de la
+  mémoire de Claude) ; commit sur demande de David.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 et 2 faites le 17/12 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Étape 3 : une page par module et par jeu, les leçons et décisions | — |
 | 292 | **Le nettoyage des fichiers de travail** | § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (581 entrées, 8 645 fichiers, 2,75 Go, inventaire avec empreintes, second passage compris) ; 129 notes d'avant décembre et 16 documents anciens dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | Commiter le second passage du nettoyage ; dire si `antigravity.skill` et `tablet_hub_icon.png` servent encore | David |
 | 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (14 fichiers e2e, Cosm de Torg compris ; écrans de référence 40/40 verts, Zenbook principal ; captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
 | 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |

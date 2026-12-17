@@ -1,0 +1,75 @@
+# État et reprise — 17/12/2026
+
+## Le cerveau Obsidian, étape 1
+
+David : « je voudrais me servir d'Obsidian comme cerveau pour GM-OS, pour les développements »,
+puis, après l'arborescence proposée sur papier : « non c'est bien, commence » (registre § 358).
+
+- **Le coffre s'ouvre sur la racine du dépôt.** Les réglages sont dans `.obsidian/` :
+  - liens Markdown relatifs, mis à jour quand on renomme ;
+  - nouvelles notes dans `documentation/Cerveau/Notes-de-David/` ;
+  - modèles dans `documentation/Cerveau/Modeles/` ;
+  - masqués : `node_modules`, `dist`, `output`, `tmp`, `scratch`, `Export Dirvers`, `sessions`,
+    `docs/` (corpus de l'Oracle) et quelques autres ;
+  - Obsidian Sync désactivé pour ce coffre.
+- **`.gitignore`** : les réglages communs du coffre voyagent avec le dépôt, mais pas
+  `workspace.json`. Les anciens coffres de `Planning/` et de `User Guides/` restent locaux.
+- **La porte d'entrée** est `documentation/Cerveau/00-Accueil.md` : le travail en cours, les
+  modules (vers leurs guides, en attendant leurs pages), les 23 jeux (manuel et guide des joueurs),
+  puis des emplacements réservés aux leçons et aux décisions.
+- **Le dossier de David** (`Notes-de-David/`, avec un `LIRE-MOI.md`), où les agents n'écrivent
+  pas. Cinq modèles : Idée, Retour de séance, Journal de David, Page de module, Page de jeu.
+- **Les renvois** : `AGENTS.md` (le cerveau et l'interdit d'écrire chez David),
+  `documentation/README.md` (le cerveau, et le lien « note du jour » qui visait le 15/09) et le
+  skill `clore-la-session` (tenir le lien « Note du jour » du cerveau).
+
+## Vérifié
+
+- `vault_lint.py` sur `documentation/` :
+  - les mêmes 25 liens cassés qu'avant, aucun dans le cerveau ;
+  - les mêmes 10 doublons ;
+  - 20 dossiers sans accueil, contre 18 : `Cerveau/Modeles` et `Cerveau/Notes-de-David/Journal` ;
+  - les cinq modèles comptent parmi les notes que rien ne cite, ce qui est normal pour un modèle.
+- Liens relatifs de tout le dépôt : 3 469, dont les mêmes 23 cassés qu'avant.
+- `git check-ignore` : `app.json` versionné, `workspace.json` ignoré.
+
+## Par quoi reprendre
+
+1. **David** :
+   - fermer dans Obsidian les coffres `documentation/Planning` et `documentation/User Guides` ;
+   - ouvrir `C:\Projet_David\GM-OS-v5` comme coffre (« Ouvrir un dossier comme coffre ») ;
+   - dire si le démarrage est lent : `node_modules` compte environ 81 000 fichiers qu'Obsidian
+     parcourt même masqués.
+2. **Ensuite**, archiver les deux anciens réglages (`documentation/Planning/.obsidian`,
+   `documentation/User Guides/.obsidian`), une fois leurs fenêtres fermées.
+3. **Étape 2** : une page d'accueil par dossier (18 en manquent), les 25 liens cassés, les 10
+   noms en double, et les notes que rien ne cite.
+
+## Ce qu'il ne faut pas repayer
+
+- **Ne pas retirer le dossier `.obsidian` d'un coffre ouvert** : Obsidian le recrée aussitôt en
+  écrivant `workspace.json`. Ces deux coffres étaient notés « ouverts » le 17/12.
+- **Un lien vers un dossier ne s'ouvre pas dans Obsidian** (il marche sur GitHub). Il faut viser
+  une page.
+- **Le script `vault_lint.py --vault-init` ne masque ni `node_modules` ni `dist`.** Et notre
+  `.gitignore` ignorait tout `.obsidian/` : il faut ré-inclure `/.obsidian/` avant d'y laisser
+  passer `app.json` et les autres réglages.
+
+## Suite : ouverture du coffre et étape 2
+
+David : « c'est fait ». Le coffre `GM-OS-v5` est ouvert, les deux anciens sont fermés, et
+leurs réglages sont archivés (`C:\Projet_David\GM-OS-archives\2026-12-17\`).
+
+- **Pages d'accueil** : `Planning/INDEX.md`, `Planning/Archive/INDEX.md`, `Walkthroughs/INDEX.md`,
+  `Architecture/INDEX.md`, `Migration/INDEX.md` et `Technical Docs/analysis/INDEX.md`. Elles sont
+  reliées depuis l'accueil du cerveau et le README.
+- **Liens** : 18 réparés dans la documentation, plus 4 dans le README racine. Il en reste 7, dont
+  la cible a disparu (registre § 358).
+- **Doublons** : six copies identiques archivées ; l'exemplaire de `Walkthroughs/` reste.
+- **Contrôle** (`vault_lint.py documentation`) : 7 liens cassés au lieu de 25, 4 doublons au lieu
+  de 10, 5 dossiers sans accueil au lieu de 18, 5 notes que rien ne cite au lieu de 275.
+- **Par quoi reprendre** : l'étape 3, une page par module et par jeu, puis les leçons.
+- Piège : **un titre qui contient des crochets** (« [TERMINÉ] ») casse le lien d'un index généré.
+  Il faut les remplacer par des parenthèses dans le texte du lien.
+- Piège : **les dossiers qui commencent par un point** (`.agents/`, `.claude/`) sont invisibles
+  dans Obsidian. Un lien vers eux marche sur GitHub et dans VS Code, mais pas dans le coffre.

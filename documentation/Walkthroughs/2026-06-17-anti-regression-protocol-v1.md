@@ -24,7 +24,7 @@ Ce document résume les actions menées pour formaliser, outiller et automatiser
     ```
 
 ### 3. Documentation technique
-- **Fichier** : [anti_regression_protocol.md](../Technical Docs/anti_regression_protocol.md)
+- **Fichier** : [anti_regression_protocol.md](../Technical%20Docs/anti_regression_protocol.md)
 - **Description** : Rédaction des consignes et règles d'or de développement (Zéro-Any, isolation de la logique métier, couverture de test systématique) pour garantir l'absence de régression.
 
 ### 4. Configuration d'ESLint (Ignorer les fichiers hors-sujet)

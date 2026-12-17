@@ -81,8 +81,17 @@ docs/systems/*/drafts/
 # sans rien demander a personne.
 docs/_purges/
 
-# Espace de travail Obsidian ouvert sur la documentation : local a la machine.
+# Obsidian. Le coffre « cerveau » est la racine du depot (registre § 358) : ses
+# reglages communs voyagent avec le depot, l'etat de la fenetre (workspace.json) reste
+# sur la machine. Les anciens coffres des sous-dossiers restent locaux.
 .obsidian/
+!/.obsidian/
+/.obsidian/*
+!/.obsidian/app.json
+!/.obsidian/appearance.json
+!/.obsidian/core-plugins.json
+!/.obsidian/templates.json
+!/.obsidian/daily-notes.json
 
 # Sorties des tests de bout en bout : traces, captures et rapport HTML.
 # Elles decrivent UNE execution sur UNE machine — les versionner ferait grossir

@@ -1,0 +1,25 @@
+{
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "showUnsupportedFiles": false,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "documentation/Cerveau/Notes-de-David",
+  "attachmentFolderPath": "documentation/Cerveau/Notes-de-David/pieces-jointes",
+  "userIgnoreFilters": [
+    "node_modules/",
+    "dist/",
+    "dist-electron/",
+    "output/",
+    "tmp/",
+    "scratch/",
+    "Export Dirvers/",
+    "sessions/",
+    "docs/",
+    "databases/",
+    "public/",
+    "e2e-resultats/",
+    "test-results/",
+    "playwright-report/"
+  ]
+}

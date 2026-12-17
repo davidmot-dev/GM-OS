@@ -2,6 +2,9 @@
 
 **306 documents.** Cette page dit lequel ouvrir, et surtout **lequel ne pas croire sur parole**.
 
+> 🧠 **Dans Obsidian**, la porte d'entrée est le [Cerveau de GM-OS](./Cerveau/00-Accueil.md) : le coffre
+> s'ouvre sur la racine du dépôt (registre § 358).
+
 ---
 
 ## ⛔ D'abord, la règle qui évite les faux départs
@@ -18,7 +21,7 @@ Trois pages tiennent l'état courant :
 | Page | Ce qu'elle dit |
 | :--- | :--- |
 | [⭐ Registre des chantiers](./Planning/2026-08-23-chantiers-gares.md) | **La seule liste de ce qui reste**, avec les ancres de code de ce qui est clos. |
-| [État & reprise du jour](Planning/Archive/2026-09-15-etat-et-reprise.md) | Par quoi reprendre, et ce qu'il ne faut pas repayer. **Un par journée de travail** — ce lien vise le plus récent, et si sa date vous surprend, c'est [le dossier `Planning/`](./Planning/) qui fait foi. |
+| [État & reprise du jour](./Planning/2026-12-17-etat-et-reprise.md) | Par quoi reprendre, et ce qu'il ne faut pas repayer. **Un par journée de travail** — ce lien vise le plus récent, et si sa date vous surprend, c'est [le dossier `Planning/`](./Planning/INDEX.md) qui fait foi. |
 | [Revue des guides](./Planning/2026-09-04-revue-des-guides.md) | Le plan de la revue écran par écran : dix lots à suivre un par un, et les 28 défauts ouverts par risque. |
 | [Leçons apprises](./Lessons_Learned.md) | Les défauts qui ont coûté cher, et la règle qu'ils ont laissée. **À lire avant de recommencer un module.** |
 
@@ -33,9 +36,9 @@ de temps dans ce dossier.
 | :--- | :--- | :--- |
 | [**User Guides**](./User%20Guides/00-Index-des-guides.md) | *Comment on s'en sert.* 46 guides. | Fait autorité sur les **gestes**. Peut décrire un écran qui a bougé. |
 | [**Technical Docs**](./Technical%20Docs/00_Index_Technique.md) | *Comment c'est fait.* 31 documents. | Fait autorité sur les **intentions d'architecture**. En cas de doute, **le code fait foi**. |
-| [**Architecture**](./Architecture/) | Vue d'ensemble, magasins d'état, feuille de route. | Le socle. Change rarement. |
-| [**Planning**](./Planning/) | Les plans, les décisions, l'état du jour. 59 documents. | **Daté par nature.** Un plan dit ce qu'on voulait faire, pas ce qui existe. |
-| [**Walkthroughs**](./Walkthroughs/) | Le journal des chantiers, 86 récits. | Archéologie : *pourquoi* une chose est ainsi. Jamais une description du présent. |
+| [**Architecture**](./Architecture/INDEX.md) | Vue d'ensemble, magasins d'état, feuille de route. | Le socle. Change rarement. |
+| [**Planning**](./Planning/INDEX.md) | Les plans, les décisions, l'état du jour. 59 documents. | **Daté par nature.** Un plan dit ce qu'on voulait faire, pas ce qui existe. |
+| [**Walkthroughs**](./Walkthroughs/INDEX.md) | Le journal des chantiers, 86 récits. | Archéologie : *pourquoi* une chose est ainsi. Jamais une description du présent. |
 
 > ⚠️ **Un plan et une analyse ne sont pas des descriptions du produit.** Exemple vivant :
 > [`analysis/Encounter_Loot_Generator_Analysis.md`](./Technical%20Docs/analysis/Encounter_Loot_Generator_Analysis.md)
@@ -76,7 +79,7 @@ de temps dans ce dossier.
 
 ## 🚀 Migration v7 (Tauri)
 
-Le dossier [`Migration/`](./Migration/) porte les plans de la transition vers Tauri :
+Le dossier [`Migration/`](./Migration/INDEX.md) porte les plans de la transition vers Tauri :
 [plan général](./Migration/High_Level_Migration_Plan.md),
 [blueprints](./Migration/Architecture_Blueprints.md),
 [état module par module](./Migration/Module_Migration_Status.md).

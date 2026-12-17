@@ -52,6 +52,11 @@ cas de doute, demande à David avant d'agir.**
 > la liste commentée de ces skills, lue dans les fichiers). Elles renvoient aux documents
 > ci-dessus, qui font foi en cas d'écart. Posées le 28/10/2026 à la demande de David.
 
+> 🧠 **Le cerveau Obsidian** (17/12/2026, registre § 358) : le coffre s'ouvre sur la racine du dépôt,
+> la porte d'entrée est [`documentation/Cerveau/00-Accueil.md`](documentation/Cerveau/00-Accueil.md). Il **relie**
+> les documents, il ne tient pas l'état (le registre reste seul). ⛔ **`documentation/Cerveau/Notes-de-David/`
+> est à David : le lire, n'y jamais écrire.** Liens relatifs en Markdown, jamais de `[[...]]`.
+
 ## Ce qui est interdit, et pourquoi
 
 > Deux de ces interdits sont **doublés par des gardes** pour Claude Code

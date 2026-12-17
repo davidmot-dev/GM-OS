@@ -20,6 +20,11 @@ sienne, `…-etat-et-reprise-codex-<sujet>.md`). Trois choses, dans cet ordre :
 2. **Par quoi reprendre** : le premier geste concret, pas un thème.
 3. **Ce qu'il ne faut pas repayer** : les pièges payés pendant la session, avec leur remède.
 
+Une note **nouvelle** (premier jour) : faire pointer vers elle le lien « Note du jour » du cerveau
+(`documentation/Cerveau/00-Accueil.md`) et celui de `documentation/README.md`. Une leçon ou une
+décision qui doit durer va aussi sur sa page du cerveau quand elle existe (registre § 358) ; jamais
+dans `documentation/Cerveau/Notes-de-David/`, qui est à David.
+
 ## 2 · Le registre
 
 `documentation/Planning/2026-08-23-chantiers-gares.md` est **le** registre. Un chantier livré,

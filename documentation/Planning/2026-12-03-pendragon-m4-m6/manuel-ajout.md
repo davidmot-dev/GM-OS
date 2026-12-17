@@ -20,7 +20,7 @@ reste consommée même si le bilan est annulé. Le MJ vérifie l’Équitation d
 Une semaine rend CON/5, efface la fatigue et conserve l’épuisement définitif. Les actions de
 combat monté restent dans Combat-OS.
 
-![Écurie des vrais composants, chevalière fictive, rendu hors ligne](captures/jeu-pendragon-ecurie-hors-ligne.png)
+![Écurie des vrais composants, chevalière fictive, rendu hors ligne](../../User%20Guides/captures/jeu-pendragon-ecurie-hors-ligne.png)
 
 ### Famille et succession (PDR-M5)
 
@@ -40,7 +40,7 @@ les champs commencent avec les valeurs du gabarit. La particularité familiale e
 son bonus de +3 reste à affecter pendant la création complète. L’ancienne fiche reste intacte.
 Une interruption après création retrouve le reçu et le même héritier, sans doublon.
 
-![Lignée et chronique familiale, vrais composants rendus hors ligne](captures/jeu-pendragon-famille-hors-ligne.png)
+![Lignée et chronique familiale, vrais composants rendus hors ligne](../../User%20Guides/captures/jeu-pendragon-famille-hors-ligne.png)
 
 ### Tournois et vie de cour (PDR-M6)
 
@@ -64,7 +64,7 @@ dans Combat-OS ; les cas muets dans la table demandent un arbitrage MJ explicite
 vainqueur est le dixième de celle de l’adversaire, encore divisée par deux avec des lances
 émoussées. Les duels mortels utilisent la charge de bataille existante.
 
-![Lices et rencontre détaillée, vrais composants rendus hors ligne](captures/jeu-pendragon-cour-hors-ligne.png)
+![Lices et rencontre détaillée, vrais composants rendus hors ligne](../../User%20Guides/captures/jeu-pendragon-cour-hors-ligne.png)
 
 Au **festin**, préparer taille/tours et installer les chevaliers avant le premier tour. Le test
 de Gloire choisit le siège ; le MJ examine les conséquences d’Honneur du placement. Vêtements
@@ -83,9 +83,9 @@ de siège sont exclus du gain d’événements. Un seul convive reçoit le bonus
 gagné, puis Gloire totale ; l’égalité parfaite demande un choix MJ. L’exemple p. 44 contient une
 erreur : la formule donne 82 avec ATT 11, gain 8, trois tours et bonus 25, contre 76 imprimés.
 
-![Festin, vue du chevalier sur écran étroit, rendu hors ligne](captures/jeu-pendragon-festin-hors-ligne.png)
+![Festin, vue du chevalier sur écran étroit, rendu hors ligne](../../User%20Guides/captures/jeu-pendragon-festin-hors-ligne.png)
 
 Moteurs, composants, hôte sur stockage fictif, ports natifs, reprise et archive testés ; 32 captures
 hors ligne à quatre largeurs et deux rôles. Ces images ne prouvent pas un essai du Hub physique ou
 de l’application de David. Parcours de réimport et essais humains :
-[cahier de recette M4–M6](../../output/pendragon-m4-m6/LIRE-MOI.md).
+[cahier de recette M4–M6](../../../output/pendragon-m4-m6/LIRE-MOI.md).

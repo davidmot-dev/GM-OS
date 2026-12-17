@@ -12,8 +12,8 @@ Le meneur continue d'utiliser les niveaux, filtres, constats, liaisons et action
 d'édition actuels. Les quatre thèmes du PC et leurs personnalités habillent le graphe.
 
 La référence visuelle réellement présente et regardée est
-[`screen.png`](../../stitch/trame/stitch_syst_me_design_bureau_modulaire/gm_os_trame_narrative_graphe/screen.png).
-Son [HTML](../../stitch/trame/stitch_syst_me_design_bureau_modulaire/gm_os_trame_narrative_graphe/code.html)
+[`screen.png`](../../Stitch/trame/stitch_syst_me_design_bureau_modulaire/gm_os_trame_narrative_graphe/screen.png).
+Son [HTML](../../Stitch/trame/stitch_syst_me_design_bureau_modulaire/gm_os_trame_narrative_graphe/code.html)
 sert de référence graphique. Le chemin abrégé `stitch/trame/trame-graphe.png`
 cité historiquement au § 124 n'existe pas dans cette copie du dépôt.
 
