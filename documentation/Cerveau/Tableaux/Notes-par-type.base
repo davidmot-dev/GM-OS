@@ -3,7 +3,7 @@ filters:
     - file.inFolder("documentation/Planning")
 views:
   - type: table
-    name: "Toutes, par type"
+    name: Toutes, par type
     groupBy:
       property: type
       direction: ASC
@@ -14,10 +14,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Notes du jour"
+    name: Notes du jour
     filters:
       and:
-        - 'type == "note-du-jour"'
+        - type == "note-du-jour"
     order:
       - file.name
       - date
@@ -25,10 +25,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Chantiers"
+    name: Chantiers
     filters:
       and:
-        - 'type == "chantier"'
+        - type == "chantier"
     order:
       - file.name
       - date
@@ -36,10 +36,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Recettes"
+    name: Recettes
     filters:
       and:
-        - 'type == "recette"'
+        - type == "recette"
     order:
       - file.name
       - date
@@ -47,10 +47,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Vidéos"
+    name: Vidéos
     filters:
       and:
-        - 'type == "video"'
+        - type == "video"
     order:
       - file.name
       - date
@@ -58,10 +58,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Audits"
+    name: Audits
     filters:
       and:
-        - 'type == "audit"'
+        - type == "audit"
     order:
       - file.name
       - date
@@ -69,10 +69,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Maquettes et prompts"
+    name: Maquettes et prompts
     filters:
       and:
-        - 'type == "maquette"'
+        - type == "maquette"
     order:
       - file.name
       - date
@@ -80,10 +80,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Sites"
+    name: Sites
     filters:
       and:
-        - 'type == "site"'
+        - type == "site"
     order:
       - file.name
       - date
@@ -91,10 +91,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Passation"
+    name: Passation
     filters:
       and:
-        - 'type == "passation"'
+        - type == "passation"
     order:
       - file.name
       - date
@@ -102,10 +102,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Registre"
+    name: Registre
     filters:
       and:
-        - 'type == "registre"'
+        - type == "registre"
     order:
       - file.name
       - date
@@ -113,10 +113,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Synthèse"
+    name: Synthèse
     filters:
       and:
-        - 'type == "synthese"'
+        - type == "synthese"
     order:
       - file.name
       - date
@@ -124,10 +124,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Guides"
+    name: Guides
     filters:
       and:
-        - 'type == "guide"'
+        - type == "guide"
     order:
       - file.name
       - date
@@ -135,10 +135,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Index"
+    name: Index
     filters:
       and:
-        - 'type == "index"'
+        - type == "index"
     order:
       - file.name
       - date

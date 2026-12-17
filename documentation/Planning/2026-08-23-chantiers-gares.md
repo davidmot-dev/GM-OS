@@ -17521,15 +17521,22 @@ etc… », puis, après l'arborescence sur papier : « non c'est bien, commence 
     d'en-tête, mêmes chiffres qu'avant ; diff des notes : +3 176 lignes, 0 retirée ; les 98 notes
     en CRLF le restent (trois mélangeaient déjà CRLF et LF avant) ; 13 liens cassés sur 5 196 dans
     le dépôt, tous anciens ; ESLint passe sur le script.
-  - **Reste** : l'essai de David dans Obsidian (ouvrir une base, une page de jeu). Le script n'est
-    pas dans la validation du push : une note sans en-tête ne bloque rien, `clore-la-session` la
-    rattrape.
+  - **Essayé par David le 17/12** : la base par jeu s'affiche, colonnes et étiquettes justes.
+    Seules 14 notes Alien sur 33 apparaissaient : Obsidian ouvert pendant la réécriture des 459
+    notes n'a pas tout réindexé. Remède proposé : « Recharger l'application sans enregistrer ».
+  - **Commité en local** (`b7cfe240`), **push refusé** par la validation :
+    `corpusDerivable.test.ts` lit les corpus du disque, et `docs/systems/arkeos/` (nouveau, non
+    versionné, en cours d'écriture le 17/12, ni de Claude ni de ce commit) a un groupe « Dés et
+    composition du jet » de 21 736 caractères pour un plafond de 21 024. David : « on attend la fin
+    d'arkeos ». Ni push forcé, ni Arkeos déplacé.
+  - **Reste** : pousser `b7cfe240` une fois Arkeos fini ou corrigé. Le script n'est pas dans la
+    validation du push : une note sans en-tête ne bloque rien, `clore-la-session` la rattrape.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 4 faites le 17/12 (étape 4, option C : en-têtes descriptifs sur 459 notes, trois bases, un tableau par page de jeu et de module ; non commitée) (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Essai de David dans Obsidian : une base, une page de jeu ; commit sur demande | — |
+| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 4 faites le 17/12 (étape 4, option C : en-têtes descriptifs sur 459 notes, trois bases, un tableau par page de jeu et de module ; commit `b7cfe240` local, push en attente de la fin d'Arkeos) (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Pousser `b7cfe240` quand Arkeos est fini | Corpus `docs/systems/arkeos/` en cours, non versionné |
 | 292 | **Le nettoyage des fichiers de travail** | § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (581 entrées, 8 645 fichiers, 2,75 Go, inventaire avec empreintes, second passage compris) ; 129 notes d'avant décembre et 16 documents anciens dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | Commiter le second passage du nettoyage ; dire si `antigravity.skill` et `tablet_hub_icon.png` servent encore | David |
 | 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (14 fichiers e2e, Cosm de Torg compris ; écrans de référence 40/40 verts, Zenbook principal ; captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
 | 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |

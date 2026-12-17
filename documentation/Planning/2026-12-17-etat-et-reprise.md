@@ -129,3 +129,27 @@ commité.
   le nom du fichier : relire un échantillon avant d'écrire en masse.
 - Piège : **la documentation des Bases ne décrit aucune clé de tri.** Je n'en ai pas inventé ; un
   clic sur une colonne trie, et Obsidian enregistre lui-même son choix dans le fichier.
+
+## Suite : commit de l'étape 4, push en attente
+
+- **Commit `b7cfe240`**, en local seulement. Le push a été refusé par la validation :
+  `src/modules/forge/rules/corpusDerivable.test.ts` lit les corpus présents sur le disque. Le
+  corpus **Arkeos** (`docs/systems/arkeos/`) est nouveau, non versionné et était en cours d'écriture
+  le 17/12 ; il n'est ni de Claude, ni dans ce commit. Son groupe « Dés et composition du jet » fait
+  21 736 caractères, pour un plafond de 21 024.
+- David : « on attend la fin d'arkeos ». Je n'ai ni forcé le push, ni déplacé Arkeos.
+- **Par quoi reprendre** : une fois Arkeos fini ou corrigé, relancer
+  `npx vitest run --maxWorkers=4 src/modules/forge/rules/corpusDerivable.test.ts`, puis pousser
+  `b7cfe240` et les mises à jour de cette note et du registre.
+- **Essai de David dans Obsidian** : la base par jeu s'affiche (une vue par jeu, au menu en haut à
+  gauche) ; les étiquettes vues sont justes. Mais 14 notes Alien seulement sur 33 : Obsidian, ouvert
+  pendant la réécriture, n'a pas tout réindexé. « Recharger l'application sans enregistrer » devrait
+  rattraper.
+- Piège : **un corpus en cours d'écriture sur le disque bloque tous les pushs**, même s'il n'est pas
+  versionné, parce que les essais de la Forge lisent `docs/systems/` tel qu'il est.
+- **Le push, à 22 h 34** : Arkeos échouait toujours (21 736 caractères). David a choisi l'option 3,
+  « mettre Arkeos de côté le temps du push ». Ses 24 fichiers ont été relevés avec leurs empreintes
+  SHA-256, puis déplacés dans `C:\Projet_David\GM-OS-archives\2026-12-17\arkeos-pendant-le-push\`,
+  et sont remis à leur place après le push. Arkeos n'est **pas corrigé** : son groupe « Dés et
+  composition du jet » dépasse encore le plafond, et bloquera le prochain push tant qu'il sera sur
+  le disque dans cet état.

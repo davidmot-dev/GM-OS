@@ -3,10 +3,10 @@ filters:
     - file.inFolder("documentation/Planning")
 views:
   - type: table
-    name: "Session-OS et la scène en cours"
+    name: Session-OS et la scène en cours
     filters:
       and:
-        - 'modules.contains("Session-OS")'
+        - modules.contains("Session-OS")
     order:
       - file.name
       - date
@@ -14,10 +14,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "La Trame — actes et scènes"
+    name: La Trame — actes et scènes
     filters:
       and:
-        - 'modules.contains("Trame")'
+        - modules.contains("Trame")
     order:
       - file.name
       - date
@@ -25,10 +25,24 @@ views:
       - jeux
       - modules
   - type: table
-    name: "La Forge de campagne"
+    name: La Forge de campagne
     filters:
       and:
-        - 'modules.contains("Forge-de-campagne")'
+        - modules.contains("Forge-de-campagne")
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Storyboard — les moments
+    filters:
+      and:
+        - modules.contains("Storyboard")
     order:
       - file.name
       - date
@@ -36,10 +50,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Storyboard — les moments"
+    name: Le Journal de séance
     filters:
       and:
-        - 'modules.contains("Storyboard")'
+        - modules.contains("Journal")
     order:
       - file.name
       - date
@@ -47,10 +61,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Le Journal de séance"
+    name: NPC-OS — les personnages
     filters:
       and:
-        - 'modules.contains("Journal")'
+        - modules.contains("NPC-OS")
     order:
       - file.name
       - date
@@ -58,10 +72,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "NPC-OS — les personnages"
+    name: Les fiches de personnage HTML
     filters:
       and:
-        - 'modules.contains("NPC-OS")'
+        - modules.contains("Fiches-de-personnage")
     order:
       - file.name
       - date
@@ -69,10 +83,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Les fiches de personnage HTML"
+    name: La Forge des systèmes et le corpus des règles
     filters:
       and:
-        - 'modules.contains("Fiches-de-personnage")'
+        - modules.contains("Forge-des-systemes")
     order:
       - file.name
       - date
@@ -80,10 +94,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "La Forge des systèmes et le corpus des règles"
+    name: Map-OS — le plateau
     filters:
       and:
-        - 'modules.contains("Forge-des-systemes")'
+        - modules.contains("Map-OS")
     order:
       - file.name
       - date
@@ -91,10 +105,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Map-OS — le plateau"
+    name: Image-OS — la régie visuelle
     filters:
       and:
-        - 'modules.contains("Map-OS")'
+        - modules.contains("Image-OS")
     order:
       - file.name
       - date
@@ -102,10 +116,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Image-OS — la régie visuelle"
+    name: Indices, favoris, tableau blanc et navigateur
     filters:
       and:
-        - 'modules.contains("Image-OS")'
+        - modules.contains("Outils-du-plateau")
     order:
       - file.name
       - date
@@ -113,10 +127,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Indices, favoris, tableau blanc et navigateur"
+    name: Dice-OS — le pupitre de dés
     filters:
       and:
-        - 'modules.contains("Outils-du-plateau")'
+        - modules.contains("Dice-OS")
     order:
       - file.name
       - date
@@ -124,10 +138,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Dice-OS — le pupitre de dés"
+    name: Combat-OS
     filters:
       and:
-        - 'modules.contains("Dice-OS")'
+        - modules.contains("Combat-OS")
     order:
       - file.name
       - date
@@ -135,10 +149,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Combat-OS"
+    name: Clock-OS — horloges, jauges et calendriers
     filters:
       and:
-        - 'modules.contains("Combat-OS")'
+        - modules.contains("Clock-OS")
     order:
       - file.name
       - date
@@ -146,10 +160,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Clock-OS — horloges, jauges et calendriers"
+    name: Deck-OS — les cartes
     filters:
       and:
-        - 'modules.contains("Clock-OS")'
+        - modules.contains("Deck-OS")
     order:
       - file.name
       - date
@@ -157,10 +171,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Deck-OS — les cartes"
+    name: Table-OS, le butin, le bestiaire et l'équipement
     filters:
       and:
-        - 'modules.contains("Deck-OS")'
+        - modules.contains("Table-OS-et-butin")
     order:
       - file.name
       - date
@@ -168,10 +182,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Table-OS, le butin, le bestiaire et l'équipement"
+    name: Music-OS, Ambient-OS, Sound-OS et la tour de contrôle
     filters:
       and:
-        - 'modules.contains("Table-OS-et-butin")'
+        - modules.contains("Audio")
     order:
       - file.name
       - date
@@ -179,10 +193,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Music-OS, Ambient-OS, Sound-OS et la tour de contrôle"
+    name: Voice-OS — la voix
     filters:
       and:
-        - 'modules.contains("Audio")'
+        - modules.contains("Voice-OS")
     order:
       - file.name
       - date
@@ -190,10 +204,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Voice-OS — la voix"
+    name: Light-OS — les lumières
     filters:
       and:
-        - 'modules.contains("Voice-OS")'
+        - modules.contains("Light-OS")
     order:
       - file.name
       - date
@@ -201,10 +215,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Light-OS — les lumières"
+    name: L'afficheur de table Ulanzi
     filters:
       and:
-        - 'modules.contains("Light-OS")'
+        - modules.contains("Ulanzi")
     order:
       - file.name
       - date
@@ -212,10 +226,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "L'afficheur de table Ulanzi"
+    name: Tablettes, Player Hub et télécommande
     filters:
       and:
-        - 'modules.contains("Ulanzi")'
+        - modules.contains("Tablettes")
     order:
       - file.name
       - date
@@ -223,10 +237,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Tablettes, Player Hub et télécommande"
+    name: Les modules du jeu
     filters:
       and:
-        - 'modules.contains("Tablettes")'
+        - modules.contains("Modules-du-jeu")
     order:
       - file.name
       - date
@@ -234,10 +248,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Les modules du jeu"
+    name: L'Oracle, Cortex-OS et l'IA
     filters:
       and:
-        - 'modules.contains("Modules-du-jeu")'
+        - modules.contains("Oracle-et-IA")
     order:
       - file.name
       - date
@@ -245,10 +259,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "L'Oracle, Cortex-OS et l'IA"
+    name: Nexus-OS, sauvegarde et données
     filters:
       and:
-        - 'modules.contains("Oracle-et-IA")'
+        - modules.contains("Donnees-et-sauvegarde")
     order:
       - file.name
       - date
@@ -256,21 +270,10 @@ views:
       - jeux
       - modules
   - type: table
-    name: "Nexus-OS, sauvegarde et données"
+    name: Interface, thème, réglages et Media Hub
     filters:
       and:
-        - 'modules.contains("Donnees-et-sauvegarde")'
-    order:
-      - file.name
-      - date
-      - type
-      - jeux
-      - modules
-  - type: table
-    name: "Interface, thème, réglages et Media Hub"
-    filters:
-      and:
-        - 'modules.contains("Interface")'
+        - modules.contains("Interface")
     order:
       - file.name
       - date
