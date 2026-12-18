@@ -17764,10 +17764,33 @@ après) »*, puis *« GM-OS est fermé, fais la suite et renomme en Miser »*.
 - **Reprise :** vérifier le pilote 2.1.0, ouvrir R10 dans la Trame puis le cahier. Essai de David
   attendu ; tous les cas CSV restent NON TESTÉ. Rapport et sources dans le ZIP, note liée ci-dessus.
 
+### 363 · Vidéo Arkeos : miser et affronter — 18/12/2026
+
+- **Demande :** David invoque GM-OS Vidéos explicatives pour Arkéos, puis autorise explicitement
+  le tournage jetable et ses services locaux 4100/4101 : « Oui, lance le tournage isolé ».
+- **Livré :** [film et note de reprise](2026-12-18-video-arkeos-preparation.md), MP4 H.264
+  **17 min 41 s**, 1440 × 1228, sans audio ni accélération. Six chapitres, 24 séquences,
+  48 cartes françaises sous l’interface réelle ; SRT, transcription, sources/empreintes,
+  campagne de tournage et pilote 2.1.0 inchangé dans `output/videos-explicatives/arkeos/2026-12-18-r1/livraison/`.
+- **Montré :** Archétype 2/0/0 puis annulation, fiche HTML, mise sans dé, Souvenir payé 3 → 2,
+  Fortune préparée annoncée, Réminiscience, Baraka ; Combat-OS 9 contre 8, Danger 8 → 7,
+  réponse 3 contre 7, quatre Touches et Audace 12 → 8 ; clôture sans soin, reprise locale
+  conservant Audace 8 et Intrigue 2. Aucun jet adverse ni initiative numérique ajoutés.
+- **Contrôlé :** build code 0, prise normale Playwright réussie (24 séquences), mire WebM
+  à 360 ms, 24 témoins examinés ; MP4 décodé intégralement, 48 cartes et dix images finales
+  en pleine taille examinées. Six chapitres vérifiés, sous-titres optionnels inactifs par défaut,
+  19 fichiers sources/construits à empreinte inchangée. Répétitions et bruts conservés.
+- **Limites / reprise :** visionnage humain continu à vitesse normale **NON EXÉCUTÉ**,
+  confort humain **NON ÉVALUÉ** ; les images ne le remplacent pas. Marges grises de capture
+  à certains moments avant action, sans couper l’application. Ni tablette physique, ni transport
+  Hub, ni 71 cas humains de la campagne certifiés par ce film. Ouvrir le MP4 et ses chapitres.
+  Aucun profil personnel utilisé, installation, publication externe ou Git en écriture.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 298 | **Vidéo Arkeos 2.1.0** | § 363 ; MP4 livré 17 min 41 s, six chapitres, 24 séquences/48 cartes françaises, sans audio ni accélération ; combat et persistance réellement filmés, décodage et images contrôlés | Ouvrir le film dans la note liée puis suivre les chapitres | Visionnage humain continu et confort de lecture non évalués |
 | 297 | **Recette Arkeos 2.1.0** | § 362 ; La Boussole des marées refaite, un .gmos, 12 séances, 10 ateliers et 71 cas ; 142/142 contrôles passent, LIM-01 et nouvelles mécaniques éprouvés, 42 médias vérifiés | Vérifier le pilote 2.1.0, suivre R1 à R10 et les états de référence ; aucun reset global | Essai humain, Electron et Hub non exécutés |
 | 296 | **Arkeos 2.1.0** | § 361 ; ✅ **essayé par David le 18/12** (Archétype, Souvenir utile, « Affronter » : « c'est bon, les trois gestes marchent ») ; livré le 18/12 : « Affronter » dans Combat-OS (l'adversaire est un Danger), l'Archétype pose les Traits (`remplit`), le Souvenir retire son point d'Intrigue, étape « Miser », LIM-01 corrigé ; pilote `corriges/Arkeos-2.1.0.gmos-driver`, captures et documentation | — | — |
 | 295 | **Arkeos Adventures fini** | § 360 ; livré le 17/12, captures du jeu et de la tablette le 18/12 : `jet.arkeos` (la mise d'Audace contre le Danger, sans dé ; Fortune au-delà de la moitié ; Touches et Baraka écrites sur la fiche), pilote 2.0.0 `corriges/Arkeos-2.0.0.gmos-driver`, fiche HTML au moteur 35 et correspondance 45/45, gardes `jet.reserve.faces` et `jet.arkeos`, manuel 53/54, guide des joueurs | Une mise risquée (Fortune) et la fiche HTML ; le 2.1.0, réimporté le 18/12, contient le 2.0.0 | Essai de David |
