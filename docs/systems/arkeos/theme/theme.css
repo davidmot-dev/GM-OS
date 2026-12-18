@@ -1,0 +1,45 @@
+/* Arkeos Adventures — contrat GM-OS v1.8. Polices libres approchantes. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@400;600;700&family=Stardos+Stencil:wght@400;700&display=swap');
+:root[data-theme="arkeos"] {
+  color-scheme: light;
+  --rpg-bg: #f2eadc;
+  --rpg-surface: #fffaf0;
+  --rpg-surface-2: #e8ddca;
+  --rpg-text: #292438;
+  --rpg-muted: #665960;
+  --rpg-accent: #9f302c;
+  --rpg-accent-contrast: #fffef9;
+  --rpg-border: #8d7965;
+  --rpg-border-soft: rgba(99, 75, 58, 0.22);
+  --rpg-success: #286846;
+  --rpg-danger: #65319c;
+  --rpg-warning: #8f7700;
+  --rpg-info: #235cac;
+  --rpg-font-display: "Stardos Stencil", Georgia, serif;
+  --rpg-font-body: "Source Serif 4", Georgia, serif;
+  --rpg-font-ui: "Source Sans 3", Arial, sans-serif;
+  --rpg-font-mono: "Courier New", monospace;
+  --rpg-title-tracking: 0.04em;
+  --rpg-kicker-tracking: 0.12em;
+  --rpg-title-transform: uppercase;
+  --rpg-radius-sm: 2px;
+  --rpg-radius-md: 6px;
+  --rpg-radius-lg: 12px;
+  --rpg-border-width: 1px;
+  --rpg-border-style: solid;
+  --rpg-elevation-1: 0 2px 3px rgba(58, 39, 27, 0.12);
+  --rpg-elevation-2: 0 8px 20px rgba(58, 39, 27, 0.18);
+  --rpg-elevation-3: 0 18px 42px rgba(58, 39, 27, 0.24);
+  --rpg-shadow: 0 8px 20px rgba(58, 39, 27, 0.18);
+  --rpg-glow: none;
+  --rpg-glow-strength: 0;
+  --rpg-glass-bg: rgba(250, 244, 232, 0.94);
+  --rpg-glass-border: rgba(112, 89, 65, 0.4);
+  --rpg-glass-blur: 0px;
+  --rpg-frame-bg: #302e49;
+  --rpg-frame-text: #fff4dd;
+  --rpg-frame-accent: #e9b86c;
+  --rpg-texture-bg: url('matieres/fibres.svg');
+  --rpg-texture-panel: url('matieres/fibres.svg');
+  --rpg-texture-opacity: 0.05;
+}

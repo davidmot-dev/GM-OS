@@ -1,0 +1,17 @@
+{
+  "tableau-de-bord": "icones/tableau-de-bord.svg",
+  "journal": "icones/journal.svg",
+  "musique": "icones/musique.svg",
+  "combat": "icones/combat.svg",
+  "des": "icones/des.svg",
+  "pnj": "icones/pnj.svg",
+  "pj": "icones/pj.svg",
+  "carte": "icones/carte.svg",
+  "horloge": "icones/horloge.svg",
+  "indice": "icones/indice.svg",
+  "butin": "icones/butin.svg",
+  "lieu": "icones/lieu.svg",
+  "scene": "icones/scene.svg",
+  "oracle": "icones/oracle.svg",
+  "sante": "icones/sante.svg"
+}
