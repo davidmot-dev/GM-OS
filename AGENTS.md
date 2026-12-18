@@ -66,7 +66,8 @@ cas de doute, demande à David avant d'agir.**
 > (note nouvelle → index ; note du jour → accueil **et** README ; § du registre → page du jeu ou du
 > module ; nouveau jeu ou module → page, index, accueil, tableau, liste du script). **Avant de rendre
 > la main**, `node scripts/cerveau/en-tetes-des-notes.mjs` doit afficher 0 en-tête incomplet **et**
-> 0 constat sur les liens du cerveau. Consigne de David du 18/12/2026.
+> 0 constat sur les liens du cerveau ; **le push le refuse sinon** (étape 0 de `npm run validate`).
+> Consigne de David du 18/12/2026.
 
 ## Ce qui est interdit, et pourquoi
 

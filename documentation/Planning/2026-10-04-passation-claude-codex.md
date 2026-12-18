@@ -184,7 +184,8 @@ Playwright.
 
 **Les deux hooks versionnés** (`scripts/hooks/`, `core.hooksPath`) :
 
-- **`pre-push`** lance `npm run validate` : types, lint, tests, build — **quatre à cinq minutes**.
+- **`pre-push`** lance `npm run validate` : le cerveau (étape 0 depuis le 18/12, une seconde ;
+  voir « Tenir le cerveau » plus bas), puis types, lint, tests, build — **quatre à cinq minutes**.
   ⛔ Le push n'est **pas** figé : le lancer en arrière-plan, **sans délai ni arrêt** (payé le
   04/10 : un `timeout` a coupé l'envoi juste après la validation réussie), et ne rien éditer dans
   `src/` pendant — la validation teste la copie de travail. ⚠️ Il **ne lance pas les e2e** : les
@@ -245,6 +246,10 @@ geste ci-dessous ajoute un lien, jamais un « reste à faire ».
 - **Avant de rendre la main** : `node scripts/cerveau/en-tetes-des-notes.mjs`, qui doit afficher
   « 0 sans en-tête complet » **et** « Liens du cerveau : 0 constat(s) ». Ses essais :
   `node --test scripts/cerveau/en-tetes-des-notes.test.mjs`.
+- **Le push le refuse aussi** (David, 18/12 : « Oui, ajoute le contrôle du cerveau à la
+  validation ») : c'est l'étape 0 de `scripts/validate.ps1`. ⚠️ La validation lit l'arbre de
+  travail. Une note en cours de l'autre agent, pas encore indexée, bloque donc le push : indexer
+  avant de pousser.
 - **Les leçons et les décisions** ne se contrôlent pas : relire la rubrique « Ce qu'il ne faut pas
   repayer » de la note du jour et les décisions citées au registre avant de clore.
 - ⛔ Jamais dans `Cerveau/Notes-de-David/`. Liens relatifs en Markdown, jamais `[[...]]`.

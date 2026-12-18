@@ -150,7 +150,11 @@ codex ? », puis « oui, complète les règles, le script et répare les oublis 
   - Les sept oublis du jour sont réparés : README, index de Planning, ligne COC de l'accueil, lien
     `plugin://`, trois leçons, deux décisions, page Map-OS.
 - **Vérifié** : le script sur le dépôt donne 0 en-tête incomplet et 0 constat ; eslint 0.
-- **Non commité.**
+- **Commité et poussé** (`59c934e1`).
+- **Puis ajouté à la validation** (David : « Oui, ajoute le contrôle du cerveau à la validation »).
+  - `scripts/validate.ps1` a une étape 0, « Le cerveau » : les essais du contrôle, puis le contrôle.
+  - Vérifié sur l'étape seule : le dépôt passe, et une note fictive absente de l'index est refusée.
+  - ⚠️ Une note de l'autre agent pas encore indexée bloque aussi le push.
 - **Par quoi reprendre** : avant de rendre la main, `node scripts/cerveau/en-tetes-des-notes.mjs`.
 - **Ce qu'il ne faut pas repayer** : une règle qui dépend de la mémoire de l'agent glisse. Ce qui
   peut se vérifier doit l'être par un script. Le reste (leçons, décisions) se relit dans

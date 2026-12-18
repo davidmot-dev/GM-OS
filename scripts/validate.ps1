@@ -16,6 +16,27 @@ function Write-Failure ($text) {
 }
 
 try {
+    # 0. Le cerveau (18/12/2026, David : "Oui, ajoute le controle du cerveau a la validation").
+    #
+    # En tete parce qu'il dure une seconde : un oubli refuse le push tout de suite, pas
+    # au bout du quart d'heure des essais. Il verifie les en-tetes des notes de Planning
+    # et les liens du cerveau (index, note du jour, pages des jeux et des modules, vues
+    # de tableau, sections du registre citees) -- la liste "Tenir le cerveau", a la section 7 de
+    # la passation. Ses propres essais passent d'abord : une garde qui ne refuse plus
+    # rien ressemblerait a une garde qui marche.
+    Write-Header "Etape 0 : Le cerveau (en-tetes des notes et liens)"
+    node --test scripts/cerveau/en-tetes-des-notes.test.mjs
+    if ($LASTEXITCODE -ne 0) {
+        Write-Failure "Les essais du controle du cerveau ont echoue."
+        exit 1
+    }
+    node scripts/cerveau/en-tetes-des-notes.mjs
+    if ($LASTEXITCODE -ne 0) {
+        Write-Failure "Le cerveau n'est pas a jour : corriger les constats ci-dessus (passation, section 7, Tenir le cerveau)."
+        exit 1
+    }
+    Write-Success "Cerveau a jour."
+
     # 1. Type Checking
     Write-Header "Etape 1 : Verification du Typage TypeScript"
     npx tsc -b

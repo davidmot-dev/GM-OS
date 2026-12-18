@@ -17882,14 +17882,22 @@ codex ? », puis « oui, complète les règles, le script et répare les oublis 
     effacés de `Export Dirvers/`, chemins de Codex hors du dépôt, une source déplacée).
 - **Reste.** Les leçons, les décisions et les sections qui touchent un module ne se contrôlent pas.
   Elles restent à la main, d'où la relecture de « Ce qu'il ne faut pas repayer » avant de clore.
-  Le contrôle n'est pas dans `npm run validate` : il bloquerait un push pour une ligne d'index.
-  À décider par David s'il le veut.
+- ✅ **Ajouté à la validation le 18/12** (David : « Oui, ajoute le contrôle du cerveau à la
+  validation »). `scripts/validate.ps1` a une étape 0, « Le cerveau ».
+  - **Ce qu'elle lance.** D'abord les essais du contrôle (`node --test`), puis le contrôle
+    lui-même. Elle passe en tête parce qu'elle dure une seconde : un oubli refuse le push tout de
+    suite, et non au bout du quart d'heure des essais.
+  - **Vérifié** sur une copie de l'étape seule : le dépôt passe (code 0). Une note fictive absente
+    de `Planning/INDEX.md` est refusée (code 1, constat `[index]` nommé), puis effacée.
+  - ⚠️ **La validation lit l'arbre de travail.** Une note en cours de l'autre agent, pas encore
+    indexée, refusera donc aussi le push. Il faut l'indexer avant de pousser, ou attendre qu'il
+    l'ait fait.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 299 | **Tenir le cerveau** | § 364 ; liste « Tenir le cerveau » (passation § 7, `AGENTS.md`, deux skills), contrôle des liens dans `scripts/cerveau/en-tetes-des-notes.mjs` (11 essais), sept oublis réparés ; 0 constat — 18/12 | lancer `node scripts/cerveau/en-tetes-des-notes.mjs` avant de rendre la main | — |
+| 299 | **Tenir le cerveau** | § 364 ; liste « Tenir le cerveau » (passation § 7, `AGENTS.md`, deux skills), contrôle des liens dans `scripts/cerveau/en-tetes-des-notes.mjs` (11 essais), sept oublis réparés ; 0 constat — 18/12 ; ✅ étape 0 de `npm run validate` (le push refuse un cerveau en retard) — 18/12 | lancer `node scripts/cerveau/en-tetes-des-notes.mjs` avant de rendre la main | — |
 | 298 | **Vidéo Arkeos 2.1.0** | § 363 ; MP4 livré 17 min 41 s, six chapitres, 24 séquences/48 cartes françaises, sans audio ni accélération ; combat et persistance réellement filmés, décodage et images contrôlés | Ouvrir le film dans la note liée puis suivre les chapitres | Visionnage humain continu et confort de lecture non évalués |
 | 297 | **Recette Arkeos 2.1.0** | § 362 ; La Boussole des marées refaite, un .gmos, 12 séances, 10 ateliers et 71 cas ; 142/142 contrôles passent, LIM-01 et nouvelles mécaniques éprouvés, 42 médias vérifiés | Vérifier le pilote 2.1.0, suivre R1 à R10 et les états de référence ; aucun reset global | Essai humain, Electron et Hub non exécutés |
 | 296 | **Arkeos 2.1.0** | § 361 ; ✅ **essayé par David le 18/12** (Archétype, Souvenir utile, « Affronter » : « c'est bon, les trois gestes marchent ») ; livré le 18/12 : « Affronter » dans Combat-OS (l'adversaire est un Danger), l'Archétype pose les Traits (`remplit`), le Souvenir retire son point d'Intrigue, étape « Miser », LIM-01 corrigé ; pilote `corriges/Arkeos-2.1.0.gmos-driver`, captures et documentation | — | — |
