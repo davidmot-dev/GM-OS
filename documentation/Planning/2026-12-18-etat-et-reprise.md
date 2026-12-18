@@ -96,4 +96,21 @@ git comme des suppressions et des fichiers neufs. Comparer les empreintes des bl
 (`git rev-parse HEAD:<chemin>` contre le SHA-1 du fichier neuf) sépare les vrais déplacements des
 ajouts, avant de décider quoi commiter.
 
+## Suite : le relais de la carte projetée
+
+Le push du 18/12 a d'abord été refusé par un essai instable,
+`CrossWindowEventService.relay.test.ts`. David : « corrige l'essai instable du relais », puis
+« corrige aussi le défaut du relais, pas seulement l'essai ». Le détail est au § 1 bis du registre.
+
+- **Le défaut.** Un geste du joueur pas encore envoyé (ping ou jeton, envoi différé de 33 ms) était
+  effacé par l'écho du meneur (50 ms), puis jamais envoyé.
+- **La correction.** `src/services/changementsNonEnvoyes.ts` (et son essai) ; `CrossWindowEventService.ts`
+  garde le geste en attente par-dessus la liste reçue.
+- **Les essais.** Ceux qui dépendent de l'ordre des minuteurs tournent sur une horloge simulée.
+- **Non commité.**
+
+**Ce qu'il ne faut pas repayer :** un essai qui échoue seulement sous charge peut cacher une vraie
+course entre deux minuteurs. Lire l'ordre des délais avant de conclure à un simple essai fragile, et
+reproduire la course sur une horloge simulée.
+
 Related: [registre](2026-08-23-chantiers-gares.md) · [note du 17/12](2026-12-17-etat-et-reprise.md) · [recette d'Arkeos (Codex)](2026-12-18-campagne-recette-arkeos.md) · [Arkeos au cerveau](../Cerveau/Jeux/Arkeos.md)

@@ -484,16 +484,68 @@ describe('relais — la carte projetée et les échos', () => {
         expect(chargesRecuesParLeMeneur()).toEqual([{ projectedTokens: [{ ...jeton, x: 99 }] }]);
     });
 
+    /*
+     * 18/12/2026 (§ 1 bis) : ces essais dépendent de l'ordre de deux minuteurs — l'envoi différé
+     * d'une fenêtre (33 ms) et l'écho du meneur (50 ms après ce qu'il reçoit). En temps réel, la
+     * charge de la suite complète décidait de cet ordre : l'essai ci-dessous a refusé un push. Ils
+     * tournent donc sur une horloge simulée, où chaque délai tombe à sa milliseconde.
+     */
+    async function avecUneHorlogeSimulee(essai: () => Promise<void>) {
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+        try { await essai(); } finally { vi.useRealTimers(); }
+    }
+    const avancer = (ms: number) => vi.advanceTimersByTimeAsync(ms);
+
     it('un ping déjà envoyé ne repart pas avec le jeton déplacé ensuite', async () => {
         await ouvrir('hub');
-        carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
-        await settle();
-        relais.delivered.length = 0;
+        await avecUneHorlogeSimulee(async () => {
+            carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
+            await avancer(0);
+            relais.delivered.length = 0;
 
-        carteDuHub.setState(s => ({ projectedTokens: s.projectedTokens.map(t => ({ ...t, x: 99 })) }));
-        await settleWithRelayTimer();
+            // Dans les 33 ms du ping : le jeton part à 33 ms, avant l'écho du meneur (50 ms).
+            carteDuHub.setState(s => ({ projectedTokens: s.projectedTokens.map(t => ({ ...t, x: 99 })) }));
+            await avancer(200);
 
-        expect(chargesRecuesParLeMeneur()[0]).toEqual({ projectedTokens: [{ ...jeton, x: 99 }] });
+            expect(chargesRecuesParLeMeneur()[0]).toEqual({ projectedTokens: [{ ...jeton, x: 99 }] });
+        });
+    });
+
+    /*
+     * 18/12/2026 (§ 1 bis) : le défaut que cachait l'essai instable. L'envoi d'un jeton déplacé
+     * 20 ms après un ping est différé jusqu'à 53 ms ; l'écho du meneur arrive à 50 ms avec
+     * l'ancienne position. La fenêtre la prenait, la croyait « connue », et n'envoyait plus rien :
+     * le jeton revenait en arrière chez le joueur, et le meneur ne le voyait jamais bouger.
+     */
+    it('un jeton déplacé juste avant l’écho du meneur garde sa place et part quand même', async () => {
+        await ouvrir('hub');
+        await avecUneHorlogeSimulee(async () => {
+            carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, ping] }));
+            await avancer(20);
+            relais.delivered.length = 0;
+
+            carteDuHub.setState(s => ({ projectedTokens: s.projectedTokens.map(t => ({ ...t, x: 99 })) }));
+            await avancer(200);
+
+            expect(carteDuHub.getState().projectedTokens).toEqual([{ ...jeton, x: 99 }]);
+            expect(chargesRecuesParLeMeneur()).toContainEqual({ projectedTokens: [{ ...jeton, x: 99 }] });
+            expect(carteDuMeneur.getState().tokens).toEqual([{ ...jeton, x: 99 }]);
+        });
+    });
+
+    it('un ping fait juste avant l’écho du meneur reste et part quand même', async () => {
+        await ouvrir('hub');
+        await avecUneHorlogeSimulee(async () => {
+            const pingTardif = { ...ping, id: 'ping-tardif', createdAt: Date.now() };
+            carteDuHub.setState(s => ({ projectedTokens: s.projectedTokens.map(t => ({ ...t, x: 99 })) }));
+            await avancer(20);
+
+            carteDuHub.setState(s => ({ projectedPings: [...s.projectedPings, pingTardif] }));
+            await avancer(200);
+
+            expect(carteDuHub.getState().projectedPings).toContainEqual(pingTardif);
+            expect(carteDuMeneur.getState().pings).toContainEqual(pingTardif);
+        });
     });
 
     /*
@@ -540,6 +592,9 @@ describe('relais — la carte projetée et les échos', () => {
 
         expect(carteDuMeneur.getState().tokens.find(t => t.id === 'pnj-1')!.x).toBe(77);
         expect(carteDuHub.getState().projectedTokens.find(t => t.id === 'pnj-1')!.x).toBe(77);
+        // 18/12 (§ 1 bis) : le jeton du joueur, déplacé pendant ce délai, n'est pas perdu non plus.
+        expect(carteDuHub.getState().projectedTokens.find(t => t.id === 'pj-1')!.x).toBe(99);
+        expect(carteDuMeneur.getState().tokens.find(t => t.id === 'pj-1')!.x).toBe(99);
     });
 
     it('un ping fait avant l’état partagé part dès que la fenêtre peut parler', async () => {

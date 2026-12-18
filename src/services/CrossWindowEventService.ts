@@ -1,6 +1,7 @@
 import { useMapStore } from '../modules/map/useMapStore';
 import { DUREE_D_UN_PING } from '../modules/map/dureeDUnPing';
-import type { MapPing } from '../modules/map/types';
+import type { MapPing, MapToken } from '../modules/map/types';
+import { jetonsAvecLesGestesNonEnvoyes, pingsAvecLesGestesNonEnvoyes } from './changementsNonEnvoyes';
 import { caviarderObjectifsAlien } from '../modules/dice/systemes/progressionAlien';
 import { useMapUIStore } from '../modules/map/useMapUIStore';
 import { useWhiteboardStore, type DrawingPath } from '../modules/whiteboard/useWhiteboardStore';
@@ -82,6 +83,14 @@ class CrossWindowEventService {
      */
     private mapRelayTimer: ReturnType<typeof setTimeout> | null = null;
     private whiteboardRelayTimer: ReturnType<typeof setTimeout> | null = null;
+    /*
+      § 352, T3 (13/12/2026) : les pings et les jetons qu'une fenêtre secondaire connaît déjà
+      — envoyés par elle, ou reçus du meneur. Seuls ceux qui en diffèrent sont son fait à elle,
+      et repartent. Champs de la classe depuis le 18/12 : `applyRemoteUpdate` les lit pour ne
+      pas effacer un geste pas encore parti (`changementsNonEnvoyes.ts`).
+    */
+    private pingsConnus: MapPing[] = useMapStore.getState().projectedPings;
+    private jetonsConnus: MapToken[] = useMapStore.getState().projectedTokens;
     /**
      * Une fenêtre secondaire a-t-elle déjà reçu l'état partagé ?
      *
@@ -391,6 +400,27 @@ class CrossWindowEventService {
                             }
                         }
 
+                        /*
+                          18/12/2026 (§ 1 bis) : une fenêtre secondaire garde, par-dessus ce que le
+                          meneur lui renvoie, le geste qu'elle n'a pas encore envoyé (délai de 33 ms) ;
+                          elle « connaît » la liste reçue, pas le mélange, et le geste partira donc à
+                          la fin du délai. Seulement ce que le message porte : un message qui ne porte
+                          que la grille ne fait rien connaître (revue du 13/12).
+                        */
+                        if (!this.isMainInstance) {
+                            const recus = message.payload;
+                            if (payload.projectedTokens && store.projectedTokens !== this.jetonsConnus) {
+                                payload.projectedTokens = jetonsAvecLesGestesNonEnvoyes(
+                                    payload.projectedTokens, store.projectedTokens, this.jetonsConnus);
+                            }
+                            if (payload.projectedPings && store.projectedPings !== this.pingsConnus) {
+                                payload.projectedPings = pingsAvecLesGestesNonEnvoyes(
+                                    payload.projectedPings, store.projectedPings, this.pingsConnus);
+                            }
+                            if (recus.projectedTokens) this.jetonsConnus = recus.projectedTokens;
+                            if (recus.projectedPings) this.pingsConnus = recus.projectedPings;
+                        }
+
                         // Special case: Master receives token positions from a slave window.
                         // We sync the positions into master's `tokens` array (source of truth)
                         // so the GM map stays up to date with slave-driven movements.
@@ -453,24 +483,21 @@ class CrossWindowEventService {
         let lastMapBroadcast = 0;
         const MAP_THROTTLE = 33; // 30 FPS - Better balance between smoothness and CPU load
         /*
-          § 352, T3 (13/12/2026) : les pings et les jetons qu'une fenêtre secondaire connaît déjà
-          — envoyés par elle, ou reçus du meneur. Seuls ceux qui en diffèrent sont son fait à
-          elle, et repartent. `prevState`, lui, ne suit pas ce que la fenêtre reçoit : comparée à
-          lui, la fenêtre renvoyait au meneur, à son premier ping, tout ce qu'il lui avait envoyé.
+          § 352, T3 (13/12/2026) : `pingsConnus` et `jetonsConnus` (champs de la classe). `prevState`,
+          lui, ne suit pas ce que la fenêtre reçoit : comparée à lui, la fenêtre renvoyait au meneur,
+          à son premier ping, tout ce qu'il lui avait envoyé.
         */
-        let pingsConnus = prevState.projectedPings;
-        let jetonsConnus = prevState.projectedTokens;
+        this.pingsConnus = prevState.projectedPings;
+        this.jetonsConnus = prevState.projectedTokens;
 
-        useMapStore.subscribe((state, precedent) => {
+        useMapStore.subscribe((state) => {
             // CRITICAL: Avoid infinite loops by not re-broadcasting remote updates
             if (this.isApplyingRemoteUpdate) {
                 /*
-                  Revue du 13/12 : seulement ce que le message a changé. Un message du meneur qui
-                  ne porte que la grille ne fait pas « connaître » un ping que la fenêtre n'a
-                  pas encore pu envoyer (elle n'avait pas l'état partagé) : il partira ensuite.
+                  Ce que la fenêtre « connaît » se tient dans `applyRemoteUpdate` depuis le 18/12 :
+                  c'est la liste REÇUE du meneur, pas l'état qui en sort, qui peut garder un geste
+                  pas encore parti (`changementsNonEnvoyes.ts`).
                 */
-                if (state.projectedPings !== precedent.projectedPings) pingsConnus = state.projectedPings;
-                if (state.projectedTokens !== precedent.projectedTokens) jetonsConnus = state.projectedTokens;
                 return;
             }
 
@@ -505,13 +532,13 @@ class CrossWindowEventService {
                     */
                     const actuel = useMapStore.getState();
                     const payload: CarteEntreFenetres = {};
-                    if (actuel.projectedPings !== pingsConnus) payload.projectedPings = actuel.projectedPings;
-                    if (actuel.projectedTokens !== jetonsConnus) payload.projectedTokens = actuel.projectedTokens;
+                    if (actuel.projectedPings !== this.pingsConnus) payload.projectedPings = actuel.projectedPings;
+                    if (actuel.projectedTokens !== this.jetonsConnus) payload.projectedTokens = actuel.projectedTokens;
                     prevState = actuel;
                     if (Object.keys(payload).length > 0 && this.broadcast('map', payload)) {
                         lastMapBroadcast = Date.now();
-                        pingsConnus = actuel.projectedPings;
-                        jetonsConnus = actuel.projectedTokens;
+                        this.pingsConnus = actuel.projectedPings;
+                        this.jetonsConnus = actuel.projectedTokens;
                     }
                     return;
                 }

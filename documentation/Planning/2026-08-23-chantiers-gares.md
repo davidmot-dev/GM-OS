@@ -445,7 +445,7 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
-**18/12/2026 — Un essai du relais de la carte projetée échoue sous la charge de la validation (vu au push du 18/12).**
+**18/12/2026 — Un essai du relais de la carte projetée échoue sous la charge de la validation (vu au push du 18/12).** ✅ **Corrigé le même jour — l'essai et le défaut qu'il cachait ; voir la fin de l'entrée.**
 - **Ce qui se voit.** Le push du 18/12 a été refusé par une seule erreur :
   `src/services/CrossWindowEventService.relay.test.ts`, « un ping déjà envoyé ne repart pas avec le
   jeton déplacé ensuite » (ligne 496 : `undefined` au lieu de la charge du jeton). Relancé seul,
@@ -456,6 +456,29 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 - **Correction probable.** Des minuteries simulées (`vi.useFakeTimers` et
   `vi.advanceTimersByTimeAsync`), ou attendre la charge plutôt qu'une durée. C'est un fichier de
   `src/` : à faire GM-OS fermé, dans son propre correctif (§ 352).
+- ✅ **Corrigé le 18/12** (David : *« GM-OS est fermé, corrige l'essai instable du relais »*, puis
+  *« corrige aussi le défaut du relais, pas seulement l'essai »*).
+  - **Le défaut caché.** Ce n'était pas qu'un essai fragile. Une fenêtre secondaire (Player Hub,
+    projecteur) diffère de 33 ms l'envoi d'un ping ou d'un jeton ; le meneur renvoie sa liste 50 ms
+    après ce qu'il reçoit. Si cet écho arrivait pendant le délai, la fenêtre prenait la liste du
+    meneur telle quelle : le geste du joueur était effacé, tenu pour « connu », et ne partait plus.
+    Le jeton revenait en arrière chez le joueur, le ping disparaissait, et le meneur ne voyait rien.
+    Seul un jeton en train d'être glissé était protégé (`isDraggingToken`).
+  - **La correction.** `src/services/changementsNonEnvoyes.ts` : `jetonsAvecLesGestesNonEnvoyes` et
+    `pingsAvecLesGestesNonEnvoyes` gardent, par-dessus la liste reçue, ce que la fenêtre a fait
+    depuis son dernier envoi. Dans `CrossWindowEventService.ts`, `pingsConnus` et `jetonsConnus`
+    deviennent des champs de la classe, tenus dans `applyRemoteUpdate` : la fenêtre « connaît » la
+    liste reçue, pas le mélange, et son geste part donc à la fin du délai.
+  - **Les essais.** Le relais tourne sur une horloge simulée (`vi.useFakeTimers` : `setTimeout`,
+    `clearTimeout`, `Date`) pour les trois essais qui dépendent de l'ordre des minuteurs. Deux essais
+    neufs reproduisaient le défaut (jeton et ping posés 20 ms après un autre envoi) et échouaient
+    avant la correction. L'essai du jeton déplacé par le meneur pendant le délai vérifie aussi le
+    jeton du joueur. `changementsNonEnvoyes.test.ts` : 7 essais.
+  - **Vérifié** : `src/services`, `src/modules/map`, `src/components/hub` et le relais d'`electron` :
+    47 fichiers, 563 essais verts ; le relais relancé quatre fois de suite, 26/26 ; `npx tsc -b` et
+    eslint propres. Non commité.
+  - **Reste** : la voir à la table — un joueur qui pingue puis déplace son jeton aussitôt, au
+    Player Hub ou au projecteur.
 
 **16/12/2026 — 24 dossiers aux noms illisibles à la racine du dépôt (vu au nettoyage, § 357).**
 - **Ce qui se voit.** Entre le 18/10 et le 09/12, 24 dossiers sont apparus à la racine de
