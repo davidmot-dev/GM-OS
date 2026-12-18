@@ -11,8 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
-- **Le pilote**, dernier corrigé : [Arkeos-2.1.0.gmos-driver](../../../Export%20Dirvers/corriges/Arkeos-2.1.0.gmos-driver) (à réimporter par la Forge). Le 2.0.0 reste à côté : la recette de Codex s'y réfère.
-- **La campagne de recette** (Codex) : [La Boussole des marées](../../Planning/2026-12-18-campagne-recette-arkeos.md).
+- **Le pilote**, dernier corrigé : [Arkeos-2.1.0.gmos-driver](../../../Export%20Dirvers/corriges/Arkeos-2.1.0.gmos-driver) (à réimporter par la Forge). Le 2.0.0 est conservé pour la première recette historique.
+- **La campagne de recette** (Codex) : [La Boussole des marées — révision 2.1.0](../../Planning/2026-12-18-recette-arkeos-210.md), [première livraison 2.0.0](../../Planning/2026-12-18-campagne-recette-arkeos.md).
 - **Le manuel du meneur** : [54-Jeu-Arkeos](../../User%20Guides/54-Jeu-Arkeos.md).
 - **Le guide des joueurs** : [10-Jeu-Arkeos](../../Player%20Guides/10-Jeu-Arkeos.md).
 - **La synthèse des pilotes**, section « Arkeos Adventures » : [améliorations de tous les pilotes](../../Planning/2026-10-20-ameliorations-tous-les-pilotes.md).
@@ -27,6 +27,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 359 · Le corpus d'Arkeos relu contre le livre — 17/12/2026
 - § 360 · Arkeos Adventures fini — pilote 2.0.0, moteur de fiches 35 — 17/12/2026
 - § 361 · Arkeos 2.1.0 — « Affronter » dans Combat-OS, l'Archétype qui pose les Traits, le Souvenir qui prend son point d'Intrigue, « Miser » — 18/12/2026
+- § 362 · La recette d'Arkeos refaite pour le pilote 2.1.0 — 18/12/2026
 
 ## Les pièges propres au jeu
 

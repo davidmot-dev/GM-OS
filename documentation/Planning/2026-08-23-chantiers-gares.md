@@ -17400,6 +17400,21 @@ l'archive hors du dépôt ; archiver aussi le travail ancien de Codex.
 - **Reste** : commiter le second passage, sur demande de David ; diagnostiquer les dossiers
   illisibles (§ 1 bis) ; savoir de David si `antigravity.skill` et `tablet_hub_icon.png`
   (racine, suivis, cités nulle part) servent encore.
+- **Suite du 18/12** (David : *« fait le nettoyage, versionne Arkéos (thème, etc), ensuite tu feras
+  un commit et pousse complet y compris la recette de codex »*). Le second passage était commité
+  depuis le 16/12 (`0cbdc8cc`).
+  - `antigravity.skill` et `tablet_hub_icon.png` sont archivés dans
+    `C:\Projet_David\GM-OS-archives\2026-12-18\` (copie vérifiée par SHA-256, `INVENTAIRE.csv`,
+    `LIRE-MOI.md`), puis retirés du dépôt.
+  - `docs/Reference` : David avait renommé ses dossiers (« Blade Runner+ », « CH+ »…). Ses choix :
+    « Renommages seuls » et « Export Dirvers hors du dépôt ». 62 fichiers suivis suivent leurs
+    nouveaux dossiers (61 à l'identique, `KILL-Electric Dreams.html` modifié), deux maquettes
+    Stitch de Dune retirées par David. Les 60 fichiers neufs (vidéos et audios NotebookLM, PDF de
+    livres, guides HTML : 860 Mo, neuf de plus de 50 Mo) restent sur le disque et sont nommés un par
+    un dans `docs/Reference/.gitignore`. L'Oracle et la Forge les lisent toujours.
+  - Restent hors du dépôt, comme voulu : `Export Dirvers/` (règle d'AGENTS.md) et les ateliers de
+    `tmp/`, gardés au § 357 parce que des outils les lisent.
+  - **Reste** : diagnostiquer les dossiers illisibles (§ 1 bis).
 
 ### 358 · Le cerveau Obsidian — 17/12/2026
 
@@ -17679,23 +17694,51 @@ après) »*, puis *« GM-OS est fermé, fais la suite et renomme en Miser »*.
   `capturesDesGuidesDesJoueurs` sur Arkeos (1 passé chacun), images relues ; `manuelDesJeux` vert.
 - **Pour Codex** : `outils/campagnes-de-recette/arkeos-limites.test.tsx` clique encore
   `getByText('Lancer', { exact: true })` : le bouton s'appelle « Miser », et LIM-01 doit maintenant
-  passer. Fichier de Codex, non touché. Sa recette vise le 2.0.0 ; le 2.1.0 le contient.
-- **Reste** : l'essai de David — réimporter `Arkeos-2.1.0` avec « Remplacer », puis un Archétype dans
-  le Formulaire, un Souvenir utile au jet, « Affronter » dans Combat-OS. Restent à la main : les gains
+  passer. Fichier de Codex, non touché. Sa recette vise le 2.0.0 ; le 2.1.0 le contient. Fait par
+  Codex le 18/12, avec la recette refaite sur le 2.1.0 (§ 362).
+- ✅ **Essayé par David le 18/12** : `Arkeos-2.1.0` réimporté avec « Remplacer », puis un Archétype
+  dans le Formulaire, un Souvenir utile au jet, « Affronter » dans Combat-OS — *« c'est bon, les trois
+  gestes marchent »*.
+- **Reste** : rien sur ces trois gestes. Restent à la main : les gains
   d'Intrigue de la Bonne Fortune, la division d'une mise entre plusieurs adversaires, les cartes
   cachées. Commité le 18/12 avec les §§ 359-360, à la demande de David (*« mets à jour le Cerveau,
   aussi les tableaux, Commit et pousse »*) ; le cerveau (accueil, tableau « Notes par jeu », pages
   Combat-OS, Dice-OS, Fiches, une leçon) dans un second commit.
 
+### 362 · La recette d'Arkeos refaite pour le pilote 2.1.0 — 18/12/2026
+
+- **Origine :** David, « refait la recette d'arkéos », après la première livraison de Codex.
+- **Livré :** [La Boussole des marées, révision 2.1.0](2026-12-18-recette-arkeos-210.md),
+  sorties sous `output/campagnes-tests/arkeos/v2.1.0/` : un seul .gmos, pilote 2.1.0 inchangé
+  joint, 12 séances, 36 scènes narratives et dix ateliers hors fiction, 71 cas humains NON TESTÉ.
+  La première livraison 2.0.0 et ses preuves demeurent dans le dossier parent. Identifiants de
+  campagne et de personnages conservés ; aucun import ou remplacement exécuté chez David.
+- **Éprouvé :** 142/142 contrôles ciblés passent. Les deux assertions LIM-01 sont conservées et
+  passent après adaptation du sélecteur au bouton Miser. Les six Archétypes du vrai gabarit posent
+  les Traits ; Souvenir paie le dernier point et se décoche, puis se refuse à zéro ; Affronter
+  retire une fois les Touches, et lit l'Audace 12 sur la fiche liée malgré un pion à 0.
+  Injection Nexus en mémoire et sauvegarde native validées, anciens PJ/avatars sentinelles
+  conservés, remise locale puis sérialisation sans toucher aux témoins narratifs, GM-05 passé.
+  Structure partielle valide, fiche acceptée 0/0, 42 images décodées hors ligne et sept planches
+  relues, ESLint ciblé 0/0, ZIP et empreintes relus.
+- **Portée :** lot PRÉPARÉ ; import/rechargement Electron, réseau Hub 360/768/1180, droits
+  distants, matériel et partie humaine NON EXÉCUTÉS. Pas de service, d'installation ni de code
+  applicatif modifié ; aucune commande Git en écriture. Les réserves se préparent au bandeau,
+  l'état n'est pas transporté ici ; restauration des seuls champs/objets d'atelier, jamais
+  Nexus Remplacer comme reset partiel.
+- **Reprise :** vérifier le pilote 2.1.0, ouvrir R10 dans la Trame puis le cahier. Essai de David
+  attendu ; tous les cas CSV restent NON TESTÉ. Rapport et sources dans le ZIP, note liée ci-dessus.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 296 | **Arkeos 2.1.0** | § 361 ; livré le 18/12 : « Affronter » dans Combat-OS (l'adversaire est un Danger), l'Archétype pose les Traits (`remplit`), le Souvenir retire son point d'Intrigue, étape « Miser », LIM-01 corrigé ; pilote `corriges/Arkeos-2.1.0.gmos-driver`, captures et documentation | Réimporter avec « Remplacer », puis Archétype, Souvenir, « Affronter » ; Codex passe `arkeos-limites.test.tsx` à « Miser » | Essai de David |
-| 295 | **Arkeos Adventures fini** | § 360 ; livré le 17/12, captures du jeu et de la tablette le 18/12 : `jet.arkeos` (la mise d'Audace contre le Danger, sans dé ; Fortune au-delà de la moitié ; Touches et Baraka écrites sur la fiche), pilote 2.0.0 `corriges/Arkeos-2.0.0.gmos-driver`, fiche HTML au moteur 35 et correspondance 45/45, gardes `jet.reserve.faces` et `jet.arkeos`, manuel 53/54, guide des joueurs | Réimporter le pilote avec « Remplacer », puis une mise sans risque, une mise risquée (Fortune), la fiche HTML | Essai de David |
-| 294 | **Le corpus d'Arkeos relu** | § 359 ; fait le 17/12 : 20 fiches sur 20 contre le *Manuel du Héros*, 7 corrigées (dé de Fortune et coquille « 2-4 » du livre, table d10 dite absente, échelles Danger/Difficulté inversées, abris, soins), groupe du jet sous le plafond de la Forge | Décider s'il faut versionner `docs/systems/arkeos/` | Accord de David |
-| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 4 faites le 17/12 (étape 4, option C : en-têtes descriptifs sur 459 notes, trois bases, un tableau par page de jeu et de module ; commits `b7cfe240` et `42f9b3e3` poussés le 17/12, Arkeos mis de côté le temps du push) (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Recharger Obsidian et compter les notes d'Alien (33) | — |
-| 292 | **Le nettoyage des fichiers de travail** | § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (581 entrées, 8 645 fichiers, 2,75 Go, inventaire avec empreintes, second passage compris) ; 129 notes d'avant décembre et 16 documents anciens dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | Commiter le second passage du nettoyage ; dire si `antigravity.skill` et `tablet_hub_icon.png` servent encore | David |
+| 297 | **Recette Arkeos 2.1.0** | § 362 ; La Boussole des marées refaite, un .gmos, 12 séances, 10 ateliers et 71 cas ; 142/142 contrôles passent, LIM-01 et nouvelles mécaniques éprouvés, 42 médias vérifiés | Vérifier le pilote 2.1.0, suivre R1 à R10 et les états de référence ; aucun reset global | Essai humain, Electron et Hub non exécutés |
+| 296 | **Arkeos 2.1.0** | § 361 ; ✅ **essayé par David le 18/12** (Archétype, Souvenir utile, « Affronter » : « c'est bon, les trois gestes marchent ») ; livré le 18/12 : « Affronter » dans Combat-OS (l'adversaire est un Danger), l'Archétype pose les Traits (`remplit`), le Souvenir retire son point d'Intrigue, étape « Miser », LIM-01 corrigé ; pilote `corriges/Arkeos-2.1.0.gmos-driver`, captures et documentation | — | — |
+| 295 | **Arkeos Adventures fini** | § 360 ; livré le 17/12, captures du jeu et de la tablette le 18/12 : `jet.arkeos` (la mise d'Audace contre le Danger, sans dé ; Fortune au-delà de la moitié ; Touches et Baraka écrites sur la fiche), pilote 2.0.0 `corriges/Arkeos-2.0.0.gmos-driver`, fiche HTML au moteur 35 et correspondance 45/45, gardes `jet.reserve.faces` et `jet.arkeos`, manuel 53/54, guide des joueurs | Une mise risquée (Fortune) et la fiche HTML ; le 2.1.0, réimporté le 18/12, contient le 2.0.0 | Essai de David |
+| 294 | **Le corpus d'Arkeos relu** | ✅ **versionné le 18/12** (David : « versionne Arkéos (thème, etc) ») : corpus poussé (`062d1a59`), thème `docs/systems/arkeos/theme/` (validé : ACCEPTÉ, 0/0) et bannière — § 359 ; fait le 17/12 : 20 fiches sur 20 contre le *Manuel du Héros*, 7 corrigées (dé de Fortune et coquille « 2-4 » du livre, table d10 dite absente, échelles Danger/Difficulté inversées, abris, soins), groupe du jet sous le plafond de la Forge | — | — |
+| 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 4 faites le 17/12 (étape 4, option C : en-têtes descriptifs sur 459 notes, trois bases, un tableau par page de jeu et de module ; commits `b7cfe240` et `42f9b3e3` poussés le 17/12, Arkeos mis de côté le temps du push) (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | — | — |
+| 292 | **Le nettoyage des fichiers de travail** | ✅ **clos le 18/12** (David : « fait le nettoyage ») : second passage commité le 16/12 (`0cbdc8cc`) ; `antigravity.skill` et `tablet_hub_icon.png` archivés dans `C:\Projet_David\GM-OS-archives\2026-12-18\` ; renommages de `docs/Reference` commités, médias neufs ignorés (§ 357, suite du 18/12) — § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (581 entrées, 8 645 fichiers, 2,75 Go, inventaire avec empreintes, second passage compris) ; 129 notes d'avant décembre et 16 documents anciens dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | — | — |
 | 291 | **La recette automatique et le guide des essais** | § 356 ; livré le 16/12 : `scripts/lancer-la-recette.ps1` (14 fichiers e2e, Cosm de Torg compris ; écrans de référence 40/40 verts, Zenbook principal ; captures dans `output\recette\`), deux essais neufs (carte projetée, Maléfices sur la tablette), un essai périmé depuis le 13/12 remis à jour ; **71 sur 71 verts** ; guide `2026-12-16-guide-des-essais.md` | Les essais à l'œil du guide, en une séance : poste seul, projecteur, vraie tablette | L'essai de David |
 | 290 | **Les captures des guides des joueurs** | § 355 ; livré le 15/12 : 11 captures du guide commun, 86 captures de tablette pour 22 jeux par `e2e/capturesDesGuidesDesJoueurs.spec.ts`, et sept pages qui lient les vues joueur des modules ; « undefined » dans la vue synthétique corrigé le 15/12 (§ 1 bis), six captures refaites | Relire quelques pages illustrées ; Maléfices a son personnage le 16/12 (quatre captures, après le correctif de son jet sur la tablette, § 1 bis du 16/12 ; essai sur vraie tablette attendu) ; BRP SRD n'en aura pas, c'est un système de référence (David, 16/12) | — |
 | 289 | **Les guides des joueurs** | § 354 ; livré le 14/12 : `documentation/Player Guides/`, un guide commun et 24 pages de jeux ; consigne de mise à jour posée (AGENTS, `finir-un-pilote`, 53) | Donner une page à un joueur, tablette en main, et noter les écarts | — |

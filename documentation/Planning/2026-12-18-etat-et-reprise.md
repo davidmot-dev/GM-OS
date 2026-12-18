@@ -67,4 +67,33 @@ Le commit `062d1a59` (corpus d'Arkeos) part avec ce lot. Le cerveau a été mis 
   - `ByRoleOptions` n'a pas d'option `exact`.
 - **eslint `react-hooks/purity` refuse `Date.now()` dans un composant**, mais il accepte `new Date()` dans le gestionnaire.
 
+## Suite : l'essai de David
+
+David a réimporté `Arkeos-2.1.0` avec « Remplacer », puis : « c'est bon, les trois gestes marchent »
+(Archétype dans le Formulaire, Souvenir utile au jet, « Affronter » dans Combat-OS). Consigné au
+§ 361 du registre, à sa ligne 296 et dans la synthèse des pilotes (quatre lignes passées au vert).
+Codex a refait la recette sur le 2.1.0 et passé son essai à « Miser » (§ 362).
+
+**Reste à essayer :** une mise risquée (Fortune) et la fiche HTML (ligne 295), puis les ateliers de
+la recette de Codex (ligne 297).
+
+## Suite : nettoyage, Arkeos versionné, commit complet
+
+David : « fait le nettoyage, versionne Arkéos (thème, etc), ensuite tu feras un commit et pousse
+complet y compris la recette de codex ». Ses choix : « Renommages seuls » pour `docs/Reference`,
+« Export Dirvers hors du dépôt ».
+
+- **Nettoyage** (registre § 357, suite du 18/12) : `antigravity.skill` et `tablet_hub_icon.png`
+  archivés dans `C:\Projet_David\GM-OS-archives\2026-12-18\` ; 62 renommages de `docs/Reference`
+  commités ; 60 médias et livres neufs (860 Mo) nommés dans `docs/Reference/.gitignore`.
+- **Arkeos** : thème `docs/systems/arkeos/theme/` (`npm run theme:valider -- arkeos` : ACCEPTÉ, 0/0)
+  et bannière `Arkeos Band.jpg` versionnés.
+- **La recette de Codex** (§ 362) commitée avec son générateur, ses essais et ses deux notes.
+- **Vérifié avant le push** : `npm run lint` sur l'arbre de travail, 3 250 fichiers, 0 erreur.
+
+**Ce qu'il ne faut pas repayer :** un dossier renommé à la main dans `docs/Reference` se voit dans
+git comme des suppressions et des fichiers neufs. Comparer les empreintes des blobs
+(`git rev-parse HEAD:<chemin>` contre le SHA-1 du fichier neuf) sépare les vrais déplacements des
+ajouts, avant de décider quoi commiter.
+
 Related: [registre](2026-08-23-chantiers-gares.md) · [note du 17/12](2026-12-17-etat-et-reprise.md) · [recette d'Arkeos (Codex)](2026-12-18-campagne-recette-arkeos.md) · [Arkeos au cerveau](../Cerveau/Jeux/Arkeos.md)
