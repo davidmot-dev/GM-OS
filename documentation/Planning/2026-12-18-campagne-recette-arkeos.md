@@ -12,7 +12,7 @@ modules: [Trame, Session-OS, Donnees-et-sauvegarde, Fiches-de-personnage, Dice-O
 > livraison 2.0.0 et ses constats historiques ; ne pas le prendre pour le guide de la révision.
 
 Demande de David, le 18/12/2026 : « GM-OS Campagnes de test — Arkeos ».
-Méthode : [plugin invoqué](plugin://gmos-campagnes-tests@created-by-me-remote), consignes lues
+Méthode : plugin invoqué (`plugin://gmos-campagnes-tests@created-by-me-remote`), consignes lues
 dans `gmos-campagnes-tests/0.2.0/skills/campagnes-de-test/SKILL.md` et procédure locale
 `.claude/skills/campagne-de-recette/SKILL.md`.
 

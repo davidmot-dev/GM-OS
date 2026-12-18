@@ -61,6 +61,12 @@ cas de doute, demande à David avant d'agir.**
 > [décisions de David](documentation/Cerveau/Decisions/INDEX.md), sorties de la mémoire privée de Claude.
 > Une leçon ou une décision nouvelle s'y écrit, par l'un ou l'autre agent. Une note de `Planning/` naît
 > avec son en-tête descriptif, **jamais un statut** (`node scripts/cerveau/en-tetes-des-notes.mjs --ecrire`).
+> **Ce qu'on met à jour, et quand** : la liste « Tenir le cerveau » de la
+> [passation, § 7](documentation/Planning/2026-10-04-passation-claude-codex.md#tenir-le-cerveau--la-liste-pour-les-deux-agents-david-18122026)
+> (note nouvelle → index ; note du jour → accueil **et** README ; § du registre → page du jeu ou du
+> module ; nouveau jeu ou module → page, index, accueil, tableau, liste du script). **Avant de rendre
+> la main**, `node scripts/cerveau/en-tetes-des-notes.mjs` doit afficher 0 en-tête incomplet **et**
+> 0 constat sur les liens du cerveau. Consigne de David du 18/12/2026.
 
 ## Ce qui est interdit, et pourquoi
 

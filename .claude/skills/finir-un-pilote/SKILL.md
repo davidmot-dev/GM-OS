@@ -144,6 +144,17 @@ C'est une consigne de David (13/10 et 20/10), pas une option :
    pilote, sur le modèle des autres) et sa ligne de `00-Index.md`. Un **nouveau module du jeu**
    qui a une vue joueur y entre toujours. Vérifier la garde dans le code avant d'écrire ce qui
    reste au meneur.
+5. **Le cerveau** (consigne de David du 18/12/2026) : le nouveau § du registre est cité sur
+   `documentation/Cerveau/Jeux/<Jeu>.md` et sur la page de chaque module touché (Dice-OS,
+   Combat-OS, Fiches…), avec son piège. **Un nouveau jeu** reçoit les cinq éléments suivants :
+   - sa page, faite d'après `Cerveau/Modeles/Page de jeu.md`, avec `title` = le nom du jeu ;
+   - sa ligne dans `Jeux/INDEX.md` ;
+   - sa ligne dans le tableau des jeux de l'accueil ;
+   - sa vue dans `Cerveau/Tableaux/Notes-par-jeu.base` ;
+   - son nom et son motif dans `JEUX` de `scripts/cerveau/en-tetes-des-notes.mjs`.
+
+   Liste complète : « Tenir le cerveau », § 7 de la passation. Puis lancer
+   `node scripts/cerveau/en-tetes-des-notes.mjs` : il doit donner 0 constat.
 
 ## 8 · Rendre la main
 

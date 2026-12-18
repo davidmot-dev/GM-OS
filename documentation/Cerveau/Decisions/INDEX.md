@@ -33,6 +33,8 @@ La source fait foi en cas d'écart ; les décisions sur le produit les plus réc
 | 16/12/2026 | BRP SRD est un système de référence : pas de personnage de démonstration. | [registre](../../Planning/2026-08-23-chantiers-gares.md) § 355 |
 | 17/12/2026 | Le cerveau Obsidian s'ouvre sur la racine du dépôt ; `documentation/Cerveau/Notes-de-David/` est à David, les agents n'y écrivent pas. | [registre](../../Planning/2026-08-23-chantiers-gares.md) § 358 |
 | 17/12/2026 | Étape 4, option C : **les en-têtes des notes décrivent, le registre seul dit l'état.** Un en-tête porte `title`, `date`, `type`, `jeux`, `modules`, jamais un statut ; les tableaux d'Obsidian se tirent de là. | [registre](../../Planning/2026-08-23-chantiers-gares.md) § 358, `scripts/cerveau/en-tetes-des-notes.mjs` |
+| 18/12/2026 | `docs/Reference` : on ne commite que les **renommages** (« Renommages seuls »). Les 60 nouveaux médias et livres restent hors du dépôt, listés un par un dans `docs/Reference/.gitignore`. `Export Dirvers/` reste hors du dépôt (« Non, hors du dépôt »). | [registre](../../Planning/2026-08-23-chantiers-gares.md) § 357 (suite du 18/12) |
+| 18/12/2026 | Le cerveau se tient par une liste écrite et par un contrôle : `node scripts/cerveau/en-tetes-des-notes.mjs` vérifie les en-têtes **et** les liens du cerveau (index, note du jour, pages, tableaux, sections citées). David : « complète les règles, le script et répare les oublis ». | [passation](../../Planning/2026-10-04-passation-claude-codex.md) § 7, « Tenir le cerveau » |
 
 ## Les données et les essais
 
@@ -40,6 +42,7 @@ La source fait foi en cas d'écart ; les décisions sur le produit les plus réc
 | --- | --- | --- |
 | 28/08/2026 | « Tous les garde-fous » : la sauvegarde automatique n'exécute aucune commande git. | `electron/sauvegardeAutomatique.ts` (en-tête) |
 | 12/09/2026 | Pas d'environnement de staging permanent : une instance jetable (`npm run repetition`) et de la donnée gelée. | [registre](../../Planning/2026-08-23-chantiers-gares.md) § 43 |
+| 18/12/2026 | Les essais Electron se lancent depuis leur profil jetable (`cwd: profil` dans `e2e/lancerGmOs.ts`), pas depuis la racine du dépôt. David : « lance Electron depuis le profil jetable ». | [registre](../../Planning/2026-08-23-chantiers-gares.md) § 1 bis (16/12) |
 
 ## Le produit
 

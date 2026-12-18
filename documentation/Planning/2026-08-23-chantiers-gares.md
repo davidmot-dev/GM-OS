@@ -480,15 +480,59 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
   - **Reste** : la voir à la table — un joueur qui pingue puis déplace son jeton aussitôt, au
     Player Hub ou au projecteur.
 
-**16/12/2026 — 24 dossiers aux noms illisibles à la racine du dépôt (vu au nettoyage, § 357).**
+**16/12/2026 — 24 dossiers aux noms illisibles à la racine du dépôt (vu au nettoyage, § 357).** ✅ **Diagnostiqué et corrigé le 18/12 — voir la fin de l'entrée.**
 - **Ce qui se voit.** Entre le 18/10 et le 09/12, 24 dossiers sont apparus à la racine de
   `GM-OS-v5`, sous des noms faits de caractères abîmés (par exemple `ԁ춦ɜ`). Chacun ne contenait que
   `Microsoft\Spelling\neutral`, sans aucun fichier.
-- **Piste, pas vérifiée.** C'est l'arborescence que le correcteur orthographique de Windows écrit
-  sous le dossier de profil d'une application Chromium. Un processus lancé depuis la racine du dépôt
-  (un Electron d'essai, probablement) a reçu un chemin de profil abîmé, et l'a pris pour un
-  chemin relatif. Si ce chemin de profil est celui des données, il touche au verrou du chemin de
-  données. À diagnostiquer avant de corriger.
+- **Diagnostiqué le 18/12 (« diagnostique les 24 dossiers illisibles »).** Un 25ᵉ est né le
+  18/12 à 13 h 44 min 06 s (`軐ﳁơ`, laissé en place comme témoin frais).
+  - **Qui les crée : Electron lancé par Codex, dans son bac à sable.** Les 25 ont pour
+    propriétaire `Asus_David\CodexSandboxOffline`, le compte Windows du bac à sable de Codex, et
+    aucun n'appartient à `david`. Ce compte n'a pas de dossier de profil (`C:\Users\CodexSandboxOffline`
+    n'existe pas).
+  - **Quand : chaque fois que Codex lance un e2e Electron.** Cinq recoupements avec ses
+    journaux (`~/.codex/sessions/`), à quelques secondes près :
+    - le 21/10 à 20 h 02 UTC, `capturesDesJeux` ;
+    - le 25/10 à 16 h 14, `campagneDeRecetteCthulhuHack` ;
+    - le 30/10 à 12 h 36 et à 12 h 38, `campagneDeRecetteRuneQuest`, lancé deux fois : deux dossiers ;
+    - le 09/12 vers 21 h 55, le tournage de Maléfices ;
+    - le 18/12 à 12 h 43 min 58 s, le tournage d'Arkeos (le dossier naît 8 s plus tard).
+
+    Tous passent par `lancerGmOs` (`e2e/lancerGmOs.ts:141-147`), qui lance Electron avec
+    `cwd: racine`.
+  - **Comment (déduit, pas observé dans le code de Windows).** `Microsoft\Spelling\neutral` est le
+    dossier du dictionnaire personnel du correcteur orthographique de Windows, que Chromium
+    utilise. Electron l'active par défaut (aucun `spellcheck` dans `electron/`). Le correcteur
+    cherche le dossier AppData du compte par l'API de Windows, et non par la variable `APPDATA`
+    que `lancerGmOs` isole. Pour un compte sans profil, il obtient un nom de trois caractères
+    sans valeur, qu'il prend pour un chemin relatif. Le dossier tombe alors dans le dossier
+    courant, la racine du dépôt.
+  - **Les données ne sont pas en cause.** Le `userData` de ces Electron est bien le profil
+    jetable (`--user-data-dir`), et les dossiers ne contiennent rien de GM-OS (ni `Local
+    Storage`, ni `IndexedDB`). Le verrou du chemin de données n'est pas en cause. Les lancements
+    de David et de Claude Code, sous le compte `david`, ne le produisent pas.
+  - **Ce que ça coûte.** C'est du bruit à la racine. Le lint global s'est arrêté dessus en
+    octobre (`scandir` d'une entrée au nom illisible, note `2026-10-06-T5-fini-tablettes.md`).
+  - **Correctifs possibles, non appliqués, au choix de David.**
+    - (a) Dans `lancerGmOs`, lancer Electron avec `cwd: profil` plutôt que `cwd: racine` : le
+      dossier tombe dans le profil jetable et part avec lui. L'application ne lit pas son
+      dossier courant : `APP_ROOT` vient de `__dirname` (`electron/main.ts:109`) ; seul
+      `SyncServer.ts:344,415` se replie sur `process.cwd()` si `APP_ROOT` manque.
+    - (b) Couper le correcteur pour les essais seulement.
+    - (c) Côté Codex, donner un profil au compte du bac à sable.
+
+    (a) est le plus petit : une ligne de `e2e/`, sans toucher à l'application.
+- ✅ **Corrigé le 18/12, par (a).** David : « Oui, lance Electron depuis le profil jetable et
+  range le témoin ».
+  - `e2e/lancerGmOs.ts` lance Electron avec `cwd: profil`, avec un commentaire daté.
+    C'est le seul `electron.launch` du dépôt, et `entree` y est un chemin absolu.
+  - Le 25ᵉ témoin est rangé en `dossier-25`, avec les autres (`NOMS-D-ORIGINE.csv` complété).
+    Il ne reste aucun dossier illisible à la racine.
+  - **Vérifié** :
+    - `accueilDeLaTablette` et `carteProjeteeEtEchos` : 3/3 (Electron, serveur et Hub) ;
+    - eslint du fichier : 0.
+  - **Reste** : qu'aucun dossier ne réapparaisse au prochain e2e de Codex. Le correcteur crée
+    désormais le dossier dans le profil jetable, qui part avec lui.
 - **Les témoins.** Les 24 dossiers sont archivés dans
   `C:\Projet_David\GM-OS-archives\2026-12-16\GM-OS-v5\racine-dossiers-illisibles\`, avec leurs
   noms et dates d'origine (`NOMS-D-ORIGINE.csv`).
@@ -17786,10 +17830,66 @@ après) »*, puis *« GM-OS est fermé, fais la suite et renomme en Miser »*.
   Hub, ni 71 cas humains de la campagne certifiés par ce film. Ouvrir le MP4 et ses chapitres.
   Aucun profil personnel utilisé, installation, publication externe ou Git en écriture.
 
+### 364 · Tenir le cerveau : la liste, le contrôle et les oublis réparés — 18/12/2026
+
+David : « est-ce que les règles de mise à jour du cerveau sont complète et bien suivie par toi et
+codex ? », puis « oui, complète les règles, le script et répare les oublis ».
+
+- **Le constat.** Les en-têtes des notes tenaient, parce qu'un script les vérifie. Ce qui dépendait
+  de la mémoire de l'agent a glissé, chez Claude comme chez Codex, en un seul jour :
+  - le README visait encore la note du jour du 17/12 ;
+  - trois leçons sur quatre de la note du 18/12 n'étaient pas passées dans le cerveau, ni la
+    décision sur `docs/Reference` ;
+  - la page Map-OS ne parlait pas du défaut du relais corrigé ;
+  - la note de la vidéo Arkeos manquait à `Planning/INDEX.md`, et un lien `plugin://` était
+    cassé ;
+  - la ligne « L'Appel de Cthulhu » de l'accueil menait à *Chroniques Oubliées Contemporain*
+    (erreur de Claude du 17/12).
+
+  Les règles avaient aussi des trous : rien ne disait quoi faire pour un nouveau jeu ou un nouveau
+  module, ni qu'une section du registre se cite sur la page du jeu, ni qu'une note neuve entre dans
+  `Planning/INDEX.md`.
+- **Les règles.** La liste « Tenir le cerveau » est au § 7 de la
+  [passation](2026-10-04-passation-claude-codex.md) : quand on met à jour quoi, et ce qui est
+  contrôlé. Elle est reprise par `AGENTS.md` (que lit Codex) et par les skills `clore-la-session`
+  et `finir-un-pilote`.
+- **Le contrôle.** `scripts/cerveau/en-tetes-des-notes.mjs` vérifie maintenant, en plus des
+  en-têtes (fonction `controlerLeCerveau`) :
+  - que chaque note de Planning est listée dans son index ;
+  - que l'accueil et le README visent la dernière note du jour ;
+  - que chaque page de jeu ou de module est connue du script, listée dans son index, reliée depuis
+    l'accueil (sous son nom, une abréviation étant permise) et munie de sa vue de tableau ;
+  - que les valeurs `jeux` et `modules` des en-têtes nomment des pages ;
+  - que tout § à partir du 358 qui nomme un jeu est cité sur la page de ce jeu.
+
+  Ses essais : `scripts/cerveau/en-tetes-des-notes.test.mjs`, 11 essais, chaque règle avec un cas
+  qui refuse et un cas qui passe.
+- **Les oublis réparés.**
+  - le README ;
+  - `Planning/INDEX.md` ;
+  - la ligne COC de l'accueil ;
+  - le lien `plugin://` de la recette d'Arkeos ;
+  - trois leçons : la course sous charge, les renommages lus par les empreintes, « qui a écrit ce
+    fichier ? » ;
+  - deux décisions du 18/12 (`docs/Reference` et `Export Dirvers/` ; Electron lancé depuis le
+    profil jetable) ;
+  - le relais sur la page Map-OS.
+- **Vérifié** :
+  - le script sur le dépôt : 463 notes, 0 sans en-tête complet, 0 constat ;
+  - `node --test` : 11/11 ;
+  - eslint de `scripts/cerveau/` : 0 ;
+  - `vault_lint` : 0 wikilink. Restent 7 liens cassés, tous antérieurs au cerveau (pilotes
+    effacés de `Export Dirvers/`, chemins de Codex hors du dépôt, une source déplacée).
+- **Reste.** Les leçons, les décisions et les sections qui touchent un module ne se contrôlent pas.
+  Elles restent à la main, d'où la relecture de « Ce qu'il ne faut pas repayer » avant de clore.
+  Le contrôle n'est pas dans `npm run validate` : il bloquerait un push pour une ligne d'index.
+  À décider par David s'il le veut.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 299 | **Tenir le cerveau** | § 364 ; liste « Tenir le cerveau » (passation § 7, `AGENTS.md`, deux skills), contrôle des liens dans `scripts/cerveau/en-tetes-des-notes.mjs` (11 essais), sept oublis réparés ; 0 constat — 18/12 | lancer `node scripts/cerveau/en-tetes-des-notes.mjs` avant de rendre la main | — |
 | 298 | **Vidéo Arkeos 2.1.0** | § 363 ; MP4 livré 17 min 41 s, six chapitres, 24 séquences/48 cartes françaises, sans audio ni accélération ; combat et persistance réellement filmés, décodage et images contrôlés | Ouvrir le film dans la note liée puis suivre les chapitres | Visionnage humain continu et confort de lecture non évalués |
 | 297 | **Recette Arkeos 2.1.0** | § 362 ; La Boussole des marées refaite, un .gmos, 12 séances, 10 ateliers et 71 cas ; 142/142 contrôles passent, LIM-01 et nouvelles mécaniques éprouvés, 42 médias vérifiés | Vérifier le pilote 2.1.0, suivre R1 à R10 et les états de référence ; aucun reset global | Essai humain, Electron et Hub non exécutés |
 | 296 | **Arkeos 2.1.0** | § 361 ; ✅ **essayé par David le 18/12** (Archétype, Souvenir utile, « Affronter » : « c'est bon, les trois gestes marchent ») ; livré le 18/12 : « Affronter » dans Combat-OS (l'adversaire est un Danger), l'Archétype pose les Traits (`remplit`), le Souvenir retire son point d'Intrigue, étape « Miser », LIM-01 corrigé ; pilote `corriges/Arkeos-2.1.0.gmos-driver`, captures et documentation | — | — |

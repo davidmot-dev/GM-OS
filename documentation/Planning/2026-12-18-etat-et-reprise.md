@@ -107,10 +107,53 @@ Le push du 18/12 a d'abord été refusé par un essai instable,
 - **La correction.** `src/services/changementsNonEnvoyes.ts` (et son essai) ; `CrossWindowEventService.ts`
   garde le geste en attente par-dessus la liste reçue.
 - **Les essais.** Ceux qui dépendent de l'ordre des minuteurs tournent sur une horloge simulée.
-- **Non commité.**
+- **Commité et poussé** (`b1707846`).
 
 **Ce qu'il ne faut pas repayer :** un essai qui échoue seulement sous charge peut cacher une vraie
 course entre deux minuteurs. Lire l'ordre des délais avant de conclure à un simple essai fragile, et
 reproduire la course sur une horloge simulée.
+
+## Suite : les dossiers illisibles à la racine, diagnostiqués
+
+David : « diagnostique les 24 dossiers illisibles ». Le détail est au § 1 bis du registre (entrée
+du 16/12).
+
+- **La cause.** Ils viennent des e2e Electron que Codex lance dans son bac à sable (compte Windows
+  `CodexSandboxOffline`, sans profil).
+  - Les 25 dossiers appartiennent à ce compte.
+  - Cinq dates recoupent ses lancements de Playwright à quelques secondes près, dont un 25ᵉ dossier
+    né aujourd'hui à 13 h 44, pendant le tournage d'Arkeos.
+  - Le correcteur orthographique de Chromium, sans dossier AppData, crée
+    `Microsoft\Spelling\neutral` sous un nom sans valeur. Il le crée dans le dossier courant, et
+    `lancerGmOs` lance Electron avec `cwd: racine`.
+- **Les données ne sont pas en cause** : le `userData` reste le profil jetable.
+- **Corrigé.** David : « Oui, lance Electron depuis le profil jetable et range le témoin ».
+  - `e2e/lancerGmOs.ts` lance maintenant Electron avec `cwd: profil`.
+  - Le 25ᵉ témoin est archivé en `dossier-25`, avec les 24 autres.
+  - Vérifié : e2e `accueilDeLaTablette` et `carteProjeteeEtEchos`, 3/3 ; eslint 0.
+  - Non commité.
+- **Par quoi reprendre :** après le prochain e2e de Codex, vérifier que la racine reste propre.
+- **Ce qu'il ne faut pas repayer :** le propriétaire d'un fichier (`Get-Acl`) dit quel compte l'a
+  écrit, et les journaux de Codex (`~/.codex/sessions/`, `.jsonl.zst`, lisibles par
+  `compression.zstd` de Python 3.14) disent ce qu'il lançait à la seconde près.
+
+## Suite : tenir le cerveau (registre § 364)
+
+David : « est-ce que les règles de mise à jour du cerveau sont complète et bien suivie par toi et
+codex ? », puis « oui, complète les règles, le script et répare les oublis ».
+
+- **Fait.**
+  - La liste « Tenir le cerveau » est au § 7 de la passation, avec des renvois dans `AGENTS.md`,
+    `clore-la-session` et `finir-un-pilote`.
+  - `scripts/cerveau/en-tetes-des-notes.mjs` contrôle maintenant les liens du cerveau
+    (`controlerLeCerveau`). Il a son essai : `en-tetes-des-notes.test.mjs`, 11/11.
+  - Les sept oublis du jour sont réparés : README, index de Planning, ligne COC de l'accueil, lien
+    `plugin://`, trois leçons, deux décisions, page Map-OS.
+- **Vérifié** : le script sur le dépôt donne 0 en-tête incomplet et 0 constat ; eslint 0.
+- **Non commité.**
+- **Par quoi reprendre** : avant de rendre la main, `node scripts/cerveau/en-tetes-des-notes.mjs`.
+- **Ce qu'il ne faut pas repayer** : une règle qui dépend de la mémoire de l'agent glisse. Ce qui
+  peut se vérifier doit l'être par un script. Le reste (leçons, décisions) se relit dans
+  « Ce qu'il ne faut pas repayer » avant de clore.
 
 Related: [registre](2026-08-23-chantiers-gares.md) · [note du 17/12](2026-12-17-etat-et-reprise.md) · [recette d'Arkeos (Codex)](2026-12-18-campagne-recette-arkeos.md) · [Arkeos au cerveau](../Cerveau/Jeux/Arkeos.md)

@@ -224,6 +224,31 @@ comme des fichiers ; ce document et le registre font foi en cas d'écart.
   pose ; sans argument, il vérifie. Les valeurs de `jeux` et `modules` sont les noms des pages de
   `Cerveau/Jeux/` et `Cerveau/Modules/`.
 
+### Tenir le cerveau — la liste, pour les deux agents (David, 18/12/2026)
+
+David : « complète les règles, le script et répare les oublis ». Le 18/12, un audit a trouvé sept
+oublis en un seul jour, de Claude comme de Codex. Ce que vérifie une machine tenait ; ce qui
+dépendait de la mémoire de l'agent glissait. Le cerveau **relie** et ne tient pas l'état : chaque
+geste ci-dessous ajoute un lien, jamais un « reste à faire ».
+
+| Quand | Ce qu'on met à jour dans la même livraison | Contrôlé |
+| --- | --- | --- |
+| **Une note naît dans `Planning/`** | Son en-tête (`--ecrire`) ; sa ligne dans `Planning/INDEX.md`, ou dans `Planning/Archive/INDEX.md` si elle est archivée | ✅ |
+| **Une note du jour naît** | En plus : le lien « Note du jour » de `Cerveau/00-Accueil.md` **et** celui de `documentation/README.md` | ✅ |
+| **Une section du registre naît** | Citée (« § n · titre ») sur la page de chaque jeu (`Cerveau/Jeux/`) et de chaque module (`Cerveau/Modules/`) qu'elle touche, avec son piège dans « Les pièges » s'il y en a un | ✅ pour le jeu nommé dans le titre, à partir du § 358 ; les modules à la main |
+| **Un défaut du § 1 bis est corrigé** | Son piège sur la page du module, ses fichiers dans « Le code » | à la main |
+| **Un nouveau jeu arrive** | `Cerveau/Jeux/<Jeu>.md` (modèle `Cerveau/Modeles/Page de jeu.md`, `title` = nom du jeu) ; sa ligne dans `Jeux/INDEX.md` ; sa ligne dans le tableau des jeux de l'accueil (nom, page, manuel 54, guide des joueurs 10) ; sa vue dans `Tableaux/Notes-par-jeu.base` ; son nom et son motif dans la liste `JEUX` de `scripts/cerveau/en-tetes-des-notes.mjs` | ✅ |
+| **Un nouveau module arrive** | `Cerveau/Modules/<Module>.md` (modèle `Page de module.md`) ; sa ligne dans `Modules/INDEX.md` et dans l'accueil ; sa vue dans `Tableaux/Notes-par-module.base` ; son nom dans la liste `MODULES` du script | ✅ |
+| **Une leçon** (un piège payé, « ce qu'il ne faut pas repayer ») **qui doit durer** | Sa section dans la page de `Cerveau/Lecons/` qui convient, avec sa source ; le compte de `Lecons/INDEX.md` | à la main |
+| **Une décision de David** | Sa ligne datée dans `Cerveau/Decisions/INDEX.md`, avec ses mots et l'endroit où elle s'applique | à la main |
+
+- **Avant de rendre la main** : `node scripts/cerveau/en-tetes-des-notes.mjs`, qui doit afficher
+  « 0 sans en-tête complet » **et** « Liens du cerveau : 0 constat(s) ». Ses essais :
+  `node --test scripts/cerveau/en-tetes-des-notes.test.mjs`.
+- **Les leçons et les décisions** ne se contrôlent pas : relire la rubrique « Ce qu'il ne faut pas
+  repayer » de la note du jour et les décisions citées au registre avant de clore.
+- ⛔ Jamais dans `Cerveau/Notes-de-David/`. Liens relatifs en Markdown, jamais `[[...]]`.
+
 ---
 
 ## 8 · Les pièges qui ont coûté cher — ce que la mémoire de Claude savait

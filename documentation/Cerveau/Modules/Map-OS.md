@@ -22,6 +22,7 @@ La carte, ses calques, le brouillard, les pions, l'échelle, et sa projection à
 
 - `src/modules/map`
 - `src/store/lesEchellesDesCartesSontSauvegardees.test.ts`
+- `src/services/CrossWindowEventService.ts` (le relais de la carte entre fenêtres) et `src/services/changementsNonEnvoyes.ts`
 
 ## La documentation technique
 
@@ -57,6 +58,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 ## Les pièges
 
 - La cible de projection de la carte appartient au meneur ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 117).
+- Un geste du joueur pas encore envoyé (ping ou jeton, envoi différé de 33 ms) était effacé par l'écho du meneur (50 ms). Le Player Hub et le projecteur gardent maintenant ce geste par-dessus la liste reçue (`changementsNonEnvoyes.ts`). Les essais qui dépendent de l'ordre des minuteurs tournent sur une horloge simulée ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 1 bis, 18/12).
 - Un seul écran de table : pas de cartes simultanées ; la scène projette son `lieuId`, et un combat garé sous sa scène garde la carte et la position des pions.
 - La vision est devenue locale ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 65).
 

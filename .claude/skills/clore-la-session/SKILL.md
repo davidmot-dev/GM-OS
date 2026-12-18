@@ -25,9 +25,12 @@ sienne, `…-etat-et-reprise-codex-<sujet>.md`). Trois choses, dans cet ordre :
 3. **Ce qu'il ne faut pas repayer** : les pièges payés pendant la session, avec leur remède.
 
 Une note **nouvelle** (premier jour) : faire pointer vers elle le lien « Note du jour » du cerveau
-(`documentation/Cerveau/00-Accueil.md`) et celui de `documentation/README.md`. Une leçon ou une
-décision qui doit durer va aussi sur sa page du cerveau quand elle existe (registre § 358) ; jamais
-dans `documentation/Cerveau/Notes-de-David/`, qui est à David.
+(`documentation/Cerveau/00-Accueil.md`) **et** celui de `documentation/README.md`, et l'ajouter à
+`documentation/Planning/INDEX.md` (toute note neuve de `Planning/` y entre). Une leçon ou une
+décision qui doit durer va aussi sur sa page du cerveau : `Cerveau/Lecons/` (et le compte de son
+`INDEX.md`), `Cerveau/Decisions/INDEX.md` ; jamais dans `documentation/Cerveau/Notes-de-David/`, qui
+est à David. **Relire « Ce qu'il ne faut pas repayer » de la note avant de clore** : le 18/12, trois
+leçons sur quatre n'avaient pas passé dans le cerveau.
 
 ## 2 · Le registre
 
@@ -56,6 +59,12 @@ ouvert ou garé y a deux traces :
 - **Un chantier qui a son propre document** (bilan, audit, chantier Nephilim…) : le mettre à jour
   aussi, et le citer depuis le §.
 - Distinguer partout **livré** et **essayé par David** : un essai attendu reste écrit comme tel.
+- **Le cerveau** (consigne de David du 18/12/2026) : une nouvelle section du registre est citée sur
+  la page du jeu et du module qu'elle touche (`documentation/Cerveau/Jeux/`, `Cerveau/Modules/`),
+  avec son piège ; un défaut corrigé du § 1 bis aussi. La liste complète, avec le nouveau jeu et
+  le nouveau module, est « Tenir le cerveau » au § 7 de la passation. **Puis lancer
+  `node scripts/cerveau/en-tetes-des-notes.mjs`** : 0 en-tête incomplet et 0 constat sur les liens
+  du cerveau, sinon corriger avant de rendre la main.
 
 ## 4 · Vérifier avant d'écrire « reste »
 

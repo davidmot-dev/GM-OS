@@ -52,4 +52,12 @@ Les anciens `tmp/`, `scratch/` et journaux sont dans `C:\Projet_David\GM-OS-arch
 
 *Source : [registre](../../Planning/2026-08-23-chantiers-gares.md) § 357.*
 
+## Qui a écrit ce fichier ? Le propriétaire, puis les journaux de Codex
+
+Un fichier ou un dossier inexpliqué dit d'abord quel compte l'a créé : `(Get-Acl <chemin>).Owner`. Le propriétaire `CodexSandboxOffline` désigne le bac à sable de Codex, un compte qui n'a pas de profil Windows. Les journaux de Codex (`~/.codex/sessions/AAAA/MM/JJ/*.jsonl`, ou `.jsonl.zst` pour les plus vieux, que lit `compression.zstd` de Python 3.14) disent ensuite ce qu'il lançait, à la seconde près.
+
+C'est ainsi qu'ont été expliqués les 25 dossiers illisibles de la racine. Le correcteur orthographique de Chromium les créait dans le dossier courant des Electron d'essai. Depuis le 18/12, `e2e/lancerGmOs.ts` lance Electron depuis le profil jetable.
+
+*Source : [registre](../../Planning/2026-08-23-chantiers-gares.md) § 1 bis (16/12, diagnostiqué le 18/12).*
+
 Related: [données et persistance](Donnees-et-persistance.md) · [essais et vérification](Essais-et-verification.md) · [git et push](Git-et-push.md) · [tablettes et réseau](Tablettes-et-reseau.md) · [les leçons](INDEX.md)

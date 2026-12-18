@@ -52,7 +52,7 @@ Une page par module : guides, code, essais, sections du registre et pièges. [L'
 | Arkeos Adventures | [page du jeu](Jeux/Arkeos.md) | [manuel](../User%20Guides/54-Jeu-Arkeos.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Arkeos.md) |
 | Barbarians of Lemuria | [page du jeu](Jeux/Barbarians-of-Lemuria.md) | [manuel](../User%20Guides/54-Jeu-Barbarians-of-Lemuria.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Barbarians-of-Lemuria.md) |
 | Blade Runner | [page du jeu](Jeux/Blade-Runner.md) | [manuel](../User%20Guides/54-Jeu-Blade-Runner.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Blade-Runner.md) |
-| L'Appel de Cthulhu | [page du jeu](Jeux/COC.md) | [manuel](../User%20Guides/54-Jeu-COC.md) | [guide des joueurs](../Player%20Guides/10-Jeu-COC.md) |
+| Chroniques Oubliées Contemporain | [page du jeu](Jeux/COC.md) | [manuel](../User%20Guides/54-Jeu-COC.md) | [guide des joueurs](../Player%20Guides/10-Jeu-COC.md) |
 | Crimes | [page du jeu](Jeux/Crimes.md) | [manuel](../User%20Guides/54-Jeu-Crimes.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Crimes.md) |
 | Cthulhu Hack | [page du jeu](Jeux/Cthulhu-Hack.md) | [manuel](../User%20Guides/54-Jeu-Cthulhu-Hack.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Cthulhu-Hack.md) |
 | Degenesis | [page du jeu](Jeux/Degenesis.md) | [manuel](../User%20Guides/54-Jeu-Degenesis.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Degenesis.md) |
@@ -93,6 +93,8 @@ tire des tableaux. Ils disent où sont les notes, **jamais ce qui reste** : l'é
 - [Les décisions de David](Decisions/INDEX.md), datées, avec l'endroit où chacune est écrite : à ne pas rouvrir sans lui.
 
 Elles vivaient dans la mémoire privée de Claude, que Codex ne lit pas. **Une leçon ou une décision nouvelle s'écrit ici aussi**, dans la même livraison que le registre.
+
+**Tenir le cerveau à jour** : la liste de ce qu'on met à jour, et quand, est au § 7 de la [passation](../Planning/2026-10-04-passation-claude-codex.md) (« Tenir le cerveau »). `node scripts/cerveau/en-tetes-des-notes.mjs` contrôle les en-têtes et les liens du cerveau : il doit donner 0 constat avant qu'un agent rende la main.
 
 ## ✍️ Les notes de David
 

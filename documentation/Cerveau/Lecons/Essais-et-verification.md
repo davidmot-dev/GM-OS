@@ -76,4 +76,10 @@ Le typage et les essais ne voient ni une densité, ni un écran inatteignable. C
 
 *Source : [registre](../../Planning/2026-08-23-chantiers-gares.md) § 2.*
 
+## Un essai qui n'échoue que sous charge peut cacher une vraie course
+
+Le 18/12, l'essai du relais de la carte a échoué seulement pendant la validation du push, et passait seul. C'était un vrai défaut : le geste du joueur, envoyé 33 ms plus tard, était effacé par l'écho du meneur, renvoyé au bout de 50 ms. Avant de conclure à un simple essai fragile, lire l'ordre des délais en jeu. Ensuite, reproduire la course sur une horloge simulée (`vi.useFakeTimers`), puis corriger le défaut et pas seulement l'essai.
+
+*Source : [registre](../../Planning/2026-08-23-chantiers-gares.md) § 1 bis (18/12), [note du 18/12](../../Planning/2026-12-18-etat-et-reprise.md).*
+
 Related: [données et persistance](Donnees-et-persistance.md) · [Windows et outillage](Windows-et-outillage.md) · [git et push](Git-et-push.md) · [tablettes et réseau](Tablettes-et-reseau.md) · [les leçons](INDEX.md)

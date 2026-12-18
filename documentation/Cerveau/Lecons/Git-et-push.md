@@ -40,4 +40,10 @@ Ils se livrent dans `Export Dirvers/corriges/`, avec un lien vers [AGENTS.md](..
 
 *Source : consigne de David du 04/11/2026.*
 
+## Un dossier renommé à la main se lit par les empreintes
+
+Git montre un dossier renommé hors de git comme des suppressions plus des fichiers neufs. Pour séparer les vrais déplacements des ajouts, comparer l'empreinte de l'ancien fichier (`git rev-parse HEAD:<chemin>`) au SHA-1 du nouveau (`git hash-object`). Sur `docs/Reference`, le 18/12, il y avait 62 renommages et 60 nouveaux fichiers ; David a choisi de ne commiter que les renommages.
+
+*Source : [note du 18/12](../../Planning/2026-12-18-etat-et-reprise.md), [registre](../../Planning/2026-08-23-chantiers-gares.md) § 357.*
+
 Related: [données et persistance](Donnees-et-persistance.md) · [essais et vérification](Essais-et-verification.md) · [Windows et outillage](Windows-et-outillage.md) · [tablettes et réseau](Tablettes-et-reseau.md) · [les leçons](INDEX.md)
