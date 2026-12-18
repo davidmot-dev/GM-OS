@@ -1,0 +1,66 @@
+# Médias et livres de David posés dans docs/Reference, gardés hors du dépôt.
+# Décision de David du 18/12/2026 : « Renommages seuls » — les fichiers déjà suivis suivent leurs
+# nouveaux dossiers ; les vidéos et audios NotebookLM, les PDF de livres et les guides HTML neufs
+# (61 fichiers, 860 Mo) restent sur le disque. L'Oracle et la Forge les lisent toujours.
+# Un fichier neuf qui doit entrer au dépôt : le retirer de cette liste, ou `git add -f`.
+
+/+Cabinet des murmures/cdml01pdf_cabinetdesmurmures_PJ cabinet.pdf
+/+Cabinet des murmures/cdml01pdf_cabinetdesmurmures_TOC.pdf
+/+Cabinet des murmures/cdml01pdf_cabinetdesmurmures_Thème.pdf
+/+Cabinet des murmures/cdml01pdf_cabinetdesmurmures_identité.pdf
+/Alien/ALIEN__Le_Jeu_de_Rôle.mp4
+/Alien/Chair_à_canon_pour_Weyland-Yutani.m4a
+/Alien/Guide_des_Règles_du_Jeu_de_Rôle_ALIEN.html
+/Arkeos Adventure/Arkeos_Fiche Héros_A4.pdf
+/Arkeos Adventure/arkeos_01_manuel_heros_TOC.pdf
+/Arkeos Adventure/arkeos_01_manuel_heros_identité visuel.pdf
+/Arkeos Adventure/arkeos_01_manuel_heros_theme.pdf
+/Blade Runner+/L_Univers_de_Blade_Runner.mp4
+/Blade Runner+/L_angoisse_mécanique_du_JdR_Blade_Runner.m4a
+/CH+/Cthulhu_Hack___L_Inconnu.mp4
+/CH+/Cthulhu_Hack___La_Folie.mp4
+/CH+/Cthulhu_Hack_et_la_mécanique_du_déclin.m4a
+/CH+/Règles_de_Cthulhu_Hack.html
+/Crime+/Crimes___La_Belle_Époque.mp4
+/Crime+/La_mécanique_de_l_usure_dans_Crimes.m4a
+/Crime+/Ombres_de_la_Belle_Époque.mp4
+/Crime+/Règles_du_jeu_de_rôle_Crimes.html
+/Dune+/Le_Système_2d20 de Dune.mp4
+/Dune+/Le_système_2d20_du_JDR_Dune.m4a
+/Dune+/Les_mécaniques_politiques_du_JDR_Dune.m4a
+/Maléfice/Maléfices_le_jeu_qui_sent_le_souffre_HTML.pdf
+/Maléfice/Maléfices_le_jeu_qui_sent_le_souffre_PJ.pdf
+/Maléfice/Maléfices_le_jeu_qui_sent_le_souffre_Reference Portraits.pdf
+/Maléfice/Maléfices_le_jeu_qui_sent_le_souffre_Reference.pdf
+/Maléfice/Maléfices_le_jeu_qui_sent_le_souffre_TOC.pdf
+/NOC+/L’humanité_captive_de_l’Objet-Dieu.m4a
+/NOC+/NOC_-_Guide_des_Règles_du_Système_Nocturne.html
+/NOC+/NOC__Fissure_dans_le_Béton.mp4
+/Nephilim+/L_immortalité_traquée_dans_Nephilim_Légende.m4a
+/Nephilim+/Nephilim_Légende.mp4
+/Nephilim+/Règles_de_Nephilim_Légende.html
+/Pendragon/dcpdr02_livre_du_joueur_TOC.pdf
+/Pendragon/dcpdr02_livre_du_joueur_fiche PJ.pdf
+/Pendragon/dcpdr02_livre_du_joueur_index.pdf
+/Pendragon/dcpdr02_livre_du_joueur_web_v1.pdf
+/Pénombre/Feuille de personnage standard WEB.pdf
+/Pénombre/penombre___livre_01.pdf
+/Pénombre/penombre___livre_01___light_Fiche PJ et Collégiale.pdf
+/Pénombre/penombre___livre_02___TOC.pdf
+/RDD+/Pourquoi_Rêve_de_Dragon_est_culte.m4a
+/RDD+/Rêve_de_Dragon.mp4
+/Runequest+/Guide_interactif_des_règles_de_RuneQuest.html
+/Runequest+/RuneQuest___Mythes_Vivants.mp4
+/Runequest+/RuneQuest_le_baiser_glacé_de_la_mortalité.m4a
+/Shadowrun Anarchy+/Guide_des_Règles_-_Shadowrun_Anarchy_2.0.html
+/Shadowrun Anarchy+/Shadowrun_Anarchy.mp4
+/Shadowrun Anarchy+/Shadowrun_Anarchy_et_l_économie_du_chaos.m4a
+/Traveller/livre_de_regles_de_traveller_v2_2_HTML.pdf
+/Traveller/livre_de_regles_de_traveller_v2_2_Images.pdf
+/Traveller/livre_de_regles_de_traveller_v2_2_fiche.pdf
+/Traveller/livre_de_regles_de_traveller_v2_2_index.pdf
+/_Shaan/Shaan_Renaissance-PJ.pdf
+/_Shaan/Shaan_Renaissance-Reference.pdf
+/_Shaan/Shaan_Renaissance-Shaani.pdf
+/_Shaan/Shaan_Renaissance-TOC.pdf
+/_Shaan/Shaan_Renaissance-Theme.pdf
