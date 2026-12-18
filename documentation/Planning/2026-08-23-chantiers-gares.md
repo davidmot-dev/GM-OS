@@ -445,6 +445,18 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**18/12/2026 — Un essai du relais de la carte projetée échoue sous la charge de la validation (vu au push du 18/12).**
+- **Ce qui se voit.** Le push du 18/12 a été refusé par une seule erreur :
+  `src/services/CrossWindowEventService.relay.test.ts`, « un ping déjà envoyé ne repart pas avec le
+  jeton déplacé ensuite » (ligne 496 : `undefined` au lieu de la charge du jeton). Relancé seul,
+  le fichier passe trois fois sur trois (24/24).
+- **La cause probable.** `settleWithRelayTimer` attend **120 ms d'horloge réelle** que la minuterie
+  du relais parte. Sous la charge de la suite complète, elle n'est pas encore partie quand l'essai
+  regarde. Aucun commit du 18/12 ne touche `src/`.
+- **Correction probable.** Des minuteries simulées (`vi.useFakeTimers` et
+  `vi.advanceTimersByTimeAsync`), ou attendre la charge plutôt qu'une durée. C'est un fichier de
+  `src/` : à faire GM-OS fermé, dans son propre correctif (§ 352).
+
 **16/12/2026 — 24 dossiers aux noms illisibles à la racine du dépôt (vu au nettoyage, § 357).**
 - **Ce qui se voit.** Entre le 18/10 et le 09/12, 24 dossiers sont apparus à la racine de
   `GM-OS-v5`, sous des noms faits de caractères abîmés (par exemple `ԁ춦ɜ`). Chacun ne contenait que
