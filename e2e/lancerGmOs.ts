@@ -144,7 +144,16 @@ export async function lancerGmOs(options: OptionsDeLancement = {}): Promise<GmOs
             /* La garde : tout ce que l'application écrit tombe ici. */
             `--user-data-dir=${profil}`,
         ],
-        cwd: racine,
+        /*
+          Le dossier courant est le profil jetable, pas la racine du dépôt. Sous le compte du bac
+          à sable de Codex, qui n'a pas de profil Windows, le correcteur orthographique de
+          Chromium crée `<nom sans valeur>\Microsoft\Spelling\neutral` dans le dossier courant :
+          25 dossiers aux noms illisibles étaient nés ainsi à la racine du dépôt (registre,
+          § 1 bis, diagnostic du 18/12/2026). David, le 18/12 : « lance Electron depuis le
+          profil jetable ». L'application ne lit pas son dossier courant (`APP_ROOT` vient de
+          `__dirname`, electron/main.ts) et `entree` est un chemin absolu.
+        */
+        cwd: profil,
         ...(options.video ? { recordVideo: { dir: options.video.dossier, size: { width: options.video.largeur, height: options.video.hauteur } } } : {}),
         env: {
             ...environnementPropre(),
