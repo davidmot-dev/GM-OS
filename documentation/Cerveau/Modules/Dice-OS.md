@@ -46,6 +46,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 154 · L'historique des fiches au journal (H1) ; les réserves au pupitre (C1) — 22/10/2026
 - § 243 · Jets demandés et jets cachés — idées reprises de GM Codex, lot 1 — 11/11/2026
 - § 244 · Rappel d'un jet dû par une jauge — idées reprises de GM Codex, lot 2 — 11/11/2026
+- § 360 · Arkeos Adventures fini — `jet.arkeos`, une mise sans dé — 17/12/2026
+- § 361 · Arkeos 2.1.0 — le Souvenir prend son point d'Intrigue, l'étape « Miser », la mise bornée — 18/12/2026
 
 ## Les pièges
 

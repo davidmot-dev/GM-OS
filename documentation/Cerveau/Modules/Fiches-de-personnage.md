@@ -44,6 +44,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 330 · Le poids du moteur des fiches (livré, essayé par David le 07/12) — 07/12/2026
 - § 343 · Maléfices relié : fiches au moteur, correspondance, pilote 2.1.0 ; min et max dans les formules — 09/12/2026
 - § 348 · Le portrait d'un personnage prend le style de son jeu — 11/12/2026
+- § 360 · Arkeos Adventures fini — fiche HTML au moteur 35, correspondance 45/45 — 17/12/2026
+- § 361 · Arkeos 2.1.0 — un menu qui remplit d'autres champs (`remplit` : l'Archétype pose les Traits) — 18/12/2026
 
 ## Les pièges
 

@@ -2,7 +2,7 @@
 title: "État et reprise — 17/12/2026"
 date: 2026-12-17
 type: note-du-jour
-jeux: []
+jeux: ["Arkeos Adventures"]
 modules: []
 ---
 # État et reprise — 17/12/2026
@@ -171,3 +171,24 @@ commité.
 - Piège : chaque page du PDF porte en filigrane le nom et l'adresse de l'acheteur. Les extraits de
   travail (`scratch/arkeos-audit/`, hors git) ont été effacés après la relecture ; aucune fiche ne
   la contient.
+
+## Suite : Arkeos Adventures fini (`/finir-un-pilote Arkéos`)
+
+- **Produit** (registre § 360, non commité) : le jet `jet.arkeos` (`systemes/arkeos.ts`,
+  `ArkeosAuJet.tsx`, branché dans `PanneauDeJet.tsx`), deux gardes dans `controlesDuPilote.ts`, le
+  pilote 2.0.0 `Export Dirvers/corriges/Arkeos-2.0.0.gmos-driver` (`outils/arkeos/finir_arkeos.py`),
+  la fiche HTML au moteur 35 (`outils/arkeos/integrer_au_moteur.mjs`) et sa correspondance 45/45,
+  le manuel 53/54, le guide des joueurs, la synthèse, `Cerveau/Jeux/Arkeos.md`.
+- **Par quoi reprendre** : l'essai de David. Réimporter `Arkeos-2.0.0.gmos-driver` avec
+  « Remplacer », puis : une mise de 6 contre un Danger de 10 avec Atout et Ressource 2 (« Ouf ! De
+  justesse », aucun dé) ; une mise de 7 sur 12 (la Fortune se tire) ; la fiche HTML d'un héros
+  (Traits, Souvenirs ligne par ligne). Captures du jeu et de la tablette faites le 18/12 (§ 360) ;
+  suite annoncée par David : Combat-OS, l'Archétype qui remplit les Traits, le point d'Intrigue du
+  Souvenir.
+- Piège : **un pilote forgé peut inventer un dé** pour un jeu qui n'en lance pas. Un dé à une face
+  passait tous les contrôles ; `controlerLePilote` le refuse désormais (`jet.reserve.faces`).
+- Piège : **sans réserve, `preparerLeJet` avertit « rien à lancer »** et le panneau grise « Lancer ».
+  Un jeu sans dé doit être exempté là (`descripteur.arkeos`), comme les dés échelonnés.
+- Piège : **une case nombre de moins de 25 px** sur une fiche HTML doit masquer les flèches du champ
+  (garde de `electron/correspondanceDesFiches.test.ts`) ; la règle s'ajoute au `customCss` de la
+  fiche copiée et du moteur, pas à la livraison d'origine.

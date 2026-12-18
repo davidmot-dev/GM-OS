@@ -28,6 +28,17 @@ views:
       - jeux
       - modules
   - type: table
+    name: Arkeos Adventures
+    filters:
+      and:
+        - jeux.contains("Arkeos Adventures")
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
     name: Barbarians of Lemuria
     filters:
       and:

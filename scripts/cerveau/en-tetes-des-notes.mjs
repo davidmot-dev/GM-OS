@@ -28,6 +28,7 @@ const CLES = ['title', 'date', 'type', 'jeux', 'modules'];
 const JEUX = [
   ['Alien', /\balien\b|\bm314\b|colonial marines|building better worlds|muthur/],
   ['Argyropée', /\bargyropee\b/],
+  ['Arkeos Adventures', /\barkeos\b/],
   ['Barbarians of Lemuria', /barbarian|lemuria|\bbol\b/],
   ['Blade Runner', /blade ?runner/],
   ['BRP SRD', /\bbrp\b/],

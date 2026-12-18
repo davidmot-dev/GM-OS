@@ -17,7 +17,7 @@ Les pièges payés, rangés par thème. Ils vivaient dans la mémoire privée de
 - [Interface et stitch](Interface-et-Stitch.md) : 9 leçons.
 - [Ia, oracle et forge](IA-et-Oracle.md) : 6 leçons.
 - [Pilotes et jets](Pilotes-et-jets.md) : 9 leçons.
-- [Méthode](Methode.md) : 8 leçons.
+- [Méthode](Methode.md) : 9 leçons.
 
 Les plus anciennes sont aussi dans [Lessons_Learned](../../Lessons_Learned.md) et au § 8 de la [passation](../../Planning/2026-10-04-passation-claude-codex.md).
 

@@ -21,7 +21,7 @@ cliquables. Ce coffre n'a rien à voir avec le Nexus Wiki, le coffre du jeu que 
 ## 🔧 Le travail en cours
 
 - [Registre des chantiers](../Planning/2026-08-23-chantiers-gares.md) : la seule liste de ce qui reste (section ⭐ et « vue d'un coup d'œil »).
-- [Note du jour](../Planning/2026-12-17-etat-et-reprise.md) : par quoi reprendre. Les plus anciennes sont dans `Planning/Archive/`.
+- [Note du jour](../Planning/2026-12-18-etat-et-reprise.md) : par quoi reprendre. Les plus anciennes sont dans `Planning/Archive/`.
 - [Guide des essais](../Planning/2026-12-16-guide-des-essais.md) : la recette automatique et les essais à l'œil.
 - [Passation Claude ↔ Codex](../Planning/2026-10-04-passation-claude-codex.md) et [AGENTS.md](../../AGENTS.md) : les règles des agents.
 - [Leçons apprises](../Lessons_Learned.md) et [la documentation, dossier par dossier](../README.md).
@@ -49,6 +49,7 @@ Une page par module : guides, code, essais, sections du registre et pièges. [L'
 | --- | --- | --- | --- |
 | Alien | [page du jeu](Jeux/Alien.md) | [manuel](../User%20Guides/54-Jeu-Alien.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Alien.md) |
 | Argyropée | [page du jeu](Jeux/Argyropee.md) | [manuel](../User%20Guides/54-Jeu-Argyropee.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Argyropee.md) |
+| Arkeos Adventures | [page du jeu](Jeux/Arkeos.md) | [manuel](../User%20Guides/54-Jeu-Arkeos.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Arkeos.md) |
 | Barbarians of Lemuria | [page du jeu](Jeux/Barbarians-of-Lemuria.md) | [manuel](../User%20Guides/54-Jeu-Barbarians-of-Lemuria.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Barbarians-of-Lemuria.md) |
 | Blade Runner | [page du jeu](Jeux/Blade-Runner.md) | [manuel](../User%20Guides/54-Jeu-Blade-Runner.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Blade-Runner.md) |
 | L'Appel de Cthulhu | [page du jeu](Jeux/COC.md) | [manuel](../User%20Guides/54-Jeu-COC.md) | [guide des joueurs](../Player%20Guides/10-Jeu-COC.md) |

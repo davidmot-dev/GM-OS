@@ -53,6 +53,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 316 · RuneQuest — frapper un esprit, et le butin de l'esprit vaincu — 04/12/2026
 - § 317 · RuneQuest — les blessures qui durent — 05/12/2026
 - § 319 · RuneQuest — possession et exorcisme — 05/12/2026
+- § 361 · Arkeos 2.1.0 — « Affronter » dans Combat-OS, l'Archétype, le Souvenir, « Miser » — 18/12/2026
 
 ## Les pièges
 
@@ -60,6 +61,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Le combat appartient à une scène ; s'il y en a plusieurs en cours, un bandeau demande, jamais une fenêtre bloquante.
 - Coups localisés de RuneQuest : membre au double par coup, zones vitales en cumulé.
 - La densité de l'interface n'est calibrée que sur le combat (axe N.3).
+- Arkeos : le Meneur ne lance jamais. Le geste `affrontement` (`AffrontementDArkeos.tsx`) fait miser le héros visé contre le Danger, qui est la jauge de l'adversaire ; un héros lié se lit sur sa fiche, pas sur ses `hp`.
 
 ## Toutes ses notes
 
@@ -87,4 +89,4 @@ views:
 
 [pilotes et jets](../Lecons/Pilotes-et-jets.md)
 
-Related: [Dice-OS — le pupitre de dés](Dice-OS.md) · [Map-OS — le plateau](Map-OS.md) · [La Trame — actes et scènes](Trame.md) · [NPC-OS — les personnages](NPC-OS.md)
+Related: [Dice-OS — le pupitre de dés](Dice-OS.md) · [Map-OS — le plateau](Map-OS.md) · [La Trame — actes et scènes](Trame.md) · [NPC-OS — les personnages](NPC-OS.md) · [Arkeos Adventures](../Jeux/Arkeos.md)

@@ -58,4 +58,10 @@ Et on réécrit les liens qu'on casse.
 
 *Source : [registre](../../Planning/2026-08-23-chantiers-gares.md) § 357.*
 
+## Chercher qui lit un fichier avant de l'effacer
+
+Un ancien pilote de `Export Dirvers/corriges/` peut être la dépendance d'une recette de l'autre agent, qui en garde l'empreinte (`provenance.json`). Avant d'effacer : `grep -r "<nom du fichier>" outils output documentation`. Le 2.0.0 d'Arkeos, effacé le 18/12, a dû être rétabli à l'identique depuis `output/campagnes-tests/arkeos/`.
+
+*Source : [registre](../../Planning/2026-08-23-chantiers-gares.md) § 361.*
+
 Related: [données et persistance](Donnees-et-persistance.md) · [essais et vérification](Essais-et-verification.md) · [Windows et outillage](Windows-et-outillage.md) · [git et push](Git-et-push.md) · [les leçons](INDEX.md)

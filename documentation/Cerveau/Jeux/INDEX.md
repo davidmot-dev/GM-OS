@@ -15,6 +15,7 @@ Une page par jeu : son pilote, son manuel, son guide des joueurs, son corpus, sa
 | --- | --- |
 | [Alien](Alien.md) | `Alien-1.13.0` |
 | [Argyropée](Argyropee.md) | `Argyropee-2.2.0` |
+| [Arkeos Adventures](Arkeos.md) | `Arkeos-2.1.0` |
 | [Barbarians of Lemuria](Barbarians-of-Lemuria.md) | `Barbarians-of-Lemuria-2.1.0` |
 | [Blade Runner](Blade-Runner.md) | `Blade-Runner-2.3.0` |
 | [Chroniques Oubliées Contemporain](COC.md) | `COC-2.3.0` |
