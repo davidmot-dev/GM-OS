@@ -148,6 +148,13 @@ export const JEUX_DU_COMBAT: readonly JeuDuCombat[] = [
       applique le coup au perdant par la porte des blessures (C1).
     */
     { jeu: 'Pendragon', reconnaitre: d => !!d.jet?.pendragon, geste: 'attaquer', degats: 'porte-du-jeu' },
+    /*
+      18/12/2026 (David : « on continuera la suite (combat os, … ) », puis « fais la suite ») : Arkeos — le
+      Meneur ne lance rien, l'adversaire est un niveau de Danger (p. 37). « Affronter » ouvre
+      `AffrontementDArkeos` : le héros visé mise contre lui ; vainqueur, ses Touches ôtent au Danger,
+      vaincu, il les encaisse sur son Audace (p. 55-56).
+    */
+    { jeu: 'Arkeos', reconnaitre: d => !!d.jet?.arkeos, geste: 'affrontement', degats: 'porte-du-jeu' },
 ];
 
 /** Le jeu du pilote dans la table, ou `null` : un jeu qui n'est pas ouvert au combat des adversaires. */

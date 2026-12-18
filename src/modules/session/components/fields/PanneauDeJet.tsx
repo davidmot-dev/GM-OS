@@ -82,6 +82,7 @@ import {
 } from './SymbaroumAuJet';
 import { lireSymbaroum, sansCritiqueDeBase, type NatureDuTest } from '../../../dice/systemes/symbaroumRegles';
 import { PreparationBarbarians, SuitesBarbarians } from './BarbariansAuJet';
+import { PreparationArkeos, SuitesArkeos } from './ArkeosAuJet';
 import { PreparationMalefices, SuitesMalefices } from './MaleficesAuJet';
 import { MaleficesDuMeneur } from './MaleficesDuMeneur';
 import {
@@ -111,6 +112,7 @@ import { CHOIX_DE_PENOMBRE, LIBELLES_DES_ISSUES, appliquerLaMerveille, depenserD
     type ChoixDePenombre, type Conscience, type IssueDePenombre, type JetDePenombre, type Timbre } from '../../../dice/systemes/penombre';
 import { CHOIX_DE_BARBARIANS, appliquerLeGeste, heroismeDeLaFiche, lancerBarbarians, modificateursDeBarbarians, soldeDesDes,
     LIBELLES_DE_BARBARIANS, type ChoixDeBarbarians, type GesteDeBarbarians, type JetDeBarbarians } from '../../../dice/systemes/barbarians';
+import { CHOIX_DARKEOS, audaceDeLaFiche, lancerArkeos, tenterLaBaraka, type ChoixDArkeos, type JetDArkeos } from '../../../dice/systemes/arkeos';
 import { CHOIX_DE_TRAVELLER, DIFFICULTES_DE_TRAVELLER, cibleDeTraveller, lancerTraveller, modificateursDeTraveller,
     type ChoixDeTraveller, type JetDeTraveller } from '../../../dice/systemes/traveller';
 import { JourneeArgyropee, MagieArgyropee, OppositionArgyropee, PreparationArgyropee, SuitesArgyropee, type CompetenceDArgyropee } from './ArgyropeeAuJet';
@@ -638,6 +640,24 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         ecrireSurLaFiche?.(maj);
     };
     const heroismeBarbarians = regleBarbarians?.heroisme ? heroismeDeLaFiche(valeursBarbarians[regleBarbarians.heroisme]) : undefined;
+
+    /**
+     * **Arkeos Adventures** (2026-12-17, `systemes/arkeos.ts`) : aucun dé pour agir. La mise
+     * d'Audace et les bonus contre le Danger ; la Fortune ne se tire qu'en prenant des risques
+     * (p. 40-47). L'Audace se lit sur la fiche, et les Touches s'y écrivent sur un clic.
+     */
+    const regleArkeos = descripteur.arkeos;
+    const [choixArkeos, setChoixArkeos] = useState<ChoixDArkeos>(CHOIX_DARKEOS);
+    const [arkeosDuLancer, setArkeosDuLancer] = useState<{ titre: string; compte: number; encaissees: boolean } | null>(null);
+    const [ecritsArkeos, setEcritsArkeos] = useState({ base: valeurs, personnageId, maj: {} as Record<string, unknown> });
+    const valeursArkeos = useMemo(() => ({ ...valeurs,
+        ...(ecritsArkeos.base === valeurs && ecritsArkeos.personnageId === personnageId ? ecritsArkeos.maj : {}),
+    }), [valeurs, ecritsArkeos, personnageId]);
+    const ecrireArkeos = (maj: Record<string, unknown>) => {
+        setEcritsArkeos(e => ({ base: valeurs, personnageId, maj: { ...(e.base === valeurs && e.personnageId === personnageId ? e.maj : {}), ...maj } }));
+        ecrireSurLaFiche?.(maj);
+    };
+    const audaceArkeos = regleArkeos ? audaceDeLaFiche(regleArkeos, valeursArkeos) : undefined;
 
     /**
      * **Maléfices** (2026-12-09, `systemes/malefices.ts`) : le d20 sous le seuil ajusté,
@@ -1566,7 +1586,13 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const pret = gloirePendragon || auMouvementPendragon || basculePendragon || composantesARetenir.every(c => c.facultative || choix[c.id]) && jet.avertissements.length === 0
         && !(reglePendragon && choixPendragon.opposition === 'interieur' && !interieurPendragon)
         && !(suitesAlien && resultat?.rolls.some(d => d.source === 'gear' && d.val === 1) && !paniqueJouee)
-        && !(suitesAlien && jet.nombreDeDes + jet.desSecondaires === 0);
+        && !(suitesAlien && jet.nombreDeDes + jet.desSecondaires === 0)
+        /*
+          Arkeos (18/12/2026, LIM-01 de la recette de Codex) : on ne mise pas plus que l'Audace disponible,
+          réserve moins points immobilisés (p. 40, 45) ; à zéro, le héros est hors d'état d'agir (p. 61).
+          L'avertissement de la préparation ne bloquait pas : une mise de 5 sur 4 se résolvait.
+        */
+        && !(regleArkeos && audaceArkeos && choixArkeos.mise > audaceArkeos.disponible);
     /** Pénombre : la réserve collégiale choisie ne couvre pas les jetons du lancer. */
     const bloquePenombre = !!jet.penombre && jet.penombre.cout > 0 && jet.penombre.payeur === 'collegiale'
         && (collegialePenombre ?? 0) < jet.penombre.cout;
@@ -1950,6 +1976,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             ? lancerPenombre(jet.penombre, faces => DiceEngine.roll(faces))
             : regleBarbarians
             ? lancerBarbarians(soldeBarbarians, modificateursBarbarians, () => DiceEngine.roll(6), regleBarbarians.cible ?? 9)
+            // Arkeos : la mise et les bonus contre le Danger ; d6 et d10 seulement en prenant des risques (p. 40-47).
+            : regleArkeos && audaceArkeos
+            ? lancerArkeos(jet.seuil, choixArkeos, audaceArkeos, () => DiceEngine.roll(6), () => DiceEngine.roll(10))
             // Maléfices : un d20 sous le seuil ajusté (biographie comprise), jugé avec les lames (p. 222-224).
             : regleMalefices
             ? lancerMalefices(seuilMalefices, () => DiceEngine.roll(20), lamesMalefices, affrontementMalefices.mode)
@@ -2177,6 +2206,25 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 titre: `${choixBarbarians.reaction ? 'Réaction : ' : ''}${jet.composantes.map(c => c.label).join(' + ')}${reglage ? ` · ${reglage}` : ''}`,
                 compte: (d?.compte ?? 0) + 1, pointAccorde: false,
             }));
+        }
+        if (regleArkeos) {
+            const bonus = [choixArkeos.atout ? 'Atout' : '', choixArkeos.ressource ? `Ressource +${choixArkeos.ressource}` : '',
+                choixArkeos.fetiche ? 'fétiche' : '', choixArkeos.vecu ? `Vécu +${choixArkeos.vecu}` : '', choixArkeos.souvenir ? 'Souvenir' : '',
+                choixArkeos.autre ? `autre ${choixArkeos.autre > 0 ? '+' : ''}${choixArkeos.autre}` : ''].filter(Boolean).join(', ');
+            const titreArkeos = `${jet.composantes.map(c => c.label).join(' + ')} · mise ${choixArkeos.mise}${bonus ? `, ${bonus}` : ''}`;
+            setArkeosDuLancer(d => ({ titre: titreArkeos, compte: (d?.compte ?? 0) + 1, encaissees: false }));
+            /*
+              Le Souvenir utile prend son point d'Intrigue au moment où l'on mise (18/12/2026, David : « fais la
+              suite », dont « souvenir ») : 1 point de la jauge des héros, défaussé (p. 26, 50). Par `mouvoir`,
+              donc par la tablette quand c'est le joueur qui mise. La case se décoche : elle vaut pour une action.
+            */
+            if (choixArkeos.souvenir) {
+                if (regleArkeos.intrigue && monnaie) {
+                    dits.push(...mouvoir(regleArkeos.intrigue, -1, `${titreArkeos} : Souvenir utile`).avertissements,
+                        `−1 ${nomDe(regleArkeos.intrigue)} (Souvenir utile)`);
+                }
+                setChoixArkeos(c => ({ ...c, souvenir: false }));
+            }
         }
         if (regleTraveller) {
             const nom = DIFFICULTES_DE_TRAVELLER.find(d => d.cible === choixTraveller.difficulte)?.label;
@@ -2669,6 +2717,25 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     }
 
     /** Redit un jet complété — au journal, ou au meneur depuis la tablette. */
+    /** Arkeos : les Touches subies, ou la Baraka perdue, s'écrivent sur l'Audace de la fiche (p. 53, 61). */
+    const encaisserArkeos = () => {
+        const jetA = resultat as JetDArkeos | null;
+        if (!regleArkeos?.audace || !jetA?.arkeos || !arkeosDuLancer || arkeosDuLancer.encaissees || !audaceArkeos) return;
+        const avant = audaceArkeos.reserve;
+        const apres = jetA.arkeos.baraka === 'audace' ? 0 : Math.max(0, avant - jetA.arkeos.touches);
+        ecrireArkeos({ [regleArkeos.audace]: apres });
+        setArkeosDuLancer(d => d && { ...d, encaissees: true });
+        redire(`${arkeosDuLancer.titre} · Audace`, { total: apres, modifier: 0, rolls: [], totalDisplay: `Audace ${avant} → ${apres}` });
+    };
+    /** Arkeos : la Baraka, à pile ou face, sur une égalité (p. 53). */
+    const barakaArkeos = (gagnee: boolean) => {
+        const jetA = resultat as JetDArkeos | null;
+        if (!jetA?.arkeos || !arkeosDuLancer) return;
+        const apres = tenterLaBaraka(jetA, gagnee);
+        if (apres === jetA) return;
+        setResultat(apres);
+        redire(`${arkeosDuLancer.titre} · Baraka`, apres);
+    };
     /** Un geste de Barbarians : il change le bilan, se paie ou se gagne en points d'héroïsme. */
     const gesteBarbarians = (geste: GesteDeBarbarians) => {
         const jetB = resultat as JetDeBarbarians | null;
@@ -3321,6 +3388,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const gardeDuResultat = (resultat as JetGarde | null)?.garde;
     /** Une réserve, qui compte ses réussites — et non un verdict sur un seul dé. */
     const barbariansDuResultat = (resultat as JetDeBarbarians | null)?.barbarians;
+    const arkeosDuResultat = (resultat as JetDArkeos | null)?.arkeos;
     const travellerDuResultat = (resultat as JetDeTraveller | null)?.traveller;
     /*
       TRV-A2, C9 (27/11/2026, David : « Adversaires et joueurs ») : sous le test d'attaque d'un Voyageur,
@@ -3339,7 +3407,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const cocDuResultat = (resultat as JetDeCoc | null)?.coc;
     const argyropeeDuResultat = (resultat as JetDArgyropee | null)?.argyropee;
     const penombreDuResultat = (resultat as JetDePenombre | null)?.penombre;
-    const compteDeReussites = !descripteur.cible && !descripteur.tableDeBonus && !descripteur.destin && !gardeDuResultat && !barbariansDuResultat && !travellerDuResultat && !argyropeeDuResultat && !cocDuResultat && !penombreDuResultat
+    const compteDeReussites = !descripteur.cible && !descripteur.tableDeBonus && !descripteur.destin && !gardeDuResultat && !barbariansDuResultat && !arkeosDuResultat && !travellerDuResultat && !argyropeeDuResultat && !cocDuResultat && !penombreDuResultat
         && (jet.desEchelonnes.length > 0 || jet.nombreDeDes + jet.desSecondaires > 1);
     const v = verdict(reussites, regleDune && duneDuLancer ? duneDuLancer.difficulte : jet.reussitesRequises);
     // Un dé écarté n'a rien déclenché : le compter ici annoncerait une
@@ -3357,7 +3425,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
       si le jeu y a quelque chose : une difficulté, des réserves où puiser, la
       préparation d'Alien… — une étape vide numérotée mentirait sur l'ordre.
     */
-    const aPreparer = !!descripteur.cible || torg || !!destin || !!regleBarbarians || !!reglePendragon || !!regleTraveller || !!reglePenombre || !!regleArgyropee || !!regleCoc || !!regleRuneQuest || !!regleDegenesis || !!regleVampire || !!regleShadowrun || disponiblesPerso.length > 0
+    const aPreparer = !!descripteur.cible || torg || !!destin || !!regleBarbarians || !!regleArkeos || !!reglePendragon || !!regleTraveller || !!reglePenombre || !!regleArgyropee || !!regleCoc || !!regleRuneQuest || !!regleDegenesis || !!regleVampire || !!regleShadowrun || disponiblesPerso.length > 0
         || (apports.length > 0 && !!ficheDeGroupe) || !!regleJetAlien
         || !!(combatAlien && equipementAlien?.proprietes?.munitions)
         || !!descripteur.specialisation || !!(descripteur.difficulte && !descripteur.cible) || !!seuilDeplacable
@@ -3374,10 +3442,10 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const degenesisDuResultat = (resultat as JetDeDegenesis | null)?.degenesis;
     const vampireDuResultat = (resultat as JetDeVampire | null)?.vampire;
     const shadowrunDuResultat = (resultat as JetDeShadowrun | null)?.shadowrun;
-    const verdictDuResultat = resultat && (gardeDuResultat || barbariansDuResultat || travellerDuResultat || argyropeeDuResultat || runequestDuResultat || degenesisDuResultat || vampireDuResultat || shadowrunDuResultat || cocDuResultat || penombreDuResultat)
-        // Le bilan du livre (Crimes p. 385, Barbarians p. 56-59, Traveller p. 61, Argyropée p. 44, RuneQuest p. 142, Degenesis p. 19, Vampire p. 120 et 207, COC p. 58, Pénombre p. 32-33), et non le degré générique du moteur.
+    const verdictDuResultat = resultat && (gardeDuResultat || barbariansDuResultat || arkeosDuResultat || travellerDuResultat || argyropeeDuResultat || runequestDuResultat || degenesisDuResultat || vampireDuResultat || shadowrunDuResultat || cocDuResultat || penombreDuResultat)
+        // Le bilan du livre (Crimes p. 385, Barbarians p. 56-59, Arkeos p. 37 et 56, Traveller p. 61, Argyropée p. 44, RuneQuest p. 142, Degenesis p. 19, Vampire p. 120 et 207, COC p. 58, Pénombre p. 32-33), et non le degré générique du moteur.
         ? <span className={'font-black uppercase tracking-widest ' + (resultat.tagSuccess ? 'text-etat-succes' : 'text-etat-danger')}>
-            {penombreDuResultat?.libelle ?? travellerDuResultat?.libelle ?? gardeDuResultat?.libelle ?? argyropeeDuResultat?.libelle ?? runequestDuResultat?.libelle ?? degenesisDuResultat?.libelle ?? vampireDuResultat?.libelle ?? shadowrunDuResultat?.libelle ?? cocDuResultat?.libelle ?? LIBELLES_DE_BARBARIANS[barbariansDuResultat!.bilan]}
+            {(arkeosDuResultat ? resultat.libelleDuDegre : undefined) ?? penombreDuResultat?.libelle ?? travellerDuResultat?.libelle ?? gardeDuResultat?.libelle ?? argyropeeDuResultat?.libelle ?? runequestDuResultat?.libelle ?? degenesisDuResultat?.libelle ?? vampireDuResultat?.libelle ?? shadowrunDuResultat?.libelle ?? cocDuResultat?.libelle ?? LIBELLES_DE_BARBARIANS[barbariansDuResultat!.bilan]}
         </span>
         : resultat && !paniqueEnAttente
         && !(regleJetAlien && (suiviJetAlien?.role === 'defenseur' || (suiviJetAlien?.role === 'attaquant' && suiviJetAlien.defense === undefined)))
@@ -3891,6 +3959,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     {regleBarbarians && (
                         <PreparationBarbarians choix={choixBarbarians} setChoix={setChoixBarbarians} seuil={jet.seuil} />
                     )}
+                    {regleArkeos && audaceArkeos && (
+                        <PreparationArkeos choix={choixArkeos} setChoix={setChoixArkeos} trait={jet.seuil} audace={audaceArkeos}
+                            {...(regleArkeos.intrigue && monnaie && monnaie.ressourcesDeTable.some(r => r.id === regleArkeos.intrigue)
+                                ? { intrigue: valeurDe(monnaie.ressourcesDeTable, etatDesReserves, regleArkeos.intrigue) } : {})} />
+                    )}
                     {regleMalefices && (
                         <PreparationMalefices biographie={biographieMalefices} setBiographie={setBiographieMalefices}
                             bornes={regleMalefices.biographie ?? { min: -3, max: 3 }} seuil={seuilMalefices} baisse={baisseMalefices}
@@ -4187,13 +4260,14 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 </Etape>
             )}
 
-            <Etape numero={numeros.lancer} titre="Lancer les dés">
+            {/* Arkeos (18/12/2026, David : « renomme en Miser ») : on y mise de l'Audace, aucun dé pour agir (p. 40). */}
+            <Etape numero={numeros.lancer} titre={regleArkeos ? 'Miser' : 'Lancer les dés'}>
                 {briseAlien && <p className="text-xs text-etat-danger">{synthetiqueAlien ? 'Arrêt du système : aucun test ordinaire ; réactivation et réparation par Comtech.' : `${etatCombatAlien.mort ? 'Mort' : 'Brisé'} : aucun test de compétence ordinaire. Les premiers soins et le Trépas ont leurs gestes séparés.`}</p>}
                 <div className="flex flex-wrap items-center gap-4">
                     {/* Réserve : les dés supplémentaires s'achètent, jusqu'au plafond du système.
                         Pas chez Crimes : le Potentiel dit le nombre de dés, rien ne s'y ajoute ;
                         ni chez Barbarians, dont les dés de bonus et de malus se règlent à l'étape 2. */}
-                    <div className={`flex items-center gap-2 ${destin || torg || regleJetAlien || descripteur.garde || regleBarbarians || reglePendragon || regleTraveller || reglePenombre || regleArgyropee || regleCoc || regleRuneQuest || regleDegenesis || regleVampire || regleShadowrun ? 'hidden' : ''}`}>
+                    <div className={`flex items-center gap-2 ${destin || torg || regleJetAlien || descripteur.garde || regleBarbarians || regleArkeos || reglePendragon || regleTraveller || reglePenombre || regleArgyropee || regleCoc || regleRuneQuest || regleDegenesis || regleVampire || regleShadowrun ? 'hidden' : ''}`}>
                         <span className="text-ui-9 font-black uppercase tracking-widest text-app-text/40">Dés</span>
                         <button
                             onClick={() => setDesAchetes(d => Math.max(0, d - 1))}
@@ -4354,7 +4428,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         >
                             {cache && !pourLesJoueurs
                                 ? <span className="flex items-center gap-2"><EyeOff size={13} aria-hidden />Lancer en caché</span>
-                                : 'Lancer'}
+                                : regleArkeos ? 'Miser' : 'Lancer'}
                         </button>
                     </div>
                 </div>
@@ -4728,6 +4802,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                                 heroisme={ecrireSurLaFiche ? heroismeBarbarians : undefined} pointAccorde={barbariansDuLancer.pointAccorde}
                                 geste={gesteBarbarians} faveurDivine={faveurDivineBarbarians} accorderUnPoint={accorderUnPointBarbarians} />
                         )}
+                        {regleArkeos && arkeosDuLancer && arkeosDuResultat && (
+                            <SuitesArkeos key={arkeosDuLancer.compte} jet={resultat as JetDArkeos} encaissees={arkeosDuLancer.encaissees}
+                                audace={ecrireSurLaFiche && regleArkeos.audace ? audaceArkeos?.reserve : undefined}
+                                encaisser={encaisserArkeos} baraka={barakaArkeos} />
+                        )}
                         {regleMalefices && maleficesDuLancer && (resultat as JetDeMalefices | null)?.malefices && (
                             <SuitesMalefices key={maleficesDuLancer.compte} jet={resultat as JetDeMalefices}
                                 destin={ecrireSurLaFiche && regleMalefices.destin ? destinMalefices ?? 0 : undefined}
@@ -4877,7 +4956,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         )}
                         {/* Torg ne lance pas sous un seuil : son calcul dit déjà le ND. Une
                             réserve sans seuil (NOC, Alien) affichait « sous 0 ». */}
-                        {!descripteur.tableDeBonus && !destin && !regleBarbarians && !regleTraveller && !regleArgyropee && !regleCoc && seuilDuLancer > 0 && (
+                        {!descripteur.tableDeBonus && !destin && !regleBarbarians && !regleArkeos && !regleTraveller && !regleArgyropee && !regleCoc && seuilDuLancer > 0 && (
                             <span className="ml-auto text-app-text/25 font-mono text-ui-10">sous {seuilDuLancer}</span>
                         )}
                     </div>

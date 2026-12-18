@@ -332,6 +332,22 @@ export function controlerLePilote(
                     `« ${champ.label} » prend son plafond sur « ${champ.maxSur} », absent de la fiche : il ne sera pas borné.`,
                 );
             }
+            // Un menu qui remplit d'autres champs (Arkeos, 18/12 : l'Archétype pose les Traits, p. 7).
+            if (champ.remplit !== undefined) {
+                const ou = `template.sections[${section.id}].fields[${champ.id}].remplit`;
+                if (champ.type !== 'select') {
+                    avertir(ou, `« ${champ.label} » remplit d'autres champs, mais seul un menu le fait : ce sera ignoré.`);
+                } else {
+                    for (const [option, posees] of Object.entries(champ.remplit ?? {})) {
+                        if (!(champ.options ?? []).includes(option)) {
+                            avertir(ou, `« ${champ.label} » remplit des champs pour « ${option} », qui n'est pas l'une de ses options : jamais choisi.`);
+                        }
+                        for (const cible of Object.keys(posees ?? {})) {
+                            if (!tousLesChamps.has(cible)) erreur(ou, `« ${champ.label} » (${option}) remplit « ${cible} », absent de la fiche.`);
+                        }
+                    }
+                }
+            }
             // Les bornes demandées par le pilote (Rêve de Dragon, 09/12) : deux nombres dans l'ordre, sur un champ nombre.
             if (champ.bornes !== undefined) {
                 const ou = `template.sections[${section.id}].fields[${champ.id}].bornes`;
@@ -609,6 +625,14 @@ export function controlerLePilote(
     */
     const jetCompte = driver.jet;
     const reserveDuJet = jetCompte?.reserve;
+    /*
+      **Un dé à une face** (Arkeos, 17/12/2026) : le pilote forgé déclarait `faces: 1` pour une
+      mise sans dé. Un tel dé rend toujours 1 : le jet a l'air d'un jet, et son verdict est écrit
+      d'avance. Aucun jeu n'en lance ; celui qui ne lance rien n'a pas de réserve.
+    */
+    if (reserveDuJet && typeof reserveDuJet.faces === 'number' && reserveDuJet.faces < 2) {
+        erreur('jet.reserve.faces', `La réserve lance des dés à ${reserveDuJet.faces} face : ils rendent toujours le même nombre, et le verdict est écrit d'avance. Un jeu sans dé pour agir n'a pas de réserve.`);
+    }
     if (jetCompte && reserveDuJet && !reserveDuJet.sansPlafond && !jetCompte.desEchelonnes && !jetCompte.tableDeBonus && !jetCompte.destin && !jetCompte.cible) {
         // La réserve vide elle-même est signalée plus bas, en avertissement.
         const difficulte = jetCompte.difficulte;
@@ -1172,6 +1196,30 @@ export function controlerLePilote(
         if (driver.jet?.difficulte) avertir('jet.difficulte', 'Barbarians compare une somme à 9 : la difficulté en réussites est ignorée, la difficulté du livre se règle au jet (p. 57).');
         if (driver.jet?.modificateurDuSeuil) avertir('jet.modificateurDuSeuil', 'Barbarians règle la difficulté au jet (p. 57) : ce modificateur est ignoré.');
         if (bol.heroisme && !tousLesChamps.has(bol.heroisme)) erreur('jet.barbarians.heroisme', `Barbarians lit les points d'héroïsme dans « ${bol.heroisme} », absent de la fiche.`);
+    }
+    /*
+      Arkeos Adventures (17/12/2026) : aucun dé pour agir. La mise d'Audace et le bonus
+      d'Archétype contre le Danger (p. 37-41) ; la Fortune a ses deux dés à elle (p. 46-47).
+      Le pilote forgé lançait un dé à une face et comptait le Danger en réussites.
+    */
+    const ark = driver.jet?.arkeos;
+    if (ark) {
+        if (driver.jet?.reserve) avertir('jet.reserve', 'Arkeos ne lance aucun dé pour agir (p. 40) : la réserve est ignorée, la retirer.');
+        if (driver.jet?.difficulte) avertir('jet.difficulte', 'Arkeos compare la mise au Danger, qui se règle au jet (p. 37) : la difficulté en réussites est ignorée.');
+        if (driver.jet?.critique || driver.jet?.complication) avertir('jet.critique', 'Arkeos n’a ni critique ni complication sur un dé : la Fortune en tient lieu (p. 47).');
+        if (driver.jet?.sens !== 'superieur-ou-egal' || !(driver.jet?.seuil ?? []).length) {
+            avertir('jet.arkeos', 'Le bloc Arkeos lit le bonus d’Archétype du Trait dans le seuil composé (p. 7) : déclarer « seuil » et « sens: superieur-ou-egal ».');
+        }
+        for (const cle of ['audace', 'immobilises', 'reminiscience'] as const) {
+            const champ = ark[cle];
+            if (champ && !tousLesChamps.has(champ)) erreur(`jet.arkeos.${cle}`, `Arkeos lit « ${champ} », absent de la fiche.`);
+        }
+        if (!ark.audace) avertir('jet.arkeos.audace', 'Sans champ d’Audace, le panneau suppose 12 points et n’écrit pas les Touches (p. 61).');
+        // 2.1.0 (18/12/2026) : la jauge d'Intrigue des héros, où le Souvenir utile prend son point (p. 26, 50).
+        if (ark.intrigue && !(driver.ressourcesDeTable ?? []).some(r => r.id === ark.intrigue)) {
+            erreur('jet.arkeos.intrigue', `Le Souvenir utile prend son point dans « ${ark.intrigue} », qui n’est pas une réserve de table du jeu.`);
+        }
+        if (!ark.intrigue) avertir('jet.arkeos.intrigue', 'Sans jauge d’Intrigue nommée, le Souvenir utile donne son +2 mais son point se retire à la main (p. 50).');
     }
     /*
       Pendragon (02/12/2026) : un seul d20 contre la valeur modifiée, critique s'il l'égale

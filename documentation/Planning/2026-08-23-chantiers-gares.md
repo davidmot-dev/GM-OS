@@ -17571,10 +17571,128 @@ David : *« /relire-un-corpus Arkeos »*.
   l'accord de David. Arkeos n'a ni pilote, ni page dans `Cerveau/Jeux/`, ni ligne dans la synthèse
   des pilotes (pas de pilote à suivre).
 
+### 360 · Arkeos Adventures fini — pilote 2.0.0, moteur de fiches 35 — 17/12/2026
+
+David : *« /finir-un-pilote Arkéos »*, puis *« oui »* à l'ordre proposé (jet, pilote, gardes, fiche,
+documentation) et *« oui »* : GM-OS fermé. Export du pilote forgé le 17/12
+(`Export Dirvers/Arkeos_driver_gmos_1797547835451.gmos-driver`, 1.0.0).
+
+- **Le constat** : le pilote forgé lançait **un dé à une face** (`reserve.faces: 1`), comparé à la
+  mise, et exigeait autant de réussites que la difficulté (4 par défaut) : **chaque jet échouait**.
+  `controlerLePilote` ne disait rien (0 constat). Arkeos ne lance aucun dé pour agir.
+- **Le jet** (`src/modules/dice/systemes/arkeos.ts`, `jet.arkeos` dans `DescripteurDeJet.ts`) : mise
+  d'Audace + bonus d'Archétype du Trait + Atout, Ressource, fétiche, Vécu, Souvenir, autre, contre le
+  Danger ; marge et libellés du livre ; prise de risque au-delà de la moitié de l'Audace disponible
+  (immobilisée déduite, arrondi en faveur du héros) ou de la Réminiscience sur une technologie
+  antédiluvienne ; Fortune d6 puis d10 (coquille « 2-4 » lue 3-4), Mauvaise = échec ; Touches
+  modulées par l'Amplitude, égratigné, blessure grave ; Baraka (p. 7, 37-47, 52-62, 77). Un jeu
+  sans réserve n'est plus « sans rien à lancer » quand il déclare `arkeos`.
+- **Le panneau** (`ArkeosAuJet.tsx`, branché dans `PanneauDeJet.tsx` aux points de Barbarians) :
+  préparation (mise, Danger et ses six paliers, bonus, seuil de risque, antédiluvien, Amplitude,
+  risque annoncé avant de lancer) ; suites (Fortune nommée, Touches, « Encaisser » écrit l'Audace
+  et l'état du héros, Baraka gagnée ou perdue). Même panneau sur la tablette, écritures remontées
+  au meneur. Le jet rapide de la tablette (`jetDepuisLaFiche`) ne vise que Sauvegardes et usure :
+  rien à y faire.
+- **Deux gardes de la Forge** (`controlesDuPilote.ts`) : un dé à moins de deux faces est une
+  erreur (`jet.reserve.faces`) ; le bloc `jet.arkeos` contrôle ses champs et signale réserve,
+  difficulté et critiques ignorés. Écartée : une garde « réussites hors d'atteinte » sur une
+  réserve sans composantes, qui crierait sur Dune et Star Trek (dés achetés).
+- **Le pilote 2.0.0** (`outils/arkeos/finir_arkeos.py` → `Export Dirvers/corriges/Arkeos-2.0.0.gmos-driver`,
+  même identifiant) : seuil = Trait (`motif: ^trait_`), Archétype à six choix, Traits sur Le malin
+  (1/1/0), Audace santé principale, Audace immobilisée, fiche sur les clés de la fiche HTML, carte
+  Cliffhanger en ressource de table (0-1) à côté des deux jauges d'Intrigue.
+- **La fiche HTML** : copiée en `docs/fiches/Arkeos/`, intégrée au moteur (`outils/arkeos/integrer_au_moteur.mjs`,
+  rejouable, BUILTIN_VERSION 34 → 35) avec la règle qui masque les flèches des cases nombre
+  étroites (Traits, Réminiscience) ; `docs/systems/arkeos/fiche/correspondance.json`, 45 clés sur
+  45, portraits absents. Fonds déjà légers (`alleger_les_fonds.mjs --essai` : rien à alléger).
+  Aucun filigrane sur les fonds (regardés).
+- **Documentation** : `User Guides/54-Jeu-Arkeos.md`, deux lignes au 53 ; `Player Guides/10-Jeu-Arkeos.md`
+  et sa ligne d'index ; section et ligne de la synthèse des pilotes ; `Cerveau/Jeux/Arkeos.md` et
+  Arkeos reconnu par `scripts/cerveau/en-tetes-des-notes.mjs`.
+- **Vérifié** : `outils/arkeos/verifier_pilote.mjs` sur le 2.0.0 : 0 constat, jet préparé (seuil 1,
+  aucun avertissement), témoin p. 41 « Ouf ! De justesse — 6 + 5 = 11 contre 10 », sans dé ; sur
+  l'ancien export : erreur `jet.reserve.faces`. `arkeos.test.ts` 14/14, `PanneauDeJet.arkeos.test.tsx`
+  5/5, `controlesDuPilote*` 208/208 ; gardes du moteur et `src/modules/fiches` 346/346 ;
+  `manuelDesJeux` 34/34 ; `fiche:valider` ACCEPTÉE 0/0 ; `npx tsc -b` et eslint propres. Passe large (`src/modules/dice`,
+  `session`, `forge`, `fiches`, `combat`, `src/components/hub`, `electron`) : 681 fichiers, 8 187
+  essais verts ; deux refus de `couleursBrutes` (`text-red-400`, `text-amber-400` dans
+  `ArkeosAuJet.tsx`), corrigés en jetons `etat-danger` et `etat-alerte`, puis revérifiés (91/91).
+- **Reste** : l'essai de David (réimporter avec « Remplacer » ; un personnage de l'ancienne fiche
+  garde ses anciennes valeurs) ; l'attaque d'un adversaire
+  dans Combat-OS ; l'Archétype qui remplirait les Traits ; le point d'Intrigue du Souvenir. Ce
+  lot est **non commité** ; le corpus est dans `062d1a59`, local et non poussé (décision de David).
+- **Captures, 18/12** (David : *« on va faire les captures du jeu et on continuera la suite (combat
+  os, archetype, souvenir, après) »*) : Lucie Marlowe, héroïne fictive (`e2e/personnagesDesJeux.ts`),
+  et `scenesDArkeos` dans `e2e/capturesDesJeux.spec.ts` : réserves, préparation, témoin p. 41,
+  Touches, Fortune (dés réels : l'effet change à chaque prise), Baraka, fiche HTML (couverture et
+  page du héros) ; quatre prises de tablette par `capturesDesGuidesDesJoueurs.spec.ts`. Relues une à
+  une, insérées dans la page 54 et le guide des joueurs. Vérifié : `npm run build`, puis les deux
+  essais sur un dossier ne contenant que `Arkeos-2.0.0` (1 passé chacun) ; aucune autre image du
+  dépôt changée. Constaté : l'étape 3 du panneau s'appelle « Lancer les dés » sur un jeu sans dé.
+
+### 361 · Arkeos 2.1.0 : Combat-OS, Archétype, Souvenir, « Miser » — 18/12/2026
+
+David : *« on va faire les captures du jeu et on continuera la suite (combat os, archetype, souvenir,
+après) »*, puis *« GM-OS est fermé, fais la suite et renomme en Miser »*.
+
+- **« Affronter » dans Combat-OS** (`src/modules/combat/components/AffrontementDArkeos.tsx`, entrée
+  `Arkeos` de `JEUX_DU_COMBAT` dans `jetDuCombattant.ts`, geste `affrontement`, aiguillage dans
+  `FicheDuCombattant.tsx`, info-bulle `combat.card.affront_arkeos_tooltip`) : le Meneur ne lance
+  jamais, l'adversaire **est** un Danger (p. 37) — sa jauge. Le héros qu'il vise mise : Audace lue
+  sur sa fiche quand il est lié (la fiche fait foi ; un PJ sans santé affichait 0/0 pour une Audace
+  de 12), Trait proposé par `champsProposes`, mêmes cartes `PreparationArkeos`/`SuitesArkeos` que le
+  panneau. « Encaisser » passe par `applyDamage` sur le héros (toute la réserve sur une Baraka
+  perdue), « Infliger » retire les Touches du Danger de l'adversaire (p. 55-58).
+- **L'Archétype pose les Traits** : champ `remplit` des menus du gabarit (`SheetField.remplit`,
+  `src/data/defaultSheetTemplates.ts`), lu par `valeursQueLeChoixRemplit`
+  (`src/modules/session/logic/choixQuiRemplit.ts`) dans `useCharacterEditor.updateLocal` (MJ) et
+  `NpcDetail` (PNJ). La tablette montre les menus en lecture seule : rien à y faire. Les six
+  Archétypes du livre (p. 7). Garde dans `controlerLePilote` (menu inconnu, option inconnue,
+  champ cible absent).
+- **Le Souvenir utile coûte un point d'Intrigue** (p. 26, 50) : `jet.arkeos.intrigue` désigne la
+  jauge des héros ; le point se retire par `mouvoir` à la mise (dépense du MJ, ajustement remonté de
+  la tablette) et la case se décoche ; jauge vide, la case est grisée. Garde : `intrigue` doit
+  nommer une ressource de table.
+- **« Miser »** : l'étape 3 et son bouton s'appellent « Miser » sur Arkeos (« Lancer les dés » ailleurs).
+  Les deux essais de captures acceptent les deux noms.
+- **LIM-01 corrigé** (relevé par la recette de Codex, `ANOMALIES-CONNUES.md`) : une mise au-delà de
+  l'Audace disponible (réserve − immobilisée, p. 40, 45) garde le bouton éteint, au panneau et dans
+  Combat-OS ; à Audace 0, rien ne se mise.
+- **Le pilote 2.1.0** (`outils/arkeos/finir_arkeos.py` → `Export Dirvers/corriges/Arkeos-2.1.0.gmos-driver`,
+  même identifiant) : `remplit` sur l'Archétype, `intrigue: jauge_intrigue_heros`.
+  `outils/arkeos/verifier_pilote.mjs` contrôle aussi Le balèze → 2/0/0 et l'accord des Traits par
+  défaut avec l'Archétype par défaut.
+- **Une erreur rattrapée** : j'avais effacé `corriges/Arkeos-2.0.0.gmos-driver`, que lit le générateur
+  de la recette de Codex (`outils/campagnes-de-recette/arkeos.mjs`, empreinte dans `provenance.json`).
+  Rétabli à l'identique depuis `output/campagnes-tests/arkeos/` (SHA-256 `62c36a86…7cfa`, celui de
+  `provenance.json`). Les deux versions sont dans `corriges/`.
+- **Documentation** : page 54 (sections « L'Archétype pose les Traits » et « Combat-OS : Affronter »,
+  « Ce qui n'est pas automatique » réécrit), deux lignes du 53, guide des joueurs et son index,
+  synthèse des pilotes, `Cerveau/Jeux/Arkeos.md` et l'index des jeux. Captures refaites (étape
+  « MISER », Souvenir « 1 point d'Intrigue sur 3 ») et deux neuves : `jeu-arkeos-archetype.jpg`,
+  `jeu-arkeos-affrontement.jpg` (Danger 8 → 7 après « Infliger »).
+- **Vérifié** : `verifier_pilote.mjs` sur le 2.1.0 : 0 constat, témoin p. 41, balèze 2/0/0 ; essais
+  Arkeos ciblés (5 fichiers) 36/36 ; passe large (`dice`, `session`, `forge`, `combat`,
+  `components/hub`, `table`, `fiches`, `electron`) : 701 fichiers, 8 454 essais verts ; `src/locales`
+  18/18 ; après LIM-01, `session/components/fields`, `combat` et les essais Arkeos : 198 fichiers,
+  1 591 verts ; `npx tsc -b` et eslint propres ; `npm run build`, puis `capturesDesJeux` et
+  `capturesDesGuidesDesJoueurs` sur Arkeos (1 passé chacun), images relues ; `manuelDesJeux` vert.
+- **Pour Codex** : `outils/campagnes-de-recette/arkeos-limites.test.tsx` clique encore
+  `getByText('Lancer', { exact: true })` : le bouton s'appelle « Miser », et LIM-01 doit maintenant
+  passer. Fichier de Codex, non touché. Sa recette vise le 2.0.0 ; le 2.1.0 le contient.
+- **Reste** : l'essai de David — réimporter `Arkeos-2.1.0` avec « Remplacer », puis un Archétype dans
+  le Formulaire, un Souvenir utile au jet, « Affronter » dans Combat-OS. Restent à la main : les gains
+  d'Intrigue de la Bonne Fortune, la division d'une mise entre plusieurs adversaires, les cartes
+  cachées. Commité le 18/12 avec les §§ 359-360, à la demande de David (*« mets à jour le Cerveau,
+  aussi les tableaux, Commit et pousse »*) ; le cerveau (accueil, tableau « Notes par jeu », pages
+  Combat-OS, Dice-OS, Fiches, une leçon) dans un second commit.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 296 | **Arkeos 2.1.0** | § 361 ; livré le 18/12 : « Affronter » dans Combat-OS (l'adversaire est un Danger), l'Archétype pose les Traits (`remplit`), le Souvenir retire son point d'Intrigue, étape « Miser », LIM-01 corrigé ; pilote `corriges/Arkeos-2.1.0.gmos-driver`, captures et documentation | Réimporter avec « Remplacer », puis Archétype, Souvenir, « Affronter » ; Codex passe `arkeos-limites.test.tsx` à « Miser » | Essai de David |
+| 295 | **Arkeos Adventures fini** | § 360 ; livré le 17/12, captures du jeu et de la tablette le 18/12 : `jet.arkeos` (la mise d'Audace contre le Danger, sans dé ; Fortune au-delà de la moitié ; Touches et Baraka écrites sur la fiche), pilote 2.0.0 `corriges/Arkeos-2.0.0.gmos-driver`, fiche HTML au moteur 35 et correspondance 45/45, gardes `jet.reserve.faces` et `jet.arkeos`, manuel 53/54, guide des joueurs | Réimporter le pilote avec « Remplacer », puis une mise sans risque, une mise risquée (Fortune), la fiche HTML | Essai de David |
 | 294 | **Le corpus d'Arkeos relu** | § 359 ; fait le 17/12 : 20 fiches sur 20 contre le *Manuel du Héros*, 7 corrigées (dé de Fortune et coquille « 2-4 » du livre, table d10 dite absente, échelles Danger/Difficulté inversées, abris, soins), groupe du jet sous le plafond de la Forge | Décider s'il faut versionner `docs/systems/arkeos/` | Accord de David |
 | 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 4 faites le 17/12 (étape 4, option C : en-têtes descriptifs sur 459 notes, trois bases, un tableau par page de jeu et de module ; commits `b7cfe240` et `42f9b3e3` poussés le 17/12, Arkeos mis de côté le temps du push) (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | Recharger Obsidian et compter les notes d'Alien (33) | — |
 | 292 | **Le nettoyage des fichiers de travail** | § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (581 entrées, 8 645 fichiers, 2,75 Go, inventaire avec empreintes, second passage compris) ; 129 notes d'avant décembre et 16 documents anciens dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | Commiter le second passage du nettoyage ; dire si `antigravity.skill` et `tablet_hub_icon.png` servent encore | David |

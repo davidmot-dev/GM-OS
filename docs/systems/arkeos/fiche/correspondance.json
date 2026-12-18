@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "gabaritDeLaFiche": "arkeos-adventures-fr",
+  "commentaire": "Correspondance entre la fiche GM-OS d'Arkeos Adventures (pilote 2.0.0, outils/arkeos/finir_arkeos.py) et le gabarit arkeos-adventures-fr livré par GM-OS Studio le 2026-12-17. Les champs du pilote reprennent les clés de la fiche ; Motivation, Présentation, Souvenirs et Vécu sont un texte, une ligne par ligne imprimée. L'Audace et l'Audace immobilisée n'ont pas de case sur la fiche imprimée : elles restent dans GM-OS.",
+  "champs": [
+    {
+      "gmos": "nom",
+      "fiche": "identity.name"
+    },
+    {
+      "gmos": "nom_couverture",
+      "fiche": "identity.cover_name"
+    },
+    {
+      "gmos": "archetype",
+      "fiche": "identity.archetype"
+    },
+    {
+      "gmos": "description",
+      "fiche": "identity.tagline"
+    },
+    {
+      "gmos": "trait_action",
+      "fiche": "attributes.action"
+    },
+    {
+      "gmos": "trait_reflexion",
+      "fiche": "attributes.reflection"
+    },
+    {
+      "gmos": "trait_interaction",
+      "fiche": "attributes.interaction"
+    },
+    {
+      "gmos": "reminiscience",
+      "fiche": "tracks.reminiscience"
+    },
+    {
+      "gmos": "motivation",
+      "fiche": [
+        "profile.motivation.0",
+        "profile.motivation.1"
+      ],
+      "transforme": "lignes"
+    },
+    {
+      "gmos": "presentation",
+      "fiche": [
+        "profile.presentation.0",
+        "profile.presentation.1",
+        "profile.presentation.2",
+        "profile.presentation.3"
+      ],
+      "transforme": "lignes"
+    },
+    {
+      "gmos": "souvenirs",
+      "fiche": [
+        "memories.0.text",
+        "memories.1.text",
+        "memories.2.text",
+        "memories.3.text",
+        "memories.4.text",
+        "memories.5.text",
+        "memories.6.text",
+        "memories.7.text",
+        "memories.8.text",
+        "memories.9.text",
+        "memories.10.text",
+        "memories.11.text"
+      ],
+      "transforme": "lignes"
+    },
+    {
+      "gmos": "atout_occupation",
+      "fiche": "assets.occupation"
+    },
+    {
+      "gmos": "atout_profil",
+      "fiche": "assets.profile"
+    },
+    {
+      "gmos": "atout_talent",
+      "fiche": "assets.talent"
+    },
+    {
+      "gmos": "faiblesse",
+      "fiche": "weakness.name"
+    },
+    {
+      "gmos": "faiblesse_effets",
+      "fiche": "weakness.effects"
+    },
+    {
+      "gmos": "vecu",
+      "fiche": [
+        "experience.0",
+        "experience.1",
+        "experience.2",
+        "experience.3",
+        "experience.4"
+      ],
+      "transforme": "lignes"
+    },
+    {
+      "gmos": "ressource_1",
+      "fiche": "resources.0"
+    },
+    {
+      "gmos": "ressource_2",
+      "fiche": "resources.1"
+    },
+    {
+      "gmos": "ressource_3",
+      "fiche": "resources.2"
+    },
+    {
+      "gmos": "ressource_4",
+      "fiche": "resources.3"
+    },
+    {
+      "gmos": "ressource_5",
+      "fiche": "resources.4"
+    },
+    {
+      "gmos": "ressource_fetiche",
+      "fiche": "resources.signature"
+    },
+    {
+      "gmos": "notes_aventures",
+      "fiche": "notes.adventures"
+    }
+  ],
+  "absents": [
+    {
+      "fiche": "portraits.cover",
+      "pourquoi": "Une image : elle reste sur la fiche, GM-OS a son propre portrait du personnage."
+    },
+    {
+      "fiche": "portraits.main",
+      "pourquoi": "Une image : elle reste sur la fiche, GM-OS a son propre portrait du personnage."
+    }
+  ]
+}

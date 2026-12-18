@@ -352,4 +352,29 @@ export const PERSONNAGES_DES_JEUX: PersonnageDeDemonstration[] = [
         },
         composantes: ['perception'],
     },
+    {
+        /*
+          Arkeos Adventures (2026-12-17, « on va faire les captures du jeu ») : une héroïne
+          fictive de 1930 sur le pilote 2.0.0, Le malin (Action 1, Réflexion 1, Interaction 0, p. 7).
+          Aucun nom ni texte du livre : tout est inventé pour le manuel.
+        */
+        corpusId: 'arkeos', slug: 'arkeos', personnage: 'Lucie Marlowe',
+        sheetData: {
+            nom: 'Lucie Marlowe', nom_couverture: 'L. Marlowe', age: 31, archetype: 'Le malin',
+            trait_action: 1, trait_reflexion: 1, trait_interaction: 0,
+            description: 'Archéologue de terrain, plus à l’aise dans une tranchée que dans un salon.',
+            motivation: 'Retrouver le carnet perdu de son mentor\nProuver que la cité engloutie a existé',
+            presentation: 'Née à Bristol\nFouilles en Égypte et au Yucatán\nRenvoyée du British Museum',
+            atout_occupation: 'Archéologue', atout_profil: 'Intrépide', atout_talent: 'Déchiffrer les glyphes',
+            faiblesse: 'Curiosité maladive', faiblesse_effets: 'Ne résiste pas à une porte fermée.',
+            ressource_1: 'Lampe tempête', ressource_2: 'Carnet de croquis', ressource_3: 'Revolver Webley',
+            ressource_fetiche: 'Le compas de son mentor : indique toujours le nord magnétique, sauf près des ruines.',
+            souvenirs: 'A appris le grec ancien avec un moine de l’Athos\nA survécu à une crue du Nil',
+            vecu: 'Évasion d’une prison mexicaine',
+            notes_aventures: 'Épisode 1 : la statuette d’obsidienne.',
+            audace: 12, audace_immobilisee: 0, reminiscience: 2,
+        },
+        reserves: { jauge_intrigue_heros: 3, jauge_intrigue_meneur: 2, carte_cliffhanger: 1 },
+        composantes: ['trait_action'],
+    },
 ];

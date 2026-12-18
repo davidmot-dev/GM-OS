@@ -10,6 +10,7 @@ import { estUneFicheDeVoyageur, lireFicheDeVoyageur, CLE_REPRISE } from '../logi
 import { gmToast } from '../../../stores/useToastStore';
 import type { Player, PlayerCharacter } from '../store/types';
 import { suivrePerteDEndurance } from '../logic/fatigueDuVoyageur';
+import { valeursQueLeChoixRemplit } from '../logic/choixQuiRemplit';
 
 export function useCharacterEditor() {
     const {
@@ -77,7 +78,8 @@ export function useCharacterEditor() {
     const updateLocal = (fieldId: string, value: string | number | boolean) => {
         setSaved(false);
         setLocalData(prev => {
-            const suivant = { ...prev, [fieldId]: value };
+            // Arkeos (18/12/2026) : l'Archétype choisi pose les bonus des Traits (p. 7), si le pilote le déclare.
+            const suivant = { ...prev, [fieldId]: value, ...valeursQueLeChoixRemplit(template, fieldId, value) };
             if (!template || !estUneFicheDeVoyageur(template)) return suivant;
             const lue = lireFicheDeVoyageur(template, suivrePerteDEndurance(prev, { ...suivant, [CLE_REPRISE]: 1 }));
             return { ...suivant, ...lue.valeurs } as typeof suivant;

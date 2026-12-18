@@ -92,6 +92,7 @@ const SCENES_DES_JEUX: Record<string, (c: ContexteDeScene) => Promise<void>> = {
     'cthulhu hack': c => scenesDeCthulhuHack(c),
     'symbaroum': c => scenesDeSymbaroum(c),
     'barbarian': c => scenesDeBarbarians(c),
+    'arkeos': c => scenesDArkeos(c),
     'penombre': c => scenesDePenombre(c),
     'pendragon': c => scenesDePendragon(c),
     'traveller': c => scenesDeTraveller(c),
@@ -390,7 +391,8 @@ for (const { mise, pilote } of JEUX) {
             : null;
         await photographier(panneau, `jeu-${mise.slug}-jet`);
 
-        await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+        // « Miser » chez Arkeos (18/12/2026, David : « renomme en Miser ») : aucun dé pour agir.
+        await panneau.getByRole('button', { name: /^(Lancer|Miser)$/ }).click();
         await photographier(panneau, `jeu-${mise.slug}-jet-lance`);
         await sansCartes?.evaluate(st => st.remove());
         await fenetre.evaluate(w => w.setContentSize(1440, 900));
@@ -1194,6 +1196,116 @@ async function scenesDeSymbaroum(c: ContexteDeScene): Promise<void> {
  * assistant, vaisseau, marge), ses suites, les cartes Stress et Réputation, et le
  * pupitre de la bataille spatiale dans l'habillage LCARS.
  */
+/**
+ * **Arkeos Adventures** (2026-12-17, « on va faire les captures du jeu ») : aucun dé pour agir.
+ * La mise réglée comme le témoin du livre — 6, Action 1, Atout, Ressource 2 contre un Danger de
+ * 10, « Ouf ! De justesse » (p. 41) — ; un échec et ses Touches ; une mise risquée qui tire la
+ * Fortune (p. 40, 46-47) ; l'égalité et la Baraka (p. 53) ; puis la fiche de héros HTML.
+ */
+async function scenesDArkeos(c: ContexteDeScene): Promise<void> {
+    const f = gmos.fenetre;
+    const fenetre = await gmos.application.browserWindow(f);
+    await fenetre.evaluate(w => w.setContentSize(1440, 1800));
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
+    const panneau = f.locator('[data-panneau-de-jet]').first();
+    await expect(panneau).toBeVisible({ timeout: 15_000 });
+    await panneau.locator('select').nth(0).selectOption('trait_action');
+    const preparation = panneau.locator('[data-preparation-arkeos]');
+    const regler = (nom: string, valeur: string) => preparation.getByLabel(nom, { exact: true }).fill(valeur);
+    await regler("Mise d'Audace", '6');
+    await regler('Danger', '10');
+    await preparation.getByLabel('Atout (+2)', { exact: true }).check();
+    await regler('Bonus de Ressource', '2');
+    await expect(preparation.locator('[data-composition-arkeos]')).toContainText('Mise 6 + 5 (Archétype 1) = 11 contre Danger 10');
+    await expect(preparation.locator('[data-risque-arkeos]')).toContainText('Sans risque');
+    await photographier(preparation, 'jeu-arkeos-preparation');
+    await panneau.getByRole('button', { name: 'Miser', exact: true }).click();
+    await expect(panneau).toContainText('Ouf ! De justesse');
+    await photographier(panneau, 'jeu-arkeos-resultat');
+
+    // Un échec de 7 : trois de mise et l'Action contre 10, des Touches à encaisser (p. 56, 61-62).
+    await preparation.getByLabel('Atout (+2)', { exact: true }).uncheck();
+    await regler('Bonus de Ressource', '0');
+    await regler("Mise d'Audace", '2');
+    await panneau.getByRole('button', { name: 'Miser', exact: true }).click();
+    const suites = panneau.locator('[data-suites-arkeos]');
+    // L'étape « Résultat » entière : le verdict, la marge et les boutons sous le résultat.
+    const resultat = panneau.locator('section[aria-label="Résultat"]');
+    await expect(suites).toContainText('7 Touches subies');
+    await photographier(resultat, 'jeu-arkeos-touches');
+
+    // Une mise de 7 sur 12 : la Fortune se tire, d6 puis d10.
+    await regler("Mise d'Audace", '7');
+    await regler('Danger', '6');
+    await expect(preparation.locator('[data-risque-arkeos]')).toContainText('Prise de risque');
+    await panneau.getByRole('button', { name: 'Miser', exact: true }).click();
+    await expect(suites.locator('[data-fortune-arkeos]')).toBeVisible();
+    await photographier(panneau, 'jeu-arkeos-fortune');
+
+    // L'égalité : 5 et l'Action contre 6, Statu quo ou Baraka.
+    await regler("Mise d'Audace", '5');
+    await regler('Danger', '6');
+    await panneau.getByRole('button', { name: 'Miser', exact: true }).click();
+    await expect(suites.locator('[data-baraka-arkeos]')).toBeVisible();
+    await photographier(resultat, 'jeu-arkeos-baraka');
+    await fenetre.evaluate(w => w.setContentSize(1440, 900));
+
+    // 2.1.0 (18/12/2026) : l'Archétype choisi pose les bonus des Traits (p. 7) — Le balèze, 2, 0, 0.
+    // La saisie n'est pas enregistrée : la fiche HTML qui suit garde Le malin.
+    await ongletDeLaFiche(f, 'Formulaire');
+    const archetype = f.locator('div[title="Archétype"]');
+    await archetype.getByRole('button').first().click();
+    await archetype.getByText('Le balèze', { exact: true }).click();
+    const sectionArchetype = f.locator('h3', { hasText: /^Archétype et Traits/ }).locator('xpath=..');
+    await expect(sectionArchetype.locator('input[type="number"]').first()).toHaveValue('2');
+    await photographier(sectionArchetype, 'jeu-arkeos-archetype');
+
+    await ongletDeLaFiche(f, 'Fiche du jeu');
+    // L'Archétype changé n'est pas sauvegardé : la fiche HTML s'ouvre sur celle d'avant (Le malin).
+    await f.getByRole('button', { name: 'Ouvrir sans sauvegarder' }).click();
+    const creerLaFiche = f.getByRole('button', { name: /Créer une fiche pour/ });
+    await expect(creerLaFiche).toBeEnabled({ timeout: 15_000 });
+    await creerLaFiche.click();
+    const ficheHtml = f.frameLocator('iframe').first();
+    await expect(ficheHtml.locator('[data-key="identity.name"]')).toHaveValue('Lucie Marlowe', { timeout: 30_000 });
+    await expect(ficheHtml.locator('[data-key="attributes.action"]')).toHaveValue('1');
+    await expect(ficheHtml.locator('[data-key="memories.1.text"]')).toHaveValue('A survécu à une crue du Nil');
+    await f.waitForTimeout(1_000);
+    await photographier(f.locator('body'), 'jeu-arkeos-fiche');
+    // La seconde page : le héros, ses Traits, ses Souvenirs une ligne par ligne.
+    await ficheHtml.getByRole('combobox').first().selectOption({ index: 1 });
+    await expect(ficheHtml.locator('[data-key="identity.name"]')).toBeVisible();
+    await f.waitForTimeout(1_000);
+    await photographier(f.locator('body'), 'jeu-arkeos-fiche-heros');
+
+    // Combat-OS (18/12/2026) : « Affronter » un homme de main, Danger 8 sur sa jauge. Le Meneur ne lance
+    // rien : Lucie mise 6, Action 1, Atout 2 = 9 contre 8, et sa Touche ôte 1 au Danger (p. 37, 55-56).
+    await f.evaluate(({ id, nom }) => {
+        const combat = (window as unknown as Fenetre).useCombatStore;
+        combat.getState().clearCombatants();
+        combat.getState().addCombatant({ name: nom, init: 0, isPlayer: true, faction: 'player', statuses: [], sourcePlayerId: id });
+        const lucie = combat.getState().combatants.find(x => x.isPlayer)!;
+        combat.getState().addCombatant({ name: 'Homme de main', init: 0, isPlayer: false, faction: 'enemy', statuses: [], hp: 8, hpMax: 8,
+            targetId: lucie.id, sheetData: {} } as never);
+    }, { id: c.personnage, nom: 'Lucie Marlowe' });
+    await ouvrirLeModule(gmos, 'Combat-OS');
+    const sbire = f.locator('[data-combattant]').filter({ hasText: 'Homme de main' }).first();
+    await expect(sbire).toBeVisible({ timeout: 15_000 });
+    await expect(sbire.locator('[data-attaquer]')).toHaveText(/Affronter/);
+    await sbire.locator('[data-attaquer]').click();
+    const affrontement = f.locator('[data-affrontement-arkeos]');
+    await expect(affrontement).toBeVisible({ timeout: 10_000 });
+    await expect(affrontement.getByLabel('Danger', { exact: true })).toHaveValue('8');
+    await affrontement.getByLabel("Mise d'Audace", { exact: true }).fill('6');
+    await affrontement.getByLabel('Atout (+2)', { exact: true }).check();
+    await affrontement.getByRole('button', { name: 'Miser pour Lucie Marlowe' }).click();
+    await expect(affrontement.locator('[data-resultat-affrontement-arkeos]')).toContainText('mise 6 + 3 = 9 contre Danger 8 : marge +1');
+    await affrontement.getByRole('button', { name: /^Infliger 1 Touche/ }).click();
+    await expect(affrontement.locator('[data-touches-infligees]')).toContainText('Danger de Homme de main : 7');
+    await photographierLePanneau(affrontement, 'jeu-arkeos-affrontement');
+    await f.keyboard.press('Escape');
+}
+
 /**
  * **Barbarians of Lemuria** (2026-10-27) : le jet réglé comme au livre — une porte Ardue,
  * un dé de bonus —, ses suites (points d'héroïsme), puis la fiche HTML reliée.

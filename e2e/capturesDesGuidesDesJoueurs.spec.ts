@@ -210,7 +210,7 @@ for (const { perso, pilote } of JEUX) {
                 // Un panneau plus haut que l'écran se photographierait coupé : la page s'allonge le temps des deux prises.
                 await tablette.setViewportSize({ width: LARGEUR, height: 3200 });
                 await photographier(tablette, `jeu-${perso.slug}-tablette-test`, panneau);
-                await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+                await panneau.getByRole('button', { name: /^(Lancer|Miser)$/ }).click(); // « Miser » chez Arkeos (18/12/2026)
                 await tablette.waitForTimeout(1_500);
                 await photographier(tablette, `jeu-${perso.slug}-tablette-resultat`, panneau);
                 await tablette.setViewportSize({ width: LARGEUR, height: HAUTEUR });

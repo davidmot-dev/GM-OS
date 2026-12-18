@@ -16,6 +16,7 @@ import { SanteDuCombattantVoyageur } from './SanteDuCombattantVoyageur';
 import { JetDuCombattant } from './JetDuCombattant';
 import { affrontementPossible, attaqueDeCreaturePossible, cibleDeLAttaque, jetDuCombattantPossible, ripostePossible } from '../logic/jetDuCombattant';
 import { AffrontementDePenombre } from './AffrontementDePenombre';
+import { AffrontementDArkeos } from './AffrontementDArkeos';
 import { AttaqueDeCreature } from './AttaqueDeCreature';
 import { AttaqueDAnimalTraveller } from './AttaqueDAnimalTraveller';
 import { animalDeTraveller } from '../logic/attaqueDeTraveller';
@@ -196,8 +197,11 @@ export const FicheDuCombattant: React.FC = () => {
             {/* Alien (§ 263, T10) : une créature n'a pas d'attributs humains — « Attaquer » tire son attaque au D6. */}
             {/* Cthulhu Hack (§ 263, T16) : le meneur ne lance pas — « Riposte » applique les dégâts fixes. */}
             {/* Pénombre (§ 267, T17) : le Psycholune ne lance pas — « Affronter » : résilience, action adverse, dissonance, opéra. */}
+            {/* Arkeos (18/12/2026) : le héros visé mise contre le Danger de l'adversaire — le Meneur ne lance rien (p. 37, 55-56). */}
             {ouvrirSur === 'jet' && driver && affrontementPossible(combattant, driver) ? (
-                <AffrontementDePenombre combattant={combattant} cible={cible} driver={driver} />
+                driver.jet?.arkeos
+                    ? <AffrontementDArkeos combattant={combattant} cible={cible} driver={driver} gabarit={gabarit ?? null} campaignId={activeCampaignId} />
+                    : <AffrontementDePenombre combattant={combattant} cible={cible} driver={driver} />
             ) : ouvrirSur === 'jet' && driver && ripostePossible(combattant, driver) ? (
                 // § 267, T6 : Symbaroum riposte aussi — la Défense du PJ, puis les dégâts fixes du PNJ.
                 driver.jet?.symbaroum

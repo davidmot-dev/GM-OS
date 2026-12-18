@@ -280,6 +280,7 @@
       "riposte_tooltip": "Appliquer une attaque de cet adversaire au PJ ciblé : ses dégâts fixes, moins son Armure",
       "affront": "Affronter",
       "affront_tooltip": "Affrontement de Pénombre : encaisser une attaque, appliquer une action adverse, dissonance et opéra harmonique — le Psycholune ne lance pas",
+      "affront_arkeos_tooltip": "Affrontement d’Arkeos : le héros visé mise de l’Audace contre le Danger de cet adversaire — le Meneur ne lance rien",
       "status_add": "Lancer une altération d'état",
       "status_remove": "Dissiper l'effet {{name}}",
       "delete": "Supprimer du combat",

@@ -180,7 +180,60 @@ Avant toute modification du code applicatif, vérifier avec David que GM-OS est 
 | [Star Trek Adventures](#star-trek-adventures) | 🟢 6 · 🟠 1 · 🔴 0 | **12/12 (§ 349) : portées du pilote 2.1.0 livrées et réimportées le 12/12, essai de David attendu.** **09/12/2026 (registre § 338) : corpus relu 15/15, toutes corrigées, 13 sur le fond (Réputation 0-5, avantages de rôle, aide, tâches étendues, treknobabillage réécrit) ; pilote 2.0.0 contrôlé, conforme, rien à réimporter.** **Réimport et essai du pilote 2.0.0 confirmés par David le 04/12/2026.** **27/11 (§ 281), essayé par David :** chiffres de la fiche HTML lisibles (Attributs, Disciplines, Résistance). Pilote et LCARS documentés ; **audit et toutes les améliorations livrés le 23/10** (registre § 167, [audit](2026-10-23-star-trek-ameliorations.md)), pilote 2.0.0, **essai de David validé le 24/10** ; [clip des mécanismes et modules (3 min 51)](../../output/clips/star-trek-mecanismes-et-modules.mp4) livré le 06/11 (§223) | Essais matériels LCARS suivis séparément ; **« Attaquer » dans Combat-OS livré le 23/11** (§ 267, T5 : tâche d'attaque du PNJ payée en Menace, blessure portée sur la cible, Stress ou encaissement) — essai de David attendu |
 | [Symbaroum](#symbaroum) | 🟢 11 · 🟠 1 · 🔴 0 | **12/12 (§ 349) : portées du pilote 2.1.0 livrées et réimportées le 12/12, essai de David attendu.** **Testé et confirmé par David le 04/12/2026 :** lots livrés et correctifs de novembre, y compris Combat-OS. **24/11 (§ 273), essai confirmé le 04/12/2026 :** le cockpit suit l'Endurance écrite sur la fiche (`hpQuiSuitLaFiche`). Audit du livre et de l'export corrigé ; jet corrigé et page du manuel livrés (registre § 145) ; **S1 à S4 livrés le 22/10** (§ 149, 150, 155), essai de David validé ; **S0, S2 et S5 à S9 livrés le 23/10** (§ 166), pilote 2.0.0 ; [clip des mécanismes (2 min 44)](../../output/clips/symbaroum-mecanismes-et-outils.mp4) livré le 06/11 (§222)| Aucun essai fonctionnel restant pour ces lots (confirmation de David le 04/12/2026). Recettes exhaustives, corpus et arbitrages manuels : suivis distincts. |
 | [Torg Eternity](#torg-eternity) | 🟢 6 · 🟠 1 · 🔴 0 | **12/12 (§ 349) : portées du pilote 2.1.0 livrées et réimportées le 12/12, essai de David attendu.** **Testé et confirmé par David le 04/12/2026 :** lots livrés et correctifs de novembre, y compris Combat-OS. **24/11 (§ 274), essai confirmé le 04/12/2026 :** pendant une séance, Fin de scène, Fin d'Acte et Cartes de Cosm ne servent que les héros ajoutés à la séance ; les autres sont nommés, leur main intacte. TORG-A0 à A4 et fiche validés ; clip vérifié ; campagne de recette complète livrée le 08/11, douze séances et 63 cas humains NON TESTÉS ; dix faces Destin disponibles après l’ajout de David| Aucun essai fonctionnel restant pour ces lots (confirmation de David le 04/12/2026). Recettes exhaustives, corpus et arbitrages manuels : suivis distincts. |
+| [Arkeos Adventures](#arkeos-adventures) | 🟢 1 · 🟠 5 · 🔴 0 | **17/12 : pilote 2.0.0 fini** (registre § 360) : `jet.arkeos`, la mise d'Audace contre le Danger sans dé, la Fortune au-delà de la moitié, Touches et Baraka écrites sur la fiche ; fiche HTML intégrée au moteur (35) et reliée sur ses 45 clés ; deux gardes neuves dans `controlerLePilote`. Corpus relu 20/20 (§ 359). **18/12 : pilote 2.1.0** (§ 361) : « Affronter » dans Combat-OS (l'adversaire est un Danger), l'Archétype pose les Traits, le Souvenir retire son point d'Intrigue, l'étape s'appelle « Miser », une mise au-delà de l'Audace disponible est refusée (LIM-01 de la recette de Codex). | **Essai de David :** réimporter `corriges/Arkeos-2.1.0.gmos-driver` avec « Remplacer », puis choisir un Archétype dans le Formulaire, miser avec un Souvenir utile, « Affronter » un adversaire dans Combat-OS. Captures refaites le 18/12. |
 | [Within](#within) | ⏸️ en suspens | Pilote retiré par David (24/10) ; rien à faire tant qu'il ne revient pas | Si le jeu revient : livre, corpus, configuration mécanique vérifiable |
+
+## Arkeos Adventures
+
+🟠 **18/12/2026 — pilote 2.1.0 (registre § 361) : livré, essai de David attendu.** David : « on continuera la suite (combat os, archetype, souvenir, après) », puis « GM-OS est fermé, fais la suite et renomme en Miser ». Même script, même identifiant : `Export Dirvers/corriges/Arkeos-2.1.0.gmos-driver`. Le 2.0.0 reste à côté, la recette de Codex (`2026-12-18-campagne-recette-arkeos.md`) le lit et en garde l'empreinte.
+
+🟠 **17/12/2026 — pilote 2.0.0 fini (registre § 360) : livré, essai de David attendu.** David : « /finir-un-pilote Arkéos », puis « oui » à l'ordre proposé. Pilote forgé exporté le 17/12 (`Arkeos_driver_gmos_1797547835451`, 1.0.0) ; corrigé par `outils/arkeos/finir_arkeos.py` en `Export Dirvers/corriges/Arkeos-2.0.0.gmos-driver`, même identifiant, à réimporter avec **Remplacer**.
+
+**Référence :** [manuel](../User%20Guides/54-Jeu-Arkeos.md), [guide des joueurs](../Player%20Guides/10-Jeu-Arkeos.md) ; registre § 359 (corpus), § 360 (pilote 2.0.0) et § 361 (pilote 2.1.0). Livre : *Manuel du Héros*, PDF = imprimée + 1.
+
+| Priorité | Amélioration | Réalisation |
+| --- | --- | --- |
+| 🟠 P0 | Le jet : le pilote forgé lançait un dé à **une face** et exigeait autant de réussites que la difficulté — chaque jet échouait | **Livré le 17/12** : `jet.arkeos` (`systemes/arkeos.ts`, `ArkeosAuJet.tsx`) : mise d'Audace + bonus d'Archétype du Trait + Atout, Ressource, fétiche, Vécu, Souvenir contre un Danger de 4 à 24 ; aucun dé sans risque ; libellés de marge du livre (p. 7, 37-44, 56) |
+| 🟠 P1 | Prendre des risques et la Fortune | **Livré le 17/12** : au-delà de la moitié de l'Audace disponible (immobilisée déduite), ou de la Réminiscience sur une technologie antédiluvienne ; d6 puis d10, Mauvaise Fortune = échec, bonus de Bonne Fortune sur l'action ou la marge appliqués, les autres nommés (p. 40-47, 52, 77) |
+| 🟠 P1 | Touches, blessure grave, Baraka | **Livré le 17/12** : Touches modulées par l'écart d'Amplitude, « Encaisser » écrit l'Audace de la fiche et l'état du héros ; Baraka gagnée ou perdue sur l'égalité (p. 53, 56-62) |
+| 🟠 P1 | La fiche HTML reliée | **Livré le 17/12** : gabarit `arkeos-adventures-fr` dans le moteur (version 35, `outils/arkeos/integrer_au_moteur.mjs`), flèches des cases nombre masquées ; `docs/systems/arkeos/fiche/correspondance.json`, 45 clés sur 45 (portraits absents) ; fiche GM-OS sur ces clés |
+| 🟠 P1 | Identité, thème et bannière | Livrés par GM-OS Studio le 17/12 (ci-dessous) ; à voir dans GM-OS |
+| 🟢 P0 avant extension | Corpus relu contre le livre | **Fait le 17/12** : 20/20, sept corrigées (§ 359) |
+| 🟠 P1 | L'adversaire dans Combat-OS | **Livré le 18/12** : geste « Affronter » (`AffrontementDArkeos.tsx`, `jetDuCombattant.ts`) ; le Danger est la jauge de l'adversaire, le héros visé mise depuis sa fiche ; « Encaisser » écrit son Audace, « Infliger » retire les Touches du Danger ; le Meneur ne lance rien (p. 37, 55-58) |
+| 🟠 P1 | L'Archétype pose les Traits | **Livré le 18/12** : champ `remplit` des menus du gabarit (`choixQuiRemplit.ts`), lu par l'éditeur du MJ et la fiche des PNJ ; six Archétypes du livre (p. 7) ; garde dans `controlerLePilote` |
+| 🟠 P1 | Le Souvenir utile coûte un point d'Intrigue | **Livré le 18/12** : `jet.arkeos.intrigue` désigne la jauge des héros ; le point se retire à la mise, la case se grise à jauge vide (p. 26, 50) |
+| 🟠 P1 | « Miser », et une mise bornée | **Livré le 18/12** : l'étape 3 s'appelle « Miser » ; une mise au-delà de l'Audace disponible garde le bouton éteint (p. 40, 45), au panneau et dans Combat-OS — LIM-01 de la recette de Codex |
+
+**Garde commune livrée en chemin :** `controlerLePilote` refuse un dé à moins de deux faces (`jet.reserve.faces`) et contrôle le bloc `jet.arkeos` ; l'ancien export est désormais signalé.
+
+**Reste :** l'essai de David (2.1.0). Restent à la main : les gains d'Intrigue de la Bonne Fortune, la division d'une mise entre plusieurs adversaires, les cartes cachées. L'essai `outils/campagnes-de-recette/arkeos-limites.test.tsx` de Codex cherche encore le bouton « Lancer » : à passer à « Miser » (son fichier).
+
+**Sujets à auditer :** un module des Défis (Danger, Complications, Touches infligées jusqu'à zéro) ; les cartes Atout, Faiblesse, Ressource et Vécu comme catalogue ; l'effet de Bonne Fortune « prochaine action » reporté au jet suivant.
+
+**Cas témoin :** mise 6, Action 1, un Atout (+2) et une Ressource (+2) contre un Danger de 10 : 11, marge +1, « Ouf ! De justesse », sans dé (p. 41). Mise 7 sur 12 : la Fortune se tire (p. 40).
+
+### Préparation par GM-OS Studio — 17/12/2026
+
+**17/12/2026 — atelier GM-OS Studio, éléments visuels livrés, intégration du pilote à faire.**
+Références : les PDF de thème, d’identité visuelle et de fiche dans `docs/Reference/Arkeos Adventure/`.
+Thème déposé dans `docs/systems/arkeos/theme/` : accepté v1.8 sans erreur ni avertissement,
+texte/fond 12,52:1, texte/surface 14,38:1. Bannière `docs/systems/arkeos/Arkeos Band.jpg`,
+2400 × 600 px et 132 023 octets, agrandissement de 10,5 % autorisé par David. STYLE / AVOID
+validé, 48/13 mots. Fiche blanche fidèle au PDF, deux pages paysage, 45 zones/45 clés,
+nouveau gabarit `arkeos-adventures-fr` : accepté sans erreur, avertissements « gabarit nouveau »
+et « correspondance absente ». Playwright hors ligne : saisie, sauvegarde, portraits,
+JSON, zoom, Zones et impression de deux pages éprouvés sans erreur JavaScript.
+
+| État | Sujet | Livré et reste à faire |
+| --- | --- | --- |
+| 🟠 P1 | Identité et fiche du futur pilote | Fichiers et preuves livrés ; sélectionner la bannière, copier STYLE / AVOID, importer le gabarit et créer sa correspondance ; éprouver le thème dans GM-OS et les allers-retours de la fiche. Aucun export de pilote ni aucune intégration moteur annoncés comme réalisés. |
+
+[Livraison et reprise détaillées](../../output/gmos-studio/arkeos-adventure/LIRE-MOI.md),
+[validation thème](../../output/gmos-studio/arkeos-adventure/validation-theme.json),
+[validation fiche](../../output/gmos-studio/arkeos-adventure/validation-fiche.json),
+[contrôles Playwright](../../output/gmos-studio/arkeos-adventure/verification-fiche.json).
+Le pilote et les vues tablette n’étant pas créés par cet atelier, les manuels par jeu et les
+captures applicatives restent à fournir lors de leur intégration, après vérification des droits.
 
 ## Alien
 

@@ -66,6 +66,13 @@ export interface SheetField {
      * David : « Le pilote le déclare » — GM-OS ne devine rien au nom du champ.
      */
     icone?: string;
+    /**
+     * **Choisir une option écrit d'autres champs** (18/12/2026, Arkeos ; David : « fais la suite », dont
+     * « archetype ») : l'Archétype fixe les bonus des trois Traits (p. 7) — Le balèze 2, 0, 0. Pour un menu
+     * (`select`) : à chaque option, les valeurs qu'elle pose. Le pilote le déclare, GM-OS ne devine rien ;
+     * la saisie reste libre ensuite. Lu par `logic/choixQuiRemplit.ts`.
+     */
+    remplit?: Record<string, Record<string, number | string | boolean>>;
 }
 
 export interface SheetSection {

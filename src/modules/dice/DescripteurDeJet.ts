@@ -532,6 +532,14 @@ export interface DescripteurDeJet {
      */
     barbarians?: import('./systemes/barbarians').RegleDeBarbarians;
     /**
+     * **Arkeos Adventures** — 2026-12-17 (`systemes/arkeos.ts`) : aucun dé pour agir. Le
+     * héros mise de 1 à 12 points d'Audace, ajoute le bonus d'Archétype du Trait retenu
+     * (le seuil composé) et ses autres bonus ; la somme se compare au Danger (4 à 24).
+     * Au-delà de la moitié de l'Audace disponible, la Fortune se tire (d6 puis d10).
+     * Le panneau ne compte alors aucune réussite par dé.
+     */
+    arkeos?: import('./systemes/arkeos').RegleDArkeos;
+    /**
      * **Pendragon** — 2026-12-02 (`systemes/pendragon.ts`) : un d20 contre la valeur modifiée
      * de l'Attribut ; critique quand le dé l'ÉGALE, échec critique sur 20, bonus de critique
      * au-delà de 20, opposition à cinq issues (p. 28-31). Le panneau ne lit alors ni le 1 ni
@@ -1530,7 +1538,8 @@ export function preparerLeJet(
       avertissement qui se déclenche sur le cas normal apprend à ignorer les
       avertissements.*
     */
-    if (!reserve && !descripteur.desEchelonnes) {
+    // Arkeos (17/12/2026) non plus : on y mise de l'Audace, sans dé ; la Fortune a ses deux dés à elle (p. 40, 47).
+    if (!reserve && !descripteur.desEchelonnes && !descripteur.arkeos) {
         avertissements.push('Le pilote ne décrit aucune réserve de dés : rien à lancer.');
     }
 
@@ -1807,7 +1816,7 @@ export function preparerLeJet(
         // Pénombre : la difficulté est un nombre de succès, éléments avantageux et effet magique compris (p. 30).
         // Traveller compare une somme au nombre cible (p. 61) : une réussite ou aucune.
         // Pendragon juge un seul d20 contre l'Attribut (p. 28) : de même.
-        reussitesRequises: penombre ? penombre.difficulte : oppositionSR ? succesAdversesShadowrun(oppositionSR) : matriceSR?.seuil ?? (descripteur.cible || descripteur.tableDeBonus || descripteur.destin || descripteur.barbarians || descripteur.pendragon || descripteur.malefices || descripteur.traveller || descripteur.argyropee || descripteur.coc ? 1 : bornes ? difficulte : 1),
+        reussitesRequises: penombre ? penombre.difficulte : oppositionSR ? succesAdversesShadowrun(oppositionSR) : matriceSR?.seuil ?? (descripteur.cible || descripteur.tableDeBonus || descripteur.destin || descripteur.barbarians || descripteur.arkeos || descripteur.pendragon || descripteur.malefices || descripteur.traveller || descripteur.argyropee || descripteur.coc ? 1 : bornes ? difficulte : 1),
         /*
           Une poignée échelonnée n'a pas UNE taille. On rend celle du plus gros
           dé, pour que les écrans qui écrivent « 2d10 » disent quelque chose de

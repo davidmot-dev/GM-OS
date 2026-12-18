@@ -28,6 +28,7 @@ import { PanneauHautReveVoyageur } from './PanneauHautReveVoyageur';
 import { FaireUnPersonnageJoueur } from './TransformationDuPersonnage';
 import { IconeDuChamp } from '../../../components/socle/IconeDuChamp';
 import { bornesDuChamp, borner, horsBornes } from '../logic/bornesDuChamp';
+import { valeursQueLeChoixRemplit } from '../logic/choixQuiRemplit';
 
 const ROLE_COLORS = {
     ally: 'bg-etat-succes/10 text-etat-succes border-etat-succes/20 hover:bg-etat-succes/20',
@@ -667,7 +668,11 @@ const NpcDetail: React.FC<NpcDetailProps> = ({ embeddedId }) => {
                             <div className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3 p-4">
                                 {section.fields.map(field => {
                                     const value = selectedNpc.sheetData?.[field.id] ?? field.defaultValue;
-                                    const onChange = (v: string | number | boolean) => updateEntitySheetData(selectedNpc.id, field.id, v);
+                                    // Arkeos (18/12/2026) : l'Archétype choisi pose les bonus des Traits (p. 7), si le pilote le déclare.
+                                    const onChange = (v: string | number | boolean) => {
+                                        updateEntitySheetData(selectedNpc.id, field.id, v);
+                                        for (const [id, x] of Object.entries(valeursQueLeChoixRemplit({ sections: sectionsDuJeu }, field.id, v))) updateEntitySheetData(selectedNpc.id, id, x);
+                                    };
 
                                     if (field.type === 'gauge') return <FieldGauge key={field.id} field={field} value={value as number} onChange={onChange} />;
                                     if (field.type === 'number') return <FieldNumber key={field.id} field={field} value={value as number} onChange={onChange} t={t} />;

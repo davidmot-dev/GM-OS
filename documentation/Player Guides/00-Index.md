@@ -18,6 +18,7 @@ guides dans [User Guides](../User%20Guides/00-Index-des-guides.md).
 | :--- | :--- | :--- |
 | [👽 Alien](./10-Jeu-Alien.md) | 1.13.0 | Stress et Panique ; modules **MU/TH/UR 6000**, **Détecteur M314**, **Combat spatial**, **La colonie** |
 | [🏰 Argyropée](./10-Jeu-Argyropee.md) | 2.2.0 | Le d10 de 0 à 9, le Panache ; la journée et la magie |
+| [🎬 Arkeos Adventures](./10-Jeu-Arkeos.md) | 2.1.0 | Aucun dé pour agir : on mise l'Audace contre le Danger, la Fortune ; jauges d'Intrigue (le Souvenir y prend son point) et Cliffhanger |
 | [🌴 Barbarians of Lemuria](./10-Jeu-Barbarians-of-Lemuria.md) | 2.1.0 | 2d6 additionnés ; les points d'héroïsme |
 | [🌃 Blade Runner](./10-Jeu-Blade-Runner.md) | 2.3.0 | Les dés échelonnés, forcer le jet ; blessures critiques en lecture |
 | [🎲 BRP SRD](./10-Jeu-BRP-SRD.md) | 1.1.0 | Pilote générique, pas encore fini |

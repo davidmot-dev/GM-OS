@@ -280,6 +280,7 @@
       "riposte_tooltip": "Apply one of this adversary's attacks to the targeted PC: its fixed damage, minus their Armour",
       "affront": "Confront",
       "affront_tooltip": "Pénombre confrontation: take an attack, apply an adverse action, dissonance and harmonic opera — the Psycholune never rolls",
+      "affront_arkeos_tooltip": "Arkeos confrontation: the targeted hero bets Daring against this adversary’s Danger — the GM never rolls",
       "status_add": "Add status effect",
       "status_remove": "Remove effect {{name}}",
       "delete": "Remove from combat",
