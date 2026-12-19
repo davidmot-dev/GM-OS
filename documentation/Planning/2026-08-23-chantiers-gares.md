@@ -17723,6 +17723,15 @@ documentation) et *« oui »* : GM-OS fermé. Export du pilote forgé le 17/12
   une, insérées dans la page 54 et le guide des joueurs. Vérifié : `npm run build`, puis les deux
   essais sur un dossier ne contenant que `Arkeos-2.0.0` (1 passé chacun) ; aucune autre image du
   dépôt changée. Constaté : l'étape 3 du panneau s'appelle « Lancer les dés » sur un jeu sans dé.
+- **Guide des joueurs complété, 19/12** (David : *« oui, complète la page avec ces quatre
+  éléments »*) : quatre réglages visibles sur la capture de la mise et que la page tait, décrits
+  d'après `ArkeosAuJet.tsx` et `arkeos.ts`, avec les Ressources du corpus :
+  - le menu des paliers du Danger (Évident 4 à Dantesque 24) ;
+  - « Seuil de risque + » (Brodequins, Cigare, Machette, Casse-tête de poche, Trousse de toilette) ;
+  - « Technologie antédiluvienne » (risque au-delà de la Réminiscience tant qu'elle ne dépasse pas 6) ;
+  - « Écart d'Amplitude » : son sens et l'égratignure, avec l'exemple mitraillette contre T-Rex.
+
+  Le cerveau : 0 constat. Aucun essai ne lit ces pages.
 
 ### 361 · Arkeos 2.1.0 : Combat-OS, Archétype, Souvenir, « Miser » — 18/12/2026
 
