@@ -60,6 +60,13 @@ const regler = (label: string, valeur: string) => fireEvent.change(screen.getByL
 const lancer = () => fireEvent.click(screen.getByRole('button', { name: /^Miser$/ }));
 
 describe('le jet d’Arkeos au panneau', () => {
+    // 19/12/2026, David : « corrige le trait_action » — la ligne « Seuil » nomme le champ par son libellé.
+    it('la ligne du seuil dit « (Action) », pas l’identifiant du champ', () => {
+        const { panneau } = monter();
+        expect(panneau.textContent).toContain('(Action)');
+        expect(panneau.textContent).not.toContain('trait_action');
+    });
+
     it('une mise sans risque ne lance aucun dé : 6 + Action 1 + Atout 2 + Ressource 2 = 11 contre 10 (p. 41)', () => {
         const { panneau } = monter();
         regler("Mise d'Audace", '6');

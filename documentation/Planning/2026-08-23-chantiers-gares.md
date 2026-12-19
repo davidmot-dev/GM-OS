@@ -445,6 +445,33 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**19/12/2026 — La ligne « Seuil » du panneau de jet nomme les champs par leur identifiant.** ✅ **Corrigé
+le même jour** (David : *« GM-OS est fermé, corrige le trait_action »*).
+- **Ce qui se voyait.** Sous « Seuil » ou « Chances », chez le meneur comme sur la tablette, les
+  parenthèses donnaient l'identifiant du champ (`jet.composantes[].champ`), pas son nom. Vu sur la
+  capture de la mise d'Arkeos : « Seuil 1 = 1 (trait_action) ».
+- **Les jeux touchés**, relevés dans les derniers pilotes de `Export Dirvers/corriges/` :
+  - illisible : Arkeos `trait_action`, Nephilim `simulacrum_experience_degree`, Pendragon
+    `attributes_dexterity`, BRP SRD `skill_1` ;
+  - trompeur : Dune `devotion` pour « Devoir » ;
+  - brut, sans accents : COC, Delta Green, Maléfices, RuneQuest, Rêve de Dragon, Cthulhu Hack,
+    Symbaroum, Star Trek, Torg, Traveller, Barbarians, Argyropée, NOC.
+
+  Pas concernés : les jeux sans seuil (Alien, Blade Runner, Crimes, Degenesis, Shadowrun,
+  Vampire) et Pénombre, où la ligne est masquée.
+- **Corrigé.** `nomAuSeuil` dans `PanneauDeJet.tsx` prend le libellé du champ sur la fiche ; pour
+  une compétence libre, le nom écrit par le joueur (`libelleSur`), comme le titre du jet de
+  Shadowrun ; à défaut, le libellé de la composante. Essai neuf dans `PanneauDeJet.arkeos.test.tsx`.
+- **Vérifié.** `npx tsc -b` et eslint propres ; `src/modules/session/components/fields` et
+  `src/components/hub` : 69 fichiers, 536 essais verts, puis Arkeos 11/11 avec l'essai neuf.
+- **Captures d'Arkeos refaites le même jour** (David : *« Refais les captures d'Arkeos »*) :
+  - méthode : `npm run build`, puis `capturesDesGuidesDesJoueurs` et `capturesDesJeux`
+    (`--grep "Arkeos"`, 2 passés) sur un dossier ne contenant que `Arkeos-2.1.0` ;
+  - résultat : huit images réécrites (quatre de tablette, quatre de la page 54), relues : « Seuil 1
+    = 1 (Action) » ; aucune autre image changée, aucun dossier illisible à la racine.
+- **Reste.** Les prises du panneau des autres jeux montrent encore l'identifiant, jusqu'à leur
+  prochaine régénération.
+
 **18/12/2026 — Un essai du relais de la carte projetée échoue sous la charge de la validation (vu au push du 18/12).** ✅ **Corrigé le même jour — l'essai et le défaut qu'il cachait ; voir la fin de l'entrée.**
 - **Ce qui se voit.** Le push du 18/12 a été refusé par une seule erreur :
   `src/services/CrossWindowEventService.relay.test.ts`, « un ping déjà envoyé ne repart pas avec le

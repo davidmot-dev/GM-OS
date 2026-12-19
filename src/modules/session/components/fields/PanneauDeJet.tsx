@@ -1579,6 +1579,18 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     */
     const composantesARetenir = useMemo(() => composantesDuJet(descripteur), [descripteur]);
 
+    /*
+      Le nom d'une composante sous « Seuil » : celui du champ sur la fiche, pas son identifiant
+      (19/12/2026, David : « corrige le trait_action » — la tablette d'Arkeos montrait
+      « = 1 (trait_action) », Nephilim `simulacrum_experience_degree`, Dune `devotion` pour
+      « Devoir »). Une compétence libre se nomme par ce que le joueur a écrit (`libelleSur`,
+      BRP SRD), comme le titre du jet de Shadowrun ; à défaut, le libellé de la composante.
+    */
+    const nomAuSeuil = (c: { champ: string; label: string }) => {
+        const f = template.sections.flatMap(sec => sec.fields).find(x => x.id === c.champ);
+        return (f?.libelleSur && String(valeurs[f.libelleSur] ?? '').trim()) || f?.label || c.label;
+    };
+
     /** Rien ne part tant que chaque composante n'a pas son champ. */
     // Un jeu qui ne compose rien depuis la fiche est prêt d'emblée. Les
     // composantes de la réserve comptent autant que celles du seuil : lancer
@@ -3561,14 +3573,14 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                                         = {jet.explicationDuSeuil}
                                         {jet.composantes.length > 0 && (
                                             <span className="ml-1 opacity-60">
-                                                ({jet.composantes.map(c => c.champ).join(', ')})
+                                                ({jet.composantes.map(nomAuSeuil).join(', ')})
                                             </span>
                                         )}
                                     </span>
                                 ) : jet.composantes.length > 0 && (
                                     <span className="text-app-text/30 font-mono">
                                         = {jet.composantes.map(c => `${c.valeur}`).join(' + ')}
-                                        <span className="ml-1 opacity-60">({jet.composantes.map(c => c.champ).join(' + ')})</span>
+                                        <span className="ml-1 opacity-60">({jet.composantes.map(nomAuSeuil).join(' + ')})</span>
                                     </span>
                                 )}
                             </div>
