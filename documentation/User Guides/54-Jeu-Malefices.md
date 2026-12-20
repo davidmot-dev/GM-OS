@@ -5,7 +5,7 @@
 > (consignes : [AGENTS.md](../../AGENTS.md)). Le pilote garde son identifiant et celui de sa fiche.
 > La 2.0.0, puis la **2.1.0** qui relie la fiche HTML, ont été réimportées et essayées par David le
 > 09/12. La **2.2.0** (confrontation, Grand Art, affrontement, bestiaire, départage au d20) est
-> livrée le 09/12 ; **l'essai de David reste à faire**. Thème `malefices` et fiches HTML livrés le 09/12, acceptés par les validateurs :
+> livrée, réimportée et essayée par David le 09/12. Thème `malefices` et fiches HTML livrés le 09/12, acceptés par les validateurs :
 > la [fiche de PJ](../../docs/fiches/Malefices/malefices-fiche-personnage-interactive.html)
 > (`malefices-fr`, trois pages), **reliée** à GM-OS par
 > [la correspondance](../../docs/systems/malefices/fiche/correspondance.json) (49 clés sur 49), et le

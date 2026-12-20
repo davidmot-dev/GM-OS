@@ -614,8 +614,8 @@ le même jour** (David : *« GM-OS est fermé, corrige le trait_action »*).
     « 6 sur 13 — Réussite » avec la relance par le Destin.
   - Guides mis à jour : la page des joueurs 10 (tableau du test, avertissement retiré) et le manuel
     du meneur 54.
-- **Reste.** L'essai de David sur une vraie tablette, avec un PJ de Maléfices. Le geste est prouvé en Edge par
-  `e2e/jetDeMaleficesSurLaTablette.spec.ts` (recette du 16/12, § 356) : reste le Wi-Fi d'une vraie tablette.
+- **Essayé par David sur une vraie tablette le 20/12/2026** (« essai sur tablette ok ») : rien ne reste. Le geste
+  était déjà prouvé en Edge par `e2e/jetDeMaleficesSurLaTablette.spec.ts` (recette du 16/12, § 356).
 
 **15/12/2026 — La vue synthétique de la tablette écrit « undefined » dans un champ vide (vu au § 355).** `src/components/hub/HubCharacterSheet.tsx`, rendu des champs de section : `affiche` vaut `valeursVues[field.id] ?? field.defaultValue`, puis s'écrit `String(affiche)` (et `String(value)` pour une jauge). Un champ texte sans valeur **ni** `defaultValue` s'écrit donc « undefined » sous les yeux du joueur ; les champs qui ont une valeur par défaut restent vides. Visible dans les captures `documentation/Player Guides/captures/jeu-{alien,blade-runner,crimes,noc,star-trek,symbaroum}-tablette-synthese.jpg`. Un PJ réel dont la fiche n'a pas rempli tous ses champs le verra aussi. Correction possible : écrire `''` (ou un tiret) quand la valeur est `undefined`.
 ✅ **Corrigé le 15/12** (David : « Corrigé le defaut », GM-OS fermé) : `texteDuChamp` dans `HubCharacterSheet.tsx` écrit une chaîne vide pour `undefined` ou `null`, au champ comme à la jauge. Essai `src/components/hub/HubCharacterSheet.champsVides.test.tsx` rouge d'abord (« Grade » et « Tension » écrivaient « undefined »), vert ensuite ; `src/components/hub` 13 fichiers, 84 essais ; `npx tsc -b`, eslint ; `npm run build`, puis les captures des six jeux refaites et relues : plus aucun « undefined ».
