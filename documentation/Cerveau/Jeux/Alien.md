@@ -67,7 +67,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 254 · Alien — *Building Better Worlds* dans le pilote (A13, étape 2 du § 185) — 15/11/2026
 - § 255 · Alien — vidéo des trois modules, détail du M314 orientable — 15/11/2026
 - § 277 · Le M314 en paysage sur la tablette de la table — 25/11/2026
-- § 326 · Alien — la colonie de *Building Better Worlds* (livrée, essai de David attendu) — 06/12/2026
+- § 326 · Alien — la colonie de *Building Better Worlds* (livrée, essai validé par David le 20/12/2026) — 06/12/2026
 
 ## Les pièges propres au jeu
 

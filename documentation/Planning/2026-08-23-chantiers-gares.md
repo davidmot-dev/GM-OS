@@ -15272,7 +15272,7 @@ modules du jeu pour les joueurs, servir d'écran de table comme l'Ulanzi.
   attaque et jet vérifiés ; Within et BRP SRD hors table (BRP SRD 1.0.0 : pilote effacé par David le 23/11, système
   générique sans fiche HTML ; le corpus `brp-srd` reste). `e2e/combatDesAdversaires.spec.ts` étendu aux seize jeux : 20 passés, constats et
   captures relus. Défaut trouvé par l'e2e et corrigé : la carte d'un Voyageur n'avait pas « Attaquer ».
-  **Le chantier est livré ; reste l'essai de David, jeu par jeu (C8).** Suites du même jour : le PNJ ennemi de Dune
+  **Le chantier est livré ; essai validé par David le 20/12/2026 (C8), pour les quinze jeux.** Suites du même jour : le PNJ ennemi de Dune
   reçoit la réserve de table depuis Combat-OS (sa Menace et son reliquat se perdaient, « Terminer le test » bloqué) ;
   un essai de Shadowrun aux dés aléatoires fixé. Encore le 23/11, en remplissant les PNJ d'« À la claire fontaine »
   (Rêve de Dragon) : « Attaquer » proposait le premier emplacement de combat de la fiche, vide (niveau 0, sans +dom),
@@ -15441,6 +15441,7 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   Dune avec PJ et PNJ, l'Endurance de Symbaroum et le cockpit, la médiathèque depuis « Modifier la
   campagne », « Atelier » en séance) ; Degenesis (« Calculer » sur un PJ) reste au § 1 bis, à
   reproduire.
+- ✅ **Essai validé par David le 20/12/2026** (« passe tout les tests des améliorations comme fait ») : rien ne reste de la ligne précédente.
 
 ### 274 · Degenesis prouvé, distributions de Torg, § 199 soldé — 24/11/2026
 
@@ -15460,6 +15461,7 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
 - **Vérifié** : 3 116 essais (session, combat, Deck-OS, table, magasins, manuel des jeux, guides),
   `tsc -b`, eslint ; recette Torg relancée (son fichier de preuve remis à l'identique). Ni build ni e2e.
 - **Reste** : l'essai de David — une séance Torg avec un PJ hors séance, puis « Fin de scène ».
+- ✅ **Essai validé par David le 20/12/2026** (« passe tout les tests des améliorations comme fait ») : rien ne reste de la ligne précédente.
 
 ### 275 · Delta Green finalisé — corpus relu 18/18, catalogue refait depuis le livre — 24/11/2026
 
@@ -15480,6 +15482,7 @@ aucune donnée personnelle, installation, publication ou commande git d’écrit
   la Forge, du manuel et des groupes du corpus ; manuel 54-Jeu-Delta-Green à jour.
 - **Reste** : l'essai de David — réimporter `Delta-Green-2.2.0` avec « Remplacer », ouvrir le
   catalogue, prendre un objet. Les cases et la recette du § 248 décrivent encore la 2.0.1.
+- ✅ **Essai validé par David le 20/12/2026** (« passe tout les tests des améliorations comme fait ») : rien ne reste de la ligne précédente.
 
 ### 276 · La tablette de la table — accueil des rôles et code du meneur (T14) — 24/11/2026
 
@@ -16550,7 +16553,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 - **Vérifié** : `npx vitest run --maxWorkers=4 src/modules/forge/rules/corpusDerivable.test.ts` 188/188 après chaque lot ; `npx vitest run --maxWorkers=4 src/modules/forge/rules` 744/744 ; `grep -l "relu: false" docs/systems/{torg,blade-runner,coc}/rules/*.md` vide.
 - **Reste** : rien sur ces trois corpus. Les autres corpus non relus (2d20, Cthulhu Hack, Nephilim, NOC, Rêve de Dragon, SRD YZE, Star Trek) restent à relire quand leur jeu sera repris. Aucun défaut de pilote trouvé à porter au skill `finir-un-pilote`.
 
-### 325 · RuneQuest — le bestiaire des esprits (livré, essai de David attendu) — 06/12/2026
+### 325 · RuneQuest — le bestiaire des esprits (livré, essai validé par David le 20/12/2026) — 06/12/2026
 
 > David, 06/12 : « Commit et pousse ensuite continue dans l'ordre proposé » ; ligne 251, suite du combat spirituel : « Esprits seulement », puis Q1 « Les désincarnés », Q2 « Moyenne, puis tirer », Q3 « Texte seulement », Q4 « Dans le pilote ».
 
@@ -16567,7 +16570,7 @@ David, le 06/12, sur la ligne 12 de la vue (« À trancher par David : les noms 
 - **Vérifié** : `npx vitest run --maxWorkers=4` sur `espritsDuLivre.test.ts` (11), `PanneauDuCombatSpirituel.test.tsx` (24, dont 6 neufs), `combat/logic`, `controlesDuPilote*`, `livres.test.ts` : 613 puis 35 verts ; `--config outils/runequest/vitest.config.mts` : 23 verts, aucun constat de la Forge sur le 2.7.0 ; `npx tsc -b` et eslint propres ; `npm run build` puis `npx playwright test e2e/capturesDesJeux.spec.ts --grep RuneQuest` (pilote 2.7.0 seul) : 1/1.
 - ✅ **T7 fait par David le 06/12** (« j'ai fais les 4 essais restant ») ; c'était : réimporter `RQ_driver_gmos_finir.gmos-driver` (2.7.0) avec « Remplacer » (consignes : [AGENTS.md](../../AGENTS.md)), faire paraître un fantôme contre Vasana, puis un wyter de clan ; lire le menu et les aptitudes dans les deux régimes (C11, C12).
 
-### 326 · Alien — la colonie de *Building Better Worlds* (livrée, essai de David attendu) — 06/12/2026
+### 326 · Alien — la colonie de *Building Better Worlds* (livrée, essai validé par David le 20/12/2026) — 06/12/2026
 
 > David, 06/12 : ligne 190, « Spécifier maintenant », puis Q1 « Fiche et Cycle », Q2 « Catalogue transcrit », Q3 « GM-OS lance », Q4 « Lecture seule ».
 
@@ -17022,6 +17025,7 @@ David : « Il y a dans la majorité des pilotes des règles concernant les dista
   tard »).
 - **Livré, à essayer par David** : essayer le panneau d'échelle, la règle, les cercles, le pupitre (un jeu par
   façon de compter), l'import d'un export VTT et la règle de la tablette.
+- ✅ **Essai validé par David le 20/12/2026** (« passe tout les tests des améliorations comme fait ») : le panneau, la règle, les cercles, le pupitre, la tablette (T12 à T16, T18 à T20).
 - **Après T22, le 12/12** — David : « Retires les s'il peut y avoir confusion » :
   `map/TacticalService.ts` (sans lecteur depuis T16, il n'emballait plus que `porteeEntre`) et
   son essai sont retirés ; les cas C11 de `GridLogic.test.ts` lisent `porteeEntre`. Vérifié :
@@ -17742,6 +17746,7 @@ documentation) et *« oui »* : GM-OS fermé. Export du pilote forgé le 17/12
   garde ses anciennes valeurs) ; l'attaque d'un adversaire
   dans Combat-OS ; l'Archétype qui remplirait les Traits ; le point d'Intrigue du Souvenir. Ce
   lot est **non commité** ; le corpus est dans `062d1a59`, local et non poussé (décision de David).
+- ✅ **Essai validé par David le 20/12/2026** (« passe tout les tests des améliorations comme fait ») : l'essai annoncé ci-dessus ; la recette de Codex (§ 362) reste suivie à part.
 - **Captures, 18/12** (David : *« on va faire les captures du jeu et on continuera la suite (combat
   os, archetype, souvenir, après) »*) : Lucie Marlowe, héroïne fictive (`e2e/personnagesDesJeux.ts`),
   et `scenesDArkeos` dans `e2e/capturesDesJeux.spec.ts` : réserves, préparation, témoin p. 41,
@@ -17937,7 +17942,7 @@ codex ? », puis « oui, complète les règles, le script et répare les oublis 
 | 298 | **Vidéo Arkeos 2.1.0** | § 363 ; MP4 livré 17 min 41 s, six chapitres, 24 séquences/48 cartes françaises, sans audio ni accélération ; combat et persistance réellement filmés, décodage et images contrôlés | Ouvrir le film dans la note liée puis suivre les chapitres | Visionnage humain continu et confort de lecture non évalués |
 | 297 | **Recette Arkeos 2.1.0** | § 362 ; La Boussole des marées refaite, un .gmos, 12 séances, 10 ateliers et 71 cas ; 142/142 contrôles passent, LIM-01 et nouvelles mécaniques éprouvés, 42 médias vérifiés | Vérifier le pilote 2.1.0, suivre R1 à R10 et les états de référence ; aucun reset global | Essai humain, Electron et Hub non exécutés |
 | 296 | **Arkeos 2.1.0** | § 361 ; ✅ **essayé par David le 18/12** (Archétype, Souvenir utile, « Affronter » : « c'est bon, les trois gestes marchent ») ; livré le 18/12 : « Affronter » dans Combat-OS (l'adversaire est un Danger), l'Archétype pose les Traits (`remplit`), le Souvenir retire son point d'Intrigue, étape « Miser », LIM-01 corrigé ; pilote `corriges/Arkeos-2.1.0.gmos-driver`, captures et documentation | — | — |
-| 295 | **Arkeos Adventures fini** | § 360 ; livré le 17/12, captures du jeu et de la tablette le 18/12 : `jet.arkeos` (la mise d'Audace contre le Danger, sans dé ; Fortune au-delà de la moitié ; Touches et Baraka écrites sur la fiche), pilote 2.0.0 `corriges/Arkeos-2.0.0.gmos-driver`, fiche HTML au moteur 35 et correspondance 45/45, gardes `jet.reserve.faces` et `jet.arkeos`, manuel 53/54, guide des joueurs | Une mise risquée (Fortune) et la fiche HTML ; le 2.1.0, réimporté le 18/12, contient le 2.0.0 | Essai de David |
+| 295 | **Arkeos Adventures fini** | § 360 ; livré le 17/12, captures du jeu et de la tablette le 18/12 : `jet.arkeos` (la mise d'Audace contre le Danger, sans dé ; Fortune au-delà de la moitié ; Touches et Baraka écrites sur la fiche), pilote 2.0.0 `corriges/Arkeos-2.0.0.gmos-driver`, fiche HTML au moteur 35 et correspondance 45/45, gardes `jet.reserve.faces` et `jet.arkeos`, manuel 53/54, guide des joueurs | ✅ Mise risquée (Fortune) et fiche HTML : essai validé par David le 20/12/2026 ; le 2.1.0, réimporté le 18/12, contient le 2.0.0 | Rien |
 | 294 | **Le corpus d'Arkeos relu** | ✅ **versionné le 18/12** (David : « versionne Arkéos (thème, etc) ») : corpus poussé (`062d1a59`), thème `docs/systems/arkeos/theme/` (validé : ACCEPTÉ, 0/0) et bannière — § 359 ; fait le 17/12 : 20 fiches sur 20 contre le *Manuel du Héros*, 7 corrigées (dé de Fortune et coquille « 2-4 » du livre, table d10 dite absente, échelles Danger/Difficulté inversées, abris, soins), groupe du jet sous le plafond de la Forge | — | — |
 | 293 | **Le cerveau Obsidian** | § 358 ; étapes 1 à 4 faites le 17/12 (étape 4, option C : en-têtes descriptifs sur 459 notes, trois bases, un tableau par page de jeu et de module ; commits `b7cfe240` et `42f9b3e3` poussés le 17/12, Arkeos mis de côté le temps du push) (étape 3 : 25 pages de module, 23 de jeu, 10 de leçons, les décisions de David ; partagée avec Codex) ; étapes 1 et 2 (navigation : accueils par dossier, liens cassés de 25 à 7, notes que rien ne cite de 275 à 5) ; étape 1 : coffre à la racine du dépôt (réglages versionnés, `workspace.json` local), `documentation/Cerveau/00-Accueil.md`, dossier de David et cinq modèles, renvois dans `AGENTS.md`, le README et `clore-la-session` | — | — |
 | 292 | **Le nettoyage des fichiers de travail** | ✅ **clos le 18/12** (David : « fait le nettoyage ») : second passage commité le 16/12 (`0cbdc8cc`) ; `antigravity.skill` et `tablet_hub_icon.png` archivés dans `C:\Projet_David\GM-OS-archives\2026-12-18\` ; renommages de `docs/Reference` commités, médias neufs ignorés (§ 357, suite du 18/12) — § 357 ; fait le 16/12 : archive hors du dépôt `C:\Projet_David\GM-OS-archives\2026-12-16\` (581 entrées, 8 645 fichiers, 2,75 Go, inventaire avec empreintes, second passage compris) ; 129 notes d'avant décembre et 16 documents anciens dans `Planning/Archive/`, 440 liens réécrits, aucun lien cassé ; rien supprimé | — | — |
@@ -17948,7 +17953,7 @@ codex ? », puis « oui, complète les règles, le script et répare les oublis 
 | 287 | **La carte projetée et les échos des autres fenêtres** | § 352 ; prouvé de bout en bout par la recette du 16/12 (§ 356) ; spécifié le 13/12 (10 critères, 5 tâches, trois décisions de David) : couleur et opacité de la grille, volume d'une carte vidéo et zones de danger partent seuls au projecteur et au Player Hub ; le meneur ne prend plus d'une fenêtre secondaire que pings et jetons déplacés (liste blanche), et elle n'envoie que cela ; tablettes non touchées, rien d'enregistré ne change ; T1 (ce qui part seul), T2 (la liste blanche chez le meneur), T3 (la fenêtre secondaire n'envoie que pings et jetons) et T4 (le guide 22) faits le 13/12 ; **livré, à essayer par David** | T5 — l'essai de David au projecteur : couleur, opacité, ping, son, zone (revue du 13/12 : le meneur ne renvoie plus que pings et jetons, l'envoi différé d'une fenêtre n'est plus périmé ; deux pings presque simultanés gardés tous deux) | — |
 | 286 | **Le calendrier du jeu sur la tablette** | § 351 ; spécifié le 13/12 (12 critères, 9 tâches, trois décisions de David) : la date calculée chez le meneur part aux tablettes, au Player Hub d'Electron (qui gardait le calendrier de son ouverture) et, pour les noms des heures, à l'Écran de table ; jamais le calendrier ; fête et nom de l'heure compris ; T1 (la lecture pure), T2 (le cadran du meneur la suit), T3 (le transport aux tablettes), T4 (le cadran de la tablette la lit), T5 (le Player Hub suit), T6 (les heures nommées de l'Écran de table), T7 (l'e2e meneur → tablette) et T8 (les guides) faits le 13/12 ; **livré, à essayer par David** | T9 — l'essai de David : une tablette ou la Fire en Rêve de Dragon, puis un autre calendrier | — |
 | 285 | **Clock-OS voyage avec la campagne** | § 350 ; spécifié le 12/12 (13 critères, 10 tâches, six décisions de David) : tout Clock-OS suit la campagne sauf la bibliothèque des calendriers ; minuteur en pause quand on quitte la campagne ; sauvegarde, `.gmos` et purge ; les jauges, absentes de toute sauvegarde jusqu'au 13/12, y sont depuis T4 ; T1 (logique pure de l'échange), T2 (le magasin, la migration), T3 (le déclencheur, fenêtre du meneur, après relecture), T4 (tout Clock-OS dans la sauvegarde complète et automatique), T5 (l'archive `.gmos`, copie comprise), T6 (la purge), T7 (fin de scène, rappels, clôture), T8 (le guide) et T9 (l'e2e) faits ; **livré, à essayer par David** | T10 — l'essai de David : changer de campagne et revenir, exporter et réimporter | — |
-| 284 | **L'échelle des cartes et les portées des pilotes** | § 349 ; spécifié le 12/12 (22 critères, 22 tâches, décisions de David prises) ; T1 à T8 faits le 12/12 (le socle de l'échelle, le nom du fichier, la grille repérée, le genre de l'Atlas et l'ordre des sources, la lecture des exports VTT, l'échelle rangée par carte, la sauvegarde et l'archive `.gmos`, une seule règle de portée pour le pupitre et le Cortex, la portée relative à l'arme, la consigne et les contrôles de la Forge) ; T11 (dessins Stitch gardés par David), T12 (le panneau « Échelle ») et T13 (la grille décalée, la grille proposée visible), T14 (la règle de mesure), T15 (les cercles de portée) et T16 (le pupitre : bande et arme), à essayer par David, T17 (le Cortex : « environ », portées non calculées dites), T18 (règle et cercles à la table, à essayer), T19 (règle de la tablette, à essayer sur une vraie tablette) et T20 (import d'un export Dungeondraft avec son échelle, à essayer), faits le 12/12 ; T21 (bloc `tactical` de 24 pilotes relu contre le livre, livré dans `Export Dirvers/corriges/`, à réimporter) et T22 (guide de Map-OS et ses captures, manuel des jeux, synthèse des pilotes) faits le 12/12 — **livré, à essayer par David** | Essayer règle, cercles et pupitre (24 pilotes réimportés le 12/12) | — |
+| 284 | **L'échelle des cartes et les portées des pilotes** | § 349 ; spécifié le 12/12 (22 critères, 22 tâches, décisions de David prises) ; T1 à T8 faits le 12/12 (le socle de l'échelle, le nom du fichier, la grille repérée, le genre de l'Atlas et l'ordre des sources, la lecture des exports VTT, l'échelle rangée par carte, la sauvegarde et l'archive `.gmos`, une seule règle de portée pour le pupitre et le Cortex, la portée relative à l'arme, la consigne et les contrôles de la Forge) ; T11 (dessins Stitch gardés par David), T12 (le panneau « Échelle ») et T13 (la grille décalée, la grille proposée visible), T14 (la règle de mesure), T15 (les cercles de portée) et T16 (le pupitre : bande et arme), T17 (le Cortex : « environ », portées non calculées dites), T18 (règle et cercles à la table), T19 (règle de la tablette) et T20 (import d'un export Dungeondraft avec son échelle), faits le 12/12 ; T21 (bloc `tactical` de 24 pilotes relu contre le livre, livré dans `Export Dirvers/corriges/`, réimporté par David le 12/12) et T22 (guide de Map-OS et ses captures, manuel des jeux, synthèse des pilotes) faits le 12/12 — **livré, essai validé par David le 20/12/2026** | ✅ Règle, cercles, pupitre et tablette : essai validé par David le 20/12/2026 (24 pilotes réimportés le 12/12) | Rien |
 | 283 | **Le portrait d'un personnage prend le style de son jeu** | § 348 ; livré le 11/12 : identité visuelle du jeu du personnage, pas de la campagne ouverte ; la fenêtre d'invite montre la même ; ✅ **essayé à l'écran par David le 11/12** | — | — |
 | 282 | **Maléfices : le Grand Art à plusieurs participants** | § 347 ; livré le 09/12 : disciples PJ ou PNJ, une lame d'effets par participant écrite sur la fiche de celui qui l'a tirée, confrontation de chaque PJ disciple sur sa fiche ; ✅ **essayé par David le 20/12** | — | Rien |
 | 281 | **Maléfices M5 à M8 essayés ; initiative de Combat-OS alignée** | § 346 ; ✅ 2.2.0 réimportée et M5 à M8 essayés par David le 09/12 ; rangée « d20 / Standard » qui débordait de la carte corrigée pour tous les jeux, ✅ alignement essayé par David le 09/12 | — | Rien |
