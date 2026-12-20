@@ -13,7 +13,7 @@ modules: ["Clock-OS"]
 > instruments par pilote), et laissé hors de ce chantier par décision de David (dossier
 > [`2026-12-05-clock-os-instruments-par-pilote.md`](2026-12-05-clock-os-instruments-par-pilote.md),
 > § 0, point 2 : pas d'étage « défaut de la campagne » pour **le choix de l'instrument**).
-> État : **livré, à essayer par David** — T1 à T9 faits ; reste T10 (l'essai de David) ; registre § 350.
+> État : **livré, essai validé par David le 20/12/2026** — T1 à T10 faits ; registre § 350.
 
 ## Ce qu'on a trouvé en lisant le code (12/12)
 
@@ -343,7 +343,7 @@ Hub (T9) après `npm run build`.
       suivi de T3 débranché dans `Shell` et l'application reconstruite, l'essai échoue (l'horloge
       n'est jamais rattachée à la campagne) — restauré, reconstruit, vert ; `npx tsc -b` 0 ;
       eslint 0.
-- [ ] T10 · À essayer par David — couvre C13 : en séance, changer de campagne et revenir (jauges,
+- [x] T10 · Essai validé par David le 20/12/2026 — couvre C13 : en séance, changer de campagne et revenir (jauges,
       date, minuteur en pause) ; exporter une campagne et la réimporter avec ses jauges.
 
 ## Analyse

@@ -13,7 +13,7 @@ modules: ["Map-OS"]
 > n'a pas toujours la même échelle ? est-ce que le système peut proposer une échelle ? » et
 > « oui, lance la spécification du chantier ».
 >
-> État : **livré, à essayer par David** — T1 à T22 faits le 12/12 (T12 à T16, T18 à T20 à essayer par David, T19 sur une vraie tablette, T21 : 24 pilotes **réimportés par David le 12/12**, essais à faire). `map/TacticalService.ts` retiré le 12/12 (Décisions, T16). Registre § 349.
+> État : **livré, essai validé par David le 20/12/2026** — T1 à T22 faits le 12/12 (T21 : 24 pilotes **réimportés par David le 12/12**). `map/TacticalService.ts` retiré le 12/12 (Décisions, T16). Registre § 349.
 
 ## Ce qui existe déjà (lu dans le code le 12/12)
 
@@ -822,7 +822,7 @@ les libellés sont ceux de l'interface, en français.
       « Je garde les trois dessins » (voir **Décisions**).
 - [x] T12 · Panneau « Échelle » : proposition, accepter, corriger au pixel, sans échelle,
       calage par un trait — `MapControls.tsx` · couvre C3, C5, C6 · essai : composant (accepter
-      écrit l'échelle, refuser n'écrit rien) · touche src/ ⛔ · **à essayer par David** ·
+      écrit l'échelle, refuser n'écrit rien) · touche src/ ⛔ · **essai validé par David le 20/12/2026** ·
       ⚠️ retirer de `TOLERES` (`src/stores/nomsSansEcrivainNiLecteur.test.ts`) les quatre noms
       posés en T6 : `propositionDEchelle`, `proposerUneEchelle`, `accepterLEchelle`,
       `carteSansEchelle`.
@@ -857,7 +857,7 @@ les libellés sont ceux de l'interface, en français.
       pixel. La grille dessinée ne suit pas encore le décalage : c'est T13.
 - [x] T13 · Grille décalée chez le meneur et sur la carte projetée — `MapCanvas.tsx`,
       `PlayerMapCanvas.tsx`, `projectionDeLaCarte.ts`, `lectureDuHub.ts` · couvre C6 · essai :
-      champs projetés acceptés par `lectureDuHub` · touche src/ ⛔ · **à essayer par David**
+      champs projetés acceptés par `lectureDuHub` · touche src/ ⛔ · **essai validé par David le 20/12/2026**
       *Fait le 12/12* (GM-OS fermé). **Fichiers** : `echelle/grilleDessinee.ts` (nouveau :
       `lignesDeLaGrille`, `tracerLaGrille` — les traits partent du décalage replié dans une case,
       par multiplication pour qu'une case de 70,5 px ne dérive pas, rien pour une taille nulle
@@ -880,7 +880,7 @@ les libellés sont ceux de l'interface, en français.
       Player Hub et sur un moniteur ; la grille proposée qui se voit avant « Accepter ».
 - [x] T14 · La règle de mesure du meneur — `MapCanvas.tsx`, `MapControls.tsx` · couvre C10 ·
       essai : libellé produit par `porteeEntre` (cases, « environ », bande) · touche src/ ⛔ ·
-      **à essayer par David**
+      **essai validé par David le 20/12/2026**
       *Fait le 12/12* (GM-OS fermé). **Fichiers** : `echelle/libelleDeLaMesure.ts` (nouveau :
       « 36 m — Moyenne (−2) », « environ » quand la valeur est supposée, « 24 cases · carte sans
       échelle : aucune portée », jeu à zones ou à portée d'arme : la portée se choisit au
@@ -902,7 +902,7 @@ les libellés sont ceux de l'interface, en français.
       **À essayer par David** : prendre la règle, mesurer d'un pion à l'autre, lire la bande ;
       la règle au Player Hub et à la projection, c'est T18.
 - [x] T15 · Les cercles de portée — `MapCanvas.tsx` · couvre C15 · essai : rayons calculés par
-      bande · touche src/ ⛔ · **à essayer par David**
+      bande · touche src/ ⛔ · **essai validé par David le 20/12/2026**
       *Fait le 12/12* (GM-OS fermé). **Fichiers** : `echelle/cerclesDePortee.ts` (nouveau : un
       cercle au seuil de chaque bande — contact, courte, moyenne, longue ; l'extrême est
       au-delà —, en pixels tirés de l'échelle de la carte et de l'unité du jeu ; mêmes seuils
@@ -925,7 +925,7 @@ les libellés sont ceux de l'interface, en français.
       la règle.
 - [x] T16 · Le pupitre : distance réelle, choix de la bande, choix de l'arme et saisie de
       secours — `DiceBoard.tsx` · couvre C11, C13, C20 · essai : composant de la section
-      tactique · touche src/ ⛔ · **à essayer par David**
+      tactique · touche src/ ⛔ · **essai validé par David le 20/12/2026**
       *Fait le 12/12* (GM-OS fermé). **Fichiers** : `dice/SectionTactique.tsx` (nouveau : la
       section « Conseil tactique » sortie de `DiceBoard.tsx` pour s'essayer seule, d'après
       `stitch-2-pupitre.jpg` ; la portée vient de `porteeEntre`, le libellé de
@@ -998,7 +998,7 @@ les libellés sont ceux de l'interface, en français.
       dans Map-OS, les voir à la table, les poser.
 - [x] T19 · La règle de la tablette sur l'image de l'Atlas — `donneesDuHub.ts`,
       `lectureDuHub.ts`, `HubAtlasViewer.tsx` · couvre C21 · essai : fonction de la règle, sans
-      API de contexte sûr · touche src/ ⛔ · **à essayer par David sur une vraie tablette**
+      API de contexte sûr · touche src/ ⛔ · **essai validé par David le 20/12/2026**
       *Fait le 12/12* (GM-OS fermé), d'après `stitch-3-tablette.jpg`. **Fichiers** :
       `echelle/regleDeLaTablette.ts` (nouveau : l'échelle reçue relue, la règle offerte ou non,
       les deux touchers, le point sous le doigt ramené à la taille réelle de l'image, le libellé

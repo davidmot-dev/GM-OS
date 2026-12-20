@@ -11,8 +11,8 @@ modules: ["Clock-OS", "Tablettes"]
 > point du registre où ce constat était recommandé en premier.
 > Constat d'origine : registre § 1 bis du 08/12/2026, trouvé pendant le chantier § 331 (T9) :
 > « Une tablette distante ne connaît pas le calendrier du jeu ».
-> État : **livré, à essayer par David** — 12 critères, 9 tâches, trois décisions de David du
-> 13/12 ; T1 à T8 faits le 13/12 ; reste T9 (l'essai de David) ; registre § 351.
+> État : **livré, essai validé par David le 20/12/2026** — 12 critères, 9 tâches, trois décisions de David du
+> 13/12 ; T1 à T8 faits le 13/12 ; T9 (l'essai de David) le 20/12 ; registre § 351.
 
 ## Ce qu'on a trouvé en lisant le code (13/12)
 
@@ -301,8 +301,8 @@ contre-épreuve (segment sans lecture → rouge).
       Dragon) : la roue nommée sur les tablettes et l'Écran de table. Registre : § 1 bis du 08/12
       marqué livré. Vérifié : `electron/guidesDuManuel.test.ts` et `electron/manuelDesJeux.test.ts`
       verts (43 essais).
-- [ ] T9 · L'essai de David — une vraie tablette ou la Fire en Rêve de Dragon, comparée à l'écran du
-      meneur ; puis changer de calendrier — couvre C11 · **à essayer par David**
+- [x] T9 · L'essai de David — une vraie tablette ou la Fire en Rêve de Dragon, comparée à l'écran du
+      meneur ; puis changer de calendrier — couvre C11 · **essai validé par David le 20/12/2026**
 
 ## Analyse
 

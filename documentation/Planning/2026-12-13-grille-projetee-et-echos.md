@@ -13,7 +13,7 @@ modules: ["Map-OS"]
 > l'échelle des cartes) : « La grille projetée se reprend des échos, et sa couleur ne part pas
 > seule ». La note demandait de **vérifier à l'écran avant de corriger** (David n'avait rien
 > signalé).
-> État : **livré, à essayer par David** (T1 à T4 faits le 13/12 ; reste T5) — registre § 352.
+> État : **livré, essai validé par David le 20/12/2026** (T1 à T4 faits le 13/12 ; T5 le 20/12) — registre § 352.
 
 ## Ce qu'on a trouvé en lisant le code (13/12)
 
@@ -263,8 +263,8 @@ Aucun écran neuf : sans objet.
       **Fait le 13/12** (« Enchaîne T4, GM-OS est fermé ») : guide 22, section « Projeter » (chaque
       réglage part seul ; seuls les pings et les pions déplacés reviennent ; encadré du correctif)
       et renvoi depuis « La grille ». Gardes du manuel vertes (43 essais).
-- [ ] T5 · Essai de David au projecteur (et au Player Hub) : couleur, opacité, ping d'un joueur,
-      volume d'une carte vidéo, zone de danger — couvre C8 · **à essayer par David**
+- [x] T5 · Essai de David au projecteur (et au Player Hub) : couleur, opacité, ping d'un joueur,
+      volume d'une carte vidéo, zone de danger — couvre C8 · **essai validé par David le 20/12/2026**
 
 ## Analyse
 
