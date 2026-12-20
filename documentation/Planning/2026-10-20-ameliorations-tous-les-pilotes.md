@@ -1071,13 +1071,13 @@ PNJ lit la Détermination de sa fiche, alors qu'un PNJ la remplace par 3 Menace 
 - **Un échec** ne s'écrit plus « 1 fléau ».
 - **Vérifié.** Huit essais neufs, rouges avant le correctif. Les quatre captures de tablette de Clémence Aubertin sont prises après le correctif.
 
-🔴 **16/12/2026 — sur la tablette, le joueur reçoit des Sauvegardes au lieu du jet de Maléfices (registre, § 1 bis du 16/12) : constaté, pas corrigé.**
+**Pour mémoire, le constat d'origine du 16/12/2026 — corrigé le même jour, voir ci-dessus (commit `585f90ff`) :** sur la tablette, le joueur recevait des Sauvegardes au lieu du jet de Maléfices (registre, § 1 bis du 16/12).
 
-- **Comment c'est apparu.** Le défaut est visible depuis que Maléfices a son personnage de démonstration (Clémence Aubertin, `e2e/personnagesDesJeux.ts`, § 355). L'onglet « Lancer un test » montre une carte par capacité, avec Normal, Avantage et Désavantage.
-- **La cause.** `estUneSauvegarde` (`src/modules/dice/lectureDuPilote.ts`) ne reconnaît que `jet.pendragon` comme un d20 jugé par son jeu.
+- **Comment c'est apparu.** Le défaut s'est vu quand Maléfices a reçu son personnage de démonstration (Clémence Aubertin, `e2e/personnagesDesJeux.ts`, § 355). L'onglet « Lancer un test » montrait une carte par capacité, avec Normal, Avantage et Désavantage.
+- **La cause.** `estUneSauvegarde` (`src/modules/dice/lectureDuPilote.ts`) ne reconnaissait que `jet.pendragon` comme un d20 jugé par son jeu.
 - **Ce qui n'est pas touché.** Le panneau de jet du meneur, essayé par David le 09/12, lit bien `jet.malefices`.
-- **Ce qui reste à vérifier.** Le pupitre applique la même règle.
-- **Reste.** Poser `reglePropre` pour `jet.malefices`, puis refaire les captures de test.
+- **Le pupitre** appliquait la même règle : vérifié, il reste en Sauvegarde.
+- **Reste.** L'essai de David sur une vraie tablette, seul.
 
 🟠 **12/12/2026 — portées du pilote 2.3.0 (registre § 349, [chantier de l’échelle des cartes et des portées](2026-12-12-echelle-des-cartes-et-portees.md), T21) : livré, réimporté par David le 12/12, essai attendu.** Mesure selon la portée de l’arme ; la fiche n’a pas de champ de portée des armes : la portée se tape au pupitre (la Forge l’avertit). Source : p. 227, 230 (combat à distance) ; une portée s’écrit « 5/30 » (pistolet), « 50/200 » (fusil de guerre). Fichier `Export Dirvers/corriges/Malefices-2.3.0.gmos-driver`, réimporté avec « Remplacer » le 12/12 ; seul le bloc `tactical` et la version changent (contrôlé par `outils/portees/finir_les_portees.mjs` et `outils/portees/portees.test.ts`). Décrit dans la [page du jeu](../User%20Guides/54-Jeu-Malefices.md).
 
