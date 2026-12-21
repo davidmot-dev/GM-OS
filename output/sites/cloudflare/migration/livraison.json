@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-21",
+  "provider": "Cloudflare Workers Static Assets",
+  "workerName": "les-mondes-de-karic",
+  "versionId": "556eeff9-2a30-4b21-9e60-d710975e0591",
+  "versionNumber": 16,
+  "deploymentId": "79b21e2f-1f37-47aa-a6fe-4a988abab5e9",
+  "productionURL": "https://les-mondes-de-karic.david-mot.workers.dev",
+  "previewURL": "https://556eeff9-les-mondes-de-karic.david-mot.workers.dev",
+  "pages": 78,
+  "posts": 1,
+  "privatePagesEnabled": true,
+  "privateScenarioGroups": 4,
+  "privateImagesEnabled": 4,
+  "guidesUniverses": 18,
+  "guideDocuments": 20,
+  "filesTransferred": 262,
+  "filesVerifiedByHTTPSAndSHA256": 256,
+  "publicDomain": "https://les-mondes-de-karic.be",
+  "privateContentsStoredOutsideGit": true
+}

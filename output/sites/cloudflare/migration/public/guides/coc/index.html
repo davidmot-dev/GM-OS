@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Chroniques Oubliées Contemporain — Guide interactif des règles (2e édition)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="assets/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --error-container: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e3f0ea;
+      --warning: #785008;
+      --warning-container: #f5e6c4;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 64ch;
+      margin-top: var(--space-sm);
+    }
+
+    .prose-lead {
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.06em;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-card .label-top {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .tag-amber {
+      display: inline-block;
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+    .tag-teal {
+      display: inline-block;
+      background: var(--positive-container);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+    .tag-error {
+      display: inline-block;
+      background: var(--error-container);
+      color: var(--error);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Navigation TOC */
+    .toc-nav {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    /* Sections */
+    .chapter {
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .chapter-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Controls & Inputs */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 160px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    select, input[type="number"], input[type="text"] {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-button);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: 2rem;
+    }
+    select:hover, input:hover {
+      border-color: var(--outline);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-button);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn[aria-pressed="true"], .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+    }
+    tbody td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    tbody tr:hover {
+      background: var(--background);
+    }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Dice result box */
+    .roll-outcome {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .roll-outcome.is-crit-success {
+      background: var(--positive-container);
+      border-left-color: var(--positive);
+    }
+    .roll-outcome.is-crit-fail {
+      background: var(--error-container);
+      border-left-color: var(--error);
+    }
+    .roll-outcome.is-fail {
+      background: var(--warning-container);
+      border-left-color: var(--warning);
+    }
+    .roll-total {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Chart container */
+    .chart-container {
+      position: relative;
+      min-height: 270px;
+      width: 100%;
+    }
+
+    /* Character builder */
+    .carac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .carac-tile {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: center;
+      text-align: center;
+    }
+    .carac-code {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+    .carac-val {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .stepper-row {
+      display: flex;
+      gap: var(--space-xs);
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-step {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-button);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .btn-step:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn-step:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .secondary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-pill-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-top: 2px solid var(--secondary);
+    }
+    .stat-pill-box .stat-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .stat-pill-box .stat-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Voies Explorer */
+    .voie-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .voie-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-button);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .voie-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .voie-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .rank-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .rank-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      align-items: start;
+    }
+
+    /* 20-step Health Scale */
+    .scale-track {
+      display: grid;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      gap: 4px;
+      margin: var(--space-md) 0;
+    }
+    .scale-step {
+      min-height: 48px;
+      border: 1px solid var(--outline-button);
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .scale-step.is-milestone {
+      border-top: 3px solid var(--outline);
+      font-weight: 700;
+    }
+    .scale-step.is-checked {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .scale-step.is-checked.is-warn {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .scale-step.is-checked.is-danger {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .scale-step.is-blacked {
+      background: var(--primary);
+      color: var(--on-surface-variant);
+      border-color: var(--primary);
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    /* Pursuit Track */
+    .pursuit-track {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .pursuit-node {
+      padding: var(--space-sm);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      text-align: center;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .pursuit-node.is-active {
+      background: var(--primary-container);
+      border-color: var(--outline);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .pursuit-node.is-escaped {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Collapsible details */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--secondary);
+      list-style: none;
+    }
+    details.dossier-details summary::-webkit-details-marker { display: none; }
+    details.dossier-details[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Container query wrapper */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .adaptive-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .adaptive-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 820px) {
+      .split-grid, .split-grid-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .scale-track {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+      .pursuit-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .scale-track {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier Règles</span>
+          <span class="dossier-meta">Chroniques Oubliées Contemporain · 2e édition · 1850–2050</span>
+        </div>
+        <span class="dossier-meta">Système d20 &amp; option 3d6</span>
+      </div>
+
+      <h1>La mécanique des temps modernes</h1>
+      <p class="standfirst">
+        Référentiel complet et interactif des règles de Chroniques Oubliées Contemporain : résolution au d20, création par tranches d'âge et 18 voies, échelles de santé à 20 échelons, combats, courses-poursuites, enquêtes et adversaires.
+      </p>
+
+      <div class="kpi-grid" aria-label="Repères clés du système">
+        <article class="figure-card">
+          <div class="label-top">Résolution centrale</div>
+          <div class="value">1d20 + Mod.</div>
+          <div class="caption">Comparé à une difficulté fixe (5 à 30) ou à la DEF adverse, avec variante dramatique à 3d6.</div>
+        </article>
+        <article class="figure-card">
+          <div class="label-top">Attributs du PJ</div>
+          <div class="value">7 Carac.</div>
+          <div class="caption">AGI, CON, FOR, PER, CHA, INT et la nouvelle Volonté (VOL), notées de -2 à +5.</div>
+        </article>
+        <article class="figure-card">
+          <div class="label-top">Spécialisation</div>
+          <div class="value">18 Voies</div>
+          <div class="caption">5 rangs par voie, acquis à la création selon l'âge puis par points d'expérience (PX).</div>
+        </article>
+        <article class="figure-card">
+          <div class="label-top">Santé &amp; Tension</div>
+          <div class="value">20 Échelons</div>
+          <div class="caption">Remplacement des points de vie par 4 seuils d'états (5, 10, 15, 20) et une échelle d'évolution.</div>
+        </article>
+      </div>
+
+      <nav class="toc-nav" aria-label="Sommaire des chapitres de règles">
+        <div class="toc-title">Navigation directe par chapitre</div>
+        <ol class="toc-list">
+          <li><a class="toc-link" href="#resolution"><span class="index-num">01</span> Résolution au d20 &amp; option 3d6</a></li>
+          <li><a class="toc-link" href="#personnage"><span class="index-num">02</span> Caractéristiques, création &amp; 18 voies</a></li>
+          <li><a class="toc-link" href="#sante"><span class="index-num">03</span> Santé physique, psychique &amp; échelles</a></li>
+          <li><a class="toc-link" href="#combat"><span class="index-num">04</span> Combats &amp; états préjudiciables</a></li>
+          <li><a class="toc-link" href="#poursuites"><span class="index-num">05</span> Courses-poursuites &amp; véhicules</a></li>
+          <li><a class="toc-link" href="#investigation"><span class="index-num">06</span> Investigation &amp; interactions sociales</a></li>
+          <li><a class="toc-link" href="#adversaires"><span class="index-num">07</span> Gestion des PNJ &amp; créatures</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <!-- CHAPITRE 01 : RESOLUTION -->
+    <section id="resolution" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">Système de jeu · Tests, critiques et probabilités</span>
+        </div>
+        <span class="dossier-meta">d20 vs 3d6</span>
+      </div>
+
+      <div class="chapter-header">
+        <h2>Un test unique arbitre l'incertitude : dé + caractéristique + modificateurs contre difficulté</h2>
+        <p>
+          Lorsque l'issue d'une action est incertaine, le meneur de jeu (MJ) demande un test. Par défaut, le joueur lance <strong>1d20</strong>, ajoute la caractéristique appropriée (de <strong>-2</strong> à <strong>+5</strong>) ainsi que les bonus de voies ou modificateurs de circonstance, puis compare le total à un seuil de difficulté. L'action réussit si le résultat est <strong>supérieur ou égal</strong> à la difficulté.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <h3 style="margin-bottom: var(--space-sm);">Simulateur de test &amp; probabilité de réussite</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Testez l'impact d'une caractéristique, d'un bonus de voie et du choix entre le <strong>d20</strong> (aléa Pulp) et les <strong>3d6</strong> (tonalité dramatique).
+          </p>
+
+          <div class="control-row" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="dice-mode">Système de dés</label>
+              <select id="dice-mode" onchange="setDiceMode()">
+                <option value="d20">1d20 (Standard · Pulp &amp; Action)</option>
+                <option value="3d6">3d6 (Optionnel · Dramatique)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="test-diff">Difficulté cible</label>
+              <select id="test-diff" onchange="updateDiceSimulation()">
+                <option value="5">5 — Très facile</option>
+                <option value="10" selected>10 — Facile</option>
+                <option value="15">15 — Moyenne</option>
+                <option value="20">20 — Difficile</option>
+                <option value="25">25 — Très difficile</option>
+                <option value="30">30 — Extrême</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-row" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="test-carac">Caractéristique (<span id="val-test-carac" class="mono">+2</span>)</label>
+              <input type="range" id="test-carac" min="-2" max="5" step="1" value="2" oninput="syncTestCarac(this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="test-mod">Bonus de voie / Mod. (<span id="val-test-mod" class="mono">+2</span>)</label>
+              <input type="range" id="test-mod" min="-5" max="10" step="1" value="2" oninput="syncTestMod(this.value)">
+            </div>
+          </div>
+
+          <div class="control-row" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="test-bonus-die">Options de jet</label>
+              <select id="test-bonus-die" onchange="updateDiceSimulation()">
+                <option value="normal">Jet normal</option>
+                <option value="bonus">Dé bonus</option><option value="malus">Dé malus</option>
+              </select>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" onclick="rollTestDice()">Lancer le test</button>
+            </div>
+          </div>
+
+          <div id="dice-roll-result" class="roll-outcome" aria-live="polite">
+            <div class="dossier-meta">En attente de lancer · Seuil de réussite calculé</div>
+            <div class="roll-total" id="dice-prob-headline">75 % de réussite</div>
+            <div id="dice-roll-detail" style="font-size: 0.9375rem;">
+              Avec <strong>+4</strong> de bonus total contre difficulté <strong>10</strong>, il faut obtenir au moins <strong>6</strong> sur le dé.
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <h3>Distribution comparée : 1d20 vs 3d6</h3>
+            <span class="tag-amber" id="chart-cutoff-badge">Seuil : 6+ au dé</span>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+            Le graphique compare les distributions de base, sans dé bonus ni malus. Le pourcentage du simulateur tient compte de l’option choisie et des critiques. Pour la démonstration 3d6, 18 est un critique réussi et 3 ou moins un critique raté : cette convention reste à valider avec le meneur.
+          </p>
+          <div class="chart-container">
+            <canvas id="diceChart" aria-label="Graphique de distribution de probabilité entre 1d20 et 3d6"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="tag-teal">Critiques &amp; Plages</span>
+          <h3 style="margin-top: var(--space-xs);">Réussite et échec critiques</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            Un <strong>20 naturel</strong> déclenche une réussite critique dépassant toutes les attentes ; certaines capacités de combat élargissent cette plage à <strong>18–20</strong>. Un <strong>1 naturel</strong> provoque un échec critique tournant au désastre.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag-amber">Accélération</span>
+          <h3 style="margin-top: var(--space-xs);">Mode rapide et furieux &amp; Prendre son temps</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            Si <strong>Carac. + modificateurs ≥ Difficulté</strong> (ou DEF d'un PNJ), le joueur peut choisir une <strong>réussite automatique</strong> sans lancer le dé (en renonçant à la réussite critique). Inversement, sans distraction et avec un délai adapté, <em>prendre son temps</em> sécurise l'action.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag-teal">Tests en opposition</span>
+          <h3 style="margin-top: var(--space-xs);">Affrontements directs</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            Deux protagonistes jettent le d20 et ajoutent leurs scores respectifs : bras de fer (<strong>FOR vs FOR</strong>), filature ou pickpocket (<strong>AGI vs PER</strong>), immobilisation (<strong>FOR vs FOR ou AGI</strong>), jeu de cartes (<strong>INT vs INT</strong>).
+          </p>
+        </article>
+      </div>
+
+      <aside class="aside-box">
+        <strong>Adapter les règles à l'option 3d6 :</strong> pour limiter l'aléa dans un récit réaliste ou dramatique, remplacez 1d20 par 3d6, réduisez les points de caractéristiques de départ (<strong>8</strong> pour 16–30 ans, <strong>6</strong> pour 31–50 ans, <strong>4</strong> pour 51–65 ans, max physique ramené à <strong>3 / 2 / 1</strong>), calculez la DEF et l'Init. sur une base de <strong>8</strong> (au lieu de 10) et accordez les bonus de voie aux rangs 1 (+1), 3 (+2) et 5 (+3).
+      </aside>
+    </section>
+
+    <!-- CHAPITRE 02 : PERSONNAGE, CARACS ET 18 VOIES -->
+    <section id="personnage" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">Création de personnage · Caractéristiques, traits &amp; 18 voies</span>
+        </div>
+        <span class="dossier-meta">De 1850 à 2050</span>
+      </div>
+
+      <div class="chapter-header">
+        <h2>La tranche d'âge arbitre l'équilibre entre vigueur physique et maîtrise des voies</h2>
+        <p>
+          Contrairement à la première édition, la 2e édition supprime les niveaux et les points de vie : tout personnage s'appuie sur <strong>7 caractéristiques</strong> (dont la nouvelle <strong>Volonté</strong>), une tranche d'âge qui fixe son capital initial, des traits distinctifs compensés (jusqu'à ±5 points) et une sélection de <strong>voies de profil</strong>.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tranche d'âge</th>
+              <th>Points de Carac.</th>
+              <th>Max / Min physique</th>
+              <th>Points de capacité</th>
+              <th>Max voies</th>
+              <th>Rang max / voie</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>16 à 30 ans</strong></td>
+              <td class="num">10 pts (8 en 3d6)</td>
+              <td class="num">+5 / 0 (max +3 en 3d6)</td>
+              <td class="num">4 pts</td>
+              <td class="num">4 voies</td>
+              <td class="num">Rang 2</td>
+            </tr>
+            <tr>
+              <td><strong>31 à 50 ans</strong></td>
+              <td class="num">8 pts (6 en 3d6)</td>
+              <td class="num">+4 / -1 (max +2 en 3d6)</td>
+              <td class="num">7 pts</td>
+              <td class="num">5 voies</td>
+              <td class="num">Rang 3</td>
+            </tr>
+            <tr>
+              <td><strong>51 à 65 ans</strong></td>
+              <td class="num">6 pts (4 en 3d6)</td>
+              <td class="num">+3 / -2 (max +1 en 3d6)</td>
+              <td class="num">10 pts</td>
+              <td class="num">6 voies</td>
+              <td class="num">Rang 4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE CHARACTER CALCULATOR -->
+      <div class="figure-card card-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <h3>Atelier de caractéristiques &amp; calculateur de profil</h3>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              Répartissez les points (abaisser une carac. à -1 ou -2 libère des points) ou chargez l'exemple officiel du livre de règles : <strong>Amelia Steele</strong>.
+            </p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-gold" onclick="loadCharacterPreset('amelia')">Charger Amelia Steele (32 ans)</button>
+            <button type="button" class="btn btn-secondary" onclick="loadCharacterPreset('reset')">Réinitialiser à 0</button>
+          </div>
+        </div>
+
+        <div class="control-row" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="char-age">Tranche d'âge</label>
+            <select id="char-age" onchange="recalcCharacter()">
+              <option value="young">16 à 30 ans (10 pts carac · 4 capacités)</option>
+              <option value="adult" selected>31 à 50 ans (8 pts carac · 7 capacités)</option>
+              <option value="senior">51 à 65 ans (6 pts carac · 10 capacités)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="char-system">Base de calcul</label>
+            <select id="char-system" onchange="recalcCharacter()">
+              <option value="d20">Standard d20 (Base DEF/Init 10)</option>
+              <option value="3d6">Option 3d6 (Base DEF/Init 8)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="char-force-nature">Avantage Force de la nature (+2)</label>
+            <select id="char-force-nature" onchange="recalcCharacter()">
+              <option value="0">Non (+0 CON, +0 DM contact)</option>
+              <option value="1">Oui (+1 CON effectif, +1 DM contact)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="char-budget-bar" class="aside-box" style="margin-bottom: var(--space-md); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <span id="char-budget-text"><strong>Points répartis :</strong> 0 / 8</span>
+          <span id="char-preset-note" class="dossier-meta">Ajustez librement de -2 à +5</span>
+        </div>
+
+        <div class="carac-grid" id="carac-builder-grid" style="margin-bottom: var(--space-lg);">
+          <!-- Populated by JS -->
+        </div>
+
+        <h4 style="margin-bottom: var(--space-sm); font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-surface-variant);">
+          Caractéristiques secondaires calculées en direct
+        </h4>
+        <div class="secondary-stats-grid" id="secondary-stats-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- TRAITS & PROGRESSION -->
+      <div class="split-grid-equal">
+        <details class="dossier-details">
+          <summary>
+            <span>Traits distinctifs : Avantages &amp; Désavantages (jusqu'à ±5 pts compensés)</span>
+            <span class="tag-amber">Détails</span>
+          </summary>
+          <p style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">
+            La somme des avantages (positifs) et des désavantages (négatifs) doit être exactement nulle à la création. Exemple d'Amelia Steele : <em>Endurante (+1), Force de la nature (+2), Inébranlable (+1), Remarquable (+1)</em> compensés par <em>Code de conduite (-2), Nemesis (-2), Toxicomane (-1)</em>.
+          </p>
+          <ul style="font-size: 0.9rem; padding-left: 1.2rem; display: grid; gap: 0.4rem;">
+            <li><strong>Avantages majeurs :</strong> <em>Ange gardien (+1 à +3)</em>, <em>Chance insolente (+2, relance échec critique)</em>, <em>Charisme naturel (+1/+2)</em>, <em>Classe supérieure (+1 à +3)</em>, <em>Croyant (+2)</em> / <em>Hypercartésien (+1)</em> [incompatibles], <em>Force de la nature (+2)</em>, <em>Instinct de préservation (+1)</em>, <em>Nyctalope (+1)</em>, <em>Rapide (+2, 15 m/mouv, +3 Init.)</em>.</li>
+            <li><strong>Désavantages notables :</strong> <em>Code de conduite (-2)</em>, <em>Classe inférieure (-1/-2)</em>, <em>D'un autre âge (-2 : -4 échelons santé, -1 FOR/CON)</em>, <em>Double vie (-2)</em>, <em>Inapte au combat (-2)</em>, <em>Nemesis (-1 à -3)</em>, <em>Séquelle (-2)</em>, <em>Toxicomane (-1/-3)</em>, <em>Vilain défaut (-2)</em>.</li>
+          </ul>
+        </details>
+
+        <details class="dossier-details">
+          <summary>
+            <span>Domaines (14 professionnels, 3 extra-pro) &amp; Progression par PX</span>
+            <span class="tag-teal">Barème</span>
+          </summary>
+          <p style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">
+            Un personnage gagne <strong>1 point d'expérience (PX) par séance de jeu</strong>. Les PX servent uniquement à acheter le rang suivant d'une voie (coût égal au rang acquis : <strong>1 PX</strong> pour le rang 1, <strong>2 PX</strong> pour le rang 2… jusqu'à <strong>5 PX</strong> pour le rang 5). Les caractéristiques principales n'augmentent qu'au <strong>rang 5</strong> d'une voie.
+          </p>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong>Domaines professionnels (choisir au moins 2 des 4 voies proposées) :</strong> Art, Artisanat, Aventure, Communication, Culture et enseignement, Finance et droit, Journalisme, Marine, Mysticisme, Pilotage, Santé, Sciences, Sécurité, Service, Sport.<br>
+            <strong>Domaines extra-professionnels (choisir 3 des 4 voies) :</strong> Criminalité, Dilettantisme (classe sup. recommandée), Marginalité (classe inf. indispensable).
+          </p>
+        </details>
+      </div>
+
+      <!-- INTERACTIVE 18 VOIES EXPLORER -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <h3>Explorateur des 18 voies de profil</h3>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: 0;">
+              Sélectionnez une voie pour consulter son équipement de départ et la progression de ses capacités du rang 1 au rang 5.
+            </p>
+          </div>
+          <div class="field-group" style="max-width: 260px;">
+            <label class="field-label" for="voie-filter">Filtrer par catégorie</label>
+            <select id="voie-filter" onchange="filterVoies(this.value)">
+              <option value="all">Toutes les 18 voies</option>
+              <option value="combat">Combat &amp; Action (4)</option>
+              <option value="social">Social &amp; Influence (4)</option>
+              <option value="enquete">Enquête &amp; Savoir (5)</option>
+              <option value="terrain">Terrain &amp; Technique (5)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="voie-pills" id="voie-pills" role="tablist" aria-label="Liste des 18 voies">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="voie-detail-panel" style="margin-top: var(--space-lg); border-top: var(--section-rule); padding-top: var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 03 : SANTE ET ECHELLES -->
+    <section id="sante" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">Échelles et santé · Traumatismes, guérison et tension dramatique</span>
+        </div>
+        <span class="dossier-meta">20 échelons</span>
+      </div>
+
+      <div class="chapter-header">
+        <h2>L'échelle à 20 échelons remplace les points de vie par une dégradation progressive</h2>
+        <p>
+          Chaque blessure coche un nombre d'échelons égal aux dommages (DM) subis. Tous les <strong>5 échelons</strong> (5, 10, 15, 20), le personnage franchit un état de santé dont les malus ne se cumulent pas (seul l'état le plus grave s'applique). Un second système parallèle, l'<strong>échelle d'évolution</strong>, mesure la pression psychique ou héroïque propre à chaque univers.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE 20-STEP HEALTH SCALE -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-sm);">
+          <div>
+            <h3>Simulateur d'échelle de santé (cliquez un échelon ou appliquez des DM)</h3>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              Les personnages fragiles (<em>D'un autre âge</em> ou <em>Diminué</em>) noircissent les 4 premiers échelons de manière permanente : les seuils graves arrivent plus vite.
+            </p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary" onclick="applyDamage(1)">+1 DM</button>
+            <button type="button" class="btn btn-secondary" onclick="applyDamage(3)">+3 DM</button>
+            <button type="button" class="btn btn-primary" onclick="applyDamage(6)">+6 DM</button>
+            <button type="button" class="btn btn-secondary" onclick="healDamage()">Soigner (-CG)</button>
+            <button type="button" class="btn btn-secondary" onclick="resetHealthScale()">Indemne (0)</button>
+          </div>
+        </div>
+
+        <div class="control-row" style="margin-bottom: var(--space-sm);">
+          <div class="field-group" style="max-width: 320px;">
+            <label class="field-label" for="health-fragile">Profil de santé</label>
+            <select id="health-fragile" onchange="toggleFragileScale()">
+              <option value="20">Adulte standard (20 échelons)</option>
+              <option value="16">Fragile : D'un autre âge / Diminué (16 échelons, 1–4 noircis)</option>
+            </select>
+          </div>
+          <div class="field-group" style="max-width: 240px;">
+            <label class="field-label" for="health-con">CON du personnage (pour CG)</label>
+            <select id="health-con" onchange="renderHealthScale()">
+              <option value="-2">CON -2 (CG : 1 DM / sem.)</option>
+              <option value="-1">CON -1 (CG : 2 DM / sem.)</option>
+              <option value="0">CON 0 (CG : 3 DM / sem.)</option>
+              <option value="1" selected>CON +1 (CG : 4 DM / sem.)</option>
+              <option value="2">CON +2 (CG : 5 DM / sem.)</option>
+              <option value="3">CON +3 (CG : 6 DM / sem.)</option>
+              <option value="4">CON +4 (CG : 7 DM / sem.)</option>
+              <option value="5">CON +5 (CG : 8 DM / sem.)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="scale-track" id="health-scale-track" role="group" aria-label="Échelle de santé de 1 à 20 échelons">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="health-status-box" class="roll-outcome" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="split-grid-equal">
+        <article class="figure-card">
+          <h3>Guérison, mort et séquelles physiques</h3>
+          <ul style="font-size: 0.9375rem; padding-left: 1.2rem; display: grid; gap: 0.5rem; margin-top: var(--space-sm);">
+            <li><strong>Capacité de guérison (CG) :</strong> de <strong>1 DM/semaine</strong> (CON -2) à <strong>8 DM/semaine</strong> (CON +5), soit <code>CON + 3</code>. Le repos ou des soins médicaux quotidiens ajoutent <strong>+1 point par jour</strong>.</li>
+            <li><strong>Absence de soins :</strong> un personnage <em>Blessé</em> (échelon 15+) doit réussir un test de CON diff. 15/jour sous peine de subir 1 DM ; un personnage <em>Mourant</em> (échelon 20) risque la mort sur CON diff. 20.</li>
+            <li><strong>Blessure mortelle :</strong> atteindre l'échelon 20 rend inconscient pour <strong>1d6 rounds</strong>, puis exige un test de CON diff. 20 (échec = coma et mort en CON minutes, immédiate si CON ≤ 0).</li>
+            <li><strong>Séquelle physique :</strong> survient si une attaque infligeant une <strong>réussite critique</strong> atteint ou franchit le 20e échelon (ex. : <em>Diminué corps</em> : -4 échelons, CON max +3 ; <em>Diminué esprit</em> : INT max +3).</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <h3>Santé psychique, addictions &amp; surdoses</h3>
+          <ul style="font-size: 0.9375rem; padding-left: 1.2rem; display: grid; gap: 0.5rem; margin-top: var(--space-sm);">
+            <li><strong>Volonté &amp; états de choc :</strong> la 7e caractéristique (VOL) résiste aux scènes traumatisantes, à la peur et aux chocs violents. Des rangs en <em>Armes</em> ou <em>Médecine</em> (+1 par rang) aident à garder son sang-froid.</li>
+            <li><strong>Addiction (Stupéfiant !) :</strong> consommer régulièrement alcool, opiacés, cocaïne ou morphine impose un test de VOL diff. 10 (échec = addiction faible, test hebdomadaire diff. 15 ; échec critique = addiction forte, test quotidien diff. 15).</li>
+            <li><strong>Surdose :</strong> sans un médecin réussissant un test d'INT diff. 15 dans les 5 min, le personnage tombe dans le coma <strong>2d6 heures</strong>, suivi d'un test de CON diff. 15 (échec = perte définitive de 2 points de caractéristique).</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- ÉCHELLES D'ÉVOLUTION PAR UNIVERS -->
+      <div class="figure-card">
+        <h3>Les échelles d'évolution selon l'univers de jeu</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Optionnelle et modulable sur 20 échelons (ou 4 en format one-shot), la seconde échelle traduit l'arc dramatique de la campagne.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Échelle &amp; Contexte</th>
+                <th>Mécanique de progression</th>
+                <th>Paliers &amp; Effets notables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Échelle du Héros</strong><br><span class="dossier-meta">Action &amp; Pulp</span></td>
+                <td>Consommer des échelons pour obtenir un bonus ponctuel (sans gagner d'échelon sur l'action réussie grâce au bonus).</td>
+                <td>À l'échelon <strong>20 (Légende)</strong> : +10 à tous tests, Init., DEF et DM, -10 DM reçus, +1 M et +1 A supplémentaires pour un round.</td>
+              </tr>
+              <tr>
+                <td><strong>Échelle du Blues</strong><br><span class="dossier-meta">Polar &amp; Enquête</span></td>
+                <td>Reflète l'usure morale et l'endurcissement progressif d'un enquêteur ou officier de police.</td>
+                <td>À l'échelon <strong>20 (Cramé)</strong> : +10 VOL et coercition, mais -10 aux autres interactions sociales et à la perception émotionnelle (PER).</td>
+              </tr>
+              <tr>
+                <td><strong>Échelle du Folklore</strong><br><span class="dossier-meta">Horreur &amp; Occulte</span></td>
+                <td>Progresse face aux révélations occultes et créatures (jusqu'à +3 échelons face à une menace existentielle).</td>
+                <td><strong>5 (Profane)</strong> : +1 VOL/INT occulte, -1 empathie. <strong>10 (Initié)</strong> : +3 VOL/INT occulte, -3 CHA empathique.</td>
+              </tr>
+              <tr>
+                <td><strong>Échelle de Victime</strong><br><span class="dossier-meta">One-shot Horreur (4 échelons)</span></td>
+                <td>Matérialisée sur les paliers 5, 10, 15, 20 de la fiche (ou avec 1d4) pour les récits courts de survie.</td>
+                <td>2 paliers critiques (échelons 2 et 4) précipitant l'issue dramatique en 3 à 5 heures de jeu.</td>
+              </tr>
+              <tr>
+                <td><strong>Stress post-traumatique</strong><br><span class="dossier-meta">MK-Pharmakos (Vietnam)</span></td>
+                <td>Progresse de +1 point lorsqu'un soldat force le destin pour modifier d'un cran le résultat d'un test.</td>
+                <td>Modélise la fragilité psychologique des jeunes conscrits face aux combats de tunnels.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 04 : COMBATS -->
+    <section id="combat" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">Combats · Séquence de 6 secondes, économie d'actions &amp; états</span>
+        </div>
+        <span class="dossier-meta">10 rounds = 1 min</span>
+      </div>
+
+      <div class="chapter-header">
+        <h2>Un round dure 6 secondes et s'articule autour de quatre types d'actions</h2>
+        <p>
+          Les combattants agissent dans l'ordre décroissant de leur <strong>Initiative (10 + INT + PER)</strong>. Pour toucher, l'attaquant lance <strong>1d20 + ATC</strong> (armes de contact ou mains nues) ou <strong>1d20 + ATD</strong> (armes à distance) contre la <strong>DEF (10 + AGI + PER)</strong> de la cible.
+        </p>
+      </div>
+
+      <div class="figure-card card-wrapper">
+        <h3>Planificateur d'économie d'actions par round</h3>
+        <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          À son tour, un personnage choisit l'une des trois combinaisons d'actions suivantes (les actions gratuites restent libres).
+        </p>
+
+        <div class="btn-group" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-secondary is-active" id="comb-opt-a" onclick="selectCombatCombo('comboA')">1 Mouvement (M) + 1 Attaque (A)</button>
+          <button type="button" class="btn btn-secondary" id="comb-opt-b" onclick="selectCombatCombo('comboB')">1 Action Limitée (L)</button>
+          <button type="button" class="btn btn-secondary" id="comb-opt-c" onclick="selectCombatCombo('comboC')">2 Actions de Mouvement (M + M)</button>
+        </div>
+
+        <div id="combat-combo-detail" class="aside-box">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="split-grid-equal">
+        <article class="figure-card">
+          <h3>Règles optionnelles : combat tactique</h3>
+          <ul style="font-size: 0.9375rem; padding-left: 1.2rem; display: grid; gap: 0.5rem; margin-top: var(--space-sm);">
+            <li><strong>Résolution en deux tours :</strong> chacun résout sa 1re action dans l'ordre d'Init., puis sa 2e action. Les actions limitées se résolvent au second tour (permettant aux tireurs d'agir avant qu'un assaillant n'atteigne le corps-à-corps).</li>
+            <li><strong>Avantage de l'allonge :</strong> +2 en Init. par cran d'allonge supplémentaire (ex. : épée vs dague = +2 ; lance vs dague = +4).</li>
+            <li><strong>Arme à feu longue au contact :</strong> impossible d'ajuster ou d'utiliser un fusil au corps-à-corps.</li>
+            <li><strong>Gestion des munitions :</strong> recharger consomme une action limitée (ou une action de mouvement au rang 4 d'<em>Armes lourdes</em>).</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <h3>Manœuvres, terrains &amp; dommages</h3>
+          <ul style="font-size: 0.9375rem; padding-left: 1.2rem; display: grid; gap: 0.5rem; margin-top: var(--space-sm);">
+            <li><strong>Manœuvres de combat :</strong> infligent par défaut un malus de <strong>-5</strong> à l'attaque (réduit à <strong>-2</strong> au rang 3 de <em>Armes de contact</em> ou <em>Combat à mains nues</em> ; <em>Mitrailleur</em> réduit le malus de tir automatique à -2 pour demi-chargeur).</li>
+            <li><strong>Terrain difficile :</strong> marais ou forte pente divisent les déplacements par 2 (ou plus).</li>
+            <li><strong>Bonus aux DM au contact :</strong> la valeur de <strong>FOR</strong> s'ajoute aux DM à mains nues (base 1d4, ou 1d6 au rang 2) et avec armes de contact.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <h3>Référentiel des états préjudiciables</h3>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary is-active" id="etat-flt-all" onclick="filterEtats('all')">Tous</button>
+            <button type="button" class="btn btn-secondary" id="etat-flt-combat" onclick="filterEtats('combat')">Combat &amp; Choc</button>
+            <button type="button" class="btn btn-secondary" id="etat-flt-env" onclick="filterEtats('env')">Environnement &amp; Fatigue</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>État préjudiciable</th>
+                <th>Effets mécaniques &amp; conditions</th>
+              </tr>
+            </thead>
+            <tbody id="etats-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 05 : POURSUITES -->
+    <section id="poursuites" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">Poursuites · Distances dynamiques, véhicules &amp; manœuvres périlleuses</span>
+        </div>
+        <span class="dossier-meta">TAI · VIT · STR · RD</span>
+      </div>
+
+      <div class="chapter-header">
+        <h2>Cinq distances cadencent les poursuites à pied ou motorisées</h2>
+        <p>
+          Poursuivant et poursuivi s'affrontent par tests opposés : <strong>FOR + Athlétisme / Équitation</strong> à pied ou à cheval, et <strong>AGI + Voie des véhicules</strong> pour tout engin. Chaque victoire modifie l'écart d'une distance (deux sur une réussite critique). La différence de <strong>VIT</strong> accorde un bonus ; la perte de la moitié de la <strong>STR</strong> inflige <strong>-5</strong> aux manœuvres.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE PURSUIT TRACK -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-sm);">
+          <div>
+            <h3>Piste interactive des distances &amp; simulateur d'incident</h3>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              Déplacez le poursuivant sur la piste ou déclenchez un incident (sur un 1 naturel ou manœuvre « Au contact »).
+            </p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="stepPursuit(-1)">Poursuivant gagne (+1 proche)</button>
+            <button type="button" class="btn btn-secondary" onclick="stepPursuit(1)">Poursuivi gagne (+1 loin)</button>
+            <button type="button" class="btn btn-gold" onclick="rollPursuitIncident()">Tirer 1d6 Incident</button>
+          </div>
+        </div>
+
+        <div class="pursuit-track" id="pursuit-track" role="group" aria-label="Distances de course-poursuite">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="pursuit-status-box" class="roll-outcome" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="split-grid-equal">
+        <article class="figure-card">
+          <h3>Conditions &amp; manœuvres périlleuses</h3>
+          <div class="table-wrap" style="margin-top: var(--space-sm);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Condition de poursuite</th>
+                  <th>Modificateur</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Obstacles mineurs (huile, nid de poule)</td><td class="num">-2</td></tr>
+                <tr><td>Obstacles majeurs (fossé, barrage)</td><td class="num">-5</td></tr>
+                <tr><td>Circulation dense / très dense</td><td class="num">-2 / -5</td></tr>
+                <tr><td>Surface instable (dune, houle) / très instable (toit de train)</td><td class="num">-2 / -5</td></tr>
+                <tr><td><strong>Manœuvre périlleuse</strong> (virage aveugle, acrobatie)</td><td class="num">Élargit critique &amp; échec critique</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="figure-card">
+          <h3>Poursuites en « Mode rapide et furieux ! »</h3>
+          <p style="font-size: 0.9375rem; margin-top: var(--space-sm);">
+            Pour privilégier le rythme sans compter la STR, le MJ accorde un bonus ou malus global (<strong>±2, ±5 ou ±10</strong>) selon les véhicules et le trafic, puis fait jouer <strong>3 tests opposés d'AGI + Véhicules</strong>.
+          </p>
+          <ul style="font-size: 0.9375rem; padding-left: 1.2rem; display: grid; gap: 0.4rem;">
+            <li><strong>Victoire :</strong> remporter <strong>2 tests sur 3</strong> ou réussir un <strong>critique</strong>.</li>
+            <li><strong>Prise de risque :</strong> élargir sa plage d'échec critique et de réussite critique de <strong>2 points</strong> pour augmenter ses chances.</li>
+            <li><strong>Échec critique :</strong> accident immédiat, véhicule détruit et <strong>3d6 DM</strong> aux occupants (seconds rôles neutralisés).</li>
+            <li><strong>Groupes de PNJ :</strong> regroupez plusieurs motards ou véhicules en une seule entité dont l'effectif sert de bonus et de jauge.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 06 : INVESTIGATION & SOCIAL -->
+    <section id="investigation" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">Investigation &amp; Interactions sociales · Indices, délais et persuasion</span>
+        </div>
+        <span class="dossier-meta">PER · INT · CHA</span>
+      </div>
+
+      <div class="chapter-header">
+        <h2>Ne jamais bloquer une enquête sur un jet raté : l'évidence prime sur l'aléa</h2>
+        <p>
+          Les scénarios d'enquête distinguent la découverte matérielle des preuves (<strong>PER</strong>) de la déduction logique des détails qui clochent (<strong>INT</strong>), tandis que les interactions sociales s'articulent autour de quatre approches complémentaires.
+        </p>
+      </div>
+
+      <div class="split-grid-equal">
+        <article class="figure-card">
+          <span class="tag-teal">Investigation</span>
+          <h3 style="margin-top: var(--space-xs);">Deux axes d'indices &amp; paliers de difficulté</h3>
+          <ul style="font-size: 0.9375rem; padding-left: 1.2rem; display: grid; gap: 0.5rem; margin-top: var(--space-sm);">
+            <li><strong>Une affaire d'évidence :</strong> les indices indispensables pour faire avancer l'intrigue doivent être trouvés <strong>automatiquement sans test</strong> dès que les joueurs cherchent activement au bon endroit.</li>
+            <li><strong>Trouver une preuve (PER) :</strong> repérer un cheveu, une tache, une empreinte ou un mouchard.</li>
+            <li><strong>Remarquer un détail (INT) :</strong> déceler un objet déplacé, un sens caché ou une incohérence dans un témoignage.</li>
+            <li><strong>Difficultés échelonnées :</strong> un seul jet peut révéler 1, 2 ou 3 indices aux seuils <strong>10 / 15 / 20</strong>.</li>
+          </ul>
+
+          <h4 style="margin-top: var(--space-md); margin-bottom: var(--space-xs); font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase; color: var(--on-surface-variant);">
+            Durée des fouilles (réduite à 1d6 avec Intuitif, -1 cran avec Expert)
+          </h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Équipe max</th><th>Lieu ou objet</th><th>Durée</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">2 pers.</td><td>Pièce vide, meuble, corps ou vêtements</td><td class="num">2d6 (1d6) tours</td></tr>
+                <tr><td class="num">4 pers.</td><td>Pièce meublée de 20 m²</td><td class="num">2d6 (1d6) min</td></tr>
+                <tr><td class="num">8 pers.</td><td>Maison, jardin public, station de métro</td><td class="num">2d6 (1d6) h</td></tr>
+                <tr><td class="num">16 pers.</td><td>Immeuble, château, forêt, réseau souterrain</td><td class="num">2d6 (1d6) jours</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag-amber">Interactions sociales</span>
+          <h3 style="margin-top: var(--space-xs);">Les 4 approches &amp; synergies de voies</h3>
+          <p style="font-size: 0.9375rem; margin-top: var(--space-sm);">
+            Les échanges avec les PNJ reposent sur <strong>quatre approches sociales</strong> : <strong>Coercition</strong>, <strong>Négociation</strong>, <strong>Persuasion</strong> et <strong>Séduction</strong>. La <em>Voie du discours</em> octroie +5 dans une nouvelle approche à chaque rang (1 à 4) et permet au rang 5 (<em>Marionnettiste</em>) d'améliorer d'un cran le sentiment d'une cible (CHA diff. 15).
+          </p>
+          <ul style="font-size: 0.9375rem; padding-left: 1.2rem; display: grid; gap: 0.5rem;">
+            <li><strong>Détection &amp; émotions :</strong> la <em>Voie de la psychologie</em> (rang 1 +5 PER sur l'état émotionnel ; rang 2 test opposé de PER après 2 min d'échange pour déceler le mensonge).</li>
+            <li><strong>Coercition physique :</strong> le rang 2 de la <em>Voie du crime (Gangster)</em> autorise l'usage de la <strong>FOR au lieu du CHA</strong> pour intimider.</li>
+            <li><strong>Levier hiérarchique :</strong> la <em>Voie des corporations</em> (+1/rang en CHA entre pairs) et l'avantage <em>Classe supérieure</em> (+1/+3/+5 CHA) ouvrent les portes institutionnelles.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 07 : ADVERSAIRES (PNJ & CREATURES) -->
+    <section id="adversaires" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">07</span>
+          <span class="dossier-meta">Rencontres · Profils de PNJ et créatures sur 7 tailles</span>
+        </div>
+        <span class="dossier-meta">TAI 1 à 7</span>
+      </div>
+
+      <div class="chapter-header">
+        <h2>Des profils modulables du figurant vulnérable jusqu'aux créatures gigantesques</h2>
+        <p>
+          Le MJ crée des adversaires en quelques instants selon leur importance dramatique (<strong>Figurant</strong>, <strong>Second rôle</strong>, <strong>Premier rôle</strong>) ou selon l'une des <strong>7 catégories de taille (TAI)</strong> pour les animaux et créatures, ce qui détermine automatiquement DEF, Init., dommages et espacement des états de santé.
+        </p>
+      </div>
+
+      <div class="split-grid-equal">
+        <article class="figure-card">
+          <h3>Rôles des PNJ &amp; santé variable</h3>
+          <ul style="font-size: 0.9375rem; padding-left: 1.2rem; display: grid; gap: 0.5rem; margin-top: var(--space-sm);">
+            <li><strong>Importance dramatique :</strong> les caractéristiques pertinentes reçoivent <strong>+2</strong> (ou <strong>+4</strong> en la sélectionnant 2 fois pour un Premier rôle).</li>
+            <li><strong>Échelle de santé Pulp :</strong> <strong>4 échelons</strong> pour un Figurant, <strong>12 échelons</strong> pour un Second rôle, et <strong>20 ou 24 échelons</strong> (états tous les 6 échelons) pour un Premier rôle.</li>
+            <li><strong>Réussites &amp; échecs critiques :</strong> les Figurants et Seconds rôles n'obtiennent <em>jamais</em> de réussite critique ; seuls les Premiers rôles critiquent sur un <strong>20</strong>. Tous subissent un échec critique sur un <strong>1</strong>.</li>
+            <li><strong>Santé variable :</strong> un PNJ enfant subit -1 FOR/CON, -8 échelons (-4 adolescent) et gagne +2 Init./DEF. Un PNJ âgé a -1 caractéristique, +1 capacité et -4 échelons de santé.</li>
+          </ul>
+        </article>
+
+        <!-- INTERACTIVE CREATURE SIZE EXPLORER -->
+        <article class="figure-card">
+          <h3>Calculateur d'échelle &amp; gabarit de créature (TAI 1 à 7)</h3>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+            Au-delà de 20 échelons, les états de santé s'espacent d'un point supplémentaire tous les 4 échelons en plus.
+          </p>
+          <div class="btn-group" id="tai-selector" style="margin-bottom: var(--space-md);">
+            <!-- Populated by JS -->
+          </div>
+          <div id="tai-detail-card" class="aside-box">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>TAI</th>
+              <th>Catégorie</th>
+              <th>Pts Carac.</th>
+              <th>Modificateurs de base</th>
+              <th>DM</th>
+              <th>DEF &amp; Init.</th>
+              <th>Furtivité</th>
+              <th>Échelle de santé</th>
+              <th>États de santé</th>
+            </tr>
+          </thead>
+          <tbody id="creatures-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COLOPHON & SOURCES -->
+    <footer class="colophon">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sources</span>
+          <span class="dossier-meta">Références bibliographiques</span>
+        </div>
+      </div>
+      <p>
+        Synthèse rédigée à partir du <em>Livre des règles de Chroniques Oubliées Contemporain (2e édition)</em> par Mehdi Sahmi (Black Book Éditions, 2025), complétée par les adaptations d'univers et campagnes de la gamme : <em>MK-Pharmakos</em>, <em>Vigilante City</em>, <em>Horreur</em>, <em>Trinité Fatale</em>, <em>Jusqu'au dernier</em>, <em>Entre sang et néons</em>, <em>Le Dernier Round</em>, <em>L'Héritage Greenberg</em>, <em>Maudit, le Martyr de Copper Creek</em> et le <em>Recueil de Scénarios</em>.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       DATA STORES (Backtick literals for safe French apostrophes)
+       ============================================================ */
+
+    const CARACS = [
+      { key: `AGI`, name: `Agilité`, desc: `Réflexes, adresse, tir à distance, esquive, discrétion.` },
+      { key: `CON`, name: `Constitution`, desc: `Endurance, poisons, fatigue, guérison (CG).` },
+      { key: `FOR`, name: `Force`, desc: `Puissance musculaire, contact (ATC), DM au contact, charge.` },
+      { key: `PER`, name: `Perception`, desc: `Cinq sens, vigilance, indices (preuves), Init. & DEF.` },
+      { key: `CHA`, name: `Charisme`, desc: `Aura, bluff, négociation, séduction, coercition.` },
+      { key: `INT`, name: `Intelligence`, desc: `Érudition, déduction (détails), soins, Initiative.` },
+      { key: `VOL`, name: `Volonté`, desc: `Force de caractère, courage, résistance aux chocs.` }
+    ];
+
+    const VOIES_DATA = [
+      {
+        id: `armes-contact`,
+        cat: `combat`,
+        name: `Voie des armes de contact`,
+        gear: `Une arme de contact, son kit d'entretien et un moyen de la porter (gaine, fourreau…).`,
+        ranks: [
+          { r: 1, title: `Amateur`, text: `+1 par rang à l'ATC avec une arme de contact et +1 par rang aux tests de VOL face à la violence d'un affrontement au contact.` },
+          { r: 2, title: `Entraîné`, text: `Aucun malus avec arme improvisée OU +2 avec une arme de prédilection (cumulable). +2 en DEF contre les attaques avec arme de contact.` },
+          { r: 3, title: `Tacticien`, text: `Transfère jusqu'à 3 points entre Init., DEF et ATC jusqu'au prochain tour. Malus de manœuvre de combat réduit à -2 (au lieu de -5).` },
+          { r: 4, title: `Fin bretteur`, text: `Réussite critique sur 18–20. Ajoute l'AGI aux DM et au bonus critique de l'arme utilisée.` },
+          { r: 5, title: `Maître d'armes`, text: `Dé bonus avec l'arme de prédilection, ignore le malus d'une condition défavorable, +1 en FOR ou AGI.` }
+        ]
+      },
+      {
+        id: `armes-distance`,
+        cat: `combat`,
+        name: `Voie des armes à distance`,
+        gear: `Une arme à distance légère, son kit d'entretien et un étui ou fourreau.`,
+        ranks: [
+          { r: 1, title: `Amateur`, text: `+1 par rang à l'ATD avec une arme à distance et +1 par rang aux tests de VOL face à un affrontement à distance.` },
+          { r: 2, title: `Entraîné`, text: `+2 avec une arme de prédilection (cumulable) et +2 en DEF contre les attaques à distance en exploitant angles et couverts.` },
+          { r: 3, title: `Tacticien`, text: `Transfère jusqu'à 3 points entre Init., DEF et ATD au début du tour. Ignore le malus d'une condition défavorable.` },
+          { r: 4, title: `Sniper`, text: `Réussite critique sur 18–20. Ajoute la PER aux DM et au bonus critique de l'arme.` },
+          { r: 5, title: `Tireur d'élite`, text: `Dé bonus avec l'arme de prédilection, ignore une seconde condition défavorable, +1 en AGI ou PER.` }
+        ]
+      },
+      {
+        id: `armes-lourdes`,
+        cat: `combat`,
+        name: `Voie des armes lourdes`,
+        gear: `Une arme à distance lourde, son kit d'entretien et une caisse ou valise de transport.`,
+        ranks: [
+          { r: 1, title: `Artilleur`, text: `+1 par rang à l'ATD avec arme lourde et +1 par rang aux tests de VOL face à la violence d'un affrontement à l'arme lourde.` },
+          { r: 2, title: `Mitrailleur`, text: `+2 avec une arme de prédilection, +2 en DEF contre les explosions, et tir automatique à -2 (au lieu de -5) pour seulement la moitié du chargeur.` },
+          { r: 3, title: `Tacticien d'impact`, text: `Transfère 3 points entre Init., DEF et ATD. Ignore le malus d'une condition défavorable.` },
+          { r: 4, title: `Canonnier`, text: `+1d6 DM avec une arme lourde. L'action « recharger » devient une action de mouvement (M) au lieu d'une action limitée.` },
+          { r: 5, title: `Seigneur du feu`, text: `Dé bonus avec l'arme de prédilection, ignore une seconde condition défavorable, +1 en FOR ou PER.` }
+        ]
+      },
+      {
+        id: `mains-nues`,
+        cat: `combat`,
+        name: `Voie du combat à mains nues`,
+        gear: `Équipement de boxe ou d'arts martiaux adapté.`,
+        ranks: [
+          { r: 1, title: `Amateur`, text: `+1 par rang à l'ATC à mains nues et +1 par rang aux tests de VOL face à un combat à mains nues.` },
+          { r: 2, title: `Entraîné`, text: `Pratique un art martial : +2 en DEF contre les attaques à mains nues, et inflige (1d6 + FOR) DM (bonus critique +6 DM).` },
+          { r: 3, title: `Tacticien`, text: `Transfère 3 points entre Init., DEF et ATC. Malus de manœuvre de combat réduit à -2 (au lieu de -5).` },
+          { r: 4, title: `Disciple`, text: `Réussite critique sur 18–20. Octroie RD 1 en parant à mains nues ou en frappant une structure, et ajoute l'AGI aux DM et au bonus critique.` },
+          { r: 5, title: `Maître`, text: `Dé bonus dans la pratique de son art martial, ignore une condition défavorable, +1 en FOR ou AGI.` }
+        ]
+      },
+      {
+        id: `arts`,
+        cat: `social`,
+        name: `Voie des arts et des artisanats`,
+        gear: `Matériel de pratique, manuels sur le sujet, quelques objets d'art.`,
+        ranks: [
+          { r: 1, title: `Artiste / artisan`, text: `+5 aux tests de culture générale (INT) et de pratique (CHA ou AGI) dans une première discipline.` },
+          { r: 2, title: `Copiste`, text: `+5 à une deuxième discipline, et +5 pour reproduire à la perfection une œuvre relevant d'une de ses disciplines.` },
+          { r: 3, title: `Inspiré`, text: `+5 à une troisième discipline. Une fois par séance, ajoute +1 par rang dans cette voie à n'importe quel test.` },
+          { r: 4, title: `Célébrité`, text: `+5 à une quatrième discipline. Notoriété reconnue sur test d'INT (diff. 15 locale / 20 nationale / 25 mondiale), octroyant +1/rang en CHA.` },
+          { r: 5, title: `Génie`, text: `Dé bonus sur les tests d'INT/CHA d'une discipline choisie, +1 en CHA, et difficulté des tests de notoriété abaissée de 5.` }
+        ]
+      },
+      {
+        id: `corporations`,
+        cat: `social`,
+        name: `Voie des corporations`,
+        gear: `Carte de syndicat, de visite ou de presse, badge officiel, licence ou décorations.`,
+        ranks: [
+          { r: 1, title: `Membre`, text: `Lié à une corporation (armée, police, crime organisé, université, finance…) : +1 par rang en CHA avec ses membres.` },
+          { r: 2, title: `Connecté`, text: `+5 aux tests d'INT pour obtenir des renseignements internes sur dossiers, ressources, événements ou personnes d'intérêt.` },
+          { r: 3, title: `Cadre`, text: `Lié à une deuxième corporation. +5 en CHA pour jouer de son autorité afin d'obtenir aide ou ressource normalement inaccessible.` },
+          { r: 4, title: `Influenceur`, text: `+5 en CHA pour pousser la direction à couvrir ou soutenir des actes illégaux ou clandestins.` },
+          { r: 5, title: `Boss`, text: `Lié à une troisième corporation, dé bonus sur l'un des tests des rangs 2, 3 ou 4, et +1 en CHA ainsi que +1 en INT.` }
+        ]
+      },
+      {
+        id: `discours`,
+        cat: `social`,
+        name: `Voie du discours`,
+        gear: `Cartes de visite, carnet de notes, robe d'avocat.`,
+        ranks: [
+          { r: 1, title: `Convaincant`, text: `+5 aux tests d'interaction sociale dans une des quatre approches (coercition, négociation, persuasion ou séduction).` },
+          { r: 2, title: `Éloquent`, text: `+5 aux tests d'interaction sociale dans une deuxième approche au choix.` },
+          { r: 3, title: `Rhétoricien`, text: `+5 dans une troisième approche. Sur test opposé de CHA, provoque un interlocuteur (perte de calme ou passage à l'attaque).` },
+          { r: 4, title: `Meneur`, text: `+5 dans une quatrième approche. Une fois par scène, accorde +1/rang aux alliés ou inflige -1/rang aux adversaires sur la prochaine action.` },
+          { r: 5, title: `Marionnettiste`, text: `Dé bonus sur une approche. Sur CHA diff. 15, capte l'attention (+5 au prochain test social ou +1 cran de sentiment). +1 en CHA ou INT.` }
+        ]
+      },
+      {
+        id: `psychologie`,
+        cat: `social`,
+        name: `Voie de la psychologie`,
+        gear: `Livres de psychologie (spécialités : psychanalyste, psychologue, psychiatre…).`,
+        ranks: [
+          { r: 1, title: `Observateur`, text: `+5 aux tests de PER pour analyser l'état émotionnel d'un interlocuteur et connaître ses sentiments.` },
+          { r: 2, title: `Intuitif`, text: `Établi comme psychologue/psychanalyste : après 2 min d'échange et un test opposé de PER (+5 du rang 1), décèle si la cible ment ou cache quelque chose.` },
+          { r: 3, title: `Introspectif`, text: `Formation approfondie (se reporter au Livre des règles complet pour les détails complets des rangs 3 et 4).` },
+          { r: 4, title: `Rang 4`, text: `Approche thérapeutique et analyse avancée (se reporter au Livre des règles complet).` },
+          { r: 5, title: `Clairvoyant`, text: `Dé bonus sur les tests de PER en rapport avec la psychologie, et +1 en PER ou VOL.` }
+        ]
+      },
+      {
+        id: `crime`,
+        cat: `enquete`,
+        name: `Voie du crime`,
+        gear: `Faux papiers, outils d'effraction, stéthoscope, jeu de cartes marqué.`,
+        ranks: [
+          { r: 1, title: `Pickpocket`, text: `+5 en AGI (vol, triche, dissimulation d'objet) et +5 en CHA opposé pour détourner l'attention, mentir ou bluffer.` },
+          { r: 2, title: `Gangster`, text: `Utilise la FOR au lieu du CHA pour la coercition. +2 en Init. et, une fois par séance, fuit par surprise (adversaires Surpris 1 round).` },
+          { r: 3, title: `Cambrioleur`, text: `+5 pour forcer tout système de verrouillage (mécanique, électronique, biométrique) et analyser serrures et systèmes de sécurité.` },
+          { r: 4, title: `Imposteur`, text: `+5 pour se faire passer pour un autre (déguisement, imitation), cumulable avec le rang 1 comédien d'Arts et artisanats.` },
+          { r: 5, title: `Cerveau`, text: `Dé bonus sur un des tests des rangs 1, 3 ou 4. Sur PER diff. 10, repère un individu louche ou une faille de sécurité/financière. +1 en PER ou CHA.` }
+        ]
+      },
+      {
+        id: `investigation`,
+        cat: `enquete`,
+        name: `Voie de l'investigation`,
+        gear: `Calepin, dossiers, lampe-torche, loupe, matériel d'analyse scientifique.`,
+        ranks: [
+          { r: 1, title: `Fin limier`, text: `+1 par rang pour trouver une preuve (PER) ou remarquer un détail (INT) lors de la fouille d'un lieu ou d'un individu.` },
+          { r: 2, title: `Spécialiste`, text: `Dé bonus aux tests d'INT liés à une spécialité (balistique, cryptologie, cybercriminalité, pistage, anthropologie…).` },
+          { r: 3, title: `Intuitif`, text: `Durée des recherches divisée par deux (1d6 au lieu de 2d6). Le MJ signale quand un détail utile échappe (nouveau test PER/INT diff. 15).` },
+          { r: 4, title: `Mémoire vivante`, text: `Se souvient parfaitement de tout lieu visité ou conversation entendue (rappel par le MJ sur demande) + dé bonus dans une 2e spécialité.` },
+          { r: 5, title: `Expert`, text: `Durée des recherches réduite d'un cran (ex. : maison en 1d6 min au lieu de 1d6 h ; corps en 1 round). +1 en INT ou PER.` }
+        ]
+      },
+      {
+        id: `langues`,
+        cat: `enquete`,
+        name: `Voie des langues`,
+        gear: `Ouvrages en langue étrangère, manuel de linguistique.`,
+        ranks: [
+          { r: 1, title: `Bilingue`, text: `Parle, lit et écrit une langue supplémentaire (vivante ou morte) par rang atteint dans cette voie.` },
+          { r: 2, title: `Philologue`, text: `+5 aux tests d'INT sur la géographie, l'histoire et la culture des pays dont il parle la langue.` },
+          { r: 3, title: `Linguiste`, text: `+5 aux tests d'INT pour comprendre ou parler une langue inconnue d'une famille dont il maîtrise au moins une langue.` },
+          { r: 4, title: `Cryptographe`, text: `+5 aux tests d'INT pour déchiffrer écritures inconnues, codes et problèmes mathématiques.` },
+          { r: 5, title: `Hyperpolyglotte`, text: `Dé bonus aux tests des rangs 2, 3 et 4, et +1 en INT.` }
+        ]
+      },
+      {
+        id: `medecine`,
+        cat: `enquete`,
+        name: `Voie de la médecine`,
+        gear: `Trousse de premiers soins, ouvrage de référence (anatomie, pharmacopée…).`,
+        ranks: [
+          { r: 1, title: `Secouriste`, text: `+5 en INT pour les premiers soins et stabiliser un mourant. +1/rang en VOL face aux blessures, autopsies et maladies.` },
+          { r: 2, title: `Médecin`, text: `+5 en INT dans une spécialité médicale et en culture/histoire de la médecine. Peut ajouter l'INT aux DM au lieu de FOR/AGI.` },
+          { r: 3, title: `Chirurgien`, text: `En 1d6 h et sur INT diff. 15, annule une séquelle physique subie depuis moins de 24 h (1 tentative par séquelle). +5 dans une 2e spécialité.` },
+          { r: 4, title: `Homme-médecine`, text: `Ignore les malus de soins en conditions défavorables/improvisées. +5 en INT avec une forme de médecine traditionnelle.` },
+          { r: 5, title: `Professeur`, text: `+5 aux interactions sociales sur ses spécialités, dé bonus sur une spécialité des rangs 2 ou 4, et +1 en INT.` }
+        ]
+      },
+      {
+        id: `sciences`,
+        cat: `enquete`,
+        name: `Voie des sciences`,
+        gear: `Ouvrages de référence et matériel de mesure scientifique.`,
+        ranks: [
+          { r: 1, title: `Alumni`, text: `+5 en INT dans une discipline scientifique (histoire, botanique, droit, économie, sciences forensiques…) et +1/rang en CHA auprès des confrères (cumulable avec Corporations).` },
+          { r: 2, title: `Rangs 2 à 5`, text: `Approfondissement des disciplines scientifiques et expertise de laboratoire (se reporter au Livre des règles complet pour les capacités détaillées des rangs 2 à 5).` }
+        ]
+      },
+      {
+        id: `athletisme`,
+        cat: `terrain`,
+        name: `Voie de l'athlétisme`,
+        gear: `Tenue de sport et accessoires appropriés à la discipline pratiquée.`,
+        ranks: [
+          { r: 1, title: `Sportif amateur`, text: `+1 par rang à tous les tests d'athlétisme (FOR, AGI ou CON) hors combat. Sa valeur de CON augmente de +1.` },
+          { r: 2, title: `Sportif confirmé`, text: `+2 aux tests dans une discipline sportive choisie (course, escalade, natation, saut…), cumulable avec le bonus du rang 1.` },
+          { r: 3, title: `Déterminé`, text: `En subissant 2 DM d'effort, gagne +2 à un test de FOR/AGI/CON (y compris attaque) ou DEF, et ignore 1 tour un nouvel état de santé. +2 dans une 2e discipline.` },
+          { r: 4, title: `Athlète`, text: `+2 dans une troisième discipline sportive (cumulable avec le bonus du rang 1).` },
+          { r: 5, title: `Champion`, text: `Dé bonus dans l'une de ses disciplines, le bonus d'effort du rang 3 passe de +2 à +5, et +1 en FOR, AGI ou CON.` }
+        ]
+      },
+      {
+        id: `furtivite`,
+        cat: `terrain`,
+        name: `Voie de la furtivité`,
+        gear: `Vêtements discrets (spécialités : déplacement silencieux, dissimulation, filature).`,
+        ranks: [
+          { r: 1, title: `Furtif`, text: `+5 aux tests d'AGI pour se déplacer silencieusement ou agir avec discrétion.` },
+          { r: 2, title: `Vigilant`, text: `+5 aux tests de PER liés aux cinq sens. Sur PER diff. 15, évite d'être surpris ou de tomber dans un piège.` },
+          { r: 3, title: `Passe-partout`, text: `Inflige -5 à quiconque tente de se rappeler son visage, le repérer dans une foule ou le suivre (profite à 1 compagnon au rang 4, 2 au rang 5).` },
+          { r: 4, title: `Infiltré`, text: `+5 en PER pour trouver cachette, faille de sécurité ou point d'entrée ; en cas de succès, dé bonus en AGI pour s'infiltrer.` },
+          { r: 5, title: `Fantôme`, text: `Dé bonus sur un test des rangs 1 à 4, dispose d'un refuge secret autonome 5 semaines (recréé en 1d6 sem. si compromis), et +1 en PER ou AGI.` }
+        ]
+      },
+      {
+        id: `technologie`,
+        cat: `terrain`,
+        name: `Voie de la technologie`,
+        gear: `Caisse à outils, ordinateur portable… (électricité, électronique, informatique, mécanique, télécoms).`,
+        ranks: [
+          { r: 1, title: `Geek`, text: `+1 par rang aux tests liés aux technologies (informatique, électronique, mécanique…).` },
+          { r: 2, title: `Rangs 2 à 5`, text: `Réparation, piratage et conception avancée (se reporter au Livre des règles complet pour les capacités détaillées des rangs 2 à 5).` }
+        ]
+      },
+      {
+        id: `survie`,
+        cat: `terrain`,
+        name: `Voie de la survie`,
+        gear: `Équipement d'expédition adapté au milieu (tropical, montagne, maritime…).`,
+        ranks: [
+          { r: 1, title: `Spécialisation de milieu`, text: `Maîtrise de la progression, de l'orientation et de la subsistance en milieu hostile (ex. : milieu tropical d'Amelia Steele, mer, forêt). Se reporter au Livre des règles complet pour le détail des 5 rangs.` }
+        ]
+      },
+      {
+        id: `vehicules`,
+        cat: `terrain`,
+        name: `Voie des véhicules`,
+        gear: `Clés, papiers et équipement d'entretien du moyen de locomotion.`,
+        ranks: [
+          { r: 1, title: `Conducteur`, text: `+2 aux tests de maîtrise d'un premier moyen de locomotion (voiture, moto, navire, avion, monture…).` },
+          { r: 2, title: `Conducteur expérimenté`, text: `Le bonus sur le 1er véhicule passe à +5, +2 sur un 2e véhicule manœuvrable seul. Peut exécuter 1 manœuvre périlleuse en poursuite sans accroître sa plage d'échec critique (+2 seulement pour 2 manœuvres simultanées).` },
+          { r: 3, title: `Rangs 3 à 5`, text: `Maîtrise acrobatique et conduite extrême (se reporter au Livre des règles complet pour les rangs 3 à 5).` }
+        ]
+      }
+    ];
+
+    const ETATS_DATA = [
+      { cat: `combat`, name: `Immobilisé`, desc: `Aucune action physique possible. Toute attaque au contact ou à bout portant est une réussite critique automatique ; sinon -5 en DEF.` },
+      { cat: `combat`, name: `Inconscient`, desc: `Aucune action possible. Toute attaque au contact ou à bout portant est une réussite critique automatique ; sinon -5 en DEF.` },
+      { cat: `combat`, name: `Surpris`, desc: `Aucune action possible pendant 1 round, -5 en DEF.` },
+      { cat: `combat`, name: `Renversé`, desc: `-5 en attaque et en DEF. Nécessite une action d'attaque (A) pour se relever.` },
+      { cat: `combat`, name: `Aveuglé`, desc: `Déclenché par exemple chez un Nyctalope exposé à un phare ou passant de l'obscurité à la lumière pendant (6 − CON) rounds.` },
+      { cat: `env`, name: `Essoufflé / Asphyxié`, desc: `S'applique après (CON + 3) tours d'effort intense (sprint) ou d'apnée. Le feu inflige 1d4 DM/tour et asphyxie en cas de fumée.` },
+      { cat: `env`, name: `Fatigué`, desc: `Provoqué par l'échec d'un test de CON lié à l'effort, aux privations ou à un climat hostile. Récupération par repos + CON diff. 15/jour.` },
+      { cat: `env`, name: `Épuisé`, desc: `Succède à l'état Fatigué en cas de nouvel échec ; chaque échec suivant inflige 1 DM/jour. Récupération : CON diff. 20/jour.` },
+      { cat: `env`, name: `Ralenti`, desc: `Subi par exemple lors d'un manque (Toxicomane) ou après une surdose (1d6 heures).` }
+    ];
+
+    const PURSUIT_DISTANCES = [
+      { id: 0, name: `Dépassé`, desc: `Le poursuivant a dépassé le poursuivi : il peut tenter de lui barrer la route (risque de collision) ou la course continue avec rôles inversés.` },
+      { id: 1, name: `Au contact`, desc: `À hauteur ou juste derrière : le poursuivant peut dépasser, provoquer un incident (d6) ou infliger +6 DM de collision au véhicule adverse.` },
+      { id: 2, name: `Très proche`, desc: `Permet d'engager une collision de véhicule ou une attaque au corps-à-corps lors d'une poursuite à pied.` },
+      { id: 3, name: `Proche`, desc: `Distance intermédiaire ; échanges de tirs possibles selon la portée et les malus de vitesse.` },
+      { id: 4, name: `Éloigné`, desc: `Grand écart : nécessite plusieurs succès opposés ou une réussite critique (2 distances) pour revenir au contact.` },
+      { id: 5, name: `Très éloigné`, desc: `Dernière bande de distance avant d’être semé.` },
+      { id: 6, name: `Semé`, desc: `Le poursuivi disparaît : le poursuivant perd toute chance de le rattraper et la poursuite prend fin immédiatement.` }
+    ];
+
+    const CREATURES_DATA = [
+      {
+        tai: 1, cat: `Minuscule`, pts: `0`, mods: `AGI +4, CON -8, FOR -8, INT -4`,
+        dm: `N/A`, def: `18`, furt: `+10`, sante: `1`, etats: `Tué sur le coup`,
+        examples: `Insecte, moineau, souris`,
+        calcThresholds: () => `1 échelon unique : toute blessure tue instantanément la créature.`
+      },
+      {
+        tai: 2, cat: `Très petit`, pts: `2 (max 2)`, mods: `AGI +2, CON -4, FOR -4, INT -4`,
+        dm: `1d2 (min 1)`, def: `16`, furt: `+5`, sante: `4 ou 8`, etats: `Tous les 5 échelons`,
+        examples: `Chat, petit chien, rat, serpent`,
+        calcThresholds: () => `Sur 4 échelons : pas de palier intermédiaire. Sur 8 échelons : Contusionné à l'échelon 5.`
+      },
+      {
+        tai: 3, cat: `Petit`, pts: `4 (max 4)`, mods: `CON -2, FOR -2, INT -4`,
+        dm: `1d4`, def: `14`, furt: `+2`, sante: `12 ou 16`, etats: `Tous les 5 échelons`,
+        examples: `Chimpanzé, grand chien, goéland`,
+        calcThresholds: () => `Sur 12 échelons : paliers à 5 et 10. Sur 16 échelons : paliers à 5, 10 et 15.`
+      },
+      {
+        tai: 4, cat: `Moyen`, pts: `6 (max 6)`, mods: `INT -4`,
+        dm: `1d6`, def: `12`, furt: `0`, sante: `20 ou 24`, etats: `Tous les 5 ou 6 échelons`,
+        examples: `Gorille, humain, tigre`,
+        calcThresholds: () => `Sur 20 échelons : 5 / 10 / 15 / 20. Sur 24 échelons : 6 / 12 / 18 / 24.`
+      },
+      {
+        tai: 5, cat: `Grand`, pts: `8 (max 8)`, mods: `CON +2, FOR +2, INT -4`,
+        dm: `1d8`, def: `10`, furt: `-2`, sante: `28 à 36`, etats: `Tous les 7 à 9 échelons`,
+        examples: `Cheval, dauphin, vache`,
+        calcThresholds: () => `Sur 28 échelons : 7 / 14 / 21 / 28. Sur 32 : 8 / 16 / 24 / 32. Sur 36 : 9 / 18 / 27 / 36.`
+      },
+      {
+        tai: 6, cat: `Très grand`, pts: `10 (max 10)`, mods: `AGI -2, CON +4, FOR +4, INT -4`,
+        dm: `1d10`, def: `8`, furt: `-5`, sante: `40 à 56`, etats: `Tous les 10 à 14 échelons`,
+        examples: `Éléphant, orque, rhinocéros`,
+        calcThresholds: () => `Sur 40 échelons : 10 / 20 / 30 / 40. Sur 56 échelons : 14 / 28 / 42 / 56.`
+      },
+      {
+        tai: 7, cat: `Gigantesque`, pts: `12+`, mods: `AGI -4, CON +8, FOR +8, INT -4`,
+        dm: `1d12`, def: `6`, furt: `-10`, sante: `60+`, etats: `Tous les 15+ échelons`,
+        examples: `Baleine, dinosaure…`,
+        calcThresholds: () => `Sur 60 échelons : 15 / 30 / 45 / 60 (+1 d'écart tous les 4 échelons supplémentaires).`
+      }
+    ];
+
+    /* ============================================================
+       STATE VARIABLES
+       ============================================================ */
+    let diceChartInstance = null;
+    let charValues = { AGI: 2, CON: 1, FOR: 1, PER: 2, CHA: 2, INT: 0, VOL: 1 };
+    let activeVoieFilter = `all`;
+    let activeVoieId = `armes-contact`;
+    let healthCurrent = 0;
+    let healthMax = 20;
+    let pursuitIndex = 3; // Starts at "Proche"
+
+    /* ============================================================
+       SECTION 01 : DICE SIMULATOR & CHART
+       ============================================================ */
+    function get3d6Distribution() {
+      const counts = new Array(21).fill(0);
+      for (let a = 1; a <= 6; a++) {
+        for (let b = 1; b <= 6; b++) {
+          for (let c = 1; c <= 6; c++) {
+            counts[a + b + c]++;
+          }
+        }
+      }
+      return counts.map((c) => Number(((c / 216) * 100).toFixed(2)));
+    }
+
+    function get1d20Distribution() {
+      const probs = new Array(21).fill(0);
+      for (let i = 1; i <= 20; i++) probs[i] = 5;
+      return probs;
+    }
+
+    function syncTestCarac(val) {
+      const n = parseInt(val, 10);
+      const label = document.getElementById(`val-test-carac`);
+      if (label) label.textContent = (n >= 0 ? `+` : ``) + n;
+      updateDiceSimulation();
+    }
+
+    function syncTestMod(val) {
+      const n = parseInt(val, 10);
+      const label = document.getElementById(`val-test-mod`);
+      if (label) label.textContent = (n >= 0 ? `+` : ``) + n;
+      updateDiceSimulation();
+    }
+
+
+    function setDiceMode(){
+      const el=document.getElementById('test-diff'),index=Math.min(el.selectedIndex,4),mode=document.getElementById('dice-mode').value;
+      const values=mode==='d20'?[5,10,15,20,25]:[8,11,14,17,20],names=['Très facile','Facile','Moyenne','Difficile','Très difficile'];
+      el.innerHTML=values.map((v,i)=>'<option value="'+v+'">'+v+' — '+names[i]+'</option>').join('');el.selectedIndex=index;updateDiceSimulation();
+    }
+    function testDistribution(mode,option){
+      const out=new Array(21).fill(0);
+      if(mode==='d20'){
+        if(option==='normal'){for(let i=1;i<=20;i++)out[i]=1/20;}
+        else for(let a=1;a<=20;a++)for(let b=1;b<=20;b++)out[option==='bonus'?Math.max(a,b):Math.min(a,b)]+=1/400;
+      }else{
+        const n=option==='bonus'?4:option==='malus'?2:3,total=6**n;
+        function visit(values){if(values.length===n){const sorted=values.toSorted((a,b)=>b-a),sum=(option==='bonus'?sorted.slice(0,3):sorted).reduce((a,b)=>a+b,0);out[sum]+=1/total;return;}for(let v=1;v<=6;v++)visit([...values,v]);}visit([]);
+      }return out;
+    }
+    function testSuccess(face,total,diff,mode){const min=mode==='d20'?1:3,max=mode==='d20'?20:18;return face>min&&(face>=max||total>=diff);}
+    function updateDiceSimulation(){
+      const mode=document.getElementById('dice-mode').value,diff=Number(document.getElementById('test-diff').value),modifier=Number(document.getElementById('test-carac').value)+Number(document.getElementById('test-mod').value),option=document.getElementById('test-bonus-die').value;
+      const dist=testDistribution(mode,option),prob=dist.reduce((p,mass,face)=>p+(testSuccess(face,face+modifier,diff,mode)?mass:0),0)*100;
+      document.getElementById('dice-roll-result').className='roll-outcome';document.getElementById('dice-prob-headline').textContent=(Math.round(prob*10+1e-8)/10).toFixed(1).replace('.0','')+' % de réussite';
+      const dice=mode==='d20'?(option==='bonus'?'2d20, meilleur':option==='malus'?'2d20, pire':'1d20'):(option==='bonus'?'4d6, trois meilleurs':option==='malus'?'2d6':'3d6');
+      document.getElementById('dice-roll-detail').textContent=dice+' ; modificateur '+(modifier>=0?'+':'')+modifier+' ; difficulté '+diff+'. Critiques inclus.'+(modifier>=diff?' Le mode Rapide et Furieux autorise une réussite sans lancer.':'');
+      document.getElementById('chart-cutoff-badge').textContent='Seuil numérique : '+(diff-modifier)+'+';renderDiceChart(get1d20Distribution(),get3d6Distribution(),mode,diff-modifier);
+    }
+    function rollTestDice(){
+      const mode=document.getElementById('dice-mode').value,option=document.getElementById('test-bonus-die').value,diff=Number(document.getElementById('test-diff').value),modifier=Number(document.getElementById('test-carac').value)+Number(document.getElementById('test-mod').value);
+      const n=mode==='d20'?(option==='normal'?1:2):(option==='bonus'?4:option==='malus'?2:3),sides=mode==='d20'?20:6,draws=Array.from({length:n},()=>Math.floor(Math.random()*sides)+1);
+      const face=mode==='d20'?(option==='malus'?Math.min(...draws):Math.max(...draws)):(option==='bonus'?draws.toSorted((a,b)=>b-a).slice(0,3):draws).reduce((a,b)=>a+b,0),total=face+modifier,min=mode==='d20'?1:3,max=mode==='d20'?20:18;
+      const criticalFail=face<=min,criticalSuccess=face>=max,success=testSuccess(face,total,diff,mode),outcome=document.getElementById('dice-roll-result');outcome.className='roll-outcome '+(criticalFail?'is-crit-fail':success?'is-crit-success':'is-fail');
+      document.getElementById('dice-prob-headline').textContent=(criticalFail?'Échec critique':criticalSuccess?'Réussite critique':success?'Succès':'Échec')+' ('+total+' vs '+diff+')';document.getElementById('dice-roll-detail').textContent='Dés : '+draws.join(', ')+' ; résultat retenu '+face+' ; total '+total+'.';
+    }
+    function renderDiceChart(d20Probs, d36Probs, activeMode, neededRoll) {
+      const canvas = document.getElementById(`diceChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cPetrol = styles.getPropertyValue(`--data-1`).trim();
+      const cGold = styles.getPropertyValue(`--data-2`).trim();
+      const cContext = styles.getPropertyValue(`--data-context`).trim();
+      const cInk = styles.getPropertyValue(`--on-surface`).trim();
+      const cMuted = styles.getPropertyValue(`--on-surface-variant`).trim();
+
+      const labels = [];
+      for (let i = 1; i <= 20; i++) labels.push(String(i));
+
+      const d20Slice = d20Probs.slice(1, 21);
+      const d36Slice = d36Probs.slice(1, 21);
+
+      const d20Colors = labels.map((l) => {
+        const n = parseInt(l, 10);
+        if (activeMode !== `d20`) return cContext;
+        return n >= neededRoll ? cPetrol : cContext;
+      });
+      const d36Colors = labels.map((l) => {
+        const n = parseInt(l, 10);
+        if (activeMode !== `3d6`) return cContext;
+        return n >= neededRoll ? cGold : cContext;
+      });
+
+      if (diceChartInstance) {
+        diceChartInstance.data.datasets[0].backgroundColor = d20Colors;
+        diceChartInstance.data.datasets[1].borderColor = activeMode === `3d6` ? cGold : cMuted;
+        diceChartInstance.data.datasets[1].pointBackgroundColor = d36Colors;
+        diceChartInstance.update();
+        return;
+      }
+
+      diceChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `1d20 (%)`,
+              data: d20Slice,
+              backgroundColor: d20Colors,
+              borderRadius: 2,
+              order: 2
+            },
+            {
+              label: `3d6 (%)`,
+              type: `line`,
+              data: d36Slice,
+              borderColor: activeMode === `3d6` ? cGold : cMuted,
+              backgroundColor: cGold,
+              pointBackgroundColor: d36Colors,
+              pointRadius: 4,
+              borderWidth: 2.5,
+              tension: 0.25,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: { color: cInk, font: { family: `Geist Mono, monospace`, size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label} : ${ctx.parsed.y} %`
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: `Résultat naturel du jet`, color: cMuted, font: { family: `Geist Mono, monospace`, size: 11 } },
+              grid: { display: false },
+              ticks: { color: cInk, font: { family: `Geist Mono, monospace`, size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              max: 15,
+              title: { display: true, text: `Probabilité (%)`, color: cMuted, font: { family: `Geist Mono, monospace`, size: 11 } },
+              ticks: { color: cMuted, font: { family: `Geist Mono, monospace`, size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* ============================================================
+       SECTION 02 : CHARACTER BUILDER & 18 VOIES
+       ============================================================ */
+    function loadCharacterPreset(preset) {
+      const ageEl = document.getElementById(`char-age`);
+      const sysEl = document.getElementById(`char-system`);
+      const fnEl = document.getElementById(`char-force-nature`);
+      const noteEl = document.getElementById(`char-preset-note`);
+
+      if (preset === `amelia`) {
+        if (ageEl) ageEl.value = `adult`;
+        if (sysEl) sysEl.value = `d20`;
+        if (fnEl) fnEl.value = `1`;
+        charValues = { AGI: 2, CON: 0, FOR: 1, PER: 2, CHA: 2, INT: 0, VOL: 1 };
+        if (noteEl) noteEl.textContent = `Profil officiel : Amelia Steele (CON 0 + 1 Force de la nature = +1 effectif)`;
+      } else {
+        if (fnEl) fnEl.value = `0`;
+        charValues = { AGI: 0, CON: 0, FOR: 0, PER: 0, CHA: 0, INT: 0, VOL: 0 };
+        if (noteEl) noteEl.textContent = `Ajustez librement de -2 à +5`;
+      }
+      recalcCharacter();
+    }
+
+    function stepCarac(key, delta) {
+      const next = charValues[key] + delta;
+      if (next < -2 || next > 5) return;
+      charValues[key] = next;
+      recalcCharacter();
+    }
+
+    function recalcCharacter() {
+      const ageEl = document.getElementById(`char-age`);
+      const sysEl = document.getElementById(`char-system`);
+      const fnEl = document.getElementById(`char-force-nature`);
+      if (!ageEl || !sysEl || !fnEl) return;
+
+      const age = ageEl.value;
+      const sys = sysEl.value;
+      const hasFN = fnEl.value === `1`;
+
+      const budgets = {
+        d20: { young: 10, adult: 8, senior: 6 },
+        '3d6': { young: 8, adult: 6, senior: 4 }
+      };
+      const maxBudget = budgets[sys][age];
+      const spent = Object.values(charValues).reduce((acc, v) => acc + v, 0);
+
+      const budgetTextEl = document.getElementById(`char-budget-text`);
+      if (budgetTextEl) {
+        const diff = maxBudget - spent;
+        const statusTag = diff === 0
+          ? `<span class="tag-teal">Budget exact</span>`
+          : diff > 0
+            ? `<span class="tag-amber">${diff} pt(s) disponible(s)</span>`
+            : `<span class="tag-error">Dépassement de ${Math.abs(diff)} pt(s)</span>`;
+        budgetTextEl.innerHTML = `<strong>Points répartis :</strong> <span class="mono">${spent} / ${maxBudget}</span> ${statusTag}`;
+      }
+
+      const grid = document.getElementById(`carac-builder-grid`);
+      if (grid) {
+        grid.innerHTML = CARACS.map((c) => {
+          const rawVal = charValues[c.key];
+          const effectiveVal = c.key === `CON` && hasFN ? rawVal + 1 : rawVal;
+          const display = (effectiveVal >= 0 ? `+` : ``) + effectiveVal;
+          const fnBadge = c.key === `CON` && hasFN ? `<span class="dossier-meta">(${rawVal >= 0 ? `+` + rawVal : rawVal} + 1)</span>` : ``;
+          return `
+            <div class="carac-tile" title="${c.desc}">
+              <span class="carac-code">${c.key}</span>
+              <span class="carac-val">${display}</span>
+              ${fnBadge}
+              <div class="stepper-row">
+                <button type="button" class="btn-step" aria-label="Diminuer ${c.name}" onclick="stepCarac('${c.key}', -1)" ${rawVal <= -2 ? `disabled` : ``}>-</button>
+                <button type="button" class="btn-step" aria-label="Augmenter ${c.name}" onclick="stepCarac('${c.key}', 1)" ${rawVal >= 5 ? `disabled` : ``}>+</button>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const effCON = Math.min(5, charValues.CON + (hasFN ? 1 : 0));
+      const baseDefInit = sys === `d20` ? 10 : 8;
+      const def = baseDefInit + charValues.AGI + charValues.PER;
+      const init = baseDefInit + charValues.INT + charValues.PER;
+      const atd = charValues.AGI;
+      const atc = charValues.FOR;
+      const dmContact = charValues.FOR + (hasFN ? 1 : 0);
+      const cg = Math.max(1, effCON + 3);
+      const loadKg = 15 + charValues.FOR * 5;
+
+      const secGrid = document.getElementById(`secondary-stats-grid`);
+      if (secGrid) {
+        const stats = [
+          { name: `Défense (DEF)`, val: def, formula: `${baseDefInit} + AGI + PER` },
+          { name: `Initiative (Init.)`, val: init, formula: `${baseDefInit} + INT + PER` },
+          { name: `Att. Distance (ATD)`, val: (atd >= 0 ? `+` : ``) + atd, formula: `AGI` },
+          { name: `Att. Contact (ATC)`, val: (atc >= 0 ? `+` : ``) + atc, formula: `FOR` },
+          { name: `Bonus DM Contact`, val: (dmContact >= 0 ? `+` : ``) + dmContact, formula: hasFN ? `FOR + 1 (Force nat.)` : `FOR` },
+          { name: `Guérison (CG)`, val: `${cg} DM/sem`, formula: `CON + 3` },
+          { name: `Charge portée`, val: `${loadKg} kg`, formula: `15 + (FOR × 5)` }
+        ];
+        secGrid.innerHTML = stats.map((s) => `
+          <div class="stat-pill-box">
+            <div class="stat-name">${s.name}</div>
+            <div class="stat-num">${s.val}</div>
+            <div class="dossier-meta">${s.formula}</div>
+          </div>
+        `).join(``);
+      }
+    }
+
+    function filterVoies(cat) {
+      activeVoieFilter = cat;
+      const visible = VOIES_DATA.filter((v) => cat === `all` || v.cat === cat);
+      if (visible.length > 0 && !visible.some((v) => v.id === activeVoieId)) {
+        activeVoieId = visible[0].id;
+      }
+      renderVoies();
+    }
+
+    function selectVoie(id) {
+      activeVoieId = id;
+      renderVoies();
+    }
+
+    function renderVoies() {
+      const pillsEl = document.getElementById(`voie-pills`);
+      const detailEl = document.getElementById(`voie-detail-panel`);
+      if (!pillsEl || !detailEl) return;
+
+      const filtered = VOIES_DATA.filter((v) => activeVoieFilter === `all` || v.cat === activeVoieFilter);
+      pillsEl.innerHTML = filtered.map((v) => `
+        <button type="button"
+          class="voie-btn ${v.id === activeVoieId ? `is-active` : ``}"
+          role="tab"
+          aria-selected="${v.id === activeVoieId ? `true` : `false`}"
+          onclick="selectVoie('${v.id}')">
+          ${v.name}
+        </button>
+      `).join(``);
+
+      const current = VOIES_DATA.find((v) => v.id === activeVoieId) || filtered[0];
+      if (!current) return;
+
+      detailEl.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <h4>${current.name}</h4>
+          <span class="tag-amber">Équipement de départ</span>
+        </div>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">${current.gear}</p>
+        <div class="rank-list">
+          ${current.ranks.map((rk) => `
+            <div class="rank-item">
+              <span class="index-num">Rang ${rk.r}</span>
+              <div>
+                <strong>${rk.title}</strong>
+                <p style="font-size: 0.9375rem; margin-top: 2px;">${rk.text}</p>
+              </div>
+            </div>
+          `).join(``)}
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       SECTION 03 : HEALTH SCALE SIMULATOR
+       ============================================================ */
+    function toggleFragileScale() {
+      const sel = document.getElementById(`health-fragile`);
+      if (!sel) return;
+      healthMax = parseInt(sel.value, 10);
+      const minStep = healthMax === 16 ? 4 : 0;
+      if (healthCurrent < minStep) healthCurrent = minStep;
+      renderHealthScale();
+    }
+
+    function setHealthStep(step) {
+      const minOffset = healthMax === 16 ? 4 : 0;
+      if (step <= minOffset) {
+        healthCurrent = minOffset;
+      } else {
+        healthCurrent = Math.min(20, step);
+      }
+      renderHealthScale();
+    }
+
+    function applyDamage(dm) {
+      const minOffset = healthMax === 16 ? 4 : 0;
+      const effective = Math.max(healthCurrent, minOffset);
+      healthCurrent = Math.min(20, effective + Math.max(0, dm));
+      renderHealthScale();
+    }
+
+    function healDamage() {
+      const conEl = document.getElementById(`health-con`);
+      const conVal = conEl ? parseInt(conEl.value, 10) : 1;
+      const cg = Math.max(1, conVal + 3);
+      const minOffset = healthMax === 16 ? 4 : 0;
+      healthCurrent = Math.max(minOffset, healthCurrent - cg);
+      renderHealthScale();
+    }
+
+    function resetHealthScale() {
+      healthCurrent = healthMax === 16 ? 4 : 0;
+      renderHealthScale();
+    }
+
+    function renderHealthScale() {
+      const track = document.getElementById(`health-scale-track`);
+      const box = document.getElementById(`health-status-box`);
+      const conEl = document.getElementById(`health-con`);
+      if (!track || !box) return;
+
+      const minOffset = healthMax === 16 ? 4 : 0;
+      const conVal = conEl ? parseInt(conEl.value, 10) : 1;
+      const cg = Math.max(1, conVal + 3);
+
+      const cells = [];
+      for (let i = 1; i <= 20; i++) {
+        const isBlacked = healthMax === 16 && i <= 4;
+        const isMilestone = i === 5 || i === 10 || i === 15 || i === 20;
+        const isChecked = !isBlacked && i <= healthCurrent;
+        let toneClass = ``;
+        if (isChecked) {
+          if (i >= 15) toneClass = `is-danger`;
+          else if (i >= 10) toneClass = `is-warn`;
+        }
+        const milestoneTag = i === 5 ? `C` : i === 10 ? `A` : i === 15 ? `B` : i === 20 ? `M` : ``;
+        cells.push(`
+          <button type="button"
+            class="scale-step ${isMilestone ? `is-milestone` : ``} ${isChecked ? `is-checked ${toneClass}` : ``} ${isBlacked ? `is-blacked` : ``}"
+            ${isBlacked ? `disabled aria-label="Échelon ${i} noirci"` : `aria-label="Échelon ${i}" onclick="setHealthStep(${i})"`}>
+            <span>${i}</span>
+            ${milestoneTag ? `<span style="font-size: 0.65rem;">${milestoneTag}</span>` : ``}
+          </button>
+        `);
+      }
+      track.innerHTML = cells.join(``);
+
+      const damageTaken = Math.max(0, healthCurrent - minOffset);
+      let stateName = `Indemne`;
+      let stateDesc = `Aucun malus. Capacité de guérison naturelle : ${cg} DM/semaine (+1/jour avec repos ou soins).`;
+      box.className = `roll-outcome`;
+
+      if (healthCurrent >= 20) {
+        stateName = `Mourant (Échelon 20)`;
+        stateDesc = `Malus −10 et déplacement impossible. Inconscient pendant 1d6 rounds, puis test de CON diff. 20 (échec = coma et mort en CON min). Stabilisation médicale : INT diff. 20.`;
+        box.classList.add(`is-crit-fail`);
+      } else if (healthCurrent >= 15) {
+        stateName = `Blessé (Échelon ${healthCurrent}/20)`;
+        stateDesc = `Malus −5, déplacements divisés par deux et prochaine action perdue. Au franchissement : CON 15 ou inconscience 1d6 rounds. Après une action physique : CON 15 ou 1 DM et inconscience jusqu’à la fin du prochain tour. Sans soins : CON 15 chaque jour ou 1 DM.`;
+        box.classList.add(`is-crit-fail`);
+      } else if (healthCurrent >= 10) {
+        stateName = `Affaibli (Échelon ${healthCurrent}/20)`;
+        stateDesc = `Malus −3. Lors du passage à cet état, test de CON diff. 10 pour ne pas perdre sa prochaine action. Guérison : requiert un test d'INT diff. 10.`;
+        box.classList.add(`is-fail`);
+      } else if (healthCurrent >= 5) {
+        stateName = `Contusionné (Échelon ${healthCurrent}/20)`;
+        stateDesc = `Malus −1 aux actions physiques, à la DEF et à l’initiative. Les malus de santé ne se cumulent pas.`;
+        box.classList.add(`is-fail`);
+      }
+
+      box.innerHTML = `
+        <div class="dossier-meta">Blessures encaissées : ${damageTaken} DM · Échelle active : ${healthMax} échelons</div>
+        <div class="roll-total" style="font-size: 1.5rem;">${stateName}</div>
+        <div style="font-size: 0.9375rem;">${stateDesc}</div>
+      `;
+    }
+
+    /* ============================================================
+       SECTION 04 : COMBAT PLANNER & ETATS
+       ============================================================ */
+    function selectCombatCombo(combo) {
+      const btnA = document.getElementById(`comb-opt-a`);
+      const btnB = document.getElementById(`comb-opt-b`);
+      const btnC = document.getElementById(`comb-opt-c`);
+      const detail = document.getElementById(`combat-combo-detail`);
+      if (!btnA || !btnB || !btnC || !detail) return;
+
+      btnA.classList.toggle(`is-active`, combo === `comboA`);
+      btnB.classList.toggle(`is-active`, combo === `comboB`);
+      btnC.classList.toggle(`is-active`, combo === `comboC`);
+
+      const content = {
+        comboA: `<strong>1 Action de mouvement (M) + 1 Action d'attaque (A) :</strong> configuration standard. Le personnage se déplace de <strong>10 m</strong> (ou 15 m avec l'avantage <em>Rapide</em>), ramasse un objet ou dégaine son arme, puis porte une attaque normale (ATC ou ATD vs DEF).`,
+        comboB: `<strong>1 Action limitée (L) :</strong> exige la concentration pleine et entière durant les 6 secondes du round. Ne permet aucune autre action de mouvement ou d’attaque ; les actions gratuites restent possibles. Autorise l'activation d'une capacité limitée ou le rechargement d'une arme (si le MJ suit les munitions).`,
+        comboC: `<strong>2 Actions de mouvement (M + M) :</strong> permet de couvrir <strong>20 m</strong> en un round (30 m avec <em>Rapide</em>), ou de combiner un déplacement avec le ramassage d'un objet ou la mise à couvert sans attaquer.`
+      };
+      detail.innerHTML = content[combo];
+    }
+
+    function filterEtats(cat) {
+      const bAll = document.getElementById(`etat-flt-all`);
+      const bComb = document.getElementById(`etat-flt-combat`);
+      const bEnv = document.getElementById(`etat-flt-env`);
+      const tbody = document.getElementById(`etats-tbody`);
+      if (!bAll || !bComb || !bEnv || !tbody) return;
+
+      bAll.classList.toggle(`is-active`, cat === `all`);
+      bComb.classList.toggle(`is-active`, cat === `combat`);
+      bEnv.classList.toggle(`is-active`, cat === `env`);
+
+      const rows = ETATS_DATA.filter((e) => cat === `all` || e.cat === cat);
+      tbody.innerHTML = rows.map((e) => `
+        <tr>
+          <td><strong>${e.name}</strong></td>
+          <td>${e.desc}</td>
+        </tr>
+      `).join(``);
+    }
+
+    /* ============================================================
+       SECTION 05 : PURSUIT TRACK & INCIDENTS
+       ============================================================ */
+    function setPursuitDistance(idx) {
+      pursuitIndex = Math.max(0, Math.min(6, idx));
+      renderPursuitTrack();
+    }
+
+    function stepPursuit(delta) {
+      setPursuitDistance(pursuitIndex + delta);
+    }
+
+    function renderPursuitTrack(incidentText) {
+      const track = document.getElementById(`pursuit-track`);
+      const box = document.getElementById(`pursuit-status-box`);
+      if (!track || !box) return;
+
+      track.innerHTML = PURSUIT_DISTANCES.map((d) => `
+        <button type="button"
+          class="pursuit-node ${d.id === pursuitIndex ? (d.id === 6 ? `is-escaped` : `is-active`) : ``}"
+          onclick="setPursuitDistance(${d.id})">
+          <span class="mono" style="font-size: 0.72rem;">0${d.id + 1}</span>
+          <span>${d.name}</span>
+        </button>
+      `).join(``);
+
+      const cur = PURSUIT_DISTANCES[pursuitIndex];
+      box.className = `roll-outcome`;
+      if (pursuitIndex === 6) box.classList.add(`is-crit-fail`);
+      else if (pursuitIndex <= 1) box.classList.add(`is-crit-success`);
+
+      box.innerHTML = `
+        <div class="dossier-meta">Distance actuelle : ${cur.name}</div>
+        <div style="font-size: 0.9375rem;">${cur.desc}</div>
+        ${incidentText ? `<div style="margin-top: var(--space-xs); padding-top: var(--space-xs); border-top: 1px solid var(--outline-variant);"><strong>Incident (1d6) :</strong> ${incidentText}</div>` : ``}
+      `;
+    }
+
+    function rollPursuitIncident() {
+      const roll = Math.floor(Math.random() * 6) + 1;
+      let msg = ``;
+      if (roll <= 2) {
+        msg = `Résultat ${roll} — <strong>Avarie / blessure :</strong> problème de freins/direction (ou entorse/crampe à pied). Inflige <strong>6 DM</strong> et <strong>-5</strong> à tous les tests opposés jusqu'à la fin de la poursuite (cumulable jusqu'à -10).`;
+      } else if (roll <= 5) {
+        stepPursuit(1);
+        msg = `Résultat ${roll} — <strong>Perte de contrôle / ralentissement :</strong> une distance est perdue par le poursuivant de cette démonstration. Si l’incident concerne le poursuivi, inversez ce déplacement.`;
+      } else {
+        msg = `Résultat ${roll} — <strong>Sortie de route / choc brutal :</strong> le véhicule quitte la trajectoire et percute le décor, infligeant sa <strong>VIT en d6 DM</strong> (ex. : 4d6 DM pour une berline, réduits par la RD).`;
+      }
+      renderPursuitTrack(msg);
+    }
+
+    /* ============================================================
+       SECTION 07 : CREATURE SIZE EXPLORER
+       ============================================================ */
+    function selectCreatureSize(tai) {
+      const btns = document.querySelectorAll(`#tai-selector button`);
+      btns.forEach((b) => {
+        b.classList.toggle(`is-active`, parseInt(b.dataset.tai, 10) === tai);
+      });
+
+      const c = CREATURES_DATA.find((x) => x.tai === tai);
+      const card = document.getElementById(`tai-detail-card`);
+      if (!c || !card) return;
+
+      card.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <h4>TAI ${c.tai} — ${c.cat}</h4>
+          <span class="tag-amber">Exemples : ${c.examples}</span>
+        </div>
+        <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+          <strong>Base :</strong> ${c.mods} · <strong>DM contact :</strong> ${c.dm} · <strong>DEF/Init. :</strong> ${c.def} · <strong>Furtivité :</strong> ${c.furt}
+        </p>
+        <p style="font-size: 0.9rem; color: var(--secondary); font-weight: 600;">
+          Échelle de santé (${c.sante} échelons) : ${c.calcThresholds()}
+        </p>
+      `;
+    }
+
+    function initCreaturesSection() {
+      const selector = document.getElementById(`tai-selector`);
+      const tbody = document.getElementById(`creatures-tbody`);
+      if (selector) {
+        selector.innerHTML = CREATURES_DATA.map((c) => `
+          <button type="button"
+            class="btn btn-secondary ${c.tai === 4 ? `is-active` : ``}"
+            data-tai="${c.tai}"
+            onclick="selectCreatureSize(${c.tai})">
+            TAI ${c.tai} · ${c.cat}
+          </button>
+        `).join(``);
+      }
+      if (tbody) {
+        tbody.innerHTML = CREATURES_DATA.map((c) => `
+          <tr>
+            <td class="num"><strong>${c.tai}</strong></td>
+            <td><strong>${c.cat}</strong><br><span class="dossier-meta">${c.examples}</span></td>
+            <td class="num">${c.pts}</td>
+            <td class="num">${c.mods}</td>
+            <td class="num">${c.dm}</td>
+            <td class="num">${c.def}</td>
+            <td class="num">${c.furt}</td>
+            <td class="num">${c.sante}</td>
+            <td>${c.etats}</td>
+          </tr>
+        `).join(``);
+      }
+      selectCreatureSize(4);
+    }
+
+    /* ============================================================
+       INITIALIZATION
+       ============================================================ */
+    document.addEventListener(`DOMContentLoaded`, function () {
+      updateDiceSimulation();
+      loadCharacterPreset(`amelia`);
+      renderVoies();
+      renderHealthScale();
+      selectCombatCombo(`comboA`);
+      filterEtats(`all`);
+      renderPursuitTrack(``);
+      initCreaturesSection();
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d2715c4ded1b57',t:'MTc5NzgwOTUwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d2715c4ded1b57',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

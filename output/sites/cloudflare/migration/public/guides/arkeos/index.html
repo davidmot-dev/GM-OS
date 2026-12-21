@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Arkeos Adventures — Manuel interactif des règles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e3edf0;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fdecea;
+
+      /* Semantic */
+      --positive: #235c44;
+      --positive-container: #e3f1eb;
+      --warning: #8a4b00;
+      --warning-container: #fef3d6;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 62ch;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-compact {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .figure-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.2;
+    }
+    .tag-secondary {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Navigation Index Grid */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-link-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .toc-link-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Key Figures Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Two-column Section Layouts */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .equal-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: var(--surface-container); }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Interactive Controls */
+    .tool-panel {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .tool-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .tool-body-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    input[type="text"],
+    input[type="number"],
+    select {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+    input[type="text"]:hover,
+    input[type="number"]:hover,
+    select:hover {
+      border-color: var(--outline);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-control);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--tertiary-container);
+    }
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Hero Output Card */
+    .hero-dossier-preview {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-sentence {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      line-height: 1.5;
+      font-style: italic;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .trait-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .trait-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .trait-box-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .trait-box-val {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .trait-box-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Stepper / Process Timeline */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Simulator Outcome & Bars */
+    .sim-result-box {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .comparison-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .bar-track {
+      height: 18px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-seg-audace {
+      background: var(--data-1);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-seg-bonus {
+      background: var(--data-2);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-seg-danger {
+      background: var(--data-4);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-seg-hidden {
+      background: var(--data-context);
+      height: 100%;
+    }
+
+    /* Audace Pip Gauge */
+    .audace-pips {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .pip {
+      height: 28px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-high);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pip-active {
+      background: var(--data-1);
+      border-color: var(--data-1);
+    }
+    .pip-immobilized {
+      background: var(--data-2);
+      border-color: var(--tertiary);
+    }
+    .pip-lost {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+    }
+
+    /* Status Notice Banner */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+    .status-banner.is-warning {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .status-banner.is-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+    .status-banner.is-positive {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    /* Details / Progressive Disclosure */
+    details.rule-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.rule-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.rule-drawer summary::-webkit-details-marker { display: none; }
+    .drawer-body {
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Lists */
+    .clean-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .clean-list li::marker { color: var(--secondary); }
+
+    /* Card Container Query */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 560px) {
+      .adaptive-2col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 559px) {
+      .adaptive-2col {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .back-top-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .back-top-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .split-grid,
+      .tool-body-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .equal-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .audace-pips {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .trait-pills {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid" id="top">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier de Règles</span>
+          <span class="dossier-meta">Arkeos Adventures · Univers Pulp Années 1920–1930</span>
+        </div>
+        <span class="dossier-meta" id="save-status">Mémoire prête</span>
+      </div>
+
+      <h1 class="title">Règles complètes d’Arkeos Adventures</h1>
+      <p class="standfirst">
+        Référentiel structuré et ateliers interactifs pour maîtriser la création de héros, la mécanique des mises d’Audace, le combat, la Réminiscience des artefacts Arayan et la gestion du Danger.
+      </p>
+
+      <!-- SOMMAIRE ERGONOMIQUE -->
+      <nav aria-label="Sommaire des chapitres" class="toc-grid">
+        <a class="toc-link" href="#sec-creation">
+          <span class="index-num">01 · HÉROS</span>
+          <span class="toc-link-title">Création de héros</span>
+          <span class="toc-link-sub">Traits, archétypes, atouts, faiblesse et équipement</span>
+        </a>
+        <a class="toc-link" href="#sec-resolution">
+          <span class="index-num">02 · DÉFIS</span>
+          <span class="toc-link-title">Résolution des actions</span>
+          <span class="toc-link-sub">Mises d’Audace, danger, prise de risque et Baraka</span>
+        </a>
+        <a class="toc-link" href="#sec-combat">
+          <span class="index-num">03 · SANTÉ</span>
+          <span class="toc-link-title">Affrontements &amp; santé</span>
+          <span class="toc-link-sub">Amplitude, touches, blessures graves et récupération</span>
+        </a>
+        <a class="toc-link" href="#sec-outils">
+          <span class="index-num">04 · ARCANES</span>
+          <span class="toc-link-title">Outils narratifs &amp; Arayan</span>
+          <span class="toc-link-sub">Points d’Intrigue, Réminiscience, magie et talismans</span>
+        </a>
+        <a class="toc-link" href="#sec-meneur">
+          <span class="index-num">05 · MENEUR</span>
+          <span class="toc-link-title">Gestion par le Meneur</span>
+          <span class="toc-link-sub">Cartes de Danger, serials, Grabräuber et énigmes</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- CHIFFRES CLÉS -->
+    <section aria-label="Repères essentiels du système" class="kpi-grid">
+      <div class="figure-card-compact">
+        <div class="figure-label">Réserve de base</div>
+        <div class="figure-value">12 pts</div>
+        <div class="figure-note">Points d’Audace initiaux. Un héros peut tout tenter grâce à sa réserve.</div>
+      </div>
+      <div class="figure-card-compact">
+        <div class="figure-label">Seuil de risque</div>
+        <div class="figure-value">&gt; 50 %</div>
+        <div class="figure-note">Miser plus de la moitié de l’Audace disponible impose une carte de Fortune.</div>
+      </div>
+      <div class="figure-card-compact">
+        <div class="figure-label">Bonus d’Atout</div>
+        <div class="figure-value">+2 pts</div>
+        <div class="figure-note">Occupation, Profil et Talent bonifient un Trait sans déclencher de risque.</div>
+      </div>
+      <div class="figure-card-compact">
+        <div class="figure-label">Temps de création</div>
+        <div class="figure-value">5–10 min</div>
+        <div class="figure-note">Six archétypes prêts à l’emploi et trois cartes permanentes suffisent.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 01 : CRÉATION DE HÉROS -->
+    <section id="sec-creation" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">Création de héros · Identité &amp; attributs</span>
+        </div>
+        <span class="tag">Sans compétences figées</span>
+      </div>
+
+      <h2 class="section-title">Un héros agit par son Audace, puis se distingue par ses cartes</h2>
+      <p>
+        Dans <em>Arkeos Adventures</em>, un personnage n’est pas enfermé dans une liste de compétences. Il peut tout entreprendre grâce à ses <strong>12 points d’Audace</strong>. Son identité, ses trois cartes d’<strong>Atouts</strong>, sa <strong>Faiblesse</strong> et ses <strong>Ressources</strong> définissent simplement les domaines où il excelle ou vacille.
+      </p>
+
+      <div class="split-grid">
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+          <div class="figure-card">
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Les 4 piliers de la fiche</h3>
+            <ul class="clean-list">
+              <li><strong>Identité &amp; Archétype :</strong> nom, âge, description courte, portrait et choix parmi 6 archétypes offrant <code>+2</code> dans un Trait ou <code>+1</code> dans deux Traits (<strong>Action</strong>, <strong>Réflexion</strong>, <strong>Interaction</strong>).</li>
+              <li><strong>3 cartes d’Atouts permanentes :</strong> 1 <em>Occupation</em>, 1 <em>Profil</em> et 1 <em>Talent</em>. Chacune fournit un mot-clé narratif et un bonus de <strong>+2 dans un Trait</strong> lorsqu’elle s’applique.</li>
+              <li><strong>1 carte de Faiblesse permanente :</strong> défaut ou fragilité qui contraint le héros à <strong>immobiliser 2 points d’Audace</strong> tant qu’il doit lui faire face (ex. <em>Cœur d’artichaut</em>).</li>
+              <li><strong>Équipement, Ressources &amp; Vécu :</strong> l’équipement courant (habits, armes usuelles, survie) est implicite. Seuls les objets à effet particulier deviennent des <strong>cartes de Ressources</strong>. Le héros démarre avec <strong>0 carte de Vécu</strong>, puis en gagne en jeu (<code>+1</code> à <code>+3</code> de bonus).</li>
+            </ul>
+          </div>
+
+          <div class="aside-box">
+            <div class="aside-title">Option : La Ressource fétiche</div>
+            <p style="font-size: 0.9375rem;">
+              Une Ressource peut devenir la marque de fabrique du héros (fouet, boussole paternelle, compagnon fidèle). Elle confère alors <strong>+1 bonus supplémentaire</strong> à l’utilisation, mais sa perte ampute la réserve d’Audace de <strong>1 point</strong> jusqu’à la fin de l’aventure.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Archétype</th>
+                <th class="num">Action</th>
+                <th class="num">Réflexion</th>
+                <th class="num">Interaction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Le balèze</strong></td>
+                <td class="num">+2</td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+              </tr>
+              <tr>
+                <td><strong>Le cérébral</strong></td>
+                <td class="num">0</td>
+                <td class="num">+2</td>
+                <td class="num">0</td>
+              </tr>
+              <tr>
+                <td><strong>Le gentleman</strong></td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td class="num">+2</td>
+              </tr>
+              <tr>
+                <td><strong>Le perspicace</strong></td>
+                <td class="num">0</td>
+                <td class="num">+1</td>
+                <td class="num">+1</td>
+              </tr>
+              <tr>
+                <td><strong>Le meneur</strong></td>
+                <td class="num">+1</td>
+                <td class="num">0</td>
+                <td class="num">+1</td>
+              </tr>
+              <tr>
+                <td><strong>Le malin</strong></td>
+                <td class="num">+1</td>
+                <td class="num">+1</td>
+                <td class="num">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- OUTIL INTERACTIF 1 : CONSTRUCTEUR DE HÉROS -->
+      <div class="tool-panel" aria-labelledby="hero-builder-heading">
+        <div class="tool-header">
+          <div>
+            <span class="tag tag-secondary">Atelier interactif</span>
+            <h3 class="subhead" id="hero-builder-heading" style="margin-top: var(--space-xs);">Concepteur de fiche de héros</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="loadSampleHero('joshua')">
+              <i data-lucide="user-check" aria-hidden="true"></i>
+              Charger Joshua Westerman
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="loadSampleHero('margaret')">
+              Charger Margaret Flink
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-hero-btn" onclick="resetHeroBuilder(this)">
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-body-split">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="form-grid">
+              <div class="field">
+                <label for="hero-name">Nom du héros</label>
+                <input type="text" id="hero-name" value="Joshua Westerman" oninput="updateHeroBuilder()">
+              </div>
+              <div class="field">
+                <label for="hero-age">Âge</label>
+                <input type="number" id="hero-age" min="16" max="90" value="28" oninput="updateHeroBuilder()">
+              </div>
+              <div class="field">
+                <label for="hero-desc">Description courte</label>
+                <input type="text" id="hero-desc" value="Petit brun trapu" oninput="updateHeroBuilder()">
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="hero-archetype">Archétype</label>
+                <select id="hero-archetype" onchange="updateHeroBuilder()">
+                  <option value="baleze">Le balèze (+2 Action)</option>
+                  <option value="cerebral">Le cérébral (+2 Réflexion)</option>
+                  <option value="gentleman">Le gentleman (+2 Interaction)</option>
+                  <option value="perspicace">Le perspicace (+1 Réflexion, +1 Interaction)</option>
+                  <option value="meneur">Le meneur (+1 Action, +1 Interaction)</option>
+                  <option value="malin" selected>Le malin (+1 Action, +1 Réflexion)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hero-weakness">Faiblesse (-2 Audace si active)</label>
+                <input type="text" id="hero-weakness" value="Cœur d'artichaut" oninput="updateHeroBuilder()">
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="hero-occupation">Atout 1 : Occupation (+2)</label>
+                <input type="text" id="hero-occupation" value="Chasseur" oninput="updateHeroBuilder()">
+              </div>
+              <div class="field">
+                <label for="hero-occ-trait">Trait de l’Occupation</label>
+                <select id="hero-occ-trait" onchange="updateHeroBuilder()">
+                  <option value="action" selected>Action (+2)</option>
+                  <option value="reflexion">Réflexion (+2)</option>
+                  <option value="interaction">Interaction (+2)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="hero-profil">Atout 2 : Profil (+2)</label>
+                <input type="text" id="hero-profil" value="Intuitif" oninput="updateHeroBuilder()">
+              </div>
+              <div class="field">
+                <label for="hero-prof-trait">Trait du Profil</label>
+                <select id="hero-prof-trait" onchange="updateHeroBuilder()">
+                  <option value="action">Action (+2)</option>
+                  <option value="reflexion" selected>Réflexion (+2)</option>
+                  <option value="interaction">Interaction (+2)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="hero-talent">Atout 3 : Talent (+2)</label>
+                <input type="text" id="hero-talent" value="Robuste" oninput="updateHeroBuilder()">
+              </div>
+              <div class="field">
+                <label for="hero-tal-trait">Trait du Talent</label>
+                <select id="hero-tal-trait" onchange="updateHeroBuilder()">
+                  <option value="action" selected>Action (+2)</option>
+                  <option value="reflexion">Réflexion (+2)</option>
+                  <option value="interaction">Interaction (+2)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="hero-resources">Ressources notables</label>
+                <input type="text" id="hero-resources" value="Fusil à lunette et Flasque de gnôle" oninput="updateHeroBuilder()">
+              </div>
+              <div class="field">
+                <label for="hero-fetiche">Option Ressource fétiche</label>
+                <select id="hero-fetiche" onchange="updateHeroBuilder()">
+                  <option value="none">Aucune ressource fétiche</option>
+                  <option value="active" selected>Fétiche en main (+1 bonus à l’usage)</option>
+                  <option value="lost">Fétiche perdue (-1 Audace max)</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="checkbox-row" for="hero-weakness-active">
+              <input type="checkbox" id="hero-weakness-active" onchange="updateHeroBuilder()">
+              <span>Simuler la Faiblesse déclenchée en scène (immobilise 2 points d’Audace)</span>
+            </label>
+          </div>
+
+          <div class="hero-dossier-preview" aria-live="polite">
+            <div class="dossier-bar" style="margin-bottom: 0;">
+              <span class="figure-label">Portrait synthétique</span>
+              <span class="dossier-meta" id="hero-audace-summary">Audace : 12 / 12</span>
+            </div>
+
+            <div class="hero-sentence" id="hero-sentence-out">
+              —
+            </div>
+
+            <div>
+              <div class="figure-label" style="margin-bottom: var(--space-xs);">Potentiel max par Trait (Archétype + Atouts applicables)</div>
+              <div class="trait-pills">
+                <div class="trait-box">
+                  <div class="trait-box-name">Action</div>
+                  <div class="trait-box-val" id="trait-action-val">+5</div>
+                  <div class="trait-box-sub" id="trait-action-sub">Arch. +1 · 2 Atouts</div>
+                </div>
+                <div class="trait-box">
+                  <div class="trait-box-name">Réflexion</div>
+                  <div class="trait-box-val" id="trait-reflexion-val">+3</div>
+                  <div class="trait-box-sub" id="trait-reflexion-sub">Arch. +1 · 1 Atout</div>
+                </div>
+                <div class="trait-box">
+                  <div class="trait-box-name">Interaction</div>
+                  <div class="trait-box-val" id="trait-interaction-val">+0</div>
+                  <div class="trait-box-sub" id="trait-interaction-sub">Arch. 0 · 0 Atout</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="status-banner" id="hero-audace-banner">
+              Réserve complète de 12 points d’Audace disponibles pour braver le danger.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 : RÉSOLUTION DES ACTIONS -->
+    <section id="sec-resolution" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">Braver le danger · Mises, Fortune &amp; Baraka</span>
+        </div>
+        <span class="tag tag-secondary">Un Trait par tour de table</span>
+      </div>
+
+      <h2 class="section-title">Un système de mises secrètes où l’audace mesure la prise de risque</h2>
+      <p>
+        Face à un Défi, le Meneur matérialise le Danger avec des cartes (dont au moins une face cachée). Sans connaître le total exact, les héros répartissent leurs points d’Audace entre une ou plusieurs actions, ajoutent leurs Atouts, puis comparent leur total au Danger révélé.
+      </p>
+
+      <!-- LES 8 ÉTAPES DU TOUR DE TABLE -->
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-head"><span class="index-num">ÉTAPE 01</span><span class="dossier-meta">Meneur</span></div>
+          <div class="step-title">Cartes de Danger</div>
+          <p class="figure-note">Au moins une carte face visible et une carte face cachée. Le Meneur décrit la menace.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="index-num">ÉTAPE 02</span><span class="dossier-meta">Héros</span></div>
+          <div class="step-title">Trait &amp; Narration</div>
+          <p class="figure-note">Choisir un seul Trait pour le tour (Action, Réflexion ou Interaction) et raconter chaque action.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="index-num">ÉTAPE 03</span><span class="dossier-meta">Héros</span></div>
+          <div class="step-title">Mises &amp; Collaboration</div>
+          <p class="figure-note">Miser 1 à 12 pts d’Audace, divisibles entre actions simultanées ou combinées entre alliés.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="index-num">ÉTAPE 04</span><span class="dossier-meta">Héros</span></div>
+          <div class="step-title">Bonus sans risque</div>
+          <p class="figure-note">Ajouter Archétype, 1 Atout (+2), 1 Ressource (+1 fétiche) et 1 Vécu (+1 à +3) si applicables.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="index-num">ÉTAPE 05</span><span class="dossier-meta">Risque</span></div>
+          <div class="step-title">Cartes de Fortune</div>
+          <p class="figure-note">Toute mise d’Audace dépassant la moitié des points disponibles impose une carte de Fortune aléatoire.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="index-num">ÉTAPE 06</span><span class="dossier-meta">Intrigue</span></div>
+          <div class="step-title">Coups d’éclat</div>
+          <p class="figure-note">Dépenser des points d’Intrigue (Souvenir utile +2, Flashback…) ou jouer Cliffhanger / Hays.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="index-num">ÉTAPE 07</span><span class="dossier-meta">Verdict</span></div>
+          <div class="step-title">Marge &amp; Baraka</div>
+          <p class="figure-note">Révéler les cartes cachées : <code>Marge = Mises − Danger</code>. À 0 : Statu quo ou Baraka à pile ou face.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="index-num">ÉTAPE 08</span><span class="dossier-meta">Suite</span></div>
+          <div class="step-title">Touches &amp; Récupération</div>
+          <p class="figure-note">Les héros récupèrent leurs mises (hors Touches subies). Si le Danger persiste, nouveau tour.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">Marge</th>
+                <th>Qualification</th>
+                <th>Conséquence mécanique</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num"><strong>+6 et +</strong></td>
+                <td><strong>Splendide !</strong></td>
+                <td>Victoire éclatante ; Danger réduit à zéro et récompenses possibles.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>+4</strong></td>
+                <td><strong>Très bien !</strong></td>
+                <td>Réussite nette ; la marge réduit le Danger (ou le met à zéro).</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>+2</strong></td>
+                <td><strong>Ouf ! De justesse</strong></td>
+                <td>Le héros l’emporte sur le fil ; Danger vaincu.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>0</strong></td>
+                <td><strong>Statu quo ou Baraka</strong></td>
+                <td>Égalité : maintenir l’impasse ou jouer à pile ou face (Danger = 0 ou Audace = 0).</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>-2</strong></td>
+                <td><strong>Zut ! À un cheveu</strong></td>
+                <td>Échec léger ; la marge (modulée par l’Amplitude) entame l’Audace.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>-4</strong></td>
+                <td><strong>Et merde !</strong></td>
+                <td>Échec sérieux ; perte significative d’Audace.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>-6 et −</strong></td>
+                <td><strong>Plantage retentissant !</strong></td>
+                <td>Déroute complète ; risque élevé de blessure grave.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="figure-card">
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Points d’Audace immobilisés</h3>
+            <p style="font-size: 0.9375rem;">
+              Certaines situations bloquent temporairement une fraction de la réserve avant même les mises : tenir une statuette en or en fuyant immobilise <strong>2 points</strong>, résister à l’énervement d’un composé Arayan immobilise <strong>1 point</strong>, et affronter sa Faiblesse immobilise <strong>2 points</strong>.
+            </p>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Ces points réduisent d’autant la réserve disponible pour calculer le seuil de prise de risque.
+            </p>
+          </div>
+          <div class="aside-box">
+            <div class="aside-title">Règle d’or de la prise de risque</div>
+            <p style="font-size: 0.9375rem;">
+              <strong>Seuls les points d’Audace misés</strong> entrent dans le calcul du risque. Avec <code>12</code> points disponibles, miser <code>6</code> est sûr et miser <code>7</code> déclenche une carte de Fortune. Avec <code>8</code> points disponibles, miser <code>5</code> est déjà risqué — même si vos bonus ajoutent <code>+5</code> par ailleurs !
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTIL INTERACTIF 2 : SIMULATEUR DE RÉSOLUTION -->
+      <div class="tool-panel" aria-labelledby="sim-heading">
+        <div class="tool-header">
+          <div>
+            <span class="tag">Simulateur de tour de table</span>
+            <h3 class="subhead" id="sim-heading" style="margin-top: var(--space-xs);">Calculateur de mise, risque, marge et Baraka</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="randomizeDanger()">
+              <i data-lucide="shuffle" aria-hidden="true"></i>
+              Nouveau Défi aléatoire
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-body-split">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="form-grid">
+              <div class="field">
+                <label for="sim-avail-slider">Audace disponible en réserve (1–12)</label>
+                <div class="slider-pair">
+                  <input type="range" id="sim-avail-slider" min="1" max="12" value="12" oninput="syncAvailFromSlider(this.value)">
+                  <input type="number" id="sim-avail-num" min="1" max="12" value="12" oninput="syncAvailFromNumber(this.value)">
+                </div>
+              </div>
+              <div class="field">
+                <label for="sim-bet-slider">Audace misée sur l’action</label>
+                <div class="slider-pair">
+                  <input type="range" id="sim-bet-slider" min="1" max="12" value="6" oninput="syncBetFromSlider(this.value)">
+                  <input type="number" id="sim-bet-num" min="1" max="12" value="6" oninput="syncBetFromNumber(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="sim-archetype-bonus">Bonus Archétype</label>
+                <select id="sim-archetype-bonus" onchange="updateSimulator()">
+                  <option value="0">0 (non applicable)</option>
+                  <option value="1" selected>+1 (Archétype mixte)</option>
+                  <option value="2">+2 (Archétype spécialisé)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sim-atout-bonus">Carte d’Atout</label>
+                <select id="sim-atout-bonus" onchange="updateSimulator()">
+                  <option value="0">Aucun Atout applicable</option>
+                  <option value="2" selected>1 Atout (+2)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sim-ressource-bonus">Ressource (+ Fétiche)</label>
+                <select id="sim-ressource-bonus" onchange="updateSimulator()">
+                  <option value="0">Aucune (0)</option>
+                  <option value="1">+1 (Ressource simple)</option>
+                  <option value="2" selected>+2 (Ressource efficace)</option>
+                  <option value="3">+3 (Ressource +1 fétiche)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="sim-vecu-bonus">Carte de Vécu (0 à +3)</label>
+                <select id="sim-vecu-bonus" onchange="updateSimulator()">
+                  <option value="0" selected>Aucune (0)</option>
+                  <option value="1">Vécu (+1)</option>
+                  <option value="2">Vécu (+2)</option>
+                  <option value="3">Vécu (+3)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sim-danger-visible">Danger visible (Meneur)</label>
+                <input type="number" id="sim-danger-visible" min="1" max="20" value="6" oninput="updateSimulator()">
+              </div>
+              <div class="field">
+                <label for="sim-danger-hidden">Danger caché (Meneur)</label>
+                <input type="number" id="sim-danger-hidden" min="1" max="20" value="5" oninput="updateSimulator()">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <label class="checkbox-row" for="sim-intrigue-souvenir" style="flex: 1;">
+                <input type="checkbox" id="sim-intrigue-souvenir" onchange="updateSimulator()">
+                <span>Souvenir utile (+2 via 1 pt d’Intrigue)</span>
+              </label>
+              <button type="button" class="btn btn-primary" id="sim-reveal-btn" onclick="toggleRevealDanger()">
+                Dévoiler la carte cachée
+              </button>
+            </div>
+          </div>
+
+          <div class="sim-result-box" aria-live="polite">
+            <div class="dossier-bar" style="margin-bottom: 0;">
+              <span class="figure-label">Analyse de la confrontation</span>
+              <span class="tag" id="sim-risk-tag">Zone de confort</span>
+            </div>
+
+            <div class="equal-grid-2">
+              <div>
+                <div class="figure-label">Score du Héros</div>
+                <div class="figure-value" id="sim-hero-total">11</div>
+                <div class="figure-note" id="sim-hero-breakdown">6 Audace + 5 Bonus</div>
+              </div>
+              <div>
+                <div class="figure-label" id="sim-danger-label">Danger estimé (caché)</div>
+                <div class="figure-value" id="sim-danger-total">6 + ?</div>
+                <div class="figure-note" id="sim-risk-threshold">Seuil sûr max : 6 pts misés</div>
+              </div>
+            </div>
+
+            <div class="comparison-bars" aria-hidden="true">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Mise Héros (Audace + Bonus)</span>
+                  <span id="bar-hero-num">11</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-seg-audace" id="bar-audace" style="width: 30%;"></div>
+                  <div class="bar-seg-bonus" id="bar-bonus" style="width: 25%;"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Danger du Meneur</span>
+                  <span id="bar-danger-num">6 + ?</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-seg-danger" id="bar-danger-vis" style="width: 30%;"></div>
+                  <div class="bar-seg-hidden" id="bar-danger-hid" style="width: 25%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="status-banner" id="sim-verdict-banner">
+              Ajustez vos mises puis cliquez sur « Dévoiler la carte cachée » pour calculer la Marge de réussite.
+            </div>
+
+            <div id="sim-baraka-panel" style="display: none;">
+              <div class="btn-row">
+                <button type="button" class="btn btn-gold" onclick="rollBaraka()">
+                  <i data-lucide="coins" aria-hidden="true"></i>
+                  Tenter la Baraka (Pile ou Face)
+                </button>
+                <span class="figure-note" id="sim-baraka-result">Égalité parfaite (0) : tout ou rien !</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 : AFFRONTEMENTS ET SANTÉ -->
+    <section id="sec-combat" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">Affrontements &amp; Santé · Amplitude, Touches &amp; Récupération</span>
+        </div>
+        <span class="tag tag-error">Blessure grave si perte &gt; 50 %</span>
+      </div>
+
+      <h2 class="section-title">De « En pleine forme » à « HS » : encaisser les touches et se requinquer</h2>
+      <p>
+        La marge d’échec détermine le nombre de <strong>Touches</strong> subies par le héros. Par défaut, <code>1 point de marge = 1 Touche</code> (1 point d’Audace perdu), mais en combat ou en poursuite, l’<strong>Amplitude</strong> de l’affrontement (armes lourdes, fauves, vitesse) peut amplifier ou moduler ces Touches.
+      </p>
+
+      <div class="split-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">Audace</th>
+                <th>État du héros</th>
+                <th>Lecture en jeu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num"><strong>12</strong></td>
+                <td><span class="tag tag-positive">En pleine forme</span></td>
+                <td>Capacité maximale ; seuil sûr à 6 pts par mise.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>9</strong></td>
+                <td><span class="tag tag-secondary">Égratigné</span></td>
+                <td>Premiers heurts ; seuil sûr abaissé à 4 pts.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>6</strong></td>
+                <td><span class="tag tag-warning">Diminué</span></td>
+                <td>Essoufflé ou meurtri ; seuil sûr abaissé à 3 pts.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>3</strong></td>
+                <td><span class="tag tag-error">Affaibli</span></td>
+                <td>Critique ; toute mise de 2 pts ou plus est risquée.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>0</strong></td>
+                <td><span class="tag tag-error">HS</span></td>
+                <td>Hors de combat / inconscient ; incapable d’agir.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="figure-card">
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Récupération &amp; Périls spéciaux</h3>
+            <ul class="clean-list">
+              <li><strong>Un bandage et ça repart :</strong> après chaque Défi, la <strong>moitié des points d’Audace perdus</strong> est récupérée immédiatement.</li>
+              <li><strong>Se reposer pour mieux cogner :</strong> l’autre moitié revient après quelques heures de repos, <em>sauf</em> en cas de blessure grave.</li>
+              <li><strong>Blessure grave :</strong> survient si un héros perd <strong>plus de la moitié de ses points d’Audace en une seule fois</strong> (rafale, éléphant). La soigner (cautériser, extraire une balle, désinfecter à la gnole, trousse médicale) exige un <strong>Défi à résolution éclair</strong>.</li>
+              <li><strong>Suffocation &amp; Poisons :</strong> privé d’air, un héros perd <strong>1 pt d’Audace par tour</strong>. Tout poison mortel possède toujours un <strong>antidote immédiat</strong> ; sans antidote, le poison n’est pas mortel.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTIL INTERACTIF 3 : MONITEUR DE SANTÉ -->
+      <div class="tool-panel" aria-labelledby="health-heading">
+        <div class="tool-header">
+          <div>
+            <span class="tag tag-secondary">Suivi de partie</span>
+            <h3 class="subhead" id="health-heading" style="margin-top: var(--space-xs);">Jauge d’Audace, Blessures graves &amp; Récupération</h3>
+          </div>
+          <div class="btn-row">
+            <span class="tag tag-positive" id="health-state-badge">En pleine forme · 12 / 12</span>
+          </div>
+        </div>
+
+        <div class="audace-pips" id="audace-pips" aria-label="Visualisation des 12 points d'Audace"></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="health-damage-input">Touches à encaisser (1–12)</label>
+            <input type="number" id="health-damage-input" min="1" max="12" value="4">
+          </div>
+          <button type="button" class="btn btn-danger" onclick="applyDamage()">
+            Subir ces Touches
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="toggleImmobilize()">
+            <span id="immob-btn-text">Immobiliser 2 pts (Faiblesse)</span>
+          </button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="applyBandage()">
+            Un bandage et ça repart (+50 % des pertes)
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="applyRest()">
+            Se reposer quelques heures
+          </button>
+          <button type="button" class="btn btn-gold" id="heal-grave-btn" onclick="healGraveWound()" style="display: none;">
+            Réussir le Défi de soin (Blessure grave)
+          </button>
+        </div>
+
+        <div class="status-banner" id="health-feedback">
+          12 points disponibles. Seuil de prise de risque actuel : mise &gt; 6 points.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 : OUTILS NARRATIFS & RÉMINISCIENCE -->
+    <section id="sec-outils" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">Arcanes &amp; Narration · Points d’Intrigue, Réminiscience &amp; Magie</span>
+        </div>
+        <span class="tag">Pulp &amp; Antédiluvien</span>
+      </div>
+
+      <h2 class="section-title">Infléchir le destin par l’Intrigue et apprivoiser les reliques Arayan</h2>
+      <p>
+        Au-delà des chiffres, <em>Arkeos Adventures</em> donne au groupe des leviers de mise en scène dignes des meilleurs feuilletons d’aventure : les <strong>Points d’Intrigue</strong>, les cartes spéciales <strong>Cliffhanger</strong> et <strong>Hays</strong>, ainsi que la maîtrise progressive des technologies perdues via la <strong>Réminiscience</strong>.
+      </p>
+
+      <div class="equal-grid-2">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">Coût</th>
+                <th>Usage par les Héros</th>
+                <th>Usage par le Meneur</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num"><strong>1 pt</strong></td>
+                <td><strong>Souvenir utile (+2)</strong> — enrichit le passé et bonifie une mise.</td>
+                <td><strong>Changer 1 carte</strong> — ajuste le Danger en cours de Défi.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>2 pts</strong></td>
+                <td><strong>Détail qui change tout</strong> — introduit un élément favorable.</td>
+                <td><strong>Surprise !</strong> — rebondissement soudain sur la scène.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>3 pts</strong></td>
+                <td><strong>Flashback</strong> — révèle une préparation effectuée plus tôt.</td>
+                <td><strong>Flashback</strong> — révèle un coup préparé par l’adversaire.</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>4 pts</strong></td>
+                <td><strong>Deus Ex Machina</strong> — sauvetage ou coup de théâtre décisif.</td>
+                <td><strong>Deus Ex Machina</strong> — retournement majeur du scénario.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="figure-card">
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Aide, Cartes spéciales &amp; Magie</h3>
+            <ul class="clean-list">
+              <li><strong>Baisser le niveau de Danger :</strong> les points d’Intrigue permettent aussi d’obtenir un <em>Coup de pouce</em>, une <em>Assistance</em> ou une <em>Aide précieuse</em>.</li>
+              <li><strong>Cartes Cliffhanger &amp; Hays :</strong> ressources narratives jouables par les héros à chaque tour selon les nécessités du récit pulp.</li>
+              <li><strong>Magie vs Technologie Arayan :</strong> la sorcellerie et les malédictions existent dans le monde caché, mais les reliques Arayan relèvent d’une <em>science antédiluvienne</em> et non d’objets magiques.</li>
+              <li><strong>Gri-gris et talismans :</strong> objets au bonus temporel et ciblé (ex. collier en os donnant <code>+2</code> face aux chauve-souris zombies dans des ruines).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTIL INTERACTIF 4 : VÉRIFICATEUR DE RÉMINISCIENCE -->
+      <div class="tool-panel" aria-labelledby="remin-heading">
+        <div class="tool-header">
+          <div>
+            <span class="tag">Technologies Arayan</span>
+            <h3 class="subhead" id="remin-heading" style="margin-top: var(--space-xs);">Testeur de Réminiscience face aux artefacts</h3>
+          </div>
+          <span class="dossier-meta">Réminiscence + Science</span>
+        </div>
+
+        <p style="font-size: 0.9375rem;">
+          Par défaut (<code>0</code> en Réminiscience), toute activation d’une technologie antédiluvienne entraîne automatiquement une <strong>prise de risque</strong> (carte de Fortune), même pour 1 point misé. Chaque point de Réminiscience acquis permet de miser autant de points d’Audace en sécurité.
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="remin-score">Score de Réminiscience du héros (0–8)</label>
+            <input type="number" id="remin-score" min="0" max="8" value="2" oninput="updateReminiscience()">
+          </div>
+          <div class="field">
+            <label for="remin-bet">Points d’Audace misés sur l’artefact (1–12)</label>
+            <input type="number" id="remin-bet" min="1" max="12" value="4" oninput="updateReminiscience()">
+          </div>
+          <div class="field">
+            <label for="remin-avail">Audace disponible en réserve (1–12)</label>
+            <input type="number" id="remin-avail" min="1" max="12" value="12" oninput="updateReminiscience()">
+          </div>
+        </div>
+
+        <div class="status-banner is-warning" id="remin-output" aria-live="polite">
+          Avec 2 points de Réminiscience, miser 4 points sur cet artefact Arayan déclenche une carte de Fortune.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 : GESTION PAR LE MENEUR DE JEU -->
+    <section id="sec-meneur" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">Meneur de jeu · Danger, Serials, Factions &amp; Énigmes</span>
+        </div>
+        <span class="tag tag-secondary">Boîte à outils MJ</span>
+      </div>
+
+      <h2 class="section-title">Orchestrer la tension : cartes de Danger, Serials et Grabräuber</h2>
+      <p>
+        Le Meneur rythme la partie en dosant l’inconnu. La règle d’économie du scénario est limpide : <strong>plus il y a de points d’Intrigue à gagner, plus le niveau de Danger est élevé</strong>. Si le Meneur possède plus de points d’Intrigue que le groupe, une lourde menace pèse sur l’expédition.
+      </p>
+
+      <div class="card-wrapper">
+        <div class="adaptive-2col">
+          <div class="figure-card">
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Dosage du Danger &amp; Équilibre</h3>
+            <ul class="clean-list">
+              <li><strong>Cartes de valeur 1 :</strong> bien que les marges progressent par pas pairs (2, 4, 6), le Meneur dispose de cartes de valeur <code>1</code> pour ajuster la difficulté au plus près.</li>
+              <li><strong>Visibilité partielle :</strong> toujours poser au moins 1 carte visible et 1 carte cachée ; ajouter ou remplacer des cartes selon l’évolution du Défi.</li>
+              <li><strong>Moments de gloire :</strong> veiller à ce que chaque héros brille via son Occupation ou ses Atouts, en s’appuyant sur des jalons indicatifs plutôt que des listes d’armes figées.</li>
+              <li><strong>Exotisme :</strong> intégrer des expressions locales comprises par le contexte et des détails historiques ou naturels authentiques.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Serials &amp; Monde caché</h3>
+            <ul class="clean-list">
+              <li><strong>Structure en Serial :</strong> les campagnes suivent les canons pulp en <strong>6, 8 ou 12 chapitres</strong> (Chapitre 1 : appel de l’aventure ; chapitres intermédiaires : Objectifs et Révélation ; dernier chapitre : Conclusion).</li>
+              <li><strong>Tableau d’enquêteur :</strong> organiser les pistes via un tableau en liège et ficelles, des fiches papier reliées ou une carte mentale.</li>
+              <li><strong>Grabräuber :</strong> unité secrète du IIIe Reich traquant les reliques Arayan grâce à un réseau d’informateurs, des mercenaires ou des unités d’élite (U-boot, hydravions).</li>
+              <li><strong>Agence Dobbs :</strong> organisation britannique dissimulée derrière une agence de voyage, recrutant les héros pour contrer les Grabräuber.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTIL INTERACTIF 5 : COMPLICATIONS SOCIALES & ÉNIGMES -->
+      <div class="tool-panel" aria-labelledby="gm-tool-heading">
+        <div class="tool-header">
+          <div>
+            <span class="tag">Improvisation Meneur</span>
+            <h3 class="subhead" id="gm-tool-heading" style="margin-top: var(--space-xs);">Complications sociales (« Cause toujours ») &amp; Énigmes</h3>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="drawSocialComplication()">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            Tirer une complication sociale
+          </button>
+        </div>
+
+        <div class="status-banner" id="gm-complication-out" aria-live="polite">
+          Cliquez sur « Tirer une complication sociale » pour pimenter une scène d’Interaction parmi les 20 entrées du manuel.
+        </div>
+
+        <div class="equal-grid-2">
+          <details class="rule-drawer">
+            <summary>
+              <span>Liste complète des 20 complications « Cause toujours »</span>
+              <span class="index-num">20 ENTRÉES</span>
+            </summary>
+            <div class="drawer-body">
+              <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                Argument de poids · Bakchich requis · Des erreurs de traduction · Des intérêts cachés · Différence de rang social · Espion infiltré · Interlocuteur qui fait l’objet d’un chantage · Interlocuteur sous influence · Interlocuteur borné · Langue inconnue · Malentendu culturel majeur · Méconnaissance des coutumes · Motivations secrètes · Nouvel élément qui survient · Obstacles administratifs · Offense involontaire · Pression populaire · Un tampon officiel manquant · Un traducteur peu doué · Sujet tabou.
+              </p>
+            </div>
+          </details>
+
+          <details class="rule-drawer">
+            <summary>
+              <span>Trois énigmes canoniques de temples antiques</span>
+              <span class="index-num">AVEC SOLUTIONS</span>
+            </summary>
+            <div class="drawer-body" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+              <div>
+                <p style="font-size: 0.9375rem;"><strong>1.</strong> « Donné avant de naître, et conservé après la mort. Je n’ai jamais existé, mais j’existe toujours. Qui suis-je ? »</p>
+                <span class="tag tag-positive" id="riddle-1-sol" style="display: none;">Réponse : Un nom</span>
+              </div>
+              <div>
+                <p style="font-size: 0.9375rem;"><strong>2. Hiéroglyphes :</strong> « Je suis né dans l’eau, j’ai grandi dans la lumière, j’ai péri dans le vent, et je repose sous la terre. Qui suis-je ? »</p>
+                <span class="tag tag-positive" id="riddle-2-sol" style="display: none;">Réponse : Un grain de blé (ou une plante)</span>
+              </div>
+              <div>
+                <p style="font-size: 0.9375rem;"><strong>3. Fresque de bataille :</strong> « Je me bats sans armes, je protège sans bouclier, je suis vaincu quand je suis seul. Qui suis-je ? »</p>
+                <span class="tag tag-positive" id="riddle-3-sol" style="display: none;">Réponse : Le mot, ou la parole</span>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary" onclick="toggleRiddleSolutions()" id="riddle-toggle-btn">
+                  Afficher les solutions
+                </button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="page-footer">
+      <div>
+        <strong>Sources :</strong> Synthèse structurée d’après les manuels d’<em>Arkeos Adventures</em> (Manuel du Héros, Manuel du Meneur, Aventures Exotiques et Horizons Lointains).
+      </div>
+      <a class="back-top-link" href="#top">
+        <i data-lucide="arrow-up" aria-hidden="true"></i>
+        Haut de page
+      </a>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const ARCHETYPES = {
+      baleze: { label: `Le balèze`, action: 2, reflexion: 0, interaction: 0 },
+      cerebral: { label: `Le cérébral`, action: 0, reflexion: 2, interaction: 0 },
+      gentleman: { label: `Le gentleman`, action: 0, reflexion: 0, interaction: 2 },
+      perspicace: { label: `Le perspicace`, action: 0, reflexion: 1, interaction: 1 },
+      meneur: { label: `Le meneur`, action: 1, reflexion: 0, interaction: 1 },
+      malin: { label: `Le malin`, action: 1, reflexion: 1, interaction: 0 }
+    };
+
+    const SOCIAL_COMPLICATIONS = [
+      `Argument de poids : votre interlocuteur exige une preuve tangible ou une contrepartie immédiate.`,
+      `Bakchich requis : rien n’avancera sans un geste discret en espèces sonnantes.`,
+      `Erreurs de traduction : un mot mal rendu change le sens complet de l’accord.`,
+      `Intérêts cachés : la personne en face sert un autre commanditaire dans l’ombre.`,
+      `Différence de rang social : votre tenue ou votre statut froisse l’étiquette locale.`,
+      `Espion infiltré : quelqu’un écoute la négociation pour le compte des Grabräuber ou d’un rival.`,
+      `Interlocuteur sous chantage : il aimerait vous aider mais subit une menace directe.`,
+      `Interlocuteur sous influence : drogue, alcool ou emprise occulte brouille son jugement.`,
+      `Interlocuteur borné : il refuse catégoriquement d’écouter tout argument rationnel.`,
+      `Langue inconnue : personne autour de la table ne maîtrise le dialecte parlé.`,
+      `Malentendu culturel majeur : un geste banal chez vous passe ici pour une insulte grave.`,
+      `Méconnaissance des coutumes : vous ignorez le protocole rituel qui ouvre la discussion.`,
+      `Motivations secrètes : ce qu’il réclame cache un objectif personnel inavoué.`,
+      `Nouvel élément qui survient : l’irruption d’un tiers ou d’une alerte coupe la scène.`,
+      `Obstacles administratifs : formulaires, laissez-passer et délais bloquent l’accès.`,
+      `Offense involontaire : vous avez mentionné un épisode humiliant pour votre interlocuteur.`,
+      `Pression populaire : une foule hostile ou curieuse s’amasse et dicte le ton.`,
+      `Un tampon officiel manquant : sans le sceau du bon bureau, le document reste lettre morte.`,
+      `Un traducteur peu doué : l’interprète enjolive, censure ou déforme vos propos.`,
+      `Sujet tabou : vous venez d’évoquer un interdit sacré ou politique.`
+    ];
+
+    let dangerRevealed = false;
+    let riddlesVisible = false;
+    let currentAudace = 12;
+    let immobilizedPts = 0;
+    let graveWoundActive = false;
+    let persistTimer = null;
+
+    function getEl(id) {
+      return document.getElementById(id);
+    }
+
+    function clampNum(val, min, max) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function updateSaveIndicator(text) {
+      const el = getEl(`save-status`);
+      if (el) el.textContent = text;
+    }
+
+    function scheduleSaveState() {
+      if (persistTimer) clearTimeout(persistTimer);
+      updateSaveIndicator(`Sauvegarde…`);
+      persistTimer = setTimeout(function () {
+        saveAppState();
+      }, 250);
+    }
+
+    async function saveAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) {
+        updateSaveIndicator(`Prêt`);
+        return;
+      }
+      const state = collectAppState();
+      try {
+        await window.notebookAppApi.setAppState(state);
+        updateSaveIndicator(`État enregistré`);
+      } catch (e) {
+        updateSaveIndicator(`Session locale`);
+      }
+    }
+
+    function collectAppState() {
+      return {
+        hero: {
+          name: getEl(`hero-name`) ? getEl(`hero-name`).value : `Joshua Westerman`,
+          age: getEl(`hero-age`) ? getEl(`hero-age`).value : `28`,
+          desc: getEl(`hero-desc`) ? getEl(`hero-desc`).value : `Petit brun trapu`,
+          archetype: getEl(`hero-archetype`) ? getEl(`hero-archetype`).value : `malin`,
+          weakness: getEl(`hero-weakness`) ? getEl(`hero-weakness`).value : `Cœur d'artichaut`,
+          occ: getEl(`hero-occupation`) ? getEl(`hero-occupation`).value : `Chasseur`,
+          occTrait: getEl(`hero-occ-trait`) ? getEl(`hero-occ-trait`).value : `action`,
+          prof: getEl(`hero-profil`) ? getEl(`hero-profil`).value : `Intuitif`,
+          profTrait: getEl(`hero-prof-trait`) ? getEl(`hero-prof-trait`).value : `reflexion`,
+          tal: getEl(`hero-talent`) ? getEl(`hero-talent`).value : `Robuste`,
+          talTrait: getEl(`hero-tal-trait`) ? getEl(`hero-tal-trait`).value : `action`,
+          resources: getEl(`hero-resources`) ? getEl(`hero-resources`).value : `Fusil à lunette et Flasque de gnôle`,
+          fetiche: getEl(`hero-fetiche`) ? getEl(`hero-fetiche`).value : `active`,
+          weaknessActive: getEl(`hero-weakness-active`) ? getEl(`hero-weakness-active`).checked : false
+        },
+        sim: {
+          avail: getEl(`sim-avail-num`) ? getEl(`sim-avail-num`).value : 12,
+          bet: getEl(`sim-bet-num`) ? getEl(`sim-bet-num`).value : 6,
+          archBonus: getEl(`sim-archetype-bonus`) ? getEl(`sim-archetype-bonus`).value : `1`,
+          atoutBonus: getEl(`sim-atout-bonus`) ? getEl(`sim-atout-bonus`).value : `2`,
+          resBonus: getEl(`sim-ressource-bonus`) ? getEl(`sim-ressource-bonus`).value : `2`,
+          vecuBonus: getEl(`sim-vecu-bonus`) ? getEl(`sim-vecu-bonus`).value : `0`,
+          dVis: getEl(`sim-danger-visible`) ? getEl(`sim-danger-visible`).value : 6,
+          dHid: getEl(`sim-danger-hidden`) ? getEl(`sim-danger-hidden`).value : 5,
+          souvenir: getEl(`sim-intrigue-souvenir`) ? getEl(`sim-intrigue-souvenir`).checked : false,
+          revealed: dangerRevealed
+        },
+        health: {
+          currentAudace: currentAudace,
+          immobilizedPts: immobilizedPts,
+          graveWoundActive: graveWoundActive
+        },
+        remin: {
+          score: getEl(`remin-score`) ? getEl(`remin-score`).value : 2,
+          bet: getEl(`remin-bet`) ? getEl(`remin-bet`).value : 4,
+          avail: getEl(`remin-avail`) ? getEl(`remin-avail`).value : 12
+        }
+      };
+    }
+
+    function applyAppState(state) {
+      if (!state) return;
+      if (state.hero) {
+        if (getEl(`hero-name`)) getEl(`hero-name`).value = state.hero.name || ``;
+        if (getEl(`hero-age`)) getEl(`hero-age`).value = state.hero.age || 28;
+        if (getEl(`hero-desc`)) getEl(`hero-desc`).value = state.hero.desc || ``;
+        if (getEl(`hero-archetype`) && ARCHETYPES[state.hero.archetype]) getEl(`hero-archetype`).value = state.hero.archetype;
+        if (getEl(`hero-weakness`)) getEl(`hero-weakness`).value = state.hero.weakness || ``;
+        if (getEl(`hero-occupation`)) getEl(`hero-occupation`).value = state.hero.occ || ``;
+        if (getEl(`hero-occ-trait`)) getEl(`hero-occ-trait`).value = state.hero.occTrait || `action`;
+        if (getEl(`hero-profil`)) getEl(`hero-profil`).value = state.hero.prof || ``;
+        if (getEl(`hero-prof-trait`)) getEl(`hero-prof-trait`).value = state.hero.profTrait || `reflexion`;
+        if (getEl(`hero-talent`)) getEl(`hero-talent`).value = state.hero.tal || ``;
+        if (getEl(`hero-tal-trait`)) getEl(`hero-tal-trait`).value = state.hero.talTrait || `action`;
+        if (getEl(`hero-resources`)) getEl(`hero-resources`).value = state.hero.resources || ``;
+        if (getEl(`hero-fetiche`)) getEl(`hero-fetiche`).value = state.hero.fetiche || `none`;
+        if (getEl(`hero-weakness-active`)) getEl(`hero-weakness-active`).checked = Boolean(state.hero.weaknessActive);
+      }
+      if (state.sim) {
+        if (getEl(`sim-avail-num`)) getEl(`sim-avail-num`).value = state.sim.avail || 12;
+        if (getEl(`sim-avail-slider`)) getEl(`sim-avail-slider`).value = state.sim.avail || 12;
+        if (getEl(`sim-bet-num`)) getEl(`sim-bet-num`).value = state.sim.bet || 6;
+        if (getEl(`sim-bet-slider`)) getEl(`sim-bet-slider`).value = state.sim.bet || 6;
+        if (getEl(`sim-archetype-bonus`)) getEl(`sim-archetype-bonus`).value = state.sim.archBonus || `0`;
+        if (getEl(`sim-atout-bonus`)) getEl(`sim-atout-bonus`).value = state.sim.atoutBonus || `0`;
+        if (getEl(`sim-ressource-bonus`)) getEl(`sim-ressource-bonus`).value = state.sim.resBonus || `0`;
+        if (getEl(`sim-vecu-bonus`)) getEl(`sim-vecu-bonus`).value = state.sim.vecuBonus || `0`;
+        if (getEl(`sim-danger-visible`)) getEl(`sim-danger-visible`).value = state.sim.dVis || 6;
+        if (getEl(`sim-danger-hidden`)) getEl(`sim-danger-hidden`).value = state.sim.dHid || 5;
+        if (getEl(`sim-intrigue-souvenir`)) getEl(`sim-intrigue-souvenir`).checked = Boolean(state.sim.souvenir);
+        dangerRevealed = Boolean(state.sim.revealed);
+      }
+      if (state.health) {
+        currentAudace = clampNum(state.health.currentAudace, 0, 12);
+        immobilizedPts = clampNum(state.health.immobilizedPts, 0, 12);
+        graveWoundActive = Boolean(state.health.graveWoundActive);
+      }
+      if (state.remin) {
+        if (getEl(`remin-score`)) getEl(`remin-score`).value = state.remin.score || 0;
+        if (getEl(`remin-bet`)) getEl(`remin-bet`).value = state.remin.bet || 1;
+        if (getEl(`remin-avail`)) getEl(`remin-avail`).value = state.remin.avail || 12;
+      }
+    }
+
+    /* SECTION 01 : CONSTRUCTEUR DE HÉROS */
+    function updateHeroBuilder(skipSave) {
+      const name = (getEl(`hero-name`) ? getEl(`hero-name`).value.trim() : ``) || `Héros sans nom`;
+      const age = clampNum(getEl(`hero-age`) ? getEl(`hero-age`).value : 28, 16, 99);
+      const desc = (getEl(`hero-desc`) ? getEl(`hero-desc`).value.trim() : ``) || `Aventurier intrépide`;
+      const archKey = getEl(`hero-archetype`) ? getEl(`hero-archetype`).value : `malin`;
+      const arch = ARCHETYPES[archKey] || ARCHETYPES.malin;
+      const weakness = (getEl(`hero-weakness`) ? getEl(`hero-weakness`).value.trim() : ``) || `Aucune`;
+      const occ = (getEl(`hero-occupation`) ? getEl(`hero-occupation`).value.trim() : ``) || `Explorateur`;
+      const occTrait = getEl(`hero-occ-trait`) ? getEl(`hero-occ-trait`).value : `action`;
+      const prof = (getEl(`hero-profil`) ? getEl(`hero-profil`).value.trim() : ``) || `Débrouillard`;
+      const profTrait = getEl(`hero-prof-trait`) ? getEl(`hero-prof-trait`).value : `reflexion`;
+      const tal = (getEl(`hero-talent`) ? getEl(`hero-talent`).value.trim() : ``) || `Vif`;
+      const talTrait = getEl(`hero-tal-trait`) ? getEl(`hero-tal-trait`).value : `action`;
+      const resources = (getEl(`hero-resources`) ? getEl(`hero-resources`).value.trim() : ``) || `Équipement de base`;
+      const fetiche = getEl(`hero-fetiche`) ? getEl(`hero-fetiche`).value : `none`;
+      const weaknessActive = getEl(`hero-weakness-active`) ? getEl(`hero-weakness-active`).checked : false;
+
+      const counts = { action: 0, reflexion: 0, interaction: 0 };
+      counts[occTrait] += 1;
+      counts[profTrait] += 1;
+      counts[talTrait] += 1;
+
+      const totalAction = arch.action + counts.action * 2;
+      const totalRef = arch.reflexion + counts.reflexion * 2;
+      const totalInt = arch.interaction + counts.interaction * 2;
+
+      if (getEl(`trait-action-val`)) getEl(`trait-action-val`).textContent = `+` + totalAction;
+      if (getEl(`trait-action-sub`)) getEl(`trait-action-sub`).textContent = `Arch. +` + arch.action + ` · ` + counts.action + ` Atout(s)`;
+      if (getEl(`trait-reflexion-val`)) getEl(`trait-reflexion-val`).textContent = `+` + totalRef;
+      if (getEl(`trait-reflexion-sub`)) getEl(`trait-reflexion-sub`).textContent = `Arch. +` + arch.reflexion + ` · ` + counts.reflexion + ` Atout(s)`;
+      if (getEl(`trait-interaction-val`)) getEl(`trait-interaction-val`).textContent = `+` + totalInt;
+      if (getEl(`trait-interaction-sub`)) getEl(`trait-interaction-sub`).textContent = `Arch. +` + arch.interaction + ` · ` + counts.interaction + ` Atout(s)`;
+
+      const archParts = [];
+      if (arch.action > 0) archParts.push(`+` + arch.action + ` en Action`);
+      if (arch.reflexion > 0) archParts.push(`+` + arch.reflexion + ` en Réflexion`);
+      if (arch.interaction > 0) archParts.push(`+` + arch.interaction + ` en Interaction`);
+
+      const feticheNote = fetiche === `active` ? ` (dont une Ressource fétiche : +1 bonus à l’usage)` : (fetiche === `lost` ? ` (Ressource fétiche perdue : -1 Audace max)` : ``);
+      const sentence = `${name}, ${desc.toLowerCase()} de ${age} ans, est ${arch.label.toLowerCase()} (${archParts.join(` et `)}). C’est un(e) ${occ} ${prof} et ${tal}, qui a « ${weakness} », équipé(e) de : ${resources}${feticheNote}.`;
+      if (getEl(`hero-sentence-out`)) getEl(`hero-sentence-out`).textContent = sentence;
+
+      const maxAudace = fetiche === `lost` ? 11 : 12;
+      const availAudace = Math.max(0, maxAudace - (weaknessActive ? 2 : 0));
+      if (getEl(`hero-audace-summary`)) getEl(`hero-audace-summary`).textContent = `Audace : ` + availAudace + ` / ` + maxAudace;
+
+      const banner = getEl(`hero-audace-banner`);
+      if (banner) {
+        banner.className = `status-banner`;
+        if (weaknessActive || fetiche === `lost`) {
+          banner.classList.add(`is-warning`);
+          const reasons = [];
+          if (fetiche === `lost`) reasons.push(`-1 max pour perte de Ressource fétiche`);
+          if (weaknessActive) reasons.push(`2 pts immobilisés par « ` + weakness + ` »`);
+          banner.textContent = `Réserve réduite à ` + availAudace + ` points disponibles (` + reasons.join(` · `) + `). Seuil sûr : ` + Math.floor(availAudace / 2) + ` pts.`;
+        } else {
+          banner.classList.add(`is-positive`);
+          banner.textContent = `Réserve complète de ` + availAudace + ` points d’Audace disponibles. Seuil sûr par mise : ` + Math.floor(availAudace / 2) + ` points.`;
+        }
+      }
+
+      if (!skipSave) scheduleSaveState();
+    }
+
+    function loadSampleHero(preset) {
+      if (preset === `joshua`) {
+        if (getEl(`hero-name`)) getEl(`hero-name`).value = `Joshua Westerman`;
+        if (getEl(`hero-age`)) getEl(`hero-age`).value = `28`;
+        if (getEl(`hero-desc`)) getEl(`hero-desc`).value = `Petit brun trapu`;
+        if (getEl(`hero-archetype`)) getEl(`hero-archetype`).value = `malin`;
+        if (getEl(`hero-weakness`)) getEl(`hero-weakness`).value = `Cœur d'artichaut`;
+        if (getEl(`hero-occupation`)) getEl(`hero-occupation`).value = `Chasseur`;
+        if (getEl(`hero-occ-trait`)) getEl(`hero-occ-trait`).value = `action`;
+        if (getEl(`hero-profil`)) getEl(`hero-profil`).value = `Intuitif`;
+        if (getEl(`hero-prof-trait`)) getEl(`hero-prof-trait`).value = `reflexion`;
+        if (getEl(`hero-talent`)) getEl(`hero-talent`).value = `Robuste`;
+        if (getEl(`hero-tal-trait`)) getEl(`hero-tal-trait`).value = `action`;
+        if (getEl(`hero-resources`)) getEl(`hero-resources`).value = `Fusil à lunette et Flasque de gnôle`;
+        if (getEl(`hero-fetiche`)) getEl(`hero-fetiche`).value = `active`;
+        if (getEl(`hero-weakness-active`)) getEl(`hero-weakness-active`).checked = false;
+      } else if (preset === `margaret`) {
+        if (getEl(`hero-name`)) getEl(`hero-name`).value = `Margaret Flink`;
+        if (getEl(`hero-age`)) getEl(`hero-age`).value = `32`;
+        if (getEl(`hero-desc`)) getEl(`hero-desc`).value = `Jolie blonde déterminée`;
+        if (getEl(`hero-archetype`)) getEl(`hero-archetype`).value = `cerebral`;
+        if (getEl(`hero-weakness`)) getEl(`hero-weakness`).value = `Curiosité maladive`;
+        if (getEl(`hero-occupation`)) getEl(`hero-occupation`).value = `Archéologue`;
+        if (getEl(`hero-occ-trait`)) getEl(`hero-occ-trait`).value = `reflexion`;
+        if (getEl(`hero-profil`)) getEl(`hero-profil`).value = `Érudite`;
+        if (getEl(`hero-prof-trait`)) getEl(`hero-prof-trait`).value = `reflexion`;
+        if (getEl(`hero-talent`)) getEl(`hero-talent`).value = `Éloquente`;
+        if (getEl(`hero-tal-trait`)) getEl(`hero-tal-trait`).value = `interaction`;
+        if (getEl(`hero-resources`)) getEl(`hero-resources`).value = `Carnet de traduction et Lampe-torche`;
+        if (getEl(`hero-fetiche`)) getEl(`hero-fetiche`).value = `none`;
+        if (getEl(`hero-weakness-active`)) getEl(`hero-weakness-active`).checked = false;
+      }
+      updateHeroBuilder();
+    }
+
+    function resetHeroBuilder(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer la réinitialisation`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Réinitialiser`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser`;
+      loadSampleHero(`joshua`);
+    }
+
+    /* SECTION 02 : SIMULATEUR DE RÉSOLUTION */
+    function syncAvailFromSlider(val) {
+      const avail = clampNum(val, 1, 12);
+      if (getEl(`sim-avail-num`)) getEl(`sim-avail-num`).value = avail;
+      clampBetToAvail(avail);
+      updateSimulator();
+    }
+
+    function syncAvailFromNumber(val) {
+      const avail = clampNum(val, 1, 12);
+      if (getEl(`sim-avail-slider`)) getEl(`sim-avail-slider`).value = avail;
+      clampBetToAvail(avail);
+      updateSimulator();
+    }
+
+    function clampBetToAvail(avail) {
+      const betNum = getEl(`sim-bet-num`);
+      const betSlider = getEl(`sim-bet-slider`);
+      if (betSlider) betSlider.max = avail;
+      if (betNum) betNum.max = avail;
+      if (betNum && parseInt(betNum.value, 10) > avail) {
+        betNum.value = avail;
+        if (betSlider) betSlider.value = avail;
+      }
+    }
+
+    function syncBetFromSlider(val) {
+      const avail = clampNum(getEl(`sim-avail-num`) ? getEl(`sim-avail-num`).value : 12, 1, 12);
+      const bet = clampNum(val, 1, avail);
+      if (getEl(`sim-bet-num`)) getEl(`sim-bet-num`).value = bet;
+      updateSimulator();
+    }
+
+    function syncBetFromNumber(val) {
+      const avail = clampNum(getEl(`sim-avail-num`) ? getEl(`sim-avail-num`).value : 12, 1, 12);
+      const bet = clampNum(val, 1, avail);
+      if (getEl(`sim-bet-slider`)) getEl(`sim-bet-slider`).value = bet;
+      updateSimulator();
+    }
+
+    function toggleRevealDanger() {
+      dangerRevealed = !dangerRevealed;
+      updateSimulator();
+    }
+
+    function randomizeDanger() {
+      const vis = Math.floor(Math.random() * 8) + 4;
+      const hid = Math.floor(Math.random() * 7) + 2;
+      if (getEl(`sim-danger-visible`)) getEl(`sim-danger-visible`).value = vis;
+      if (getEl(`sim-danger-hidden`)) getEl(`sim-danger-hidden`).value = hid;
+      dangerRevealed = false;
+      if (getEl(`sim-baraka-result`)) getEl(`sim-baraka-result`).textContent = `Égalité parfaite (0) : tout ou rien !`;
+      updateSimulator();
+    }
+
+    function rollBaraka() {
+      const win = Math.random() >= 0.5;
+      const out = getEl(`sim-baraka-result`);
+      const banner = getEl(`sim-verdict-banner`);
+      if (win) {
+        if (out) out.textContent = `PILE ! La chance sourit au héros : le Danger tombe à zéro !`;
+        if (banner) {
+          banner.className = `status-banner is-positive`;
+          banner.textContent = `Baraka réussie (Pile) : vous refusez le Statu quo et terrassez le Défi immédiatement.`;
+        }
+      } else {
+        if (out) out.textContent = `FACE ! Le destin bascule : votre Audace tombe à zéro (HS) !`;
+        if (banner) {
+          banner.className = `status-banner is-error`;
+          banner.textContent = `Baraka manquée (Face) : le Danger reste intact et votre réserve d’Audace s’effondre à zéro.`;
+        }
+      }
+    }
+
+    function marginLabel(m) {
+      if (m >= 6) return `Splendide !`;
+      if (m >= 4) return `Très bien !`;
+      if (m >= 1) return `Ouf ! De justesse`;
+      if (m === 0) return `Égalité (Statu quo ou Baraka)`;
+      if (m >= -2) return `Zut ! À un cheveu près`;
+      if (m >= -4) return `Et merde !`;
+      return `Plantage retentissant !`;
+    }
+
+    function updateSimulator(skipSave) {
+      const avail = clampNum(getEl(`sim-avail-num`) ? getEl(`sim-avail-num`).value : 12, 1, 12);
+      const bet = clampNum(getEl(`sim-bet-num`) ? getEl(`sim-bet-num`).value : 6, 1, avail);
+      const archB = parseInt(getEl(`sim-archetype-bonus`) ? getEl(`sim-archetype-bonus`).value : `0`, 10) || 0;
+      const atoutB = parseInt(getEl(`sim-atout-bonus`) ? getEl(`sim-atout-bonus`).value : `0`, 10) || 0;
+      const resB = parseInt(getEl(`sim-ressource-bonus`) ? getEl(`sim-ressource-bonus`).value : `0`, 10) || 0;
+      const vecuB = parseInt(getEl(`sim-vecu-bonus`) ? getEl(`sim-vecu-bonus`).value : `0`, 10) || 0;
+      const souvB = getEl(`sim-intrigue-souvenir`) && getEl(`sim-intrigue-souvenir`).checked ? 2 : 0;
+
+      const dVis = clampNum(getEl(`sim-danger-visible`) ? getEl(`sim-danger-visible`).value : 6, 1, 30);
+      const dHid = clampNum(getEl(`sim-danger-hidden`) ? getEl(`sim-danger-hidden`).value : 5, 1, 30);
+
+      const bonusTotal = archB + atoutB + resB + vecuB + souvB;
+      const heroTotal = bet + bonusTotal;
+      const dangerTotal = dVis + dHid;
+
+      const safeMax = Math.floor(avail / 2);
+      const isRisky = bet > safeMax;
+
+      const riskTag = getEl(`sim-risk-tag`);
+      if (riskTag) {
+        if (isRisky) {
+          riskTag.className = `tag tag-warning`;
+          riskTag.textContent = `Prise de risque : Carte de Fortune`;
+        } else {
+          riskTag.className = `tag tag-positive`;
+          riskTag.textContent = `Zone de confort (sans Fortune)`;
+        }
+      }
+
+      if (getEl(`sim-hero-total`)) getEl(`sim-hero-total`).textContent = String(heroTotal);
+      if (getEl(`sim-hero-breakdown`)) getEl(`sim-hero-breakdown`).textContent = bet + ` Audace + ` + bonusTotal + ` Bonus`;
+      if (getEl(`sim-risk-threshold`)) getEl(`sim-risk-threshold`).textContent = `Seuil sûr max : ` + safeMax + ` pts misés`;
+
+      const scaleMax = Math.max(24, heroTotal, dangerTotal);
+      if (getEl(`bar-audace`)) getEl(`bar-audace`).style.width = ((bet / scaleMax) * 100).toFixed(1) + `%`;
+      if (getEl(`bar-bonus`)) getEl(`bar-bonus`).style.width = ((bonusTotal / scaleMax) * 100).toFixed(1) + `%`;
+      if (getEl(`bar-hero-num`)) getEl(`bar-hero-num`).textContent = String(heroTotal);
+
+      const revBtn = getEl(`sim-reveal-btn`);
+      const dangerLabel = getEl(`sim-danger-label`);
+      const dangerOut = getEl(`sim-danger-total`);
+      const barDangerNum = getEl(`bar-danger-num`);
+      const barVis = getEl(`bar-danger-vis`);
+      const barHid = getEl(`bar-danger-hid`);
+      const verdictBanner = getEl(`sim-verdict-banner`);
+      const barakaPanel = getEl(`sim-baraka-panel`);
+
+      if (barVis) barVis.style.width = ((dVis / scaleMax) * 100).toFixed(1) + `%`;
+
+      if (!dangerRevealed) {
+        if (revBtn) revBtn.textContent = `Dévoiler la carte cachée`;
+        if (dangerLabel) dangerLabel.textContent = `Danger estimé (caché)`;
+        if (dangerOut) dangerOut.textContent = dVis + ` + ?`;
+        if (barDangerNum) barDangerNum.textContent = dVis + ` + ?`;
+        if (barHid) barHid.style.width = `16%`;
+        if (barakaPanel) barakaPanel.style.display = `none`;
+        if (verdictBanner) {
+          verdictBanner.className = isRisky ? `status-banner is-warning` : `status-banner`;
+          verdictBanner.textContent = isRisky
+            ? `Attention : votre mise (` + bet + ` pts) dépasse la moitié de votre réserve (` + safeMax + `). Tirez une carte de Fortune avant de révéler le Danger !`
+            : `Mise maîtrisée (` + bet + ` pts sur ` + avail + ` disponibles). Dévoilez la carte cachée pour connaître la Marge.`;
+        }
+      } else {
+        if (revBtn) revBtn.textContent = `Masquer la carte cachée`;
+        if (dangerLabel) dangerLabel.textContent = `Danger réel révélé`;
+        if (dangerOut) dangerOut.textContent = String(dangerTotal);
+        if (barDangerNum) barDangerNum.textContent = dVis + ` + ` + dHid + ` = ` + dangerTotal;
+        if (barHid) barHid.style.width = ((dHid / scaleMax) * 100).toFixed(1) + `%`;
+
+        const margin = heroTotal - dangerTotal;
+        const qual = marginLabel(margin);
+        if (verdictBanner) {
+          if (margin > 0) {
+            verdictBanner.className = `status-banner is-positive`;
+            verdictBanner.textContent = `Marge +` + margin + ` (« ` + qual + ` ») : Le héros l’emporte ! Le Danger est réduit de ` + margin + ` (ou mis à zéro).`;
+            if (barakaPanel) barakaPanel.style.display = `none`;
+          } else if (margin === 0) {
+            verdictBanner.className = `status-banner is-warning`;
+            verdictBanner.textContent = `Marge 0 (« ` + qual + ` ») : vous pouvez accepter le Statu quo ou tenter la Baraka ci-dessous.`;
+            if (barakaPanel) barakaPanel.style.display = `block`;
+          } else {
+            verdictBanner.className = `status-banner is-error`;
+            verdictBanner.textContent = `Marge ` + margin + ` (« ` + qual + ` ») : Échec ! Le héros subit ` + Math.abs(margin) + ` Touche(s) (modulables selon l’Amplitude).`;
+            if (barakaPanel) barakaPanel.style.display = `none`;
+          }
+        }
+      }
+
+      if (!skipSave) scheduleSaveState();
+    }
+
+    /* SECTION 03 : MONITEUR DE SANTÉ */
+    function getHealthLabel(pts) {
+      if (pts >= 12) return { text: `En pleine forme`, cls: `tag tag-positive` };
+      if (pts >= 9) return { text: `Égratigné`, cls: `tag tag-secondary` };
+      if (pts >= 6) return { text: `Diminué`, cls: `tag tag-warning` };
+      if (pts >= 3) return { text: `Affaibli`, cls: `tag tag-error` };
+      if (pts >= 1) return { text: `Critique`, cls: `tag tag-error` };
+      return { text: `HS`, cls: `tag tag-error` };
+    }
+
+    function renderHealthMonitor(customMessage, bannerType, skipSave) {
+      const pipsEl = getEl(`audace-pips`);
+      const available = Math.max(0, currentAudace - immobilizedPts);
+      const stateInfo = getHealthLabel(currentAudace);
+      const badge = getEl(`health-state-badge`);
+
+      if (badge) {
+        badge.className = stateInfo.cls;
+        badge.textContent = stateInfo.text + ` · ` + available + ` dispo / ` + currentAudace + ` max actuel`;
+      }
+
+      if (pipsEl) {
+        let html = ``;
+        for (let i = 1; i <= 12; i++) {
+          let cls = `pip pip-lost`;
+          let title = `Point perdu`;
+          if (i <= available) {
+            cls = `pip pip-active`;
+            title = `Point d’Audace disponible`;
+          } else if (i <= currentAudace) {
+            cls = `pip pip-immobilized`;
+            title = `Point immobilisé`;
+          }
+          html += `<div class="` + cls + `" title="` + title + `"></div>`;
+        }
+        pipsEl.innerHTML = html;
+      }
+
+      const healBtn = getEl(`heal-grave-btn`);
+      if (healBtn) {
+        healBtn.style.display = graveWoundActive ? `inline-flex` : `none`;
+      }
+
+      const immobBtnText = getEl(`immob-btn-text`);
+      if (immobBtnText) {
+        immobBtnText.textContent = immobilizedPts > 0
+          ? `Libérer les ` + immobilizedPts + ` pts immobilisés`
+          : `Immobiliser 2 pts (Faiblesse)`;
+      }
+
+      const feedback = getEl(`health-feedback`);
+      if (feedback) {
+        if (customMessage) {
+          feedback.className = `status-banner ` + (bannerType || ``);
+          feedback.textContent = customMessage;
+        } else {
+          feedback.className = graveWoundActive ? `status-banner is-error` : `status-banner`;
+          const graveTxt = graveWoundActive ? ` Blessure grave active (soin par Défi éclair requis avant récupération complète).` : ``;
+          feedback.textContent = available + ` point(s) disponibles pour miser. Seuil sûr actuel : mise ≤ ` + Math.floor(available / 2) + ` pts.` + graveTxt;
+        }
+      }
+
+      if (!skipSave) scheduleSaveState();
+    }
+
+    function applyDamage() {
+      const input = getEl(`health-damage-input`);
+      const dmg = clampNum(input ? input.value : 1, 1, 12);
+      const halfBefore = currentAudace / 2;
+      currentAudace = Math.max(0, currentAudace - dmg);
+      if (immobilizedPts > currentAudace) immobilizedPts = currentAudace;
+
+      if (dmg > halfBefore && halfBefore > 0) {
+        graveWoundActive = true;
+        renderHealthMonitor(
+          `Vous subissez ` + dmg + ` Touche(s) d’un coup (> moitié de vos points actuels) : BLESSURE GRAVE ! Audace réduite à ` + currentAudace + `.`,
+          `is-error`
+        );
+      } else {
+        renderHealthMonitor(
+          `Vous encaissez ` + dmg + ` Touche(s). Réserve restante : ` + currentAudace + `/12.`,
+          currentAudace <= 3 ? `is-error` : `is-warning`
+        );
+      }
+    }
+
+    function toggleImmobilize() {
+      if (immobilizedPts > 0) {
+        immobilizedPts = 0;
+        renderHealthMonitor(`Contrainte levée : vos points d’Audace immobilisés sont de nouveau disponibles.`, `is-positive`);
+      } else {
+        immobilizedPts = Math.min(2, currentAudace);
+        renderHealthMonitor(`2 points d’Audace immobilisés (Faiblesse ou objet tenu). Seuil de prise de risque recalculé.`, `is-warning`);
+      }
+    }
+
+    function applyBandage() {
+      const lost = 12 - currentAudace;
+      if (lost <= 0) {
+        renderHealthMonitor(`Vous êtes déjà en pleine forme (12/12).`, `is-positive`);
+        return;
+      }
+      const recovered = Math.max(1, Math.floor(lost / 2));
+      currentAudace = Math.min(12, currentAudace + recovered);
+      renderHealthMonitor(
+        `Un bandage et ça repart : +` + recovered + ` pt(s) récupéré(s) immédiatement. Audace actuelle : ` + currentAudace + `/12.`,
+        `is-positive`
+      );
+    }
+
+    function applyRest() {
+      if (graveWoundActive) {
+        renderHealthMonitor(
+          `Impossible de récupérer totalement par le simple repos : une blessure grave nécessite d’abord un Défi de soin !`,
+          `is-error`
+        );
+        return;
+      }
+      currentAudace = 12;
+      renderHealthMonitor(`Quelques heures de repos : votre réserve d’Audace remonte à 12/12.`, `is-positive`);
+    }
+
+    function healGraveWound() {
+      graveWoundActive = false;
+      renderHealthMonitor(`Défi de soin réussi ! La blessure grave est stabilisée : vous pourrez récupérer intégralement au repos.`, `is-positive`);
+    }
+
+    /* SECTION 04 : RÉMINISCIENCE */
+    function updateReminiscience(skipSave) {
+      const score = clampNum(getEl(`remin-score`) ? getEl(`remin-score`).value : 0, 0, 12);
+      const bet = clampNum(getEl(`remin-bet`) ? getEl(`remin-bet`).value : 1, 1, 12);
+      const avail = clampNum(getEl(`remin-avail`) ? getEl(`remin-avail`).value : 12, 1, 12);
+
+      const safeTechLimit = score;
+      const safeGeneralLimit = Math.floor(avail / 2);
+      const riskTech = bet > safeTechLimit;
+      const riskGeneral = bet > safeGeneralLimit;
+
+      const out = getEl(`remin-output`);
+      if (!out) return;
+
+      if (!riskTech && !riskGeneral) {
+        out.className = `status-banner is-positive`;
+        out.textContent = `Utilisation maîtrisée : avec ` + score + ` en Réminiscience et ` + avail + ` d’Audace dispo, miser ` + bet + ` pt(s) sur cet artefact Arayan ne déclenche aucune carte de Fortune.`;
+      } else {
+        out.className = `status-banner is-warning`;
+        const reasons = [];
+        if (riskTech) reasons.push(`votre mise (` + bet + `) dépasse votre Réminiscience (` + score + `)`);
+        if (riskGeneral) reasons.push(`votre mise (` + bet + `) dépasse la moitié de votre Audace disponible (` + safeGeneralLimit + `)`);
+        out.textContent = `Prise de risque technologique (Carte de Fortune obligatoire) car ` + reasons.join(` et `) + `.`;
+      }
+
+      if (!skipSave) scheduleSaveState();
+    }
+
+    /* SECTION 05 : MENEUR DE JEU */
+    function drawSocialComplication() {
+      const idx = Math.floor(Math.random() * SOCIAL_COMPLICATIONS.length);
+      const out = getEl(`gm-complication-out`);
+      if (out) {
+        out.className = `status-banner is-warning`;
+        out.textContent = SOCIAL_COMPLICATIONS[idx];
+      }
+    }
+
+    function toggleRiddleSolutions() {
+      riddlesVisible = !riddlesVisible;
+      const ids = [`riddle-1-sol`, `riddle-2-sol`, `riddle-3-sol`];
+      for (let i = 0; i < ids.length; i++) {
+        const el = getEl(ids[i]);
+        if (el) el.style.display = riddlesVisible ? `inline-flex` : `none`;
+      }
+      const btn = getEl(`riddle-toggle-btn`);
+      if (btn) btn.textContent = riddlesVisible ? `Masquer les solutions` : `Afficher les solutions`;
+    }
+
+    /* SCROLL REVEALS & INIT */
+    function setupRevealObserver() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        for (let i = 0; i < items.length; i++) items[i].classList.add(`is-visible`);
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-visible`);
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+      for (let j = 0; j < items.length; j++) {
+        observer.observe(items[j]);
+      }
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      setupRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) applyAppState(saved);
+        } catch (e) {
+          updateSaveIndicator(`Session locale`);
+        }
+      }
+
+      updateHeroBuilder(true);
+      updateSimulator(true);
+      renderHealthMonitor(null, null, true);
+      updateReminiscience(true);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d27158ff38097d',t:'MTc5NzgwOTUwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d27158ff38097d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

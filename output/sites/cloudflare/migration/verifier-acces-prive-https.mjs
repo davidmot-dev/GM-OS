@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {root,read,json} from './export.mjs';
+import {secretBindings} from './lire-configuration-privee.mjs';
+const base=process.argv.find(a=>a.startsWith('--url='))?.slice(6),target=base?new URL(base):null,customDomain=target?.hostname==='les-mondes-de-karic.be';
+if(!target||target.protocol!=='https:'||target.username||target.password||target.port||target.pathname!=='/'||target.search||target.hash||!customDomain&&!target.hostname.endsWith('-les-mondes-de-karic.david-mot.workers.dev')&&target.hostname!=='les-mondes-de-karic.david-mot.workers.dev')throw Error('Origine HTTPS du site Karic attendue');
+const pages=JSON.parse(read(path.join(root,'serveur-prive/private-pages.js')).replace(/^export default /,'').replace(/;\s*$/,'')),origin=new URL(base).origin,secrets=new Map(secretBindings.map(s=>[s.name,s.text])),groups=[...new Set(pages.map(p=>p.group))],results=[];
+const request=(route,init={})=>fetch(origin+route,{...init,redirect:'manual',signal:AbortSignal.timeout(20000)});
+const privateHeaders=r=>{assert.match(r.headers.get('Cache-Control'),/private.*no-store/);assert.match(r.headers.get('X-Robots-Tag'),/noindex/);};
+const images=JSON.parse(read(path.join(root,'images-privees.json'))),imageResults=[];
+for(const image of images){const r=await request(image.route);assert.equal(r.status,403);privateHeaders(r);}
+for(const group of groups){const members=pages.filter(p=>p.group===group),page=members[0];for(const p of members){const r=await request(p.route);assert.equal(r.status,200);assert.ok((await r.text()).includes('type="password"'));privateHeaders(r);}
+ const post=(values,headers={})=>request(page.route,{method:'POST',headers:{Origin:origin,'Content-Type':'application/x-www-form-urlencoded',...headers},body:new URLSearchParams(values)});
+ assert.equal((await post({password:'incorrect-'+crypto.randomUUID()})).status,403);
+ const login=await post({password:secrets.get(page.secret)});assert.equal(login.status,303);const set=login.headers.get('Set-Cookie');for(const flag of ['HttpOnly','Secure','SameSite=Lax','Path=/','Max-Age=86400'])assert.ok(set.includes(flag));const cookie=set.split(';')[0];
+ for(const p of members){const r=await request(p.route,{headers:{Cookie:cookie}}),html=await r.text();assert.equal(r.status,200);privateHeaders(r);assert.equal(html.replace(/<form data-karic-logout[\s\S]*?<\/form>/,''),p.html);results.push({id:p.id,authorizedBodyIdentical:true,sha256:crypto.createHash('sha256').update(html).digest('hex')});const clean=await request(p.route);assert.ok((await clean.text()).includes('type="password"'));privateHeaders(clean);}
+ for(const image of images){const r=await request(image.route,{headers:{Cookie:cookie}});privateHeaders(r);if(image.groups.includes(group)){assert.equal(r.status,200);assert.equal(r.headers.get('Content-Type'),image.mime);const bytes=Buffer.from(await r.arrayBuffer()),sha256=crypto.createHash('sha256').update(bytes).digest('hex');assert.equal(bytes.length,image.bytes);assert.equal(sha256,image.sha256);imageResults.push({id:image.id,group,sha256,originalBytesIdentical:true});}else assert.equal(r.status,403);}
+ const other=pages.find(p=>p.group!==group);assert.ok((await (await request(other.route,{headers:{Cookie:cookie}})).text()).includes('type="password"'));
+ const logout=await post({action:'logout'},{Cookie:cookie});assert.equal(logout.status,303);assert.match(logout.headers.get('Set-Cookie'),/Max-Age=0/);
+}
+const sources=[];for(const route of ['/private-pages.js','/private-images.js','/acces-prive.js','/worker.js','/serveur-prive/private-pages.js','/serveur-prive/pages/41.html','/serveur-prive/images-originaux/electric-dreams-v2.png','/lesmondesdekaric.WordPress.2026-12-20.xml']){const r=await request(route);sources.push({route,status:r.status});assert.equal(r.status,404);}
+const report={url:origin,passed:true,privatePages:results.length,scenarioGroups:groups.length,results,privateImages:images.length,imageResults,anonymousImagesDenied:true,crossGroupImagesDenied:true,sourceProbes:sources,passwordValuesRecorded:false,privateBodiesSaved:false,cacheDisabled:true};json(path.join(root,customDomain?'verification-acces-prive-domaine.json':origin==='https://les-mondes-de-karic.david-mot.workers.dev'?'verification-acces-prive-production.json':'verification-acces-prive-apercu.json'),report);console.log(JSON.stringify({url:origin,passed:true,privatePages:results.length,scenarioGroups:groups.length,privateImages:images.length,authorizedImageChecks:imageResults.length,passwordValuesRecorded:false,cacheDisabled:true}));

@@ -1,10 +1,29 @@
 {
   "version": 1,
   "game": {"name": "", "slug": "", "description": "", "setting": "", "tone": ""},
-  "wordpress": {"siteUrl": null, "parentPageId": null},
+  "hosting": {"provider": "cloudflare", "siteUrl": null, "category": "", "route": null},
+  "site": {"name": "les Mondes de Karic"},
+  "navigation": {"groups": []},
+  "portal": {"referenceSlug": null},
   "design": {"background": "#101521", "surface": "#171e2e", "text": "#f4f1ea", "accent": "#d99b52", "headingFont": "Manrope", "bodyFont": "Manrope", "illustration": ""},
-  "media": {"videoUrl": null, "podcastUrl": null},
+  "media": {"videoUrl": null, "videoTitle": null, "podcastUrl": null, "podcastTitle": null},
   "resources": [],
-  "player": {"enabled": false, "documentation": [], "steps": []},
+  "player": {
+    "enabled": false,
+    "documentation": [],
+    "steps": [],
+    "sections": [
+      {"id":"connexion","title":"Rejoindre la table","paragraphs":[]},
+      {"id":"fiche","title":"Votre fiche","paragraphs":[]},
+      {"id":"actions","title":"Agir avec les outils de ce jeu","paragraphs":[]},
+      {"id":"meneur","title":"Ce que le meneur garde","paragraphs":[]},
+      {"id":"quitter","title":"Terminer la séance","paragraphs":[]}
+    ],
+    "manuals": [
+      {"role":"game","title":"Le manuel du joueur pour ce jeu","file":"","complete":false},
+      {"role":"common","title":"Les gestes communs de la tablette","file":"","complete":false}
+    ],
+    "screenshots": []
+  },
   "campaigns": []
 }

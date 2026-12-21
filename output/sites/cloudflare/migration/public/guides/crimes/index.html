@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Crimes — Manuel de référence interactif des règles (Belle Époque)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Semantic */
+      --positive: #1f6b47;
+      --warning: #8a5600;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      text-align: left;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.18;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .prose-lead {
+      font-size: clamp(1.1875rem, 1.08rem + 0.4vw, 1.375rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tabular-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+    .masthead-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead-nav a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Columns (Broadsheet Treatment 3) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin-top: var(--space-lg);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .columns-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .columns-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .kpi-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Section Structure */
+    .section-block {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .editorial-aside {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+
+    /* Pull quotes */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      line-height: 1.42;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Filled newsprint panels (reserved for interactive tools) */
+    .tool-panel {
+      background-color: var(--surface-container-low);
+      border: var(--rule-ink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .tool-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-sm);
+    }
+    .tool-panel-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Form Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .field select {
+      padding-right: 2rem;
+    }
+    .field input:focus-visible,
+    .field select:focus-visible {
+      border-color: var(--primary);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dice Display */
+    .dice-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-column);
+      min-height: 76px;
+    }
+    .die-tile {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--outline);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      position: relative;
+    }
+    .die-tile.die-kept {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .die-tile.die-excess {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .die-sub {
+      font-family: var(--font-label);
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    /* Status Banners (on --background or --surface-container-low) */
+    .verdict-box {
+      border-left: 4px solid var(--outline);
+      background-color: var(--background);
+      padding: var(--space-md);
+    }
+    .verdict-box.verdict-success { border-left-color: var(--positive); }
+    .verdict-box.verdict-warn { border-left-color: var(--warning); }
+    .verdict-box.verdict-danger { border-left-color: var(--error); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.96875rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+    }
+    table.broadsheet-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table th.num,
+    table.broadsheet-table td.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      padding-right: 0;
+    }
+
+    /* Gauges */
+    .meter-track {
+      width: 100%;
+      height: 14px;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.meter-teal { background-color: var(--secondary); }
+    .meter-fill.meter-ochre { background-color: var(--data-4); }
+    .meter-fill.meter-danger { background-color: var(--error); }
+
+    /* SVG Charts */
+    .chart-frame {
+      background-color: var(--background);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      min-height: 240px;
+    }
+    .chart-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-gridline { stroke: var(--outline-variant); stroke-width: 1; }
+    .svg-baseline { stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-axis-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-surface-variant);
+    }
+    .svg-series-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* List styling */
+    ul.editorial-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    ul.editorial-list li {
+      padding-left: var(--space-xs);
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) 0;
+    }
+    details.inline-drawer summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+    details.inline-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Character Summary Strip */
+    .dossier-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-ink);
+      padding: var(--space-md);
+    }
+
+    /* Log feed */
+    .log-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .log-list li {
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Responsive Container Queries & Mobile Breakpoints */
+    .tool-container { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .tool-panel { padding: var(--space-md); }
+    }
+
+    @media (max-width: 820px) {
+      .editorial-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .editorial-aside {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+      .columns, .columns-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .columns > * {
+        border-left: 0;
+        padding: var(--space-xs) 0;
+        border-bottom: var(--rule-column);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns, .columns-2, .columns-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .masthead-line {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span>Crimes · Manuel de l’Enquêteur</span>
+        <span>Système &amp; Règles de Jeu</span>
+        <span>Paris · Belle Époque (1898–1914)</span>
+      </div>
+
+      <h1>Les Règles de <em>Crimes</em> : Enquête, Folie et Déchéance</h1>
+      <p class="prose-lead">
+        Synthèse interactive du système de jeu issu du <em>Manuel de l’Enquêteur</em> : résolution des tests
+        <em>Potentiel GARDE Compétence</em> aux dés à dix faces, création du personnage, moteur des Passions,
+        dégradation physique et psychique jusqu’à la Déchéance, gestion du combat et mécanique des Points d’Enquête.
+      </p>
+
+      <div class="columns" aria-label="Repères du système">
+        <div>
+          <span class="tag">Résolution</span>
+          <div class="kpi-value">D10 · GARDE</div>
+          <div class="kpi-note">Lancer autant de D10 que de Potentiel ; conserver jusqu’à la limite de Compétence.</div>
+        </div>
+        <div>
+          <span class="tag">Santé Mentale</span>
+          <div class="kpi-value">3 Paliers</div>
+          <div class="kpi-note">Angoisse immédiate, Névrose cumulative et Psychose menant aux états de folie.</div>
+        </div>
+        <div>
+          <span class="tag">Investigation</span>
+          <div class="kpi-value">5 Styles</div>
+          <div class="kpi-note">Points d’Enquête dédiés à la quête d’indices et aux scènes emblématiques.</div>
+        </div>
+        <div>
+          <span class="tag">Principe Fondateur</span>
+          <div class="kpi-value">Déchéance</div>
+          <div class="kpi-note">Tout crime ou déviance entraîne dégénérescence du corps, folie ou malédiction.</div>
+        </div>
+      </div>
+
+      <nav class="masthead-nav" aria-label="Navigation des chapitres">
+        <a href="#principes">01. Principes</a>
+        <a href="#creation">02. Création</a>
+        <a href="#resolution">03. Tests D10</a>
+        <a href="#passions">04. Passions &amp; Dépassement</a>
+        <a href="#sante-physique">05. Santé Physique</a>
+        <a href="#sante-mentale">06. Santé Mentale</a>
+        <a href="#combat">07. Combat &amp; Armes</a>
+        <a href="#investigation">08. Investigation</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: PRINCIPES FONDATEURS -->
+    <section id="principes" class="section-block reveal-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre I · Esprit du jeu &amp; Arbitrage</span>
+        <h2>Un jeu d’enquête historique sous le sceau de la Déchéance</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            <strong>Crimes</strong> est un jeu de rôle historique ancré au cœur de la Belle Époque (principalement entre
+            1898 et 1914) et inscrit dans la tradition des littératures classique, fantastique et horrifique du
+            XIX<sup>e</sup> siècle. Derrière la vitrine étincelante du Progrès, des Expositions universelles et de la
+            Fée Électricité, la société apparaît écartelée entre un optimisme scientifique sans limites et une mélancolie
+            fin-de-siècle rongée par la pauvreté, l’affairisme et les sciences maudites.
+          </p>
+          <p>
+            Le fait criminel constitue le sujet central du jeu, régi par une loi implacable : <strong>la Déchéance</strong>.
+            Selon ce principe fondateur, tout responsable d’un acte criminel — qu’il s’agisse d’un homme, d’une société
+            ou d’une civilisation — doit en payer le prix par une décadence progressive : dégénérescence du corps, folie
+            ou autre malédiction.
+          </p>
+          <p>
+            À la table, 3 à 6 joueurs incarnent des Personnages-Joueurs (PJ) confrontés aux enquêtes orchestrées par le
+            Meneur. L’objectif ne consiste pas à « gagner » au sens sportif du terme, mais à accomplir un <em>Voyage
+            Intérieur</em> : mesurer l’évolution sociale de son alter ego, la solidité de son équilibre psychologique et
+            sa confrontation aux faits criminels ou surnaturels.
+          </p>
+        </div>
+
+        <aside class="editorial-aside">
+          <span class="tag">Matériel &amp; Convention</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Les outils de la table</h3>
+          <ul class="editorial-list">
+            <li><strong>Dés à 10 faces (D10) :</strong> notés <code>xD</code>, ils simulent l’ensemble des actions et oppositions.</li>
+            <li><strong>Feuille de personnage :</strong> consigne Potentiels, Compétences, Tempérament, Passions, Angoisse, Névrose et Blessures.</li>
+            <li><strong>Écran du Meneur :</strong> dissimule le scénario et les fiches de PNJ tout en offrant un pense-bête des règles.</li>
+            <li><strong>Aides de jeu :</strong> fac-similés de dossiers de police, plans de Paris, coupures de presse et lettres manuscrites.</li>
+          </ul>
+          <blockquote class="pull-quote">
+            « L’issue d’une enquête passe parfois par une histoire qui se finit mal… Il n’y a qu’en jeu de rôle qu’on a droit à une deuxième chance. »
+            <cite>Chapitre 1 &amp; Préface — Manuel de l’Enquêteur</cite>
+          </blockquote>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CREATION DE PERSONNAGE -->
+    <section id="creation" class="section-block reveal-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre II · Chapitre 4 du Manuel</span>
+        <h2>Création de personnage : Identité, Deux Mesures et Psychologie</h2>
+      </div>
+
+      <p>
+        La genèse d’un enquêteur suit un cheminement précis conçu pour ancrer le personnage dans la société très
+        hiérarchisée de la Belle Époque et l’intégrer à une équipe viable. Chaque étape articule des choix narratifs
+        (origine, milieu, tabous) et des paramètres techniques chiffrés.
+      </p>
+
+      <div class="columns columns-3">
+        <div>
+          <span class="tag">Étapes 1 &amp; 2</span>
+          <h3>Identité &amp; Deux Mesures</h3>
+          <p style="margin-top: var(--space-xs);">
+            On définit d’abord le <strong>genre</strong>, le <strong>concept</strong>, le <strong>sexe et l’âge</strong>
+            (sources d’intrigues spécifiques), les <strong>origines</strong> et le <strong>nom</strong>. Vient ensuite la
+            <strong>profession</strong>, traduite par deux mesures complémentaires : les <strong>Potentiels</strong>
+            (sommes de possibilités donnant le nombre de D10 lancés) et les <strong>Compétences</strong> (maîtrise
+            fixant le seuil de réussite et le nombre de dés conservés).
+          </p>
+        </div>
+        <div>
+          <span class="tag">Étapes 3 &amp; 4</span>
+          <h3>Surface &amp; Profondeur</h3>
+          <p style="margin-top: var(--space-xs);">
+            La <strong>psychologie de surface</strong> fixe le <strong>Tempérament</strong> (seuil psychologique), une
+            <strong>Passion principale</strong>, des <strong>Passions secondaires</strong> et des <strong>Convictions</strong>.
+            La <strong>psychologie profonde</strong> dévoile les failles intimes : <strong>Soupapes psychotiques</strong>,
+            <strong>Jeux d’enfants</strong>, <strong>Tabous</strong>, <strong>Inclinaison psychotique</strong> et éventuelles
+            <strong>Déchéances</strong>.
+          </p>
+        </div>
+        <div>
+          <span class="tag">Étapes 5 &amp; 6</span>
+          <h3>Équipement, Contacts &amp; Style</h3>
+          <p style="margin-top: var(--space-xs);">
+            L’enquêteur reçoit son dotation parmi huit profils types, un <strong>indice de richesse</strong>, des
+            <strong>contacts universels et professionnels</strong>, puis choisit l’un des <strong>cinq styles d’enquêteur</strong>
+            qui lui octroie son capital de base de <strong>Points d’Enquête</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table" aria-label="Équipes types et profils d'équipement du Manuel">
+          <thead>
+            <tr>
+              <th>Profil d’équipement type</th>
+              <th>Position sociale Belle Époque</th>
+              <th>Équipes types associées</th>
+              <th>Atouts typiques d’enquête</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Le Dandy mondain</strong></td>
+              <td>Tout-Paris, rentier, salons et bois de Boulogne</td>
+              <td>Agence de Mme Cornelia</td>
+              <td>Réseau mondain, fortune, canne de promenade, étiquette</td>
+            </tr>
+            <tr>
+              <td><strong>La Fille de bonne famille</strong></td>
+              <td>Bourgeoisie ou noblesse, soumise au code familial</td>
+              <td>Agence de Mme Cornelia</td>
+              <td>Accès aux alcôves, salons, charité paroissiale, discrétion</td>
+            </tr>
+            <tr>
+              <td><strong>L’Enquêteur en mission</strong></td>
+              <td>Préfecture de police (Lépine) ou Sûreté Générale</td>
+              <td>Les experts de la préfecture</td>
+              <td>Mandat, commissariats, dossiers, révolver d’ordonnance</td>
+            </tr>
+            <tr>
+              <td><strong>Le Médecin / Aliéniste</strong></td>
+              <td>Hôpitaux (Salpêtrière, Hôtel-Dieu), médecine légale</td>
+              <td>Les anges de la médecine</td>
+              <td>Autopsies, trousse chirurgicale, savoir psychiatrique</td>
+            </tr>
+            <tr>
+              <td><strong>L’Ouvrier</strong></td>
+              <td>Faubourgs industriels, syndicats et Bourses du travail</td>
+              <td>Réseaux populaires</td>
+              <td>Connaissance du terrain, solidarité ouvrière, endurance</td>
+            </tr>
+            <tr>
+              <td><strong>Le Monte-en-l’air</strong></td>
+              <td>Bas-fonds parisiens, périphérie et fortifs</td>
+              <td>Indics &amp; marginaux</td>
+              <td>Infiltration, crochetage, argot des Apaches, filatures</td>
+            </tr>
+            <tr>
+              <td><strong>Le Prêtre</strong></td>
+              <td>Clergé gallican ou intransigeant, paroisses</td>
+              <td>Équipes mixtes / Église</td>
+              <td>Confessionnal, archives ecclésiastiques, lutte contre l’occulte</td>
+            </tr>
+            <tr>
+              <td><strong>Le Chasseur en Afrique</strong></td>
+              <td>Aventurier colonial, vétéran d’outre-mer</td>
+              <td>Agences privées</td>
+              <td>Armes longues, survie, sang-froid face au danger</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- OUTIL INTERACTIF #1 : CONSTRUCTEUR D'ENQUÊTEUR -->
+      <div class="tool-panel tool-container" id="builder-panel">
+        <div class="tool-panel-header">
+          <div>
+            <div class="tool-panel-kicker">Atelier interactif · Fiche préparatoire</div>
+            <h3>Configurer votre Enquêteur &amp; synchroniser les simulateurs</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="exportCharacterSheet()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              Exporter la fiche (.txt)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="handleGlobalReset(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="char-name">Nom de l’enquêteur</label>
+            <input type="text" id="char-name" value="Laure-Anne Rivière" oninput="updateCharacterField('name', this.value)">
+          </div>
+          <div class="field">
+            <label for="char-archetype">Profil d’équipement type</label>
+            <select id="char-archetype" onchange="applyArchetypePreset(this.value)">
+              <option value="Enquêteur en mission">Enquêteur en mission</option>
+              <option value="Médecin" selected>Médecin / Aliéniste</option>
+              <option value="Dandy mondain">Dandy mondain</option>
+              <option value="Fille de bonne famille">Fille de bonne famille</option>
+              <option value="Ouvrier">Ouvrier</option>
+              <option value="Monte-en-l’air">Monte-en-l’air</option>
+              <option value="Prêtre">Prêtre</option>
+              <option value="Chasseur en Afrique">Chasseur en Afrique</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="char-team">Équipe type</label>
+            <select id="char-team" onchange="updateCharacterField('team', this.value)">
+              <option value="Les experts de la préfecture">Les experts de la préfecture</option>
+              <option value="L’agence de Mme Cornelia">L’agence de Mme Cornelia</option>
+              <option value="Les anges de la médecine" selected>Les anges de la médecine</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="char-style">Style d’enquêteur</label>
+            <select id="char-style" onchange="updateCharacterStyle(this.value)">
+              <option value="Cartésien / Scientifique" selected>Cartésien / Scientifique (Légal &amp; Déduction)</option>
+              <option value="Limier de la Préfecture">Limier de la Préfecture (Terrain &amp; Procédure)</option>
+              <option value="Mondain / Relations">Mondain / Relations (Salons &amp; Influence)</option>
+              <option value="Fureteur des Bas-fonds">Fureteur des Bas-fonds (Rue &amp; Clandestinité)</option>
+              <option value="Occultiste / Mystique">Occultiste / Mystique (Ésotérisme &amp; Intuition)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="char-pot-phys">Potentiel Physique (1–6)</label>
+            <input type="number" id="char-pot-phys" min="1" max="6" value="3" oninput="updatePotentiel('phys', this.value)">
+          </div>
+          <div class="field">
+            <label for="char-pot-ment">Potentiel Mental (1–6)</label>
+            <input type="number" id="char-pot-ment" min="1" max="6" value="4" oninput="updatePotentiel('ment', this.value)">
+          </div>
+          <div class="field">
+            <label for="char-pot-soc">Potentiel Social (1–6)</label>
+            <input type="number" id="char-pot-soc" min="1" max="6" value="3" oninput="updatePotentiel('soc', this.value)">
+          </div>
+          <div class="field">
+            <label for="char-temper">Tempérament (Seuil psychologique, 3–12)</label>
+            <input type="number" id="char-temper" min="3" max="12" value="7" oninput="updateTemperament(this.value)">
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="char-passion">Passion principale</label>
+            <input type="text" id="char-passion" value="Comprendre les racines de la folie criminelle" oninput="updateCharacterField('passion', this.value)">
+          </div>
+          <div class="field">
+            <label for="char-conviction">Conviction directrice</label>
+            <input type="text" id="char-conviction" value="Le discernement doit primer sur le châtiment aveugle" oninput="updateCharacterField('conviction', this.value)">
+          </div>
+          <div class="field">
+            <label for="char-taboo">Tabou / Soupape psychotique</label>
+            <input type="text" id="char-taboo" value="Tabou : Mutilation sur sujet vivant · Soupape : Thé &amp; écriture clinique" oninput="updateCharacterField('taboo', this.value)">
+          </div>
+        </div>
+
+        <div class="dossier-summary" id="char-summary-strip" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SYSTEME DE RESOLUTION -->
+    <section id="resolution" class="section-block reveal-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre III · Mécanique centrale</span>
+        <h2>Résolution des tests : <em>Potentiel GARDE Compétence</em></h2>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Dans <em>Crimes</em>, toute action incertaine se résout par une formule unique : <strong>Potentiel GARDE
+            Compétence</strong>. Le <strong>Potentiel</strong> sollicité (Physique, Mental ou Social, réduit d’éventuels
+            malus de blessure, fatigue ou trouble mental) indique combien de <strong>dés à 10 faces (D10)</strong> le
+            joueur lance simultanément.
+          </p>
+          <p>
+            La <strong>Compétence</strong> mobilisée gouverne deux paramètres décisifs : le <strong>seuil de
+            réussite</strong> que chaque dé doit égaler ou dépasser, et la limite de <strong>GARDE</strong>, soit le
+            nombre maximal de dés réussis qu’il est permis de conserver. Enfin, le Meneur fixe le niveau d’exigence en
+            <strong>nombre de réussites requises</strong> (1 pour une action courante, 2 ou davantage pour une prouesse).
+          </p>
+          <p>
+            Selon les circonstances, le Chapitre 5 distingue quatre modalités :
+          </p>
+          <ul class="editorial-list">
+            <li><strong>Tests simples :</strong> atteindre au moins le nombre de réussites fixé par le Meneur.</li>
+            <li><strong>Tests en opposition :</strong> les protagonistes lancent chacun leur pool et comparent leurs réussites conservées.</li>
+            <li><strong>Actions de groupe :</strong> plusieurs enquêteurs conjuguent leurs efforts sur une même tâche.</li>
+            <li><strong>Tests prolongés (réussites retardées) :</strong> accumuler un total de réussites sur plusieurs intervalles de temps (filature, décryptage, expertise médico-légale).</li>
+          </ul>
+        </div>
+
+        <aside class="editorial-aside">
+          <span class="tag">Cas du Manuel · Train Paris-Nice</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">La poursuite de la malle bleue</h3>
+          <p>
+            Dans l’exemple d’ouverture du Chapitre 1, une caisse s’ouvre sur le quai et révèle une jeune femme
+            ensanglantée. Laure-Anne Rivière et Eugène Giquel s’élancent à la poursuite des deux porteurs en fuite.
+          </p>
+          <p>
+            Laure-Anne possède un <strong>Potentiel Physique de 3</strong> (3D10 lancés), mais <strong>0 en Sport</strong> :
+            l’absence de maîtrise impose un <strong>seuil de 9+</strong> (« faire plus de 9 », un 9 comptant déjà comme
+            réussite) et <strong>1 seul dé gardé</strong>. Or le Meneur exige <strong>2 réussites</strong> pour
+            rattraper les fuyards en robe de voyage : l’échec est mathématiquement inévitable sans aide ni dépassement.
+          </p>
+          <p>
+            Eugène obtient un <strong>9</strong> (1 réussite conservée), mais les deux PNJ réussissent également leur test
+            en opposition : ils disparaissent dans la foule.
+          </p>
+        </aside>
+      </div>
+
+      <!-- OUTIL INTERACTIF #2 : SIMULATEUR D10 + PROBABILITES -->
+      <div class="tool-panel tool-container" id="dice-panel">
+        <div class="tool-panel-header">
+          <div>
+            <div class="tool-panel-kicker">Simulateur de résolution · Potentiel GARDE Compétence</div>
+            <h3>Banc d’essai D10 et distribution exacte des chances de réussite</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="loadExampleChase()">
+              Charger l’exemple du train (3D · 9+ · garde 1)
+            </button>
+            <button type="button" class="btn btn-primary" onclick="rollCrimesDice()">
+              <i data-lucide="dices" aria-hidden="true"></i>
+              Lancer les D10
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="roll-pot-source">Potentiel utilisé</label>
+            <select id="roll-pot-source" onchange="syncRollFromCharacter(this.value)">
+              <option value="phys">Potentiel Physique</option>
+              <option value="ment">Potentiel Mental</option>
+              <option value="soc">Potentiel Social</option>
+              <option value="custom">Valeur libre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="roll-dice-count">Dés lancés (Potentiel effectif : <span id="lbl-dice-count">3</span>D10)</label>
+            <input type="range" id="roll-dice-count" min="1" max="8" value="3" oninput="updateRollSlider('dice', this.value)">
+          </div>
+          <div class="field">
+            <label for="roll-keep">Dés conservés max (GARDE)</label>
+            <select id="roll-keep" onchange="updateRollParam('keep', this.value)">
+              <option value="1" selected>Garde 1 dé (ex. Compétence 0)</option>
+              <option value="2">Garde 2 dés</option>
+              <option value="3">Garde 3 dés</option>
+              <option value="4">Garde 4 dés</option>
+              <option value="5">Garde 5 dés</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="roll-threshold">Seuil de réussite sur chaque D10</label>
+            <select id="roll-threshold" onchange="updateRollParam('threshold', this.value)">
+              <option value="10">10 uniquement (10 % par dé)</option>
+              <option value="9" selected>9+ · 9 ou 10 (Compétence 0 du Manuel)</option>
+              <option value="8">8+ · 8 à 10 (30 % par dé)</option>
+              <option value="7">7+ · 7 à 10 (40 % par dé)</option>
+              <option value="6">6+ · 6 à 10 (50 % par dé)</option>
+              <option value="5">5+ · 5 à 10 (60 % par dé)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="roll-target">Difficulté (réussites exigées)</label>
+            <select id="roll-target" onchange="updateRollParam('target', this.value)">
+              <option value="1">1 réussite (action courante)</option>
+              <option value="2" selected>2 réussites (action difficile)</option>
+              <option value="3">3 réussites (exploit)</option>
+              <option value="4">4 réussites (exceptionnel)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="roll-mode">Modalité &amp; Dépassement</label>
+            <select id="roll-mode" onchange="updateRollParam('mode', this.value)">
+              <option value="simple" selected>Test simple</option>
+              <option value="opposed">Test en opposition (vs PNJ 3D · 8+ · garde 2)</option>
+              <option value="push">Se dépasser (+1D10 au prix de +1 Fatigue)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="roll-malus-banner" class="verdict-box verdict-warn" style="display: none;"></div>
+
+        <div>
+          <div class="label-voice" style="margin-bottom: var(--space-xs); color: var(--on-surface-variant);">
+            Plateau des D10 (les dés sur fond carmin sont retenus au titre de la GARDE)
+          </div>
+          <div class="dice-tray" id="dice-tray" aria-live="polite">
+            <span>Cliquez sur « Lancer les D10 » pour simuler un test selon vos paramètres actuels.</span>
+          </div>
+        </div>
+
+        <div class="verdict-box" id="dice-verdict" aria-live="polite">
+          <strong>En attente de jet.</strong> Réglez le Potentiel, le seuil, la GARDE et la difficulté ci-dessus.
+        </div>
+
+        <div class="editorial-split">
+          <div class="chart-frame">
+            <div class="label-voice" style="margin-bottom: var(--space-xs); color: var(--on-surface);">
+              Probabilité mathématique de réussite selon le Potentiel (1 à 6 D10)
+            </div>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);" id="prob-subtitle">
+              Calcul exact pour le seuil et la GARDE sélectionnés.
+            </p>
+            <div id="prob-chart-container" style="min-height: 210px;"></div>
+          </div>
+
+          <div>
+            <div class="label-voice" style="margin-bottom: var(--space-xs); color: var(--on-surface);">
+              Journal des derniers lancers
+            </div>
+            <ul class="log-list" id="roll-history">
+              <li>Aucun jet enregistré pour le moment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PASSIONS, CONVICTIONS & DEPASSEMENT -->
+    <section id="passions" class="section-block reveal-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre IV · Moteurs intérieurs &amp; Prise de risque</span>
+        <h2>Passions, Convictions, Tentation du néant et Dépassement</h2>
+      </div>
+
+      <div class="columns columns-2">
+        <div>
+          <span class="tag">Psychologie de surface</span>
+          <h3>Tempérament, Passions et Convictions</h3>
+          <p style="margin-top: var(--space-sm);">
+            Le <strong>Tempérament</strong> constitue le seuil d’équilibre de la psychologie du personnage. Autour de ce
+            socle gravitent ses <strong>Passions</strong> (une Passion principale et des Passions secondaires) ainsi que
+            ses <strong>Convictions</strong> (morales, politiques, religieuses ou scientifiques).
+          </p>
+          <p>
+            L’interprétation des Passions et des Convictions n’est pas qu’un ornement narratif : dans le Paris de 1900,
+            divisé par l’Affaire Dreyfus, la question ouvrière, la laïcité et les clivages de classe, ces élans dictent
+            les réactions des personnages — comme le taxidermiste Eugène Giquel s’enflammant pour la peine de mort face à
+            l’aliéniste Laure-Anne Rivière — et conditionnent la réussite des <strong>interactions sociales</strong>.
+          </p>
+        </div>
+
+        <div>
+          <span class="tag">Prise de risques · Chapitre 5</span>
+          <h3>Se dépasser et Tentation du néant</h3>
+          <p style="margin-top: var(--space-sm);">
+            Lorsque les dés ordinaires ne suffisent plus face à une urgence vitale ou à une énigme obsédante,
+            l’enquêteur peut choisir de <strong>se dépasser</strong>. En puisant dans son énergie corporelle (au prix de
+            Fatigue), dans ses réserves nerveuses (au prix d’Angoisse) ou dans la flamme d’une <strong>Passion</strong>,
+            il force la chance pour accroître son potentiel d’action.
+          </p>
+          <p>
+            Ce recours rejoint la logique de la <strong>Tentation du néant et prise de risques</strong> : chaque
+            concession faite au danger, à l’obsession ou aux procédés extrêmes rapproche subtilement le personnage de
+            son point de rupture et de la spirale de la Déchéance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SANTE PHYSIQUE -->
+    <section id="sante-physique" class="section-block reveal-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre V · Atteintes au corps</span>
+        <h2>Santé physique : Fatigue, Épuisement, Blessures et Afflictions</h2>
+      </div>
+
+      <p>
+        Le corps d’un enquêteur de la Belle Époque subit une double pression : l’usure des veilles prolongées, des courses
+        nocturnes et du dépassement de soi, et la brutalité directe des mêlées, des armes à feu ou des contagions
+        urbaines. Le Chapitre 5 distingue les jauges d’usure graduelle des afflictions cliniques de l’époque.
+      </p>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table" aria-label="Atteintes à la santé physique dans Crimes">
+          <thead>
+            <tr>
+              <th>Atteinte physique</th>
+              <th>Origine en cours de partie</th>
+              <th>Effet mécanique principal</th>
+              <th>Récupération &amp; Risque</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fatigue</strong></td>
+              <td>Veilles nocturnes, marches forcées, efforts prolongés, fait de se dépasser</td>
+              <td>S’accumule progressivement jusqu’à entamer la disponibilité des Potentiels</td>
+              <td>Se résorbe par le repos et le sommeil régulier</td>
+            </tr>
+            <tr>
+              <td><strong>Épuisement</strong></td>
+              <td>Saturation de la Fatigue sans récupération ni répit</td>
+              <td>Pénalité directe sur les jets physiques et mentaux ; vulnérabilité accrue</td>
+              <td>Exige un repos prolongé et une mise à l’abri</td>
+            </tr>
+            <tr>
+              <td><strong>Blessures</strong></td>
+              <td>Coups de feu, lames, rixes de rue, chutes ou explosions</td>
+              <td>Paliers de gravité réduisant les capacités d’action jusqu’à l’inconscience</td>
+              <td>Soins médicaux, chirurgie ; issue fatale possible</td>
+            </tr>
+            <tr>
+              <td><strong>Maladies, Poisons &amp; Drogues</strong></td>
+              <td>Tuberculose, choléra, typhoïde, syphilis ; arsenic, cyanure ; opium, morphine, cocaïne</td>
+              <td>Afflictions chroniques, crises aiguës ou dépendance altérant corps et esprit</td>
+              <td>Antidotes, cures, instituts médicaux (Pasteur, Hôtel-Dieu)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- OUTIL INTERACTIF #3 : MONITEUR PHYSIQUE -->
+      <div class="tool-panel tool-container" id="phys-panel">
+        <div class="tool-panel-header">
+          <div>
+            <div class="tool-panel-kicker">Moniteur clinique · Corps de l’enquêteur</div>
+            <h3>Évaluer l’impact de la Fatigue, de l’Épuisement et des Blessures</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="applyPhysicalEvent('effort')">+1 Fatigue (Effort / Veille)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyPhysicalEvent('wound')">+1 Blessure (Choc / Tir)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyPhysicalEvent('rest')">Repos &amp; Soins (-2 / -1)</button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="phys-fatigue">Fatigue accumulée (0–6)</label>
+            <input type="range" id="phys-fatigue" min="0" max="6" value="1" oninput="setPhysicalValue('fatigue', this.value)">
+          </div>
+          <div class="field">
+            <label for="phys-exhaust">Épuisement (0–4)</label>
+            <input type="range" id="phys-exhaust" min="0" max="4" value="0" oninput="setPhysicalValue('exhaust', this.value)">
+          </div>
+          <div class="field">
+            <label for="phys-wounds">Blessures subies (0–5)</label>
+            <input type="range" id="phys-wounds" min="0" max="5" value="0" oninput="setPhysicalValue('wounds', this.value)">
+          </div>
+          <div class="field">
+            <label for="phys-affliction">Affliction / Substance (1900)</label>
+            <select id="phys-affliction" onchange="setPhysicalValue('affliction', this.value)">
+              <option value="Aucune" selected>Aucune affliction active</option>
+              <option value="Fumerie d’opium / Morphine">Usage d’opium ou de morphine (torpeur, accoutumance)</option>
+              <option value="Cocaïne médicale">Cocaïne (sursaut nerveux suivi d’effondrement)</option>
+              <option value="Tuberculose / Fièvre typhoïde">Maladie infectieuse (tuberculose, typhoïde)</option>
+              <option value="Intoxication (arsenic / gaz)">Empoisonnement lent ou aigu</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="columns columns-3" style="margin-top: 0;">
+          <div>
+            <span class="label-voice" style="color: var(--on-surface);">Fatigue : <span id="val-fatigue">1</span> / 6</span>
+            <div class="meter-track" style="margin-top: var(--space-xs);"><div class="meter-fill meter-ochre" id="bar-fatigue" style="width: 17%;"></div></div>
+          </div>
+          <div>
+            <span class="label-voice" style="color: var(--on-surface);">Épuisement : <span id="val-exhaust">0</span> / 4</span>
+            <div class="meter-track" style="margin-top: var(--space-xs);"><div class="meter-fill meter-teal" id="bar-exhaust" style="width: 0%;"></div></div>
+          </div>
+          <div>
+            <span class="label-voice" style="color: var(--on-surface);">Blessures : <span id="val-wounds">0</span> / 5</span>
+            <div class="meter-track" style="margin-top: var(--space-xs);"><div class="meter-fill meter-danger" id="bar-wounds" style="width: 0%;"></div></div>
+          </div>
+        </div>
+
+        <div class="verdict-box" id="phys-diagnosis" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SANTE MENTALE & DECHEANCE -->
+    <section id="sante-mentale" class="section-block reveal-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre VI · Psychologie profonde &amp; Malédiction</span>
+        <h2>Santé mentale : Angoisse, Névrose, Psychose, Folies et Déchéance</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Dans <em>Crimes</em>, l’horreur du meurtre, la laideur des bas-fonds et la confrontation avec « la boue de
+            l’occultisme » rongent l’équilibre psychique selon une mécanique en trois temps, illustrée dès la scène du
+            wagon dans le Chapitre 1 : <em>« À la seule vue du corps, vous gagnez chacun 2 points d’angoisse et donc de
+            névrose. »</em>
+          </p>
+          <ul class="editorial-list">
+            <li><strong>Angoisse :</strong> choc émotionnel immédiat face à l’insoutenable. Elle s’élève brusquement en scène et se répercute directement sur la Névrose.</li>
+            <li><strong>Névrose :</strong> tension nerveuse accumulée. Plus la Névrose progresse face au <strong>Tempérament</strong> du personnage, plus celui-ci devient impressionnable et susceptible de perdre le contrôle (« péter les plombs » rapidement).</li>
+            <li><strong>Psychose :</strong> rupture profonde de l’appareil psychique. Elle révèle l’<strong>Inclinaison psychotique</strong> du personnage et déclenche des <strong>États de folie</strong> (répertoriés dans l’inventaire alphabétique des folies du Manuel).</li>
+          </ul>
+        </div>
+
+        <aside class="editorial-aside">
+          <span class="tag">Régulateurs &amp; Châtiment</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Soupapes, Tabous et Déchéance</h3>
+          <p>
+            Pour contenir cette montée de l’effroi, l’enquêteur s’appuie sur son <strong>Innocence</strong> résiduelle
+            et sur ses <strong>Soupapes psychotiques</strong> — rituels ou exutoires intimes qui relâchent la pression
+            sans tout briser. À l’inverse, la violation d’un <strong>Tabou</strong> personnel précipite l’effondrement.
+          </p>
+          <p>
+            Au bout du chemin rôde <strong>la Déchéance</strong> : quiconque franchit la ligne du crime ou s’abandonne
+            aux arts interdits en porte les stigmates irréversibles — flétrissure physique, aliénation ou malédiction.
+          </p>
+        </aside>
+      </div>
+
+      <!-- OUTIL INTERACTIF #4 : SIMULATEUR DE SPIRALE PSYCHIQUE -->
+      <div class="tool-panel tool-container" id="mental-panel">
+        <div class="tool-panel-header">
+          <div>
+            <div class="tool-panel-kicker">Simulateur psychique · Tempérament actuel : <span id="mental-temper-display">7</span></div>
+            <h3>Simuler l’enchaînement Angoisse → Névrose → Psychose → Déchéance</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="triggerMentalEvent('corpse')">
+              Corps mutilé (+2 Angoisse / +2 Névrose)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="triggerMentalEvent('occult')">
+              Révélation occulte (+3 / +3)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="triggerMentalEvent('taboo')">
+              Tabou brisé (+1 Psychose)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="triggerMentalEvent('valve')">
+              Soupape psychotique (-2 Angoisse)
+            </button>
+            <button type="button" class="btn btn-primary" onclick="triggerMentalEvent('crime')">
+              Acte criminel (+1 Déchéance)
+            </button>
+          </div>
+        </div>
+
+        <div class="columns columns-4" style="margin-top: 0;">
+          <div>
+            <span class="label-voice" style="color: var(--on-surface);">Angoisse : <span id="val-angoisse">0</span> / 10</span>
+            <div class="meter-track" style="margin-top: var(--space-xs);"><div class="meter-fill meter-ochre" id="bar-angoisse" style="width: 0%;"></div></div>
+          </div>
+          <div>
+            <span class="label-voice" style="color: var(--on-surface);">Névrose : <span id="val-nevrose">0</span> / <span id="lbl-nevrose-cap">7</span></span>
+            <div class="meter-track" style="margin-top: var(--space-xs);"><div class="meter-fill" id="bar-nevrose" style="width: 0%;"></div></div>
+          </div>
+          <div>
+            <span class="label-voice" style="color: var(--on-surface);">Psychose : <span id="val-psychose">0</span> / 5</span>
+            <div class="meter-track" style="margin-top: var(--space-xs);"><div class="meter-fill meter-danger" id="bar-psychose" style="width: 0%;"></div></div>
+          </div>
+          <div>
+            <span class="label-voice" style="color: var(--on-surface);">Déchéance : <span id="val-decheance">0</span> / 5</span>
+            <div class="meter-track" style="margin-top: var(--space-xs);"><div class="meter-fill meter-teal" id="bar-decheance" style="width: 0%;"></div></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="triggerMentalEvent('calm')">Répit / Calmer l’angoisse (-1)</button>
+          <button type="button" class="btn btn-secondary" onclick="triggerMentalEvent('reset')">Réinitialiser l’état mental</button>
+        </div>
+
+        <div class="verdict-box" id="mental-diagnosis" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: COMBAT ET ARMES A FEU -->
+    <section id="combat" class="section-block reveal-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre VII · Affrontements à la Belle Époque</span>
+        <h2>Combat, Armes à feu et Affrontements de rue</h2>
+      </div>
+
+      <p>
+        À Paris, l’affrontement physique demeure l’ultime recours — qu’il s’agisse d’un duel clandestin à l’orée du bois
+        de Boulogne, d’une embuscade nocturne tendue par des Apaches armés de coupe-choux ou d’une interpellation
+        musclée. Le Chapitre 5 structure le combat en quatre séquences complémentaires.
+      </p>
+
+      <div class="columns">
+        <div>
+          <span class="tag">Phase 1</span>
+          <h3>Initiative</h3>
+          <p style="margin-top: var(--space-xs);">
+            Détermine l’ordre d’action des protagonistes à l’instant où l’échange devient critique, favorisant le sang-froid
+            et la promptitude.
+          </p>
+        </div>
+        <div>
+          <span class="tag">Phase 2</span>
+          <h3>Combat à distance</h3>
+          <p style="margin-top: var(--space-xs);">
+            Régit les armes à feu de la Belle Époque (revolvers, premiers automatiques, fusils) : ligne de mire,
+            couvert, portée utile et gestion des munitions.
+          </p>
+        </div>
+        <div>
+          <span class="tag">Phase 3</span>
+          <h3>Résolution des mêlées</h3>
+          <p style="margin-top: var(--space-xs);">
+            Encadre le corps à corps, les cannes de défense, lames de duel et couteaux via des échanges en opposition
+            où la maîtrise technique protège autant qu’elle frappe.
+          </p>
+        </div>
+        <div>
+          <span class="tag">Phase 4</span>
+          <h3>Combat entre groupes</h3>
+          <p style="margin-top: var(--space-xs);">
+            Permet de gérer les heurts collectifs (rixes place de la Bastille, assauts de bandes ou interventions de
+            brigades) sans ralentir la scène.
+          </p>
+        </div>
+      </div>
+
+      <!-- OUTIL INTERACTIF #5 : ARSENAL FILTRABLE -->
+      <div class="tool-panel tool-container" id="weapons-panel">
+        <div class="tool-panel-header">
+          <div>
+            <div class="tool-panel-kicker">Répertoire de la Belle Époque · Chapitres 2, 4 &amp; Préface</div>
+            <h3>Armes blanches, cannes et armes à feu de 1898–1914</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Filtrer les armes par catégorie">
+            <button type="button" class="btn btn-secondary" id="flt-all" aria-pressed="true" onclick="filterWeapons('all')">Toutes</button>
+            <button type="button" class="btn btn-secondary" id="flt-poing" aria-pressed="false" onclick="filterWeapons('poing')">Armes de poing</button>
+            <button type="button" class="btn btn-secondary" id="flt-melee" aria-pressed="false" onclick="filterWeapons('melee')">Mêlée &amp; Canne</button>
+            <button type="button" class="btn btn-secondary" id="flt-longue" aria-pressed="false" onclick="filterWeapons('longue')">Armes longues</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="broadsheet-table" aria-label="Arsenal historique de la Belle Époque">
+            <thead>
+              <tr>
+                <th>Arme</th>
+                <th>Catégorie</th>
+                <th>Usage &amp; Portée</th>
+                <th>Port social à Paris</th>
+                <th>Usage typique</th>
+              </tr>
+            </thead>
+            <tbody id="weapons-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: SYSTEME D'INVESTIGATION -->
+    <section id="investigation" class="section-block reveal-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre VIII · Chapitres 4 &amp; 6 du Manuel</span>
+        <h2>Système d’investigation : Styles d’enquêteur et Points d’Enquête</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Parce qu’une enquête ne doit jamais s’enliser sur un simple jet de dés manqué, <em>Crimes</em> propose une
+            mécanique dédiée : les <strong>Points d’Enquête</strong>, complétés par une gestion alternative des
+            investigations au Chapitre 6. Dès la création, le joueur adopte l’un des <strong>cinq styles d’enquêteur</strong>
+            qui définit sa méthode de prédilection et fixe sa réserve initiale de Points d’Enquête.
+          </p>
+          <p>
+            Tout au long de la partie, les enquêteurs gagnent ou dépensent des Points d’Enquête pour sécuriser la
+            <strong>quête d’indices</strong>, orienter les <strong>scènes emblématiques</strong> (scène de crime,
+            examen médico-légal, interrogatoire, recherche d’archives) et solliciter les auxiliaires de la capitale
+            malgré la guerre sourde entre la Préfecture de police et la Sûreté générale.
+          </p>
+        </div>
+
+        <aside class="editorial-aside">
+          <span class="tag">Police scientifique · Chapitre 6</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Procédés de terrain (1900)</h3>
+          <ul class="editorial-list">
+            <li><strong>Lieux du crime :</strong> relevés, traces de pas, disposition des objets, recherche d’effraction.</li>
+            <li><strong>Examen rapide du corps :</strong> rigidité, lividités, plaies de défense ou marques rituelles.</li>
+            <li><strong>Incendies &amp; explosions :</strong> foyers, accélérants et attentats anarchistes.</li>
+            <li><strong>Contrefaçon &amp; Interrogatoires :</strong> analyse d’écritures, alibis et contradictions.</li>
+            <li><strong>Criminologie d’époque :</strong> débats entre théories héréditaires (Lombroso) et facteurs sociaux.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- OUTIL INTERACTIF #6 : GESTIONNAIRE DE POINTS D'ENQUETE -->
+      <div class="tool-panel tool-container" id="investigation-panel">
+        <div class="tool-panel-header">
+          <div>
+            <div class="tool-panel-kicker">Tableau d’investigation · Style actif : <span id="inv-style-name">Cartésien / Scientifique</span></div>
+            <h3>Dépenser et regagner des Points d’Enquête en scène emblématique</h3>
+          </div>
+          <div class="btn-row">
+            <span class="tabular-num" style="font-size: 1.35rem; margin-right: var(--space-sm);">
+              Points d’Enquête : <span id="inv-points-val">5</span>
+            </span>
+            <button type="button" class="btn btn-secondary" onclick="adjustInvestigationPoints(1)">+1 Indice clé trouvé</button>
+            <button type="button" class="btn btn-secondary" onclick="resetInvestigationPoints()">Recharger (début d’acte)</button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="inv-scene">Scène emblématique</label>
+            <select id="inv-scene" onchange="updateInvestigationScene(this.value)">
+              <option value="Gare Paris-Nice (Malle ensanglantée)">Gare Paris-Nice · La malle bleue tapissée de velours</option>
+              <option value="Fumerie d’opium des boulevards">Fumerie d’opium · Renseignement clandestin</option>
+              <option value="Institut médico-légal / Salpêtrière">Institut médico-légal · Examen du corps et sutures</option>
+              <option value="Salon occultiste / Cénacle">Salon occultiste · Manuscrits et séances spirites</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inv-action">Usage des Points d’Enquête (Chapitre 6)</label>
+            <select id="inv-action">
+              <option value="clue">Quête d’indice garanti (1 pt) — Découvrir un élément crucial sans blocage</option>
+              <option value="scene">Introduire un élément de scène emblématique (2 pts) — Témoin ou détail opportun</option>
+              <option value="expert">Auxiliaire / Expertise légiste accélérée (1 pt) — Mobiliser un contact spécialisé</option>
+              <option value="reroll">Relancer une piste perdue (2 pts) — Sauver un test d’investigation raté</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inv-action-btn">Exécuter l’action</label>
+            <button type="button" id="inv-action-btn" class="btn btn-primary" onclick="spendInvestigationPoint()">
+              Dépenser les Points d’Enquête
+            </button>
+          </div>
+        </div>
+
+        <div class="verdict-box" id="inv-feedback" aria-live="polite">
+          Choisissez une scène emblématique et un usage de Points d’Enquête pour simuler la progression d’une enquête.
+        </div>
+
+        <details class="inline-drawer">
+          <summary>Consulter les 5 styles d’enquêteur et leurs approches</summary>
+          <div class="table-wrap">
+            <table class="broadsheet-table" aria-label="Les cinq styles d'enquêteur">
+              <thead>
+                <tr>
+                  <th>Style d’enquêteur</th>
+                  <th>Méthode dominante</th>
+                  <th>Terrain privilégié</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cartésien / Scientifique</strong></td>
+                  <td>Analyse rationnelle, indices matériels, chimie et médecine légale</td>
+                  <td>Laboratoires, morgue, relevés balistiques</td>
+                </tr>
+                <tr>
+                  <td><strong>Limier de la Préfecture</strong></td>
+                  <td>Procédure, interrogatoires, fichiers, coordination policière</td>
+                  <td>Commissariats, Préfecture, Sûreté générale</td>
+                </tr>
+                <tr>
+                  <td><strong>Mondain / Relations</strong></td>
+                  <td>Cooptation, rumeurs de salon, pressions politiques et discrétion</td>
+                  <td>Tout-Paris, ambassades, cercles privés</td>
+                </tr>
+                <tr>
+                  <td><strong>Fureteur des Bas-fonds</strong></td>
+                  <td>Indicateurs, filatures nocturnes, lecture de l’argot et des gangs</td>
+                  <td>Faubourgs, estaminets, zones d’octroi, égouts</td>
+                </tr>
+                <tr>
+                  <td><strong>Occultiste / Mystique</strong></td>
+                  <td>Intuition, décodage symbolique, connaissance des loges ésotériques</td>
+                  <td>Cercles spirites, archives interdites, catacombes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- COLOPHON / SOURCES -->
+    <footer class="section-block" style="padding-bottom: var(--space-xl);">
+      <div class="editorial-split">
+        <div>
+          <span class="tag">Sources du carnet</span>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.9375rem;">
+            Synthèse élaborée à partir des extraits de <em>Crimes 2 — Manuel de l’Enquêteur</em> (Yann Lefebvre,
+            développé par Les Écuries d’Augias, édité par SYCKO, 2017 ; préface de Maxime Chattam) : sommaire complet
+            des chapitres 1 à 7, préambule et exemple de partie (<em>La symphonie des corps</em>, pp. 11–13), ainsi que
+            repères historiques et sociaux de la Belle Époque (1898–1914).
+          </p>
+        </div>
+        <div class="editorial-aside">
+          <span class="tag">Précision méthodologique</span>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.9375rem;">
+            Le simulateur D10 intègre directement la règle vérifiée du Chapitre 1 (à Compétence 0 : seuil 9+, 1 dé gardé)
+            et laisse l’utilisateur régler librement le seuil et la limite GARDE selon le rang exact de sa fiche de
+            personnage.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const WEAPONS_DATA = [
+      {
+        name: `Revolver d’ordonnance Modèle 1892 (8 mm)`,
+        cat: `poing`,
+        catLabel: `Arme de poing`,
+        range: `Courte à moyenne · Barillet 6 coups`,
+        port: `Réglementaire (police, officiers) ; suspect sans mandat`,
+        context: `Arme standard des forces de l’ordre et des inspecteurs de la Sûreté.`
+      },
+      {
+        name: `Revolver de poche / Bulldog`,
+        cat: `poing`,
+        catLabel: `Arme de poing`,
+        range: `Bout portant à courte · 5 ou 6 coups`,
+        port: `Facilement dissimulable en redingote ou réticule`,
+        context: `Très répandu pour la défense personnelle dans les quartiers peu sûrs.`
+      },
+      {
+        name: `Pistolet automatique (Browning 1900)`,
+        cat: `poing`,
+        catLabel: `Arme de poing`,
+        range: `Courte à moyenne · Chargeur amovible`,
+        port: `Compact et moderne ; prisé des agents et criminels aisés`,
+        context: `Symbole du progrès armurier au tournant de 1900.`
+      },
+      {
+        name: `Canne de promenade / Canne plombée ou épée`,
+        cat: `melee`,
+        catLabel: `Mêlée & Canne`,
+        range: `Allonge de mêlée · Arme contondante ou d’estoc`,
+        port: `Accessoire mondain parfaitement admis dans les salons et rues`,
+        context: `Compagne quotidienne de l’enquêteur, citée dès la préface.`
+      },
+      {
+        name: `Coupe-chou / Surin d’Apache`,
+        cat: `melee`,
+        catLabel: `Mêlée & Canne`,
+        range: `Corps à corps rapproché · Lame courte`,
+        port: `Totalement dissimulable ; signe des rôdeurs et bas-fonds`,
+        context: `Arme redoutée des rixes nocturnes contre les Apaches parisiens.`
+      },
+      {
+        name: `Épée de duel`,
+        cat: `melee`,
+        catLabel: `Mêlée & Canne`,
+        range: `Allonge de mêlée · Estoc précis`,
+        port: `Transportée en étui pour les réparations d’honneur à l’aube`,
+        context: `Utilisée lors des duels politiques ou mondains dans les bosquets parisiens.`
+      },
+      {
+        name: `Fusil d’infanterie Lebel (Modèle 1886)`,
+        cat: `longue`,
+        catLabel: `Arme longue`,
+        range: `Longue portée · Magasin tubulaire`,
+        port: `Militaire exclusivement ; impossible à dissimuler en ville`,
+        context: `Évoqué dans le Manuel lors de la répression de Fourmies (1891).`
+      },
+      {
+        name: `Carabine de chasse coloniale`,
+        cat: `longue`,
+        catLabel: `Arme longue`,
+        range: `Moyenne à longue portée · Gros calibre`,
+        port: `Justifiable en voyage ou chez un chasseur en Afrique, encombrante à Paris`,
+        context: `Arme de prédilection de l’archétype Chasseur en Afrique.`
+      }
+    ];
+
+    const ARCHETYPE_PRESETS = {
+      'Enquêteur en mission': { pot: { phys: 3, ment: 4, soc: 3 }, temper: 7, team: `Les experts de la préfecture`, style: `Limier de la Préfecture` },
+      'Médecin': { pot: { phys: 3, ment: 4, soc: 3 }, temper: 7, team: `Les anges de la médecine`, style: `Cartésien / Scientifique` },
+      'Dandy mondain': { pot: { phys: 3, ment: 3, soc: 4 }, temper: 6, team: `L’agence de Mme Cornelia`, style: `Mondain / Relations` },
+      'Fille de bonne famille': { pot: { phys: 2, ment: 4, soc: 4 }, temper: 6, team: `L’agence de Mme Cornelia`, style: `Mondain / Relations` },
+      'Ouvrier': { pot: { phys: 4, ment: 3, soc: 3 }, temper: 8, team: `Les experts de la préfecture`, style: `Fureteur des Bas-fonds` },
+      'Monte-en-l’air': { pot: { phys: 4, ment: 3, soc: 3 }, temper: 7, team: `L’agence de Mme Cornelia`, style: `Fureteur des Bas-fonds` },
+      'Prêtre': { pot: { phys: 2, ment: 4, soc: 4 }, temper: 8, team: `Les anges de la médecine`, style: `Occultiste / Mystique` },
+      'Chasseur en Afrique': { pot: { phys: 4, ment: 3, soc: 3 }, temper: 8, team: `L’agence de Mme Cornelia`, style: `Limier de la Préfecture` }
+    };
+
+    const DEFAULT_STATE = {
+      character: {
+        name: `Laure-Anne Rivière`,
+        archetype: `Médecin`,
+        team: `Les anges de la médecine`,
+        style: `Cartésien / Scientifique`,
+        pot: { phys: 3, ment: 4, soc: 3 },
+        temper: 7,
+        passion: `Comprendre les racines de la folie criminelle`,
+        conviction: `Le discernement doit primer sur le châtiment aveugle`,
+        taboo: `Tabou : Mutilation sur sujet vivant · Soupape : Thé & écriture clinique`
+      },
+      roll: {
+        source: `phys`,
+        diceCount: 3,
+        keep: 1,
+        threshold: 9,
+        target: 2,
+        mode: `simple`,
+        history: []
+      },
+      physical: {
+        fatigue: 1,
+        exhaust: 0,
+        wounds: 0,
+        affliction: `Aucune`
+      },
+      mental: {
+        angoisse: 0,
+        nevrose: 0,
+        psychose: 0,
+        decheance: 0
+      },
+      weaponsFilter: `all`,
+      investigation: {
+        points: 5,
+        scene: `Gare Paris-Nice (Malle ensanglantée)`
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function clampInt(val, min, max) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function getPhysicalMalus() {
+      let malus = 0;
+      if (appState.physical.fatigue >= 5) malus += 1;
+      malus += appState.physical.exhaust;
+      if (appState.physical.wounds >= 2 && appState.physical.wounds <= 3) malus += 1;
+      if (appState.physical.wounds >= 4) malus += 2;
+      return malus;
+    }
+
+    function renderCharacterSummary() {
+      const box = document.getElementById(`char-summary-strip`);
+      if (!box) return;
+      const c = appState.character;
+      box.innerHTML = `
+        <div>
+          <span class="label-voice" style="color: var(--primary);">Identité &amp; Équipe</span>
+          <div style="font-weight: 700; margin-top: 2px;">${escapeHtml(c.name || `Enquêteur anonyme`)}</div>
+          <div style="font-size: 0.9rem; color: var(--on-surface-variant);">${escapeHtml(c.archetype)} · ${escapeHtml(c.team)}</div>
+        </div>
+        <div>
+          <span class="label-voice" style="color: var(--primary);">Potentiels &amp; Tempérament</span>
+          <div class="tabular-num" style="margin-top: 2px;">PHY ${c.pot.phys} · MEN ${c.pot.ment} · SOC ${c.pot.soc}</div>
+          <div style="font-size: 0.9rem; color: var(--on-surface-variant);">Tempérament : ${c.temper} · Style : ${escapeHtml(c.style)}</div>
+        </div>
+        <div>
+          <span class="label-voice" style="color: var(--primary);">Psychologie</span>
+          <div style="font-size: 0.9rem; margin-top: 2px;"><strong>Passion :</strong> ${escapeHtml(c.passion)}</div>
+          <div style="font-size: 0.9rem; color: var(--on-surface-variant);"><strong>Repères :</strong> ${escapeHtml(c.taboo)}</div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function updateCharacterField(field, val) {
+      appState.character[field] = val;
+      renderCharacterSummary();
+      saveState();
+    }
+
+    function applyArchetypePreset(arch) {
+      appState.character.archetype = arch;
+      const preset = ARCHETYPE_PRESETS[arch];
+      if (preset) {
+        appState.character.pot = { phys: preset.pot.phys, ment: preset.pot.ment, soc: preset.pot.soc };
+        appState.character.temper = preset.temper;
+        appState.character.team = preset.team;
+        appState.character.style = preset.style;
+      }
+      syncInputsFromState();
+      renderAll();
+      saveState();
+    }
+
+    function updateCharacterStyle(styleVal) {
+      appState.character.style = styleVal;
+      const invStyleEl = document.getElementById(`inv-style-name`);
+      if (invStyleEl) invStyleEl.textContent = styleVal;
+      renderCharacterSummary();
+      saveState();
+    }
+
+    function updatePotentiel(key, val) {
+      appState.character.pot[key] = clampInt(val, 1, 6);
+      if (appState.roll.source === key) {
+        appState.roll.diceCount = appState.character.pot[key];
+      }
+      syncInputsFromState();
+      renderCharacterSummary();
+      renderProbabilityChart();
+      saveState();
+    }
+
+    function updateTemperament(val) {
+      appState.character.temper = clampInt(val, 3, 12);
+      renderCharacterSummary();
+      renderMentalMonitor();
+      saveState();
+    }
+
+    function syncRollFromCharacter(source) {
+      appState.roll.source = source;
+      if (source !== `custom` && appState.character.pot[source] !== undefined) {
+        appState.roll.diceCount = appState.character.pot[source];
+      }
+      syncInputsFromState();
+      renderProbabilityChart();
+      saveState();
+    }
+
+    function updateRollSlider(which, val) {
+      if (which === `dice`) {
+        appState.roll.source = `custom`;
+        appState.roll.diceCount = clampInt(val, 1, 8);
+        const sel = document.getElementById(`roll-pot-source`);
+        if (sel) sel.value = `custom`;
+        const lbl = document.getElementById(`lbl-dice-count`);
+        if (lbl) lbl.textContent = String(appState.roll.diceCount);
+      }
+      renderProbabilityChart();
+      saveState();
+    }
+
+    function updateRollParam(param, val) {
+      if (param === `mode`) {
+        appState.roll.mode = val;
+      } else {
+        appState.roll[param] = clampInt(val, 1, 10);
+      }
+      renderProbabilityChart();
+      saveState();
+    }
+
+    function loadExampleChase() {
+      appState.roll.source = `custom`;
+      appState.roll.diceCount = 3;
+      appState.roll.keep = 1;
+      appState.roll.threshold = 9;
+      appState.roll.target = 2;
+      appState.roll.mode = `opposed`;
+      syncInputsFromState();
+      renderProbabilityChart();
+      rollCrimesDice();
+    }
+
+    function rollCrimesDice() {
+      const malus = getPhysicalMalus();
+      const basePool = appState.roll.source === `phys` ? Math.max(1, appState.roll.diceCount - malus) : appState.roll.diceCount;
+      const bonus = appState.roll.mode === `push` ? 1 : 0;
+      const totalDice = Math.min(9, basePool + bonus);
+
+      if (appState.roll.mode === `push`) {
+        appState.physical.fatigue = Math.min(6, appState.physical.fatigue + 1);
+        renderPhysicalMonitor();
+      }
+
+      const rolls = [];
+      for (let i = 0; i < totalDice; i++) {
+        rolls.push(Math.floor(Math.random() * 10) + 1);
+      }
+      rolls.sort(function(a, b) { return b - a; });
+
+      const threshold = appState.roll.threshold;
+      const keepMax = appState.roll.keep;
+      let rawSuccesses = 0;
+      for (let i = 0; i < rolls.length; i++) {
+        if (rolls[i] >= threshold) rawSuccesses++;
+      }
+      const keptSuccesses = Math.min(rawSuccesses, keepMax);
+
+      const tray = document.getElementById(`dice-tray`);
+      if (tray) {
+        let html = ``;
+        let keptCount = 0;
+        for (let i = 0; i < rolls.length; i++) {
+          const val = rolls[i];
+          const isHit = val >= threshold;
+          let cls = `die-tile`;
+          let tag = `Échec`;
+          if (isHit && keptCount < keepMax) {
+            cls += ` die-kept`;
+            tag = `Gardé`;
+            keptCount++;
+          } else if (isHit) {
+            cls += ` die-excess`;
+            tag = `Hors garde`;
+          }
+          html += `<div class="${cls}" aria-label="Dé ${val}, ${tag}"><span>${val}</span><span class="die-sub">${tag}</span></div>`;
+        }
+        tray.innerHTML = html;
+      }
+
+      const verdictBox = document.getElementById(`dice-verdict`);
+      let verdictText = ``;
+      let verdictClass = `verdict-box`;
+
+      if (appState.roll.mode === `opposed`) {
+        const npcRolls = [];
+        for (let j = 0; j < 3; j++) npcRolls.push(Math.floor(Math.random() * 10) + 1);
+        let npcHits = 0;
+        for (let j = 0; j < npcRolls.length; j++) {
+          if (npcRolls[j] >= 8) npcHits++;
+        }
+        const npcKept = Math.min(npcHits, 2);
+        const target = appState.roll.target;
+        const win = keptSuccesses >= target && keptSuccesses > npcKept;
+        if (win) {
+          verdictClass += ` verdict-success`;
+          verdictText = `<strong>Opposition remportée !</strong> Vous conservez ${keptSuccesses} réussite(s) (seuil ${threshold}+, garde ${keepMax}) contre ${npcKept} pour l’adversaire [${npcRolls.join(`, `)}].`;
+        } else {
+          verdictClass += ` verdict-danger`;
+          verdictText = `<strong>Opposition perdue.</strong> Vous conservez ${keptSuccesses} réussite(s) (exigence ${target}) face aux ${npcKept} réussite(s) adverses [${npcRolls.join(`, `)}].`;
+        }
+      } else {
+        const target = appState.roll.target;
+        if (keptSuccesses >= target) {
+          verdictClass += ` verdict-success`;
+          verdictText = `<strong>Action réussie !</strong> ${keptSuccesses} réussite(s) conservée(s) sur ${totalDice}D10 (seuil ${threshold}+, GARDE ${keepMax}) pour une difficulté de ${target}.`;
+        } else {
+          verdictClass += ` verdict-warn`;
+          verdictText = `<strong>Échec du test.</strong> ${keptSuccesses} réussite(s) conservée(s) sur ${totalDice}D10 (seuil ${threshold}+, GARDE ${keepMax}), insuffisant face aux ${target} requise(s).`;
+        }
+      }
+
+      if (verdictBox) {
+        verdictBox.className = verdictClass;
+        verdictBox.innerHTML = verdictText;
+      }
+
+      const summaryLine = `${totalDice}D10 (${threshold}+, garde ${keepMax}) → [${rolls.join(`, `)}] = ${keptSuccesses} réussite(s) (seuil ${appState.roll.target})`;
+      appState.roll.history.unshift(summaryLine);
+      if (appState.roll.history.length > 5) appState.roll.history.pop();
+      renderRollHistory();
+      saveState();
+    }
+
+    function renderRollHistory() {
+      const list = document.getElementById(`roll-history`);
+      if (!list) return;
+      if (!appState.roll.history.length) {
+        list.innerHTML = `<li>Aucun jet enregistré pour le moment.</li>`;
+        return;
+      }
+      list.innerHTML = appState.roll.history.map(function(item) {
+        return `<li>${escapeHtml(item)}</li>`;
+      }).join(``);
+    }
+
+    function binomCoeff(n, k) {
+      if (k < 0 || k > n) return 0;
+      let res = 1;
+      for (let i = 1; i <= k; i++) {
+        res = (res * (n - i + 1)) / i;
+      }
+      return res;
+    }
+
+    function probAtLeastSuccesses(nDice, threshold, keepMax, needed) {
+      if (needed > keepMax) return 0;
+      const p = (11 - threshold) / 10;
+      let sum = 0;
+      for (let k = needed; k <= nDice; k++) {
+        sum += binomCoeff(nDice, k) * Math.pow(p, k) * Math.pow(1 - p, nDice - k);
+      }
+      return Math.round(sum * 100);
+    }
+
+    function renderProbabilityChart() {
+      const container = document.getElementById(`prob-chart-container`);
+      const subtitle = document.getElementById(`prob-subtitle`);
+      if (!container) return;
+
+      const threshold = appState.roll.threshold;
+      const keepMax = appState.roll.keep;
+      const currentDice = clampInt(appState.roll.diceCount, 1, 6);
+
+      if (subtitle) {
+        subtitle.textContent = `Seuil ${threshold}+ (${(11 - threshold) * 10}% par dé) · Plafond GARDE = ${keepMax} réussite(s) max.`;
+      }
+
+      const W = 520;
+      const H = 200;
+      const padL = 38;
+      const padR = 72;
+      const padT = 18;
+      const padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      function xPos(d) { return padL + ((d - 1) / 5) * plotW; }
+      function yPos(pct) { return padT + plotH - (pct / 100) * plotH; }
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Probabilité de réussite selon le Potentiel de 1 à 6 dés">`;
+
+      // Horizontal gridlines
+      const ticks = [0, 25, 50, 75, 100];
+      for (let i = 0; i < ticks.length; i++) {
+        const y = yPos(ticks[i]);
+        const cls = ticks[i] === 0 ? `svg-baseline` : `svg-gridline`;
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="${cls}" />`;
+        svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" class="svg-axis-label">${ticks[i]}%</text>`;
+      }
+
+      // X-axis labels and highlight marker for active dice count
+      const cx = xPos(currentDice);
+      svg += `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT + plotH}" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="3,3" />`;
+      for (let d = 1; d <= 6; d++) {
+        svg += `<text x="${xPos(d)}" y="${H - 8}" text-anchor="middle" class="svg-axis-label">${d}D</text>`;
+      }
+
+      const seriesDefs = [
+        { need: 1, color: `var(--data-1)`, label: `1+ rév.` },
+        { need: 2, color: `var(--data-2)`, label: `2+ rév.` },
+        { need: 3, color: `var(--data-3)`, label: `3+ rév.` }
+      ];
+
+      for (let s = 0; s < seriesDefs.length; s++) {
+        const ser = seriesDefs[s];
+        let pts = [];
+        for (let d = 1; d <= 6; d++) {
+          const pct = probAtLeastSuccesses(d, threshold, keepMax, ser.need);
+          pts.push(`${xPos(d).toFixed(1)},${yPos(pct).toFixed(1)}`);
+        }
+        svg += `<polyline fill="none" stroke="${ser.color}" stroke-width="2" points="${pts.join(` `)}" />`;
+
+        for (let d = 1; d <= 6; d++) {
+          const pct = probAtLeastSuccesses(d, threshold, keepMax, ser.need);
+          const r = d === currentDice ? 4 : 2.5;
+          svg += `<circle cx="${xPos(d).toFixed(1)}" cy="${yPos(pct).toFixed(1)}" r="${r}" fill="${ser.color}" />`;
+        }
+
+        const endPct = probAtLeastSuccesses(6, threshold, keepMax, ser.need);
+        const endY = yPos(endPct) + (s === 0 ? -4 : (s === 2 ? 8 : 2));
+        svg += `<text x="${W - padR + 6}" y="${endY.toFixed(1)}" fill="${ser.color}" class="svg-series-label">${ser.need}+ (${endPct}%)</text>`;
+      }
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    function setPhysicalValue(key, val) {
+      if (key === `affliction`) {
+        appState.physical.affliction = val;
+      } else {
+        const maxMap = { fatigue: 6, exhaust: 4, wounds: 5 };
+        appState.physical[key] = clampInt(val, 0, maxMap[key]);
+      }
+      renderPhysicalMonitor();
+      saveState();
+    }
+
+    function applyPhysicalEvent(type) {
+      if (type === `effort`) {
+        if (appState.physical.fatigue < 6) {
+          appState.physical.fatigue++;
+        } else if (appState.physical.exhaust < 4) {
+          appState.physical.exhaust++;
+        }
+      } else if (type === `wound`) {
+        if (appState.physical.wounds < 5) appState.physical.wounds++;
+      } else if (type === `rest`) {
+        appState.physical.fatigue = Math.max(0, appState.physical.fatigue - 2);
+        appState.physical.exhaust = Math.max(0, appState.physical.exhaust - 1);
+        appState.physical.wounds = Math.max(0, appState.physical.wounds - 1);
+      }
+      syncInputsFromState();
+      renderPhysicalMonitor();
+      saveState();
+    }
+
+    function renderPhysicalMonitor() {
+      const f = appState.physical.fatigue;
+      const e = appState.physical.exhaust;
+      const w = appState.physical.wounds;
+      const malus = getPhysicalMalus();
+
+      const vf = document.getElementById(`val-fatigue`);
+      const ve = document.getElementById(`val-exhaust`);
+      const vw = document.getElementById(`val-wounds`);
+      const bf = document.getElementById(`bar-fatigue`);
+      const be = document.getElementById(`bar-exhaust`);
+      const bw = document.getElementById(`bar-wounds`);
+
+      if (vf) vf.textContent = String(f);
+      if (ve) ve.textContent = String(e);
+      if (vw) vw.textContent = String(w);
+      if (bf) bf.style.width = `${Math.round((f / 6) * 100)}%`;
+      if (be) be.style.width = `${Math.round((e / 4) * 100)}%`;
+      if (bw) bw.style.width = `${Math.round((w / 5) * 100)}%`;
+
+      const box = document.getElementById(`phys-diagnosis`);
+      if (box) {
+        let cls = `verdict-box verdict-success`;
+        let stateMsg = `État physique stable. Aucun malus sur les Potentiels.`;
+        if (w >= 5 || e >= 4) {
+          cls = `verdict-box verdict-danger`;
+          stateMsg = `État critique (${w >= 5 ? `blessure mortelle` : `épuisement total`}) : incapacité immédiate sans intervention médicale.`;
+        } else if (malus > 0) {
+          cls = `verdict-box verdict-warn`;
+          stateMsg = `Affaiblissement notable : malus effectif de -${malus}D sur vos jets de Potentiel Physique.`;
+        }
+        box.className = cls;
+        box.innerHTML = `<strong>Bilan clinique :</strong> ${stateMsg} <br><span style="color: var(--on-surface-variant);">Affliction active : ${escapeHtml(appState.physical.affliction)}.</span>`;
+      }
+
+      const rollBanner = document.getElementById(`roll-malus-banner`);
+      if (rollBanner) {
+        if (malus > 0 && appState.roll.source === `phys`) {
+          rollBanner.style.display = `block`;
+          rollBanner.innerHTML = `<strong>Malus physique actif :</strong> votre Fatigue/Épuisement/Blessure retire actuellement <strong>${malus}D10</strong> à votre Potentiel Physique lors du lancer.`;
+        } else {
+          rollBanner.style.display = `none`;
+        }
+      }
+    }
+
+    function triggerMentalEvent(ev) {
+      const m = appState.mental;
+      const cap = appState.character.temper;
+
+      if (ev === `corpse`) {
+        m.angoisse = Math.min(10, m.angoisse + 2);
+        m.nevrose = Math.min(cap + 3, m.nevrose + 2);
+      } else if (ev === `occult`) {
+        m.angoisse = Math.min(10, m.angoisse + 3);
+        m.nevrose = Math.min(cap + 3, m.nevrose + 3);
+      } else if (ev === `taboo`) {
+        m.angoisse = Math.min(10, m.angoisse + 2);
+        m.psychose = Math.min(5, m.psychose + 1);
+      } else if (ev === `valve`) {
+        m.angoisse = Math.max(0, m.angoisse - 2);
+      } else if (ev === `crime`) {
+        m.decheance = Math.min(5, m.decheance + 1);
+        m.nevrose = Math.min(cap + 3, m.nevrose + 1);
+      } else if (ev === `calm`) {
+        m.angoisse = Math.max(0, m.angoisse - 1);
+      } else if (ev === `reset`) {
+        m.angoisse = 0;
+        m.nevrose = 0;
+        m.psychose = 0;
+        m.decheance = 0;
+      }
+
+      if (m.nevrose > cap && m.psychose < 5) {
+        m.psychose = Math.min(5, m.psychose + 1);
+      }
+
+      renderMentalMonitor();
+      saveState();
+    }
+
+    function renderMentalMonitor() {
+      const m = appState.mental;
+      const cap = appState.character.temper;
+
+      const tDisp = document.getElementById(`mental-temper-display`);
+      const lCap = document.getElementById(`lbl-nevrose-cap`);
+      if (tDisp) tDisp.textContent = String(cap);
+      if (lCap) lCap.textContent = String(cap);
+
+      const va = document.getElementById(`val-angoisse`);
+      const vn = document.getElementById(`val-nevrose`);
+      const vp = document.getElementById(`val-psychose`);
+      const vd = document.getElementById(`val-decheance`);
+      if (va) va.textContent = String(m.angoisse);
+      if (vn) vn.textContent = String(m.nevrose);
+      if (vp) vp.textContent = String(m.psychose);
+      if (vd) vd.textContent = String(m.decheance);
+
+      const ba = document.getElementById(`bar-angoisse`);
+      const bn = document.getElementById(`bar-nevrose`);
+      const bp = document.getElementById(`bar-psychose`);
+      const bd = document.getElementById(`bar-decheance`);
+      if (ba) ba.style.width = `${Math.min(100, Math.round((m.angoisse / 10) * 100))}%`;
+      if (bn) bn.style.width = `${Math.min(100, Math.round((m.nevrose / cap) * 100))}%`;
+      if (bp) bp.style.width = `${Math.min(100, Math.round((m.psychose / 5) * 100))}%`;
+      if (bd) bd.style.width = `${Math.min(100, Math.round((m.decheance / 5) * 100))}%`;
+
+      const box = document.getElementById(`mental-diagnosis`);
+      if (box) {
+        let cls = `verdict-box verdict-success`;
+        let msg = `Équilibre préservé. Votre Tempérament (${cap}) contient la pression des faits divers.`;
+        if (m.decheance >= 3 || m.psychose >= 3) {
+          cls = `verdict-box verdict-danger`;
+          msg = `Basculement psychotique et Déchéance manifestes : l’Inclinaison psychotique prend le dessus ; les états de folie et stigmates moraux s’installent.`;
+        } else if (m.nevrose >= cap || m.psychose >= 1) {
+          cls = `verdict-box verdict-danger`;
+          msg = `Seuil de Tempérament atteint ou dépassé : votre personnage risque de céder à une crise aiguë (utiliser une Soupape psychotique devient impératif).`;
+        } else if (m.angoisse >= 4 || m.nevrose >= Math.ceil(cap / 2)) {
+          cls = `verdict-box verdict-warn`;
+          msg = `Tension nerveuse croissante : votre enquêteur est impressionnable et plus prompt à surréagir sous le choc.`;
+        }
+        box.className = cls;
+        box.innerHTML = `<strong>Diagnostic psychologique :</strong> ${msg}`;
+      }
+    }
+
+    function filterWeapons(cat) {
+      appState.weaponsFilter = cat;
+      const ids = [`flt-all`, `flt-poing`, `flt-melee`, `flt-longue`];
+      const map = { 'flt-all': `all`, 'flt-poing': `poing`, 'flt-melee': `melee`, 'flt-longue': `longue` };
+      for (let i = 0; i < ids.length; i++) {
+        const btn = document.getElementById(ids[i]);
+        if (btn) btn.setAttribute(`aria-pressed`, map[ids[i]] === cat ? `true` : `false`);
+      }
+      renderWeaponsTable();
+      saveState();
+    }
+
+    function renderWeaponsTable() {
+      const tbody = document.getElementById(`weapons-tbody`);
+      if (!tbody) return;
+      const cat = appState.weaponsFilter;
+      const rows = WEAPONS_DATA.filter(function(w) {
+        return cat === `all` || w.cat === cat;
+      });
+      tbody.innerHTML = rows.map(function(w) {
+        return `
+          <tr>
+            <td><strong>${escapeHtml(w.name)}</strong></td>
+            <td>${escapeHtml(w.catLabel)}</td>
+            <td>${escapeHtml(w.range)}</td>
+            <td>${escapeHtml(w.port)}</td>
+            <td>${escapeHtml(w.context)}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function updateInvestigationScene(scene) {
+      appState.investigation.scene = scene;
+      saveState();
+    }
+
+    function adjustInvestigationPoints(delta) {
+      appState.investigation.points = Math.max(0, Math.min(12, appState.investigation.points + delta));
+      renderInvestigationPanel();
+      saveState();
+    }
+
+    function resetInvestigationPoints() {
+      appState.investigation.points = 5;
+      const fb = document.getElementById(`inv-feedback`);
+      if (fb) {
+        fb.className = `verdict-box`;
+        fb.innerHTML = `Capital rechargé à <strong>5 Points d’Enquête</strong> pour le nouvel acte d’investigation.`;
+      }
+      renderInvestigationPanel();
+      saveState();
+    }
+
+    function spendInvestigationPoint() {
+      const sel = document.getElementById(`inv-action`);
+      const fb = document.getElementById(`inv-feedback`);
+      if (!sel || !fb) return;
+
+      const action = sel.value;
+      const cost = (action === `scene` || action === `reroll`) ? 2 : 1;
+
+      if (appState.investigation.points < cost) {
+        fb.className = `verdict-box verdict-danger`;
+        fb.innerHTML = `<strong>Points d’Enquête insuffisants.</strong> Cette action exige ${cost} point(s) et il ne vous en reste que ${appState.investigation.points}.`;
+        return;
+      }
+
+      appState.investigation.points -= cost;
+      const scene = appState.investigation.scene;
+      const style = appState.character.style;
+
+      const descriptions = {
+        clue: `Quête d’indice garanti dans « ${scene} » : votre approche (${style}) met immédiatement en lumière un indice matériel incontournable sans risquer le blocage.`,
+        scene: `Scène emblématique enrichie dans « ${scene} » : vous introduisez un témoin clé, une archive ou un renfort cohérent avec votre historique.`,
+        expert: `Auxiliaire mobilisé pour « ${scene} » : contre-expertise légiste ou renseignement obtenu via la Préfecture ou vos indicateurs parisiens.`,
+        reroll: `Piste relancée dans « ${scene} » : un test d’enquête raté est contourné grâce à votre ténacité et à vos méthodes de terrain.`
+      };
+
+      fb.className = `verdict-box verdict-success`;
+      fb.innerHTML = `<strong>-${cost} Point(s) d’Enquête.</strong> ${escapeHtml(descriptions[action] || ``)}`;
+      renderInvestigationPanel();
+      saveState();
+    }
+
+    function renderInvestigationPanel() {
+      const valEl = document.getElementById(`inv-points-val`);
+      const styleEl = document.getElementById(`inv-style-name`);
+      if (valEl) valEl.textContent = String(appState.investigation.points);
+      if (styleEl) styleEl.textContent = appState.character.style;
+    }
+
+    function exportCharacterSheet() {
+      const c = appState.character;
+      const p = appState.physical;
+      const m = appState.mental;
+      const lines = [
+        `CRIMES — FICHE D'ENQUÊTEUR (BELLE ÉPOQUE)`,
+        `=========================================`,
+        `Nom : ${c.name}`,
+        `Profil : ${c.archetype}`,
+        `Équipe type : ${c.team}`,
+        `Style d'enquêteur : ${c.style}`,
+        ``,
+        `POTENTIELS & TEMPÉRAMENT`,
+        `Physique : ${c.pot.phys} | Mental : ${c.pot.ment} | Social : ${c.pot.soc}`,
+        `Tempérament (seuil psychologique) : ${c.temper}`,
+        ``,
+        `PSYCHOLOGIE DE SURFACE & PROFONDE`,
+        `Passion principale : ${c.passion}`,
+        `Conviction : ${c.conviction}`,
+        `Tabou / Soupape : ${c.taboo}`,
+        ``,
+        `ÉTAT ACTUEL`,
+        `Fatigue : ${p.fatigue}/6 | Épuisement : ${p.exhaust}/4 | Blessures : ${p.wounds}/5`,
+        `Affliction : ${p.affliction}`,
+        `Angoisse : ${m.angoisse}/10 | Névrose : ${m.nevrose}/${c.temper} | Psychose : ${m.psychose}/5 | Déchéance : ${m.decheance}/5`,
+        `Points d'Enquête restants : ${appState.investigation.points}`
+      ];
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fiche-crimes-enqueteur.txt`
+        });
+      }
+    }
+
+    function handleGlobalReset(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Cliquer encore pour confirmer`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Réinitialiser`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      syncInputsFromState();
+      renderAll();
+      saveState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function syncInputsFromState() {
+      const c = appState.character;
+      const setVal = function(id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal(`char-name`, c.name);
+      setVal(`char-archetype`, c.archetype);
+      setVal(`char-team`, c.team);
+      setVal(`char-style`, c.style);
+      setVal(`char-pot-phys`, c.pot.phys);
+      setVal(`char-pot-ment`, c.pot.ment);
+      setVal(`char-pot-soc`, c.pot.soc);
+      setVal(`char-temper`, c.temper);
+      setVal(`char-passion`, c.passion);
+      setVal(`char-conviction`, c.conviction);
+      setVal(`char-taboo`, c.taboo);
+
+      setVal(`roll-pot-source`, appState.roll.source);
+      setVal(`roll-dice-count`, appState.roll.diceCount);
+      setVal(`roll-keep`, appState.roll.keep);
+      setVal(`roll-threshold`, appState.roll.threshold);
+      setVal(`roll-target`, appState.roll.target);
+      setVal(`roll-mode`, appState.roll.mode);
+      const lbl = document.getElementById(`lbl-dice-count`);
+      if (lbl) lbl.textContent = String(appState.roll.diceCount);
+
+      setVal(`phys-fatigue`, appState.physical.fatigue);
+      setVal(`phys-exhaust`, appState.physical.exhaust);
+      setVal(`phys-wounds`, appState.physical.wounds);
+      setVal(`phys-affliction`, appState.physical.affliction);
+
+      setVal(`inv-scene`, appState.investigation.scene);
+    }
+
+    function renderAll() {
+      renderCharacterSummary();
+      renderRollHistory();
+      renderProbabilityChart();
+      renderPhysicalMonitor();
+      renderMentalMonitor();
+      filterWeapons(appState.weaponsFilter);
+      renderInvestigationPanel();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.character && saved.roll && saved.physical && saved.mental && saved.investigation) {
+            appState = saved;
+          }
+        } catch (e) {}
+      }
+
+      syncInputsFromState();
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d2715f3ac7ba6a',t:'MTc5NzgwOTUxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d2715f3ac7ba6a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

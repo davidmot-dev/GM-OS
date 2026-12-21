@@ -1,0 +1,2905 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Dune : Aventures dans l’Imperium &amp; Système 2d20 — Référentiel Technique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page et surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Encres */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Bordures et filets */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+      --brass-light: #d8c3b0;
+      --brass-mid: #b5893e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae6e6;
+
+      /* Teintes translucides nommées */
+      --primary-tint: color-mix(in srgb, var(--primary) 11%, transparent);
+      --tertiary-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--brass-mid) 15%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 11%, transparent);
+
+      /* Séries de données */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Sémantique & Focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Polices */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Échelle typographique (Narrative) */
+      --display-size: clamp(2.4rem, 1.5rem + 3.5vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.7vw, 2.45rem);
+      --subhead-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Formes */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Échelle d'espacement (base 4pt) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Effets de style */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-light), var(--brass-mid), var(--brass-light));
+
+      /* Mouvement */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus accessible */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typographie éditoriale */
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    h2.section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .prose {
+      max-width: 68ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+    }
+
+    .mono-code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      font-weight: 500;
+      background: var(--surface-container);
+      padding: var(--space-2xs) var(--space-xs);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    /* Séparateur ornemental Terracotta */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Cartes Arches (compactes uniquement) */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .arch-caption {
+      font-size: 0.875rem;
+      line-height: 1.4;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Badges émeraude zellige et terre cuite */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--brass-tint);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Navigation ancres interne */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--warm-hairline);
+      border-bottom: var(--warm-hairline);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+    }
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 0.8em;
+      color: var(--primary);
+    }
+
+    /* Bandes de section et conteneurs standards */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-tonal {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tableaux éditoriaux */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr:hover td {
+      background: var(--primary-tint);
+    }
+    .num-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Boutons & Contrôles */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--secondary-btn-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Champs de formulaire avec labels visibles */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .input-control:focus, .select-control:focus {
+      border-color: var(--primary);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .range-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      min-width: 2.5ch;
+      text-align: right;
+      color: var(--primary);
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .check-pill input {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    /* Étapes numérotées */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.1em;
+    }
+
+    /* Simulateur 2d20 */
+    .sim-wrapper {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .controls-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-box-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .kpi-box-val {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-box-val.is-primary { color: var(--primary); }
+    .kpi-box-val.is-emerald { color: var(--tertiary); }
+    .kpi-box-val.is-error { color: var(--error); }
+
+    .dice-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      min-height: 84px;
+      align-items: center;
+    }
+    .die-token {
+      display: grid;
+      place-items: center;
+      min-width: 56px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      text-align: center;
+    }
+    .die-token.is-crit {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .die-token.is-hit {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .die-token.is-miss {
+      opacity: 0.72;
+      color: var(--on-surface-variant);
+    }
+    .die-token.is-comp {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .die-face {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .die-tag {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Graphique distribution SVG */
+    .chart-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Console Impulsion & Menace */
+    .pool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .pool-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .pips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .pip {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pip.is-momentum {
+      background: var(--tertiary);
+      border-color: var(--on-tertiary-container);
+    }
+    .pip.is-threat {
+      background: var(--primary);
+      border-color: var(--on-primary-container);
+    }
+    .pip.is-det {
+      background: var(--brass-mid);
+      border-color: var(--secondary);
+      border-radius: var(--rounded-full);
+    }
+    .pip.is-harm {
+      background: var(--error);
+      border-color: var(--error);
+    }
+    .action-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .log-well {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      max-height: 170px;
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    /* Explorateur des 5 Conflits */
+    .conflict-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .conflict-arch-btn {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      cursor: pointer;
+      min-height: 44px;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .conflict-arch-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-border);
+    }
+    .conflict-arch-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .conflict-arch-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-2xs);
+    }
+    .conflict-arch-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      display: block;
+    }
+    .conflict-arch-sub {
+      font-size: 0.78rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Carte tactique SVG des zones */
+    .zone-svg-well {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 290px;
+    }
+    .zone-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .zone-node:hover { opacity: 0.9; }
+
+    /* Accordéon secondaire */
+    details.inline-drawer {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.inline-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--on-surface);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Révélation au défilement */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pied de page / Sources */
+    .colophon {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .asymmetric-split {
+        grid-template-columns: 1fr;
+      }
+      .controls-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- EN-TÊTE -->
+    <header>
+      <div class="eyebrow-row">
+        <span>Système 2d20 · Référentiel Technique</span>
+        <span>Dune : Aventures dans l’Imperium</span>
+      </div>
+      <h1 class="title">Architecture mécanique du système <em>2d20</em> et de l’Imperium</h1>
+      <p class="lede">
+        Manuel de référence analytique détaillant le moteur de résolution sous seuil critique, l’économie asymétrique entre Impulsion et Menace, la matrice des cinq échelles de conflit, la topologie par zones et la gestion du Stress, des Blessures et des Tâches Étendues.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true"><span>◆</span> Architecture Fondamentale <span>◆</span></div>
+
+      <div class="arch-grid">
+        <article class="arch-card is-featured">
+          <div class="arch-kicker">Moteur de base</div>
+          <div class="arch-figure">2d20 à 5d20</div>
+          <div class="arch-caption">Seuil = Compétence + Principe</div>
+        </article>
+        <article class="arch-card">
+          <div class="arch-kicker">Réserve collective</div>
+          <div class="arch-figure">6 Max</div>
+          <div class="arch-caption">Impulsion (−1 par fin de scène)</div>
+        </article>
+        <article class="arch-card">
+          <div class="arch-kicker">Matrice tactique</div>
+          <div class="arch-figure">5 Conflits</div>
+          <div class="arch-caption">Duel · Escarmouche · Guerre · Espionnage · Intrigue</div>
+        </article>
+        <article class="arch-card">
+          <div class="arch-kicker">Seuil de Blessure</div>
+          <div class="arch-figure">5+ Stress</div>
+          <div class="arch-caption">Ou saturation de piste · 3 = Vaincu</div>
+        </article>
+      </div>
+
+      <nav class="toc-strip" aria-label="Navigation des chapitres">
+        <a class="toc-link" href="#moteur-resolution"><span class="toc-num">01</span> Moteur de résolution</a>
+        <a class="toc-link" href="#economie-ressources"><span class="toc-num">02</span> Impulsion &amp; Menace</a>
+        <a class="toc-link" href="#matrice-conflits"><span class="toc-num">03</span> Matrice des 5 conflits</a>
+        <a class="toc-link" href="#zones-portees"><span class="toc-num">04</span> Zones &amp; Portées</a>
+        <a class="toc-link" href="#sante-taches"><span class="toc-num">05</span> Santé, Stress &amp; Tâches étendues</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01 : MOTEUR DE RÉSOLUTION -->
+    <section id="moteur-resolution" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="section-kicker">Section 01 · Moteur de résolution</span>
+        <h2 class="section-title">Compétence et Principe forment le <em>Seuil Cible</em> de chaque jet</h2>
+        <p class="prose">
+          Dans le système 2d20, la résolution repose sur une lecture sous seuil : on lance au moins deux dés à vingt faces (<span class="mono-code">2d20</span>) et chaque dé inférieur ou égal au <strong>Seuil Cible</strong> produit un succès. Là où le tronc commun 2d20 associe un <em>Attribut</em> (inné, de 7 à 12) à une <em>Compétence</em> (acquise, de 0 à 5), <strong>Dune : Aventures dans l’Imperium</strong> remplace les attributs par des <strong>Principes</strong> (<em>Drives</em>, de 4 à 8) couplés aux <strong>Compétences</strong> (de 4 à 8) afin d’interroger simultanément <em>comment</em> et <em>pourquoi</em> agit le personnage.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Les 5 Compétences (Dune)</th>
+                <th>Domaine d’application &amp; Équivalence 2d20</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Analyse</strong></td>
+                <td>Déduction, recherche, perception tactique, savoir des Écoles (<em>Savoir / Perspicacité</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Combat</strong></td>
+                <td>Escrime au bouclier Holtzman, tir, manœuvres militaires, menace armée (<em>Combat</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Communication</strong></td>
+                <td>Diplomatie du Landsraad, tromperie, étiquette, commandement social (<em>Parler</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Discipline</strong></td>
+                <td>Maîtrise mentale Bene Gesserit, sang-froid, endurance, résistance psychique (<em>Volonté / Survivre</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Mobilité</strong></td>
+                <td>Déplacement dans les ergs, pilotage d’ornithoptère, furtivité, athlétisme (<em>Mouvement / Manœuvre</em>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Les 5 Principes (Dune)</th>
+                <th>Tension morale &amp; Maximes (<em>Statements</em>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Devoir</strong></td>
+                <td>Loyauté envers la Maison, respect du serment, sens du service et de la hiérarchie.</td>
+              </tr>
+              <tr>
+                <td><strong>Domination</strong></td>
+                <td>Contrôle, autorité, conquête politique ou militaire, imposition de sa volonté.</td>
+              </tr>
+              <tr>
+                <td><strong>Foi</strong></td>
+                <td>Croyance religieuse, destinée, confiance en l’ordre cosmique ou prophétique.</td>
+              </tr>
+              <tr>
+                <td><strong>Justice</strong></td>
+                <td>Équité, honneur du Kanly, vengeance légitime ou réparation d’une faute.</td>
+              </tr>
+              <tr>
+                <td><strong>Vérité</strong></td>
+                <td>Quête du réel, lucidité Mentat, rejet de l’illusion et dévoilement des complots.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="subhead">Séquence d’un test et règle du Seuil Critique (Focus)</h3>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01 · INTENTION &amp; PERMISSION</span>
+            <p class="prose">Le joueur déclare son but. D’après les <strong>Traits</strong> en jeu (lieu, situation, équipement, blessures), le MJ répond <em>Oui</em> (automatique), <em>Non</em> (impossible sans modifier un Trait) ou <em>Peut-être</em> (Test requis).</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02 · SEUIL CIBLE &amp; FOCUS</span>
+            <p class="prose">Additionner <strong>Compétence + Principe</strong> (ou Attribut + Compétence dans le 2d20 SRD). Si un <strong>Focus</strong> (spécialisation) s’applique, le <strong>Seuil Critique</strong> devient égal au score de la Compétence ; sinon, seul un <span class="mono-code">1</span> est critique.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03 · DIFFICULTÉ (0 À 5)</span>
+            <p class="prose">La Difficulté indique le nombre de succès requis. Chaque Trait bénéfique réduit la Difficulté de 1 (ou autorise le test) ; chaque Trait nuisible l’augmente de 1 (ou l’interdit).</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04 · RÉSERVE DE DÉS</span>
+            <p class="prose">Base de <span class="mono-code">2d20</span>. On peut acheter jusqu’à <strong>3 dés supplémentaires</strong> (maximum absolu de <span class="mono-code">5d20</span>) via Impulsion, Menace ou Assistance d’alliés.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">05 · LECTURE DES SUCCÈS</span>
+            <p class="prose">Dé <span class="mono-code">&le; Seuil Critique</span> = <strong>2 succès</strong>. Dé <span class="mono-code">&le; Seuil Cible</span> = <strong>1 succès</strong>. Si Total &ge; Difficulté : réussite ; chaque succès excédentaire génère <strong>+1 Impulsion</strong>.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">06 · COMPLICATIONS</span>
+            <p class="prose">Tout dé égal à <span class="mono-code">20</span> (ou dans la Plage de Complication étendue jusqu’à <span class="mono-code">16–20</span>) provoque une <strong>Complication</strong>. Elle ne transforme jamais un succès en échec.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Difficulté</th>
+                <th>Descriptif</th>
+                <th>Probabilité repère &amp; Exemple</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-cell">0</td>
+                <td>Simple</td>
+                <td>Réussite automatique sans jet (0 Impulsion). Jet autorisé pour générer de l’Impulsion au risque de Complications.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">1</td>
+                <td>Routine</td>
+                <td>Difficulté standard de la majorité des tests. Ouvrir une serrure simple, tir à portée optimale.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">2</td>
+                <td>Moyen</td>
+                <td>Seuil critique de confort pour 2d20. Pénétrer un système chiffré courant, tir en pénombre.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">3</td>
+                <td>Ardu</td>
+                <td>Difficile sans Focus ou dé bonus. Soigner une blessure grave, tir à longue portée en tempête.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">4</td>
+                <td>Difficile</td>
+                <td>Exige assistance, Impulsion ou Détermination. Crocheter un verrou impérial sans outils.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">5</td>
+                <td>Redoutable</td>
+                <td>Impossible avec seulement 2d20 sans au moins un Critique : exige d’acheter des dés bonus.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-tonal">
+          <h3 class="subhead">Tests Opposés &amp; Assistance</h3>
+          <p class="prose">
+            <strong>Test Opposé :</strong> Le personnage actif et le personnage réactif effectuent chacun un test (Difficulté de base 1, modifiée par les Traits). Si un seul réussit, il l’emporte. Si les deux échouent, le statu quo demeure. Si <strong>les deux réussissent</strong>, on compare l’Impulsion générée : celui qui en produit le plus gagne, mais soustrait l’Impulsion de son adversaire de la sienne. En cas d’égalité, l’<strong>Actif l’emporte avec 0 Impulsion</strong>.
+          </p>
+          <p class="prose" style="margin-bottom:0;">
+            <strong>Travail d’équipe :</strong> Le meneur lance sa réserve (<span class="mono-code">2d20+</span>). Chaque assistant décrit son aide et lance <span class="mono-code">1d20</span> sous son propre Seuil et Focus (sans achat de dé). Les succès des assistants s’ajoutent uniquement si le meneur obtient <strong>au moins 1 succès</strong>. Au-delà du premier assistant, chaque allié supplémentaire élargit la Plage de Complication de <span class="mono-code">+1</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h3 class="subhead" style="margin:0;">Détermination &amp; Maximes</h3>
+            <span class="badge-emerald">Départ 1 · Max 3</span>
+          </div>
+          <p class="prose">
+            Dans <em>Dune</em>, un joueur débute chaque aventure avec <strong>1 point de Détermination</strong> (plafond à 3 ; variante <em>Fortune</em> du SRD : départ 3, max 5). On la dépense lorsque l’une de ses <strong>Maximes de Principe</strong> soutient l’action :
+          </p>
+          <ul style="margin:0 0 var(--space-md); padding-left:var(--space-lg); display:grid; gap:var(--space-xs);">
+            <li><strong>Opportunité parfaite</strong> (avant jet) : fixer 1 dé à <span class="mono-code">1</span> (2 succès garantis).</li>
+            <li><strong>Élan d’inspiration</strong> (après jet) : relancer toute sa réserve de dés.</li>
+            <li><strong>Sursaut d’activité</strong> : effectuer une 2e Action Majeure dans le même tour (max 2/round).</li>
+            <li><strong>Invaincu</strong> : annuler immédiatement l’état <em>Vaincu</em> durant une scène.</li>
+            <li><strong>Créer un Trait</strong> (<em>Make It Happen</em>) ou <strong>Tour d’adresse</strong> (gagner un Talent pour la scène).</li>
+          </ul>
+          <p class="prose prose-muted" style="margin-bottom:0;">
+            <strong>Régénération :</strong> Quand une Maxime complique la situation, le joueur choisit de <strong>se soumettre</strong> (subir une Complication immédiate et gagner +1 Détermination) ou de <strong>défier sa Maxime</strong> (la rayer pour obtenir +1 Détermination après le test, puis la réécrire lors d’une scène d’introspection).
+          </p>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h3 class="subhead" style="margin:0;">Complications &amp; Réussite à un coût</h3>
+            <span class="badge-terracotta">Plage 1–5 (20 → 16–20)</span>
+          </div>
+          <p class="prose">
+            Chaque dé affichant <span class="mono-code">20</span> (ou compris dans la plage étendue : <span class="mono-code">19–20</span> au rang 2, jusqu’à <span class="mono-code">16–20</span> au rang 5 max) crée une Complication résolue <em>après</em> le test. Le MJ applique l’une des deux issues :
+          </p>
+          <ul style="margin:0 0 var(--space-md); padding-left:var(--space-lg); display:grid; gap:var(--space-xs);">
+            <li><strong>Imposer un Trait négatif</strong> immédiat cohérent avec l’action (munition épuisée, arme lâchée, couverture détruite).</li>
+            <li><strong>Racheter la Complication</strong> en ajoutant <strong>+2 Menace</strong> à la réserve du MJ (un PNJ rachète une Complication en <em>dépensant</em> 2 Menace).</li>
+          </ul>
+          <p class="prose prose-muted" style="margin-bottom:0;">
+            <strong>Réussite à un coût :</strong> Pour un test essentiel à l’intrigue, le MJ peut proposer de convertir un échec en réussite au prix d’une <strong>Complication automatique</strong> (cumulée avec celles des dés) et sans pouvoir dépenser d’Impulsion sur ce jet.
+          </p>
+        </div>
+      </div>
+
+      <!-- SIMULATEUR INTERACTIF 2D20 -->
+      <div class="sim-wrapper" aria-labelledby="sim-2d20-title">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="section-kicker">Laboratoire interactif</span>
+            <h3 id="sim-2d20-title" class="subhead" style="margin:0;">Simulateur de Test 2d20 &amp; Calculateur exact de probabilités</h3>
+          </div>
+          <span id="sim-threshold-badge" class="badge-emerald">Seuil Cible : 12 · Critique : 6</span>
+        </div>
+
+        <div class="sim-grid">
+          <div class="controls-stack">
+            <div class="controls-pair">
+              <div class="field-group">
+                <label class="field-label" for="sim-comp">Compétence (4–8)</label>
+                <div class="range-row">
+                  <input type="range" id="sim-comp" min="4" max="8" value="6" oninput="updateDiceSim()">
+                  <span id="sim-comp-val" class="range-val">6</span>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sim-princ">Principe / Attribut (4–8)</label>
+                <div class="range-row">
+                  <input type="range" id="sim-princ" min="4" max="8" value="6" oninput="updateDiceSim()">
+                  <span id="sim-princ-val" class="range-val">6</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-pair">
+              <div class="field-group">
+                <label class="field-label" for="sim-diff">Difficulté (0–5)</label>
+                <select id="sim-diff" class="select-control" onchange="updateDiceSim()">
+                  <option value="0">0 — Simple (auto / farm Impulsion)</option>
+                  <option value="1">1 — Routine</option>
+                  <option value="2" selected>2 — Moyen</option>
+                  <option value="3">3 — Ardu</option>
+                  <option value="4">4 — Difficile</option>
+                  <option value="5">5 — Redoutable</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sim-bonus">Dés bonus (total 2–5d20)</label>
+                <select id="sim-bonus" class="select-control" onchange="updateDiceSim()">
+                  <option value="0" selected>+0 d20 (2d20 — coût 0)</option>
+                  <option value="1">+1 d20 (3d20 — coût 1)</option>
+                  <option value="2">+2 d20 (4d20 — coût 3)</option>
+                  <option value="3">+3 d20 (5d20 — coût 6)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="controls-pair">
+              <div class="field-group">
+                <label class="field-label" for="sim-comprange">Plage de Complication</label>
+                <select id="sim-comprange" class="select-control" onchange="updateDiceSim()">
+                  <option value="1" selected>Rang 1 (sur 20)</option>
+                  <option value="2">Rang 2 (19–20)</option>
+                  <option value="3">Rang 3 (18–20)</option>
+                  <option value="4">Rang 4 (17–20)</option>
+                  <option value="5">Rang 5 (16–20)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <span class="field-label">Modificateurs actifs</span>
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+                  <label class="check-pill">
+                    <input type="checkbox" id="sim-focus" checked onchange="updateDiceSim()">
+                    <span>Focus applicable</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox" id="sim-perfect" onchange="updateDiceSim()">
+                    <span>1 Déterm. (fixe un 1)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-cluster">
+              <button type="button" class="btn btn-primary" onclick="roll2d20()">
+                <i data-lucide="dices" aria-hidden="true"></i>
+                Lancer les dés
+              </button>
+              <button type="button" id="btn-reroll-det" class="btn btn-secondary" onclick="rerollAll2d20()" disabled>
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                Élan d’inspiration (1 Déterm.)
+              </button>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <div class="kpi-box-label">Réussite exacte</div>
+                <div id="kpi-win-prob" class="kpi-box-val is-emerald">—</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-label">Impulsion moy.</div>
+                <div id="kpi-mom-exp" class="kpi-box-val is-primary">—</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-label">Risque Compl.</div>
+                <div id="kpi-comp-prob" class="kpi-box-val is-error">—</div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+                <span class="kpi-box-label">Distribution exacte du nombre de succès</span>
+                <span id="sim-chart-legend" class="kpi-box-label" style="color:var(--tertiary);">Vert : Succès &ge; Diff.</span>
+              </div>
+              <svg id="sim-dist-svg" viewBox="0 0 460 140" width="100%" height="140" role="img" aria-label="Distribution de probabilité des succès au jet de 2d20"></svg>
+            </div>
+
+            <div class="dice-tray" id="sim-dice-tray" aria-live="polite">
+              <span class="prose-muted" style="font-size:0.9rem;">Cliquez sur « Lancer les dés » pour simuler un jet complet et évaluer l’Impulsion et les Complications.</span>
+            </div>
+            <div id="sim-roll-verdict" class="prose-muted" style="font-size:0.92rem; font-weight:600; min-height:1.5em;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 : ÉCONOMIE DES RESSOURCES -->
+    <section id="economie-ressources" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="section-kicker">Section 02 · Économie des ressources</span>
+        <h2 class="section-title">L’Impulsion finance l’élan des PJ ; chaque manque bascule en <em>Menace</em></h2>
+        <p class="prose">
+          L’Impulsion (<em>Momentum</em>) et la Menace (<em>Threat</em>) constituent le moteur économique du système 2d20. Elles convertissent les succès excédentaires en avantages narratifs ou tactiques immédiats, et permettent aux joueurs de forcer le destin à crédit en alimentant la réserve d’opposition du Maître de Jeu.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3 class="subhead">Flux asymétrique : Impulsion contre Menace</h3>
+        <svg viewBox="0 0 860 190" width="100%" height="auto" role="img" aria-label="Diagramme de flux entre succès, Impulsion et Menace" style="display:block; max-height:210px;">
+          <rect x="8" y="20" width="190" height="72" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="103" y="48" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="700" fill="var(--on-tertiary-container)">Succès excédentaires</text>
+          <text x="103" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="var(--on-tertiary-container)">Total &minus; Difficulté = +1 Imp.</text>
+
+          <line x1="198" y1="56" x2="255" y2="56" stroke="var(--tertiary)" stroke-width="2"/>
+          <polygon points="255,51 266,56 255,61" fill="var(--tertiary)"/>
+
+          <rect x="268" y="14" width="240" height="84" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="388" y="40" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="700" fill="var(--on-surface)">Réserve d’Impulsion (PJ)</text>
+          <text x="388" y="61" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="var(--tertiary)">Plafond : 6 jetons max</text>
+          <text x="388" y="80" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" fill="var(--on-surface-variant)">Perd 1 pt à la fin de chaque scène</text>
+
+          <path d="M 388 98 L 388 134 L 592 134" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <polygon points="592,129 603,134 592,139" fill="var(--primary)"/>
+          <text x="490" y="125" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="var(--primary)">Substitution à crédit (1 pour 1)</text>
+
+          <rect x="605" y="14" width="245" height="156" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="727" y="42" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="700" fill="var(--on-primary-container)">Réserve de Menace (MJ)</text>
+          <text x="727" y="63" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="var(--on-primary-container)">Départ : 2 &times; nombre de PJ</text>
+          <text x="727" y="88" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" fill="var(--on-surface)">+2 Rachat Complication · +1 Escalade</text>
+          <text x="727" y="108" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" fill="var(--on-surface)">+1 par Impulsion des PNJ</text>
+          <text x="727" y="136" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="var(--primary)">Finance dés PNJ, Renforts, Traits</text>
+          <text x="727" y="154" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" fill="var(--on-surface-variant)">et rebondissements de scène</text>
+
+          <rect x="8" y="114" width="240" height="56" rx="8" fill="var(--brass-tint)" stroke="var(--brass-mid)" stroke-width="1.2"/>
+          <text x="128" y="137" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" fill="var(--secondary)">Impulsion Bonus (Talents / Rafale)</text>
+          <text x="128" y="156" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" fill="var(--on-surface-variant)">Jamais sauvegardée : perdue si non utilisée</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dépense d’Impulsion (PJ)</th>
+                <th>Coût</th>
+                <th>Effet mécanique</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Acheter des d20 supplémentaires</strong></td>
+                <td class="num-cell">1 / 2 / 3</td>
+                <td>Coût progressif : 1er dé = 1, 2e dé = +2 (3 total), 3e dé = +3 (6 total). Max 3 dés achetés. Payable aussi en Menace.</td>
+              </tr>
+              <tr>
+                <td><strong>Obtenir des informations</strong></td>
+                <td class="num-cell">1 (R)</td>
+                <td>Poser 1 question factuelle au MJ par point dépensé à la suite d’un test réussi.</td>
+              </tr>
+              <tr>
+                <td><strong>Créer un Avantage / Trait</strong></td>
+                <td class="num-cell">2</td>
+                <td>Introduire un Trait favorable aux alliés ou nuisible à l’adversaire dans la scène.</td>
+              </tr>
+              <tr>
+                <td><strong>Réduire le temps (Intervalles)</strong></td>
+                <td class="num-cell">2 (R)</td>
+                <td>Réduit d’1 intervalle la durée d’un test sous pression temporelle (minimum 1).</td>
+              </tr>
+              <tr>
+                <td><strong>Garder l’initiative (Conflit)</strong></td>
+                <td class="num-cell">2</td>
+                <td>Enchaîner avec le tour d’un allié sans rendre la main au camp adverse (max 1 fois de suite).</td>
+              </tr>
+              <tr>
+                <td><strong>Action mineure / Action rapide</strong></td>
+                <td class="num-cell">1 (R) / 2</td>
+                <td>+1 Action Mineure (1 pt) ou +1 Action Majeure à +1 Difficulté (2 pts).</td>
+              </tr>
+              <tr>
+                <td><strong>Dégâts bonus / Pénétration</strong></td>
+                <td class="num-cell">1 (R)</td>
+                <td>+1<span class="mono-code">[CD]</span> de dégâts par point ou ignore 2 points de Résistance par point.</td>
+              </tr>
+              <tr>
+                <td><strong>Désarmer / Cible secondaire</strong></td>
+                <td class="num-cell">2–3 / 2</td>
+                <td>Faire tomber une arme (2 à une main, 3 à deux mains) ; toucher une 2e cible à Allonge (demi-dégâts).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gestion de la Menace (MJ)</th>
+                <th>Flux</th>
+                <th>Déclencheur &amp; Usage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Substitution par un PJ</strong></td>
+                <td class="num-cell">+1 / +2 / +3</td>
+                <td>Un PJ sans Impulsion achète des dés ou effets en ajoutant l’équivalent exact à la Menace.</td>
+              </tr>
+              <tr>
+                <td><strong>Rachat de Complication (PJ)</strong></td>
+                <td class="num-cell">+2</td>
+                <td>Convertit une Complication d’un PJ en Menace au lieu d’infliger un Trait négatif.</td>
+              </tr>
+              <tr>
+                <td><strong>Escalade</strong></td>
+                <td class="num-cell">+1</td>
+                <td>Action qui aggrave la dangerosité de la scène (force létale en zone publique, arme lourde).</td>
+              </tr>
+              <tr>
+                <td><strong>Miroir PNJ (Dés &amp; Effets)</strong></td>
+                <td class="num-cell">&minus;1 / &minus;2 / &minus;3</td>
+                <td>Le MJ dépense la Menace exactement comme les PJ dépensent l’Impulsion pour les PNJ.</td>
+              </tr>
+              <tr>
+                <td><strong>Rachat Complication (PNJ)</strong></td>
+                <td class="num-cell">&minus;2</td>
+                <td>Efface une Complication subie par un PNJ sur un test.</td>
+              </tr>
+              <tr>
+                <td><strong>Amener des Renforts</strong></td>
+                <td class="num-cell">&minus;1 / &minus;2</td>
+                <td>Fait entrer un PNJ mineur (1 Menace) ou un PNJ notable (2 Menace) de façon logique.</td>
+              </tr>
+              <tr>
+                <td><strong>Complication / Effet de scène</strong></td>
+                <td class="num-cell">&minus;2+</td>
+                <td>Crée un Trait environnemental hostile ou déclenche un événement imprévu (tempête, alarme).</td>
+              </tr>
+              <tr>
+                <td><strong>Prendre l’initiative initiale</strong></td>
+                <td class="num-cell">&minus;2</td>
+                <td>Force un PNJ à agir en premier lorsque l’initiateur d’un conflit est ambigu.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CONSOLE INTERACTIVE IMPULSION & MENACE -->
+      <div class="sim-wrapper" aria-labelledby="console-eco-title">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="section-kicker">Compteur de table persisté</span>
+            <h3 id="console-eco-title" class="subhead" style="margin:0;">Console d’économie : Impulsion, Menace &amp; Détermination</h3>
+          </div>
+          <div class="action-cluster">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="endSceneEconomy()">Fin de scène (&minus;1 Imp.)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-eco" onclick="resetEconomyState(this)">Réinitialiser la table</button>
+          </div>
+        </div>
+
+        <div class="pool-grid">
+          <div class="pool-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="kpi-box-label">Impulsion du groupe (0–6)</span>
+              <span id="eco-mom-num" class="num-cell" style="font-size:1.4rem; color:var(--tertiary);">2 / 6</span>
+            </div>
+            <div id="eco-mom-pips" class="pips-row" aria-hidden="true"></div>
+            <div class="action-cluster">
+              <button type="button" class="btn btn-emerald btn-sm" onclick="adjustMomentum(1)">+1 Imp.</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="adjustMomentum(-1)">&minus;1 Imp.</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="spendBuyDice('momentum', 1)">+1d20 (1)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="spendBuyDice('momentum', 2)">+2d20 (3)</button>
+            </div>
+          </div>
+
+          <div class="pool-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="kpi-box-label">Menace du MJ</span>
+              <span id="eco-threat-num" class="num-cell" style="font-size:1.4rem; color:var(--primary);">8</span>
+            </div>
+            <div id="eco-threat-pips" class="pips-row" aria-hidden="true"></div>
+            <div class="action-cluster">
+              <button type="button" class="btn btn-primary btn-sm" onclick="adjustThreat(1, 'escalade')">Escalade +1</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="adjustThreat(2, 'comp')">Complication +2</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="spendBuyDice('threat', 1)">PJ +1d20 (+1)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="adjustThreat(-2, 'mj')">Dépense MJ &minus;2</button>
+            </div>
+          </div>
+
+          <div class="pool-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="kpi-box-label">Détermination PJ (0–3)</span>
+              <span id="eco-det-num" class="num-cell" style="font-size:1.4rem; color:var(--secondary);">1 / 3</span>
+            </div>
+            <div id="eco-det-pips" class="pips-row" aria-hidden="true"></div>
+            <div class="action-cluster">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="adjustDet(1, 'gain')">+1 Déterm.</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="adjustDet(-1, 'spend')">Dépenser &minus;1</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:var(--space-md);">
+          <div class="field-label" style="margin-bottom:var(--space-xs);">Journal des opérations en séance</div>
+          <div id="eco-log" class="log-well" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 : MATRICE DES 5 CONFLITS -->
+    <section id="matrice-conflits" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="section-kicker">Section 03 · Matrice des cinq conflits</span>
+        <h2 class="section-title">Cinq échelles unifiées par les <em>zones</em>, les <em>atouts</em> et l’initiative</h2>
+        <p class="prose">
+          <em>Dune : Aventures dans l’Imperium</em> applique l’ossature de Conflit 2d20 à cinq échelles distinctes. Toutes partagent le même rythme de tour : l’initiative alterne entre camps (coût de <strong>2 Impulsion ou 2 Menace</strong> pour conserver la main), chaque personnage dispose d’<strong>1 Action Majeure</strong>, <strong>1 Action Mineure</strong>, d’Actions Libres et d’<strong>1 Réaction par round</strong>, et manie des <strong>Atouts</strong> (<em>Assets</em>, Qualité 0 à 4) sur un plateau divisé en zones abstraites.
+        </p>
+      </div>
+
+      <!-- EXPLORATEUR INTERACTIF DES 5 CONFLITS -->
+      <div class="panel">
+        <div class="field-label" style="margin-bottom:var(--space-sm);">Sélectionner un type de conflit pour inspecter sa mécanique détaillée</div>
+        <div class="conflict-selector" role="group" aria-label="Sélecteur des cinq types de conflits">
+          <button type="button" class="conflict-arch-btn is-active" data-conflict="duel" onclick="selectConflict('duel')">
+            <span class="conflict-arch-num">01</span>
+            <span class="conflict-arch-name">Duel</span>
+            <span class="conflict-arch-sub">Corps-à-corps &amp; Bouclier</span>
+          </button>
+          <button type="button" class="conflict-arch-btn" data-conflict="escarmouche" onclick="selectConflict('escarmouche')">
+            <span class="conflict-arch-num">02</span>
+            <span class="conflict-arch-name">Escarmouche</span>
+            <span class="conflict-arch-sub">Tactique d’escouade</span>
+          </button>
+          <button type="button" class="conflict-arch-btn" data-conflict="guerre" onclick="selectConflict('guerre')">
+            <span class="conflict-arch-num">03</span>
+            <span class="conflict-arch-name">Guerre</span>
+            <span class="conflict-arch-sub">Théâtre d’opérations</span>
+          </button>
+          <button type="button" class="conflict-arch-btn" data-conflict="espionnage" onclick="selectConflict('espionnage')">
+            <span class="conflict-arch-num">04</span>
+            <span class="conflict-arch-name">Espionnage</span>
+            <span class="conflict-arch-sub">Infiltration &amp; Réseaux</span>
+          </button>
+          <button type="button" class="conflict-arch-btn" data-conflict="intrigue" onclick="selectConflict('intrigue')">
+            <span class="conflict-arch-num">05</span>
+            <span class="conflict-arch-name">Intrigue</span>
+            <span class="conflict-arch-sub">Politique &amp; Landsraad</span>
+          </button>
+        </div>
+
+        <div id="conflict-detail-box" style="margin-top:var(--space-lg); padding-top:var(--space-lg); border-top:var(--warm-hairline);" aria-live="polite"></div>
+      </div>
+
+      <!-- MATRICE COMPARATIVE COMPLÈTE -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type de Conflit</th>
+              <th>Échelle &amp; Nature des Zones</th>
+              <th>Atouts typiques</th>
+              <th>Compétences clés</th>
+              <th>Mécanique distinctive</th>
+              <th>Issue &amp; Défaite</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 · Duel</strong></td>
+              <td>Individuelle : postures d’escrime, zones de garde et distance d’Allonge.</td>
+              <td>Lame Cryss, kindjal, bouclier Holtzman, dard empoisonné.</td>
+              <td>Combat, Mobilité, Discipline</td>
+              <td>La lenteur d’estoc perce le bouclier ; création de brèches dans la garde adverse.</td>
+              <td>Désarmement, reddition, capture ou mort selon les règles du Kanly.</td>
+            </tr>
+            <tr>
+              <td><strong>02 · Escarmouche</strong></td>
+              <td>Locale : pièces d’un sietch, couloirs de forteresse, ruelles d’Arrakeen.</td>
+              <td>Armes à projectiles/lasers, armures, couvertures, grenades.</td>
+              <td>Combat, Mobilité, Analyse</td>
+              <td>Placement par zones, couvert conditionnel, réaction <em>Se jeter à couvert</em>.</td>
+              <td>Élimination des combattants, retraite ou accomplissement d’objectif.</td>
+            </tr>
+            <tr>
+              <td><strong>03 · Guerre</strong></td>
+              <td>Stratégique : secteurs géographiques, bassins d’épice, chaînes montagneuses.</td>
+              <td>Régiments, ornithoptères armés, artillerie, lignes de ravitaillement.</td>
+              <td>Combat, Analyse, Discipline</td>
+              <td>Atouts représentent des unités entières ; perte de Qualité ou déroute logistique.</td>
+              <td>Contrôle territorial, reddition de garnison, destruction d’infrastructure.</td>
+            </tr>
+            <tr>
+              <td><strong>04 · Espionnage</strong></td>
+              <td>Clandestine : niveaux d’accès, périmètres de garde, nœuds d’information.</td>
+              <td>Informateurs, faux papiers, mouchards, poisons, réseaux clandestins.</td>
+              <td>Mobilité, Analyse, Communication</td>
+              <td>Gestion des états <em>Furtif / Détecté / Révélé</em> ; tests de vigilance des observateurs.</td>
+              <td>Compromission d’agent, fuite, vol de secrets ou capture discrète.</td>
+            </tr>
+            <tr>
+              <td><strong>05 · Intrigue</strong></td>
+              <td>Sociale : cercles d’influence, factions du Landsraad, audiences impériales.</td>
+              <td>Faveurs, preuves compromettantes, contrats CHOM, rumeurs, chantage.</td>
+              <td>Communication, Analyse, Discipline</td>
+              <td>Requêtes <em>Céder / Résister</em>, mensonges (<em>+1[CD]</em> mais <em>+1 Plage Compl.</em>), preuves.</td>
+              <td>Perte d’influence, disgrâce, signature d’un traité ou exil politique.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="inline-drawer">
+        <summary>Répertoire des Actions Majeures, Mineures &amp; Réactions en Conflit 2d20</summary>
+        <div class="two-col" style="margin-top:var(--space-md);">
+          <div>
+            <p class="prose"><strong>Actions Majeures (1/tour, max 2 avec Sursaut ou Action rapide) :</strong></p>
+            <ul style="margin:0; padding-left:var(--space-lg); display:grid; gap:var(--space-xs); font-size:0.94rem;">
+              <li><strong>Attaquer</strong> : Corps-à-corps (Opposé, Diff 1), Distance (Diff 2 ajustée par portée), Mental (Opposé, Diff 1).</li>
+              <li><strong>Créer un avantage</strong> (Diff 2) : Crée un Trait favorable aux alliés ou nuisible aux ennemis.</li>
+              <li><strong>Protéger</strong> (Diff 1, &minus;1 à couvert) : +1 Difficulté aux attaques contre soi (ou +1 Diff sur le test pour couvrir un allié à Courte).</li>
+              <li><strong>Secourir / Récupérer</strong> (Diff 2) : Retire du Stress égal à Survie/Discipline (+2 par Impulsion).</li>
+              <li><strong>Ruée / Surmonter</strong> : Traverser 2+ zones (Diff 0) ou avancer sur une Tâche Étendue.</li>
+              <li><strong>Attendre (Ready)</strong> / <strong>Passer</strong> / <strong>Assister</strong>.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="prose"><strong>Actions Mineures (1/tour, +1 par Impulsion ou Menace) &amp; Réaction :</strong></p>
+            <ul style="margin:0; padding-left:var(--space-lg); font-size:0.94rem; display:grid; gap:var(--space-xs);">
+              <li><strong>Mouvement</strong> : Se déplacer vers n’importe quelle zone adjacente (Moyenne) sans ennemi à Allonge.</li>
+              <li><strong>Viser</strong> : Relancer 1d20 sur une attaque avant le prochain tour.</li>
+              <li><strong>Défendre / Soutenir</strong> : Accorde <span class="mono-code">+2[CD]</span> de Couvert (Allonge) ou de Moral (Courte).</li>
+              <li><strong>Désengager</strong> : Se replier dans sa zone lorsqu’un ennemi est à Allonge.</li>
+              <li><strong>Se jeter à terre / Relever</strong> : +1 Difficulté aux tirs depuis Moyenne+, mais +1 Impulsion bonus au corps-à-corps/Courte.</li>
+              <li><strong>Réaction — Se jeter à couvert (1/round hors tour)</strong> : Face à un tir, déplacement à Courte + À terre + <span class="mono-code">+2[CD]</span> Couvert et Moral.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 04 : ZONES & PORTÉES -->
+    <section id="zones-portees" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="section-kicker">Section 04 · Gestion des zones et portées</span>
+        <h2 class="section-title">Les bandes de portée abstraites remplacent la grille au profit du <em>placement tactique</em></h2>
+        <p class="prose">
+          Plutôt que de mesurer en mètres exacts, le système 2d20 découpe tout champ de conflit en <strong>Zones</strong> définies par le décor (une salle, un couloir, une dune, un cercle politique) et dotées de <strong>Traits</strong> propres (<em>Couvert lourd</em>, <em>Sable mouvant</em>, <em>Obscurité</em>). La distance se mesure en sauts topologiques d’une zone à l’autre.
+        </p>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Catégorie</th>
+                <th>Distance</th>
+                <th>Déplacement requis</th>
+                <th>Observation &amp; Parole</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Allonge</strong> (<em>Reach</em>)</td>
+                <td class="num-cell">Contact</td>
+                <td>Déclaration en entrant/sortant d’une zone. +2 Diff. hors mêlée/mental si ennemi au contact.</td>
+                <td>&minus;1 Diff. Perception · Murmure discret possible</td>
+              </tr>
+              <tr>
+                <td><strong>Courte</strong></td>
+                <td class="num-cell">0 zone</td>
+                <td>Même zone : action libre <em>Glissement</em> (1/tour sans autre mouvement).</td>
+                <td>+0 Diff. Perception · Conversation normale</td>
+              </tr>
+              <tr>
+                <td><strong>Moyenne</strong></td>
+                <td class="num-cell">1 zone</td>
+                <td>Zone adjacente : <strong>1 Action Mineure</strong> (<em>Mouvement</em>) si aucun ennemi à Allonge.</td>
+                <td>+1 Diff. Perception · Parler à voix haute</td>
+              </tr>
+              <tr>
+                <td><strong>Longue</strong></td>
+                <td class="num-cell">2 zones</td>
+                <td><strong>Action Majeure</strong> (<em>Ruée</em>, Diff 0, +1 zone par Impulsion dépensée).</td>
+                <td>+2 Diff. Perception · Crier sans nuance</td>
+              </tr>
+              <tr>
+                <td><strong>Extrême</strong></td>
+                <td class="num-cell">3+ zones</td>
+                <td>Plusieurs actions ou <em>Ruée</em> soutenue par de l’Impulsion.</td>
+                <td>+3 Diff. Perception · Radio ou signaux requis</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Portée arme \ Cible</th>
+                <th>Courte</th>
+                <th>Moyenne</th>
+                <th>Longue</th>
+                <th>Extrême</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Arme Courte</strong></td>
+                <td class="num-cell" style="color:var(--tertiary);">+0</td>
+                <td class="num-cell">+1</td>
+                <td class="num-cell">+2</td>
+                <td class="num-cell">+3</td>
+              </tr>
+              <tr>
+                <td><strong>Arme Moyenne</strong></td>
+                <td class="num-cell">+1</td>
+                <td class="num-cell" style="color:var(--tertiary);">+0</td>
+                <td class="num-cell">+1</td>
+                <td class="num-cell">+2</td>
+              </tr>
+              <tr>
+                <td><strong>Arme Longue</strong></td>
+                <td class="num-cell">+2</td>
+                <td class="num-cell">+1</td>
+                <td class="num-cell" style="color:var(--tertiary);">+0</td>
+                <td class="num-cell">+1</td>
+              </tr>
+              <tr>
+                <td><strong>Arme Extrême</strong></td>
+                <td class="num-cell">+3</td>
+                <td class="num-cell">+2</td>
+                <td class="num-cell">+1</td>
+                <td class="num-cell" style="color:var(--tertiary);">+0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VISUALISATEUR TACTIQUE SVG DES ZONES -->
+      <div class="sim-wrapper" aria-labelledby="zone-viz-title">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="section-kicker">Carte topologique interactive</span>
+            <h3 id="zone-viz-title" class="subhead" style="margin:0;">Calculateur tactique de Zones, Portées et Allonge</h3>
+          </div>
+          <span id="zone-band-badge" class="badge-emerald">Distance : 1 zone (Moyenne)</span>
+        </div>
+
+        <div class="sim-grid">
+          <div>
+            <div class="zone-svg-well">
+              <svg id="zone-map-svg" viewBox="0 0 500 280" width="100%" height="270" role="img" aria-label="Carte schématique à 5 zones interconnectées"></svg>
+            </div>
+            <p class="prose-muted" style="font-size:0.85rem; margin:var(--space-xs) 0 0;">
+              Cliquez sur une zone pour déplacer la <strong>Cible</strong>, ou utilisez les sélecteurs ci-contre pour placer Attaquant et Cible.
+            </p>
+          </div>
+
+          <div class="controls-stack">
+            <div class="controls-pair">
+              <div class="field-group">
+                <label class="field-label" for="zone-attacker">Zone de l’Attaquant</label>
+                <select id="zone-attacker" class="select-control" onchange="updateZoneViz()">
+                  <option value="Z0" selected>Z0 — Sas blindé</option>
+                  <option value="Z1">Z1 — Cour sablonneuse</option>
+                  <option value="Z2">Z2 — Salle du Conseil</option>
+                  <option value="Z3">Z3 — Mezzanine est</option>
+                  <option value="Z4">Z4 — Tour de guet</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="zone-target">Zone de la Cible</label>
+                <select id="zone-target" class="select-control" onchange="updateZoneViz()">
+                  <option value="Z0">Z0 — Sas blindé</option>
+                  <option value="Z1" selected>Z1 — Cour sablonneuse</option>
+                  <option value="Z2">Z2 — Salle du Conseil</option>
+                  <option value="Z3">Z3 — Mezzanine est</option>
+                  <option value="Z4">Z4 — Tour de guet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="controls-pair">
+              <div class="field-group">
+                <label class="field-label" for="zone-weapon">Portée optimale de l’arme</label>
+                <select id="zone-weapon" class="select-control" onchange="updateZoneViz()">
+                  <option value="0">Courte (Pistolet / Dague lancée)</option>
+                  <option value="1" selected>Moyenne (Carabine Maula)</option>
+                  <option value="2">Longue (Fusil de précision)</option>
+                  <option value="3">Extrême (Laser lourd / Lanceur)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <span class="field-label">Situations de contact</span>
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+                  <label class="check-pill">
+                    <input type="checkbox" id="zone-reach-enemy" onchange="updateZoneViz()">
+                    <span>Ennemi à Allonge</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox" id="zone-prone" onchange="updateZoneViz()">
+                    <span>Cible à terre</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <div class="kpi-box-label">Diff. Tir à distance</div>
+                <div id="zone-kpi-shoot" class="kpi-box-val is-primary">—</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-label">Mod. Observation</div>
+                <div id="zone-kpi-obs" class="kpi-box-val is-emerald">—</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-label">Mouvement requis</div>
+                <div id="zone-kpi-move" class="kpi-box-val" style="font-size:1.2rem; padding-top:var(--space-xs);">—</div>
+              </div>
+            </div>
+
+            <div id="zone-tactical-note" class="panel-tonal" style="padding:var(--space-md); font-size:0.92rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 : SANTÉ, STRESS, BLESSURES & TÂCHES ÉTENDUES -->
+    <section id="sante-taches" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="section-kicker">Section 05 · Santé, Stress, Blessures &amp; Tâches étendues</span>
+        <h2 class="section-title">Le Stress absorbe l’attrition ; les seuils de <em>5+ dégâts</em> frappent de Blessures</h2>
+        <p class="prose">
+          Dans le moteur 2d20 complet, toute attaque réussie (ou progression sur une tâche complexe) lance des <strong>Dés de Défi <span class="mono-code">[CD]</span></strong>. Les dégâts résiduels après Résistance s’accumulent en <strong>Stress</strong> ; seuls les chocs violents ou la saturation de la jauge infligent des <strong>Blessures</strong> (physiques) ou des <strong>Traumas</strong> (mentaux) durables.
+        </p>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Face d6</th>
+                <th>Symbole [CD]</th>
+                <th>Valeur Stress</th>
+                <th>Déclenchement d’Effet</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-cell">1</td>
+                <td class="num-cell">•</td>
+                <td class="num-cell">1</td>
+                <td>Aucun effet spécial</td>
+              </tr>
+              <tr>
+                <td class="num-cell">2</td>
+                <td class="num-cell">••</td>
+                <td class="num-cell">2</td>
+                <td>Aucun effet spécial</td>
+              </tr>
+              <tr>
+                <td class="num-cell">3 ou 4</td>
+                <td class="num-cell">0</td>
+                <td class="num-cell">0</td>
+                <td>Face vierge</td>
+              </tr>
+              <tr>
+                <td class="num-cell">5 ou 6</td>
+                <td class="num-cell" style="color:var(--primary);">[!]</td>
+                <td class="num-cell">1</td>
+                <td><strong>+1 Icône [!]</strong> (active les Effets d’arme)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-tonal">
+          <h3 class="subhead">Règle de conversion Stress → Blessure &amp; Défaite</h3>
+          <ul style="margin:0; padding-left:var(--space-lg); display:grid; gap:var(--space-xs); font-size:0.95rem;">
+            <li><strong>Stress maximum :</strong> plus élevé de (Vigueur ou Volonté) + Survie (ou jauge dédiée selon le conflit), réduit de 1 par point de <em>Fatigue</em>. Réinitialisé à 0 en fin de scène.</li>
+            <li><strong>Résistance :</strong> <em>Persistante</em> (Armure contre physique / Courage contre mental) + <em>Conditionnelle</em> (Couvert / Moral en <span class="mono-code">[CD]</span>).</li>
+            <li><strong>Seuil de Blessure :</strong> Subir <strong>5+ Stress net</strong> sur une attaque <strong>OU</strong> atteindre son Stress maximum inflige <strong>1 Blessure/Trauma</strong>. Si les deux se produisent ensemble : <strong>2 Blessures</strong>.</li>
+            <li><strong>Piste pleine :</strong> Déjà au Stress maximum, tout dégât net inflige 1 Blessure (ou 2 si 5+ Stress net).</li>
+            <li><strong>État Vaincu (3 Harms) :</strong> À 3 Blessures/Traumas cumulés, le personnage est <em>Vaincu</em> (et <em>Mourant</em> si majorité de Blessures physiques). <em>Défaite volontaire :</em> encaisser 1 seule Blessure, devenir Vaincu mais gagner +1 Détermination/Fortune.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3 class="subhead">Tâches Étendues (Percées) &amp; Conséquences (Revers)</h3>
+          <p class="prose">
+            Les objectifs complexes (désamorcer un sabot, décrypter une transmission, survivre à une tempête Coriolis) se résolvent comme des attaques contre un problème doté d’un <strong>Stress maximum</strong>, d’une <strong>Résistance</strong> et d’un objectif de <strong>Percées</strong> (<em>Breakthroughs</em>).
+          </p>
+          <p class="prose" style="margin-bottom:0;">
+            Chaque test réussi inflige <span class="mono-code">2[CD] + Compétence [CD]</span>. Chaque Percée (5+ Stress net ou jauge saturée) accorde au choix du MJ : <strong>&minus;1 Difficulté</strong> sur la suite, <strong>&minus;2 Résistance</strong>, <strong>+1[CD]</strong> au prochain jet, ou un avantage de scène. À l’inverse, une <strong>Conséquence Étendue</strong> accumule du Stress vers des <strong>Revers</strong> (<em>Setbacks</em>) lors des Complications ou échecs.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Effet d’Icône [!]</th>
+                <th>Impact mécanique par [!] obtenu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Vicieuse / Perforant X</strong></td>
+                <td><em>Vicieuse :</em> +1 Stress total par [!]. <em>Perforant X :</em> ignore X Résistance par [!].</td>
+              </tr>
+              <tr>
+                <td><strong>Intense / Destructeur</strong></td>
+                <td><em>Intense :</em> +1 Blessure si ≥ 1 Blessure infligée. <em>Destructeur :</em> détruit 1<span class="mono-code">[CD]</span> de Couvert/Moral par [!].</td>
+              </tr>
+              <tr>
+                <td><strong>Zone / Entrave (Snare)</strong></td>
+                <td><em>Zone :</em> touche Allonge + 1 cible à Courte par [!]. <em>Entrave :</em> cible bloquée (test Diff = nombre de [!]).</td>
+              </tr>
+              <tr>
+                <td><strong>Étourdissement / Renversement</strong></td>
+                <td>Si [!] &ge; Survie (Étourdissement) : perd son prochain tour. Si [!] &ge; Mobilité (Renversement) : À terre.</td>
+              </tr>
+              <tr>
+                <td><strong>Persistant X / Drain / Périlleux</strong></td>
+                <td><em>Persistant X :</em> X<span class="mono-code">[CD]</span> pendant [!] rounds. <em>Drain :</em> +1 Fatigue/[!]. <em>Périlleux :</em> +1 Menace/[!].</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SIMULATEUR DE DÉGÂTS [CD], STRESS & TÂCHE ÉTENDUE -->
+      <div class="sim-wrapper" aria-labelledby="dmg-sim-title">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="section-kicker">Résolveur interactif [CD]</span>
+            <h3 id="dmg-sim-title" class="subhead" style="margin:0;">Simulateur de Dés de Défi, Stress, Blessures &amp; Tâches Étendues</h3>
+          </div>
+          <div class="action-cluster">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetHealthTracker()">Réinitialiser la jauge</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="controls-stack">
+            <div class="controls-pair">
+              <div class="field-group">
+                <label class="field-label" for="dmg-mode">Mode de jauge</label>
+                <select id="dmg-mode" class="select-control" onchange="onDmgModeChange()">
+                  <option value="character" selected>Personnage (Stress &amp; Blessures)</option>
+                  <option value="task">Tâche Étendue (Stress &amp; Percées)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="dmg-dice-count">Réserve d’attaque [CD] (1–12)</label>
+                <div class="range-row">
+                  <input type="range" id="dmg-dice-count" min="1" max="12" value="5" oninput="syncDmgLabel()">
+                  <span id="dmg-dice-val" class="range-val">5</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-pair">
+              <div class="field-group">
+                <label class="field-label" for="dmg-effect">Effet d’Icône [!] actif</label>
+                <select id="dmg-effect" class="select-control">
+                  <option value="none">Aucun effet spécial</option>
+                  <option value="vicious" selected>Vicieuse (+1 dégât par [!])</option>
+                  <option value="piercing2">Perforant 2 (ignore 2 Résistance / [!])</option>
+                  <option value="intense">Intense (+1 Blessure/Percée si ≥ 1)</option>
+                  <option value="destructive">Destructeur (−1[CD] Couvert / [!])</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="dmg-max-stress">Stress maximum de la cible</label>
+                <input type="number" id="dmg-max-stress" class="input-control" min="4" max="20" value="10" onchange="updateHealthUI()">
+              </div>
+            </div>
+
+            <div class="controls-pair">
+              <div class="field-group">
+                <label class="field-label" for="dmg-persist-res">Résistance persistante (Armure/Courage)</label>
+                <input type="number" id="dmg-persist-res" class="input-control" min="0" max="8" value="2">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="dmg-cond-res">Résistance conditionnelle ([CD] Couvert)</label>
+                <input type="number" id="dmg-cond-res" class="input-control" min="0" max="4" value="1">
+              </div>
+            </div>
+
+            <div class="action-cluster">
+              <button type="button" class="btn btn-primary" onclick="rollChallengeDice()">
+                <i data-lucide="flame" aria-hidden="true"></i>
+                Lancer les Dés de Défi [CD]
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="healOneStep()">
+                <i data-lucide="heart-pulse" aria-hidden="true"></i>
+                Fin de scène (Stress à 0)
+              </button>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="pool-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span id="health-stress-title" class="kpi-box-label">Jauge de Stress</span>
+                <span id="health-stress-readout" class="num-cell" style="color:var(--primary);">0 / 10</span>
+              </div>
+              <div id="health-stress-pips" class="pips-row" aria-hidden="true"></div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:var(--space-xs);">
+                <span id="health-harm-title" class="kpi-box-label">Blessures / Traumas (3 = Vaincu)</span>
+                <span id="health-harm-readout" class="num-cell" style="color:var(--error);">0 / 3</span>
+              </div>
+              <div id="health-harm-pips" class="pips-row" aria-hidden="true"></div>
+            </div>
+
+            <div class="dice-tray" id="dmg-dice-tray" aria-live="polite">
+              <span class="prose-muted" style="font-size:0.9rem;">Lancez les Dés de Défi <span class="mono-code">[CD]</span> pour calculer les dégâts bruts, la Résistance appliquée et le déclenchement des Blessures ou Percées.</span>
+            </div>
+
+            <div id="dmg-verdict" class="panel-tonal" style="padding:var(--space-md); font-size:0.92rem;" aria-live="polite">
+              En attente d’un jet de Défi.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <div><strong>Sources et références mécaniques</strong></div>
+      <div>
+        Synthèse technique établie d’après le <em>2d20 System Reference Document</em> (Modiphius Entertainment) et l’ouvrage <em>Dune : Aventures dans l’Imperium</em> (Modiphius Entertainment / Arkhane Asylum Publishing, conception principale par Nathan Dowdell).
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script>
+    /* Données des 5 types de conflits */
+    const CONFLICT_DATA = {
+      duel: {
+        title: `01 · Duel — L’art mortel de l’escrime sous bouclier Holtzman`,
+        badge: `Échelle individuelle`,
+        summary: `Le Duel modélise un affrontement singulier à haute létalité, typique des vendettas du Kanly ou des épreuves de maîtrise d’armes. La vitesse brute y est inefficace : un bouclier Holtzman bloque toute frappe rapide, obligeant à manœuvrer pour créer une ouverture.`,
+        zones: `Les zones représentent les postures de garde, les distances d’engagement et les angles d’attaque autour des deux duellistes (garde haute, garde basse, flanc exposé).`,
+        assets: `Armes blanches de duel (kindjal, rapière, lame Cryss), boucliers Holtzman personnels, poisons subtils ou parades tactiques.`,
+        skills: `Combat + Mobilité (feintes et placement), Combat + Discipline (contrôle de la vitesse lente à l’impact), Analyse (lire la garde).`,
+        special: `Les attaques servent souvent à ajuster la position de la lame ou à briser la défense de l’adversaire via des Traits avant de porter l’estoc fatal au travers du champ défensif.`,
+        outcome: `Désarmement, blessure incapacitante, reddition formelle devant témoins ou mise à mort légale selon les formes du Kanly.`
+      },
+      escarmouche: {
+        title: `02 · Escarmouche — Embuscades et combats tactiques d’escouade`,
+        badge: `Échelle de groupe`,
+        summary: `L’Escarmouche régit les fusillades, abordages et affrontements entre petits groupes dans un environnement physique concret où le couvert et la portée dictent la survie.`,
+        zones: `Pièces d’un bâtiment, couloirs, dunes, toits ou places publiques dotés de Traits de terrain (Couvert, Obscurité, Sable mouvant).`,
+        assets: `Pistolets Maula, fusils laser (mortels face à un bouclier), grenades, armures légères, couverts physiques et appareils de détection.`,
+        skills: `Combat + Mobilité (mêlée et manœuvre), Combat + Analyse (tir et repérage), Discipline (sang-froid sous le feu).`,
+        special: `Pleine utilisation de la réaction « Se jeter à couvert », du tir en Rafale (Burst) et de la Résistance conditionnelle en [CD] offerte par le décor.`,
+        outcome: `Mise hors de combat des opposants (3 Blessures = Vaincu), capture d’un objectif ou repli stratégique hors de la zone de feu.`
+      },
+      guerre: {
+        title: `03 · Guerre — Manœuvres de légions et théâtre d’opérations`,
+        badge: `Échelle stratégique`,
+        summary: `La Guerre abstrait les batailles rangées, campagnes militaires et assauts planétaires sans micro-gérer chaque soldat. Chaque tour correspond à des heures ou des jours d’opérations.`,
+        zones: `Secteurs géographiques d’un continent ou d’Arrakis : bassins d’épice, passes montagneuses, astroports, lignes fortifiées et espace aérien.`,
+        assets: `Régiments Sardaukar ou Fremen, escadrilles d’ornithoptères armés, artillerie lourde, convois de ravitaillement et garnisons.`,
+        skills: `Combat (tactique et assaut d’unités), Analyse (reconnaissance et logistique), Discipline (cohésion morale des troupes).`,
+        special: `Déplacer un Atout consomme l’action pour projeter une unité d’un secteur à un autre ; détruire un Atout représente la mise en déroute d’un bataillon entier.`,
+        outcome: `Prise ou perte de territoires, destruction des lignes logistiques, capture d’une forteresse ou capitulation d’une Maison.`
+      },
+      espionnage: {
+        title: `04 · Espionnage — Infiltration, surveillance et guerre de l’ombre`,
+        badge: `Échelle clandestine`,
+        summary: `L’Espionnage orchestre le vol de secrets, le sabotage et le contre-espionnage sur un échiquier d’informations où être repéré signifie l’échec ou l’alerte générale.`,
+        zones: `Périmètres de sécurité, couches d’accès (public, restreint, crypté), réseaux de couverture ou quartiers surveillés.`,
+        assets: `Agents dormants, fausses identités, mouchards, outils de chiffrement, drogues de vérité et voies d’exfiltration.`,
+        skills: `Mobilité (furtivité et intrusion), Analyse (observation, décryptage), Communication (couverture sociale et manipulation).`,
+        special: `Repose sur les 3 états de discrétion (Furtif, Détecté, Révélé) et les actions Silencieuses, Discrètes (+1 Diff / +1 Plage Compl.) ou Bruyantes.`,
+        outcome: `Exfiltration avec le secret, neutralisation silencieuse d’une cellule, ou déclenchement d’une alarme forçant le passage en Escarmouche.`
+      },
+      intrigue: {
+        title: `05 · Intrigue — Joutes politiques du Landsraad et chantage`,
+        badge: `Échelle sociale`,
+        summary: `L’Intrigue transpose les règles de conflit aux négociations de cour, procès, audiences impériales et luttes de prestige où la réputation et les faveurs remplacent les lames.`,
+        zones: `Cercles sociaux et pôles d’influence : cour ducale, délégations du Landsraad, conseil de la Guilde ou coulisses diplomatiques.`,
+        assets: `Preuves compromettantes, faveurs dues, contrats commerciaux CHOM, rumeurs ciblées, prestige familial et chantage.`,
+        skills: `Communication (persuasion, tromperie, intimidation), Analyse (lecture d’intention, déduction), Discipline (résister à la pression).`,
+        special: `Chaque requête offre à la cible de Céder ou Résister (Test Opposé). Les mensonges ajoutent +1[CD] de pression mais augmentent de +1 la Plage de Complication ; chaque preuve acceptée ajoute +1[CD].`,
+        outcome: `Adhésion d’un allié, signature d’un décret, déstabilisation publique ou état Submergé (3 Complications sociales) contraignant l’opposant à quitter la scène.`
+      }
+    };
+
+    /* Graphe de zones pour Section 04 */
+    const ZONES_GRAPH = {
+      Z0: { name: `Sas blindé`, trait: `Passage étroit`, x: 75, y: 145, adj: [`Z1`] },
+      Z1: { name: `Cour sablonneuse`, trait: `Couvert bas`, x: 200, y: 145, adj: [`Z0`, `Z2`, `Z3`] },
+      Z2: { name: `Salle du Conseil`, trait: `Colonnes`, x: 315, y: 215, adj: [`Z1`, `Z3`] },
+      Z3: { name: `Mezzanine est`, trait: `Surplomb`, x: 325, y: 72, adj: [`Z1`, `Z2`, `Z4`] },
+      Z4: { name: `Tour de guet`, trait: `Vue dégagée`, x: 435, y: 72, adj: [`Z3`] }
+    };
+
+    /* État global persistable */
+    let appState = {
+      momentum: 2,
+      threat: 8,
+      determination: 1,
+      log: [`Initialisation de la table : 2 Impulsion, 8 Menace (4 PJ), 1 Détermination.`],
+      lastRoll: null,
+      dmgMode: `character`,
+      stress: 0,
+      harms: 0
+    };
+
+    /* Initialisation sécurisée */
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.momentum === `number`) appState.momentum = Math.max(0, Math.min(6, saved.momentum));
+            if (typeof saved.threat === `number`) appState.threat = Math.max(0, saved.threat);
+            if (typeof saved.determination === `number`) appState.determination = Math.max(0, Math.min(3, saved.determination));
+            if (Array.isArray(saved.log) && saved.log.length > 0) appState.log = saved.log.slice(0, 25);
+            if (saved.dmgMode === `task` || saved.dmgMode === `character`) appState.dmgMode = saved.dmgMode;
+            if (typeof saved.stress === `number`) appState.stress = Math.max(0, saved.stress);
+            if (typeof saved.harms === `number`) appState.harms = Math.max(0, Math.min(3, saved.harms));
+          }
+        } catch (e) {
+          /* Repli silencieux sur l'état par défaut */
+        }
+      }
+
+      const modeEl = document.getElementById(`dmg-mode`);
+      if (modeEl) modeEl.value = appState.dmgMode;
+
+      updateDiceSim();
+      renderEconomy();
+      selectConflict(`duel`);
+      updateZoneViz();
+      syncDmgLabel();
+      updateHealthUI();
+      setupScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            momentum: appState.momentum,
+            threat: appState.threat,
+            determination: appState.determination,
+            log: appState.log.slice(0, 20),
+            dmgMode: appState.dmgMode,
+            stress: appState.stress,
+            harms: appState.harms
+          });
+        } catch (e) {
+          /* Ignore si hors-ligne */
+        }
+      }
+    }
+
+    /* Révélation au défilement */
+    function setupScrollReveals() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    /* --- SECTION 01 : SIMULATEUR 2D20 --- */
+    function getSimParams() {
+      const compEl = document.getElementById(`sim-comp`);
+      const princEl = document.getElementById(`sim-princ`);
+      const diffEl = document.getElementById(`sim-diff`);
+      const bonusEl = document.getElementById(`sim-bonus`);
+      const compRangeEl = document.getElementById(`sim-comprange`);
+      const focusEl = document.getElementById(`sim-focus`);
+      const perfectEl = document.getElementById(`sim-perfect`);
+
+      const comp = compEl ? parseInt(compEl.value, 10) : 6;
+      const princ = princEl ? parseInt(princEl.value, 10) : 6;
+      const diff = diffEl ? parseInt(diffEl.value, 10) : 2;
+      const bonus = bonusEl ? parseInt(bonusEl.value, 10) : 0;
+      const compRange = compRangeEl ? parseInt(compRangeEl.value, 10) : 1;
+      const hasFocus = focusEl ? focusEl.checked : true;
+      const perfectOpp = perfectEl ? perfectEl.checked : false;
+
+      const target = comp + princ;
+      const critThreshold = hasFocus ? Math.min(comp, target) : 1;
+      const numDice = 2 + bonus;
+
+      return { comp, princ, diff, bonus, compRange, hasFocus, perfectOpp, target, critThreshold, numDice };
+    }
+
+    function computeExactDistribution(p) {
+      /* Distribution pour 1 dé lancé */
+      const pCrit = p.critThreshold / 20;
+      const pSingle = Math.max(0, p.target - p.critThreshold) / 20;
+      const pMiss = 1 - pCrit - pSingle;
+
+      let dist = { 0: 1 };
+      let rolledCount = p.perfectOpp ? p.numDice - 1 : p.numDice;
+
+      if (p.perfectOpp) {
+        dist = { 2: 1 };
+      }
+
+      for (let i = 0; i < rolledCount; i++) {
+        const next = {};
+        const keys = Object.keys(dist);
+        for (let k = 0; k < keys.length; k++) {
+          const s = parseInt(keys[k], 10);
+          const prob = dist[s];
+          next[s] = (next[s] || 0) + prob * pMiss;
+          next[s + 1] = (next[s + 1] || 0) + prob * pSingle;
+          next[s + 2] = (next[s + 2] || 0) + prob * pCrit;
+        }
+        dist = next;
+      }
+
+      let winProb = 0;
+      let expMom = 0;
+      const allKeys = Object.keys(dist);
+      for (let k = 0; k < allKeys.length; k++) {
+        const s = parseInt(allKeys[k], 10);
+        const pr = dist[s];
+        if (s >= p.diff) {
+          winProb += pr;
+          if (s > p.diff) {
+            expMom += pr * (s - p.diff);
+          }
+        }
+      }
+
+      const compProb = 1 - Math.pow(1 - p.compRange / 20, rolledCount);
+      return { dist, winProb, expMom, compProb };
+    }
+
+    function updateDiceSim() {
+      const p = getSimParams();
+      const compValEl = document.getElementById(`sim-comp-val`);
+      const princValEl = document.getElementById(`sim-princ-val`);
+      const badgeEl = document.getElementById(`sim-threshold-badge`);
+      if (compValEl) compValEl.textContent = String(p.comp);
+      if (princValEl) princValEl.textContent = String(p.princ);
+      if (badgeEl) {
+        badgeEl.textContent = `Seuil Cible : ${p.target} · Critique : ≤ ${p.critThreshold}`;
+      }
+
+      const stats = computeExactDistribution(p);
+      const winEl = document.getElementById(`kpi-win-prob`);
+      const momEl = document.getElementById(`kpi-mom-exp`);
+      const compEl = document.getElementById(`kpi-comp-prob`);
+      if (winEl) winEl.textContent = `${(stats.winProb * 100).toFixed(1)} %`;
+      if (momEl) momEl.textContent = `+${stats.expMom.toFixed(2)}`;
+      if (compEl) compEl.textContent = `${(stats.compProb * 100).toFixed(1)} %`;
+
+      renderDistributionSvg(stats.dist, p.diff, p.numDice * 2);
+    }
+
+    function renderDistributionSvg(dist, diff, maxSucc) {
+      const svg = document.getElementById(`sim-dist-svg`);
+      if (!svg) return;
+      const displayMax = Math.min(8, maxSucc);
+      const w = 460;
+      const h = 140;
+      const padL = 24;
+      const padR = 12;
+      const padT = 18;
+      const padB = 26;
+      const chartW = w - padL - padR;
+      const chartH = h - padT - padB;
+
+      let maxP = 0.05;
+      const bars = [];
+      for (let s = 0; s <= displayMax; s++) {
+        let val = dist[s] || 0;
+        if (s === displayMax && maxSucc > displayMax) {
+          for (let extra = displayMax + 1; extra <= maxSucc; extra++) {
+            val += dist[extra] || 0;
+          }
+        }
+        if (val > maxP) maxP = val;
+        bars.push({ s, val, label: (s === displayMax && maxSucc > displayMax) ? `${s}+` : `${s}` });
+      }
+
+      const slotW = chartW / bars.length;
+      const barW = Math.max(14, slotW * 0.64);
+      let html = `<line x1="${padL}" y1="${padT + chartH}" x2="${w - padR}" y2="${padT + chartH}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+
+      for (let i = 0; i < bars.length; i++) {
+        const b = bars[i];
+        const bh = Math.max(2, (b.val / maxP) * chartH);
+        const x = padL + i * slotW + (slotW - barW) / 2;
+        const y = padT + chartH - bh;
+        const isPass = b.s >= diff;
+        const fill = isPass ? `var(--data-2)` : `var(--data-context)`;
+        const pct = `${Math.round(b.val * 100)}%`;
+
+        html += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}"/>`;
+        html += `<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="var(--on-surface-variant)">${pct}</text>`;
+        html += `<text x="${(x + barW / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="${isPass ? '700' : '400'}" fill="${isPass ? 'var(--tertiary)' : 'var(--on-surface-variant)'}">${b.label}</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    function roll2d20() {
+      const p = getSimParams();
+      const rolls = [];
+      for (let i = 0; i < p.numDice; i++) {
+        if (i === 0 && p.perfectOpp) {
+          rolls.push({ val: 1, fixed: true });
+        } else {
+          rolls.push({ val: Math.floor(Math.random() * 20) + 1, fixed: false });
+        }
+      }
+      appState.lastRoll = { rolls, params: p };
+      renderRolled2d20(rolls, p);
+      const rerollBtn = document.getElementById(`btn-reroll-det`);
+      if (rerollBtn) rerollBtn.disabled = false;
+    }
+
+    function rerollAll2d20() {
+      if (!appState.lastRoll) return;
+      const p = getSimParams();
+      const rolls = [];
+      for (let i = 0; i < p.numDice; i++) {
+        rolls.push({ val: Math.floor(Math.random() * 20) + 1, fixed: false });
+      }
+      appState.lastRoll = { rolls, params: p };
+      renderRolled2d20(rolls, p);
+      adjustDet(-1, `Élan d’inspiration sur test 2d20 (−1 Déterm.)`);
+    }
+
+    function renderRolled2d20(rolls, p) {
+      const tray = document.getElementById(`sim-dice-tray`);
+      const verdict = document.getElementById(`sim-roll-verdict`);
+      if (!tray || !verdict) return;
+
+      let totalSucc = 0;
+      let totalComp = 0;
+      const compCutoff = 21 - p.compRange;
+
+      let html = ``;
+      for (let i = 0; i < rolls.length; i++) {
+        const d = rolls[i];
+        const isComp = !d.fixed && d.val >= compCutoff;
+        let cls = `is-miss`;
+        let tag = `Échec`;
+        let succ = 0;
+
+        if (d.val <= p.critThreshold) {
+          succ = 2;
+          cls = `is-crit`;
+          tag = d.fixed ? `Fixé ×2` : `Critique ×2`;
+        } else if (d.val <= p.target) {
+          succ = 1;
+          cls = `is-hit`;
+          tag = `Succès ×1`;
+        }
+        if (isComp) {
+          cls = `is-comp`;
+          tag = succ > 0 ? `Succès + Compl.` : `Complication`;
+          totalComp += 1;
+        }
+        totalSucc += succ;
+        html += `<div class="die-token ${cls}"><span class="die-face">${d.val}</span><span class="die-tag">${tag}</span></div>`;
+      }
+      tray.innerHTML = html;
+
+      if (totalSucc >= p.diff) {
+        const mom = totalSucc - p.diff;
+        verdict.style.color = `var(--tertiary)`;
+        verdict.textContent = `Réussite (${totalSucc} succès contre Difficulté ${p.diff}) → +${mom} Impulsion générée.${totalComp > 0 ? ` Attention : ${totalComp} Complication(s) à résoudre.` : ``}`;
+      } else {
+        verdict.style.color = `var(--error)`;
+        verdict.textContent = `Échec (${totalSucc} succès contre Difficulté ${p.diff}).${totalComp > 0 ? ` + ${totalComp} Complication(s).` : ``} Option MJ : Réussite à un coût.`;
+      }
+    }
+
+    /* --- SECTION 02 : CONSOLE ÉCONOMIE --- */
+    function pushEcoLog(msg) {
+      const stamp = new Date().toLocaleTimeString(`fr-FR`, { hour: `2-digit`, minute: `2-digit`, second: `2-digit` });
+      appState.log.unshift(`[${stamp}] ${msg}`);
+      if (appState.log.length > 20) appState.log.pop();
+    }
+
+    function adjustMomentum(delta) {
+      const next = Math.max(0, Math.min(6, appState.momentum + delta));
+      if (next === appState.momentum) {
+        pushEcoLog(delta > 0 ? `Plafond de 6 Impulsion atteint (excédent perdu).` : `Réserve d’Impulsion déjà à 0.`);
+      } else {
+        appState.momentum = next;
+        pushEcoLog(`Impulsion ${delta > 0 ? `+` : ``}${delta} → ${appState.momentum}/6.`);
+      }
+      renderEconomy();
+      persistState();
+    }
+
+    function adjustThreat(delta, reasonKey) {
+      const labels = {
+        escalade: `Escalade (+1 Menace)`,
+        comp: `Rachat Complication (+2 Menace)`,
+        mj: `Renfort notable / Trait MJ (−2 Menace)`
+      };
+      const label = labels[reasonKey] || reasonKey;
+      const next = Math.max(0, appState.threat + delta);
+      appState.threat = next;
+      pushEcoLog(`${label} → Menace à ${appState.threat}.`);
+      renderEconomy();
+      persistState();
+    }
+
+    function spendBuyDice(source, extraCount) {
+      const costs = { 1: 1, 2: 3, 3: 6 };
+      const cost = costs[extraCount] || 1;
+      if (source === `momentum`) {
+        if (appState.momentum < cost) {
+          pushEcoLog(`Impulsion insuffisante (${appState.momentum}/${cost}) pour +${extraCount}d20 : complétez en Menace.`);
+        } else {
+          appState.momentum -= cost;
+          pushEcoLog(`Achat de +${extraCount}d20 via Impulsion (−${cost}) → ${appState.momentum}/6.`);
+        }
+      } else {
+        appState.threat += cost;
+        pushEcoLog(`Achat PJ de +${extraCount}d20 à crédit (+${cost} Menace) → Menace à ${appState.threat}.`);
+      }
+      renderEconomy();
+      persistState();
+    }
+
+    function adjustDet(delta, reasonKey) {
+      const labels = {
+        gain: `Maxime soumise / défiée (+1 Déterm.)`,
+        spend: `Dépense héroïque (−1 Déterm.)`
+      };
+      const label = labels[reasonKey] || reasonKey;
+      const next = Math.max(0, Math.min(3, appState.determination + delta));
+      if (next === appState.determination) {
+        pushEcoLog(delta > 0 ? `Détermination déjà au maximum (3/3).` : `Aucun point de Détermination disponible.`);
+      } else {
+        appState.determination = next;
+        pushEcoLog(`${label} → Détermination ${appState.determination}/3.`);
+      }
+      renderEconomy();
+      persistState();
+    }
+
+    function endSceneEconomy() {
+      if (appState.momentum > 0) {
+        appState.momentum -= 1;
+        pushEcoLog(`Fin de scène : −1 Impulsion (dissipation naturelle) → ${appState.momentum}/6.`);
+      } else {
+        pushEcoLog(`Fin de scène : réserve d’Impulsion déjà vide (0/6).`);
+      }
+      renderEconomy();
+      persistState();
+    }
+
+    function resetEconomyState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer la réinitialisation`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Réinitialiser la table`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser la table`;
+      appState.momentum = 2;
+      appState.threat = 8;
+      appState.determination = 1;
+      appState.log = [`Table réinitialisée : 2 Impulsion, 8 Menace, 1 Détermination.`];
+      renderEconomy();
+      persistState();
+    }
+
+    function renderEconomy() {
+      const momNum = document.getElementById(`eco-mom-num`);
+      const momPips = document.getElementById(`eco-mom-pips`);
+      const thrNum = document.getElementById(`eco-threat-num`);
+      const thrPips = document.getElementById(`eco-threat-pips`);
+      const detNum = document.getElementById(`eco-det-num`);
+      const detPips = document.getElementById(`eco-det-pips`);
+      const logEl = document.getElementById(`eco-log`);
+
+      if (momNum) momNum.textContent = `${appState.momentum} / 6`;
+      if (momPips) {
+        let p = ``;
+        for (let i = 0; i < 6; i++) {
+          p += `<span class="pip ${i < appState.momentum ? `is-momentum` : ``}"></span>`;
+        }
+        momPips.innerHTML = p;
+      }
+
+      if (thrNum) thrNum.textContent = String(appState.threat);
+      if (thrPips) {
+        const cap = Math.max(12, appState.threat);
+        let p = ``;
+        for (let i = 0; i < Math.min(cap, 18); i++) {
+          p += `<span class="pip ${i < appState.threat ? `is-threat` : ``}"></span>`;
+        }
+        thrPips.innerHTML = p;
+      }
+
+      if (detNum) detNum.textContent = `${appState.determination} / 3`;
+      if (detPips) {
+        let p = ``;
+        for (let i = 0; i < 3; i++) {
+          p += `<span class="pip ${i < appState.determination ? `is-det` : ``}"></span>`;
+        }
+        detPips.innerHTML = p;
+      }
+
+      if (logEl) {
+        let lHtml = ``;
+        for (let i = 0; i < appState.log.length; i++) {
+          lHtml += `<div>${appState.log[i]}</div>`;
+        }
+        logEl.innerHTML = lHtml;
+      }
+    }
+
+    /* --- SECTION 03 : SÉLECTEUR DES 5 CONFLITS --- */
+    function selectConflict(key) {
+      const data = CONFLICT_DATA[key];
+      const box = document.getElementById(`conflict-detail-box`);
+      if (!data || !box) return;
+
+      const btns = document.querySelectorAll(`.conflict-arch-btn`);
+      btns.forEach(function (b) {
+        b.classList.toggle(`is-active`, b.dataset.conflict === key);
+      });
+
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <h3 class="subhead" style="margin:0;">${data.title}</h3>
+          <span class="badge-emerald">${data.badge}</span>
+        </div>
+        <p class="prose">${data.summary}</p>
+        <div class="two-col" style="gap:var(--space-md);">
+          <div class="panel-tonal" style="padding:var(--space-md);">
+            <div class="field-label">Topologie des Zones &amp; Atouts</div>
+            <p style="margin:var(--space-xs) 0 var(--space-sm); font-size:0.94rem;"><strong>Zones :</strong> ${data.zones}</p>
+            <p style="margin:0; font-size:0.94rem;"><strong>Atouts :</strong> ${data.assets}</p>
+          </div>
+          <div class="panel-tonal" style="padding:var(--space-md);">
+            <div class="field-label">Compétences, Spécificités &amp; Issue</div>
+            <p style="margin:var(--space-xs) 0 var(--space-sm); font-size:0.94rem;"><strong>Compétences :</strong> ${data.skills}</p>
+            <p style="margin:0 0 var(--space-sm); font-size:0.94rem;"><strong>Mécanique :</strong> ${data.special}</p>
+            <p style="margin:0; font-size:0.94rem;"><strong>Défaite :</strong> ${data.outcome}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- SECTION 04 : CARTE TOPOLOGIQUE DES ZONES --- */
+    function bfsZoneDistance(start, end) {
+      if (start === end) return 0;
+      const visited = {};
+      visited[start] = true;
+      const queue = [{ id: start, dist: 0 }];
+      while (queue.length > 0) {
+        const curr = queue.shift();
+        const neighbors = ZONES_GRAPH[curr.id].adj;
+        for (let i = 0; i < neighbors.length; i++) {
+          const n = neighbors[i];
+          if (n === end) return curr.dist + 1;
+          if (!visited[n]) {
+            visited[n] = true;
+            queue.push({ id: n, dist: curr.dist + 1 });
+          }
+        }
+      }
+      return 3;
+    }
+
+    function setZoneTargetFromSvg(id) {
+      const targetSel = document.getElementById(`zone-target`);
+      if (targetSel) {
+        targetSel.value = id;
+        updateZoneViz();
+      }
+    }
+
+    function updateZoneViz() {
+      const atkEl = document.getElementById(`zone-attacker`);
+      const tgtEl = document.getElementById(`zone-target`);
+      const wpnEl = document.getElementById(`zone-weapon`);
+      const reachEl = document.getElementById(`zone-reach-enemy`);
+      const proneEl = document.getElementById(`zone-prone`);
+
+      const atk = atkEl ? atkEl.value : `Z0`;
+      const tgt = tgtEl ? tgtEl.value : `Z1`;
+      const wpnOpt = wpnEl ? parseInt(wpnEl.value, 10) : 1;
+      const enemyReach = reachEl ? reachEl.checked : false;
+      const targetProne = proneEl ? proneEl.checked : false;
+
+      const distZones = bfsZoneDistance(atk, tgt);
+      const bandIndex = Math.min(3, distZones);
+      const bandNames = [`Courte (0 zone)`, `Moyenne (1 zone)`, `Longue (2 zones)`, `Extrême (3+ zones)`];
+      const obsMods = [`+0`, `+1`, `+2`, `+3`];
+
+      const rangePenalty = Math.abs(wpnOpt - bandIndex);
+      const reachPenalty = enemyReach ? 2 : 0;
+      const pronePenalty = (targetProne && bandIndex >= 1) ? 1 : 0;
+      const shootDiff = 2 + rangePenalty + reachPenalty + pronePenalty;
+
+      const badge = document.getElementById(`zone-band-badge`);
+      if (badge) badge.textContent = `Distance : ${bandNames[bandIndex]}`;
+
+      const kpiShoot = document.getElementById(`zone-kpi-shoot`);
+      const kpiObs = document.getElementById(`zone-kpi-obs`);
+      const kpiMove = document.getElementById(`zone-kpi-move`);
+      const noteEl = document.getElementById(`zone-tactical-note`);
+
+      if (kpiShoot) kpiShoot.textContent = `Diff. ${shootDiff}`;
+      if (kpiObs) kpiObs.textContent = obsMods[bandIndex];
+      if (kpiMove) {
+        if (distZones === 0) kpiMove.textContent = `Libre (Glissement)`;
+        else if (distZones === 1) kpiMove.textContent = enemyReach ? `Désengager + Mvt` : `1 Mineure`;
+        else kpiMove.textContent = `Majeure (Ruée + ${distZones - 1} Imp.)`;
+      }
+
+      if (noteEl) {
+        const parts = [
+          `Tir de base Diff. 2`,
+          `écart de portée : +${rangePenalty}`
+        ];
+        if (enemyReach) parts.push(`ennemi à Allonge : +2`);
+        if (targetProne && bandIndex >= 1) parts.push(`cible à terre (Moyenne+) : +1`);
+        if (targetProne && bandIndex === 0) parts.push(`cible à terre à Courte : +1 Impulsion bonus pour l’attaquant`);
+        noteEl.textContent = `Détail : ${parts.join(` · `)}. Trait de la zone cible (${ZONES_GRAPH[tgt].name}) : ${ZONES_GRAPH[tgt].trait}.`;
+      }
+
+      renderZoneSvg(atk, tgt);
+    }
+
+    function renderZoneSvg(atk, tgt) {
+      const svg = document.getElementById(`zone-map-svg`);
+      if (!svg) return;
+      const keys = Object.keys(ZONES_GRAPH);
+      const drawn = {};
+      let html = ``;
+
+      /* Liens d'adjacence */
+      for (let i = 0; i < keys.length; i++) {
+        const a = keys[i];
+        const za = ZONES_GRAPH[a];
+        for (let j = 0; j < za.adj.length; j++) {
+          const b = za.adj[j];
+          const pair = a < b ? `${a}-${b}` : `${b}-${a}`;
+          if (drawn[pair]) continue;
+          drawn[pair] = true;
+          const zb = ZONES_GRAPH[b];
+          html += `<line x1="${za.x}" y1="${za.y}" x2="${zb.x}" y2="${zb.y}" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4"/>`;
+        }
+      }
+
+      /* Ligne de visée directe */
+      if (atk !== tgt) {
+        const za = ZONES_GRAPH[atk];
+        const zb = ZONES_GRAPH[tgt];
+        html += `<line x1="${za.x}" y1="${za.y}" x2="${zb.x}" y2="${zb.y}" stroke="var(--primary)" stroke-width="2.5"/>`;
+      }
+
+      /* Noeuds de zone */
+      for (let i = 0; i < keys.length; i++) {
+        const id = keys[i];
+        const z = ZONES_GRAPH[id];
+        const isAtk = id === atk;
+        const isTgt = id === tgt;
+        let fill = `var(--surface-container-low)`;
+        let stroke = `var(--outline)`;
+        if (isAtk && isTgt) {
+          fill = `var(--brass-tint)`;
+          stroke = `var(--secondary)`;
+        } else if (isAtk) {
+          fill = `var(--tertiary-container)`;
+          stroke = `var(--tertiary)`;
+        } else if (isTgt) {
+          fill = `var(--primary-container)`;
+          stroke = `var(--primary)`;
+        }
+
+        const roleText = (isAtk && isTgt) ? `ATK + CIBLE` : (isAtk ? `ATTAQUANT` : (isTgt ? `CIBLE` : z.trait));
+
+        html += `<g class="zone-node" onclick="setZoneTargetFromSvg('${id}')">`;
+        html += `<rect x="${z.x - 56}" y="${z.y - 32}" width="112" height="64" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+        html += `<text x="${z.x}" y="${z.y - 10}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="600" fill="${stroke}">${id}</text>`;
+        html += `<text x="${z.x}" y="${z.y + 6}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="700" fill="var(--on-surface)">${z.name}</text>`;
+        html += `<text x="${z.x}" y="${z.y + 22}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="var(--on-surface-variant)">${roleText}</text>`;
+        html += `</g>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    /* --- SECTION 05 : SIMULATEUR [CD], STRESS & TÂCHES ÉTENDUES --- */
+    function syncDmgLabel() {
+      const el = document.getElementById(`dmg-dice-count`);
+      const val = document.getElementById(`dmg-dice-val`);
+      if (el && val) val.textContent = el.value;
+    }
+
+    function onDmgModeChange() {
+      const modeEl = document.getElementById(`dmg-mode`);
+      if (modeEl) appState.dmgMode = modeEl.value;
+      updateHealthUI();
+      persistState();
+    }
+
+    function getMaxStressSetting() {
+      const el = document.getElementById(`dmg-max-stress`);
+      const val = el ? parseInt(el.value, 10) : 10;
+      return isNaN(val) ? 10 : Math.max(4, Math.min(20, val));
+    }
+
+    function rollSingleCD() {
+      const d6 = Math.floor(Math.random() * 6) + 1;
+      if (d6 === 1) return { face: `•`, val: 1, icon: false };
+      if (d6 === 2) return { face: `••`, val: 2, icon: false };
+      if (d6 === 3 || d6 === 4) return { face: `0`, val: 0, icon: false };
+      return { face: `[!]`, val: 1, icon: true };
+    }
+
+    function rollChallengeDice() {
+      const countEl = document.getElementById(`dmg-dice-count`);
+      const effEl = document.getElementById(`dmg-effect`);
+      const persEl = document.getElementById(`dmg-persist-res`);
+      const condEl = document.getElementById(`dmg-cond-res`);
+      const tray = document.getElementById(`dmg-dice-tray`);
+      const verdict = document.getElementById(`dmg-verdict`);
+
+      const count = countEl ? parseInt(countEl.value, 10) : 5;
+      const effect = effEl ? effEl.value : `none`;
+      const persistRes = persEl ? Math.max(0, parseInt(persEl.value, 10) || 0) : 0;
+      let condDice = condEl ? Math.max(0, parseInt(condEl.value, 10) || 0) : 0;
+
+      let rawDmg = 0;
+      let icons = 0;
+      let html = ``;
+
+      for (let i = 0; i < count; i++) {
+        const res = rollSingleCD();
+        rawDmg += res.val;
+        if (res.icon) icons += 1;
+        const cls = res.icon ? `is-crit` : (res.val > 0 ? `is-hit` : `is-miss`);
+        html += `<div class="die-token ${cls}"><span class="die-face">${res.face}</span><span class="die-tag">${res.icon ? `1 + [!]` : `${res.val} pt`}</span></div>`;
+      }
+
+      if (effect === `vicious`) {
+        rawDmg += icons;
+      }
+
+      if (effect === `destructive` && icons > 0) {
+        condDice = Math.max(0, condDice - icons);
+      }
+
+      let condResTotal = 0;
+      let condIcons = 0;
+      for (let j = 0; j < condDice; j++) {
+        const cres = rollSingleCD();
+        condResTotal += cres.val;
+        if (cres.icon) condIcons += 1;
+      }
+
+      let totalRes = persistRes + condResTotal;
+      if (effect === `piercing2` && icons > 0) {
+        totalRes = Math.max(0, totalRes - icons * 2);
+      }
+
+      const netStress = Math.max(0, rawDmg - totalRes);
+      const maxStress = getMaxStressSetting();
+      const wasAtMax = appState.stress >= maxStress;
+
+      let newHarms = 0;
+      let reasons = [];
+
+      if (netStress > 0) {
+        if (wasAtMax) {
+          newHarms += 1;
+          reasons.push(`jauge déjà saturée (+1)`);
+          if (netStress >= 5) {
+            newHarms += 1;
+            reasons.push(`seuil de 5+ Stress atteint (+1)`);
+          }
+        } else {
+          appState.stress = Math.min(maxStress, appState.stress + netStress);
+          if (netStress >= 5) {
+            newHarms += 1;
+            reasons.push(`5+ Stress net sur l’attaque (+1)`);
+          }
+          if (appState.stress >= maxStress) {
+            newHarms += 1;
+            reasons.push(`Stress maximum atteint (+1)`);
+          }
+        }
+        if (effect === `intense` && icons > 0 && newHarms >= 1) {
+          newHarms += 1;
+          reasons.push(`effet Intense avec [!] (+1)`);
+        }
+      }
+
+      appState.harms = Math.min(3, appState.harms + newHarms);
+      if (tray) tray.innerHTML = html;
+
+      const unitName = appState.dmgMode === `task` ? `Percée(s)` : `Blessure(s)`;
+      if (verdict) {
+        verdict.innerHTML = `
+          <strong>Dégâts bruts :</strong> ${rawDmg} (${icons} Icône${icons > 1 ? `s` : ``} [!]) ·
+          <strong>Résistance appliquée :</strong> ${totalRes} (Persistante ${persistRes} + Cond. ${condResTotal}${condIcons > 0 ? `, ${condIcons} [!] couvert` : ``}) ·
+          <strong>Stress net :</strong> <span style="color:var(--primary); font-weight:700;">${netStress}</span>.<br>
+          ${newHarms > 0 ? `<span style="color:var(--error); font-weight:700;">Impact : +${newHarms} ${unitName} (${reasons.join(` · `)}).</span>` : `Aucune ${appState.dmgMode === `task` ? `Percée` : `Blessure`} supplémentaire infligée sur ce jet.`}
+          ${appState.harms >= 3 ? ` <strong>${appState.dmgMode === `task` ? `TÂCHE ACCOMPLIE (3/3 Percées) !` : `CIBLE VAINCUE (3/3 Blessures) !`}</strong>` : ``}
+        `;
+      }
+
+      updateHealthUI();
+      persistState();
+    }
+
+    function healOneStep() {
+      appState.stress = 0;
+      const verdict = document.getElementById(`dmg-verdict`);
+      if (verdict) {
+        verdict.textContent = `Fin de scène : la jauge de Stress revient à 0. Les Blessures/Percées acquises subsistent jusqu’à traitement.`;
+      }
+      updateHealthUI();
+      persistState();
+    }
+
+    function resetHealthTracker() {
+      appState.stress = 0;
+      appState.harms = 0;
+      const verdict = document.getElementById(`dmg-verdict`);
+      if (verdict) verdict.textContent = `Jauge réinitialisée : Stress à 0 et 0 Blessure/Percée.`;
+      updateHealthUI();
+      persistState();
+    }
+
+    function updateHealthUI() {
+      const maxStress = getMaxStressSetting();
+      if (appState.stress > maxStress) appState.stress = maxStress;
+
+      const stressTitle = document.getElementById(`health-stress-title`);
+      const stressReadout = document.getElementById(`health-stress-readout`);
+      const stressPips = document.getElementById(`health-stress-pips`);
+      const harmTitle = document.getElementById(`health-harm-title`);
+      const harmReadout = document.getElementById(`health-harm-readout`);
+      const harmPips = document.getElementById(`health-harm-pips`);
+
+      const isTask = appState.dmgMode === `task`;
+      if (stressTitle) stressTitle.textContent = isTask ? `Progrès de Stress sur la Tâche` : `Jauge de Stress du Personnage`;
+      if (harmTitle) harmTitle.textContent = isTask ? `Percées obtenues (3 = Accomplie)` : `Blessures / Traumas (3 = Vaincu)`;
+
+      if (stressReadout) stressReadout.textContent = `${appState.stress} / ${maxStress}`;
+      if (stressPips) {
+        let sHtml = ``;
+        for (let i = 0; i < maxStress; i++) {
+          sHtml += `<span class="pip ${i < appState.stress ? `is-threat` : ``}"></span>`;
+        }
+        stressPips.innerHTML = sHtml;
+      }
+
+      if (harmReadout) harmReadout.textContent = `${appState.harms} / 3`;
+      if (harmPips) {
+        let hHtml = ``;
+        for (let i = 0; i < 3; i++) {
+          hHtml += `<span class="pip ${i < appState.harms ? (isTask ? `is-momentum` : `is-harm`) : ``}"></span>`;
+        }
+        harmPips.innerHTML = hHtml;
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d271657a78605a',t:'MTc5NzgwOTUxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d271657a78605a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,50 @@
+[
+  {
+    "character": "novak",
+    "file": "..\\..\\blade-runner\\assets\\carte-lapd-novak-fournie-20261221.jpg",
+    "bytes": 175215,
+    "sha256": "aebbd0f1a1987e212208df947c003a73a280251b2531448aa12a6bf4ec87330c",
+    "source": "Image fournie par David dans la conversation le 21/12/2026, sans régénération ni retouche",
+    "width": 510,
+    "height": 338,
+    "originalReference": "https://davidmot.wordpress.com/wp-content/uploads/2026/12/blade-runner-novak.jpg",
+    "publicPath": "/assets/media/aebbd0f1a1987e21-carte-lapd-novak-fournie.jpg",
+    "alt": "Carte LAPD — Willem Novak"
+  },
+  {
+    "character": "oelsen",
+    "file": "..\\..\\blade-runner\\assets\\carte-lapd-oelsen-fournie-20261221.jpg",
+    "bytes": 173040,
+    "sha256": "9e3f2532b067aa136357e0adc59ddc5d6d9c192dfa5be83a2d87254c4de74d5a",
+    "source": "Image fournie par David dans la conversation le 21/12/2026, sans régénération ni retouche",
+    "width": 509,
+    "height": 338,
+    "originalReference": "https://davidmot.wordpress.com/wp-content/uploads/2026/12/blade-runner-oelsen.jpg",
+    "publicPath": "/assets/media/9e3f2532b067aa13-carte-lapd-oelsen-fournie.jpg",
+    "alt": "Carte LAPD — Oelsen Bakker"
+  },
+  {
+    "character": "fn9",
+    "file": "..\\..\\blade-runner\\assets\\carte-lapd-fn9-fournie-20261221.jpg",
+    "bytes": 179989,
+    "sha256": "c2c64775d2f757f6b5eeb5d3c98cf450b0ef00254d7cf067c7d2c76f1e3c4a46",
+    "source": "Image fournie par David dans la conversation le 21/12/2026, sans régénération ni retouche",
+    "width": 510,
+    "height": 338,
+    "originalReference": "https://davidmot.wordpress.com/wp-content/uploads/2026/12/blade-runner-fn9.jpg",
+    "publicPath": "/assets/media/c2c64775d2f757f6-carte-lapd-fn9-fournie.jpg",
+    "alt": "Carte LAPD — FN9-2.39"
+  },
+  {
+    "character": "jl2",
+    "file": "..\\..\\blade-runner\\assets\\carte-lapd-jl2-fournie-20261221.jpg",
+    "bytes": 175567,
+    "sha256": "ae1b860f78d68716afeb1efbbe872c3cf34fa7afb7064111c0569930befb845a",
+    "source": "Image fournie par David dans la conversation le 21/12/2026, sans régénération ni retouche",
+    "width": 510,
+    "height": 338,
+    "originalReference": "https://davidmot.wordpress.com/wp-content/uploads/2026/12/blade-runner-jl2.jpg",
+    "publicPath": "/assets/media/ae1b860f78d68716-carte-lapd-jl2-fournie.jpg",
+    "alt": "Carte LAPD — JL2-7.80"
+  }
+]

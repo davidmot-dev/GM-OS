@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  --background:#f4f0e7; --surface-container-low:#eee8dd;
+  --surface-container:#e6e0d5; --surface-container-high:#dcd4c6;
+  --on-surface:#26231e; --on-surface-variant:#5e574e;
+  --outline:#8d7f6d; --outline-variant:#c9bdab;
+  --primary:#783b28; --on-primary:#f4f0e7;
+  --primary-container:#ead9cc; --on-primary-container:#5c2514;
+  --secondary:#26473f; --tertiary:#385e64;
+  --error:#a02f2b; --on-error:#fff8f2;
+  --data-1:#783b28; --data-2:#385e64; --data-3:#33664d;
+  --data-4:#984c37; --data-context:#817667;
+  --positive:#33664d; --warning:#805b1e; --focus:#783b28;
+  --font-headline:Georgia,serif; --font-body:Georgia,serif;
+  --font-label:system-ui,sans-serif; --label-size:.875rem;
+  --panel-highlight:none; --brass-glow:none;
+}
+.karic-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1rem max(1.25rem,calc((100vw - 1200px)/2));background:#26473f;color:#f4f0e7;font:400 .875rem/1.5 system-ui,sans-serif}
+.karic-nav a{color:#f4f0e7;text-decoration:underline;text-underline-offset:.2em}
+.karic-nav .karic-brand{font-weight:700;letter-spacing:.03em}
+.karic-nav div{display:flex;flex-wrap:wrap;gap:1rem}
+.karic-nav a[aria-current=page]{color:#e6c279}
+.karic-nav a:focus-visible{outline:2px solid #e6c279;outline-offset:5px}
+button,input,select{font-size:max(1rem,var(--label-size));}
+button{cursor:pointer}
+.hero-header{background-image:none}
+.phase-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem}
+.phase-btn{white-space:normal;overflow-wrap:anywhere;min-height:44px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

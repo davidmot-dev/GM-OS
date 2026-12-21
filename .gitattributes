@@ -1,0 +1,4 @@
+
+# Copie publique du site : conserver les octets et les empreintes des assets.
+/output/sites/** -text
+/docs/Reference/**/*.html -text

@@ -1,7 +1,7 @@
 interface:
   display_name: Dessiner avec Stitch
   short_description: Maquettes et identité du jeu
-  default_prompt: Propose une maquette Stitch cohérente avec l’univers de ce jeu
-    et WordPress gratuit.
+  default_prompt: Propose une maquette Stitch HTML/CSS pour Cloudflare, cohérente
+    avec cet univers.
 policy:
   allow_implicit_invocation: true

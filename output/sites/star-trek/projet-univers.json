@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "game": {
+    "name": "Star Trek Adventures",
+    "slug": "star-trek",
+    "description": "Explorer l’inconnu, comprendre l’autre. Incarnez des officiers de Starfleet et faites avancer la mission par la science, la coopération et vos choix.",
+    "setting": "Exploration spatiale, rencontres et missions de Starfleet",
+    "tone": "Optimisme, curiosité scientifique, diplomatie et responsabilité"
+  },
+  "hosting": {
+    "provider": "cloudflare",
+    "siteUrl": "https://les-mondes-de-karic.david-mot.workers.dev",
+    "category": "Science-fiction"
+  },
+  "site": {
+    "name": "les Mondes de Karic"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "label": "Fantasy",
+        "links": [
+          {
+            "label": "Argyropée",
+            "url": "/jeux-de-role/argyropee/"
+          },
+          {
+            "label": "Barbarians of Lemuria",
+            "url": "/jeux-de-role/barbarians-of-lemuria/"
+          },
+          {
+            "label": "Rêve de Dragon",
+            "url": "/jeux-de-role/reve-de-dragon/"
+          },
+          {
+            "label": "RuneQuest",
+            "url": "/jeux-de-role/runequest/"
+          },
+          {
+            "label": "Symbaroum",
+            "url": "/jeux-de-role/symbaroum/"
+          }
+        ]
+      },
+      {
+        "label": "Science-fiction",
+        "links": [
+          {
+            "label": "Alien",
+            "url": "/jeux-de-role/alien/"
+          },
+          {
+            "label": "Blade Runner",
+            "url": "/jeux-de-role/blade-runner/"
+          },
+          {
+            "label": "Degenesis",
+            "url": "/jeux-de-role/degenesis/"
+          },
+          {
+            "label": "Dune",
+            "url": "/jeux-de-role/dune/"
+          },
+          {
+            "label": "NOC",
+            "url": "/jeux-de-role/noc/"
+          },
+          {
+            "label": "Shadowrun : Anarchy",
+            "url": "/jeux-de-role/shadowrun-anarchy/"
+          },
+          {
+            "label": "Star Trek Adventures",
+            "url": "/jeux-de-role/star-trek/"
+          }
+        ]
+      },
+      {
+        "label": "Mystères & horreur",
+        "links": [
+          {
+            "label": "Crimes",
+            "url": "/jeux-de-role/crimes/"
+          },
+          {
+            "label": "Cthulhu Hack",
+            "url": "/jeux-de-role/cthulhu-hack/"
+          },
+          {
+            "label": "Nephilim",
+            "url": "/jeux-de-role/nephilim/"
+          }
+        ]
+      },
+      {
+        "label": "Aventure",
+        "links": [
+          {
+            "label": "Arkéos Adventures",
+            "url": "/jeux-de-role/arkeos/"
+          },
+          {
+            "label": "COC",
+            "url": "/jeux-de-role/coc/"
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "background": "#0A111C",
+    "surface": "#152034",
+    "text": "#EEF1F7",
+    "accent": "#B8ACED",
+    "headingFont": "Manrope",
+    "bodyFont": "Manrope",
+    "illustration": "Exploration d’une planète inconnue par un équipage de Starfleet",
+    "hero": {
+      "file": "assets/banniere-exploration-v1.png",
+      "alt": "Une équipe de Starfleet explore une vallée extraterrestre à l’aube, sous un vaisseau et un ciel étoilé."
+    }
+  },
+  "media": {
+    "videoUrl": "https://youtu.be/1pi_P6EyIb0",
+    "videoTitle": "Star Trek Adventures",
+    "podcastUrl": "https://audiomack.com/davidmot/song/diplomatie-et-thique-dans-star-trek-adventures",
+    "podcastTitle": "Diplomatie et éthique dans Star Trek Adventures"
+  },
+  "resources": [
+    {
+      "type": "guide",
+      "label": "Guide interactif — deuxième édition",
+      "url": "/guides/star-trek/"
+    }
+  ],
+  "player": {
+    "enabled": true,
+    "documentation": [
+      "documentation/Player Guides/10-Jeu-Star-Trek.md",
+      "documentation/User Guides/54-Jeu-Star-Trek.md"
+    ],
+    "steps": [
+      "Ouvrez le lien ou le QR code partagé par le meneur et choisissez votre personnage.",
+      "Retrouvez votre fiche d’officier et préparez un test avec l’Attribut et la Fonction convenus à la table.",
+      "Consultez les réserves et les modules autorisés : votre console LCARS et la vue de consultation de la bataille spatiale.",
+      "Transmettez votre intention depuis la console attribuée ; le meneur peut demander un jet, répondre, accepter ou refuser."
+    ]
+  },
+  "campaigns": []
+}

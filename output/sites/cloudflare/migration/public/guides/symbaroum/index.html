@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Symbaroum — Manuel interactif des règles</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --sky-border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+      --mint-border: 1px solid color-mix(in srgb, var(--positive) 40%, transparent);
+      --error-border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1220px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sticky side navigation rail */
+    .toc-rail {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.875rem;
+      line-height: 1.35;
+      min-height: 36px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .toc-link.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 2px 0 0 var(--primary);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Mobile horizontal jump bar */
+    .mobile-toc {
+      display: none;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+    .mobile-toc a {
+      white-space: nowrap;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .mobile-toc a:hover {
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    /* Typography */
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-sm) 0 0 0;
+    }
+    .hero-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 var(--space-xl) 0;
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+    h2.section-heading em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+      font-size: var(--body-size);
+    }
+    strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Main narrative column */
+    .narrative-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    .rule-section {
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+      scroll-margin-top: var(--space-lg);
+    }
+    .rule-section:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Panels & Wells (Nocturne Treatments 1 & 5) */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-compact {
+      padding: var(--space-md);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .well-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    /* Key KPI strip in hero */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Two-column asymmetric splits inside sections */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.2;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border: var(--mint-border);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: var(--error-border);
+    }
+
+    /* Mono figures and code snippets */
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .formula-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      margin: var(--space-md) 0;
+    }
+
+    /* Tables (Nocturne: no vertical rules, hairline rows, mono headers, tabular right-aligned numbers) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container);
+      font-weight: 500;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Form Controls & Buttons */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    input[type="number"], select {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+    }
+    select {
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 4.75rem;
+      text-align: center;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: var(--brass-border);
+    }
+    .btn-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border: var(--error-border);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Interactive Readout Panels */
+    .result-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .die-display {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-high);
+      border: var(--brass-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .die-display .die-num {
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--on-surface);
+    }
+    .die-display .die-sub {
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .die-display.is-success {
+      border-color: var(--positive);
+      background: var(--mint-tint);
+    }
+    .die-display.is-success .die-num { color: var(--positive); }
+    .die-display.is-fail {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+    .die-display.is-fail .die-num { color: var(--error); }
+
+    /* Initiative list */
+    .init-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .init-row {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+    }
+    .init-row.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .init-rank {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--tertiary);
+    }
+    .action-pips {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .pip-btn {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      min-height: 32px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .pip-btn.used {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+
+    /* Progress & Gauge Bars */
+    .bar-track {
+      width: 100%;
+      height: 18px;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+    }
+    .bar-fill-hp {
+      height: 100%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .bar-fill-hp.is-warn { background: var(--primary); }
+    .bar-fill-hp.is-crit { background: var(--error); }
+
+    .bar-fill-perm {
+      height: 100%;
+      background: var(--error);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill-temp {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .threshold-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--tertiary);
+      z-index: 2;
+    }
+
+    /* Death test pips */
+    .death-pips {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+      margin: var(--space-sm) 0;
+    }
+    .death-pip {
+      width: 20px;
+      height: 20px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+    }
+    .death-pip.is-failed {
+      background: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Condition cards */
+    .condition-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .condition-card[hidden] { display: none; }
+    .condition-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Log feed */
+    .log-feed {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Footer / Sources */
+    .sources-note {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md);
+      }
+      .toc-rail { display: none; }
+      .mobile-toc { display: flex; }
+      .split-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero-header { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .observation-well, .panel { padding: var(--space-md); }
+      .init-row {
+        grid-template-columns: 32px minmax(0, 1fr);
+      }
+      .action-pips { grid-column: 1 / -1; }
+      .result-banner { grid-template-columns: 1fr; }
+    }
+
+    @container (min-width: 460px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="coord-label">SYMBAROUM · SYSTÈME D20 ASYMÉTRIQUE · AMBRIA &amp; DAVOKAR</p>
+      <h1 class="title">Manuel interactif des règles de <em>Symbaroum</em></h1>
+      <p class="deck-brass">TESTS AU D20 · TOUR DE COMBAT · ENDURANCE &amp; DOULEUR · ARMES &amp; ARMURES · ÉTATS · CORRUPTION</p>
+      <p class="hero-lede">
+        Dans les ruines de l'antique empire de Symbaroum et les sous-bois de Davokar, chaque jet de dé engage la survie du personnage. Le système repose sur une asymétrie radicale : <strong>les joueurs lancent tous les dés</strong> sous leurs Attributs, tandis que le Meneur de Jeu applique des seuils fixes et arbitre le prix implacable de la Corruption.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="coord-label">RÉSOLUTION</span>
+          <span class="kpi-value">1D20 ≤ Seuil</span>
+          <p class="kpi-note">Attribut + modificateur d'opposition (10 − Attribut adverse).</p>
+        </div>
+        <div class="kpi-card">
+          <span class="coord-label">CADENCE DU TOUR</span>
+          <span class="kpi-value">1 + 1 Actions</span>
+          <p class="kpi-note">1 Action de combat + 1 Mouvement, ordre par Agilité.</p>
+        </div>
+        <div class="kpi-card">
+          <span class="coord-label">SURVIE PHYSIQUE</span>
+          <span class="kpi-value">⌈Force / 2⌉</span>
+          <p class="kpi-note">Résistance à la douleur ; Endurance égale à Force (min. 10).</p>
+        </div>
+        <div class="kpi-card">
+          <span class="coord-label">LIMITE SPIRITUELLE</span>
+          <span class="kpi-value">⌈Volonté / 2⌉</span>
+          <p class="kpi-note">Seuil de Corruption avant Stigmate ; Abomination à Volonté.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-toc" aria-label="Accès rapide aux chapitres">
+    <a href="#tests-d20">01 · Tests D20</a>
+    <a href="#initiative-tour">02 · Initiative &amp; Tour</a>
+    <a href="#sante-mort">03 · Santé &amp; Mort</a>
+    <a href="#armes-armures">04 · Armes &amp; Armures</a>
+    <a href="#etats-conditions">05 · États</a>
+    <a href="#corruption">06 · Corruption</a>
+    <a href="#aide-memoire">07 · Mémento</a>
+  </nav>
+
+  <div class="page-grid">
+    <aside aria-label="Sommaire des règles">
+      <nav class="toc-rail">
+        <p class="toc-title">Table des matières</p>
+        <ol class="toc-list">
+          <li><a class="toc-link is-active" href="#tests-d20"><span class="toc-num">01</span><span>Tests &amp; Résolution D20</span></a></li>
+          <li><a class="toc-link" href="#initiative-tour"><span class="toc-num">02</span><span>Initiative &amp; Tour de jeu</span></a></li>
+          <li><a class="toc-link" href="#sante-mort"><span class="toc-num">03</span><span>Endurance &amp; Tests de mort</span></a></li>
+          <li><a class="toc-link" href="#armes-armures"><span class="toc-num">04</span><span>Dégâts, Défense &amp; Armure</span></a></li>
+          <li><a class="toc-link" href="#etats-conditions"><span class="toc-num">05</span><span>États &amp; Conditions</span></a></li>
+          <li><a class="toc-link" href="#corruption"><span class="toc-num">06</span><span>La Corruption &amp; l'Abîme</span></a></li>
+          <li><a class="toc-link" href="#aide-memoire"><span class="toc-num">07</span><span>Mémento des formules</span></a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="narrative-main">
+
+      <!-- SECTION 1: TESTS & D20 -->
+      <section id="tests-d20" class="rule-section">
+        <div class="section-header">
+          <p class="coord-label">01 · MÉCANIQUE FONDAMENTALE</p>
+          <h2 class="section-heading">Tests au dé à 20 faces et <em>asymétrie</em> des jets</h2>
+        </div>
+
+        <p>
+          Pour réussir une action incertaine, le joueur lance <strong>1D20</strong> et doit obtenir un résultat <strong>inférieur ou égal</strong> à la valeur de l'Attribut concerné (généralement comprise entre 5 et 15 à la création, pour un total de 80 points répartis). En règle de base, le 1 et le 20 se comparent au seuil comme les autres faces. Les attaques parfaites et les échecs critiques en combat sont des options choisies par la table.
+        </p>
+
+        <div class="formula-box">
+          Seuil de réussite = Attribut du PJ + Modificateur d'opposition (10 − Attribut adverse) + Modificateurs de situation
+        </div>
+
+        <p>
+          L'<strong>asymétrie des jets</strong> signifie que le Meneur de Jeu ne lance jamais de dés. Lorsqu'un personnage s'oppose à un adversaire — noté sous la forme <span class="mono">[Attribut PJ ← Attribut adverse]</span>, comme <span class="mono">[Vigilance ← Discrétion]</span> pour repérer un éclaireur ou <span class="mono">[Volonté ← Persuasion]</span> pour résister à un envoûtement — la caractéristique de l'adversaire est convertie en un modificateur appliqué au jet du joueur : un Attribut ennemi de <strong>15</strong> impose <strong>−5</strong>, un Attribut de <strong>5</strong> octroie <strong>+5</strong>.
+        </p>
+
+        <div class="split-layout">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Attribut</th>
+                  <th>Domaine d'application principal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Agilité</strong></td><td>Esquive, base de la Défense, acrobaties, déplacements périlleux.</td></tr>
+                <tr><td><strong>Astuce</strong></td><td>Connaissances, alchimie, médecine, compréhension de rituels.</td></tr>
+                <tr><td><strong>Discrétion</strong></td><td>Furtivité, camouflage, embuscades et attaques en traître.</td></tr>
+                <tr><td><strong>Force</strong></td><td>Vigueur physique, Endurance, Résistance à la douleur, corps à corps avec <em>Poigne de fer</em>.</td></tr>
+                <tr><td><strong>Persuasion</strong></td><td>Négociation, intimidation, commandement et certains pouvoirs d'influence.</td></tr>
+                <tr><td><strong>Précision</strong></td><td>Attaques de mêlée et à distance de base, lancer d'élixirs.</td></tr>
+                <tr><td><strong>Vigilance</strong></td><td>Départage de l’Initiative, perception d’embuscades et de mirages.</td></tr>
+                <tr><td><strong>Volonté</strong></td><td>Pouvoirs mystiques, résistance mentale, Seuil de Corruption et limite d'Abomination.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel panel-compact">
+            <p class="coord-label">EXEMPLES DU CODEX DES MONSTRES</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Conversion en modificateur</h3>
+            <div class="table-wrap" style="margin-bottom: 0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Créature &amp; Attribut</th>
+                    <th class="num">Mod.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Dragon (Force 18)</td><td class="num">−8</td></tr>
+                  <tr><td>Arach Empoisonneuse (Discrétion 15)</td><td class="num">−5</td></tr>
+                  <tr><td>Prince de la Mort (Volonté 13)</td><td class="num">−3</td></tr>
+                  <tr><td>Marlit (Astuce 10)</td><td class="num">0</td></tr>
+                  <tr><td>Colosse (Précision 7)</td><td class="num">+3</td></tr>
+                  <tr><td>Gwann (Persuasion 5)</td><td class="num">+5</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="observation-well" aria-labelledby="sim-d20-title">
+          <div class="well-header">
+            <div>
+              <p class="coord-label">ATELIER INTERACTIF · TEST D20</p>
+              <h3 id="sim-d20-title" class="subhead" style="margin: 0;">Simulateur de résolution asymétrique</h3>
+            </div>
+            <span id="d20-prob-badge" class="badge badge-brass">Chances : 50 %</span>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="d20-attr-num">Attribut du PJ (5–18)</label>
+              <div class="dual-input-row">
+                <input type="range" id="d20-attr-range" min="5" max="18" value="13" oninput="syncD20FromSlider(this.value)">
+                <input type="number" id="d20-attr-num" min="5" max="18" value="13" oninput="syncD20FromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="d20-opp-select">Opposition adverse</label>
+              <select id="d20-opp-select" onchange="updateD20Preview()">
+                <option value="0">Test simple sans opposition (0)</option>
+                <option value="-5">Arach Empoisonneuse · Discrétion 15 (−5)</option>
+                <option value="-3">Prince de la Mort · Volonté 13 (−3)</option>
+                <option value="-1">Mockeur · Volonté 11 (−1)</option>
+                <option value="3">Ombre de troll · Force 7 (+3)</option>
+                <option value="5">Gwann · Persuasion 5 (+5)</option>
+                <option value="-8">Dragon · Force 18 (−8)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="d20-sit-select">Circonstance</label>
+              <select id="d20-sit-select" onchange="updateD20Preview()">
+                <option value="0">Conditions normales (0)</option>
+                <option value="2">Avantage tactique (+2)</option>
+                <option value="-3">Tresse de protection / Camouflage (−3)</option>
+                <option value="-5">Épreuve extrême : [Attribut −5] (−5)</option>
+              </select>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="rollD20Test()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+                Lancer 1D20
+              </button>
+            </div>
+          </div>
+
+          <div class="result-banner" id="d20-result-banner">
+            <div class="die-display" id="d20-die-box">
+              <span class="die-num" id="d20-die-num">—</span>
+              <span class="die-sub" id="d20-target-sub">Seuil 13</span>
+            </div>
+            <div>
+              <p class="mono" style="margin: 0 0 4px 0; color: var(--primary);" id="d20-formula-readout">
+                Seuil cible : 13 (Attribut 13 + Opposition 0 + Situation 0)
+              </p>
+              <p style="margin: 0; color: var(--on-surface-variant);" id="d20-outcome-text">
+                Ajustez les paramètres puis lancez le dé pour observer la résolution sous le seuil.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INITIATIVE & TURN ORDER -->
+      <section id="initiative-tour" class="rule-section">
+        <div class="section-header">
+          <p class="coord-label">02 · RYTHME DE L'AFFRONTEMENT</p>
+          <h2 class="section-heading">Initiative et <em>déroulement</em> du tour</h2>
+        </div>
+
+        <p>
+          Les combattants agissent par Agilité décroissante, puis par Vigilance en cas d’égalité. Si les deux restent égales, un d20 départage les combattants. Le simulateur conserve l’ordre d’exemple pour ces égalités finales : départagez-les à la table avant de jouer.
+        </p>
+
+        <p>
+          Lorsqu'un camp parvient à tendre une embuscade (<span class="mono">[Discrétion ← Vigilance]</span> réussi), il bénéficie d’une Attaque gratuite avant les tours normaux, avec l’Avantage applicable. La piste rappelle cette attaque préalable sans supprimer les actions normales de la cible.
+        </p>
+
+        <div class="card-grid">
+          <div class="panel panel-compact">
+            <span class="badge badge-brass">ACTION ACTIVE (COMBAT)</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Frapper ou canaliser</h3>
+            <p style="margin-bottom: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+              Une par tour. Permet d'attaquer, de lancer un Pouvoir mystique, d'administrer un élixir ou d'effectuer un test décisif. Peut être convertie en une seconde Action de mouvement.
+            </p>
+          </div>
+          <div class="panel panel-compact">
+            <span class="badge">ACTION DE MOUVEMENT</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Se déplacer ou se relever</h3>
+            <p style="margin-bottom: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+              Une par tour (environ 10 mètres). Sert également à se relever lorsqu'on est à terre, dégainer une arme (sans talent dédié) ou s'extraire d'une mêlée.
+            </p>
+          </div>
+          <div class="panel panel-compact">
+            <span class="badge badge-mint">TOUR COMPLET &amp; RÉACTIVE</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Effort prolongé &amp; riposte</h3>
+            <p style="margin-bottom: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+              Un <em>Tour complet</em> consomme Combat et Mouvement. Une <em>Action réactive</em> (Défense, Attaque gratuite quand un ennemi fuit le corps à corps) répond à un déclencheur hors de son tour.
+            </p>
+          </div>
+          <div class="panel panel-compact">
+            <span class="badge">ACTION GRATUITE</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Geste ou parole brève</h3>
+            <p style="margin-bottom: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+              Crier un avertissement, lâcher un objet ou activer certains dons instantanés (comme la <em>Lumière obscure</em> d'un artefact). Ne consomme aucune des deux actions principales.
+            </p>
+          </div>
+        </div>
+
+        <div class="observation-well" aria-labelledby="sim-init-title">
+          <div class="well-header">
+            <div>
+              <p class="coord-label">ATELIER INTERACTIF · PISTE D'INITIATIVE</p>
+              <h3 id="sim-init-title" class="subhead" style="margin: 0;">Rencontre au Col de Prios : ordre de tour</h3>
+            </div>
+            <span class="badge" id="turn-counter-badge">Tour 1 · Combat ouvert</span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="advanceInitiativeTurn()">
+              Combattant suivant
+            </button>
+            <button type="button" class="btn btn-secondary" id="surprise-pj-btn" aria-pressed="false" onclick="toggleSurpriseMode('pj')">
+              Surprise des PJ
+            </button>
+            <button type="button" class="btn btn-secondary" id="surprise-npc-btn" aria-pressed="false" onclick="toggleSurpriseMode('npc')">
+              Embuscade ennemie
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetInitiativeTracker()">
+              Réinitialiser le tour
+            </button>
+          </div>
+
+          <div class="init-list" id="init-list-container"></div>
+          <p class="log-feed" id="init-note" style="margin-bottom: 0;">
+            Cliquez sur Combat ou Mouvement d'un protagoniste pour simuler la dépense de ses actions, ou passez au combattant suivant.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 3: HEALTH, TOUGHNESS, PAIN & DEATH -->
+      <section id="sante-mort" class="rule-section">
+        <div class="section-header">
+          <p class="coord-label">03 · FRAGILITÉ DES CORPS</p>
+          <h2 class="section-heading">Endurance, <em>résistance à la douleur</em> et tests de mort</h2>
+        </div>
+
+        <p>
+          Dans Symbaroum, même un vétéran aguerri reste vulnérable à une lame bien placée. La vitalité du personnage s'exprime par deux valeurs dérivées directement de sa <strong>Force</strong> :
+        </p>
+
+        <div class="formula-box">
+          Endurance maximale = Force (minimum 10, hors Traits comme Robuste ou Énergique) &nbsp;|&nbsp; Résistance à la douleur = ⌈Force / 2⌉
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <h3 class="subhead" style="margin-top: 0;">Le choc de la Résistance à la douleur</h3>
+            <p>
+              Chaque fois qu'une attaque inflige en un seul coup une quantité de dégâts nets (après déduction de l'armure) <strong>supérieure ou égale à la Résistance à la douleur</strong> de la cible, le choc ébranle sa garde : le joueur choisit entre la mise à terre de la cible et une Attaque gratuite. Le choix appartient toujours au joueur, y compris si son personnage a reçu le coup.
+            </p>
+            <p>
+              La récupération naturelle est lente : <strong>1 point d'Endurance par jour</strong> de repos ; Medicus apporte les soins de son rang après un test d’Astuce réussi, une fois par patient et par jour, ce qui rend les herbes médicinales et les pouvoirs de guérison vitaux en expédition.
+            </p>
+          </div>
+
+          <div class="panel panel-compact">
+            <p class="coord-label">TESTS DE MORT (À 0 ENDURANCE)</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Jet de 1D20 à chaque tour</h3>
+            <div class="table-wrap" style="margin-bottom: 0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Jet 1D20</th>
+                    <th>Conséquence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono" style="color: var(--positive);">1</td><td>Réveil miraculeux avec <strong>1D4 Endurance</strong>.</td></tr>
+                  <tr><td class="mono">2 – 10</td><td>L'agonie se maintient ; aucun échec ajouté.</td></tr>
+                  <tr><td class="mono" style="color: var(--warning);">11 – 19</td><td><strong>1 marque d'échec</strong> (décès à la 3e marque).</td></tr>
+                  <tr><td class="mono" style="color: var(--error);">20</td><td><strong>Mort instantanée</strong> du personnage.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="observation-well" aria-labelledby="sim-health-title">
+          <div class="well-header">
+            <div>
+              <p class="coord-label">ATELIER INTERACTIF · SANTÉ &amp; AGONIE</p>
+              <h3 id="sim-health-title" class="subhead" style="margin: 0;">Jauge d'Endurance, seuil de douleur &amp; Tests de mort</h3>
+            </div>
+            <span class="badge badge-mint" id="health-status-badge">Indemne</span>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="hp-force-num">Force du personnage (5–18)</label>
+              <div class="dual-input-row">
+                <input type="range" id="hp-force-range" min="5" max="18" value="11" oninput="syncHpForceFromSlider(this.value)">
+                <input type="number" id="hp-force-num" min="5" max="18" value="11" oninput="syncHpForceFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="hp-trait-select">Trait Énergique</label>
+              <select id="hp-trait-select" onchange="recalcMaxHp()">
+                <option value="0">Aucun (Endurance = Force, min. 10)</option>
+                <option value="1">Énergique I (Force +2, min. 12)</option>
+                <option value="2">Énergique II (Force +5, min. 15)</option>
+                <option value="3">Énergique III (Force +8, min. 18)</option>
+              </select>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="applyDamageToSim(3)">Coup léger (−3)</button>
+              <button type="button" class="btn btn-secondary" onclick="applyDamageToSim(6)">Coup sévère (−6)</button>
+              <button type="button" class="btn btn-secondary" onclick="healSim(4)">Soin (+4)</button>
+              <button type="button" class="btn btn-secondary" onclick="resetHealthSim()">Repos complet</button>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs); font-family: var(--font-label); font-size: 0.875rem;">
+              <span id="hp-numeric-readout">Endurance : 11 / 11</span>
+              <span style="color: var(--primary);" id="pain-threshold-readout">Résistance à la douleur : 6</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill-hp" id="hp-bar-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <div id="death-test-panel" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+              <div>
+                <p class="coord-label" style="margin-bottom: 4px;">MARQUES DE MORT (3 = TRÉPAS)</p>
+                <div class="death-pips" aria-label="Compteur d'échecs aux tests de mort">
+                  <div class="death-pip" id="death-pip-1"></div>
+                  <div class="death-pip" id="death-pip-2"></div>
+                  <div class="death-pip" id="death-pip-3"></div>
+                  <span class="mono" style="margin-left: var(--space-sm); font-size: 0.875rem;" id="death-count-label">0 / 3 échecs</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-danger" id="roll-death-btn" onclick="rollDeathTest()" disabled>
+                Effectuer un Test de mort (1D20)
+              </button>
+            </div>
+            <p class="log-feed" id="health-log" style="margin-bottom: 0;">
+              Les tests de mort s'activent dès que l'Endurance tombe à 0.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: WEAPONS, DEFENSE & ARMOR -->
+      <section id="armes-armures" class="rule-section">
+        <div class="section-header">
+          <p class="coord-label">04 · LAMES, BOUCLIERS &amp; CUIRASSES</p>
+          <h2 class="section-heading">Dégâts des armes, <em>Défense</em> et protection d'armure</h2>
+        </div>
+
+        <p>
+          L'asymétrie gouverne aussi la résolution des coups. Lorsque le joueur frappe, il lance le dé d'attaque puis le dé de dégâts de son arme (par exemple <strong>1D8</strong> pour une épée, <strong>1D6</strong> pour une dague ou un arc léger, <strong>1D10</strong> pour une hallebarde), et en retranche la valeur d'<strong>Armure fixe</strong> de l'adversaire.
+        </p>
+        <p>
+          À l'inverse, lorsqu'un monstre attaque, le joueur effectue un jet de <strong>Défense</strong> (<span class="mono">Agilité − Malus d'armure + Bouclier</span>) modifié par l'Attribut d'attaque de la créature. En cas d'échec, le joueur encaisse les <strong>dégâts fixes</strong> du monstre, réduits par un <strong>jet de protection d'armure</strong> (1D4 pour une armure légère, 1D6 pour une armure intermédiaire, 1D8 pour une armure lourde).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Qualité d'équipement</th>
+                <th>Effet mécanique</th>
+                <th>Exemple du Codex</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Courte</strong></td><td>Maniable au contact rapproché, portée restreinte sans allonge.</td><td>Couteau d'Ombre de troll (3, Courte)</td></tr>
+              <tr><td><strong>Longue</strong></td><td>Accorde une attaque gratuite lorsqu'un ennemi engage au corps à corps.</td><td>Lance de Sombreux (4, Longue), Sabots de Colosse</td></tr>
+              <tr><td><strong>Précise</strong></td><td>Ajoute +1 au jet d'attaque (Précision ou Force).</td><td>Épée bâtarde du Prince de la Mort</td></tr>
+              <tr><td><strong>Contondante</strong></td><td>Arme sans métal ou improvisée ; réduit le dé de dégâts d'un cran.</td><td>Arc et lance de Sombreux</td></tr>
+              <tr><td><strong>Éventreur / Destructeur</strong></td><td>Augmente la puissance destructrice ou permet d'ignorer/relancer les faibles dégâts.</td><td>Hache 11 (Éventreur), Morsure Serpent monde</td></tr>
+              <tr><td><strong>Perforante / Ignore l'Armure</strong></td><td>Soustrait sa valeur à la protection d'armure, ou l'ignore totalement.</td><td>Essaim ténébreux (Perforante : 5), Chef Sombreux</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="observation-well" aria-labelledby="sim-combat-title">
+          <div class="well-header">
+            <div>
+              <p class="coord-label">ATELIER INTERACTIF · ÉCHANGE D'ARMES</p>
+              <h3 id="sim-combat-title" class="subhead" style="margin: 0;">Résolveur d’attaque et de défense — règles de base</h3>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" id="mode-atk-btn" aria-pressed="true" onclick="setCombatMode('atk')">Le PJ attaque</button>
+              <button type="button" class="btn btn-secondary" id="mode-def-btn" aria-pressed="false" onclick="setCombatMode('def')">Le PJ défend</button>
+            </div>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="cmb-pj-stat" id="cmb-pj-stat-label">Précision du PJ (5–18)</label>
+              <input type="number" id="cmb-pj-stat" min="5" max="18" value="13" style="width: 100%;" oninput="updateCombatPreview()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="cmb-pj-gear" id="cmb-pj-gear-label">Arme du PJ</label>
+              <select id="cmb-pj-gear" onchange="updateCombatPreview()">
+                <option value="6">Dague / Arc léger (1D6)</option>
+                <option value="8" selected>Épée longue / Hache (1D8)</option>
+                <option value="10">Épée à deux mains / Hallebarde (1D10)</option>
+                <option value="12">Arme lourde + Destructeur (1D12)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="cmb-foe-select">Adversaire (Codex des Monstres)</label>
+              <select id="cmb-foe-select" onchange="updateCombatPreview()">
+                <option value="marlit">Marlit (Déf +1, Armure 2, Morsure 7 / Force 13 [−3])</option>
+                <option value="mache">Mâche-crâne Broyeur (Déf +1, Armure 8, Morsure 9 / Force 15 [−5])</option>
+                <option value="prince">Prince de la Mort (Déf −1, Armure 5, Épée 10 Ignore Armure / Force 15 [−5])</option>
+                <option value="arach">Arach Empoisonneuse (Déf −3, Armure 2, Morsure 3 / Discrétion 15 [−5])</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="cmb-adv-select">Modificateur tactique</label>
+              <select id="cmb-adv-select" onchange="updateCombatPreview()">
+                <option value="0">Duel standard</option>
+                <option value="1">Avantage (+2 toucher, +1D4 dégâts)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="resolveCombatExchange()">
+              Simuler l'échange
+            </button>
+            <span class="mono" style="font-size: 0.875rem; color: var(--tertiary);" id="cmb-summary-preview"></span>
+          </div>
+
+          <div class="result-banner" id="cmb-result-banner">
+            <div class="die-display" id="cmb-die-box">
+              <span class="die-num" id="cmb-die-num">—</span>
+              <span class="die-sub" id="cmb-die-sub">1D20</span>
+            </div>
+            <div>
+              <p class="mono" style="margin: 0 0 4px 0; color: var(--primary);" id="cmb-headline">Prêt pour l'assaut</p>
+              <p style="margin: 0; color: var(--on-surface-variant);" id="cmb-detail">
+                Lancez la simulation pour calculer le toucher, le jet de dégâts ou d'armure et les dégâts nets.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: STATES & CONDITIONS -->
+      <section id="etats-conditions" class="rule-section">
+        <div class="section-header">
+          <p class="coord-label">05 · ENTRAVES, VENINS &amp; SORTILÈGES</p>
+          <h2 class="section-heading">États et <em>conditions</em> en jeu</h2>
+        </div>
+
+        <p>
+          Les forêts de Davokar ne tuent pas seulement par la force brute. Poisons virulents, toiles d'arachs, froid d'outre-tombe et hallucinations corrompues altèrent durablement les capacités d'un combattant. Filtrez les états par catégorie pour consulter leur déclencheur et leur remède.
+        </p>
+
+        <div class="btn-row" role="group" aria-label="Filtrer les états par catégorie" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-secondary" aria-pressed="true" onclick="filterConditions('all', this)">Tous (9)</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="filterConditions('position', this)">Position &amp; Contrôle</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="filterConditions('physique', this)">Altérations physiques</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="filterConditions('esprit', this)">Esprit &amp; Mystique</button>
+        </div>
+
+        <div class="card-grid" id="conditions-grid">
+          <article class="condition-card" data-cat="position">
+            <span class="badge badge-brass" style="align-self: flex-start;">POSITION</span>
+            <h3 class="condition-title">Avantage</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+              <strong>Effet :</strong> +2 au seuil d’attaque et +1D4 aux dégâts (+2 fixes pour un adversaire dans cette démonstration). Obtenu en attaquant par derrière, en encerclant ou contre un ennemi à terre.
+            </p>
+          </article>
+
+          <article class="condition-card" data-cat="position">
+            <span class="badge badge-brass" style="align-self: flex-start;">POSITION</span>
+            <h3 class="condition-title">Surprise</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+              <strong>Effet :</strong> L’assaillant obtient une Attaque gratuite avant les tours normaux et bénéficie de l’Avantage applicable. Résolvez cette attaque avant de suivre la piste.
+            </p>
+          </article>
+
+          <article class="condition-card" data-cat="position">
+            <span class="badge badge-brass" style="align-self: flex-start;">POSITION</span>
+            <h3 class="condition-title">À terre</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+              <strong>Effet :</strong> Subit l'Avantage des assaillants au corps à corps ; ne peut pas se déplacer normalement. Se relever demande une Action de mouvement et un test d’Agilité ; un échec consomme deux Actions de mouvement (souvent déclenché par un coup ≥ Résistance à la douleur).
+            </p>
+          </article>
+
+          <article class="condition-card" data-cat="position">
+            <span class="badge badge-brass" style="align-self: flex-start;">CONTRÔLE</span>
+            <h3 class="condition-title">Enchevêtré / Étreint</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+              <strong>Effet :</strong> Mouvement impossible (Toile d'Arach, Piège de racines de Ronce animée, tentacules de Mockeur). Se libérer exige une Action Active et un test réussi de <strong>Force</strong> ou <strong>Agilité</strong>.
+            </p>
+          </article>
+
+          <article class="condition-card" data-cat="physique">
+            <span class="badge badge-error" style="align-self: flex-start;">TOXINE</span>
+            <h3 class="condition-title">Empoisonné</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+              <strong>Effet :</strong> Inflige des dégâts continus ignorant l'armure pendant plusieurs tours (ex. <em>Poison 3 pendant 3 tours</em> des Ettermites). Neutralisable par un Antidote (<em>Ettersérum</em>).
+            </p>
+          </article>
+
+          <article class="condition-card" data-cat="physique">
+            <span class="badge badge-error" style="align-self: flex-start;">AFFLICTION</span>
+            <h3 class="condition-title">Maladie (Faible à Puissante)</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+              <strong>Effet :</strong> Réduit progressivement un Attribut (Force le plus souvent, ou Astuce avec le venin du Malveillant). Si l'Attribut tombe à 0, le personnage meurt.
+            </p>
+          </article>
+
+          <article class="condition-card" data-cat="esprit">
+            <span class="badge" style="align-self: flex-start;">MYSTIQUE</span>
+            <h3 class="condition-title">Paralysé / Hallucinations</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+              <strong>Effet :</strong> Incapacité totale d'agir pendant 1D4 tours ou tour consacré à combattre des mirages (<em>Froid d'outre-tombe</em>, représailles de Nature corrompue). Test de <strong>Volonté</strong> pour résister.
+            </p>
+          </article>
+
+          <article class="condition-card" data-cat="esprit">
+            <span class="badge" style="align-self: flex-start;">MENTAL</span>
+            <h3 class="condition-title">Envoûté / Possédé</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+              <strong>Effet :</strong> Soumission à une volonté étrangère (<em>Cauchemar</em>, <em>Drac</em>, <em>Lueur</em>). Dissipation via <strong>Exorcisme</strong>, élimination du parasite ou réussite d'un test de <span class="mono">[Volonté ← Persuasion]</span>.
+            </p>
+          </article>
+
+          <article class="condition-card" data-cat="physique">
+            <span class="badge badge-error" style="align-self: flex-start;">CRITIQUE</span>
+            <h3 class="condition-title">Mourant</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+              <strong>Effet :</strong> Déclenché à 0 Endurance. Le personnage est inconscient et doit réussir un <strong>Test de mort</strong> à chaque tour jusqu'à stabilisation, soin ou décès.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 6: CORRUPTION -->
+      <section id="corruption" class="rule-section">
+        <div class="section-header">
+          <p class="coord-label">06 · LE PRIX DES TÉNÈBRES</p>
+          <h2 class="section-heading">Corruption, <em>stigmates</em> et transformation en abomination</h2>
+        </div>
+
+        <p>
+          La magie de Symbaroum n'est jamais gratuite. Puiser dans les énergies du monde, se lier à un artefact ancien ou traverser une <em>Nature corrompue</em> macule l'âme d'une souillure appelée <strong>Corruption</strong>. Cette mécanique repose sur deux compteurs cumulatifs face à la <strong>Volonté</strong> du personnage :
+        </p>
+
+        <div class="formula-box">
+          Corruption totale = Corruption permanente + Corruption temporaire &nbsp;|&nbsp; Seuil = ⌈Volonté / 2⌉ &nbsp;|&nbsp; Abomination = Volonté
+        </div>
+
+        <div class="split-layout">
+          <div class="panel panel-compact">
+            <p class="coord-label">TEMPORAIRE VS PERMANENTE</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Deux natures de souillure</h3>
+            <p style="font-size: 0.9375rem;">
+              La <strong>Corruption temporaire</strong> s'accumule durant une scène (lancement de pouvoirs mystiques, morsure d'un <em>Essaim ténébreux</em>, inhalation de brumes noires) et s’efface lorsque le meneur déclare la fin de scène.
+            </p>
+            <p style="font-size: 0.9375rem; margin-bottom: 0;">
+              La <strong>Corruption permanente</strong> persiste jusqu’à une réduction prévue par les règles : elle résulte du lien avec un artefact (comme l'<em>Eau vile</em>), de l'apprentissage d'un pouvoir hors de sa tradition, ou du franchissement du Seuil de Corruption.
+            </p>
+          </div>
+
+          <div class="panel panel-compact">
+            <p class="coord-label">PALIERS DE BASCULEMENT</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Stigmates &amp; Abomination</h3>
+            <p style="font-size: 0.9375rem;">
+              Lorsque la Corruption totale atteint ou dépasse le <strong>Seuil (⌈Volonté / 2⌉)</strong>, le personnage subit immédiatement <strong>+1D4 Corruption permanente</strong> et développe un <strong>Stigmate</strong> trahissant sa corruption (veines sombres, haleine fétide, regard vide, ombre tachetée).
+            </p>
+            <p style="font-size: 0.9375rem; margin-bottom: 0;">
+              Si le total atteint ou dépasse sa <strong>Volonté</strong> complète, le personnage devient <strong>profondément corrompu</strong> : il se transforme en <strong>Abomination</strong> déchaînée et passe sous le contrôle du Meneur de Jeu, sauf accord du groupe pour la jouer.
+            </p>
+          </div>
+        </div>
+
+        <div class="observation-well" aria-labelledby="sim-corr-title">
+          <div class="well-header">
+            <div>
+              <p class="coord-label">ATELIER INTERACTIF · JAUGE DE L'ÂME</p>
+              <h3 id="sim-corr-title" class="subhead" style="margin: 0;">Simulateur de Corruption, Seuil et Stigmates</h3>
+            </div>
+            <span class="badge badge-mint" id="corr-state-badge">Ombre pure</span>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="corr-will-num">Volonté du personnage (5–18)</label>
+              <div class="dual-input-row">
+                <input type="range" id="corr-will-range" min="5" max="18" value="12" oninput="syncWillFromSlider(this.value)">
+                <input type="number" id="corr-will-num" min="5" max="18" value="12" oninput="syncWillFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="corr-perm-num">Corruption permanente initiale</label>
+              <input type="number" id="corr-perm-num" min="0" max="18" value="2" style="width: 100%;" oninput="setManualPermCorruption(this.value)">
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" onclick="addCorruptionAction('trad')">Pouvoir maîtrisé (+1 temp.)</button>
+            <button type="button" class="btn btn-secondary" onclick="addCorruptionAction('raw')">Sort hors tradition (+1D4 temp.)</button>
+            <button type="button" class="btn btn-secondary" onclick="addCorruptionAction('swarm')">Essaim ténébreux (+1D6 temp.)</button>
+            <button type="button" class="btn btn-secondary" onclick="addCorruptionAction('artifact')">Lier un Artefact (+1 perm.)</button>
+            <button type="button" class="btn btn-primary" onclick="clearTempCorruption()">Fin de scène (purger temp.)</button>
+            <button type="button" class="btn btn-secondary" onclick="advanceCorruptionDay()">Un jour passe</button><button type="button" class="btn btn-secondary" onclick="resetCorruptionSim()">Réinitialiser</button>
+          </div>
+
+          <div style="margin-top: var(--space-lg);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-xs); font-family: var(--font-label); font-size: 0.875rem;">
+              <span id="corr-readout-total">Total : 2 / 12 (Perm. 2 + Temp. 0)</span>
+              <span style="color: var(--tertiary);" id="corr-readout-threshold">Seuil de Stigmate : 6 · Abomination : 12</span>
+            </div>
+
+            <div class="bar-track" style="height: 22px;">
+              <div class="bar-fill-perm" id="corr-bar-perm" style="width: 16.6%;"></div>
+              <div class="bar-fill-temp" id="corr-bar-temp" style="width: 0%;"></div>
+              <div class="threshold-marker" id="corr-threshold-line" style="left: 50%;" title="Seuil de Corruption"></div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-xs); font-family: var(--font-label); font-size: 0.75rem; color: var(--on-surface-variant);">
+              <span>■ Rouge : Corruption permanente</span>
+              <span style="color: var(--primary);">■ Laiton : Corruption temporaire</span>
+              <span style="color: var(--tertiary);">| Azur : Seuil de Stigmate</span>
+            </div>
+          </div>
+
+          <div class="result-banner" id="corr-stigma-box">
+            <div class="die-display" id="corr-icon-box">
+              <span class="die-num" id="corr-ratio-num">2/12</span>
+              <span class="die-sub">SOUILLURE</span>
+            </div>
+            <div>
+              <p class="mono" style="margin: 0 0 4px 0; color: var(--primary);" id="corr-stigma-title">Ombre intacte</p>
+              <p style="margin: 0; color: var(--on-surface-variant);" id="corr-stigma-desc">
+                L'aura du personnage demeure claire. Aucun stigmate actif pour l'instant.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: CHEAT SHEET & SOURCES -->
+      <section id="aide-memoire" class="rule-section">
+        <div class="section-header">
+          <p class="coord-label">07 · SYNTHÈSE DE TABLE</p>
+          <h2 class="section-heading">Mémento rapide des <em>formules</em></h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Règle ou valeur dérivée</th>
+                <th>Formule de calcul</th>
+                <th>Conséquence clé</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Modificateur d'opposition</strong></td>
+                <td class="mono">10 − Attribut adverse</td>
+                <td>Seuls les joueurs lancent 1D20 ; 1 = réussite auto, 20 = échec auto.</td>
+              </tr>
+              <tr>
+                <td><strong>Ordre d'initiative</strong></td>
+                <td class="mono">Agilité ↓ (puis Vigilance ↓, puis d20)</td>
+                <td>Les PJ agissent avant les PNJ à égalité ; 1 Combat + 1 Mouvement/tour.</td>
+              </tr>
+              <tr>
+                <td><strong>Défense du personnage</strong></td>
+                <td class="mono">Agilité − Malus Armure (+ Bouclier)</td>
+                <td>Testée contre l'Attribut d'attaque adverse (<span class="mono">10 − Attribut</span>).</td>
+              </tr>
+              <tr>
+                <td><strong>Endurance maximale</strong></td>
+                <td class="mono">Force (minimum 10)</td>
+                <td>À 0 Endurance : le PJ est mourant et subit un Test de mort par tour.</td>
+              </tr>
+              <tr>
+                <td><strong>Résistance à la douleur</strong></td>
+                <td class="mono">⌈Force / 2⌉ (arrondi sup.)</td>
+                <td>Dégâts nets ≥ seuil en 1 coup : cible mise à terre ou attaque gratuite.</td>
+              </tr>
+              <tr>
+                <td><strong>Seuil de Corruption</strong></td>
+                <td class="mono">⌈Volonté / 2⌉ (arrondi sup.)</td>
+                <td>Atteint/dépassé : +1D4 Corruption permanente et apparition d’un Stigmate.</td>
+              </tr>
+              <tr>
+                <td><strong>Transformation en Abomination</strong></td>
+                <td class="mono">Corruption totale ≥ Volonté</td>
+                <td>Perte irréversible du personnage, dévoré par la Nuit éternelle.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="sources-note">
+          <p style="margin-bottom: var(--space-xs);">
+            <strong>Sources de référence :</strong> Terminologie, blocs statistiques, traits monstrueux et encadrés de règles issus de <em>Symbaroum — Codex des Monstres</em> (Järnringen / AKA Games, traduction française de Camille Haller et Valérie Laproye), <em>Symbaroum — Guide du Meneur</em>, ainsi que le récit introductif de Don Juhto (<em>« JDR SYMBAROUM FR : Introduction »</em>).
+          </p>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. D20 ASYMMETRIC TEST SIMULATOR
+       ============================================================ */
+    function syncD20FromSlider(val) {
+      var num = document.getElementById('d20-attr-num');
+      if (num) num.value = val;
+      updateD20Preview();
+    }
+    function syncD20FromNumber(val) {
+      var clamped = Math.max(5, Math.min(18, parseInt(val, 10) || 5));
+      var rng = document.getElementById('d20-attr-range');
+      if (rng) rng.value = clamped;
+      updateD20Preview();
+    }
+    function getD20Target() {
+      var attrEl = document.getElementById('d20-attr-num');
+      var oppEl = document.getElementById('d20-opp-select');
+      var sitEl = document.getElementById('d20-sit-select');
+      var attr = attrEl ? (parseInt(attrEl.value, 10) || 10) : 10;
+      var opp = oppEl ? (parseInt(oppEl.value, 10) || 0) : 0;
+      var sit = sitEl ? (parseInt(sitEl.value, 10) || 0) : 0;
+      return { attr: attr, opp: opp, sit: sit, target: attr + opp + sit };
+    }
+    function updateD20Preview() {
+      var d = getD20Target();
+      var eff = Math.max(0, Math.min(20, Math.floor(d.target)));
+      var prob = eff * 5;
+      var probBadge = document.getElementById('d20-prob-badge');
+      var formulaEl = document.getElementById('d20-formula-readout');
+      var subEl = document.getElementById('d20-target-sub');
+      if (probBadge) probBadge.textContent = `Chances : ${prob} %`;
+      if (subEl) subEl.textContent = `Seuil ${d.target}`;
+      if (formulaEl) {
+        var oppStr = d.opp >= 0 ? `+${d.opp}` : `${d.opp}`;
+        var sitStr = d.sit >= 0 ? `+${d.sit}` : `${d.sit}`;
+        formulaEl.textContent = `Seuil cible : ${d.target} (Attribut ${d.attr} · Opposition ${oppStr} · Situation ${sitStr})`;
+      }
+    }
+    function rollD20Test(){
+      var d=getD20Target(),roll=Math.floor(Math.random()*20)+1,box=document.getElementById('d20-die-box');document.getElementById('d20-die-num').textContent=String(roll);box.classList.remove('is-success','is-fail');box.classList.add(roll<=d.target?'is-success':'is-fail');document.getElementById('d20-outcome-text').textContent=roll<=d.target?'Réussite : '+roll+' ≤ '+d.target+'.':'Échec : '+roll+' > '+d.target+'.';
+    }
+    var initCombatants=[
+      {id:'toral',name:'Toral — exemple',faction:'PJ',vig:13,agi:10,combatUsed:false,moveUsed:false},
+      {id:'cufallo',name:'Cufallo — exemple',faction:'PJ',vig:11,agi:11,combatUsed:false,moveUsed:false},
+      {id:'demon',name:'Troisième personnage — exemple',faction:'PJ',vig:10,agi:13,combatUsed:false,moveUsed:false},
+      {id:'gwann',name:'Premier adversaire — exemple',faction:'PNJ',vig:15,agi:10,combatUsed:false,moveUsed:false},
+      {id:'arach',name:'Second adversaire — exemple',faction:'PNJ',vig:10,agi:13,combatUsed:false,moveUsed:false}
+    ];
+    var initState={turn:1,activeIndex:0,surprise:'none'};
+
+    function getSortedCombatants(){
+      // Remaining exact ties keep this demonstration order; the table supplies the d20 tie-break.
+      return initCombatants.slice().sort((a,b)=>b.agi-a.agi||b.vig-a.vig);
+    }
+    function renderInitiativeList() {
+      var container = document.getElementById('init-list-container');
+      var badge = document.getElementById('turn-counter-badge');
+      if (!container) return;
+
+      var sorted = getSortedCombatants();
+      if (initState.activeIndex >= sorted.length) initState.activeIndex = 0;
+
+      if (badge) {
+        var supLabel = initState.turn === 1 && initState.surprise === 'pj' ? `Surprise des PJ`
+          : (initState.turn === 1 && initState.surprise === 'npc' ? `Embuscade ennemie` : `Combat ouvert`);
+        badge.textContent = `Tour ${initState.turn} · ${supLabel}`;
+      }
+
+      var html = '';
+      for (var i = 0; i < sorted.length; i++) {
+        var c = sorted[i];
+        var isActive = i === initState.activeIndex;
+        var isSurprised = initState.turn === 1 && (
+          (initState.surprise === 'pj' && c.faction === 'PNJ') ||
+          (initState.surprise === 'npc' && c.faction === 'PJ')
+        );
+        var factionBadge = c.faction === 'PJ' ? `<span class="badge badge-mint">PJ</span>` : `<span class="badge badge-error">PNJ</span>`;
+        var statusTag = isSurprised ? `<span class="badge badge-brass">Attaque gratuite adverse préalable</span>` : '';
+
+        html += `<div class="init-row${isActive ? ' is-active' : ''}">` +
+          `<span class="init-rank">#${i + 1}</span>` +
+          `<div>` +
+            `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">` +
+              `<strong>${c.name}</strong> ${factionBadge} ${statusTag}` +
+            `</div>` +
+            `<span class="mono" style="font-size:0.75rem;color:var(--on-surface-variant);">Vigilance ${c.vig} · Agilité ${c.agi}</span>` +
+          `</div>` +
+          `<div class="action-pips">` +
+            `<button type="button" class="pip-btn${c.combatUsed ? ' used' : ''}" onclick="toggleActionPip('${c.id}','combat')" >Combat</button>` +
+            `<button type="button" class="pip-btn${c.moveUsed ? ' used' : ''}" onclick="toggleActionPip('${c.id}','move')" >Mouvement</button>` +
+          `</div>` +
+        `</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function toggleActionPip(id, kind) {
+      for (var i = 0; i < initCombatants.length; i++) {
+        if (initCombatants[i].id === id) {
+          if (kind === 'combat') initCombatants[i].combatUsed = !initCombatants[i].combatUsed;
+          if (kind === 'move') initCombatants[i].moveUsed = !initCombatants[i].moveUsed;
+        }
+      }
+      renderInitiativeList();
+    }
+
+    function advanceInitiativeTurn() {
+      var sorted = getSortedCombatants();
+      initState.activeIndex++;
+      if (initState.activeIndex >= sorted.length) {
+        initState.activeIndex = 0;
+        initState.turn++;
+        for (var i = 0; i < initCombatants.length; i++) {
+          initCombatants[i].combatUsed = false;
+          initCombatants[i].moveUsed = false;
+        }
+      }
+      renderInitiativeList();
+    }
+
+    function toggleSurpriseMode(who) {
+      initState.surprise = (initState.surprise === who) ? 'none' : who;
+      initState.turn = 1;
+      initState.activeIndex = 0;
+      var pjBtn = document.getElementById('surprise-pj-btn');
+      var npcBtn = document.getElementById('surprise-npc-btn');
+      if (pjBtn) pjBtn.setAttribute('aria-pressed', initState.surprise === 'pj' ? 'true' : 'false');
+      if (npcBtn) npcBtn.setAttribute('aria-pressed', initState.surprise === 'npc' ? 'true' : 'false');
+      for (var i = 0; i < initCombatants.length; i++) {
+        initCombatants[i].combatUsed = false;
+        initCombatants[i].moveUsed = false;
+      }
+      renderInitiativeList();
+    }
+
+    function resetInitiativeTracker() {
+      initState.turn = 1;
+      initState.activeIndex = 0;
+      initState.surprise = 'none';
+      var pjBtn = document.getElementById('surprise-pj-btn');
+      var npcBtn = document.getElementById('surprise-npc-btn');
+      if (pjBtn) pjBtn.setAttribute('aria-pressed', 'false');
+      if (npcBtn) npcBtn.setAttribute('aria-pressed', 'false');
+      for (var i = 0; i < initCombatants.length; i++) {
+        initCombatants[i].combatUsed = false;
+        initCombatants[i].moveUsed = false;
+      }
+      renderInitiativeList();
+    }
+
+    /* ============================================================
+       3. HEALTH, PAIN THRESHOLD & DEATH TESTS
+       ============================================================ */
+    var hpSim = { max: 11, current: 11, pain: 6, deathFails: 0, dead: false };
+
+    function syncHpForceFromSlider(val) {
+      var num = document.getElementById('hp-force-num');
+      if (num) num.value = val;
+      recalcMaxHp();
+    }
+    function syncHpForceFromNumber(val) {
+      var clamped = Math.max(5, Math.min(18, parseInt(val, 10) || 5));
+      var rng = document.getElementById('hp-force-range');
+      if (rng) rng.value = clamped;
+      recalcMaxHp();
+    }
+    function recalcMaxHp() {
+      var forceEl = document.getElementById('hp-force-num');
+      var traitEl = document.getElementById('hp-trait-select');
+      var force = forceEl ? (parseInt(forceEl.value, 10) || 10) : 10;
+      var tier = traitEl ? (parseInt(traitEl.value, 10) || 0) : 0;
+      var bonus = tier === 1 ? 2 : (tier === 2 ? 5 : (tier === 3 ? 8 : 0));
+      var minBase = 10 + bonus;
+      hpSim.max = Math.max(minBase, force + bonus);
+      hpSim.pain = Math.ceil(force / 2);
+      if (hpSim.current > hpSim.max) hpSim.current = hpSim.max;
+      renderHealthSim();
+    }
+    function applyDamageToSim(dmg) {
+      if (hpSim.dead) return;
+      hpSim.current = Math.max(0, hpSim.current - Math.max(0,dmg));
+      var log = document.getElementById('health-log');
+      if (log) {
+        if (hpSim.current === 0) {
+          log.textContent = `Coup de ${dmg} dégâts : l'Endurance tombe à 0 ! Le personnage est mourant et doit passer un Test de mort à chaque tour.`;
+        } else if (dmg >= hpSim.pain) {
+          log.textContent = `Coup de ${dmg} dégâts (≥ douleur ${hpSim.pain}) : le joueur choisit la mise à terre de la cible ou une Attaque gratuite.`;
+        } else {
+          log.textContent = `Coup de ${dmg} dégâts (< Résistance à la douleur ${hpSim.pain}) : le personnage encaisse sans vaciller.`;
+        }
+      }
+      renderHealthSim();
+    }
+    function healSim(amt) {
+      if (hpSim.dead) return;
+      hpSim.current = Math.min(hpSim.max, hpSim.current + Math.max(0,amt));
+      if (hpSim.current > 0) hpSim.deathFails = 0;
+      var log = document.getElementById('health-log');
+      if (log) log.textContent = `Soin de +${amt} Endurance. Les marques d'agonie sont effacées si le personnage est conscient.`;
+      renderHealthSim();
+    }
+    function resetHealthSim() {
+      hpSim.dead = false;
+      hpSim.deathFails = 0;
+      recalcMaxHp();
+      hpSim.current = hpSim.max;
+      var log = document.getElementById('health-log');
+      if (log) log.textContent = `Repos complet : Endurance restaurée au maximum.`;
+      renderHealthSim();
+    }
+    function rollDeathTest() {
+      if (hpSim.current > 0 || hpSim.dead) return;
+      var roll = Math.floor(Math.random() * 20) + 1;
+      var log = document.getElementById('health-log');
+      if (roll === 1) {
+        var heal = Math.floor(Math.random() * 4) + 1;
+        hpSim.current = Math.min(hpSim.max, heal);
+        hpSim.deathFails = 0;
+        if (log) log.textContent = `Test de mort : 1 naturel ! Miracle : le personnage se réveille avec +${heal} Endurance.`;
+      } else if (roll <= 10) {
+        if (log) log.textContent = `Test de mort : ${roll} (2–10). Le personnage s'accroche à la vie ce tour-ci sans empirer.`;
+      } else if (roll <= 19) {
+        hpSim.deathFails++;
+        if (hpSim.deathFails >= 3) {
+          hpSim.dead = true;
+          if (log) log.textContent = `Test de mort : ${roll} (3e échec). L'âme quitte le corps : le personnage est mort.`;
+        } else {
+          if (log) log.textContent = `Test de mort : ${roll} (11–19). Échec (${hpSim.deathFails}/3 marques). La mort se rapproche.`;
+        }
+      } else {
+        hpSim.deathFails = 3;
+        hpSim.dead = true;
+        if (log) log.textContent = `Test de mort : 20 naturel ! Le cœur cesse de battre instantanément.`;
+      }
+      renderHealthSim();
+    }
+    function renderHealthSim() {
+      var readEl = document.getElementById('hp-numeric-readout');
+      var painEl = document.getElementById('pain-threshold-readout');
+      var fillEl = document.getElementById('hp-bar-fill');
+      var badge = document.getElementById('health-status-badge');
+      var deathBtn = document.getElementById('roll-death-btn');
+      var deathLbl = document.getElementById('death-count-label');
+
+      if (readEl) readEl.textContent = `Endurance : ${hpSim.current} / ${hpSim.max}`;
+      if (painEl) painEl.textContent = `Résistance à la douleur : ${hpSim.pain}`;
+
+      var pct = hpSim.max > 0 ? Math.round((hpSim.current / hpSim.max) * 100) : 0;
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+        fillEl.classList.remove('is-warn', 'is-crit');
+        if (pct <= 30) fillEl.classList.add('is-crit');
+        else if (pct <= 60) fillEl.classList.add('is-warn');
+      }
+
+      if (badge) {
+        badge.className = 'badge';
+        if (hpSim.dead) {
+          badge.classList.add('badge-error');
+          badge.textContent = `Décédé`;
+        } else if (hpSim.current === 0) {
+          badge.classList.add('badge-error');
+          badge.textContent = `Mourant (0 Endurance)`;
+        } else if (pct <= 50) {
+          badge.classList.add('badge-brass');
+          badge.textContent = `Endurance basse (repère visuel)`;
+        } else {
+          badge.classList.add('badge-mint');
+          badge.textContent = `Opérationnel`;
+        }
+      }
+
+      if (deathBtn) deathBtn.disabled = !(hpSim.current === 0 && !hpSim.dead);
+      if (deathLbl) deathLbl.textContent = `${hpSim.deathFails} / 3 échecs`;
+
+      for (var i = 1; i <= 3; i++) {
+        var pip = document.getElementById(`death-pip-${i}`);
+        if (pip) {
+          if (i <= hpSim.deathFails) pip.classList.add('is-failed');
+          else pip.classList.remove('is-failed');
+        }
+      }
+    }
+
+    /* ============================================================
+       4. COMBAT EXCHANGE RESOLVER (ASYMMETRIC ATTACK / DEFENSE)
+       ============================================================ */
+    var combatMode = 'atk';
+    var codexFoes = {
+      marlit: { name: `Marlit`, defMod: 1, armor: 2, atkMod: -3, dmg: 7, ignoreArmor: false },
+      mache: { name: `Mâche-crâne Broyeur`, defMod: 1, armor: 8, atkMod: -5, dmg: 9, ignoreArmor: false },
+      prince: { name: `Prince de la Mort`, defMod: -1, armor: 5, atkMod: -5, dmg: 10, ignoreArmor: true },
+      arach: { name: `Arach Empoisonneuse`, defMod: -3, armor: 2, atkMod: -5, dmg: 3, ignoreArmor: false }
+    };
+
+    function setCombatMode(mode) {
+      combatMode = mode;
+      var atkBtn = document.getElementById('mode-atk-btn');
+      var defBtn = document.getElementById('mode-def-btn');
+      var statLbl = document.getElementById('cmb-pj-stat-label');
+      var gearLbl = document.getElementById('cmb-pj-gear-label');
+      var gearSel = document.getElementById('cmb-pj-gear');
+
+      if (atkBtn) atkBtn.setAttribute('aria-pressed', mode === 'atk' ? 'true' : 'false');
+      if (defBtn) defBtn.setAttribute('aria-pressed', mode === 'def' ? 'true' : 'false');
+
+      if (mode === 'atk') {
+        if (statLbl) statLbl.textContent = `Précision du PJ (5–18)`;
+        if (gearLbl) gearLbl.textContent = `Arme du PJ`;
+        if (gearSel) {
+          gearSel.innerHTML = `<option value="6">Dague / Arc léger (1D6)</option>` +
+            `<option value="8" selected>Épée longue / Hache (1D8)</option>` +
+            `<option value="10">Épée à deux mains / Hallebarde (1D10)</option>` +
+            `<option value="12">Arme lourde + Destructeur (1D12)</option>`;
+        }
+      } else {
+        if (statLbl) statLbl.textContent = `Défense du PJ (Agilité − Armure + Bouclier)`;
+        if (gearLbl) gearLbl.textContent = `Armure du PJ`;
+        if (gearSel) {
+          gearSel.innerHTML = `<option value="0">Aucune armure (0)</option>` +
+            `<option value="4">Armure légère (1D4)</option>` +
+            `<option value="6" selected>Armure intermédiaire (1D6)</option>` +
+            `<option value="8">Armure lourde (1D8)</option>`;
+        }
+      }
+      updateCombatPreview();
+    }
+
+    function updateCombatPreview() {
+      var statEl = document.getElementById('cmb-pj-stat');
+      var foeEl = document.getElementById('cmb-foe-select');
+      var advEl = document.getElementById('cmb-adv-select');
+      var sumEl = document.getElementById('cmb-summary-preview');
+      if (!statEl || !foeEl || !advEl || !sumEl) return;
+
+      var pjStat = Math.max(2, Math.min(18, parseInt(statEl.value, 10) || 10));
+      var foe = codexFoes[foeEl.value] || codexFoes.marlit;
+      var adv = parseInt(advEl.value, 10) || 0;
+
+      if (combatMode === 'atk') {
+        var seuil = pjStat + foe.defMod + (adv ? 2 : 0);
+        sumEl.textContent = `Seuil d'attaque : ${seuil} | Armure fixe adverse : ${foe.armor}`;
+      } else {
+        var defSeuil = pjStat + foe.atkMod - (adv ? 2 : 0);
+        sumEl.textContent = `Seuil de Défense : ${defSeuil} | Dégâts fixes adverses : ${foe.dmg}`;
+      }
+    }
+
+    function resolveCombatExchange() {
+      var statEl = document.getElementById('cmb-pj-stat');
+      var gearEl = document.getElementById('cmb-pj-gear');
+      var foeEl = document.getElementById('cmb-foe-select');
+      var advEl = document.getElementById('cmb-adv-select');
+      var dieBox = document.getElementById('cmb-die-box');
+      var dieNum = document.getElementById('cmb-die-num');
+      var dieSub = document.getElementById('cmb-die-sub');
+      var headEl = document.getElementById('cmb-headline');
+      var detEl = document.getElementById('cmb-detail');
+      if (!statEl || !gearEl || !foeEl || !advEl || !dieBox || !dieNum || !dieSub || !headEl || !detEl) return;
+
+      var pjStat = Math.max(2, Math.min(18, parseInt(statEl.value, 10) || 10));
+      var gearDie = parseInt(gearEl.value, 10) || 0;
+      var foe = codexFoes[foeEl.value] || codexFoes.marlit;
+      var hasAdv = parseInt(advEl.value, 10) === 1;
+      var roll = Math.floor(Math.random() * 20) + 1;
+
+      dieNum.textContent = `${roll}`;
+      dieBox.classList.remove('is-success', 'is-fail');
+
+      if (combatMode === 'atk') {
+        var target = pjStat + foe.defMod + (hasAdv ? 2 : 0);
+        dieSub.textContent = `Seuil ${target}`;
+        var hit = roll <= target;
+        if (hit) {
+          dieBox.classList.add('is-success');
+          var wRoll = Math.floor(Math.random() * gearDie) + 1;
+          var advRoll = hasAdv ? (Math.floor(Math.random() * 4) + 1) : 0;
+          var critBonus = 0;
+          var raw = wRoll + advRoll + critBonus;
+          var net = Math.max(0, raw - foe.armor);
+          headEl.textContent = `Touche réussie (${roll} ≤ ${target}) → ${net} dégâts nets`;
+          detEl.textContent = `Arme 1D${gearDie} (${wRoll})` +
+            (hasAdv ? ` + Avantage 1D4 (${advRoll})` : ``) +
+            (critBonus ? ` + Critique 1D6 (${critBonus})` : ``) +
+            ` = ${raw} brut − Armure fixe ${foe.armor} (${foe.name}).`;
+        } else {
+          dieBox.classList.add('is-fail');
+          headEl.textContent = `Attaque manquée (${roll} > ${target})`;
+          detEl.textContent = `${foe.name} esquive ou pare le coup. Aucun dégât infligé.`;
+        }
+      } else {
+        var defTarget = pjStat + foe.atkMod - (hasAdv ? 2 : 0);
+        dieSub.textContent = `Déf ${defTarget}`;
+        var dodged = roll <= defTarget;
+        if (dodged) {
+          dieBox.classList.add('is-success');
+          headEl.textContent = `Parade / Esquive réussie (${roll} ≤ ${defTarget})`;
+          detEl.textContent = `Le personnage dévie l'assaut de ${foe.name} sans subir d'éraflure.`;
+        } else {
+          dieBox.classList.add('is-fail');
+          var foeRaw = foe.dmg + (hasAdv ? 2 : 0);
+          var armRoll = (!foe.ignoreArmor && gearDie > 0) ? (Math.floor(Math.random() * gearDie) + 1) : 0;
+          var netTaken = Math.max(0, foeRaw - armRoll);
+          headEl.textContent = `Défense percée (${roll} > ${defTarget}) → ${netTaken} dégâts subis`;
+          detEl.textContent = `Dégâts fixes de ${foe.name} : ${foeRaw}` +
+            (foe.ignoreArmor ? ` (l'attaque ignore totalement l'Armure !)` : (gearDie > 0 ? ` − jet d'Armure 1D${gearDie} (${armRoll})` : ` (sans armure)`)) +
+            `.`;
+        }
+      }
+    }
+
+    /* ============================================================
+       5. CONDITIONS FILTER
+       ============================================================ */
+    function filterConditions(category, btnEl) {
+      var btns = btnEl && btnEl.parentElement ? btnEl.parentElement.querySelectorAll('button') : [];
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i] === btnEl ? 'true' : 'false');
+      }
+      var cards = document.querySelectorAll('#conditions-grid .condition-card');
+      for (var j = 0; j < cards.length; j++) {
+        var cat = cards[j].getAttribute('data-cat');
+        if (category === 'all' || cat === category) {
+          cards[j].removeAttribute('hidden');
+        } else {
+          cards[j].setAttribute('hidden', '');
+        }
+      }
+    }
+
+    /* ============================================================
+       6. CORRUPTION & STIGMA SIMULATOR
+       ============================================================ */
+    var corrSim = { will: 12, perm: 2, temp: 0, stigmas: [] };
+    var stigmaPool = [
+      `Veines noires saillant le long du cou et des poignets`,
+      `Reflet rougeoyant ou pupilles entièrement vitreuses`,
+      `Haleine glaciale sentant la cendre humide et le fer`,
+      `Voix doublée d'un faible écho murmurant`,
+      `Ombre projetée tachetée, comme d'ambre noirci`,
+      `Cicatrice suintant une sève sombre sous l'effort`
+    ];
+
+    function syncWillFromSlider(val) {
+      var num = document.getElementById('corr-will-num');
+      if (num) num.value = val;
+      corrSim.will = parseInt(val, 10) || 10;
+      renderCorruptionSim(false);
+    }
+    function syncWillFromNumber(val) {
+      var clamped = Math.max(5, Math.min(18, parseInt(val, 10) || 5));
+      var rng = document.getElementById('corr-will-range');
+      if (rng) rng.value = clamped;
+      corrSim.will = clamped;
+      renderCorruptionSim(false);
+    }
+    function setManualPermCorruption(val) {
+      corrSim.perm = Math.max(0, Math.min(18, parseInt(val, 10) || 0));
+      renderCorruptionSim(false);
+    }
+    function addCorruptionAction(kind){
+      var threshold=Math.ceil(corrSim.will/2),previous=corrSim.perm+corrSim.temp;if(previous>=corrSim.will)return;
+      if(kind==='trad')corrSim.temp+=1;else if(kind==='raw')corrSim.temp+=Math.floor(Math.random()*4)+1;else if(kind==='swarm')corrSim.temp+=Math.floor(Math.random()*6)+1;else if(kind==='artifact')corrSim.perm+=1;
+      var crossed=previous<threshold&&corrSim.perm+corrSim.temp>=threshold;corrSim.lastGain=0;
+      if(crossed){corrSim.lastGain=Math.floor(Math.random()*4)+1;corrSim.perm+=corrSim.lastGain;corrSim.stigmas.push({text:stigmaPool[corrSim.stigmas.length%stigmaPool.length],permanent:corrSim.perm>=threshold});}
+      document.getElementById('corr-perm-num').value=corrSim.perm;renderCorruptionSim(crossed);
+    }
+    function advanceCorruptionDay(){corrSim.stigmas=corrSim.stigmas.filter(s=>s.permanent&&corrSim.perm>=Math.ceil(corrSim.will/2));renderCorruptionSim(false);}
+
+    function clearTempCorruption() {
+      corrSim.temp = 0;
+      renderCorruptionSim(false);
+    }
+    function resetCorruptionSim() {
+      corrSim.perm = 2;
+      corrSim.temp = 0;
+      corrSim.stigmas = [];
+      var pInput = document.getElementById('corr-perm-num');
+      if (pInput) pInput.value = 2;
+      renderCorruptionSim(false);
+    }
+    function renderCorruptionSim(crossed){
+      var threshold=Math.ceil(corrSim.will/2),total=corrSim.perm+corrSim.temp;
+      corrSim.stigmas=corrSim.stigmas.filter(s=>!s.permanent||corrSim.perm>=threshold);
+      document.getElementById('corr-readout-total').textContent='Total : '+total+' / '+corrSim.will+' (Perm. '+corrSim.perm+' + Temp. '+corrSim.temp+')';document.getElementById('corr-readout-threshold').textContent='Seuil de Stigmate : '+threshold+' · Abomination : '+corrSim.will;
+      var permPct=Math.min(100,corrSim.perm/corrSim.will*100);document.getElementById('corr-bar-perm').style.width=permPct+'%';document.getElementById('corr-bar-temp').style.width=Math.min(100-permPct,corrSim.temp/corrSim.will*100)+'%';document.getElementById('corr-threshold-line').style.left=threshold/corrSim.will*100+'%';document.getElementById('corr-ratio-num').textContent=total+'/'+corrSim.will;
+      var badge=document.getElementById('corr-state-badge'),title=document.getElementById('corr-stigma-title'),desc=document.getElementById('corr-stigma-desc');badge.className='badge';
+      if(total>=corrSim.will){badge.classList.add('badge-error');badge.textContent='Abomination';title.textContent='La Corruption atteint la Volonté';desc.textContent='Le personnage passe au meneur, sauf accord du groupe pour le jouer.';}
+      else if(crossed||corrSim.stigmas.length){badge.classList.add('badge-brass');badge.textContent=total>=threshold?'Seuil atteint':'Sous le seuil';title.textContent=crossed?'Seuil atteint : +'+corrSim.lastGain+' Corruption permanente (1D4).':'Stigmates à suivre avec le meneur';desc.textContent=corrSim.stigmas.map(s=>s.text+' — '+(s.permanent?'permanent tant que la Corruption permanente tient le seuil':'temporaire, guérit après une journée')).join(' ; ');}
+      else{badge.classList.add('badge-mint');badge.textContent=total>=threshold?'Au seuil (valeurs initiales)':'Sous le seuil';title.textContent='Corruption et Ombre';desc.textContent='La fin de scène efface seulement la Corruption temporaire. Le meneur arbitre les nouveaux franchissements du seuil.';}
+    }
+
+    function initScrollSpy() {
+      var sections = document.querySelectorAll('.rule-section');
+      var links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !links.length || typeof IntersectionObserver === 'undefined') return;
+
+      var observer = new IntersectionObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            var id = entries[i].target.getAttribute('id');
+            for (var j = 0; j < links.length; j++) {
+              var href = links[j].getAttribute('href');
+              if (href === `#${id}`) links[j].classList.add('is-active');
+              else links[j].classList.remove('is-active');
+            }
+          }
+        }
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+      for (var k = 0; k < sections.length; k++) {
+        observer.observe(sections[k]);
+      }
+    }
+
+    /* Initial boot */
+    document.addEventListener('DOMContentLoaded', function() {
+      updateD20Preview();
+      renderInitiativeList();
+      recalcMaxHp();
+      updateCombatPreview();
+      renderCorruptionSim(false);
+      initScrollSpy();
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d2716dbd12fc09',t:'MTc5NzgwOTUxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d2716dbd12fc09',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Système Nocturne — Manuel de Règles NOC</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --mint-border: color-mix(in srgb, var(--positive) 35%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 40%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --coral-border: color-mix(in srgb, var(--data-4) 38%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.6rem, 1.5rem + 4.2vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus states */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 600; color: var(--on-surface); }
+    em.brass-word { font-style: italic; font-weight: 400; color: var(--primary); }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      margin-bottom: var(--space-xs);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: inline-block;
+    }
+    .muted-note {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Layout */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-lede {
+      margin-top: var(--space-lg);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .hero-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    /* Quick-jump chapter index */
+    .chapter-nav {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .chapter-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .chapter-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+      border-color: var(--outline);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-2xl) var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--hairline);
+      scroll-margin-top: var(--space-lg);
+    }
+    .chapter-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: var(--space-lg);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Panels & Cards */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+    .callout-brass {
+      background: var(--primary-container);
+      border: 1px solid var(--brass-border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Grid patterns */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 460px) {
+      .card-inner-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+
+    /* Badges & Tags */
+    .badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: var(--mint-border);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: var(--coral-border);
+    }
+
+    /* Key figures */
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+    .stat-value-mono {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Form Controls & Buttons */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 170px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-filter.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-cell {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Dice visualization */
+    .dice-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      min-height: 60px;
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .die-chip {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .die-chip-success {
+      border-color: var(--positive);
+      background: var(--mint-tint);
+      color: var(--positive);
+    }
+    .die-chip-crit {
+      border-color: var(--primary);
+      background: var(--brass-tint);
+      color: var(--primary);
+    }
+    .die-chip-fiel {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .die-chip-fail {
+      border-color: var(--outline);
+      color: var(--on-surface-variant);
+    }
+    .die-tag {
+      font-size: 0.625rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    /* Gauges / Trackers */
+    .gauge-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pip-track {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .pip-cell {
+      height: 12px;
+      border-radius: 2px;
+      background: var(--background);
+      border: var(--hairline);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .pip-active-blood { background: var(--data-4); border-color: var(--data-4); }
+    .pip-active-trauma { background: var(--tertiary); border-color: var(--tertiary); }
+    .pip-active-noirceur { background: var(--primary); border-color: var(--primary); }
+    .pip-active-traque { background: var(--error); border-color: var(--error); }
+    .pip-perm {
+      box-shadow: inset 0 0 0 2px var(--on-surface);
+    }
+
+    /* List items */
+    .rule-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .rule-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    /* Cabale list items */
+    .cabale-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    /* Collapsible details */
+    details.panel-disclosure {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.panel-disclosure summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.panel-disclosure[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-hidden {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      background: var(--surface-container-low);
+      padding: var(--space-xl) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Mobile breakpoints */
+    @media (max-width: 820px) {
+      .split-grid,
+      .split-grid-even {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md);
+        gap: var(--space-xl);
+      }
+      .chapter-nav {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .pip-track {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <span class="coord-label">Système Nocturne · Compendium NOC · Prague sous l’Artefact</span>
+      <h1 class="title">Manuel de terrain du système <em class="brass-word">Nocturne</em></h1>
+      <p class="deck-brass">Résolution, Destin &amp; Fiel · Réserves · Combat · Périls · Équipement · Bureaucratie · Cabale</p>
+      <p class="hero-lede">
+        Sous l’ombre mécanique de l’Objet-Dieu, chaque action des Héros — qu’ils patrouillent les canaux noyés du Devět en uniforme de la Garde Noire, opèrent dans les faubourgs du Karst ou arpentent les Brumes en caravane — répond à une mécanique unifiée où l’efficacité technique se paie souvent en Trauma, en Traque ou en Noirceur.
+      </p>
+
+      <div class="hero-stats-strip">
+        <div class="panel">
+          <span class="coord-label">Architecture</span>
+          <div class="stat-value">4 Domaines</div>
+          <p class="muted-note">Action, Âme, Érudition et Statut régissent l’ensemble des Talents.</p>
+        </div>
+        <div class="panel">
+          <span class="coord-label">Confrontations</span>
+          <div class="stat-value">Talent vs Seuil</div>
+          <p class="muted-note">Notation <span class="coord-label">[Talent (Difficulté)]</span>, marge et paliers.</p>
+        </div>
+        <div class="panel">
+          <span class="coord-label">Jauges de Péril</span>
+          <div class="stat-value">4 Périls</div>
+          <p class="muted-note">Blessures, Trauma, Noirceur et Traque (seuils 5, 8 et 10).</p>
+        </div>
+        <div class="panel">
+          <span class="coord-label">Bureaucratie</span>
+          <div class="stat-value">10 Formulaires</div>
+          <p class="muted-note">Du Mandat d’investigation à la Fiche de signalement.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="chapter-nav" aria-label="Navigation des chapitres de règles">
+    <div class="chapter-nav-inner">
+      <a class="chapter-link" href="#ch-resolution"><i data-lucide="compass" aria-hidden="true"></i> I. Résolution</a>
+      <a class="chapter-link" href="#ch-destin"><i data-lucide="sparkles" aria-hidden="true"></i> II. Destin &amp; Fiel</a>
+      <a class="chapter-link" href="#ch-reserves"><i data-lucide="battery-charging" aria-hidden="true"></i> III. Réserves</a>
+      <a class="chapter-link" href="#ch-combat"><i data-lucide="shield-alert" aria-hidden="true"></i> IV. Combat &amp; Action</a>
+      <a class="chapter-link" href="#ch-perils"><i data-lucide="activity" aria-hidden="true"></i> V. Périls &amp; Traque</a>
+      <a class="chapter-link" href="#ch-equipement"><i data-lucide="wrench" aria-hidden="true"></i> VI. Équipement</a>
+      <a class="chapter-link" href="#ch-bureaucratie"><i data-lucide="file-text" aria-hidden="true"></i> VII. Bureaucratie</a>
+      <a class="chapter-link" href="#ch-cabale"><i data-lucide="users" aria-hidden="true"></i> VIII. Cabale</a>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- ARCHITECTURE OVERVIEW SCHEMATIC -->
+    <section class="chapter-section" aria-labelledby="title-architecture">
+      <div class="chapter-header">
+        <span class="coord-label">Vue d’ensemble · Rôles &amp; Domaines</span>
+        <h2 id="title-architecture" class="section-title">L’architecture du Héros face à la Loi</h2>
+        <p class="deck-brass">Quatre Domaines, vingt-deux Talents courants et la tension constante de la Menace</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <p>
+            Dans <strong>NOC</strong>, le meneur de jeu est désigné comme <strong>la Loi</strong> : il arbitre les scènes, fixe le niveau de <strong>Menace</strong> occulte et distribue les points de <strong>Traque</strong> lorsque les personnages franchissent la ligne rouge de l’Administration ou des pègres du Karst.
+          </p>
+          <p>
+            Les joueurs incarnent des <strong>Héros</strong> définis par leur <strong>Rang citoyen</strong> (par exemple Rang 1,4 pour un récupérateur public), leurs <strong>Thèmes</strong>, leurs <strong>Traits</strong>, quatre <strong>Domaines</strong> et les <strong>Talents</strong> qui y sont rattachés.
+          </p>
+          <div class="card-grid">
+            <div class="panel-low">
+              <span class="badge badge-coral">Action</span>
+              <p class="muted-note" style="margin-top: var(--space-sm);">Combat, Déplacement, Instinct, Constitution, Survie, Discrétion.</p>
+            </div>
+            <div class="panel-low">
+              <span class="badge">Âme</span>
+              <p class="muted-note" style="margin-top: var(--space-sm);">Conviction, Ferveur, Psychologie, Apaisement, Sensibilité.</p>
+            </div>
+            <div class="panel-low">
+              <span class="badge badge-mint">Érudition</span>
+              <p class="muted-note" style="margin-top: var(--space-sm);">Artefact, Culture, Recherche, Soin, Ingénierie, Artisanat.</p>
+            </div>
+            <div class="panel-low">
+              <span class="badge badge-brass">Statut</span>
+              <p class="muted-note" style="margin-top: var(--space-sm);">Bureau, Charisme, Société, Rang, Façade, Tromperie, Ténèbres.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="coord-label">Diagramme · Boucle de Confrontation</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Du Talent aux conséquences</h3>
+          <div class="observation-well" style="padding: var(--space-md);">
+            <svg viewBox="0 0 420 295" width="100%" role="img" aria-label="Schéma de résolution du système Nocturne : Talent et Dés de Destin vers Seuil de Difficulté, Marge de réussite et retombées de Péril ou Fiel">
+              <!-- Nodes -->
+              <rect x="14" y="14" width="176" height="58" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="26" y="36" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">1. RÉSERVE DE JET</text>
+              <text x="26" y="56" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Talent + Bonus matériel</text>
+
+              <rect x="230" y="14" width="176" height="58" rx="4" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1"/>
+              <text x="242" y="36" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10">2. DESTIN &amp; FIEL</text>
+              <text x="242" y="56" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Dés de Destin + Menace</text>
+
+              <line x1="190" y1="43" x2="226" y2="43" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <rect x="70" y="106" width="280" height="62" rx="4" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1"/>
+              <text x="84" y="128" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">3. CONFRONTATION [TALENT (SEUIL)]</text>
+              <text x="84" y="150" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Succès obtenus vs Difficulté fixée par la Loi</text>
+
+              <line x1="102" y1="72" x2="150" y2="104" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="318" y1="72" x2="270" y2="104" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <rect x="14" y="206" width="182" height="72" rx="4" fill="var(--mint-tint)" stroke="var(--positive)" stroke-width="1"/>
+              <text x="26" y="228" fill="var(--positive)" font-family="JetBrains Mono, monospace" font-size="10">SUCCÈS ≥ SEUIL</text>
+              <text x="26" y="247" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Action réussie</text>
+              <text x="26" y="264" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Marge = Succès − Seuil</text>
+
+              <rect x="224" y="206" width="182" height="72" rx="4" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1"/>
+              <text x="236" y="228" fill="var(--error)" font-family="JetBrains Mono, monospace" font-size="10">ÉCHEC OU FIEL</text>
+              <text x="236" y="247" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Revers &amp; retombées</text>
+              <text x="236" y="264" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Blessure, Trauma, Noirceur, Traque</text>
+
+              <line x1="160" y1="168" x2="110" y2="204" stroke="var(--positive)" stroke-width="1.5"/>
+              <line x1="260" y1="168" x2="310" y2="204" stroke="var(--error)" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <p class="muted-note" style="margin-top: var(--space-sm);">
+            La Loi peut ajuster la difficulté globale des scènes selon l’expérience du groupe : pour des vétérans (jusqu’à 20 points de progression), +1 en Difficulté sur une Confrontation sur quatre ou Menace initiale à 1 ; au-delà de 20 points, +1 sur la moitié des Confrontations ou Menace initiale à 2.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE I : RÉSOLUTION DE BASE -->
+    <section id="ch-resolution" class="chapter-section reveal-item" aria-labelledby="title-resolution">
+      <div class="chapter-header">
+        <span class="coord-label">Chapitre I · Mécanique centrale</span>
+        <h2 id="title-resolution" class="section-title">La résolution de base : <em class="brass-word">Talent</em> vs Difficulté</h2>
+        <p class="deck-brass">Confrontations simples, actions à étapes, collaboration et oppositions</p>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <p>
+            Chaque test critique du système Nocturne prend la forme d’une <strong>Confrontation</strong> notée entre crochets selon la syntaxe <span class="badge">[Talent (Difficulté)]</span> — par exemple <code>[Recherche (2)]</code> pour repérer une douille enfouie dans la boue, <code>[Bureau (3)]</code> pour contourner un ordre du capitaine Horvat, ou <code>[Constitution (6)]</code> pour défoncer une porte blindée sous pression.
+          </p>
+          <p>
+            Le joueur lance un nombre de dés à dix faces (d10) égal au niveau de son <strong>Talent</strong> (complété par le Domaine associé ou les bonus de matériel comme le <em>Nécessaire d’investigation</em> à +1 en Recherche), auquel peuvent s’ajouter des <strong>Dés de Destin</strong>. Chaque dé atteignant le seuil de réussite compte pour un succès ; il faut obtenir au moins autant de succès que la <strong>Difficulté</strong> exigée (de 1, routine, à 6, exploit extrême).
+          </p>
+
+          <ul class="rule-list" style="margin-top: var(--space-md);">
+            <li>
+              <strong>Marge de réussite :</strong> chaque succès obtenu au-delà de la Difficulté constitue la <em>Marge de réussite</em>. En situation périlleuse (escalader un mur sous le feu, saboter un réacteur en surchauffe), la Marge réduit directement les points de Blessures, de Trauma ou de Noirceur subis.
+            </li>
+            <li>
+              <strong>Confrontation à étapes :</strong> employée pour les entreprises longues ou mortelles (escorter un technicien à travers une gare piégée, évacuer un orbe quantique, résister au virus Mraz). L’action comporte généralement <strong>3 étapes</strong> successives ; certains risques imposent 3 réussites cumulées pour l’immunité, ou infligent une défaillance définitive après 3 échecs.
+            </li>
+            <li>
+              <strong>Confrontation en collaboration :</strong> un Héros mène le jet principal tandis que ses alliés additionnent leur soutien pour abaisser la difficulté ou cumuler des succès — mécanique illustrée par l’épreuve de tir à la corde du Blockhaus Devět (Instinct, Constitution, puis Ferveur).
+            </li>
+            <li>
+              <strong>Confrontation en opposition :</strong> lorsque deux volontés s’affrontent directement (filature, discrétion face à la vigilance d’un agent de la PoliSec), le jet oppose directement les deux Talents, noté <code>[Instinct (Façade)]</code>.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Confrontation Simulator -->
+        <div class="panel" id="sim-resolution">
+          <span class="coord-label">Atelier interactif · Banc de jet Nocturne</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Simulateur de Confrontation</h3>
+          <p class="muted-note">Testez l’impact du Talent, des bonus de matériel, des Dés de Destin et de la Menace sur la Marge de réussite.</p>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="sim-preset">Scénario de test</label>
+              <select id="sim-preset" onchange="applyRollPreset(this.value)">
+                <option value="custom">Paramètres manuels</option>
+                <option value="crime">Scène de crime · [Recherche (3)]</option>
+                <option value="porte">Porte de douche blindée · [Constitution (6)]</option>
+                <option value="bureau">Dissimuler une requête · [Bureau (2)]</option>
+                <option value="puzzle">Mécanisme Lubin · [Ingénierie (3)]</option>
+                <option value="mraz">Résister au virus Mraz · [Constitution (2)]</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sim-talent">Niveau de Talent + Bonus</label>
+              <input type="number" id="sim-talent" min="1" max="10" value="4" oninput="syncRollPreview()">
+            </div>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="sim-diff">Difficulté requise</label>
+              <input type="number" id="sim-diff" min="1" max="8" value="2" oninput="syncRollPreview()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sim-destin">Dés de Destin ajoutés</label>
+              <input type="number" id="sim-destin" min="0" max="4" value="2" oninput="syncRollPreview()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sim-menace">Menace en jeu</label>
+              <input type="number" id="sim-menace" min="0" max="5" value="1" oninput="syncRollPreview()">
+            </div>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="rollConfrontation()">
+              <i data-lucide="dices" aria-hidden="true"></i> Lancer la Confrontation
+            </button>
+            <span id="roll-notation" class="badge badge-brass">[Talent 4 · Seuil 2]</span>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <span class="field-label">Résultat des dés (d10 · Seuil ≥ 6 = Succès · 10 = Double · 1 sur Destin = Fiel)</span>
+            <div id="dice-tray" class="dice-tray" style="margin-top: var(--space-xs);">
+              <span class="muted-note">Lancez les dés pour observer les succès, la Marge et d’éventuels déclencheurs de Fiel.</span>
+            </div>
+          </div>
+
+          <div id="roll-verdict" class="observation-well" style="margin-top: var(--space-md);">
+            En attente de jet. Réglez la Difficulté ou chargez un cas issu des Diffractions obsidionales.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE II : DÉS DE DESTIN ET FIEL -->
+    <section id="ch-destin" class="chapter-section reveal-item" aria-labelledby="title-destin">
+      <div class="chapter-header">
+        <span class="coord-label">Chapitre II · Hasard et corruption</span>
+        <h2 id="title-destin" class="section-title">Les dés de <em class="brass-word">Destin</em> et le Fiel</h2>
+        <p class="deck-brass">Quand la providence de l’Artefact bascule en retombée mécanique ou occulte</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="panel">
+          <span class="badge badge-brass">Dés de Destin</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Pousser la chance sous l’Objet-Dieu</h3>
+          <p class="muted-note">
+            Les dés de Destin s’ajoutent au pool de base d’un Héros pour lui permettre de franchir une Difficulté élevée ou de gonfler sa Marge de réussite dans l’urgence. Mais cette audace ouvre une brèche : tout résultat minimal sur un dé de Destin active un contrecoup de <strong>Fiel</strong> entre les mains de la Loi.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="badge badge-error">Effets de Fiel</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">La manifestation du fluide noir</h3>
+          <p class="muted-note">
+            Le Fiel est la substance corrosive suintant de l’Artefact. En jeu, un effet de Fiel déclenche des incidents ciblés : embuscade soudaine des Na Costaï dans le Devět, intimidation par les sbires d’un Rhéteur, défaillance d’un appareil quantique, coulée noire sur une scène de crime ou montée directe de <strong>Noirceur</strong>.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="badge badge-coral">Niveau de Menace</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">L’attention des forces occultes</h3>
+          <p class="muted-note">
+            La jauge de Menace de la partie (généralement 0 à 2+ en ouverture) mesure l’éveil de l’Anomalie. Elle multiplie la dangerosité des pièges et entités : dommages fixés à <code>Menace + 1</code> (ou <code>3 + 2 × Menace</code> par étape), fréquence des attaques de la gare de Jihlava (<code>1 + Menace</code> par heure) et priorité d’agression sur les Héros.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="badge badge-mint">Lumière &amp; Extase</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Résilience morale et compassion</h3>
+          <p class="muted-note">
+            À l’opposé de la Noirceur, la <strong>Lumière</strong> traduit l’intégrité humaine du Héros : elle octroie notamment 1 niveau de Rang gratuit par niveau de Lumière lors des réquisitions auprès du lieutenant Artos. L’<strong>Extase</strong> soutient la récupération lors d’un <em>Moment de Calme</em> (bonus +1 grâce aux rations du <em>vyhrál</em>, malus -1 sous l’emprise d’un agent pathogène).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPITRE III : RÉSERVES -->
+    <section id="ch-reserves" class="chapter-section reveal-item" aria-labelledby="title-reserves">
+      <div class="chapter-header">
+        <span class="coord-label">Chapitre III · Ressources du personnage</span>
+        <h2 id="title-reserves" class="section-title">Les réserves : Espoir, Vécu, <em class="brass-word">Singularité</em> &amp; Faveurs</h2>
+        <p class="deck-brass">Ce que le Héros investit pour tenir bon, infléchir le destin et payer ses soutiens</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel card-wrapper">
+          <div class="card-inner">
+            <span class="coord-label">Réserve I · Âme</span>
+            <h3 class="subhead">Espoir</h3>
+            <p class="muted-note">
+              L’Espoir reflète la capacité du personnage à ne pas sombrer dans le cynisme du Diktat ni le désespoir de la longue Nuit. Dépensé lors des moments critiques, il soutient les jets de résistance morale, ravive la volonté d’agir malgré le Trauma et maintient le groupe uni lorsque tout s’effondre.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel card-wrapper">
+          <div class="card-inner">
+            <span class="coord-label">Réserve II · Expérience</span>
+            <h3 class="subhead">Vécu</h3>
+            <p class="muted-note">
+              Le Vécu incarne l’acquis professionnel, les réflexes de vétéran et les leçons tirées des missions passées. Il permet de mobiliser un savoir-faire éprouvé, d’adapter une approche tactique ou de puiser dans un passé de Garde Noir, de malfrat du Karst ou de nomade aguerri.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel card-wrapper">
+          <div class="card-inner">
+            <span class="coord-label">Réserve III · Anomalie</span>
+            <h3 class="subhead">Singularité</h3>
+            <p class="muted-note">
+              La Singularité exprime ce qui distingue le Héros du citoyen ordinaire — une sensibilité latente de Synchrone, un Éveil naissant, un lien étrange avec les Seuils ou l’Artefact. Sa dépense autorise des actes hors norme, mais attire l’attention de la PoliSec ou des Veneurs.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel card-wrapper">
+          <div class="card-inner">
+            <span class="coord-label">Réserve IV · Réseau</span>
+            <h3 class="subhead">Faveurs</h3>
+            <p class="muted-note">
+              Les <strong>Faveurs</strong> monnaient l’influence de vos Contacts et alliés (Petite, Grande ou <strong>Énorme faveur</strong>, par exemple pour effacer l’identité d’un fugitif des registres de Vyšehrad). Un Garde Noir peut accepter jusqu’à <strong>3 séquelles de Traque</strong> à sa création pour gagner <strong>+1 point de Faveur</strong> au début de chaque scénario.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-brass">
+        <span class="coord-label">Points de Progression &amp; Choix moraux</span>
+        <p style="margin-top: var(--space-xs);">
+          Les scénarios récompensent les Héros par des <strong>Points de Progression</strong> (de 1 à 3 par enquête selon la maîtrise du dossier), parfois affectés à un Domaine précis selon la conduite adoptée : accepter un compromis bureaucratique octroie un point en <em>Statut</em> (au prix d’une séquelle de Traque), sauver un innocent condamné à tort octroie un point en <em>Âme</em>, tandis que faire éclater la vérité devant un tribunal accorde un point en <em>Érudition</em>.
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPITRE IV : COMBAT ET ACTION -->
+    <section id="ch-combat" class="chapter-section reveal-item" aria-labelledby="title-combat">
+      <div class="chapter-header">
+        <span class="coord-label">Chapitre IV · Confrontation physique et urgence</span>
+        <h2 id="title-combat" class="section-title">Le <em class="brass-word">combat</em>, l’action et la récupération</h2>
+        <p class="deck-brass">Armure, dégâts, interposition, délais de fusion et Moments de Calme</p>
+      </div>
+
+      <div class="split-grid-even">
+        <div class="panel">
+          <h3 class="subhead">Échanges, Armure et Portée</h3>
+          <ul class="rule-list">
+            <li>
+              <strong>Armure et seuils structurels :</strong> les protections corporelles comme les portes blindées disposent d’une valeur d’<strong>Armure</strong> et d’une réserve de <strong>Blessures</strong> (ex. une porte de sous-sol d’Armure 4 encaissant 10 points de Blessures). Les tirs à distance n’infligent que la moitié de leurs dégâts contre des blindages lourds.
+            </li>
+            <li>
+              <strong>Dégâts environnementaux &amp; zones :</strong> les machines quantiques en surcharge, explosions et pièges frappent dans un rayon mesuré (ex. 30 mètres, infligeant 2 à 3 points de Blessures par impulsion), réduits par la <strong>Marge de réussite</strong> lors des manœuvres d’esquive ou de sabotage.
+            </li>
+            <li>
+              <strong>Interposition héroïque :</strong> lors d’une action à étapes pour protéger un PNJ vulnérable, un Héros peut s’interposer physiquement et encaisser les points de Blessures à la place de la cible.
+            </li>
+            <li>
+              <strong>Chocs extrêmes &amp; répartition :</strong> face à une catastrophe majeure (implosion d’un orbe quantique lors d’un saut hors d’un train lancé à pleine vitesse), la règle peut imposer un total fixe de dégâts (ex. 15 points) que le joueur répartit librement entre <em>Blessures</em>, <em>Trauma</em> et <em>Noirceur</em>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3 class="subhead">Temps, Quarantaine et Moments de Calme</h3>
+          <ul class="rule-list">
+            <li>
+              <strong>Cadence des cycles et quarts :</strong> le temps pragois s’écoule en <em>quarts</em> et en <em>cycles</em>. Les délais d’analyse du Progrès (3 cycles par défaut, ramenés à 1–2 cycles contre l’essai d’un prototype), de guérison ou de mutation d’un agent pathogène (7 cycles) rythment la pression dramatique.
+            </li>
+            <li>
+              <strong>Moment de Calme :</strong> entre deux scènes éprouvantes, les Héros prennent un <em>Moment de Calme</em> pour récupérer de leur fatigue physique et nerveuse. Un niveau d’<strong>Extase</strong> élevé améliore cette récupération.
+            </li>
+            <li>
+              <strong>Altérations du repos :</strong> les conditions de vie influent directement sur la mécanique de repos. Une alimentation infecte à la cantine du Blockhaus allonge la durée nécessaire d’un Moment de Calme d’une heure ; à l’inverse, la victoire mensuelle au tir à la corde offre le rab du <em>vyhrál</em> (+1 niveau d’Extase bonus pendant un mois dans l’enceinte de la forteresse).
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE V : JAUGES DE PÉRIL ET TRAQUE -->
+    <section id="ch-perils" class="chapter-section reveal-item" aria-labelledby="title-perils">
+      <div class="chapter-header">
+        <span class="coord-label">Chapitre V · Usure, surveillance et déchéance</span>
+        <h2 id="title-perils" class="section-title">Les jauges de <em class="brass-word">Péril</em> et les séquelles</h2>
+        <p class="deck-brass">Blessures, Trauma, Noirceur et compteur de Traque (Civil vs Garde Noir)</p>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <p>
+            Quatre jauges de Péril enregistrent l’érosion lente du corps, de l’esprit, de l’âme et du statut social d’un Héros. Lorsqu’une jauge atteint un seuil critique ou n’est pas traitée à temps, elle laisse des <strong>séquelles permanentes</strong> qui marquent définitivement le personnage.
+          </p>
+
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jauge de Péril</th>
+                  <th>Sources fréquentes</th>
+                  <th>Effets &amp; Séquelles</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Blessures</strong></td>
+                  <td>Tirs (P11, P23, Jelen), brûlures, mécanismes écrasants, explosions.</td>
+                  <td>Incapacité, hospitalisation (infirmerie de fortune du Dr Riha ou dispensaire).</td>
+                </tr>
+                <tr>
+                  <td><strong>Trauma</strong></td>
+                  <td>Cauchemars de l’Anomalie Alpha, radio basse fréquence (+1 Trauma à &lt;10 m), horreurs des Autres.</td>
+                  <td>Si non soigné (ex. après 7 cycles d’infection Mraz), génère une <em>séquelle de Trauma</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Noirceur</strong></td>
+                  <td>Exposition aux couloirs hantés (+2 pts), projections de Fiel piégées (Menace + 1), gélules empoisonnées.</td>
+                  <td>Corrompt le corps et la psyché ; déclenche l’attention de la PoliSec (Citadelle) si détectée.</td>
+                </tr>
+                <tr>
+                  <td><strong>Traque</strong></td>
+                  <td>Écarts de conduite, collusion criminelle, requêtes illégales, bavures et délations.</td>
+                  <td>Seuils à <strong>5</strong> (<em>Sous surveillance</em>), <strong>8</strong> (<em>Sanctionné</em> + séquelle) et <strong>10</strong> (<em>Criminel</em>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <details class="panel-disclosure" style="margin-top: var(--space-lg);">
+            <summary>Barèmes complets de Traque : Citoyens hors du rang vs Garde Noire</summary>
+            <div class="split-grid-even">
+              <div>
+                <span class="coord-label">Citoyens clandestins (Karst &amp; Faubourgs)</span>
+                <ul class="rule-list" style="margin-top: var(--space-sm);">
+                  <li><strong>Interroger un témoin :</strong> nombre de Rangs de différence entre interrogateur et interrogé.</li>
+                  <li><strong>Effraction (domicile / scène balisée) :</strong> 5 + Rang de la victime.</li>
+                  <li><strong>Questions suspectes dans un quartier :</strong> 1 à 3 points de Traque.</li>
+                  <li><strong>Délai de découverte (Karst) :</strong> lu 1 ligne plus haut (1d10 jours en lieu public ; jamais découvert si Gravité &lt; résultat du dé), mais Traque propre au gang local. <strong>Faubourg :</strong> délai doublé.</li>
+                </ul>
+              </div>
+              <div>
+                <span class="coord-label">Garde Noire (Veille de la Probité &amp; Karel)</span>
+                <ul class="rule-list" style="margin-top: var(--space-sm);">
+                  <li><strong>Formulaire hors juridiction :</strong> 1 point par Rang nécessaire.</li>
+                  <li><strong>Vol / détournement officiel :</strong> 1 point par Valeur d’objet.</li>
+                  <li><strong>Contrebande / objet Limité sans droit :</strong> 3 points.</li>
+                  <li><strong>Molester un citoyen sans mandat :</strong> 1 + (2 × Rang victime).</li>
+                  <li><strong>Tuer hors juridiction :</strong> 2 + (2 × Rang victime).</li>
+                  <li><strong>Pamphlet ou œuvre illégale :</strong> 7 points · <strong>Sabotage :</strong> 10 points.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Interactive Peril & Traque Monitor (Persisted) -->
+        <div class="panel" id="peril-monitor">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <div>
+              <span class="coord-label">Console persistante · État du Héros</span>
+              <h3 class="subhead" style="margin: var(--space-xs) 0 0 0;">Moniteur de Péril &amp; Traque</h3>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-perils" onclick="resetPerils(this)">Réinitialiser</button>
+          </div>
+          <p class="muted-note" style="margin-top: var(--space-xs);">Ajustez vos jauges en cours de séance ; vos seuils critiques et séquelles restent sauvegardés.</p>
+
+          <div style="display: grid; gap: var(--space-md); margin-top: var(--space-md);">
+            <!-- Blessures -->
+            <div class="gauge-card">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="field-label">Blessures <span id="val-blessures" style="color: var(--data-4);">0 / 10</span></span>
+                <div style="display: flex; gap: var(--space-xs);">
+                  <button type="button" class="btn btn-secondary btn-sm" aria-label="Diminuer Blessures" onclick="adjustPeril('blessures', -1)">−</button>
+                  <button type="button" class="btn btn-secondary btn-sm" aria-label="Augmenter Blessures" onclick="adjustPeril('blessures', 1)">+</button>
+                </div>
+              </div>
+              <div id="pips-blessures" class="pip-track"></div>
+            </div>
+
+            <!-- Trauma -->
+            <div class="gauge-card">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="field-label">Trauma <span id="val-trauma" style="color: var(--tertiary);">0 / 10</span></span>
+                <div style="display: flex; gap: var(--space-xs);">
+                  <button type="button" class="btn btn-secondary btn-sm" aria-label="Diminuer Trauma" onclick="adjustPeril('trauma', -1)">−</button>
+                  <button type="button" class="btn btn-secondary btn-sm" aria-label="Augmenter Trauma" onclick="adjustPeril('trauma', 1)">+</button>
+                </div>
+              </div>
+              <div id="pips-trauma" class="pip-track"></div>
+            </div>
+
+            <!-- Noirceur -->
+            <div class="gauge-card">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="field-label">Noirceur (Fiel) <span id="val-noirceur" style="color: var(--primary);">0 / 10</span></span>
+                <div style="display: flex; gap: var(--space-xs);">
+                  <button type="button" class="btn btn-secondary btn-sm" aria-label="Diminuer Noirceur" onclick="adjustPeril('noirceur', -1)">−</button>
+                  <button type="button" class="btn btn-secondary btn-sm" aria-label="Augmenter Noirceur" onclick="adjustPeril('noirceur', 1)">+</button>
+                </div>
+              </div>
+              <div id="pips-noirceur" class="pip-track"></div>
+            </div>
+
+            <!-- Traque -->
+            <div class="gauge-card">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="field-label">Traque <span id="val-traque" style="color: var(--error);">0 / 10</span></span>
+                <div style="display: flex; gap: var(--space-xs);">
+                  <button type="button" class="btn btn-secondary btn-sm" aria-label="Diminuer Traque" onclick="adjustPeril('traque', -1)">−</button>
+                  <button type="button" class="btn btn-secondary btn-sm" aria-label="Augmenter Traque" onclick="adjustPeril('traque', 1)">+</button>
+                </div>
+              </div>
+              <div id="pips-traque" class="pip-track"></div>
+              <div class="controls-row" style="margin-top: var(--space-xs);">
+                <div class="field-group">
+                  <label class="field-label" for="peril-sequelles">Séquelles de Traque permanentes (0–3)</label>
+                  <input type="number" id="peril-sequelles" min="0" max="3" value="0" oninput="setTraqueSequelles(this.value)">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="peril-alerts" class="observation-well" style="margin-top: var(--space-md);">
+            Statut nominal : aucune séquelle ni alerte disciplinaire active.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE VI : ÉQUIPEMENTS ET STRATAGÈMES -->
+    <section id="ch-equipement" class="chapter-section reveal-item" aria-labelledby="title-equipement">
+      <div class="chapter-header">
+        <span class="coord-label">Chapitre VI · Matériel, dotations et ruses</span>
+        <h2 id="title-equipement" class="section-title">Équipements, <em class="brass-word">prototypes</em> et stratagèmes</h2>
+        <p class="deck-brass">Armement réglementaire, attirail d’investigation, engins du Progrès et pratiques de terrain</p>
+      </div>
+
+      <div class="controls-row" role="group" aria-label="Filtrer les équipements par catégorie">
+        <button type="button" class="btn btn-secondary btn-filter is-active" data-eq-cat="all" onclick="filterEquipment('all')">Tout afficher</button>
+        <button type="button" class="btn btn-secondary btn-filter" data-eq-cat="arme" onclick="filterEquipment('arme')">Armement</button>
+        <button type="button" class="btn btn-secondary btn-filter" data-eq-cat="terrain" onclick="filterEquipment('terrain')">Dotation &amp; Enquête</button>
+        <button type="button" class="btn btn-secondary btn-filter" data-eq-cat="prototype" onclick="filterEquipment('prototype')">Prototypes du Progrès</button>
+        <button type="button" class="btn btn-secondary btn-filter" data-eq-cat="stratageme" onclick="filterEquipment('stratageme')">Stratagèmes</button>
+      </div>
+
+      <div id="equipment-grid" class="card-grid"></div>
+    </section>
+
+    <!-- CHAPITRE VII : BUREAUCRATIE ET FORMULAIRES -->
+    <section id="ch-bureaucratie" class="chapter-section reveal-item" aria-labelledby="title-bureaucratie">
+      <div class="chapter-header">
+        <span class="coord-label">Chapitre VII · Procédures du Diktat</span>
+        <h2 id="title-bureaucratie" class="section-title">Bureaucratie et <em class="brass-word">formulaires</em> administratifs</h2>
+        <p class="deck-brass">Transmissions pneumatiques, bonus de Rang des officiers et dissimulation d’enquêtes</p>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <p>
+            Qu’il soit citoyen ou Garde Noir, nul n’agit hors de ses prérogatives sans déclencher l’ire du Diktat. Chaque réquisition d’objet, mandat de perquisition ou demande d’autopsie transite par un formulaire cacheté et expédié par <strong>voie pneumatique</strong> vers la Direction compétente.
+          </p>
+          <p>
+            Selon l’interlocuteur qui réceptionne la requête, son appui octroie un bonus de <strong>Rang</strong> déterminant — ou inflige un malus et un allongement des délais. Lorsque la hiérarchie ordonne de clore un dossier sensible (comme après l’arrestation d’un bouc émissaire), poursuivre l’instruction impose de réussir un effet additionnel de <code>[Bureau (2)]</code> sur chaque formulaire afin de masquer la manœuvre, faute de quoi <strong>2 points de Traque</strong> s’abattent sur l’équipe.
+          </p>
+
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Formulaire</th>
+                  <th>Service</th>
+                  <th>Interlocuteur</th>
+                  <th>Effet mécanique</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Autorisation de port</strong></td>
+                  <td>Intendance</td>
+                  <td>Caporal Valak Rudik</td>
+                  <td>±1 niveau de Rang selon le soin apporté au matériel prêté.</td>
+                </tr>
+                <tr>
+                  <td><strong>Réquisition fond / objet</strong></td>
+                  <td>Intendance</td>
+                  <td>Intendante Paula Karsky</td>
+                  <td>±1 niveau de Rang selon l’état de restitution des dotations.</td>
+                </tr>
+                <tr>
+                  <td><strong>Fiche de signalement</strong></td>
+                  <td>Vice-Capitainerie</td>
+                  <td>Katerin Karel</td>
+                  <td>+1 niveau de Rang si le document sert la délation.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mandat d’investigation</strong></td>
+                  <td>Secrétariat</td>
+                  <td>Tomas Balog / Horvat</td>
+                  <td>+2 niveaux de Rang si soutenu (délai doublé) ; inutile si danger avéré ou lié à la victime.</td>
+                </tr>
+                <tr>
+                  <td><strong>Réquisition d’expert</strong></td>
+                  <td>Ressources humaines</td>
+                  <td>Lieutenant Artemis Artos</td>
+                  <td>+1 niveau de Rang gratuit par niveau de <em>Lumière</em> du demandeur.</td>
+                </tr>
+                <tr>
+                  <td><strong>Réquisition d’escorte</strong></td>
+                  <td>Caserne</td>
+                  <td>Sergent Volf ou Linhart</td>
+                  <td>Volf favorise les Héros avec Traque ; Linhart ceux faisant preuve d’abnégation.</td>
+                </tr>
+                <tr>
+                  <td><strong>Demande d’analyse</strong></td>
+                  <td>Labo du Progrès</td>
+                  <td>Docte Dominik Kubla</td>
+                  <td>Délai de 3 cycles ; réduit à 1–2 cycles si test d’un prototype.</td>
+                </tr>
+                <tr>
+                  <td><strong>Rapport d’autopsie</strong></td>
+                  <td>Morgue Friedhof</td>
+                  <td>Docteure Sofia Slezac</td>
+                  <td>Coopération accrue si les demandeurs sont polis, éduqués et soignés.</td>
+                </tr>
+                <tr>
+                  <td><strong>Demande de barque</strong></td>
+                  <td>Quai fluvial</td>
+                  <td>Herman Lenin</td>
+                  <td>Accès aux barges pneumatiques de patrouille (procédure standard).</td>
+                </tr>
+                <tr>
+                  <td><strong>Envoi de message</strong></td>
+                  <td>Communication</td>
+                  <td>Major Evin Tulsa</td>
+                  <td>Relais pneumatique, sémaphore ou onduleur quantique.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive Bureaucracy Simulator -->
+        <div class="panel" id="sim-bureaucracy">
+          <span class="coord-label">Guichet pneumatique · Calculateur de requête</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Simulateur de dossier administratif</h3>
+          <p class="muted-note">Évaluez votre Rang effectif, le délai en cycles et le risque de Traque avant d’expédier votre formulaire dans la tuyère.</p>
+
+          <div style="display: grid; gap: var(--space-md); margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="bur-form">Type de formulaire</label>
+              <select id="bur-form" onchange="updateBureaucracyCalc()">
+                <option value="mandat">Mandat d’investigation (Secrétariat / Horvat)</option>
+                <option value="signalement">Fiche de signalement (Vice-Capitaine Karel)</option>
+                <option value="expert">Réquisition d’expert (Lieutenant Artos)</option>
+                <option value="requisition">Réquisition fond ou objet (Intendante Karsky)</option>
+                <option value="analyse">Demande d’analyse (Labo du Docte Kubla)</option>
+                <option value="autopsie">Rapport d’autopsie (Morgue / Dr Slezac)</option>
+              </select>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="bur-rang">Rang de base du Héros</label>
+                <input type="number" id="bur-rang" min="1" max="7" value="2" oninput="updateBureaucracyCalc()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bur-lumiere">Niveau de Lumière</label>
+                <input type="number" id="bur-lumiere" min="0" max="5" value="1" oninput="updateBureaucracyCalc()">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="bur-attitude">Contexte &amp; posture du demandeur</label>
+              <select id="bur-attitude" onchange="updateBureaucracyCalc()">
+                <option value="favorable">Appui hiérarchique / Matériel impeccable / Prototype accepté</option>
+                <option value="neutre">Procédure neutre sans faveur particulière</option>
+                <option value="hostile">Matériel dégradé / Enquête close à dissimuler / Manque de courtoisie</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="bur-clandestin">Enquête hors juridiction ou dossier clos ?</label>
+              <select id="bur-clandestin" onchange="updateBureaucracyCalc()">
+                <option value="officiel">Non — Dans le cadre d’une mission autorisée</option>
+                <option value="hors">Oui — Hors juridiction ou malgré clôture hiérarchique</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="bur-output" class="observation-well" style="margin-top: var(--space-md);">
+            Chargement du calcul…
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE VIII : RÈGLES DE CABALE -->
+    <section id="ch-cabale" class="chapter-section reveal-item" aria-labelledby="title-cabale">
+      <div class="chapter-header">
+        <span class="coord-label">Chapitre VIII · La Dissidence de Lumière</span>
+        <h2 id="title-cabale" class="section-title">Règles de <em class="brass-word">Cabale</em> : réservoirs, atouts, failles et sources</h2>
+        <p class="deck-brass">Mutualiser les dés et survivre en cellule clandestine</p>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <p>
+            Au-delà de leurs affectations officielles (Garde Noire du Devět, familles du Karst ou caravane tzigane), les Héros opèrent au sein d’une <strong>Cabale</strong> — telle la <em>Cabale Dykovienne</em>, la <em>Cabale Jupiter</em> ou les cellules de la <em>rue Krev</em>. Ces réseaux permettent de délivrer aux citoyens de tout Rang les autorisations d’absence et de déplacement indispensables à leurs opérations secrètes.
+          </p>
+
+          <div class="card-grid" style="margin-top: var(--space-md);">
+            <div class="panel-low">
+              <span class="badge badge-brass">Réservoirs de dés</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Pool collectif de la cellule</h3>
+              <p class="muted-note">
+                Chaque Cabale dispose d’un réservoir commun de dés que les Héros peuvent puiser lors des Confrontations vitales pour sécuriser une action à étapes ou éviter une catastrophe, avant de le reconstituer par leurs réussites communes ou le soutien de leurs commanditaires.
+              </p>
+            </div>
+            <div class="panel-low">
+              <span class="badge badge-mint">Atouts</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Moyens logistiques &amp; refuges</h3>
+              <p class="muted-note">
+                Les Atouts représentent les acquis matériels et territoriaux de la cellule : QG caché dans les Hypogées, système d’écoute pneumatique, laboratoire clandestin ou couverture de « consultants spéciaux patentés par la Doctrine ».
+              </p>
+            </div>
+            <div class="panel-low">
+              <span class="badge badge-error">Failles</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Points de rupture &amp; secrets</h3>
+              <p class="muted-note">
+                Les Failles matérialisent les fragilités exploitées par l’ennemi : collusion passée avec une pègre, fiches de signalement en attente à la Probité, double jeu d’un membre ou exposition récente à l’Anomalie Alpha.
+              </p>
+            </div>
+            <div class="panel-low">
+              <span class="badge">Sources</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Commanditaires &amp; informateurs</h3>
+              <p class="muted-note">
+                Les Sources alimentent la Cabale en renseignements et protections : officiers dissidents (colonel Achiles Němec, lieutenant Artos), indicateurs tenus sous pression (Lupo Yevkeni) ou sages initiés comme les Vedmas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Cabale Workspace (Persisted) -->
+        <div class="panel" id="cabale-workspace">
+          <span class="coord-label">Registre de cellule · État sauvegardé</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Console de Cabale</h3>
+          <p class="muted-note">Gérez le réservoir de dés collectif de votre cellule ainsi que ses Atouts, Failles et Sources actifs.</p>
+
+          <div class="gauge-card" style="margin-top: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <div>
+                <span class="field-label">Réservoir de dés de Cabale</span>
+                <div class="stat-value-mono" id="cabale-dice-count">4 / 6 dés</div>
+              </div>
+              <div style="display: flex; gap: var(--space-sm);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="adjustCabaleDice(-1)">Puiser (−1 dé)</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="adjustCabaleDice(1)">Recharger (+1 dé)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="cabale-entry-type">Catégorie</label>
+              <select id="cabale-entry-type">
+                <option value="Atout">Atout de cellule</option>
+                <option value="Faille">Faille / Vulnérabilité</option>
+                <option value="Source">Source / Commanditaire</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex: 2 1 200px;">
+              <label class="field-label" for="cabale-entry-text">Intitulé de l’élément</label>
+              <input type="text" id="cabale-entry-text" placeholder="Ex. Planque des Hypogées de la Butte">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="addCabaleEntry()">Ajouter</button>
+          </div>
+          <p id="cabale-form-msg" class="muted-note" style="margin-top: var(--space-xs); color: var(--error); min-height: 1.25em;"></p>
+
+          <div id="cabale-entries-list" style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Sources de référence :</strong> <em>NOC — Recueil des scénarios &amp; configurations : Diffractions obsidionales</em> (Configuration Blockhaus Devět, Engrenage, Le Train ne sifflera pas, Avant la Tempête, Gangs du Karst, Dernier Voyage) et architecture générale du système <em>Nocturne</em> (Sethmes Éditions).
+      </div>
+      <div class="coord-label">Compendium de jeu · Interface autonome</div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* Static Equipment & Stratagems dataset using template literals */
+    const EQUIPMENT_DATA = [
+      {
+        id: `lesk`,
+        category: `arme`,
+        badge: `Armement · Dotation`,
+        title: `Couteau de campagne Lesk`,
+        meta: `Gratuit pour la Garde Noire`,
+        desc: `Signe d’appartenance autant qu’arme de défense rapprochée remis d’office à chaque membre des forces de Sécurité.`
+      },
+      {
+        id: `p11`,
+        category: `arme`,
+        badge: `Armement · Obligatoire`,
+        title: `Pistolet P11 Mravenec`,
+        meta: `Arme de service standard`,
+        desc: `Premier achat obligatoire d’un Garde Noir investissant dans le Talent Combat. Compatible avec les autorisations de port en civil.`
+      },
+      {
+        id: `p23`,
+        category: `arme`,
+        badge: `Armement · Poing`,
+        title: `Revolver P23 Zmije`,
+        meta: `Barillet 6 cartouches`,
+        desc: `Arme lourde prisée des exécuteurs et agents spéciaux. Certaines crosses de la PoliSec dissimulent un cladogramme gravé.`
+      },
+      {
+        id: `jelen-draak`,
+        category: `arme`,
+        badge: `Armement · Trait Limité`,
+        title: `Fusil Jelen & PM A32 Draak`,
+        meta: `Rang effectif +1 pour Garde Noir`,
+        desc: `Armes longues de patrouille et de garnison. Les Gardes Noirs bénéficient d’un niveau de Rang supplémentaire pour le port d’armes Limitées.`
+      },
+      {
+        id: `dopad`,
+        category: `arme`,
+        badge: `Armement · Quantique`,
+        title: `Accélérateur Dopad`,
+        meta: `Appui lourd d’escouade`,
+        desc: `Arme quantique spécialisée servie par des caporaux habilités ou mitrailleurs dédiés ; sensible aux surchauffes près d’orbes actifs.`
+      },
+      {
+        id: `kit-invest`,
+        category: `terrain`,
+        badge: `Enquête · Annexe B.I.`,
+        title: `Nécessaire d’investigation`,
+        meta: `+1 en Recherche sur scène de crime`,
+        desc: `Contient gants, rubalises, luminol et kit de prélèvement. Accessible aux détectives, auxiliaires et à l’escouade Vychod depuis la directive J1008.`
+      },
+      {
+        id: `dotation-base`,
+        category: `terrain`,
+        badge: `Dotation · Garde Noire`,
+        title: `Tenue de combat & Lumen d’épaulière`,
+        meta: `Dotation réglementaire`,
+        desc: `Inclut l’uniforme renforcé, la tenue de parade, la plaque d’identification, les menottes et une liasse de formulaires vierges.`
+      },
+      {
+        id: `tickets`,
+        category: `terrain`,
+        badge: `Économie · Karst`,
+        title: `Tickets de rationnement`,
+        meta: `Valeur 1 · Monnaie d’influence`,
+        desc: `Permettent d’acheter le silence ou la langue d’un guetteur affamé et de riverains rétifs dans les zones délaissées par l’Administration.`
+      },
+      {
+        id: `proto-detect`,
+        category: `prototype`,
+        badge: `Prototype · Labo Kubla`,
+        title: `Détecteur quantique portable`,
+        meta: `Délai analyse 1–2 cycles · Risque 10 %`,
+        desc: `Valise à diodes reliée à une parabole repérant métaux, sang ou Noirceur. Fiable mais comporte 10 % de risque d’explosion (3 points de Blessures).`
+      },
+      {
+        id: `proto-stim`,
+        category: `prototype`,
+        badge: `Prototype · Labo Kubla`,
+        title: `Complément alimentaire expérimental`,
+        meta: `+1 Déplacement (2 cycles)`,
+        desc: `Augmente le niveau de Déplacement de 1 pendant 2 cycles, mais réduit la Constitution de 1 durant les 2 cycles suivants par contrecoup métabolique.`
+      },
+      {
+        id: `proto-radio`,
+        category: `prototype`,
+        badge: `Prototype · Labo Kubla`,
+        title: `Radio quantique basses fréquences`,
+        meta: `Portée sectorielle · Latence 1 min`,
+        desc: `Couvre tout un secteur mais émet des parasites limbiques : tout personnage dans les 10 m subissant du Trauma encaisse +1 Trauma supplémentaire.`
+      },
+      {
+        id: `strat-clandestin`,
+        category: `stratageme`,
+        badge: `Stratagème · Infiltration`,
+        title: `Cladogrammes & Couverture civile`,
+        meta: `Contre-filature & Escorte`,
+        desc: `Progresser en civil dissimule l’autorité mais prive d’armement lourd ; les agents de terrain utilisent des cladogrammes de suggestion et passages muraux secrets.`
+      },
+      {
+        id: `strat-indic`,
+        category: `stratageme`,
+        badge: `Stratagème · Renseignement`,
+        title: `Chantage tactique & Écoutes`,
+        meta: `Ex. Bazar de Lupo`,
+        desc: `Conditionner l’aide technique de l’Administration à l’installation de conduits d’enregistrement pneumatiques dans les alcôves d’un speak easy du Karst.`
+      }
+    ];
+
+    /* Persistent application state */
+    let appState = {
+      perils: {
+        blessures: 0,
+        trauma: 0,
+        noirceur: 0,
+        traque: 0,
+        sequellesTraque: 0
+      },
+      cabale: {
+        dice: 4,
+        maxDice: 6,
+        entries: [
+          { id: 1, type: `Atout`, text: `Autorisations d’absence et de déplacement inter-secteurs` },
+          { id: 2, type: `Source`, text: `Lieutenant Artemis Artos (ordres de mission officieux)` },
+          { id: 3, type: `Faille`, text: `Vigilance permanente du vice-capitaine Katerin Karel` }
+        ]
+      }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fail silently if host preview rejects */
+      }
+    }
+
+    function applyRollPreset(val) {
+      const talentInput = document.getElementById(`sim-talent`);
+      const diffInput = document.getElementById(`sim-diff`);
+      const destinInput = document.getElementById(`sim-destin`);
+      if (!talentInput || !diffInput || !destinInput) return;
+
+      if (val === `crime`) {
+        talentInput.value = `4`;
+        diffInput.value = `3`;
+        destinInput.value = `2`;
+      } else if (val === `porte`) {
+        talentInput.value = `4`;
+        diffInput.value = `6`;
+        destinInput.value = `3`;
+      } else if (val === `bureau`) {
+        talentInput.value = `3`;
+        diffInput.value = `2`;
+        destinInput.value = `1`;
+      } else if (val === `puzzle`) {
+        talentInput.value = `3`;
+        diffInput.value = `3`;
+        destinInput.value = `2`;
+      } else if (val === `mraz`) {
+        talentInput.value = `3`;
+        diffInput.value = `2`;
+        destinInput.value = `1`;
+      }
+      syncRollPreview();
+    }
+
+    function syncRollPreview() {
+      const talentEl = document.getElementById(`sim-talent`);
+      const diffEl = document.getElementById(`sim-diff`);
+      const badgeEl = document.getElementById(`roll-notation`);
+      if (!talentEl || !diffEl || !badgeEl) return;
+      const t = Math.max(1, parseInt(talentEl.value, 10) || 1);
+      const d = Math.max(1, parseInt(diffEl.value, 10) || 1);
+      badgeEl.textContent = `[Talent ${t} · Seuil ${d}]`;
+    }
+
+    function rollConfrontation() {
+      const talentEl = document.getElementById(`sim-talent`);
+      const diffEl = document.getElementById(`sim-diff`);
+      const destinEl = document.getElementById(`sim-destin`);
+      const menaceEl = document.getElementById(`sim-menace`);
+      const trayEl = document.getElementById(`dice-tray`);
+      const verdictEl = document.getElementById(`roll-verdict`);
+      if (!talentEl || !diffEl || !destinEl || !menaceEl || !trayEl || !verdictEl) return;
+
+      const talent = Math.min(10, Math.max(1, parseInt(talentEl.value, 10) || 1));
+      const diff = Math.min(8, Math.max(1, parseInt(diffEl.value, 10) || 1));
+      const destin = Math.min(4, Math.max(0, parseInt(destinEl.value, 10) || 0));
+      const menace = Math.min(5, Math.max(0, parseInt(menaceEl.value, 10) || 0));
+
+      let successes = 0;
+      let fielTriggers = 0;
+      const chipsHtml = [];
+
+      for (let i = 0; i < talent; i++) {
+        const roll = Math.floor(Math.random() * 10) + 1;
+        let cls = `die-chip-fail`;
+        let tag = `BASE`;
+        if (roll === 10) {
+          successes += 2;
+          cls = `die-chip-crit`;
+          tag = `+2`;
+        } else if (roll >= 6) {
+          successes += 1;
+          cls = `die-chip-success`;
+          tag = `SUCCÈS`;
+        }
+        chipsHtml.push(`<div class="die-chip ${cls}"><span>${roll}</span><span class="die-tag">${tag}</span></div>`);
+      }
+
+      for (let j = 0; j < destin; j++) {
+        const roll = Math.floor(Math.random() * 10) + 1;
+        let cls = `die-chip-fail`;
+        let tag = `DESTIN`;
+        if (roll === 1) {
+          fielTriggers += 1;
+          cls = `die-chip-fiel`;
+          tag = `FIEL`;
+        } else if (roll === 10) {
+          successes += 2;
+          cls = `die-chip-crit`;
+          tag = `D+2`;
+        } else if (roll >= 6) {
+          successes += 1;
+          cls = `die-chip-success`;
+          tag = `D+1`;
+        }
+        chipsHtml.push(`<div class="die-chip ${cls}"><span>${roll}</span><span class="die-tag">${tag}</span></div>`);
+      }
+
+      trayEl.innerHTML = chipsHtml.join(``);
+
+      const margin = successes - diff;
+      let statusLine = ``;
+      if (margin >= 0) {
+        statusLine = `<span style="color: var(--positive); font-weight: 600;">RÉUSSITE</span> — ${successes} succès contre Difficulté ${diff} (Marge de réussite : +${margin}).`;
+      } else {
+        statusLine = `<span style="color: var(--error); font-weight: 600;">ÉCHEC</span> — ${successes} succès contre Difficulté ${diff} (manque ${Math.abs(margin)} succès).`;
+      }
+
+      let fielLine = ``;
+      if (fielTriggers > 0) {
+        const dmgPotential = menace + 1;
+        fielLine = `<br><span style="color: var(--primary);">Effet de Fiel déclenché (${fielTriggers}×) :</span> la Loi peut introduire une complication ou infliger ${dmgPotential} pt(s) de Péril (Menace ${menace} + 1).`;
+      } else {
+        fielLine = `<br><span style="color: var(--on-surface-variant);">Aucun dé de Destin n’a déclenché de Fiel sur ce jet.</span>`;
+      }
+
+      verdictEl.innerHTML = `${statusLine}${fielLine}`;
+    }
+
+    function adjustPeril(key, delta) {
+      if (!appState.perils.hasOwnProperty(key)) return;
+      const minVal = key === `traque` ? appState.perils.sequellesTraque : 0;
+      const next = Math.min(10, Math.max(minVal, appState.perils[key] + delta));
+      appState.perils[key] = next;
+      renderPerils();
+      persistState();
+    }
+
+    function setTraqueSequelles(rawVal) {
+      const seq = Math.min(3, Math.max(0, parseInt(rawVal, 10) || 0));
+      appState.perils.sequellesTraque = seq;
+      if (appState.perils.traque < seq) {
+        appState.perils.traque = seq;
+      }
+      renderPerils();
+      persistState();
+    }
+
+    function resetPerils(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer ?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser`;
+      appState.perils = { blessures: 0, trauma: 0, noirceur: 0, traque: 0, sequellesTraque: 0 };
+      const seqEl = document.getElementById(`peril-sequelles`);
+      if (seqEl) seqEl.value = `0`;
+      renderPerils();
+      persistState();
+    }
+
+    function renderPerils() {
+      const keys = [
+        { id: `blessures`, cls: `pip-active-blood` },
+        { id: `trauma`, cls: `pip-active-trauma` },
+        { id: `noirceur`, cls: `pip-active-noirceur` },
+        { id: `traque`, cls: `pip-active-traque` }
+      ];
+
+      keys.forEach(function(item) {
+        const valEl = document.getElementById(`val-${item.id}`);
+        const pipsEl = document.getElementById(`pips-${item.id}`);
+        const count = appState.perils[item.id];
+        if (valEl) valEl.textContent = `${count} / 10`;
+        if (pipsEl) {
+          const cells = [];
+          for (let i = 1; i <= 10; i++) {
+            const active = i <= count ? item.cls : ``;
+            const perm = item.id === `traque` && i <= appState.perils.sequellesTraque ? `pip-perm` : ``;
+            cells.push(`<span class="pip-cell ${active} ${perm}" title="${item.id} ${i}/10"></span>`);
+          }
+          pipsEl.innerHTML = cells.join(``);
+        }
+      });
+
+      const seqInput = document.getElementById(`peril-sequelles`);
+      if (seqInput) seqInput.value = String(appState.perils.sequellesTraque);
+
+      const alertsEl = document.getElementById(`peril-alerts`);
+      if (!alertsEl) return;
+
+      const messages = [];
+      const tr = appState.perils.traque;
+      if (tr >= 10) {
+        messages.push(`<span style="color: var(--error); font-weight: 600;">SEUIL 10 — DÉCLASSEMENT :</span> démis de vos fonctions de la Sécurité, vous recevez le Trait <em>Criminel</em>.`);
+      } else if (tr >= 8) {
+        messages.push(`<span style="color: var(--error); font-weight: 600;">SEUIL 8 — SANCTION DISCIPLINAIRE :</span> 1 point de Traque devient permanent ; Trait <em>Sanctionné</em> (48 h à la Probité, −1 définitif à un Talent de Statut).`);
+      } else if (tr >= 5) {
+        messages.push(`<span style="color: var(--primary); font-weight: 600;">SEUIL 5 — SCRUTÉ :</span> Trait <em>Sous surveillance</em> (Façade −2 pour minorer la Traque jusqu’à la fin du prochain scénario).`);
+      }
+
+      if (appState.perils.sequellesTraque > 0) {
+        messages.push(`<span style="color: var(--tertiary);">Passif de collusion :</span> ${appState.perils.sequellesTraque} séquelle(s) de Traque = +${appState.perils.sequellesTraque} point(s) de Faveur au début de chaque scénario.`);
+      }
+      if (appState.perils.noirceur >= 5) {
+        messages.push(`<span style="color: var(--primary);">Contamination Fiel critique :</span> symptômes visibles (taches buccales, accès de mélancolie) exposant à la PoliSec.`);
+      }
+      if (appState.perils.trauma >= 7) {
+        messages.push(`<span style="color: var(--tertiary);">Trauma sévère :</span> risque imminent de séquelle mentale permanente sans soin ni Moment de Calme.`);
+      }
+
+      if (messages.length === 0) {
+        alertsEl.innerHTML = `Statut nominal : aucune séquelle ni alerte disciplinaire active.`;
+      } else {
+        alertsEl.innerHTML = messages.join(`<br>`);
+      }
+    }
+
+    function filterEquipment(category) {
+      const buttons = document.querySelectorAll(`.btn-filter`);
+      buttons.forEach(function(btn) {
+        const match = btn.getAttribute(`data-eq-cat`) === category;
+        if (match) {
+          btn.classList.add(`is-active`);
+          btn.setAttribute(`aria-pressed`, `true`);
+        } else {
+          btn.classList.remove(`is-active`);
+          btn.setAttribute(`aria-pressed`, `false`);
+        }
+      });
+
+      const grid = document.getElementById(`equipment-grid`);
+      if (!grid) return;
+
+      const filtered = category === `all`
+        ? EQUIPMENT_DATA
+        : EQUIPMENT_DATA.filter(function(item) { return item.category === category; });
+
+      grid.innerHTML = filtered.map(function(item) {
+        let badgeCls = `badge`;
+        if (item.category === `arme`) badgeCls = `badge badge-coral`;
+        else if (item.category === `prototype`) badgeCls = `badge badge-brass`;
+        else if (item.category === `stratageme`) badgeCls = `badge badge-mint`;
+
+        return `
+          <article class="panel">
+            <span class="${badgeCls}">${item.badge}</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">${item.title}</h3>
+            <p class="coord-label" style="margin-bottom: var(--space-sm);">${item.meta}</p>
+            <p class="muted-note">${item.desc}</p>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function updateBureaucracyCalc() {
+      const formEl = document.getElementById(`bur-form`);
+      const rangEl = document.getElementById(`bur-rang`);
+      const lumEl = document.getElementById(`bur-lumiere`);
+      const attEl = document.getElementById(`bur-attitude`);
+      const clanEl = document.getElementById(`bur-clandestin`);
+      const outEl = document.getElementById(`bur-output`);
+      if (!formEl || !rangEl || !lumEl || !attEl || !clanEl || !outEl) return;
+
+      const form = formEl.value;
+      const baseRang = Math.min(7, Math.max(1, parseInt(rangEl.value, 10) || 1));
+      const lumiere = Math.min(5, Math.max(0, parseInt(lumEl.value, 10) || 0));
+      const att = attEl.value;
+      const clandestin = clanEl.value;
+
+      let rangMod = 0;
+      let delaiText = `1 cycle`;
+      let note = ``;
+
+      if (form === `mandat`) {
+        if (att === `favorable`) {
+          rangMod = 2;
+          delaiText = `Délai doublé (appui Horvat)`;
+          note = `Le capitaine Horvat soutient la requête (+2 Rang) mais double les délais sauf intérêt personnel.`;
+        } else if (att === `hostile`) {
+          rangMod = -1;
+          delaiText = `Refus possible par le Capitaine`;
+          note = `Seul le capitaine Horvat peut bloquer l’envoi d’un mandat s’il dessert ses intérêts.`;
+        } else {
+          delaiText = `Délai standard (inutile si danger avéré)`;
+          note = `Aucun mandat requis en cas de danger avéré ou si la piste concerne directement la victime.`;
+        }
+      } else if (form === `signalement`) {
+        if (att === `favorable`) {
+          rangMod = 1;
+          note = `Le vice-capitaine Karel appuie toute fiche servant la délation (+1 Rang).`;
+        } else {
+          note = `Karel examine chaque fiche avec une sévérité implacable.`;
+        }
+      } else if (form === `expert`) {
+        rangMod = lumiere;
+        note = `Le lieutenant Artos accorde +1 niveau de Rang gratuit par point de Lumière (+${lumiere}).`;
+      } else if (form === `requisition`) {
+        if (att === `favorable`) {
+          rangMod = 1;
+          note = `Matériel restitué intact : l’intendante Karsky accorde +1 Rang sur la demande.`;
+        } else if (att === `hostile`) {
+          rangMod = -1;
+          note = `Équipement endommagé lors d’une mission précédente : malus de −1 Rang et risque de sanction.`;
+        } else {
+          note = `Traitement logistique standard via tube acoustique et capsule de plast.`;
+        }
+      } else if (form === `analyse`) {
+        if (att === `favorable`) {
+          delaiText = `1 à 2 cycles (essai de prototype accepté)`;
+          note = `L’équipe du Docte Kubla accélère l’analyse si vous testez un engin expérimental sur le terrain.`;
+        } else {
+          delaiText = `3 cycles minimum (ou rallongé si Kubla dénoncé)`;
+          note = `Analyses précises mais chronophages pour les chercheurs du Carolinum.`;
+        }
+      } else if (form === `autopsie`) {
+        if (att === `favorable`) {
+          rangMod = 1;
+          note = `Tenue soignée et courtoisie : la docteure Sofia Slezac coopère volontiers.`;
+        } else if (att === `hostile`) {
+          rangMod = -1;
+          note = `Ton brusque ou négligé : Slezac s’en tient au rapport succinct et menace de prévenir Horvat.`;
+        } else {
+          note = `Accès à la morgue de Friedhof soumis à une autorisation de niveau 1.`;
+        }
+      }
+
+      const rangFinal = Math.max(0, baseRang + rangMod);
+      let extraRisk = `Aucune exigence clandestine requise.`;
+      if (clandestin === `hors`) {
+        extraRisk = `<span style="color: var(--error);">Alerte dossier clos / hors juridiction :</span> réussir un effet additionnel de <strong>[Bureau (2)]</strong> pour cacher la manœuvre, sinon <strong>+2 points de Traque</strong> (ou +1/Rang hors juridiction).`;
+      }
+
+      outEl.innerHTML = `
+        <span style="color: var(--primary); font-weight: 600;">Rang effectif : ${rangFinal}</span> (base ${baseRang}${rangMod >= 0 ? ` + ${rangMod}` : ` − ${Math.abs(rangMod)}`})<br>
+        <span style="color: var(--tertiary);">Délai estimé :</span> ${delaiText}<br>
+        <span style="color: var(--on-surface-variant);">${note}</span><br>
+        ${extraRisk}
+      `;
+    }
+
+    function adjustCabaleDice(delta) {
+      const next = Math.min(appState.cabale.maxDice, Math.max(0, appState.cabale.dice + delta));
+      appState.cabale.dice = next;
+      renderCabale();
+      persistState();
+    }
+
+    function addCabaleEntry() {
+      const typeEl = document.getElementById(`cabale-entry-type`);
+      const textEl = document.getElementById(`cabale-entry-text`);
+      const msgEl = document.getElementById(`cabale-form-msg`);
+      if (!typeEl || !textEl || !msgEl) return;
+
+      const cleanText = textEl.value.trim();
+      if (cleanText.length < 3) {
+        msgEl.textContent = `Saisissez un intitulé d’au moins 3 caractères avant d’ajouter l’élément.`;
+        return;
+      }
+      msgEl.textContent = ``;
+      appState.cabale.entries.push({
+        id: Date.now(),
+        type: typeEl.value,
+        text: cleanText
+      });
+      textEl.value = ``;
+      renderCabale();
+      persistState();
+    }
+
+    function removeCabaleEntry(entryId) {
+      appState.cabale.entries = appState.cabale.entries.filter(function(item) {
+        return item.id !== entryId;
+      });
+      renderCabale();
+      persistState();
+    }
+
+    function renderCabale() {
+      const diceEl = document.getElementById(`cabale-dice-count`);
+      const listEl = document.getElementById(`cabale-entries-list`);
+      if (diceEl) {
+        diceEl.textContent = `${appState.cabale.dice} / ${appState.cabale.maxDice} dés`;
+      }
+      if (!listEl) return;
+
+      if (appState.cabale.entries.length === 0) {
+        listEl.innerHTML = `<div class="observation-well">Aucun Atout, Faille ou Source consigné. Utilisez le formulaire ci-dessus pour enregistrer les ressources de votre cellule.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = appState.cabale.entries.map(function(entry) {
+        let bCls = `badge`;
+        if (entry.type === `Atout`) bCls = `badge badge-mint`;
+        else if (entry.type === `Faille`) bCls = `badge badge-error`;
+        else if (entry.type === `Source`) bCls = `badge badge-brass`;
+
+        return `
+          <div class="cabale-entry">
+            <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="${bCls}">${entry.type}</span>
+              <span>${escapeHtml(entry.text)}</span>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" aria-label="Retirer ${escapeHtml(entry.text)}" onclick="removeCabaleEntry(${entry.id})">Retirer</button>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) return;
+      items.forEach(function(el) { el.classList.add(`is-hidden`); });
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`is-hidden`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(function(el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.perils) {
+              appState.perils = Object.assign({}, appState.perils, saved.perils);
+            }
+            if (saved.cabale) {
+              appState.cabale = Object.assign({}, appState.cabale, saved.cabale);
+            }
+          }
+        }
+      } catch (err) {
+        /* Proceed with defaults */
+      }
+
+      syncRollPreview();
+      renderPerils();
+      filterEquipment(`all`);
+      updateBureaucracyCalc();
+      renderCabale();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d27165edc113d7',t:'MTc5NzgwOTUxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d27165edc113d7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

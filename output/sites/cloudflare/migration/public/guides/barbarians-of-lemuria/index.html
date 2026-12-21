@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Barbarians of Lemuria — Compendium &amp; Référence de Règles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Harmonized semantic & tag fills */
+      --tag-warm-bg: #f5e6c4;
+      --positive-bg: #e3f1eb;
+      --warning-bg: #fbf2d9;
+      --error-bg: #fbeae8;
+      --secondary-wash: #e8f1f4;
+      --input-border: #c8c4b8;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #9a6700;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Dashboard / Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Header */
+    .dossier-header {
+      padding-bottom: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      margin-bottom: 0;
+      max-width: 68ch;
+    }
+
+    /* Sticky-free Quick Navigation & Search Toolbar */
+    .control-bar {
+      display: grid;
+      grid-template-columns: minmax(260px, 1.2fr) minmax(0, 2fr);
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+    input[type="text"],
+    input[type="search"],
+    input[type="number"],
+    select {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--input-border);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .search-wrap input {
+      padding-left: 2.35rem;
+      padding-right: 2.5rem;
+    }
+    select {
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+    input:focus, select:focus {
+      border-color: var(--secondary);
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 0.35rem;
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      min-width: 36px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+    .clear-search-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .nav-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-chip {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--input-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container);
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .filter-chip .idx {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      opacity: 0.8;
+    }
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-xs);
+    }
+    .jump-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-decoration: none;
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      text-decoration: underline;
+    }
+    .results-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-left: auto;
+    }
+
+    /* Top KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      margin-top: var(--space-xs);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Workspace Layout: Main Content + Sticky-feel Reference Rail */
+    .main-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    /* Sections */
+    .rule-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .rule-section.is-hidden {
+      display: none;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+    }
+    .section-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      background: var(--tag-warm-bg);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+
+    /* Asymmetric 2-column grids inside sections */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-dense {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .rule-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .rule-card.is-hidden {
+      display: none;
+    }
+    .rule-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .rule-card p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .muted-note {
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .aside-box h3, .aside-box h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Formula Banner */
+    .formula-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--input-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--tag-warm-bg);
+      border-color: var(--tertiary);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: 0.65rem 0.85rem;
+    }
+    td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+    th.num {
+      text-align: right;
+    }
+
+    /* Interactive Action Simulator */
+    .sim-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .sim-output-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .prob-readout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+    .prob-big {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .prob-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .dice-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      min-height: 52px;
+      padding-top: var(--space-xs);
+    }
+    .die-chip {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .die-chip.kept {
+      background: var(--secondary-wash);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .die-chip.dropped {
+      opacity: 0.42;
+      border-style: dashed;
+      text-decoration: line-through;
+    }
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .verdict-heroic { background: var(--primary-container); color: var(--on-primary-container); }
+    .verdict-success { background: var(--positive-bg); color: var(--positive); }
+    .verdict-fail { background: var(--error-bg); color: var(--error); }
+
+    /* Career Explorer */
+    .career-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .career-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .career-card.is-hidden { display: none; }
+    .career-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .career-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.08rem;
+      margin: 0;
+    }
+    .career-attr {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+      background: var(--secondary-wash);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Hero Points Tracker & Cards */
+    .ph-console {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .ph-pips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .ph-pip {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ph-pip.spent {
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .ph-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .ph-log {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .ph-option-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .ph-option-card.is-hidden { display: none; }
+    .ph-option-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .ph-cost-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+
+    /* Sorcery Calculator */
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.7rem;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-high);
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .spell-summary-band {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      background: var(--secondary-wash);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .spell-stat-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .spell-stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* List styling */
+    ul.clean-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    ul.clean-list li {
+      padding-left: 0.2rem;
+    }
+
+    /* Empty search state */
+    .empty-state {
+      display: none;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+    }
+    .empty-state.visible {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .control-bar {
+        grid-template-columns: 1fr;
+      }
+      .split-grid, .split-grid-reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .sim-output-panel {
+        grid-template-columns: 1fr;
+      }
+      .ph-console {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- DOSSIER HEADER -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Aide de Jeu</span>
+          <span class="dossier-meta">Barbarians of Lemuria · Édition Mythique · Sword &amp; Sorcery</span>
+        </div>
+        <span class="dossier-meta">Système 2d6 · Seuil 9+</span>
+      </div>
+      <h1 class="title">Référence Interactive des Règles — Barbarians of Lemuria</h1>
+      <p class="standfirst">
+        Résolution des actions, carrières héroïques, points d’héroïsme, combat et sorcellerie réunis en un poste de consultation rapide pour le MJ et les joueurs en cours de partie.
+      </p>
+    </header>
+
+    <!-- TOP-LINE KPI SUMMARY -->
+    <section class="kpi-grid" aria-label="Repères fondamentaux du système">
+      <div class="figure-card">
+        <div class="kpi-label">Jet d’action de base</div>
+        <div class="value">2d6 ≥ 9</div>
+        <div class="kpi-sub">Attribut + Carrière (ou Combat) + Modificateurs</div>
+      </div>
+      <div class="figure-card">
+        <div class="kpi-label">Critiques naturels</div>
+        <div class="value">12 / 2</div>
+        <div class="kpi-sub">Double 6 : succès héroïque · Double 1 : échec auto</div>
+      </div>
+      <div class="figure-card">
+        <div class="kpi-label">Carrières à la création</div>
+        <div class="value">4 carrières</div>
+        <div class="kpi-sub">4 points à répartir (rang 0 à 3) · sans liste de compétences</div>
+      </div>
+      <div class="figure-card">
+        <div class="kpi-label">Réserve d’héroïsme</div>
+        <div class="value">5 PH</div>
+        <div class="kpi-sub">8 emplois tactiques · régénérés à la fin d’aventure</div>
+      </div>
+    </section>
+
+    <!-- SEARCH & NAVIGATION TOOLBAR -->
+    <section class="control-bar" aria-label="Recherche et navigation rapide">
+      <div class="field-group">
+        <label class="field-label" for="rule-search">Rechercher une règle ou un terme</label>
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="rule-search" placeholder="Ex. : malus, armure, piétaille, 3e cercle, égratignure…" oninput="applyFilters()">
+          <button type="button" class="clear-search-btn" id="btn-clear-search" onclick="clearSearch()" aria-label="Effacer la recherche" title="Effacer la recherche">✕</button>
+        </div>
+      </div>
+
+      <div class="nav-cluster">
+        <div class="chip-row" role="group" aria-label="Filtrer par chapitre de règles">
+          <button type="button" class="filter-chip active" data-cat="all" onclick="setCategory('all', this)">Tout afficher</button>
+          <button type="button" class="filter-chip" data-cat="actions" onclick="setCategory('actions', this)"><span class="idx">01</span> Actions</button>
+          <button type="button" class="filter-chip" data-cat="carrieres" onclick="setCategory('carrieres', this)"><span class="idx">02</span> Carrières</button>
+          <button type="button" class="filter-chip" data-cat="heroisme" onclick="setCategory('heroisme', this)"><span class="idx">03</span> Héroïsme</button>
+          <button type="button" class="filter-chip" data-cat="combat" onclick="setCategory('combat', this)"><span class="idx">04</span> Combat</button>
+          <button type="button" class="filter-chip" data-cat="sorcellerie" onclick="setCategory('sorcellerie', this)"><span class="idx">05</span> Sorcellerie</button>
+          <span class="results-status" id="results-status">5 chapitres affichés</span>
+        </div>
+        <nav class="jump-links" aria-label="Accès direct aux sections">
+          <span class="field-label">Aller à :</span>
+          <a class="jump-link" href="#sec-actions">01 Résolution 2d6</a>
+          <a class="jump-link" href="#sec-carrieres">02 Carrières</a>
+          <a class="jump-link" href="#sec-heroisme">03 Héroïsme</a>
+          <a class="jump-link" href="#sec-combat">04 Combat &amp; Adversaires</a>
+          <a class="jump-link" href="#sec-sorcellerie">05 Sorcellerie</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- EMPTY SEARCH STATE -->
+    <div id="empty-state" class="empty-state" role="status">
+      <h3>Aucune règle ne correspond à votre recherche</h3>
+      <p class="muted-note">Essayez un terme plus général (« 2d6 », « bonus », « armure », « sorcier », « ph ») ou réinitialisez les filtres.</p>
+      <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Réinitialiser les filtres</button>
+    </div>
+
+    <main class="main-shell">
+
+      <!-- =========================================================
+           SECTION 01 : RÉSOLUTION DES ACTIONS
+           ========================================================= -->
+      <section class="rule-section" id="sec-actions" data-section="actions">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="index-num">01</span>
+            <h2>Résolution des actions (2d6, seuil à 9, d6B &amp; d6M)</h2>
+          </div>
+          <span class="section-tag">Mécanique centrale</span>
+        </div>
+
+        <div class="split-grid">
+          <!-- Interactive Action Simulator -->
+          <div class="rule-card" data-cat="actions" data-keywords="jet action 2d6 seuil 9 bonus malus d6b d6m probabilite simulateur des double 6 double 1">
+            <h3>Simulateur de Jet d’action &amp; Probabilités exactes</h3>
+            <p class="muted-note">Calculez en temps réel les chances d’atteindre 9+ selon vos dés de bonus/malus et lancez les dés directement en partie.</p>
+
+            <div class="sim-inputs">
+              <div class="field-group">
+                <label class="field-label" for="sim-attr">Attribut</label>
+                <select id="sim-attr" onchange="updateActionSim()">
+                  <option value="-1">-1 (Faible)</option>
+                  <option value="0">0 (Moyen)</option>
+                  <option value="1" selected>+1 (Supérieur)</option>
+                  <option value="2">+2 (Hors du commun)</option>
+                  <option value="3">+3 (Exceptionnel)</option>
+                  <option value="4">+4 (Héroïque)</option>
+                  <option value="5">+5 (Mythique)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sim-rank">Carrière / Combat</label>
+                <select id="sim-rank" onchange="updateActionSim()">
+                  <option value="0">Rang 0 (+0)</option>
+                  <option value="1" selected>Rang 1 (+1)</option>
+                  <option value="2">Rang 2 (+2)</option>
+                  <option value="3">Rang 3 (+3)</option>
+                  <option value="4">Rang 4 (+4)</option>
+                  <option value="5">Rang 5 (+5)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sim-diff">Difficulté / Portée</label>
+                <select id="sim-diff" onchange="updateActionSim()">
+                  <option value="2">Très facile (+2)</option>
+                  <option value="1">Facile / Bout portant (+1)</option>
+                  <option value="0" selected>Moyenne / Courte (0)</option>
+                  <option value="-1">Ardue / Moyenne (-1)</option>
+                  <option value="-2">Difficile / Longue (-2)</option>
+                  <option value="-4">Très difficile / Très longue (-4)</option>
+                  <option value="-6">Impossible / Extrême (-6)</option>
+                  <option value="-8">Héroïque / Maximale (-8)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sim-bm">Dés Bonus / Malus</label>
+                <select id="sim-bm" onchange="updateActionSim()">
+                  <option value="-3">3 dés de malus (3 d6M)</option>
+                  <option value="-2">2 dés de malus (2 d6M)</option>
+                  <option value="-1">1 dé de malus (1 d6M)</option>
+                  <option value="0" selected>Normal (2d6)</option>
+                  <option value="1">1 dé de bonus (1 d6B)</option>
+                  <option value="2">2 dés de bonus (2 d6B)</option>
+                  <option value="3">3 dés de bonus (3 d6B)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sim-output-panel">
+              <div>
+                <div class="prob-readout">
+                  <span class="prob-big" id="sim-prob">72,2 %</span>
+                  <span class="prob-meta" id="sim-formula-label">Modificateur total : +2 · Cible sur les dés : 7+</span>
+                </div>
+                <div class="prob-meta" id="sim-crit-label">Double 6 (succès auto) : 2,8 % · Double 1 (échec auto) : 2,8 %</div>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="rollActionDice()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+                  <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+                  <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+                  <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+                </svg>
+                Lancer les dés
+              </button>
+            </div>
+
+            <div class="dice-tray" id="sim-dice-tray" aria-live="polite">
+              <span class="muted-note">Cliquez sur « Lancer les dés » pour simuler un jet d’action.</span>
+            </div>
+          </div>
+
+          <!-- Core Action Rules & Tables -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="rule-card" data-cat="actions" data-keywords="formule jet action 9 succes echec double 6 double 1 critique automatique">
+              <h3>Règle du Jet d’action</h3>
+              <div class="formula-box">2d6 + Attribut + Carrière (hors combat) ou Aptitude de combat (en combat) + Modificateurs ≥ 9</div>
+              <ul class="clean-list">
+                <li><strong>9 ou plus :</strong> le personnage réussit son action.</li>
+                <li><strong>8 ou moins :</strong> le personnage échoue.</li>
+                <li><strong>12 naturel (double 6) :</strong> toujours un succès automatique. Sauf si seul un double 6 permettait de réussir, il s’agit d’un <strong>succès héroïque</strong>.</li>
+                <li><strong>2 naturel (double 1) :</strong> toujours un échec automatique (peut octroyer un point d’héroïsme en bonus en cas d’échec critique, dans la limite ou au-delà selon le MJ).</li>
+                <li><strong>Règle maison (d10) :</strong> il est possible de remplacer tous les d6 des jets d’action et d’attaque par des d10.</li>
+              </ul>
+            </div>
+
+            <div class="rule-card" data-cat="actions" data-keywords="de bonus d6b de malus d6m garder meilleurs moins bons">
+              <h3>Dés de bonus (d6B) et Dés de malus (d6M)</h3>
+              <ul class="clean-list">
+                <li><strong>Dé de bonus (d6B) :</strong> lancez <strong>3 dés</strong> au lieu de 2 et conservez les <strong>2 meilleurs</strong> résultats. Avec 2 d6B, lancez 4 dés et gardez les 2 meilleurs, et ainsi de suite.</li>
+                <li><strong>Dé de malus (d6M) :</strong> lancez <strong>3 dés</strong> au lieu de 2 et conservez les <strong>2 moins bons</strong> résultats. Avec 2 d6M, lancez 4 dés et gardez les 2 moins bons.</li>
+                <li><em>Exemple :</em> avec 1 d6M, Krongar obtient 1, 6 et 3 ; il écarte le 6 et garde 1 + 3 = 4.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Difficulty & Attribute Reference Tables -->
+        <div class="split-grid-reverse">
+          <div class="table-wrap rule-card" style="padding: 0;" data-cat="actions" data-keywords="difficulte modificateur portee tir bout portant courte moyenne longue extreme maximale">
+            <table>
+              <thead>
+                <tr>
+                  <th>Difficulté</th>
+                  <th class="num">Modificateur</th>
+                  <th>Portée des armes de tir</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Très facile</td><td class="num">+2</td><td>—</td></tr>
+                <tr><td>Facile</td><td class="num">+1</td><td>Bout portant</td></tr>
+                <tr><td>Moyenne</td><td class="num">0</td><td>Courte</td></tr>
+                <tr><td>Ardue</td><td class="num">-1</td><td>Moyenne</td></tr>
+                <tr><td>Difficile</td><td class="num">-2</td><td>Longue</td></tr>
+                <tr><td>Très difficile</td><td class="num">-4</td><td>Très longue</td></tr>
+                <tr><td>Impossible</td><td class="num">-6</td><td>Extrême</td></tr>
+                <tr><td>Héroïque</td><td class="num">-8</td><td>Maximale</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap rule-card" style="padding: 0;" data-cat="actions" data-keywords="attributs vigueur agilite esprit aura valeur echelle -1 5 creation">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num" style="text-align: left;">Valeur</th>
+                  <th>Signification de l’attribut</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num" style="text-align: left;">-1</td><td><strong>Faible</strong> — vieillard, gringalet (optionnel à la création : +1 pt ailleurs, 1 fois max).</td></tr>
+                <tr><td class="num" style="text-align: left;">0</td><td><strong>Moyen</strong> — une personne ordinaire.</td></tr>
+                <tr><td class="num" style="text-align: left;">1</td><td><strong>Supérieur</strong> — personne en bonne forme ou particulièrement capable.</td></tr>
+                <tr><td class="num" style="text-align: left;">2</td><td><strong>Hors du commun</strong> — personne athlétique, très intelligente ou charismatique.</td></tr>
+                <tr><td class="num" style="text-align: left;">3</td><td><strong>Exceptionnel</strong> — le meilleur de la région (maximum à la création).</td></tr>
+                <tr><td class="num" style="text-align: left;">4</td><td><strong>Héroïque</strong> — un des meilleurs de Lémurie (via expérience).</td></tr>
+                <tr><td class="num" style="text-align: left;">5</td><td><strong>Mythique</strong> — un des meilleurs de tous les temps.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 02 : SYSTÈME DES CARRIÈRES
+           ========================================================= -->
+      <section class="rule-section" id="sec-carrieres" data-section="carrieres">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="index-num">02</span>
+            <h2>Système des Carrières (remplaçant les compétences)</h2>
+          </div>
+          <span class="section-tag">Identité &amp; Savoir-faire</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="rule-card" data-cat="carrieres" data-keywords="carrieres competences savoirs rang 0 3 5 creation deux carrieres experience">
+            <h3>Comment fonctionnent les carrières</h3>
+            <p>Il n’existe <strong>aucune liste de compétences individualisées</strong> dans Barbarians of Lemuria. Les quatre carrières passées ou présentes d’un héros définissent l’ensemble de ses connaissances, talents pratiques, réseaux de guildes et maîtres réputés.</p>
+            <ul class="clean-list">
+              <li><strong>Répartition initiale :</strong> 4 points à répartir entre <strong>4 carrières</strong> de votre choix, d’un rang minimum de <strong>0</strong> (bref passage ou simple affinité) jusqu’à un maximum de <strong>3</strong> à la création.</li>
+              <li><strong>Progression :</strong> le rang <strong>5</strong> n’est accessible qu’après de nombreuses aventures célèbres. Acquérir une nouvelle carrière au rang 0 coûte <strong>1 point d’expérience</strong> (si cohérent avec le vécu récent).</li>
+              <li><strong>Application en jeu :</strong> hors combat, expliquez au MJ en quoi votre carrière s’applique pour en ajouter le rang à votre jet d’action. Si deux carrières conviennent, le MJ décide d’additionner les rangs ou de ne retenir que le plus élevé.</li>
+              <li><strong>Suivants &amp; Équipement :</strong> certaines carrières facilitent le recrutement de suivants (ex. prêtres au temple, pirates, capitaines) tandis que d’autres y sont peu propices (ex. assassin). L’équipement de départ doit simplement rester cohérent avec les carrières (aucun prix ni encombrement).</li>
+            </ul>
+          </div>
+
+          <div class="aside-box rule-card" data-cat="carrieres" data-keywords="creation perso langues avantages desavantages halakh equipement">
+            <h3>Rappel de création d’un héros</h3>
+            <ul class="clean-list">
+              <li><strong>Attributs (4 pts) :</strong> Vigueur, Agilité, Esprit, Aura (max 3 ; possibilité de baisser un attribut à -1 pour +1 pt, avec accord du MJ).</li>
+              <li><strong>Aptitudes de combat :</strong> Mêlée, Tir, Initiative, Défense.</li>
+              <li><strong>Langues :</strong> Lémurien + 1 langue + 1 langue par point d’Esprit (et par rang dans une carrière appropriée). Ex. : festreli, grooth, kashtien.</li>
+              <li><strong>Avantages &amp; Désavantages :</strong> 1er avantage gratuit selon l’origine (ex. Halakh : kriss, discret, montagnard, vision nocturne…). 2e et 3e avantages possibles contre un désavantage ou la perte définitive de <strong>1 point d’héroïsme</strong> par avantage.</li>
+              <li><strong>Équipement :</strong> librement choisi tant qu’il reste cohérent avec les carrières, sans calcul d’encombrement.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Career Explorer -->
+        <div class="rule-card" data-cat="carrieres" data-keywords="barbare voleur pirate mercenaire ouvrier docker sorcier tentatrice pretre druide assassin dresseur astrologue">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <h3>Répertoire des carrières &amp; profils cités</h3>
+              <p class="muted-note">Filtrez les carrières par domaine pour préparer un personnage ou trancher rapidement un jet de carrière en partie.</p>
+            </div>
+            <div class="career-filter-row" role="group" aria-label="Filtrer les carrières par domaine">
+              <button type="button" class="btn btn-secondary btn-sm career-btn active" data-domain="all" onclick="filterCareers('all', this)">Toutes</button>
+              <button type="button" class="btn btn-secondary btn-sm career-btn" data-domain="action" onclick="filterCareers('action', this)">Action &amp; Survie</button>
+              <button type="button" class="btn btn-secondary btn-sm career-btn" data-domain="social" onclick="filterCareers('social', this)">Social &amp; Ombre</button>
+              <button type="button" class="btn btn-secondary btn-sm career-btn" data-domain="mystique" onclick="filterCareers('mystique', this)">Savoir &amp; Mystique</button>
+            </div>
+          </div>
+
+          <div class="card-grid-dense" id="career-grid"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 03 : POINTS D'HÉROÏSME
+           ========================================================= -->
+      <section class="rule-section" id="sec-heroisme" data-section="heroisme">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="index-num">03</span>
+            <h2>Gestion des Points d’Héroïsme (PH)</h2>
+          </div>
+          <span class="section-tag">Chance &amp; Exploits</span>
+        </div>
+
+        <!-- Persistent Hero Points Tracker -->
+        <div class="ph-console" data-cat="heroisme" data-keywords="points heroisme ph compteur reserve depenser recuperer fin aventure echec critique">
+          <div>
+            <div class="kpi-label">Réserve de partie (sauvegardée automatiquement)</div>
+            <div style="display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-xs); flex-wrap: wrap;">
+              <span style="font-family: var(--font-headline); font-size: 1.75rem; font-weight: 700;" id="ph-readout">5 / 5 PH</span>
+              <div class="ph-pips" id="ph-pips" aria-label="Jauge des points d’héroïsme"></div>
+            </div>
+          </div>
+          <div class="ph-controls">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="adjustPH(-1)">-1 PH</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="adjustPH(1)">+1 PH (Échec critique)</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="recoverAllPH()">Fin d’aventure : Récupérer</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-ph-max" onclick="cycleMaxPH()">Max : 5</button>
+          </div>
+        </div>
+
+        <div class="ph-log" id="ph-log" data-cat="heroisme">
+          <span id="ph-log-text">Journal de séance : cliquez sur « Dépenser 1 PH » sur une des 8 options ci-dessous pour suivre votre utilisation.</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-ph" onclick="resetSessionPH(this)">Réinitialiser le suivi</button>
+        </div>
+
+        <!-- 8 Uses of Hero Points -->
+        <div class="card-grid" id="ph-options-grid">
+          <div class="ph-option-card" data-cat="heroisme" data-keywords="coup de chance detail scene mj">
+            <div>
+              <div class="ph-option-head">
+                <h3>1. Coup de chance</h3>
+                <span class="ph-cost-tag">1 PH</span>
+              </div>
+              <p>Quand la description d’une scène n’a pas défini certains détails, suggérez un élément raisonnable (avec approbation du MJ) sans bouleverser la scène ni contredire un fait établi.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="spendPH('Coup de chance')">Dépenser 1 PH</button>
+          </div>
+
+          <div class="ph-option-card" data-cat="heroisme" data-keywords="defier la mort survie nemmereth">
+            <div>
+              <div class="ph-option-head">
+                <h3>2. Défier la mort</h3>
+                <span class="ph-cost-tag">1 PH</span>
+              </div>
+              <p>Permet au héros de tromper un destin fatal et d’échapper à une mort certaine lorsque sa vitalité s’effondre ou que la situation semble sans issue.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="spendPH('Défier la mort')">Dépenser 1 PH</button>
+          </div>
+
+          <div class="ph-option-card" data-cat="heroisme" data-keywords="faveur divine relancer des double 1">
+            <div>
+              <div class="ph-option-head">
+                <h3>3. Faveur divine</h3>
+                <span class="ph-cost-tag">1 PH</span>
+              </div>
+              <p>Relancez tous les dés d’un jet d’action (y compris les dés de bonus, même après un double 1). Vous devez conserver le résultat du second jet.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="spendPH('Faveur divine — relance')">Dépenser 1 PH</button>
+          </div>
+
+          <div class="ph-option-card" data-cat="heroisme" data-keywords="juste une egratignure degats 1d6 vitalite soigner">
+            <div>
+              <div class="ph-option-head">
+                <h3>4. Juste une égratignure</h3>
+                <span class="ph-cost-tag">1 PH · Coûte action</span>
+              </div>
+              <p>Après avoir subi des dégâts, prenez un moment (coûte votre prochaine action) pour lancer <strong>1d6</strong> et récupérer autant de points de Vitalité (sans dépasser les dégâts reçus sur cette attaque).</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="spendScratchPH()">Dépenser 1 PH + Lancer 1d6</button>
+          </div>
+
+          <div class="ph-option-card" data-cat="heroisme" data-keywords="parade in extremis bouclier arme brisee degats">
+            <div>
+              <div class="ph-option-head">
+                <h3>5. Parade in extremis</h3>
+                <span class="ph-cost-tag">1 PH</span>
+              </div>
+              <p>Évitez intégralement les dégâts d’une attaque en interposant votre bouclier ou votre arme au dernier instant. L’objet utilisé est fracassé et devient inutilisable.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="spendPH('Parade in extremis — objet brisé')">Dépenser 1 PH</button>
+          </div>
+
+          <div class="ph-option-card" data-cat="heroisme" data-keywords="negocier avec le mj avantage ponctuel">
+            <div>
+              <div class="ph-option-head">
+                <h3>6. Négocier avec le MJ</h3>
+                <span class="ph-cost-tag">1 PH</span>
+              </div>
+              <p>Tout autre avantage ponctuel non couvert par les options standards que vous parvenez à négocier avec le MJ pour faire basculer la situation.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="spendPH('Négocier avec le MJ')">Dépenser 1 PH</button>
+          </div>
+
+          <div class="ph-option-card" data-cat="heroisme" data-keywords="succes heroique carnage coup devastateur +6 massacrer pietaille">
+            <div>
+              <div class="ph-option-head">
+                <h3>7. Succès héroïque</h3>
+                <span class="ph-cost-tag">1 PH (ou 12 nat.)</span>
+              </div>
+              <p>Convertit un succès simple en exploit brillant. En combat, choisissez une option : <strong>Carnage</strong> (attaque supplémentaire immédiate sans dépenser de PH), <strong>Coup dévastateur</strong> (+6 dégâts) ou <strong>Massacrer la piétaille</strong>.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="spendPH('Succès héroïque')">Dépenser 1 PH</button>
+          </div>
+
+          <div class="ph-option-card" data-cat="heroisme" data-keywords="succes legendaire deux options +12 degats">
+            <div>
+              <div class="ph-option-head">
+                <h3>8. Succès légendaire</h3>
+                <span class="ph-cost-tag">Dépense légendaire</span>
+              </div>
+              <p>Au combat, permet de choisir <strong>deux options de succès héroïque</strong> (y compris deux fois la même — par exemple 2× Coup dévastateur pour <strong>+12 aux dégâts</strong>, ou Massacrer la piétaille + Coup dévastateur).</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="spendPH('Succès légendaire')">Dépenser 1 PH</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 04 : RÈGLES DE COMBAT, ARMURES & ADVERSAIRES
+           ========================================================= -->
+      <section class="rule-section" id="sec-combat" data-section="combat">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="index-num">04</span>
+            <h2>Règles de Combat, Dégâts, Armures &amp; Types d’Adversaires</h2>
+          </div>
+          <span class="section-tag">Le fracas de l’acier</span>
+        </div>
+
+        <div class="split-grid">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="rule-card" data-cat="combat" data-keywords="rounds initiative retarder interrompre deplacement figurines posture offensive feinte">
+              <h3>Déroulement, Initiative &amp; Options tactiques</h3>
+              <ul class="clean-list">
+                <li><strong>Rounds &amp; Théâtre de l’esprit :</strong> un round dure quelques secondes. Pas de figurines ni de plan quadrillé : le MJ décrit la scène et répond avec bon sens aux questions des joueurs.</li>
+                <li><strong>Initiative, Retarder &amp; Interrompre :</strong> l’aptitude Initiative fixe l’ordre d’action. À votre tour, vous pouvez <em>retarder</em> votre action pour agir en fin de round ou <strong>interrompre</strong> l’action d’un autre protagoniste en dépensant <strong>1 PH</strong>.</li>
+                <li><strong>Jet d’attaque :</strong> <span style="font-family: var(--font-label);">2d6 + Attribut + Mêlée/Tir − Défense cible + Portée ≥ 9</span>.</li>
+                <li><strong>Posture offensive (option) :</strong> confère <strong>+1</strong> au jet d’attaque mais inflige <strong>-1 en Défense</strong>.</li>
+                <li><strong>Manœuvre / Feinte spéciale :</strong> décrivez l’effet recherché au MJ ; ne fonctionne généralement pas deux fois contre le même ennemi ni facilement sur des PNJ aguerris.</li>
+              </ul>
+            </div>
+
+            <div class="rule-card" data-cat="combat" data-keywords="degats mains nues armes improvisees armure legere moyenne lourde de protection fixe vitalite 0 hors de combat">
+              <h3>Dégâts, Armures &amp; Blessures</h3>
+              <ul class="clean-list">
+                <li><strong>Appliquer les dégâts :</strong> lancez les dés d’arme (+ Vigueur en mêlée) et soustrayez le résultat à la Vitalité de la cible après déduction de son armure.</li>
+                <li><strong>Mains nues :</strong> <span style="font-family: var(--font-label);">d3 + ½ Vigueur (arrondie à l’inférieur)</span>. Les armes improvisées (tabouret, tesson, dent de chark) suivent le profil improvisé du MJ.</li>
+                <li><strong>Armures (Légère, Moyenne, Lourde) :</strong> à chaque coup reçu, lancez le <strong>dé de protection</strong> (ou appliquez la <strong>valeur fixe</strong> entre parenthèses si le MJ souhaite accélérer). Le port d’une armure augmente le coût des sorts (+1 / +2 / +3 points de pouvoir).</li>
+                <li><strong>Vitalité à 0 :</strong> le personnage est mis hors de combat, s’effondre inconscient et risque de mourir.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Types d'Adversaires & Batailles Rangées -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="table-wrap rule-card" style="padding: 0;" data-cat="combat" data-keywords="adversaires pietaille coriaces rivaux creatures bestiaire pnj attributs modificateurs">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Type d’adversaire</th>
+                    <th>Rôle &amp; Règles spécifiques</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Piétaille</strong></td>
+                    <td>Sbires et combattants mineurs destinés à tomber par grappes sous les coups des héros (vulnérables à l’option <em>Massacrer la piétaille</em> en succès héroïque/légendaire).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Coriaces</strong></td>
+                    <td>PNJ entraînés ou robustes capables de représenter une menace sérieuse pour les héros, surtout lorsqu’ils agissent à plusieurs.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rivaux</strong></td>
+                    <td>PNJ maléfiques majeurs construits exactement selon les mêmes règles que les héros — parfois même encore plus puissants qu’eux.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Créatures du Bestiaire</strong></td>
+                    <td>Possèdent des attributs (<strong>sauf l’Aura</strong>) et des aptitudes de combat qui <strong>intègrent déjà tous les modificateurs</strong> : n’ajoutez pas l’Agilité aux attaques ni la Vigueur aux dégâts ! Peuvent posséder avantages, désavantages et capacités spéciales (ex. <em>Jit</em>, <em>Démon</em>, <em>Windoku</em>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="aside-box rule-card" data-cat="combat" data-keywords="batailles rangees armees points victoire jet bataille actions heroiques cadence marche">
+              <h3>Batailles rangées (règles d’armées)</h3>
+              <p>Chaque camp part à <strong>0 point de victoire</strong> ; l’affrontement s’achève dès que l’armée des héros atteint <strong>+10</strong> (victoire) ou <strong>-10</strong> (défaite).</p>
+              <div class="formula-box">Jet de bataille (par round) : 2d6 + Valeur armée − Valeur adverse − 7 = Δ Points de victoire</div>
+              <ul class="clean-list">
+                <li><strong>Actions héroïques :</strong> les héros ne subissent pas de dégâts directs du round de bataille mais agissent par des actions ciblées : <em>Prendre une position</em> (+1 à +3 pts de victoire), <em>Ralliement</em> (jet d’Aura + carrière → 1 d6B au prochain jet de bataille) ou neutraliser un sorcier adverse.</li>
+                <li><strong>Cadence de marche :</strong> infanterie à 4 km/h sur route (1,5 km/h à travers champs), soit 18–22 km/jour (30+ km/jour en marche forcée).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 05 : CONDITIONS DE LA SORCELLERIE
+           ========================================================= -->
+      <section class="rule-section" id="sec-sorcellerie" data-section="sorcellerie">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="index-num">05</span>
+            <h2>Conditions de la Sorcellerie &amp; Cercles de Magie</h2>
+          </div>
+          <span class="section-tag">Mystères de la Lémurie</span>
+        </div>
+
+        <div class="split-grid">
+          <!-- Interactive Sorcery Cost Calculator -->
+          <div class="rule-card" data-cat="sorcellerie" data-keywords="sorcellerie calculateur points pouvoir cercle condition incantation armure minimum 11">
+            <h3>Calculateur de coût d’incantation</h3>
+            <p class="muted-note">La première condition est indispensable au lancement. Chaque condition supplémentaire réduit le coût de <strong>1 point de pouvoir</strong> (plancher de 11 PP au 3e cercle avant armure).</p>
+
+            <div class="sim-inputs">
+              <div class="field-group">
+                <label class="field-label" for="spell-circle">Cercle du sortilège</label>
+                <select id="spell-circle" onchange="updateSpellCalc()">
+                  <option value="0">Charmes (arts mineurs)</option>
+                  <option value="1" selected>Premier cercle (base 5 PP)</option>
+                  <option value="2">Deuxième cercle (base 10 PP)</option>
+                  <option value="3">Troisième cercle (base 15 PP, min 11)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="spell-armor">Armure portée par le sorcier</label>
+                <select id="spell-armor" onchange="updateSpellCalc()">
+                  <option value="0" selected>Aucune armure (+0 PP)</option>
+                  <option value="1">Armure légère (+1 PP)</option>
+                  <option value="2">Armure moyenne (+2 PP)</option>
+                  <option value="3">Armure lourde (+3 PP)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Conditions d’incantation remplies (cochez au moins 1 condition indispensable)</span>
+              <div class="check-list" id="spell-conditions-list"></div>
+            </div>
+
+            <div class="spell-summary-band" aria-live="polite">
+              <div>
+                <div class="spell-stat-label">Coût final</div>
+                <div class="spell-stat-val" id="spell-final-cost">5 PP</div>
+              </div>
+              <div>
+                <div class="spell-stat-label">Réduction conditions</div>
+                <div class="spell-stat-val" id="spell-reduction">0 PP</div>
+              </div>
+              <div>
+                <div class="spell-stat-label">Vitalité sacrifiée</div>
+                <div class="spell-stat-val" id="spell-hp-loss">Aucune</div>
+              </div>
+              <div>
+                <div class="spell-stat-label">Assistants (rang 0+)</div>
+                <div class="spell-stat-val" id="spell-assistants">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Sorcery Limitations & Circle Tables -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="rule-card" data-cat="sorcellerie" data-keywords="sorcier zalut tyrus esprit victime soins magiques armures alchimie pretres druides foi">
+              <h3>Règles fondamentales &amp; Interdits magiques</h3>
+              <ul class="clean-list">
+                <li><strong>Sorts affectant l’esprit :</strong> contrôle mental, lecture des pensées ou <em>Ensorcellement</em> subissent un <strong>malus supplémentaire égal au score d’Esprit de la victime</strong>.</li>
+                <li><strong>Aucun soin magique :</strong> la sorcellerie ne peut pas soigner les êtres vivants ; elle ne peut que réparer des objets inanimés.</li>
+                <li><strong>Armures &amp; incantation :</strong> le port d’une armure augmente le coût du sort de <strong>+1 PP</strong> (légère), <strong>+2 PP</strong> (moyenne) ou <strong>+3 PP</strong> (lourde).</li>
+                <li><strong>Prêtres, Druides &amp; Alchimistes :</strong> les prêtres/druides utilisent des <strong>Points de foi</strong> liés à leurs domaines divins. L’<strong>alchimie</strong> exige au moins une semaine libre entre deux aventures et des ingrédients rares.</li>
+              </ul>
+            </div>
+
+            <div class="table-wrap rule-card" style="padding: 0;" data-cat="sorcellerie" data-keywords="premier cercle deuxieme troisieme conditions sacrifice lune jeune mortification lieu pouvoir transformation">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cercle</th>
+                    <th class="num">Base / Min</th>
+                    <th>Conditions d’incantation typiques</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1er Cercle</strong></td>
+                    <td class="num">5 PP</td>
+                    <td>Ligne de vue, pratiques ostentatoires, heure propice, rituel de purification (bain aux huiles &amp; rasage), blessures (<strong>d3</strong> Vitalité), rituel de groupe (<strong>d6</strong> assistants sorcier rang 0+). <em>Ex. : Javelot de flammes (d6 dégâts), rituel nécromantique.</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>2e Cercle</strong></td>
+                    <td class="num">10 PP</td>
+                    <td>Sacrifice rituel (animal taille d’un jeune bubalus), phase lunaire, jeûne (<strong>2d6</strong> jours), grimoire perdu, blessures (<strong>d6+1</strong> Vitalité), rituel de groupe (<strong>2d6</strong> assistants). <em>Ex. : Ensorcellement, Invocation de monstre.</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>3e Cercle</strong></td>
+                    <td class="num">15 / min 11 PP</td>
+                    <td>Catastrophes naturelles ou malédictions générationnelles. Mortification (scarifications/mutilation), lieu de pouvoir unique, transformation démoniaque, blessures (<strong>2d6+1</strong> Vitalité), rituel de groupe (<strong>3d6</strong> assistants).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="source-footer">
+      <span>Sources : Barbarians of Lemuria (Édition Mythique VF, Simon Washbourne), Chroniques Lémuriennes &amp; Le Dieu Voilé.</span>
+      <span>Compendium interactif — Consultation en cours de partie</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================================================================
+       DATA TABLES (backtick literals for safe apostrophe handling)
+       ================================================================ */
+    const CAREERS_DATA = [
+      {
+        name: `Barbare`,
+        domain: `action`,
+        attr: `Vigueur / Agilité`,
+        desc: `Survie en terres sauvages (jungles, déserts, monts glacés), piste, escalade, escalader et sauter par-dessus les fosses, endurance face aux éléments.`
+      },
+      {
+        name: `Voleur`,
+        domain: `social`,
+        attr: `Agilité`,
+        desc: `Se glisser dans l’ombre, pénétrer par effraction dans un bâtiment, crocheter des serrures, repérer les guets et contacts de la pègre.`
+      },
+      {
+        name: `Pirate`,
+        domain: `action`,
+        attr: `Agilité / Aura`,
+        desc: `Manœuvrer un navire ou une barque, grimper dans le gréement, s’orienter aux étoiles, piller les galères et commander un équipage.`
+      },
+      {
+        name: `Mercenaire`,
+        domain: `action`,
+        attr: `Vigueur / Aura`,
+        desc: `Tactique de compagnie franche, discipline militaire, connaissance des garnisons, entretien d’équipement et négociations de solde.`
+      },
+      {
+        name: `Ouvrier (docker, manœuvre)`,
+        domain: `action`,
+        attr: `Vigueur`,
+        desc: `Monter des palissades, creuser, bâtir remparts et temples, porter de lourdes charges, tenir l’alcool et s’entendre en intimidation.`
+      },
+      {
+        name: `Assassin`,
+        domain: `social`,
+        attr: `Agilité / Esprit`,
+        desc: `Discrétion létale, poisons et antidotes, repérage de cibles (notamment depuis Halakh). Carrière peu propice au recrutement de suivants.`
+      },
+      {
+        name: `Tentatrice`,
+        domain: `social`,
+        attr: `Aura (Agilité / Esprit)`,
+        desc: `Séduction, manipulation sociale, extraction de secrets et jeu d’influence auprès des puissants (accessible à tout genre selon le récit).`
+      },
+      {
+        name: `Dresseur`,
+        domain: `action`,
+        attr: `Esprit / Aura`,
+        desc: `Apprivoiser, calmer ou diriger les bêtes sauvages et montures (ex. calmer les corbasses nerveuses de l’Axos ou mener les banths).`
+      },
+      {
+        name: `Sorcier`,
+        domain: `mystique`,
+        attr: `Esprit`,
+        desc: `Études occultes, lecture de grimoires anciens et lancement de charmes ou sortilèges des trois cercles (souvent issus de Zalut, proscrits à Tyrus).`
+      },
+      {
+        name: `Prêtre / Druide`,
+        domain: `mystique`,
+        attr: `Esprit / Aura`,
+        desc: `Dévotion mesurée en Points de foi, connaissance des cultes et domaines divins ; rassemble aisément des suivants attachés au temple.`
+      },
+      {
+        name: `Astrologue`,
+        domain: `mystique`,
+        attr: `Esprit`,
+        desc: `Déchiffrer les rêves, présages et oracles abscons par lesquels les dieux communiquent avec les mortels (collège de Satarla).`
+      }
+    ];
+
+    const SPELL_CONDITIONS = {
+      0: [
+        { id: `c0_geste`, label: `Gestes & formules simples (indispensable)`, vit: `Aucune`, assist: `0`, baseReq: true }
+      ],
+      1: [
+        { id: `c1_vue`, label: `Ligne de vue directe sur la cible`, vit: `Aucune`, assist: `0` },
+        { id: `c1_ost`, label: `Pratiques ostentatoires / théâtrales`, vit: `Aucune`, assist: `0` },
+        { id: `c1_heure`, label: `Heure propice précise de la journée`, vit: `Aucune`, assist: `0` },
+        { id: `c1_purif`, label: `Rituel de purification (bain huiles & rasage)`, vit: `Aucune`, assist: `0` },
+        { id: `c1_bless`, label: `Blessures rituelles (perte de d3 Vitalité)`, vit: `d3`, assist: `0` },
+        { id: `c1_grp`, label: `Rituel de groupe (d6 assistants sorcier 0+)`, vit: `Aucune`, assist: `d6` }
+      ],
+      2: [
+        { id: `c2_grim`, label: `Grimoire perdu ou ingrédients rares`, vit: `Aucune`, assist: `0` },
+        { id: `c2_sacr`, label: `Sacrifice rituel (taille jeune bubalus min.)`, vit: `Aucune`, assist: `0` },
+        { id: `c2_lune`, label: `Phase précise de la lune`, vit: `Aucune`, assist: `0` },
+        { id: `c2_jeune`, label: `Jeûne préparatoire (2d6 jours)`, vit: `Aucune`, assist: `0` },
+        { id: `c2_bless`, label: `Blessures rituelles (perte de d6+1 Vitalité)`, vit: `d6+1`, assist: `0` },
+        { id: `c2_grp`, label: `Rituel de groupe (2d6 assistants sorcier 0+)`, vit: `Aucune`, assist: `2d6` }
+      ],
+      3: [
+        { id: `c3_lieu`, label: `Lieu de pouvoir unique au monde`, vit: `Aucune`, assist: `0` },
+        { id: `c3_mort`, label: `Mortification (scarifications / mutilation)`, vit: `Aucune`, assist: `0` },
+        { id: `c3_trans`, label: `Transformation démoniaque (temporaire ou non)`, vit: `Aucune`, assist: `0` },
+        { id: `c3_bless`, label: `Blessures rituelles (perte de 2d6+1 Vitalité)`, vit: `2d6+1`, assist: `0` },
+        { id: `c3_grp`, label: `Rituel de groupe (3d6 assistants sorcier 0+)`, vit: `Aucune`, assist: `3d6` }
+      ]
+    };
+
+    /* ================================================================
+       APP STATE (Persisted via notebookAppApi)
+       ================================================================ */
+    let appState = {
+      phCurrent: 5,
+      phMax: 5,
+      phLog: `Journal de séance : prêt. Cliquez sur « Dépenser 1 PH » pour tracer vos actions héroïques.`,
+      activeCategory: `all`,
+      careerDomain: `all`,
+      simAttr: 1,
+      simRank: 1,
+      simDiff: 0,
+      simBm: 0,
+      spellCircle: 1,
+      spellArmor: 0,
+      spellChecked: [`c1_vue`]
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Ignore transient host serialization errors */
+        }
+      }
+    }
+
+    /* ================================================================
+       FILTERS & NAVIGATION
+       ================================================================ */
+    function setCategory(cat, btnEl) {
+      appState.activeCategory = cat;
+      const chips = document.querySelectorAll(`.filter-chip`);
+      chips.forEach((chip) => {
+        chip.classList.toggle(`active`, chip.dataset.cat === cat);
+      });
+      if (btnEl) btnEl.classList.add(`active`);
+      applyFilters();
+      persistState();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById(`rule-search`);
+      if (input) {
+        input.value = ``;
+        input.focus();
+      }
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      const input = document.getElementById(`rule-search`);
+      if (input) input.value = ``;
+      setCategory(`all`, null);
+    }
+
+    function normalizeText(str) {
+      return (str || ``)
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``);
+    }
+
+    function applyFilters() {
+      const input = document.getElementById(`rule-search`);
+      const query = normalizeText(input ? input.value.trim() : ``);
+      const activeCat = appState.activeCategory || `all`;
+      const sections = document.querySelectorAll(`.rule-section`);
+      let visibleSections = 0;
+
+      sections.forEach((sec) => {
+        const secName = sec.dataset.section;
+        const catMatches = (activeCat === `all` || activeCat === secName);
+
+        if (!catMatches) {
+          sec.classList.add(`is-hidden`);
+          return;
+        }
+
+        const cards = sec.querySelectorAll(`[data-cat]`);
+        if (!query) {
+          sec.classList.remove(`is-hidden`);
+          cards.forEach((c) => c.classList.remove(`is-hidden`));
+          visibleSections++;
+          return;
+        }
+
+        let anyCardVisible = false;
+        cards.forEach((card) => {
+          const hay = normalizeText(card.textContent + ` ` + (card.dataset.keywords || ``));
+          const match = hay.includes(query);
+          card.classList.toggle(`is-hidden`, !match);
+          if (match) anyCardVisible = true;
+        });
+
+        sec.classList.toggle(`is-hidden`, !anyCardVisible);
+        if (anyCardVisible) visibleSections++;
+      });
+
+      const statusEl = document.getElementById(`results-status`);
+      if (statusEl) {
+        if (visibleSections === 0) {
+          statusEl.textContent = `0 chapitre correspondant`;
+        } else if (visibleSections === 1) {
+          statusEl.textContent = `1 chapitre affiché`;
+        } else {
+          statusEl.textContent = `${visibleSections} chapitres affichés`;
+        }
+      }
+
+      const emptyEl = document.getElementById(`empty-state`);
+      if (emptyEl) {
+        emptyEl.classList.toggle(`visible`, visibleSections === 0);
+      }
+    }
+
+    /* ================================================================
+       01. ACTION SIMULATOR (Exact Combinatorial Probability + Dice)
+       ================================================================ */
+    function computeExactProbs(totalMod, bm) {
+      const nDice = 2 + Math.abs(bm);
+      const totalOutcomes = Math.pow(6, nDice);
+      let successCount = 0;
+      let auto12Count = 0;
+      let auto2Count = 0;
+
+      const dice = new Array(nDice).fill(1);
+      function enumerate(idx) {
+        if (idx === nDice) {
+          const sorted = dice.slice().sort((a, b) => a - b);
+          const keptSum = (bm >= 0)
+            ? sorted[nDice - 1] + sorted[nDice - 2]
+            : sorted[0] + sorted[1];
+
+          if (keptSum === 12) {
+            auto12Count++;
+            successCount++;
+          } else if (keptSum === 2) {
+            auto2Count++;
+          } else if (keptSum + totalMod >= 9) {
+            successCount++;
+          }
+          return;
+        }
+        for (let v = 1; v <= 6; v++) {
+          dice[idx] = v;
+          enumerate(idx + 1);
+        }
+      }
+      enumerate(0);
+
+      return {
+        successPct: (successCount / totalOutcomes) * 100,
+        auto12Pct: (auto12Count / totalOutcomes) * 100,
+        auto2Pct: (auto2Count / totalOutcomes) * 100
+      };
+    }
+
+    function updateActionSim() {
+      const attrEl = document.getElementById(`sim-attr`);
+      const rankEl = document.getElementById(`sim-rank`);
+      const diffEl = document.getElementById(`sim-diff`);
+      const bmEl = document.getElementById(`sim-bm`);
+      if (!attrEl || !rankEl || !diffEl || !bmEl) return;
+
+      const attr = parseInt(attrEl.value, 10);
+      const rank = parseInt(rankEl.value, 10);
+      const diff = parseInt(diffEl.value, 10);
+      const bm = parseInt(bmEl.value, 10);
+
+      appState.simAttr = attr;
+      appState.simRank = rank;
+      appState.simDiff = diff;
+      appState.simBm = bm;
+
+      const totalMod = attr + rank + diff;
+      const neededOnDice = 9 - totalMod;
+      const probs = computeExactProbs(totalMod, bm);
+
+      const probEl = document.getElementById(`sim-prob`);
+      const formulaEl = document.getElementById(`sim-formula-label`);
+      const critEl = document.getElementById(`sim-crit-label`);
+
+      if (probEl) probEl.textContent = `${probs.successPct.toFixed(1).replace(`.`, `,`)} %`;
+      if (formulaEl) {
+        const modStr = totalMod >= 0 ? `+${totalMod}` : `${totalMod}`;
+        let targetStr = `${neededOnDice}+`;
+        if (neededOnDice <= 3) targetStr = `3+ (sauf double 1)`;
+        if (neededOnDice >= 12) targetStr = `12 naturel (double 6 uniquement)`;
+        formulaEl.textContent = `Modificateur total : ${modStr} · Cible sur les dés : ${targetStr}`;
+      }
+      if (critEl) {
+        critEl.textContent = `Double 6 (succès auto) : ${probs.auto12Pct.toFixed(1).replace(`.`, `,`)} % · Double 1 (échec auto) : ${probs.auto2Pct.toFixed(1).replace(`.`, `,`)} %`;
+      }
+      persistState();
+    }
+
+    function rollActionDice() {
+      const attrEl = document.getElementById(`sim-attr`);
+      const rankEl = document.getElementById(`sim-rank`);
+      const diffEl = document.getElementById(`sim-diff`);
+      const bmEl = document.getElementById(`sim-bm`);
+      const tray = document.getElementById(`sim-dice-tray`);
+      if (!attrEl || !rankEl || !diffEl || !bmEl || !tray) return;
+
+      const totalMod = parseInt(attrEl.value, 10) + parseInt(rankEl.value, 10) + parseInt(diffEl.value, 10);
+      const bm = parseInt(bmEl.value, 10);
+      const nDice = 2 + Math.abs(bm);
+
+      const rolls = [];
+      for (let i = 0; i < nDice; i++) {
+        rolls.push({ val: Math.floor(Math.random() * 6) + 1, idx: i });
+      }
+
+      const sorted = rolls.slice().sort((a, b) => a.val - b.val);
+      const keptSet = new Set();
+      if (bm >= 0) {
+        keptSet.add(sorted[nDice - 1].idx);
+        keptSet.add(sorted[nDice - 2].idx);
+      } else {
+        keptSet.add(sorted[0].idx);
+        keptSet.add(sorted[1].idx);
+      }
+
+      let keptSum = 0;
+      const diceHtml = rolls.map((r) => {
+        const isKept = keptSet.has(r.idx);
+        if (isKept) keptSum += r.val;
+        return `<span class="die-chip ${isKept ? `kept` : `dropped`}" title="${isKept ? `Dé conservé` : `Dé écarté`}">${r.val}</span>`;
+      }).join(``);
+
+      const total = keptSum + totalMod;
+      const modStr = totalMod >= 0 ? `+ ${totalMod}` : `- ${Math.abs(totalMod)}`;
+      let verdictClass = `verdict-fail`;
+      let verdictText = `Échec (${total} ≤ 8)`;
+
+      if (keptSum === 12) {
+        verdictClass = total >= 12 && (9 - totalMod <= 11) ? `verdict-heroic` : `verdict-success`;
+        verdictText = (9 - totalMod >= 12)
+          ? `Succès automatique (double 6)`
+          : `Succès héroïque (double 6 naturel !)`;
+      } else if (keptSum === 2) {
+        verdictClass = `verdict-fail`;
+        verdictText = `Échec automatique (double 1 naturel !)`;
+      } else if (total >= 9) {
+        verdictClass = `verdict-success`;
+        verdictText = `Réussite (${total} ≥ 9)`;
+      }
+
+      tray.innerHTML = `${diceHtml}<span style="font-family: var(--font-label); font-size: 0.9rem; font-weight: 600;">= ${keptSum} ${modStr} = <strong>${total}</strong></span><span class="verdict-pill ${verdictClass}">${verdictText}</span>`;
+    }
+
+    /* ================================================================
+       02. CAREERS EXPLORER
+       ================================================================ */
+    function renderCareers() {
+      const grid = document.getElementById(`career-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = CAREERS_DATA.map((c) => {
+        const hiddenClass = (appState.careerDomain !== `all` && c.domain !== appState.careerDomain) ? `is-hidden` : ``;
+        return `
+          <div class="career-card ${hiddenClass}" data-domain="${c.domain}">
+            <div class="career-header">
+              <h4 class="career-name">${c.name}</h4>
+              <span class="career-attr">${c.attr}</span>
+            </div>
+            <p class="muted-note" style="margin: 0;">${c.desc}</p>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function filterCareers(domain, btnEl) {
+      appState.careerDomain = domain;
+      const btns = document.querySelectorAll(`.career-btn`);
+      btns.forEach((b) => b.classList.toggle(`active`, b.dataset.domain === domain));
+      if (btnEl) btnEl.classList.add(`active`);
+      renderCareers();
+      persistState();
+    }
+
+    /* ================================================================
+       03. HERO POINTS TRACKER
+       ================================================================ */
+    function renderPH() {
+      const readout = document.getElementById(`ph-readout`);
+      const pipsEl = document.getElementById(`ph-pips`);
+      const logEl = document.getElementById(`ph-log-text`);
+      const maxBtn = document.getElementById(`btn-ph-max`);
+
+      if (readout) readout.textContent = `${appState.phCurrent} / ${appState.phMax} PH`;
+      if (maxBtn) maxBtn.textContent = `Max : ${appState.phMax}`;
+      if (logEl) logEl.textContent = appState.phLog;
+
+      if (pipsEl) {
+        const totalSlots = Math.max(appState.phMax, appState.phCurrent);
+        let html = ``;
+        for (let i = 1; i <= totalSlots; i++) {
+          const filled = i <= appState.phCurrent;
+          html += `<span class="ph-pip ${filled ? `` : `spent`}">${filled ? `★` : `·`}</span>`;
+        }
+        pipsEl.innerHTML = html;
+      }
+    }
+
+    function adjustPH(delta) {
+      const next = Math.max(0, appState.phCurrent + delta);
+      appState.phCurrent = next;
+      if (delta > 0) {
+        appState.phLog = `Gain de +${delta} PH (réserve : ${appState.phCurrent}).`;
+      } else {
+        appState.phLog = `Ajustement manuel : ${delta} PH (réserve : ${appState.phCurrent}).`;
+      }
+      renderPH();
+      persistState();
+    }
+
+    function spendPH(reason) {
+      if (appState.phCurrent <= 0) {
+        appState.phLog = `Réserve vide (0 PH) : impossible de dépenser 1 PH pour « ${reason} ».`;
+        renderPH();
+        return;
+      }
+      appState.phCurrent -= 1;
+      appState.phLog = `1 PH dépensé → ${reason} (reste ${appState.phCurrent}/${appState.phMax} PH).`;
+      renderPH();
+      persistState();
+    }
+
+    function spendScratchPH() {
+      if (appState.phCurrent <= 0) {
+        appState.phLog = `Réserve vide (0 PH) : impossible d’utiliser Juste une égratignure.`;
+        renderPH();
+        return;
+      }
+      const d6 = Math.floor(Math.random() * 6) + 1;
+      appState.phCurrent -= 1;
+      appState.phLog = `1 PH dépensé → Juste une égratignure : jet de 1d6 = +${d6} Vitalité récupérée (plafonnée aux dégâts subis ; coûte la prochaine action).`;
+      renderPH();
+      persistState();
+    }
+
+    function recoverAllPH() {
+      appState.phCurrent = appState.phMax;
+      appState.phLog = `Fin d’aventure : réserve restaurée à ${appState.phMax} PH.`;
+      renderPH();
+      persistState();
+    }
+
+    function cycleMaxPH() {
+      const options = [3, 4, 5, 6];
+      const idx = options.indexOf(appState.phMax);
+      appState.phMax = options[(idx + 1) % options.length];
+      if (appState.phCurrent > appState.phMax) appState.phCurrent = appState.phMax;
+      appState.phLog = `Maximum de départ ajusté à ${appState.phMax} PH (ex. achat d’avantages supplémentaires ou faveur).`;
+      renderPH();
+      persistState();
+    }
+
+    function resetSessionPH(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer réinitialisation`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser le suivi`;
+      appState.phMax = 5;
+      appState.phCurrent = 5;
+      appState.phLog = `Journal réinitialisé : 5 / 5 PH.`;
+      renderPH();
+      persistState();
+    }
+
+    /* ================================================================
+       05. SORCERY COST CALCULATOR
+       ================================================================ */
+    function renderSpellConditions() {
+      const container = document.getElementById(`spell-conditions-list`);
+      if (!container) return;
+
+      const circle = appState.spellCircle;
+      const conds = SPELL_CONDITIONS[circle] || [];
+
+      const validIds = new Set(conds.map((c) => c.id));
+      appState.spellChecked = appState.spellChecked.filter((id) => validIds.has(id));
+      if (appState.spellChecked.length === 0 && conds.length > 0) {
+        appState.spellChecked = [conds[0].id];
+      }
+
+      container.innerHTML = conds.map((c) => {
+        const checked = appState.spellChecked.includes(c.id) ? `checked` : ``;
+        return `
+          <label class="check-item" for="chk-${c.id}">
+            <input type="checkbox" id="chk-${c.id}" value="${c.id}" ${checked} onchange="toggleSpellCondition('${c.id}', this.checked)">
+            <span style="font-size: 0.85rem; line-height: 1.35;">${c.label}</span>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    function toggleSpellCondition(id, isChecked) {
+      if (isChecked) {
+        if (!appState.spellChecked.includes(id)) appState.spellChecked.push(id);
+      } else {
+        appState.spellChecked = appState.spellChecked.filter((item) => item !== id);
+      }
+      computeSpellCost();
+      persistState();
+    }
+
+    function updateSpellCalc() {
+      const circleEl = document.getElementById(`spell-circle`);
+      const armorEl = document.getElementById(`spell-armor`);
+      if (!circleEl || !armorEl) return;
+
+      appState.spellCircle = parseInt(circleEl.value, 10);
+      appState.spellArmor = parseInt(armorEl.value, 10);
+      renderSpellConditions();
+      computeSpellCost();
+      persistState();
+    }
+
+    function computeSpellCost() {
+      const circle = appState.spellCircle;
+      const armorMod = appState.spellArmor;
+      const conds = SPELL_CONDITIONS[circle] || [];
+      const selected = conds.filter((c) => appState.spellChecked.includes(c.id));
+
+      const baseCostMap = { 0: 1, 1: 5, 2: 10, 3: 15 };
+      const baseCost = baseCostMap[circle] || 0;
+
+      const extraConds = Math.max(0, selected.length - 1);
+      let rawAfterCond = Math.max(1, baseCost - extraConds);
+      if (circle === 0) rawAfterCond = 1;
+      if (circle === 3) rawAfterCond = Math.max(11, baseCost - extraConds);
+
+      const reduction = baseCost - rawAfterCond;
+      const finalCost = rawAfterCond + armorMod;
+
+      const vitList = selected.map((c) => c.vit).filter((v) => v !== `Aucune`);
+      const assistList = selected.map((c) => c.assist).filter((a) => a !== `0`);
+
+      const costEl = document.getElementById(`spell-final-cost`);
+      const redEl = document.getElementById(`spell-reduction`);
+      const hpEl = document.getElementById(`spell-hp-loss`);
+      const assistEl = document.getElementById(`spell-assistants`);
+
+      if (costEl) {
+        if (circle === 0) {
+          costEl.textContent = `${1 + armorMod} PP (Charme)`;
+        } else if (selected.length === 0) {
+          costEl.textContent = `1 cond. requise`;
+        } else {
+          costEl.textContent = `${finalCost} PP`;
+        }
+      }
+      if (redEl) redEl.textContent = reduction > 0 ? `-${reduction} PP` : `0 PP`;
+      if (hpEl) hpEl.textContent = vitList.length ? vitList.join(` + `) : `Aucune`;
+      if (assistEl) assistEl.textContent = assistList.length ? assistList.join(` + `) : `0`;
+    }
+
+    /* ================================================================
+       INIT & STATE RESTORE
+       ================================================================ */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          /* Fallback to default state */
+        }
+      }
+
+      const attrEl = document.getElementById(`sim-attr`);
+      const rankEl = document.getElementById(`sim-rank`);
+      const diffEl = document.getElementById(`sim-diff`);
+      const bmEl = document.getElementById(`sim-bm`);
+      if (attrEl) attrEl.value = String(appState.simAttr);
+      if (rankEl) rankEl.value = String(appState.simRank);
+      if (diffEl) diffEl.value = String(appState.simDiff);
+      if (bmEl) bmEl.value = String(appState.simBm);
+
+      const circleEl = document.getElementById(`spell-circle`);
+      const armorEl = document.getElementById(`spell-armor`);
+      if (circleEl) circleEl.value = String(appState.spellCircle);
+      if (armorEl) armorEl.value = String(appState.spellArmor);
+
+      const chips = document.querySelectorAll(`.filter-chip`);
+      chips.forEach((chip) => {
+        chip.classList.toggle(`active`, chip.dataset.cat === appState.activeCategory);
+      });
+
+      const careerBtns = document.querySelectorAll(`.career-btn`);
+      careerBtns.forEach((b) => {
+        b.classList.toggle(`active`, b.dataset.domain === appState.careerDomain);
+      });
+
+      updateActionSim();
+      renderCareers();
+      renderPH();
+      renderSpellConditions();
+      computeSpellCost();
+      applyFilters();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d2715be962b74d',t:'MTc5NzgwOTUwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d2715be962b74d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

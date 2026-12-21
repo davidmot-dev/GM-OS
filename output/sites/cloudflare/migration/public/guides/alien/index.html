@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>Manuel de Référence — ALIEN, le jeu de rôle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep oceanic slate steps */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --data-1-fill: color-mix(in srgb, #63c7d6 12%, transparent);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Shared semantic & focus tokens */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      max-width: 18ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      font-weight: 400;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    /* Panels & Wells (Aurora treatments) */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .rule-top {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+    }
+
+    /* Header & Jump Index */
+    .hero-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .metric-delta.cyan { color: var(--primary); }
+    .metric-delta.amber { color: var(--data-3); }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Section Layouts */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .prose-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Status chips & badges */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      white-space: nowrap;
+    }
+    .status-chip.cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .status-chip.amber {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .status-chip.error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Interactive Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 130px;
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input:hover, select:hover {
+      border-color: var(--primary);
+    }
+
+    .checkbox-field {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      user-select: none;
+    }
+    .checkbox-field input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-warning {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 50%, transparent);
+    }
+    .btn-warning:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--data-3) 24%, transparent);
+      border-color: var(--data-3);
+    }
+    .btn-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Dice Pool Visualization */
+    .dice-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      min-height: 56px;
+      align-items: center;
+    }
+    .die {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      position: relative;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .die.stress {
+      border-color: color-mix(in srgb, var(--data-3) 55%, transparent);
+      background: var(--amber-tint);
+      color: var(--data-3);
+    }
+    .die.is-success {
+      border-color: var(--tertiary);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .die.is-panic {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--error);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .die-tag {
+      font-size: 0.5625rem;
+      line-height: 1;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tr.is-highlighted td {
+      background: var(--cyan-tint);
+    }
+    tr.is-highlighted-error td {
+      background: var(--error-tint);
+    }
+    th.sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+    th.sortable:hover {
+      color: var(--primary);
+    }
+
+    /* Rule lists */
+    .rule-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .rule-list li {
+      color: var(--on-surface);
+    }
+    .rule-list li strong {
+      color: var(--on-surface);
+    }
+
+    /* Collapsible details */
+    details.panel {
+      padding: 0;
+      overflow: hidden;
+    }
+    details.panel summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    details.panel summary::-webkit-details-marker { display: none; }
+    details.panel summary:hover {
+      background: var(--surface-container-high);
+    }
+    .details-body {
+      padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Chart container explicit min-height */
+    .chart-box {
+      position: relative;
+      min-height: 240px;
+      height: 260px;
+      width: 100%;
+    }
+
+    /* SVG Range schematic */
+    .schematic-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .schematic-box svg {
+      display: block;
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+    }
+    .svg-frame {
+      fill: var(--background);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+    .svg-axis {
+      stroke: var(--outline);
+      stroke-width: 2;
+      stroke-dasharray: 4 4;
+    }
+    .svg-title {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .svg-sub {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 10px;
+    }
+    .svg-node-contact { fill: var(--primary); }
+    .svg-node-short { fill: var(--tertiary); }
+    .svg-node-medium { fill: var(--data-3); }
+    .svg-node-long { fill: var(--data-4); }
+    .svg-node-extreme { fill: var(--error); }
+    .verdict-panic {
+      color: var(--error);
+      font-weight: 600;
+    }
+    .verdict-warn {
+      color: var(--data-3);
+      font-weight: 600;
+    }
+    .verdict-ok {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .verdict-primary {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .inner-split { grid-template-columns: 1fr !important; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .split-asymmetric,
+      .split-balanced {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / HERO -->
+    <header class="hero-section">
+      <div class="prose-stack">
+        <p class="data-label">Manuel de référence interactif · Horizon 2183</p>
+        <h1 class="hero-title">ALIEN, le jeu de rôle : Règles de survie et système complet</h1>
+        <p class="lede">
+          Tout ce qu’un joueur ou Maman doit maîtriser à la table : résolution sous stress du Year Zero Engine, spirale de la panique, blessures critiques D66, combat tactique et spatial, privations environnementales et règles étendues de campagne.
+        </p>
+      </div>
+
+      <div class="hero-meta-grid">
+        <div class="metric-tile">
+          <span class="data-label">Moteur de résolution</span>
+          <span class="metric-value">Year Zero (D6)</span>
+          <span class="metric-delta cyan">Réussite sur 6 · Panique sur 1 de stress</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Échelles de temps</span>
+          <span class="metric-value">Round · Tour · Quart</span>
+          <span class="metric-delta">5-10 s · 5-10 min · 5-10 h</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Seuil d’effondrement</span>
+          <span class="metric-value">0 Santé = Brisé</span>
+          <span class="metric-delta amber">Jet D66 + Test de Trépas</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Modes de jeu</span>
+          <span class="metric-value">Cinéma &amp; Campagne</span>
+          <span class="metric-delta">One-shot mortel ou Bac à sable</span>
+        </div>
+      </div>
+
+      <nav class="toc-nav" aria-label="Navigation rapide des chapitres">
+        <a class="toc-link" href="#modes">01 · Modes &amp; Thèmes</a>
+        <a class="toc-link" href="#tests-stress">02 · Tests &amp; Forçage</a>
+        <a class="toc-link" href="#panique">03 · Panique &amp; Soulagement</a>
+        <a class="toc-link" href="#sante-blessures">04 · Santé &amp; Blessures D66</a>
+        <a class="toc-link" href="#combat-temps">05 · Combat &amp; Temps</a>
+        <a class="toc-link" href="#survie">06 · Survie &amp; Périls</a>
+        <a class="toc-link" href="#campagne">07 · Campagne &amp; Maman</a>
+      </nav>
+    </header>
+
+    <!-- CHAPITRE 01 -->
+    <section id="modes" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="data-label">01 · Cadre de jeu</span>
+        <h2 class="section-title">Deux rythmes distincts pour explorer la Frontière de 2183</h2>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="prose-stack">
+          <p>
+            Dans l’univers d’ALIEN, les joueurs incarnent des individus ordinaires et remplaçables — camionneurs de l’espace, Marines Coloniaux de l’USCMC, colons ou agents de grandes compagnies comme Weyland-Yutani — face à l’immensité hostile de la Bordure Extérieure et des Confins de la Branche Américaine. Un joueur particulier, baptisé <strong>Maman</strong> (le meneur de jeu), met en scène l’environnement, les PNJ et les créatures.
+          </p>
+          <p>
+            Chaque partie mêle trois thèmes directeurs : <strong>l’horreur spatiale</strong> (huis clos, peur du corps parasité), <strong>la SF d’action</strong> (affrontements brefs et sanglants) et <strong>l’émerveillement</strong> (vestiges antiques, question des origines, cultes tels que l’Église de l’Immaculée Incubation). Le tout baigne dans une esthétique <strong>rétrofuturiste</strong> inspirée des années 1970 : écrans cathodiques, vaisseaux semblables à des raffineries industrielles, tuyaux qui fuient et combinaisons encombrantes.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Critère</th>
+                <th>Mode Cinéma</th>
+                <th>Mode Campagne</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Format &amp; Durée</strong></td>
+                <td>Scénario bouclé en une séance (ou quelques séances structurées en Actes).</td>
+                <td>Jeu continu en bac à sable sur de nombreuses séances (5 à 6+ et au-delà).</td>
+              </tr>
+              <tr>
+                <td><strong>Personnages</strong></td>
+                <td>Prétirés avec nom, équipement de départ et <em>Objectifs personnels</em> secrets.</td>
+                <td>Création complète (carrière, talent, foyer/vaisseau), évolution par PX.</td>
+              </tr>
+              <tr>
+                <td><strong>Enjeux &amp; Conflits</strong></td>
+                <td>Urgence vitale immédiate ; <em>Joueur contre Joueur</em> fréquent (le traître devient PNJ).</td>
+                <td>Chances de survie meilleures ; trames de Camionneurs, Marines ou Colons.</td>
+              </tr>
+              <tr>
+                <td><strong>Récompenses</strong></td>
+                <td><strong>Points de Récit</strong> en fin d’acte (et <em>Cartes d’Histoire</em> secrètes dans certains scénarios).</td>
+                <td><strong>Points d’Expérience (PX)</strong> dépensés entre les séances pour progresser.</td>
+              </tr>
+              <tr>
+                <td><strong>Xénomorphes</strong></td>
+                <td>Au cœur de l’intrigue pour recréer la tension dramatique des films.</td>
+                <td>Réservés aux occasions spéciales ; priorité aux rivaux humains, agents et faune.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 02 -->
+    <section id="tests-stress" class="chapter rule-top reveal">
+      <div class="chapter-head">
+        <span class="data-label">02 · Mécaniques de base</span>
+        <h2 class="section-title">Plus la tension monte, plus vous êtes performant — jusqu’à l’étincelle de panique</h2>
+      </div>
+
+      <div class="split-balanced">
+        <div class="prose-stack">
+          <p>
+            Ne lancez les dés que dans les situations dramatiques où la survie est en jeu. Votre réserve de D6 se compose des <strong>dés de base</strong> (<code>Attribut + Compétence</code> + modificateurs) auxquels s’ajoutent autant de <strong>dés de stress</strong> que votre <strong>Niveau de Stress actuel</strong>.
+          </p>
+          <ul class="rule-list">
+            <li><strong>Réussite (6) :</strong> Un seul <code>6</code> (sur un dé de base ou de stress) suffit à réussir. Chaque <code>6</code> supplémentaire offre une <strong>action d’éclat</strong> : donner un <code>6</code> à un allié dans la même situation, obtenir <code>+1</code> à un test ultérieur lié, ou impressionner un tiers.</li>
+            <li><strong>Forcer un test :</strong> Après un échec (ou pour chercher plus de <code>6</code>), vous pouvez relancer tous les dés n’ayant affiché ni <code>6</code> ni symbole de panique. Votre Niveau de Stress augmente de <strong>+1 avant la relance</strong> (vous ajoutez donc un dé de stress). Un test ne se force qu’<strong>une seule fois</strong> (sauf talents <em>Cran</em>, <em>Dépassement de soi</em>, <em>Téméraire</em> ou <em>Curiosité</em>).</li>
+            <li><strong>Symbole de Panique (1 sur dé de stress) :</strong> Si un dé de stress affiche <code>1</code>, il est impossible de forcer le test et vous devez aussitôt effectuer un <strong>test de Panique</strong>. Si vous tiriez avec une arme à munitions limitées, votre chargeur est vide après le tir.</li>
+            <li><strong>Une seule chance &amp; Androïdes :</strong> Hors combat, impossible de retenter indéfiniment une action échouée sans changer de méthode ou de contexte. Les <strong>androïdes</strong> n’ont jamais de Niveau de Stress, ne paniquent pas et ne peuvent pas forcer leurs tests.</li>
+          </ul>
+        </div>
+
+        <!-- INTERACTIVE TOOL 1: DICE & STRESS SIMULATOR + PROBABILITY CURVE -->
+        <div class="panel card-wrapper">
+          <div class="prose-stack">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <h3 class="subhead">Simulateur de Test &amp; Courbe de Risque</h3>
+              <span class="status-chip cyan" id="sim-pool-badge">Réserve : 5 Base + 2 Stress</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="field">
+                <label for="sim-attr">Attribut (1–5)</label>
+                <input type="number" id="sim-attr" min="1" max="5" value="3" oninput="onDiceConfigChange()">
+              </div>
+              <div class="field">
+                <label for="sim-skill">Compétence (0–5)</label>
+                <input type="number" id="sim-skill" min="0" max="5" value="2" oninput="onDiceConfigChange()">
+              </div>
+              <div class="field">
+                <label for="sim-mod">Modif. (-3 à +3)</label>
+                <input type="number" id="sim-mod" min="-3" max="3" value="0" oninput="onDiceConfigChange()">
+              </div>
+              <div class="field">
+                <label for="sim-stress">Stress actuel (0–10)</label>
+                <input type="number" id="sim-stress" min="0" max="10" value="2" oninput="onDiceConfigChange()">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <label class="checkbox-field">
+                <input type="checkbox" id="sim-ammo" onchange="onDiceConfigChange()">
+                <span>Arme à munitions limitées</span>
+              </label>
+              <label class="checkbox-field">
+                <input type="checkbox" id="sim-android" onchange="onDiceConfigChange()">
+                <span>PJ Androïde (sans stress)</span>
+              </label>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="rollDicePool()">
+                <i data-lucide="dices" aria-hidden="true"></i>
+                <span>Lancer les dés</span>
+              </button>
+              <button type="button" class="btn btn-warning" id="btn-push-roll" onclick="pushDicePool()" disabled>
+                <i data-lucide="flame" aria-hidden="true"></i>
+                <span>Forcer le test (+1 Stress)</span>
+              </button>
+              <button type="button" class="btn" onclick="resetDicePool()">Réinitialiser</button>
+            </div>
+
+            <div class="well">
+              <div class="data-label" style="margin-bottom:var(--space-sm);">Résultat du lancer</div>
+              <div class="dice-tray" id="dice-tray">
+                <span class="muted" style="font-size:0.9375rem;">Configurez votre réserve puis cliquez sur « Lancer les dés ».</span>
+              </div>
+              <p id="dice-verdict" style="margin-top:var(--space-sm); font-size:0.9375rem; color:var(--on-surface-variant);">
+                En attente d’un jet de compétence.
+              </p>
+            </div>
+
+            <div>
+              <div class="data-label" style="margin-bottom:var(--space-xs);">Probabilité selon le Niveau de Stress (pour votre base actuelle)</div>
+              <div class="chart-box">
+                <canvas id="stress-prob-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 03 -->
+    <section id="panique" class="chapter rule-top reveal">
+      <div class="chapter-head">
+        <span class="data-label">03 · Psychologie sous pression</span>
+        <h2 class="section-title">La Panique annule l’action et se propage par contagion</h2>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="prose-stack">
+          <div class="panel">
+            <div class="prose-stack">
+              <h3 class="subhead">Ce qui fait monter le Stress (+1)</h3>
+              <ul class="rule-list">
+                <li>Forcer un test de compétence ou tirer une rafale automatique.</li>
+                <li>Subir au moins 1 point de dégâts, une attaque qui vous cloue sur place ou une blessure critique.</li>
+                <li>Souffrir de privations (sommeil, nourriture, eau) ou porter un coup de grâce.</li>
+                <li>Un scientifique échoue à <em>Analyser</em> une relique/créature.</li>
+                <li>Trahison d’un coéquipier, découverte qu’un proche est un androïde, ou rencontre d’une créature extraterrestre inconnue.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="prose-stack">
+              <h3 class="subhead">Calmer la Panique &amp; Soulager le Stress</h3>
+              <ul class="rule-list">
+                <li><strong>Arrêter une panique active :</strong> Un allié réussit un test de <strong>COMMANDEMENT</strong> (action lente), vous tombez <em>Brisé</em>, ou un Tour complet (5–10 min) s’écoule.</li>
+                <li><strong>Se reposer :</strong> 1 Tour complet (5–10 min) dans une zone sûre sans aucun test réduit le Stress de <strong>-1</strong> (impossible en combat spatial, ou si Affamé / Gelé).</li>
+                <li><strong>Objet fétiche :</strong> Interagir avec lui (action lente, 1×/Acte en Cinéma ou 1×/séance en Campagne) réduit le Stress de <strong>-1</strong>.</li>
+                <li><strong>Talent Analyse &amp; Drogues :</strong> Un test d’Analyse réussi réduit le Stress des autres PJ à portée Courte de -1.</li>
+                <li><strong>Trauma permanent :</strong> Si vous obtenez <strong>13+</strong> à un test de Panique, faites un test d’EMPATHIE (attribut seul) en fin de séance : en cas de succès, vous développez un trauma mental permanent.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE TOOL 2: PANIC RESOLVER & TABLE -->
+        <div class="panel">
+          <div class="prose-stack">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <h3 class="subhead">Résolveur de Panique (1D6 + Stress)</h3>
+              <div class="btn-row">
+                <button type="button" class="btn btn-active" id="btn-panic-ground" onclick="setPanicMode('ground')">Combat au sol</button>
+                <button type="button" class="btn" id="btn-panic-space" onclick="setPanicMode('space')">Combat spatial</button>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="field">
+                <label for="panic-stress-input">Niveau de Stress (0–10)</label>
+                <input type="number" id="panic-stress-input" min="0" max="10" value="2" oninput="syncPanicStress(this.value)">
+              </div>
+              <div class="field">
+                <label for="panic-prev-select">Panique déjà active ?</label>
+                <select id="panic-prev-select">
+                  <option value="0">Aucune (premier test)</option>
+                  <option value="7">7 — Tressaillement nerveux</option>
+                  <option value="8">8 — Tremblement</option>
+                  <option value="9">9 — Objet lâché</option>
+                  <option value="10">10 — Figé</option>
+                  <option value="11">11 — Tous aux abris</option>
+                  <option value="12">12 — Hurlement</option>
+                  <option value="13">13 — Fuite</option>
+                  <option value="14">14 — Psychose</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="rollPanicTest()">
+                <i data-lucide="alert-triangle" aria-hidden="true"></i>
+                <span>Tester la Panique</span>
+              </button>
+            </div>
+
+            <div class="well" id="panic-result-box">
+              <span class="data-label">Dernier jet de Panique</span>
+              <p id="panic-result-text" style="margin-top:var(--space-xs); color:var(--on-surface-variant);">
+                Règle d’escalade : à 10+, l’action déclencheuse est annulée. Si vous paniquez déjà (7+) et obtenez moins ou égal, l’effet monte d’un cran au-dessus du précédent.
+              </p>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Score</th>
+                    <th>Effet</th>
+                    <th>Conséquences</th>
+                  </tr>
+                </thead>
+                <tbody id="panic-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 04 -->
+    <section id="sante-blessures" class="chapter rule-top reveal">
+      <div class="chapter-head">
+        <span class="data-label">04 · Santé &amp; Trauma corporel</span>
+        <h2 class="section-title">À 0 point de Santé, le personnage est Brisé et risque la mort sur D66</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel prose-stack">
+          <h3 class="subhead">Santé, Protection et État Brisé</h3>
+          <p>
+            Votre <strong>Santé de départ</strong> égale votre attribut <strong>FORCE</strong>. Lorsqu’une attaque touche, lancez un nombre de dés de base égal à votre <strong>Protection</strong> (armure + abri additionnés, sans action) : chaque <code>6</code> annule 1 point de dégâts. Hors état Brisé, le repos restaure <strong>1 Santé par Tour</strong>.
+          </p>
+          <p>
+            À <strong>0 Santé</strong>, vous êtes <strong>Brisé</strong> : incapable d’agir ou de lancer des dés, vous subissez aussitôt un jet de <strong>Blessure Critique (D66)</strong>. Toute nouvelle blessure subie en étant Brisé inflige une autre blessure critique.
+          </p>
+        </div>
+
+        <div class="panel prose-stack">
+          <h3 class="subhead">Soins Médicaux &amp; Test de Trépas</h3>
+          <p>
+            Un test de <strong>SOINS MÉDICAUX (Empathie)</strong> remet un allié Brisé sur pied avec autant de Santé que de <code>6</code> obtenus. Face à une blessure <strong>fatale</strong>, il faut réussir un second test avant la limite de temps et avant de rater un <strong>test de Trépas</strong> (ENDURANCE pure, sans stress ni forçage).
+          </p>
+          <p>
+            Chaque secouriste n’a droit qu’à <strong>un seul essai</strong> (sauf équipement supérieur comme le médipod Pauling 1080i, niveau 10). Les auto-soins après récupération naturelle subissent <strong>-2</strong>. Des soins quotidiens réduisent la convalescence de moitié.
+          </p>
+        </div>
+
+        <div class="panel prose-stack">
+          <h3 class="subhead">Androïdes &amp; Sang Acide Xénomorphe</h3>
+          <p>
+            Un <strong>androïde</strong> Brisé tire sur une table dédiée (<strong>1D6</strong>), ignore le stress et les tests de Trépas, et continue d’agir sauf en cas d’<em>Arrêt du système</em>. Il se répare en <strong>1 Quart</strong> via <strong>COMTECH</strong>.
+          </p>
+          <p>
+            Les <strong>Xénomorphes</strong> à 0 Santé tirent aussi sur <strong>1D6</strong> (feinte de mort, réflexe désespéré, dernier souffle…). Toute blessure non causée par le feu provoque une <strong>Éclaboussure d’acide</strong> au Contact (niveau d’acide + dégâts subis en dés de base, rongeant les armures de 1 par <code>6</code>).
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TOOL 3: CRITICAL INJURIES EXPLORER -->
+      <div class="panel">
+        <div class="prose-stack">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3 class="subhead">Référentiel &amp; Tirage des Blessures Critiques</h3>
+            <button type="button" class="btn btn-primary" onclick="rollCriticalInjury()">
+              <i data-lucide="heart-pulse" aria-hidden="true"></i>
+              <span id="crit-roll-btn-label">Tirer une blessure (D66)</span>
+            </button>
+          </div>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="crit-category">Catégorie / Table</label>
+              <select id="crit-category" onchange="renderCritTable()">
+                <option value="human-all">Humains (D66 — Toutes)</option>
+                <option value="human-nonfatal">Humains — Non fatales</option>
+                <option value="human-fatal">Humains — Fatales &amp; Mort instantanée</option>
+                <option value="android">Androïdes (1D6)</option>
+                <option value="xeno">Xénomorphes (1D6)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="crit-search">Rechercher un effet ou mot-clé</label>
+              <input type="text" id="crit-search" placeholder="Ex : artère, mobilité, permanent, acide..." oninput="renderCritTable()">
+            </div>
+          </div>
+
+          <div class="well" id="crit-drawn-box" style="display:none;">
+            <span class="data-label">Blessure tirée</span>
+            <p id="crit-drawn-text" style="margin-top:var(--space-xs);"></p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jet</th>
+                  <th>Blessure</th>
+                  <th>Fatale</th>
+                  <th>Limite</th>
+                  <th>Effets en jeu &amp; Guérison</th>
+                </tr>
+              </thead>
+              <tbody id="crit-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 05 -->
+    <section id="combat-temps" class="chapter rule-top reveal">
+      <div class="chapter-head">
+        <span class="data-label">05 · Temps, Espace &amp; Conflits</span>
+        <h2 class="section-title">De la seconde du Round au combat spatial en quatre phases</h2>
+      </div>
+
+      <div class="split-balanced">
+        <div class="prose-stack">
+          <div class="panel prose-stack">
+            <h3 class="subhead">Les 3 Unités de Temps</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Unité</th>
+                    <th>Durée</th>
+                    <th>Usage principal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Round</strong></td>
+                    <td class="num">5–10 sec</td>
+                    <td>Combat au corps à corps et à distance, exposition au vide.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tour</strong></td>
+                    <td class="num">5–10 min</td>
+                    <td>Mode discret (max 2 zones/Tour), repos (-1 Stress / +1 Santé), combat spatial.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Quart</strong></td>
+                    <td class="num">5–10 h</td>
+                    <td>Récupération, sommeil, enseignement, réparations majeures, élimination des Rads (4 Quarts/jour).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel prose-stack">
+            <h3 class="subhead">Initiative, Actions &amp; Décompression</h3>
+            <ul class="rule-list">
+              <li><strong>Initiative (1–10) :</strong> Chaque combattant pioche une carte numérotée de 1 à 10 (ordre croissant). Les PJ capables de communiquer peuvent échanger leur carte en début de combat ou de Round.</li>
+              <li><strong>Budget par Round :</strong> <strong>1 Action lente + 1 Action rapide</strong>, ou <strong>2 Actions rapides</strong>. Recharger une arme vide ou administrer les premiers soins exige une action lente ; dégainer (sauf talent <em>Vif comme l’éclair</em>), courir ou bloquer/esquiver en réaction consomme une action rapide.</li>
+              <li><strong>Décompression explosive :</strong> Tirer près de la coque d’un vaisseau expose à une balle perdue infligeant ses dégâts à la cloison (vaisseau civil standard = Protection 6).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE TOOL 4: ACTION & SPATIAL PLANNER + RANGE SVG -->
+        <div class="panel prose-stack">
+          <h3 class="subhead">Planificateur d’Échelle de Jeu</h3>
+          <div class="btn-row">
+            <button type="button" class="btn btn-active" id="mode-btn-round" onclick="selectTimeMode('round')">Combat au sol (Round)</button>
+            <button type="button" class="btn" id="mode-btn-tour" onclick="selectTimeMode('tour')">Mode Discret (Tour)</button>
+            <button type="button" class="btn" id="mode-btn-space" onclick="selectTimeMode('space')">Combat Spatial (Tour)</button>
+          </div>
+
+          <div class="well" id="time-mode-detail"></div>
+
+          <div class="prose-stack">
+            <span class="data-label">Échelle des Portées &amp; Zones (Plan tactique)</span>
+            <div class="schematic-box">
+              <svg viewBox="0 0 640 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma des cinq portées tactiques dans ALIEN RPG">
+                <rect x="8" y="16" width="624" height="104" rx="8" class="svg-frame"/>
+                <line x1="56" y1="64" x2="584" y2="64" class="svg-axis"/>
+                <!-- Nodes -->
+                <circle cx="56" cy="64" r="10" class="svg-node-contact"/>
+                <text x="56" y="40" text-anchor="middle" class="svg-title">CONTACT</text>
+                <text x="56" y="94" text-anchor="middle" class="svg-sub">Corps à corps</text>
+
+                <circle cx="176" cy="64" r="8" class="svg-node-short"/>
+                <text x="176" y="40" text-anchor="middle" class="svg-title">COURTE</text>
+                <text x="176" y="94" text-anchor="middle" class="svg-sub">Même zone</text>
+
+                <circle cx="306" cy="64" r="8" class="svg-node-medium"/>
+                <text x="306" y="40" text-anchor="middle" class="svg-title">MOYENNE</text>
+                <text x="306" y="94" text-anchor="middle" class="svg-sub">≤ 25 m (adj.)</text>
+
+                <circle cx="446" cy="64" r="8" class="svg-node-long"/>
+                <text x="446" y="40" text-anchor="middle" class="svg-title">LONGUE</text>
+                <text x="446" y="94" text-anchor="middle" class="svg-sub">≤ 100 m (4 zones)</text>
+
+                <circle cx="584" cy="64" r="8" class="svg-node-extreme"/>
+                <text x="584" y="40" text-anchor="middle" class="svg-title">EXTRÊME</text>
+                <text x="584" y="94" text-anchor="middle" class="svg-sub">≤ 1 km / 8 z. espace</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 06 -->
+    <section id="survie" class="chapter rule-top reveal">
+      <div class="chapter-head">
+        <span class="data-label">06 · Survie &amp; Environnement hostile</span>
+        <h2 class="section-title">L’asphyxie, le froid et la faim tuent aussi sûrement qu’un Xénomorphe</h2>
+      </div>
+
+      <div class="split-asymmetric">
+        <!-- INTERACTIVE TOOL 5: CONSUMABLES RESERVE TESTER -->
+        <div class="panel prose-stack">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3 class="subhead">Testeur de Réserve (Consommables)</h3>
+            <span class="status-chip amber" id="reserve-status-chip">Réserve : 4</span>
+          </div>
+          <p>
+            L’<strong>Air</strong>, l’<strong>Eau</strong>, la <strong>Nourriture</strong> et l’<strong>Énergie</strong> sont suivis par une valeur de <strong>Réserve</strong> (comptée lorsque la pénurie frappe). À intervalle régulier, lancez autant de dés de stress que votre Réserve (maximum 6) : chaque <code>1</code> baisse la Réserve de 1 point.
+          </p>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="reserve-resource">Ressource testée</label>
+              <select id="reserve-resource" onchange="onReserveConfigChange()">
+                <option value="Air">Air (combinaison / compartiment)</option>
+                <option value="Eau">Eau potable</option>
+                <option value="Nourriture">Rations alimentaires</option>
+                <option value="Énergie">Énergie / Batteries</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reserve-level">Niveau de Réserve (0–8)</label>
+              <input type="number" id="reserve-level" min="0" max="8" value="4" oninput="onReserveConfigChange()">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="rollReserveTest()">
+              <i data-lucide="wind" aria-hidden="true"></i>
+              <span>Tester la Réserve</span>
+            </button>
+          </div>
+
+          <div class="well">
+            <div class="dice-tray" id="reserve-dice-tray">
+              <span class="muted" style="font-size:0.9375rem;">Cliquez sur « Tester la Réserve » pour simuler l’usure.</span>
+            </div>
+            <p id="reserve-verdict" style="margin-top:var(--space-sm); font-size:0.9375rem; color:var(--on-surface-variant);">
+              À 0, la ressource est épuisée : appliquez immédiatement l’état correspondant.
+            </p>
+          </div>
+        </div>
+
+        <!-- HAZARDS GRID -->
+        <div class="card-grid">
+          <div class="panel prose-stack">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 class="subhead">États de privation</h3>
+              <span class="status-chip error">Bloque le repos</span>
+            </div>
+            <ul class="rule-list">
+              <li><strong>Affamé (1 jour sans manger) :</strong> Aucune récupération de Santé ni de Stress. Test d’ENDURANCE quotidien : échec = 1 dégât + Stress +1. Si Brisé, test de Trépas quotidien (les Soins Médicaux ne fonctionnent pas, seule la nourriture sauve).</li>
+              <li><strong>Gelé / Déshydraté :</strong> Tests d’ENDURANCE réguliers pour éviter 1 dégât + Stress +1 ; empêche de soulager le stress.</li>
+              <li><strong>Épuisé :</strong> Disparaît dès que vous dormez au moins 1 Quart complet.</li>
+            </ul>
+          </div>
+
+          <div class="panel prose-stack">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 class="subhead">Vide spatial &amp; Chutes</h3>
+              <span class="status-chip cyan">Tests par Round</span>
+            </div>
+            <ul class="rule-list">
+              <li><strong>Sans protection dans le vide :</strong> Test d’ENDURANCE automatique chaque Round (<code>0</code> au 1er Round, <code>-1</code> au 2e, <code>-2</code> au 3e…). Un échec fait tomber à <strong>0 Santé</strong> (sans blessure critique) et impose un test de Trépas chaque Round.</li>
+              <li><strong>Enfiler une combinaison en urgence :</strong> 1 action lente + test de MOBILITÉ.</li>
+              <li><strong>Chute :</strong> Dégâts = moitié de la hauteur en mètres (arrondi inf.). Test de MOBILITÉ pour réduire de 1 par <code>6</code> ; l’armure protège.</li>
+            </ul>
+          </div>
+
+          <div class="panel prose-stack">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 class="subhead">Maladies &amp; Radiations</h3>
+              <span class="status-chip amber">Virulence &amp; Rads</span>
+            </div>
+            <ul class="rule-list">
+              <li><strong>Infection :</strong> Test d’ENDURANCE contre la Virulence (3 = courante, 6 = mortelle). Contre un agent neurotoxique sans HAZMAT : ENDURANCE -3 chaque Round (1 dégât + Stress +1 continu).</li>
+              <li><strong>Radiations (Rads) :</strong> Pas de guérison en zone irradiée. À l’abri, éliminez <strong>1 Rad par Quart</strong> — mais lancez 1 dé de stress à chaque fois : un <code>1</code> rend ce Rad <strong>permanent</strong> à vie.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 07 -->
+    <section id="campagne" class="chapter rule-top reveal">
+      <div class="chapter-head">
+        <span class="data-label">07 · Règles étendues &amp; Campagne</span>
+        <h2 class="section-title">Progression des personnages, flotte de véhicules et boîte à outils de Maman</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel prose-stack">
+          <h3 class="subhead">Progression par PX &amp; Équipement</h3>
+          <p>
+            Les <strong>PX (Points d’Expérience)</strong> ne se dépensent qu’entre deux séances : <strong>5 PX</strong> permettent d’augmenter une compétence de +1 ou d’en apprendre une nouvelle au niveau 1 (à condition de l’avoir réussie en jeu ou reçue d’un instructeur pendant un Quart).
+          </p>
+          <p>
+            En début de campagne, votre carrière fixe votre 1er talent (parmi 3), votre argent (dollars AU / coloniaux W-Y, yens E3M, yuens UPP) et vos armes (toujours fournies avec <strong>2 recharges complètes</strong>). Les objets lourds occupent 2 à 4 lignes d’inventaire ; les légers 1/2 ou 1/4 de ligne.
+          </p>
+        </div>
+
+        <div class="panel prose-stack">
+          <h3 class="subhead">Trois Trames &amp; Mondes sur mesure</h3>
+          <p>
+            Le Mode Campagne s’articule autour de trois cadres : <strong>Camionneurs de l’espace</strong> (fret de minerais, pétrole, nourriture ou fertilisant), <strong>Marines Coloniaux</strong> (escouades de l’USCMC, grades définissant le poste tactique) et <strong>Colons de la Frontière</strong> (contrats de sous-traitance corporatiste, isolement à plusieurs semaines de réponse coloniale).
+          </p>
+          <p>
+            Les règles étendues de <em>Building Better Worlds</em> permettent de générer des systèmes stellaires complets (type d’étoile de O/B bleue chaude à naine rouge froide, référence Sol classe G à 6 000 °C), planètes à régions multiples et ressources exploitables.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE TOOL 6: CAMPAIGN ENCOUNTER & CARGO GENERATOR -->
+        <div class="panel prose-stack">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3 class="subhead">Générateur spatial (D66)</h3>
+            <button type="button" class="btn btn-primary" onclick="rollSpaceEncounter()">
+              <i data-lucide="radar" aria-hidden="true"></i>
+              <span>Sonder le secteur</span>
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="sector-zone">Secteur traversé en hyperespace</label>
+            <select id="sector-zone">
+              <option value="0">Noyau / Systèmes colonisés établis (Modif. 0)</option>
+              <option value="-3">Bordure Extérieure / Frontière (Modif. -3 aux dizaines)</option>
+              <option value="-5">Espace non cartographié (Modif. -5 aux dizaines)</option>
+            </select>
+          </div>
+
+          <div class="well">
+            <div class="data-label">Rapport des senseurs</div>
+            <p id="encounter-output" style="margin-top:var(--space-xs); color:var(--on-surface-variant);">
+              Un résultat de 6 ou moins (après modificateur sur le D6 des dizaines) indique un transit sans rencontre.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TOOL 7: SORTABLE VEHICLES & GEAR TABLE -->
+      <div class="panel prose-stack">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="subhead">Comparatif des Véhicules &amp; Équipements spécialisés</h3>
+          <span class="data-label">Cliquez sur un en-tête pour trier</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="sortable" onclick="sortVehicles('name')">Véhicule</th>
+                <th class="sortable num" onclick="sortVehicles('passengers')">Passagers</th>
+                <th class="sortable num" onclick="sortVehicles('handling')">Maniabilité</th>
+                <th class="sortable num" onclick="sortVehicles('speed')">Vitesse</th>
+                <th class="sortable num" onclick="sortVehicles('hull')">Coque</th>
+                <th class="sortable num" onclick="sortVehicles('armor')">Protection</th>
+                <th class="sortable num" onclick="sortVehicles('cost')">Coût ($)</th>
+              </tr>
+            </thead>
+            <tbody id="vehicles-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE GM TOOLKIT -->
+      <details class="panel">
+        <summary>
+          <span>Les 8 Principes de Maman &amp; Les 3 Étapes de la Peur (Guide du MJ)</span>
+          <span class="status-chip cyan">Section Maman</span>
+        </summary>
+        <div class="details-body">
+          <div class="split-balanced">
+            <div class="prose-stack">
+              <span class="data-label">Les 8 principes directeurs</span>
+              <ol class="rule-list">
+                <li><strong>Brodez à partir des films :</strong> Puisez dans l’imagerie industrielle du <em>Nostromo</em> ou la tension militaire d’<em>Aliens</em>.</li>
+                <li><strong>Limitez leurs ressources :</strong> Toujours une combinaison ou une charge de moins que nécessaire pour forcer les choix.</li>
+                <li><strong>Restez dans l’ombre :</strong> Suggérez la menace sans la montrer trop tôt.</li>
+                <li><strong>Faites monter la pression :</strong> Démarrez lentement puis accélérez toutes les complications à la fois.</li>
+                <li><strong>Provoquez d’horribles morts :</strong> Rendez chaque fin mémorable pour élever la tension des survivants.</li>
+                <li><strong>Dévoilez tout un univers :</strong> Alternez l’horreur avec la grandeur cosmique et les mystères anciens.</li>
+                <li><strong>Laissez-les respirer :</strong> Offrez des pauses trompeuses pour qu’ils baissent la garde.</li>
+                <li><strong>Fournissez de quoi remplir les objectifs :</strong> Utilisez leurs buts personnels et leur humanité contre eux.</li>
+              </ol>
+            </div>
+            <div class="prose-stack">
+              <span class="data-label">Progression dramatique : Angoisse, Terreur, Horreur</span>
+              <div class="well prose-stack">
+                <p><strong>1. L’Angoisse :</strong> L’impression qu’un malheur approche sans savoir quoi (un sas activé alors que tout le monde est sur la passerelle, des traces de sang, le chat disparu).</p>
+                <p><strong>2. La Terreur :</strong> On sait que la catastrophe est imminente et on est impuissant (un sifflement au-dessus de sa tête, quelqu’un qui tambourine derrière la trappe).</p>
+                <p><strong>3. L’Horreur :</strong> La révélation frontale, brutale et viscérale du monstre ou de l’infection.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="rule-top" style="padding-bottom: var(--space-xl);">
+      <p class="data-label" style="margin-bottom: var(--space-xs);">Sources compilées</p>
+      <p class="muted" style="font-size: 0.875rem; max-width: 80ch;">
+        Synthèse rédigée d’après les règles et suppléments d’<em>ALIEN, le jeu de rôle</em> : Livre de base (Free League Publishing / Arkhane Asylum Publishing), <em>Manuel de terrain des Marines Coloniaux</em>, <em>Le Chariot des dieux</em>, <em>Building Better Worlds</em>, <em>Heart of Darkness</em> et <em>Destroyer of Worlds</em>.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ===========================
+       1. DONNÉES DE RÉFÉRENCE
+       =========================== */
+    const PANIC_TABLE_GROUND = [
+      { range: `1–6`, min: 1, max: 6, title: `Je tiens le coup`, effect: `Vous parvenez à maîtriser vos nerfs. Tout juste.`, tier: `safe` },
+      { range: `7`, min: 7, max: 7, title: `Tressaillement nerveux`, effect: `Votre Niveau de Stress et celui des PJ amicaux à portée COURTE augmentent de +1.`, tier: `warn` },
+      { range: `8`, min: 8, max: 8, title: `Tremblement`, effect: `Malus de -2 à tous les tests d’AGILITÉ jusqu’à la fin de la panique.`, tier: `warn` },
+      { range: `9`, min: 9, max: 9, title: `Objet lâché`, effect: `Vous lâchez une arme ou un objet important choisi par Maman. Stress +1.`, tier: `warn` },
+      { range: `10`, min: 10, max: 10, title: `Figé`, effect: `Action annulée. Paralysé 1 Round (perte de l’action lente suivante). Stress +1 (soi et PJ amicaux à portée COURTE).`, tier: `danger` },
+      { range: `11`, min: 11, max: 11, title: `Tous aux abris !`, effect: `Action annulée. Prochaine action pour fuir et se mettre à couvert (Mobilité permise si ennemi au Contact). Stress -1 pour vous, +1 pour alliés à portée COURTE.`, tier: `danger` },
+      { range: `12`, min: 12, max: 12, title: `Hurlement`, effect: `Action annulée. Vous hurlez 1 Round (perte de l’action lente suivante). Stress -1 pour vous ; tout allié qui entend fait un test de Panique.`, tier: `danger` },
+      { range: `13`, min: 13, max: 13, title: `Fuite`, effect: `Action annulée. Fuite en lieu sûr, refus de combattre (aucun jet de Mobilité pour rompre le Contact). Stress -1 ; témoins font un test de Panique. Risque de Trauma permanent.`, tier: `critical` },
+      { range: `14`, min: 14, max: 14, title: `Psychose`, effect: `Action annulée. Vous attaquez immédiatement la personne ou créature la plus proche jusqu’à ce que l’un des deux soit Brisé. Témoins font un test de Panique. Risque de Trauma.`, tier: `critical` },
+      { range: `15+`, min: 15, max: 99, title: `Catatonie`, effect: `Action annulée. Vous vous écroulez, incapable de bouger ou de parler. Risque de Trauma permanent.`, tier: `critical` }
+    ];
+
+    const PANIC_TABLE_SPACE = [
+      { range: `1–6`, min: 1, max: 6, title: `Je tiens le coup`, effect: `Vous gardez votre sang-froid aux commandes malgré les alarmes.`, tier: `safe` },
+      { range: `7–9`, min: 7, max: 9, title: `Tension à bord`, effect: `Appliquez l’effet standard correspondant (7 : Tressaillement, 8 : Tremblement, 9 : Objet lâché).`, tier: `warn` },
+      { range: `10`, min: 10, max: 10, title: `Logorrhée hystérique à la comm.`, effect: `Vous criez ou jacassez dans l’intercom, bloquant toute communication. Votre Stress -1 ; tout allié qui entend gagne +1 Stress.`, tier: `danger` },
+      { range: `11–12`, min: 11, max: 12, title: `Paralysie`, effect: `Paralysé par l’angoisse pendant 1 Tour (perte de la prochaine action). Stress +1 pour vous et les PJ amicaux du même compartiment.`, tier: `danger` },
+      { range: `13`, min: 13, max: 13, title: `Sauve qui peut !`, effect: `Vous quittez votre poste pour une zone sûre du vaisseau. Votre Stress -1 ; les témoins font un test de Panique. Risque de Trauma permanent.`, tier: `critical` },
+      { range: `14+`, min: 14, max: 99, title: `Abandon du vaisseau`, effect: `Vous foncez vers la capsule de sauvetage la plus proche (ou le sas en combinaison) pour fuir le vaisseau. Témoins font un test de Panique. Risque de Trauma.`, tier: `critical` }
+    ];
+
+    const CRITICAL_INJURIES = [
+      { cat: `human`, code: `11`, name: `Essoufflé`, fatal: false, limit: `—`, effect: `Aucun effet durable. Guérison : immédiate.`, heal: `—` },
+      { cat: `human`, code: `12`, name: `Étourdi`, fatal: false, limit: `—`, effect: `Aucun effet durable. Guérison : immédiate.`, heal: `—` },
+      { cat: `human`, code: `13`, name: `Douleur atroce`, fatal: false, limit: `—`, effect: `Votre Niveau de Stress augmente de +1.`, heal: `—` },
+      { cat: `human`, code: `14`, name: `Cheville foulée`, fatal: false, limit: `—`, effect: `MOBILITÉ -2 et impossible de courir avant un test de SOINS MÉDICAUX.`, heal: `Soins` },
+      { cat: `human`, code: `15`, name: `Sang dans les yeux`, fatal: false, limit: `—`, effect: `OBSERVATION et COMBAT À DISTANCE -2 avant un test de SOINS MÉDICAUX.`, heal: `Soins` },
+      { cat: `human`, code: `16`, name: `Commotion cérébrale`, fatal: false, limit: `—`, effect: `MOBILITÉ -2 pendant la convalescence.`, heal: `D6 jours` },
+      { cat: `human`, code: `21`, name: `Oreille coupée`, fatal: false, limit: `—`, effect: `OBSERVATION -2 pendant la convalescence.`, heal: `D6 jours` },
+      { cat: `human`, code: `22`, name: `Orteils cassés`, fatal: false, limit: `—`, effect: `Courir devient une action lente.`, heal: `D6 jours` },
+      { cat: `human`, code: `23`, name: `Main cassée`, fatal: false, limit: `—`, effect: `Impossible d’utiliser cette main.`, heal: `D6 jours` },
+      { cat: `human`, code: `24`, name: `Dents cassées`, fatal: false, limit: `—`, effect: `MANIPULATION -2.`, heal: `D6 jours` },
+      { cat: `human`, code: `45*`, name: `Hémorragie interne`, fatal: true, limit: `1 Quart`, effect: `1 point de dégâts à chaque test de MOBILITÉ ou de COMBAT RAPPROCHÉ effectué.`, heal: `D6 jours` },
+      { cat: `human`, code: `46`, name: `Intestins percés`, fatal: true, limit: `1 Quart`, effect: `Provoque une Maladie de Virulence 6.`, heal: `2D6 jours` },
+      { cat: `human`, code: `51`, name: `Rein écrasé`, fatal: true, limit: `1 Jour`, effect: `Impossible de courir, ne peut que ramper, MOBILITÉ -2.`, heal: `2D6 jours` },
+      { cat: `human`, code: `52`, name: `Artère du bras ouverte`, fatal: true, mod: `-1`, limit: `1 Tour`, effect: `Soins Médicaux à -1. Impossible d’utiliser ce bras.`, heal: `D6 jours` },
+      { cat: `human`, code: `53`, name: `Artère de la jambe ouverte`, fatal: true, mod: `-1`, limit: `1 Tour`, effect: `Soins Médicaux à -1. Courir devient une action lente.`, heal: `D6 jours` },
+      { cat: `human`, code: `54`, name: `Bras sectionné`, fatal: true, mod: `-1`, limit: `1 Quart`, effect: `Soins Médicaux à -1. Impossible d’utiliser ce bras (Permanent).`, heal: `Permanent` },
+      { cat: `human`, code: `55`, name: `Jambe sectionnée`, fatal: true, mod: `-1`, limit: `1 Quart`, effect: `Soins Médicaux à -1. Ne peut que ramper (Permanent).`, heal: `Permanent` },
+      { cat: `human`, code: `63–66`, name: `Mort instantanée`, fatal: true, instant: true, limit: `Aucune`, effect: `Le personnage meurt sur le coup sans avoir droit à un test de Trépas.`, heal: `Fatal` },
+      { cat: `android`, code: `1`, name: `Rupture de la pompe à fluide`, fatal: false, limit: `1 Quart`, effect: `L’androïde perd sa prochaine action lente. Réparable par COMTECH.`, heal: `1 Quart` },
+      { cat: `android`, code: `2`, name: `Servos de la jambe détruits`, fatal: false, limit: `1 Quart`, effect: `Les deux jambes sont paralysées : l’androïde doit ramper. Réparable par COMTECH.`, heal: `1 Quart` },
+      { cat: `android`, code: `3`, name: `Servos du bras détruits`, fatal: false, limit: `1 Quart`, effect: `Bras paralysé et inutilisable jusqu’à réparation COMTECH.`, heal: `1 Quart` },
+      { cat: `android`, code: `4–6`, name: `Avarie grave / Arrêt du système`, fatal: false, limit: `1 Tour+`, effect: `En cas d’Arrêt du système : nécessite source d’énergie, 1 Tour et COMTECH pour réactivation (avec trauma mental permanent).`, heal: `1 Quart` },
+      { cat: `xeno`, code: `1`, name: `Indemne (ruse)`, fatal: false, limit: `—`, effect: `Le Xénomorphe feint la mort. Si attaqué ou à sa prochaine initiative, il regagne 1 Santé et attaque.`, heal: `—` },
+      { cat: `xeno`, code: `2`, name: `Blessé`, fatal: false, limit: `—`, effect: `Malus de -1 à la Vitesse (min 1) mais regagne 1 Santé. Sur 1–3 au D6 au début du Round, il tente de fuir.`, heal: `—` },
+      { cat: `xeno`, code: `3`, name: `Réflexe désespéré`, fatal: false, limit: `—`, effect: `Action rapide + lente immédiate hors tour : sur 1–3 fuit (regagne moitié Santé si succès) ; sur 4–6 attaque le plus proche (meurt s’il rate).`, heal: `—` },
+      { cat: `xeno`, code: `4`, name: `Dernier souffle`, fatal: true, limit: `1 Init.`, effect: `À sa prochaine initiative, essaie de tuer la victime la plus proche puis meurt (meurt aussitôt si blessé avant).`, heal: `Mort` },
+      { cat: `xeno`, code: `5–6`, name: `Tué sur le coup`, fatal: true, instant: true, limit: `—`, effect: `La créature est abattue définitivement. Attention aux éclaboussures d’acide si mort non causée par le feu.`, heal: `Mort` }
+    ];
+
+    const VEHICLES = [
+      { name: `Convoyeur aérien UD-4L Cheyenne`, passengers: 15, handling: 2, speed: 4, hull: 10, armor: 7, cost: 3100000 },
+      { name: `Traîneau Cargo WY-37B`, passengers: 3, handling: -1, speed: 3, hull: 12, armor: 4, cost: 800000 },
+      { name: `TPB M577`, passengers: 13, handling: 1, speed: 3, hull: 8, armor: 8, cost: 500000 },
+      { name: `Gyrocar Aerodyne`, passengers: 5, handling: 3, speed: 3, hull: 4, armor: 3, cost: 40000 },
+      { name: `Tracteur Daihotai (pressurisé)`, passengers: 4, handling: 0, speed: 2, hull: 6, armor: 4, cost: 17000 },
+      { name: `TTT Weyland NR-9`, passengers: 1, handling: 2, speed: 2, hull: 2, armor: 2, cost: 3000 }
+    ];
+
+    const TIME_MODES = {
+      round: {
+        title: `Combat au sol — Gestion en Rounds (5 à 10 secondes)`,
+        body: `Chaque combattant agit selon sa carte d’Initiative (1 à 10). À votre tour, dépensez 1 action lente + 1 action rapide (ou 2 actions rapides). Les actions en réaction (bloquer en Combat Rapproché ou esquiver avec le talent Esquive) consomment une action rapide hors tour.`
+      },
+      tour: {
+        title: `Mode Discret — Gestion en Tours (5 à 10 minutes)`,
+        body: `Exploration furtive sur le plan de zones : un PJ peut traverser et fouiller jusqu’à 2 zones par Tour. Examiner attentivement un terminal ou un équipement complexe consomme le Tour entier. Maman déplace secrètement les menaces pendant chaque Tour.`
+      },
+      space: {
+        title: `Combat Spatial — Tours en 4 Phases simultanées`,
+        body: `Seul le capitaine pioche une carte d’Initiative. Chaque vaisseau choisit ses actions secrètement et les exécute phase par phase : 1. Senseurs (verrouillage, extinction -1) → 2. Pilote (manœuvres et déplacement en fin de phase) → 3. Artilleur (tirs) → 4. Ingénieur (réparations, coupure moteurs -2). Pas d’actions d’éclat.`
+      }
+    };
+
+    const CARGO_LIST = [
+      `24 · Fertilisant (azote, potassium, phosphate)`,
+      `25–26 · Pétrole brut ou dérivés liquides`,
+      `31–32 · Nourriture en gros (soja, céréales, légumineuses)`,
+      `33–36 · Minerai brut (bauxite, galène, quartz aurifère, titane)`
+    ];
+
+    /* ===========================
+       2. ÉTAT & PERSISTANCE
+       =========================== */
+    let appState = {
+      attr: 3,
+      skill: 2,
+      mod: 0,
+      stress: 2,
+      ammo: false,
+      android: false,
+      reserve: 4,
+      reserveResource: `Air`,
+      panicMode: `ground`,
+      timeMode: `round`,
+      critCategory: `human-all`
+    };
+
+    let lastRoll = null;
+    let hasPushed = false;
+    let stressChart = null;
+    let vehicleSort = { key: `cost`, asc: false };
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore sandbox errors */
+        }
+      }
+    }
+
+    /* ===========================
+       3. SIMULATEUR DE DÉS & PROBA
+       =========================== */
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function computeBaseCount() {
+      const sum = Number(appState.attr) + Number(appState.skill) + Number(appState.mod);
+      return Math.max(1, sum);
+    }
+
+    function updatePoolBadge() {
+      const badge = document.getElementById(`sim-pool-badge`);
+      if (!badge) return;
+      const base = computeBaseCount();
+      const stress = appState.android ? 0 : appState.stress;
+      badge.textContent = `Réserve : ${base} Base + ${stress} Stress`;
+    }
+
+    function onDiceConfigChange() {
+      const attrEl = document.getElementById(`sim-attr`);
+      const skillEl = document.getElementById(`sim-skill`);
+      const modEl = document.getElementById(`sim-mod`);
+      const stressEl = document.getElementById(`sim-stress`);
+      const ammoEl = document.getElementById(`sim-ammo`);
+      const androidEl = document.getElementById(`sim-android`);
+
+      if (attrEl) appState.attr = Math.min(5, Math.max(1, parseInt(attrEl.value || 1, 10)));
+      if (skillEl) appState.skill = Math.min(5, Math.max(0, parseInt(skillEl.value || 0, 10)));
+      if (modEl) appState.mod = Math.min(3, Math.max(-3, parseInt(modEl.value || 0, 10)));
+      if (stressEl) appState.stress = Math.min(10, Math.max(0, parseInt(stressEl.value || 0, 10)));
+      if (ammoEl) appState.ammo = Boolean(ammoEl.checked);
+      if (androidEl) appState.android = Boolean(androidEl.checked);
+
+      const panicInput = document.getElementById(`panic-stress-input`);
+      if (panicInput) panicInput.value = appState.stress;
+
+      updatePoolBadge();
+      updateProbabilityChart();
+      saveAppState();
+    }
+
+    function rollSingleD6() {
+      return Math.floor(Math.random() * 6) + 1;
+    }
+
+    function renderDiceOutcome() {
+      const tray = document.getElementById(`dice-tray`);
+      const verdict = document.getElementById(`dice-verdict`);
+      const pushBtn = document.getElementById(`btn-push-roll`);
+      if (!tray || !verdict || !lastRoll) return;
+
+      let html = ``;
+      lastRoll.base.forEach(function (val) {
+        const cls = val === 6 ? `die is-success` : `die`;
+        html += `<div class="${cls}"><span>${val}</span><span class="die-tag">Base</span></div>`;
+      });
+      lastRoll.stress.forEach(function (val) {
+        let cls = `die stress`;
+        if (val === 6) cls = `die stress is-success`;
+        else if (val === 1) cls = `die stress is-panic`;
+        html += `<div class="${cls}"><span>${val}</span><span class="die-tag">Stress</span></div>`;
+      });
+      tray.innerHTML = html;
+
+      const successes = lastRoll.base.filter(function (v) { return v === 6; }).length +
+                        lastRoll.stress.filter(function (v) { return v === 6; }).length;
+      const panics = lastRoll.stress.filter(function (v) { return v === 1; }).length;
+
+      const parts = [];
+      if (successes > 0) {
+        parts.push(`<strong>Réussite (${successes} six)</strong>`);
+        if (successes > 1) {
+          parts.push(`${successes - 1} action(s) d’éclat disponible(s)`);
+        }
+      } else {
+        parts.push(`<strong>Échec (aucun 6)</strong>`);
+      }
+
+      if (panics > 0) {
+        parts.push(`<span class="verdict-panic">PANIQUE DÉCLENCHÉE (${panics} × 1 sur dé de stress) — Forçage impossible</span>`);
+        if (appState.ammo) {
+          parts.push(`<span class="verdict-warn">Chargeur vide après le tir</span>`);
+        }
+      }
+
+      verdict.innerHTML = parts.join(` · `);
+
+      if (pushBtn) {
+        const canPush = !appState.android && !hasPushed && panics === 0;
+        pushBtn.disabled = !canPush;
+      }
+    }
+
+    function rollDicePool() {
+      hasPushed = false;
+      const baseCount = computeBaseCount();
+      const stressCount = appState.android ? 0 : appState.stress;
+      const baseArr = [];
+      const stressArr = [];
+      for (let i = 0; i < baseCount; i++) baseArr.push(rollSingleD6());
+      for (let j = 0; j < stressCount; j++) stressArr.push(rollSingleD6());
+      lastRoll = { base: baseArr, stress: stressArr };
+      renderDiceOutcome();
+    }
+
+    function pushDicePool() {
+      if (!lastRoll || hasPushed || appState.android) return;
+      const hasPanic = lastRoll.stress.some(function (v) { return v === 1; });
+      if (hasPanic) return;
+
+      hasPushed = true;
+      appState.stress = Math.min(10, appState.stress + 1);
+      const stressEl = document.getElementById(`sim-stress`);
+      const panicEl = document.getElementById(`panic-stress-input`);
+      if (stressEl) stressEl.value = appState.stress;
+      if (panicEl) panicEl.value = appState.stress;
+
+      lastRoll.base = lastRoll.base.map(function (v) { return v === 6 ? 6 : rollSingleD6(); });
+      lastRoll.stress = lastRoll.stress.map(function (v) { return v === 6 ? 6 : rollSingleD6(); });
+      lastRoll.stress.push(rollSingleD6());
+
+      updatePoolBadge();
+      updateProbabilityChart();
+      renderDiceOutcome();
+      saveAppState();
+    }
+
+    function resetDicePool() {
+      lastRoll = null;
+      hasPushed = false;
+      const tray = document.getElementById(`dice-tray`);
+      const verdict = document.getElementById(`dice-verdict`);
+      const pushBtn = document.getElementById(`btn-push-roll`);
+      if (tray) tray.innerHTML = `<span class="muted" style="font-size:0.9375rem;">Configurez votre réserve puis cliquez sur « Lancer les dés ».</span>`;
+      if (verdict) verdict.textContent = `En attente d’un jet de compétence.`;
+      if (pushBtn) pushBtn.disabled = true;
+    }
+
+    function updateProbabilityChart() {
+      const canvas = document.getElementById(`stress-prob-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const baseCount = computeBaseCount();
+      const labels = [];
+      const successData = [];
+      const panicData = [];
+
+      for (let s = 0; s <= 10; s++) {
+        labels.push(`S${s}`);
+        const pSuccess = (1 - Math.pow(5 / 6, baseCount + s)) * 100;
+        const pPanic = (1 - Math.pow(5 / 6, s)) * 100;
+        successData.push(Number(pSuccess.toFixed(1)));
+        panicData.push(Number(pPanic.toFixed(1)));
+      }
+
+      const cPrimary = getCssToken(`--data-1`) || `#63c7d6`;
+      const cPrimaryFill = getCssToken(`--data-1-fill`) || `rgba(99, 199, 214, 0.12)`;
+      const cError = getCssToken(`--error`) || `#f27474`;
+      const cText = getCssToken(`--on-surface-variant`) || `#94a8b0`;
+      const cGrid = getCssToken(`--outline-variant`) || `#213138`;
+
+      if (stressChart) {
+        stressChart.data.datasets[0].data = successData;
+        stressChart.data.datasets[1].data = panicData;
+        stressChart.update();
+        return;
+      }
+
+      stressChart = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Réussite (≥ 1 six) %`,
+              data: successData,
+              borderColor: cPrimary,
+              backgroundColor: cPrimaryFill,
+              fill: true,
+              tension: 0.25,
+              borderWidth: 2,
+              pointRadius: 3
+            },
+            {
+              label: `Risque de Panique (≥ 1 un) %`,
+              data: panicData,
+              borderColor: cError,
+              backgroundColor: `transparent`,
+              tension: 0.25,
+              borderWidth: 2,
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                color: cText,
+                font: { family: `Geist Mono, monospace`, size: 11 }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: cText, font: { family: `Geist Mono, monospace`, size: 11 } },
+              grid: { color: cGrid }
+            },
+            y: {
+              min: 0,
+              max: 100,
+              ticks: {
+                color: cText,
+                font: { family: `Geist Mono, monospace`, size: 11 },
+                callback: function (val) { return val + `%`; }
+              },
+              grid: { color: cGrid }
+            }
+          }
+        }
+      });
+    }
+
+    /* ===========================
+       4. TABLE DE PANIQUE
+       =========================== */
+    function syncPanicStress(val) {
+      const num = Math.min(10, Math.max(0, parseInt(val || 0, 10)));
+      appState.stress = num;
+      const simEl = document.getElementById(`sim-stress`);
+      if (simEl) simEl.value = num;
+      updatePoolBadge();
+      updateProbabilityChart();
+      saveAppState();
+    }
+
+    function setPanicMode(mode) {
+      appState.panicMode = mode;
+      const btnG = document.getElementById(`btn-panic-ground`);
+      const btnS = document.getElementById(`btn-panic-space`);
+      if (btnG) btnG.classList.toggle(`btn-active`, mode === `ground`);
+      if (btnS) btnS.classList.toggle(`btn-active`, mode === `space`);
+      renderPanicTable(null);
+      saveAppState();
+    }
+
+    function renderPanicTable(activeTotal) {
+      const tbody = document.getElementById(`panic-table-body`);
+      if (!tbody) return;
+      const rows = appState.panicMode === `space` ? PANIC_TABLE_SPACE : PANIC_TABLE_GROUND;
+      let html = ``;
+      rows.forEach(function (row) {
+        const hit = activeTotal !== null && activeTotal >= row.min && activeTotal <= row.max;
+        let trClass = ``;
+        if (hit) trClass = row.tier === `critical` || row.tier === `danger` ? `is-highlighted-error` : `is-highlighted`;
+        html += `<tr class="${trClass}">
+          <td class="num"><strong>${row.range}</strong></td>
+          <td><strong>${row.title}</strong></td>
+          <td>${row.effect}</td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function rollPanicTest() {
+      const stressEl = document.getElementById(`panic-stress-input`);
+      const prevEl = document.getElementById(`panic-prev-select`);
+      const outEl = document.getElementById(`panic-result-text`);
+      const stressVal = stressEl ? Math.min(10, Math.max(0, parseInt(stressEl.value || 0, 10))) : appState.stress;
+      const prevVal = prevEl ? parseInt(prevEl.value || 0, 10) : 0;
+
+      const d6 = rollSingleD6();
+      let total = d6 + stressVal;
+      let escalated = false;
+      if (prevVal >= 7 && total <= prevVal) {
+        total = prevVal + 1;
+        escalated = true;
+      }
+
+      const table = appState.panicMode === `space` ? PANIC_TABLE_SPACE : PANIC_TABLE_GROUND;
+      const matched = table.find(function (r) { return total >= r.min && total <= r.max; }) || table[table.length - 1];
+
+      if (outEl) {
+        const escNote = escalated ? ` (Escalade automatique au-dessus du niveau ${prevVal})` : ``;
+        outEl.innerHTML = `<strong>1D6 (${d6}) + Stress (${stressVal}) = ${total}</strong>${escNote} → <span class="verdict-primary">${matched.title}</span> : ${matched.effect}`;
+      }
+      renderPanicTable(total);
+    }
+
+    /* ===========================
+       5. BLESSURES CRITIQUES
+       =========================== */
+    function renderCritTable(drawnCode) {
+      const catEl = document.getElementById(`crit-category`);
+      const searchEl = document.getElementById(`crit-search`);
+      const tbody = document.getElementById(`crit-table-body`);
+      const btnLabel = document.getElementById(`crit-roll-btn-label`);
+      if (!catEl || !tbody) return;
+
+      const cat = catEl.value;
+      appState.critCategory = cat;
+      const query = (searchEl ? searchEl.value : ``).trim().toLowerCase();
+
+      if (btnLabel) {
+        btnLabel.textContent = (cat === `android` || cat === `xeno`) ? `Tirer une blessure (1D6)` : `Tirer une blessure (D66)`;
+      }
+
+      const filtered = CRITICAL_INJURIES.filter(function (item) {
+        if (cat === `human-all` && item.cat !== `human`) return false;
+        if (cat === `human-nonfatal` && (item.cat !== `human` || item.fatal)) return false;
+        if (cat === `human-fatal` && (item.cat !== `human` || !item.fatal)) return false;
+        if (cat === `android` && item.cat !== `android`) return false;
+        if (cat === `xeno` && item.cat !== `xeno`) return false;
+
+        if (query) {
+          const hay = `${item.code} ${item.name} ${item.effect} ${item.heal}`.toLowerCase();
+          return hay.includes(query);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted">Aucune blessure ne correspond à votre recherche.</td></tr>`;
+        return;
+      }
+
+      let html = ``;
+      filtered.forEach(function (item) {
+        const isHit = drawnCode && item.code === drawnCode;
+        const badge = item.instant
+          ? `<span class="status-chip error">Instantanée</span>`
+          : item.fatal
+            ? `<span class="status-chip amber">Oui${item.mod ? ` (` + item.mod + `)` : ``}</span>`
+            : `<span class="status-chip">Non</span>`;
+
+        html += `<tr class="${isHit ? `is-highlighted-error` : ``}">
+          <td class="num"><strong>${item.code}</strong></td>
+          <td><strong>${item.name}</strong></td>
+          <td>${badge}</td>
+          <td class="num">${item.limit}</td>
+          <td>${item.effect} <span class="muted">(Guérison : ${item.heal})</span></td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+      saveAppState();
+    }
+
+    function rollCriticalInjury() {
+      const catEl = document.getElementById(`crit-category`);
+      const drawnBox = document.getElementById(`crit-drawn-box`);
+      const drawnText = document.getElementById(`crit-drawn-text`);
+      const cat = catEl ? catEl.value : `human-all`;
+
+      let pool = CRITICAL_INJURIES.filter(function (item) {
+        if (cat === `android`) return item.cat === `android`;
+        if (cat === `xeno`) return item.cat === `xeno`;
+        return item.cat === `human`;
+      });
+
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (drawnBox && drawnText && pick) {
+        drawnBox.style.display = `block`;
+        drawnText.innerHTML = `<strong>[${pick.code}] ${pick.name}</strong> — ${pick.effect} (Fatale : ${pick.fatal ? `Oui` : `Non`}, Limite : ${pick.limit}, Guérison : ${pick.heal}).`;
+      }
+      renderCritTable(pick ? pick.code : null);
+    }
+
+    /* ===========================
+       6. MODES DE TEMPS
+       =========================== */
+    function selectTimeMode(mode) {
+      appState.timeMode = mode;
+      [`round`, `tour`, `space`].forEach(function (m) {
+        const btn = document.getElementById(`mode-btn-` + m);
+        if (btn) btn.classList.toggle(`btn-active`, m === mode);
+      });
+      const detail = document.getElementById(`time-mode-detail`);
+      const info = TIME_MODES[mode] || TIME_MODES.round;
+      if (detail) {
+        detail.innerHTML = `<div class="data-label" style="margin-bottom:var(--space-xs);">${info.title}</div><p style="font-size:0.9375rem;">${info.body}</p>`;
+      }
+      saveAppState();
+    }
+
+    /* ===========================
+       7. TESTEUR DE RÉSERVE
+       =========================== */
+    function updateReserveUI() {
+      const chip = document.getElementById(`reserve-status-chip`);
+      const levelEl = document.getElementById(`reserve-level`);
+      if (chip) chip.textContent = `${appState.reserveResource} : ${appState.reserve}`;
+      if (levelEl) levelEl.value = appState.reserve;
+    }
+
+    function onReserveConfigChange() {
+      const resEl = document.getElementById(`reserve-resource`);
+      const lvlEl = document.getElementById(`reserve-level`);
+      if (resEl) appState.reserveResource = resEl.value;
+      if (lvlEl) appState.reserve = Math.min(8, Math.max(0, parseInt(lvlEl.value || 0, 10)));
+      updateReserveUI();
+      saveAppState();
+    }
+
+    function rollReserveTest() {
+      const tray = document.getElementById(`reserve-dice-tray`);
+      const verdict = document.getElementById(`reserve-verdict`);
+      if (!tray || !verdict) return;
+
+      if (appState.reserve <= 0) {
+        tray.innerHTML = `<span class="verdict-panic">Réserve à 0 : ressource épuisée !</span>`;
+        verdict.textContent = `Impossible de tester une réserve vide : appliquez l’état de privation correspondant.`;
+        return;
+      }
+
+      const diceCount = Math.min(6, appState.reserve);
+      let html = ``;
+      let losses = 0;
+      for (let i = 0; i < diceCount; i++) {
+        const val = rollSingleD6();
+        if (val === 1) losses++;
+        const cls = val === 1 ? `die stress is-panic` : `die stress`;
+        html += `<div class="${cls}"><span>${val}</span><span class="die-tag">Rés.</span></div>`;
+      }
+      tray.innerHTML = html;
+
+      appState.reserve = Math.max(0, appState.reserve - losses);
+      updateReserveUI();
+      saveAppState();
+
+      if (losses === 0) {
+        verdict.innerHTML = `<strong>Réserve intacte</strong> pour ${appState.reserveResource} (aucun 1 obtenu sur ${diceCount} dé(s)).`;
+      } else if (appState.reserve === 0) {
+        verdict.innerHTML = `<span class="verdict-panic">${losses} point(s) perdu(s) → ${appState.reserveResource} ÉPUISÉ (0) !</span>`;
+      } else {
+        verdict.innerHTML = `<span class="verdict-warn">-${losses} point(s) de Réserve</span> → ${appState.reserveResource} descend à ${appState.reserve}.`;
+      }
+    }
+
+    /* ===========================
+       8. RENCONTRES & VÉHICULES
+       =========================== */
+    function rollSpaceEncounter() {
+      const zoneEl = document.getElementById(`sector-zone`);
+      const outEl = document.getElementById(`encounter-output`);
+      if (!outEl) return;
+
+      const mod = zoneEl ? parseInt(zoneEl.value || 0, 10) : 0;
+      const dTens = rollSingleD6();
+      const dUnits = rollSingleD6();
+      const adjTens = Math.max(0, dTens + mod);
+      const code = adjTens * 10 + dUnits;
+      const cargo = CARGO_LIST[Math.floor(Math.random() * CARGO_LIST.length)];
+
+      if (adjTens === 0 || code <= 6) {
+        outEl.innerHTML = `<strong>D66 brut (${dTens}${dUnits}) → ajusté ${adjTens}${dUnits}</strong> : <span class="verdict-ok">Aucune rencontre détectée</span>. Transit calme ; cargaison type en circulation : ${cargo}.`;
+      } else if (code >= 65) {
+        outEl.innerHTML = `<strong>D66 (${adjTens}${dUnits})</strong> : <span class="verdict-panic">ALERTE XÉNOMORPHE</span> — Présence potentielle de spécimens XX121 ou vaisseau contaminé à l’approche.`;
+      } else if (code >= 56) {
+        outEl.innerHTML = `<strong>D66 (${adjTens}${dUnits})</strong> : <span class="verdict-warn">Limite de temps / Appel de détresse</span> — Des vies dépendent d’une intervention immédiate.`;
+      } else {
+        outEl.innerHTML = `<strong>D66 (${adjTens}${dUnits})</strong> : <span class="verdict-primary">Contact spatial / Épave ou patrouille</span> — Vaisseau cargo transportant : ${cargo}.`;
+      }
+    }
+
+    function sortVehicles(key) {
+      if (vehicleSort.key === key) {
+        vehicleSort.asc = !vehicleSort.asc;
+      } else {
+        vehicleSort.key = key;
+        vehicleSort.asc = true;
+      }
+      renderVehiclesTable();
+    }
+
+    function renderVehiclesTable() {
+      const tbody = document.getElementById(`vehicles-table-body`);
+      if (!tbody) return;
+      const sorted = VEHICLES.slice().sort(function (a, b) {
+        const va = a[vehicleSort.key];
+        const vb = b[vehicleSort.key];
+        if (typeof va === `string`) return vehicleSort.asc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return vehicleSort.asc ? va - vb : vb - va;
+      });
+
+      let html = ``;
+      sorted.forEach(function (v) {
+        const handlingStr = v.handling >= 0 ? `+` + v.handling : String(v.handling);
+        const costStr = v.cost.toLocaleString(`fr-FR`) + ` $`;
+        html += `<tr>
+          <td><strong>${v.name}</strong></td>
+          <td class="num">${v.passengers}</td>
+          <td class="num">${handlingStr}</td>
+          <td class="num">${v.speed}</td>
+          <td class="num">${v.hull}</td>
+          <td class="num">${v.armor}</td>
+          <td class="num">${costStr}</td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    /* ===========================
+       9. INITIALISATION & REVEALS
+       =========================== */
+    function initScrollReveals() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (typeof IntersectionObserver === `undefined`) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { obs.observe(el); });
+    }
+
+    function restoreControlsFromState() {
+      const map = {
+        'sim-attr': appState.attr,
+        'sim-skill': appState.skill,
+        'sim-mod': appState.mod,
+        'sim-stress': appState.stress,
+        'panic-stress-input': appState.stress,
+        'reserve-level': appState.reserve,
+        'reserve-resource': appState.reserveResource,
+        'crit-category': appState.critCategory
+      };
+      Object.keys(map).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.value = map[id];
+      });
+      const ammoEl = document.getElementById(`sim-ammo`);
+      if (ammoEl) ammoEl.checked = Boolean(appState.ammo);
+      const androidEl = document.getElementById(`sim-android`);
+      if (androidEl) androidEl.checked = Boolean(appState.android);
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      }
+
+      restoreControlsFromState();
+      updatePoolBadge();
+      updateReserveUI();
+      setPanicMode(appState.panicMode || `ground`);
+      selectTimeMode(appState.timeMode || `round`);
+      renderCritTable(null);
+      renderVehiclesTable();
+      updateProbabilityChart();
+      initScrollReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d27158ddf43d1a',t:'MTc5NzgwOTUwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d27158ddf43d1a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

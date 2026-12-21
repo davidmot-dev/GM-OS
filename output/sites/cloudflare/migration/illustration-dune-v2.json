@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-21",
+  "authorization": "David demande : abandonne le logo blade runner et régénère une illustration de Dune avec un Vers des Sable",
+  "tool": "image_gen (outil intégré)",
+  "originalReference": "https://davidmot.wordpress.com/wp-content/uploads/2026/12/screen.png",
+  "source": "..\\..\\dune\\assets\\illustration-ver-des-sables-v2.png",
+  "publicPath": "/assets/media/10879b436b894c3b-dune-ver-des-sables-v2.png",
+  "width": 1672,
+  "height": 941,
+  "bytes": 2523509,
+  "sha256": "10879b436b894c3b607e82e9c7dc79b5849b797d56f5c2aedd60c2df959aa858",
+  "alt": "Un immense ver des sables émerge des dunes d’Arrakis.",
+  "notRecoveredOriginal": true
+}

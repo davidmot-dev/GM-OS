@@ -1,0 +1,105 @@
+{
+  "url": "https://les-mondes-de-karic.david-mot.workers.dev",
+  "passed": true,
+  "privatePages": 5,
+  "scenarioGroups": 4,
+  "results": [
+    {
+      "id": 41,
+      "authorizedBodyIdentical": true,
+      "sha256": "ba3241f743e544a11bc9abb77064d40e296b42ba574640d1e5ebbfe42cda4901"
+    },
+    {
+      "id": 44,
+      "authorizedBodyIdentical": true,
+      "sha256": "90e6041528ca683fae6a8fa13b26c897e890431d98fed57579b6daa3c065909f"
+    },
+    {
+      "id": 42,
+      "authorizedBodyIdentical": true,
+      "sha256": "c44054ad3aae9d8837d5436836cd38f026ec4ff24888dd68e577cfc849b9ec24"
+    },
+    {
+      "id": 410,
+      "authorizedBodyIdentical": true,
+      "sha256": "e978ab6bb59ed8c79bed6210974e0a94efbedc2915f34b79600882ae68dafd84"
+    },
+    {
+      "id": 411,
+      "authorizedBodyIdentical": true,
+      "sha256": "f0db7ac79bf3233af992f7f8ceb09a5de2f41d840c93767a2985b134274685cd"
+    }
+  ],
+  "privateImages": 4,
+  "imageResults": [
+    {
+      "id": "electric-349122c2c276d775",
+      "group": "electric-dreams",
+      "sha256": "349122c2c276d775d0fc33f6900fb541cdf2fd48738867f1c25d0134f6eb2971",
+      "originalBytesIdentical": true
+    },
+    {
+      "id": "sentinel-4385ee4d839776ce",
+      "group": "electric-dreams",
+      "sha256": "4385ee4d839776cebddcf9d47d26bef1e65a934103714b6d6fb8fbbb0460a2e3",
+      "originalBytesIdentical": true
+    },
+    {
+      "id": "fiery-c944deb127f199ed",
+      "group": "fiery-angels",
+      "sha256": "c944deb127f199ed5fcf2e96ccfff4c9190dd915cb6882612bc6fcf6d027ac8b",
+      "originalBytesIdentical": true
+    },
+    {
+      "id": "alien-717af0521319fd08",
+      "group": "chariot-des-dieux",
+      "sha256": "717af0521319fd084337633385d4ddd4ad9d3ac9c191359f3158787c02954b57",
+      "originalBytesIdentical": true
+    },
+    {
+      "id": "alien-717af0521319fd08",
+      "group": "destructeur-des-mondes",
+      "sha256": "717af0521319fd084337633385d4ddd4ad9d3ac9c191359f3158787c02954b57",
+      "originalBytesIdentical": true
+    }
+  ],
+  "anonymousImagesDenied": true,
+  "crossGroupImagesDenied": true,
+  "sourceProbes": [
+    {
+      "route": "/private-pages.js",
+      "status": 404
+    },
+    {
+      "route": "/private-images.js",
+      "status": 404
+    },
+    {
+      "route": "/acces-prive.js",
+      "status": 404
+    },
+    {
+      "route": "/worker.js",
+      "status": 404
+    },
+    {
+      "route": "/serveur-prive/private-pages.js",
+      "status": 404
+    },
+    {
+      "route": "/serveur-prive/pages/41.html",
+      "status": 404
+    },
+    {
+      "route": "/serveur-prive/images-originaux/electric-dreams-v2.png",
+      "status": 404
+    },
+    {
+      "route": "/lesmondesdekaric.WordPress.2026-12-20.xml",
+      "status": 404
+    }
+  ],
+  "passwordValuesRecorded": false,
+  "privateBodiesSaved": false,
+  "cacheDisabled": true
+}

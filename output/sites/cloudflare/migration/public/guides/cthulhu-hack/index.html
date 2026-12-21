@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Cthulhu Hack — Manuel interactif des règles</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --warning: #e09f5f;
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --focus: #dfaa5b;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.6rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 48%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Accessibility focus */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Grid */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1.hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-md) 0 var(--space-sm) 0;
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    /* Quick Investigator HUD in Hero */
+    .investigator-hud {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hud-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .hud-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .hud-stat {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .hud-stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: block;
+    }
+    .hud-stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .hud-stat-val.is-brass { color: var(--primary); }
+    .hud-stat-val.is-sky { color: var(--tertiary); }
+    .hud-stat-val.is-danger { color: var(--error); }
+
+    .hud-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Chapter Jump Strip */
+    .toc-strip {
+      max-width: 1120px;
+      margin: var(--space-lg) auto 0;
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .toc-link:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--surface-container);
+    }
+
+    /* Typography & Section Headings */
+    section.chapter {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    section.chapter:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .prose-wide { max-width: 72ch; }
+    .muted { color: var(--on-surface-variant); }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Panels & Wells (Nocturne Treatments 1 & 5) */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Asymmetric Split Layouts */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Buttons & Interactive Controls */
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+    .btn-sky:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--tertiary) 22%, transparent);
+      border-color: var(--tertiary);
+    }
+    .btn-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--error) 22%, transparent);
+      border-color: var(--error);
+    }
+
+    /* Segmented Toggle Group */
+    .segmented {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .seg-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn[aria-pressed="true"],
+    .seg-btn.is-active {
+      background: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Form Controls */
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 160px;
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field select,
+    .field input[type="number"] {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+    }
+    .field select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Checkbox Pill */
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .check-pill input {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    /* Tables (Nocturne style: no vertical rules, hairline rows, tabular numbers) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tr.is-highlighted {
+      background: var(--brass-tint);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    tr.is-danger-row {
+      background: var(--error-tint);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+
+    /* Dice Chain & Resource Cards */
+    .dice-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .die-step {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .die-step.is-current {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+    .die-step.is-zero {
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--error);
+      background: var(--error-tint);
+    }
+
+    .resource-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+    }
+    .resource-tile.is-depleted {
+      border-color: color-mix(in srgb, var(--error) 55%, transparent);
+      background: color-mix(in srgb, var(--error) 6%, var(--surface-container));
+    }
+    .resource-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .resource-die-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .resource-tile.is-depleted .resource-die-badge {
+      color: var(--error);
+    }
+
+    /* Dice Roll Output Box */
+    .roll-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 74px;
+    }
+    .die-token {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      position: relative;
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .die-token.is-chosen {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+      transform: translateY(-2px);
+    }
+    .die-token.is-fail {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-tint);
+    }
+    .die-token.is-success {
+      border-color: var(--positive);
+      color: var(--positive);
+      background: var(--positive-tint);
+    }
+    .die-tag {
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.625rem;
+      padding: 1px 4px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    /* Chart container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      height: 290px;
+    }
+
+    /* Distance track */
+    .distance-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .distance-node {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .distance-node strong {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    /* Fortune Token Visuals */
+    .fortune-tokens-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .fortune-coin {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--primary);
+      background: var(--brass-tint);
+      color: var(--primary);
+      display: inline-grid;
+      place-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .fortune-coin.is-spent {
+      border-color: var(--outline-variant);
+      background: var(--background);
+      color: var(--secondary);
+      opacity: 0.5;
+    }
+
+    /* Callouts & Quote */
+    .callout {
+      border-left: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout.is-sky { border-left-color: var(--tertiary); }
+    .callout.is-error { border-left-color: var(--error); }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .split-asymmetric,
+      .split-balanced {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .distance-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-shell {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hud-stats {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .distance-track {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div>
+        <p class="coord-label">Système de jeu de rôle · Paul Baldowski / Les XII Singes</p>
+        <h1 class="hero-title">Les règles de <em>Cthulhu Hack</em></h1>
+        <p class="deck-brass">Sauvegardes · Déclin des Ressources · Enquête sans blocage · Survie</p>
+        <p class="hero-lede">
+          Des gens ordinaires confrontés aux horreurs du Mythe de Cthulhu. Deux mécaniques gouvernent toute la table :
+          le jet de <strong>Sauvegarde au d20</strong> pour éviter les menaces et la <strong>chute progressive des dés de Ressources</strong>.
+          Explorez chaque règle et testez-la directement sur votre fiche d’investigateur interactive.
+        </p>
+      </div>
+
+      <aside class="investigator-hud" aria-label="Fiche active d'investigateur">
+        <div class="hud-head">
+          <div>
+            <span class="coord-label" style="margin:0;">Investigateur actif</span>
+            <strong id="hud-archetype-name" style="font-family:var(--font-headline);font-size:1.25rem;font-weight:500;">Voyou (Archétype)</strong>
+          </div>
+          <span class="badge badge-brass" id="hud-status-badge">Opérationnel</span>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <span class="hud-stat-label">Points de Vie</span>
+            <span class="hud-stat-val is-sky" id="hud-hp">12 / 12</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">Santé mentale</span>
+            <span class="hud-stat-val is-brass" id="hud-san">d8</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">Fortune</span>
+            <span class="hud-stat-val" id="hud-fortune">2</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" class="btn btn-sky" onclick="loadArchetype('voyou')">Voyou</button>
+          <button type="button" class="btn btn-sky" onclick="loadArchetype('savant')">Savant</button>
+          <button type="button" class="btn" id="btn-reset-sheet" onclick="resetSheet(this)">Réinitialiser</button>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="toc-strip" aria-label="Navigation des chapitres">
+      <a class="toc-link" href="#sec-principes">1. Principes</a>
+      <a class="toc-link" href="#sec-sauvegardes">2. Sauvegardes &amp; Avantages</a>
+      <a class="toc-link" href="#sec-ressources">3. Déclin des Ressources</a>
+      <a class="toc-link" href="#sec-enquete">4. Enquête « Oui, mais »</a>
+      <a class="toc-link" href="#sec-combat">5. Combat &amp; PV</a>
+      <a class="toc-link" href="#sec-horsjeu">6. Hors Jeu &amp; Chocs</a>
+      <a class="toc-link" href="#sec-fortune">7. Jetons de Fortune</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- SECTION 1 : PRINCIPES -->
+    <section id="sec-principes" class="chapter">
+      <div class="section-header">
+        <p class="coord-label">01 · Architecture du jeu</p>
+        <h2>Les joueurs lancent tous les dés ; <em>le Meneur met en scène</em></h2>
+        <p class="prose-wide muted">
+          Dans <em>Cthulhu Hack</em>, le Meneur de Jeu (MJ) ne lance jamais les dés en combat pour attaquer.
+          Il décrit les dangers, fixe les enjeux et demande : « Comment comptez-vous survivre ? ».
+          Toute l’incertitude repose sur deux piliers complémentaires.
+        </p>
+      </div>
+
+      <div class="split-balanced">
+        <article class="panel">
+          <span class="badge">Pilier I · Éviter la Menace</span>
+          <h3>La Sauvegarde (1d20)</h3>
+          <p>
+            Chaque investigateur possède six valeurs de Sauvegarde fixes (physiques et de personnalité).
+            Lorsqu’un danger surgit — coup, piège, sortilège, chute —, le joueur lance <strong>1d20</strong>.
+            Obtenir un résultat <strong>inférieur ou égal</strong> à sa valeur de Sauvegarde permet d’éviter la menace (et, en combat, de riposter).
+          </p>
+          <div class="observation-well">
+            1d20 &le; Sauvegarde &rarr; Menace évitée &nbsp;|&nbsp; 1d20 &gt; Sauvegarde &rarr; Revers ou dégâts
+          </div>
+        </article>
+
+        <article class="panel">
+          <span class="badge badge-brass">Pilier II · L’attrition inexorable</span>
+          <h3>Les Ressources (d12 &rarr; d4 &rarr; 0)</h3>
+          <p>
+            Plutôt que de compter chaque balle, chaque franc ou chaque indice mineur, les capacités d’enquête, d’équipement,
+            de richesse et d’équilibre mental sont représentées par un <strong>dé d’usage</strong>.
+            Après utilisation, un résultat de <strong>1 ou 2</strong> réduit le dé d’un cran. Sur un d4, un 1 ou 2 épuise la Ressource.
+          </p>
+          <div class="observation-well">
+            Résultat 3+ &rarr; Ressource intacte &nbsp;|&nbsp; Résultat 1 ou 2 &rarr; Le dé descend d’un palier
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : SAUVEGARDES & AVANTAGES -->
+    <section id="sec-sauvegardes" class="chapter">
+      <div class="section-header">
+        <p class="coord-label">02 · Caractéristiques, seuils &amp; modificateurs</p>
+        <h2>Six Sauvegardes face aux périls, modulées par <em>l’Avantage</em></h2>
+        <p class="prose-wide muted">
+          On ne lance les dés que lorsqu’un véritable enjeu existe et que le MJ a annoncé les conséquences de l’échec comme du succès.
+          Une <strong>Sauvegarde primaire (*)</strong>, choisie à la création, progresse plus vite à l’issue des scénarios impairs.
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="panel-low">
+          <span class="badge">Physique</span>
+          <h3>Force</h3>
+          <p class="muted">Empêcher un zombie de vous agripper, forcer un passage, porter une attaque en mêlée.</p>
+        </div>
+        <div class="panel-low">
+          <span class="badge">Physique</span>
+          <h3>Dextérité</h3>
+          <p class="muted">Plonger à couvert sous les balles d’un gangster, esquiver un éboulement, tirer à distance.</p>
+        </div>
+        <div class="panel-low">
+          <span class="badge">Physique</span>
+          <h3>Constitution</h3>
+          <p class="muted">Résister au poison (cyanure, fugu), à la maladie, au froid glacial ou à l’épuisement.</p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-brass">Personnalité</span>
+          <h3>Sagesse</h3>
+          <p class="muted">Ne pas perdre un fuyard dans la brume, résister à une agression psychique ou à l’orientation onirique.</p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-brass">Personnalité</span>
+          <h3>Intelligence</h3>
+          <p class="muted">Déjouer la propagande, comprendre la magie, manipuler des gadgets étrangers ou résoudre une énigme.</p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-brass">Personnalité</span>
+          <h3>Charisme</h3>
+          <p class="muted">Repousser un hypnotiseur ou un contrôle mental, prononcer un discours émouvant, résister à une menace.</p>
+        </div>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <div class="hud-head">
+            <h3>Simulateur de Sauvegarde &amp; Avantages</h3>
+            <span class="badge badge-brass">Roll-Under 1d20</span>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="save-select">Sauvegarde testée</label>
+              <select id="save-select" onchange="syncSavePreset()">
+                <option value="force">Force</option>
+                <option value="dexterite" selected>Dextérité</option>
+                <option value="constitution">Constitution</option>
+                <option value="sagesse">Sagesse</option>
+                <option value="intelligence">Intelligence</option>
+                <option value="charisme">Charisme</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="save-score">Score du personnage (3–18)</label>
+              <input type="number" id="save-score" min="1" max="20" value="12" oninput="updateSaveThreshold()">
+            </div>
+            <div class="field">
+              <label for="save-mod">Modificateur / Malus ennemi</label>
+              <select id="save-mod" onchange="updateSaveThreshold()">
+                <option value="0">0 (Menace standard)</option>
+                <option value="-1">-1 (Garde / La Ravière)</option>
+                <option value="-4">-4 (Commando)</option>
+                <option value="-5">-5 (Poison fugu)</option>
+                <option value="-8">-8 (Celui qui hante)</option>
+                <option value="-11">-11 (Shoggoth, DV 12)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="coord-label" style="display:block;margin-bottom:var(--space-xs);">Condition du jet (Avantage / Désavantage)</span>
+            <div class="segmented" role="group" aria-label="Mode de lancer de Sauvegarde">
+              <button type="button" class="seg-btn is-active" data-save-mode="normal" aria-pressed="true" onclick="setSaveMode('normal')">Normal (1d20)</button>
+              <button type="button" class="seg-btn" data-save-mode="adv" aria-pressed="false" onclick="setSaveMode('adv')">Avantage (2d20)</button>
+              <button type="button" class="seg-btn" data-save-mode="adv2" aria-pressed="false" onclick="setSaveMode('adv2')">Double Avantage (3d20)</button>
+              <button type="button" class="seg-btn" data-save-mode="dis" aria-pressed="false" onclick="setSaveMode('dis')">Désavantage (2d20)</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <button type="button" class="btn btn-primary" onclick="rollSaveTest(false)">
+              <i data-lucide="dices" aria-hidden="true"></i>
+              Lancer la Sauvegarde
+            </button>
+            <button type="button" class="btn btn-sky" id="btn-save-fortune" onclick="rollSaveTest(true)">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              Dépenser 1 Fortune (+1 Avantage)
+            </button>
+            <span class="mono muted" id="save-effective-label">Seuil effectif : &le; 12</span>
+          </div>
+
+          <div class="observation-well">
+            <div class="roll-stage" id="save-roll-stage">
+              <span class="muted">Lancez le d20 pour évaluer une Menace.</span>
+            </div>
+            <p id="save-roll-verdict" style="margin-top:var(--space-sm);font-family:var(--font-body);"></p>
+          </div>
+        </div>
+
+        <aside class="panel-low">
+          <h3>Règles d’Avantage et de Désavantage</h3>
+          <p>
+            <strong>Avantage :</strong> obtenu grâce au Métier, à une Compétence pertinente, à l’Entraide d’un allié, ou contre une cible vulnérable.
+            Le joueur lance <strong>un d20 supplémentaire</strong> et choisit le dé le plus favorable (le plus bas).
+          </p>
+          <p>
+            <strong>Désavantage :</strong> infligé par une action inadaptée (parer avec un réveil, courir et attaquer simultanément, agresser un adversaire invisible).
+            Le joueur lance un d20 supplémentaire, mais c’est le <strong>MJ qui choisit</strong> le résultat (le plus défavorable).
+          </p>
+          <div class="callout is-sky">
+            <span class="coord-label">Cumul &amp; Ressources</span>
+            <p style="font-size:0.95rem;">
+              Des Avantages de sources distinctes se cumulent (double Avantage = 3d20). Certains objets ou capacités accordent aussi un Avantage à un test de <em>Ressource</em> (ex. : entretenir son arme pour le Matériel, ou un Symbole sacré pour la Santé mentale).
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : DÉCLIN DES RESSOURCES -->
+    <section id="sec-ressources" class="chapter">
+      <div class="section-header">
+        <p class="coord-label">03 · Économie de la tension</p>
+        <h2>La mécanique de déclin : <em>chaque test rapproche de l’épuisement</em></h2>
+        <p class="prose-wide muted">
+          Un dé d’usage élevé offre une longue autonomie, mais l’érosion s’accélère inexorablement.
+          Sur un <strong>1 ou un 2</strong>, le dé rétrograde immédiatement vers la taille inférieure — jusqu’à tomber à zéro sur un d4.
+        </p>
+      </div>
+
+      <div class="panel-low">
+        <span class="coord-label">Chaîne de rétrogradation des dés d’usage</span>
+        <div class="dice-chain" aria-label="Progression de déclin des dés">
+          <span class="die-step is-current">d12 · 20 jets moy. (16,7 %)</span>
+          <span class="muted">&rarr;</span>
+          <span class="die-step">d10 · 14 jets moy. (20 %)</span>
+          <span class="muted">&rarr;</span>
+          <span class="die-step">d8 · 9 jets moy. (25 %)</span>
+          <span class="muted">&rarr;</span>
+          <span class="die-step">d6 · 5 jets moy. (33,3 %)</span>
+          <span class="muted">&rarr;</span>
+          <span class="die-step">d4 · 2 jets moy. (50 %)</span>
+          <span class="muted">&rarr;</span>
+          <span class="die-step is-zero">0 · Épuisée</span>
+        </div>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <div class="hud-head">
+            <h3>Banc d’essai des 5 Ressources</h3>
+            <label class="check-pill">
+              <input type="checkbox" id="res-adv-check">
+              <span>Avantage (2 dés)</span>
+            </label>
+          </div>
+
+          <div class="card-grid" id="resources-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="observation-well" id="resource-log">
+            Cliquez sur « Tester » sous une Ressource pour lancer son dé actuel. Sur 1 ou 2, elle rétrograde (sauf si vous dépensez un jeton de Fortune).
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="hud-head">
+            <h3>Espérance d’utilisations avant 0</h3>
+            <span class="badge">Données livre de base</span>
+          </div>
+          <p class="muted" style="font-size:0.95rem;">
+            Nombre moyen d’utilisations totales avant l’épuisement selon le dé de départ (source : <em>Cthulhu Hack</em>, p. 28).
+          </p>
+          <div class="chart-box">
+            <canvas id="resourceDecayChart" aria-label="Graphique de l'espérance d'utilisation des dés de ressources"></canvas>
+          </div>
+          <div class="callout">
+            <span class="coord-label">À retenir</span>
+            <p style="font-size:0.93rem;">
+              Passer de <strong>d8</strong> (9 usages) à <strong>d6</strong> (5 usages) divise presque par deux la réserve restante.
+              La perte de Ressources incite les joueurs à répartir les tâches entre tous les investigateurs.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ressource</th>
+              <th>Champ d’application</th>
+              <th>Moment du test</th>
+              <th>Effet à 0 (épuisée)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Torche</strong></td>
+              <td>Repérer un détail, fouiller un lieu, consulter des archives ou bibliothèques.</td>
+              <td>Après révélation de l’indice par le MJ.</td>
+              <td>L’investigateur ne peut plus mener de recherche physique jusqu’à récupération.</td>
+            </tr>
+            <tr>
+              <td><strong>Bagou</strong></td>
+              <td>Écouter des rumeurs, interroger, séduire, négocier ou contraindre un PNJ.</td>
+              <td>Après obtention de l’information auprès du témoin.</td>
+              <td>L’investigateur perd son aisance sociale et ne peut plus enquêter ainsi temporairement.</td>
+            </tr>
+            <tr>
+              <td><strong>Santé mentale</strong></td>
+              <td>Témoin d’horreurs du Mythe, sortilèges, perte d’humanité. Apprendre un sort baisse ce dé d’un niveau.</td>
+              <td>Face à une vision horrifique ou au réveil d’un trauma onirique.</td>
+              <td>Esprit brisé : Choc / Folie passagère (1d6) ou perte définitive de lucidité.</td>
+            </tr>
+            <tr>
+              <td><strong>Matériel</strong></td>
+              <td>Munitions, lampe-torche (d8), lanterne (d10), jumelles (d10), dynamite (d8), symbole sacré (d4).</td>
+              <td>Au premier instant calme après usage (ou chaque Moment sous feu intense / mitraillette).</td>
+              <td>L’objet tombe en panne, se brise ou manque de munitions.</td>
+            </tr>
+            <tr>
+              <td><strong>Richesse</strong></td>
+              <td>Achats courants onéreux, équipement de groupe ou interventions médicales lourdes.</td>
+              <td>Lors de l’acquisition ; et un jet final après scénario si à 0.</td>
+              <td>Plus de monnaie (sur d4 : compte vide, crédit coupé). En fin de scénario à 0, un 1–2 réduit le dé définitivement.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : L'ENQUÊTE "OUI, MAIS" & ENTRAIDE -->
+    <section id="sec-enquete" class="chapter">
+      <div class="section-header">
+        <p class="coord-label">04 · Narration et progression garantie</p>
+        <h2>L’enquête sans cul-de-sac : la règle du <em>« Oui, mais… »</em></h2>
+        <p class="prose-wide muted">
+          Dans un jeu d’investigation classique, rater un jet de perception bloque l’histoire.
+          <em>Cthulhu Hack</em> renverse la table : les Ressources <strong>Torche</strong> et <strong>Bagou</strong> garantissent toujours un indice substantiel.
+          Le dé ne sert qu’à savoir si l’action déclenche un rebondissement.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <div class="hud-head">
+            <h3>Simulateur de scène d’enquête</h3>
+            <span class="badge">« Oui, et… » / « Oui, mais… »</span>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Choix de scène d'enquête">
+            <button type="button" class="seg-btn is-active" data-inv-scene="manifeste" aria-pressed="true" onclick="selectInvScene('manifeste')">
+              Capitainerie (Torche)
+            </button>
+            <button type="button" class="seg-btn" data-inv-scene="voisinage" aria-pressed="false" onclick="selectInvScene('voisinage')">
+              Voisins des Deluze (Bagou)
+            </button>
+            <button type="button" class="seg-btn" data-inv-scene="bibliotheque" aria-pressed="false" onclick="selectInvScene('bibliotheque')">
+              Registre foncier (Torche)
+            </button>
+          </div>
+
+          <div class="callout is-sky" id="inv-scene-prompt">
+            <span class="coord-label">1. L’indice est révélé avant le jet</span>
+            <p id="inv-clue-text">
+              Vous fouillez le journal d’enregistrement de la capitainerie : un cargo étrange, l’Expédition Pharaon, a accosté à un quai privé sans procédure habituelle. Le manifeste porte un gribouillage : « L C Gilmore ».
+            </p>
+          </div>
+
+          <div class="form-row">
+            <button type="button" class="btn btn-primary" onclick="runInvestigationTest()">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <span id="inv-btn-label">Tester Torche</span>
+            </button>
+            <span class="mono muted" id="inv-current-die">Dé actuel : d10</span>
+          </div>
+
+          <div class="observation-well" id="inv-outcome-box">
+            <strong>2. Résolution narrative :</strong> lancez le dé de Ressource pour découvrir si vous obtenez un « Oui, et… » ou un « Oui, mais… ».
+          </div>
+        </div>
+
+        <aside class="panel-low">
+          <h3>La mécanique de l’Entraide</h3>
+          <p>
+            Lorsqu’un investigateur affronte une Menace, un camarade peut intervenir de manière plausible pour l’aider.
+            L’entraide augmente les chances de survie mais partage le risque :
+          </p>
+          <ul style="margin:0;padding-left:var(--space-lg);display:grid;gap:var(--space-sm);">
+            <li>Le personnage aidé lance sa Sauvegarde avec un <strong>Avantage</strong> (2d20).</li>
+            <li>L’aidant effectue un test de <strong>Ressource</strong> appropriée (souvent Torche ou Bagou).</li>
+            <li>Si la Sauvegarde échoue malgré l’Avantage, <strong>les deux investigateurs</strong> subissent la Menace.</li>
+            <li>Si l’aidant obtient 1 ou 2, sa Ressource diminue d’un cran.</li>
+          </ul>
+          <div class="callout">
+            <span class="coord-label">Souvenirs &amp; réseaux</span>
+            <p style="font-size:0.93rem;">
+              Un test de Torche ou Bagou peut aussi prendre la forme d’un flash-back : le MJ annonce un lieu et une date passés où le personnage a rencontré un contact ou lu un texte utile.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : COMBAT PAR MOMENTS & POINTS DE VIE -->
+    <section id="sec-combat" class="chapter">
+      <div class="section-header">
+        <p class="coord-label">05 · Violence, portées &amp; survie</p>
+        <h2>Le combat par <em>Moments</em>, entre esquive et coup d’arrêt</h2>
+        <p class="prose-wide muted">
+          Combattre face au Mythe devrait toujours être la dernière option. Les échanges sont simultanés, sans jet d’initiative :
+          chaque joueur agit pendant un <strong>Moment</strong>, et un unique jet de Sauvegarde décide à la fois de son attaque et de son esquive.
+        </p>
+      </div>
+
+      <div class="panel-low">
+        <span class="coord-label">Portées abstraites et coûts de déplacement</span>
+        <div class="distance-track">
+          <div class="distance-node">
+            <span class="mono muted">C · 0 à 1,50 m</span>
+            <strong>Au contact</strong>
+            <p class="muted" style="font-size:0.9rem;">Mêlée directe. Le Couvert ne protège plus contre l’attaquant.</p>
+          </div>
+          <div class="distance-node">
+            <span class="mono muted">P · 1,50 à 20 m</span>
+            <strong>Proche</strong>
+            <p class="muted" style="font-size:0.9rem;">Atteindre cette portée et attaquer dans le même Moment inflige un <strong>Désavantage</strong>.</p>
+          </div>
+          <div class="distance-node">
+            <span class="mono muted">L · 20 à 40 m</span>
+            <strong>Loin</strong>
+            <p class="muted" style="font-size:0.9rem;">Demande <strong>1 Moment</strong> entier consacré au déplacement sans autre action.</p>
+          </div>
+          <div class="distance-node">
+            <span class="mono muted">D · 40 m et plus</span>
+            <strong>Distant</strong>
+            <p class="muted" style="font-size:0.9rem;">Demande <strong>2 Moments</strong> complets pour rejoindre la zone.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <div class="hud-head">
+            <h3>Simulateur d’échange en 1 Moment</h3>
+            <span class="badge badge-brass">Action simultanée</span>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="combat-enemy">Adversaire du Mythe ou humain</label>
+              <select id="combat-enemy" onchange="selectEnemy()">
+                <option value="vermine">Nuée de vermines (DV 1 · Malus 0 · 4 PV · PA 0)</option>
+                <option value="raviere" selected>La Ravière (DV 2 · Malus -1 · 10 PV · PA 0)</option>
+                <option value="commando">Commando (DV 4 · Malus -4 · 16 PV · PA 2)</option>
+                <option value="hante">Celui qui hante (DV 9 · Malus -8 · 36 PV · PA 2)</option>
+                <option value="shoggoth">Shoggoth (DV 12 · Malus -11 · 48 PV · PA 8)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="combat-style">Mode d’attaque du PJ</label>
+              <select id="combat-style">
+                <option value="melee">Mêlée (Sauvegarde de Force · Dégât armé d6)</option>
+                <option value="ranged">Distance (Sauvegarde de Dextérité · Revolver d6)</option>
+                <option value="unarmed">Mains nues / Improvisé (Force · Dégât non armé d4)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="check-pill">
+              <input type="checkbox" id="combat-cover">
+              <span>À couvert (réduit les dégâts reçus)</span>
+            </label>
+            <button type="button" class="btn btn-primary" onclick="resolveCombatMoment()">
+              <i data-lucide="swords" aria-hidden="true"></i>
+              Résoudre 1 Moment
+            </button>
+            <button type="button" class="btn" onclick="resetCombatEnemy()">Réinitialiser ennemi</button>
+          </div>
+
+          <div class="observation-well" id="combat-well">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+              <span id="enemy-status-line" class="mono">Adversaire : La Ravière — 10 / 10 PV (PA 0)</span>
+              <span id="enemy-attack-line" class="mono" style="color:var(--tertiary);">Riposte : Revolver (3 dégâts) × 2</span>
+            </div>
+            <p id="combat-log" style="font-family:var(--font-body);color:var(--on-surface-variant);">
+              Choisissez un mode d’attaque et résolvez un Moment : le jet de Sauvegarde subit le Malus au toucher de l’ennemi.
+            </p>
+          </div>
+        </div>
+
+        <aside class="panel-low">
+          <h3>Points de Vie, Armure &amp; Soins</h3>
+          <p>
+            <strong>Calcul des PV :</strong> à la création, lancez votre <strong>Dé de Vie</strong> et ajoutez <strong>8 points</strong> (ex. d6 + 8).
+            Ce score fixe votre maximum durable, jamais dépassé lors des soins ordinaires.
+          </p>
+          <p>
+            <strong>Armure &amp; Couvert :</strong> les Points d’Armure (PA) se soustraient directement de chaque coup reçu (un Shoggoth avec 8 PA absorbe la quasi-totalité des armes légères).
+            Être au moins à moitié dissimulé face à un tir éloigné octroie une protection de Couvert.
+          </p>
+          <p>
+            <strong>Compte à rebours &amp; Soins :</strong> les tâches longues (incanter un sortilège en 2 à 4 Moments, poursuivre un fuyard) utilisent un dé posé sur la table diminuant de 1 à chaque Moment.
+            Hors combat, 8 heures de repos restaurent <strong>1 Dé de Vie</strong> de PV ; survivre au Hors Jeu rend immédiatement <strong>1d4 PV</strong>.
+          </p>
+          <div class="form-row">
+            <button type="button" class="btn btn-sky" onclick="healDaily()">Repos 8h (+1 DV)</button>
+            <button type="button" class="btn btn-danger" onclick="takeSampleDamage()">Subir 4 dégâts</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : HORS JEU & CHOCS / FOLIES -->
+    <section id="sec-horsjeu" class="chapter">
+      <div class="section-header">
+        <p class="coord-label">06 · Limites du corps et de la raison</p>
+        <h2>Statut <em>Hors Jeu</em>, Chocs et Folies passagères</h2>
+        <p class="prose-wide muted">
+          Tomber à 0 Point de Vie ne tue pas toujours sur le coup, mais laisse rarement indemne.
+          Parallèlement, les découvertes contre-nature ou l’épuisement de la Santé mentale frappent l’esprit de Chocs soudains.
+        </p>
+      </div>
+
+      <div class="split-balanced">
+        <!-- TABLE HORS JEU -->
+        <div class="panel">
+          <div class="hud-head">
+            <div>
+              <h3>Conséquences du Hors Jeu (1d10)</h3>
+              <span class="muted" style="font-size:0.9rem;">Lancé à 0 PV une fois hors de danger (survie = +1d4 PV).</span>
+            </div>
+            <button type="button" class="btn btn-danger" onclick="rollHorsJeu()">
+              <i data-lucide="skull" aria-hidden="true"></i>
+              Lancer 1d10
+            </button>
+          </div>
+
+          <label class="check-pill">
+            <input type="checkbox" id="hj-pulp-mode">
+            <span>Mode Pulp (lancer dès 0 PV ; -1 cumulatif par blessure suivante)</span>
+          </label>
+
+          <div class="observation-well" id="hj-result-box">
+            En mode standard, le personnage est inconscient ou trop blessé pour agir jusqu’à la fin de l’affrontement.
+          </div>
+
+          <div class="table-wrap">
+            <table id="hj-table">
+              <thead>
+                <tr>
+                  <th>1d10</th>
+                  <th>Conséquence</th>
+                  <th>Effet mécanique</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-hj="1">
+                  <td class="num">1</td>
+                  <td><strong>Mort</strong></td>
+                  <td>Le personnage n’est plus de ce monde.</td>
+                </tr>
+                <tr data-hj="2">
+                  <td class="num">2</td>
+                  <td><strong>Détruit</strong></td>
+                  <td>Enlevez définitivement 6 points parmi deux Sauvegardes différentes.</td>
+                </tr>
+                <tr data-hj="3">
+                  <td class="num">3</td>
+                  <td><strong>Ravagé</strong></td>
+                  <td>Enlevez définitivement 4 points parmi les Sauvegardes de Personnalité.</td>
+                </tr>
+                <tr data-hj="4">
+                  <td class="num">4</td>
+                  <td><strong>Estropié</strong></td>
+                  <td>Enlevez définitivement 2 points parmi les Sauvegardes de Physique.</td>
+                </tr>
+                <tr data-hj="5">
+                  <td class="num">5</td>
+                  <td><strong>Os brisés</strong></td>
+                  <td>Sauvegardes de Physique à -4 jusqu’à la fin de la journée suivante ou fin de session.</td>
+                </tr>
+                <tr data-hj="6">
+                  <td class="num">6</td>
+                  <td><strong>Inconscient</strong></td>
+                  <td>Le personnage reste inconscient jusqu’à la fin de la Scène actuelle.</td>
+                </tr>
+                <tr data-hj="7">
+                  <td class="num">7</td>
+                  <td><strong>Commotion</strong></td>
+                  <td>Désavantage à tous les tests durant les 20 prochaines minutes de jeu.</td>
+                </tr>
+                <tr data-hj="8">
+                  <td class="num">8</td>
+                  <td><strong>Titubant</strong></td>
+                  <td>Désavantage à tous les tests durant les 10 prochaines minutes de jeu.</td>
+                </tr>
+                <tr data-hj="9">
+                  <td class="num">9+</td>
+                  <td><strong>Essoufflé</strong></td>
+                  <td>Désavantage à tous les tests durant la prochaine minute de jeu.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:0.88rem;">
+            Variante avec le paquet de cartes <em>Contrecoups</em> : appliquez une Conséquence légère au 1er Hors Jeu, une Conséquence lourde au 2e, et conservez la Séquelle définitive sur un 1 au Dé de Vie.
+          </p>
+        </div>
+
+        <!-- TABLE CHOCS & FOLIES -->
+        <div class="panel">
+          <div class="hud-head">
+            <div>
+              <h3>Chocs &amp; Folies passagères (1d6)</h3>
+              <span class="muted" style="font-size:0.9rem;">Déclenchés lors d’un effondrement de Santé mentale ou d’un sortilège.</span>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="rollChoc()">
+              <i data-lucide="brain" aria-hidden="true"></i>
+              Lancer 1d6
+            </button>
+          </div>
+
+          <div class="observation-well" id="choc-result-box">
+            Testez la table des Chocs pour simuler une secousse psychique ou un évanouissement soudain.
+          </div>
+
+          <div class="table-wrap">
+            <table id="choc-table">
+              <thead>
+                <tr>
+                  <th>1d6</th>
+                  <th>Intitulé</th>
+                  <th>Effet en jeu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-choc="1">
+                  <td class="num">1</td>
+                  <td><strong>Tremblements</strong></td>
+                  <td>Malus de -1d6 aux Sauvegardes de Force et Dextérité pendant autant de Moments que la valeur tirée (réduit de 1 point par Moment).</td>
+                </tr>
+                <tr data-choc="2">
+                  <td class="num">2</td>
+                  <td><strong>Confus</strong></td>
+                  <td>Désavantage aux Sauvegardes d’Intelligence, Sagesse et Charisme pendant 1d6 Moments.</td>
+                </tr>
+                <tr data-choc="3">
+                  <td class="num">3</td>
+                  <td><strong>Immobile</strong></td>
+                  <td>Aucune action ni Sauvegarde physique pendant 1d3 Moments (forme aggravée de certains sortilèges : 1d4 Moments sans aucune action).</td>
+                </tr>
+                <tr data-choc="4">
+                  <td class="num">4</td>
+                  <td><strong>Inconscience</strong></td>
+                  <td>Le personnage s’évanouit pendant 1d2 Moments. Un allié doit consacrer 1 Moment pour le réveiller.</td>
+                </tr>
+                <tr data-choc="5">
+                  <td class="num">5–6</td>
+                  <td><strong>Choc majeur / Fuite</strong></td>
+                  <td>Crise aiguë de panique ou trouble psychique grave selon la table complète du livre de base (ou pioche d’une carte Contrecoup mental).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout is-error">
+            <span class="coord-label">Contrées du rêve &amp; magie</span>
+            <p style="font-size:0.93rem;">
+              Une mort physique dans les Contrées du rêve ramène brutalement le rêveur dans le monde de l’éveil : il perd aussitôt un niveau de Santé mentale et doit effectuer un test de Santé mentale (déclenchant la table ci-dessus sur 1 ou 2).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 : FORTUNE & PROGRESSION -->
+    <section id="sec-fortune" class="chapter">
+      <div class="section-header">
+        <p class="coord-label">07 · Règles complémentaires &amp; campagne</p>
+        <h2>Les jetons de <em>Fortune</em> et le prix de l’expérience</h2>
+        <p class="prose-wide muted">
+          Entre la fragilité des corps et le déclin inéluctable des Ressources, les jetons de Fortune offrent aux joueurs un levier dramatique rare pour renverser le sort à un moment critique.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <div class="hud-head">
+            <h3>Réserve de jetons de Fortune</h3>
+            <span class="badge badge-brass" id="fortune-count-badge">2 jetons disponibles</span>
+          </div>
+
+          <div class="fortune-tokens-bar" id="fortune-visual-bar" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="form-row">
+            <button type="button" class="btn btn-primary" onclick="addFortuneToken()">
+              <i data-lucide="plus" aria-hidden="true"></i>
+              Recevoir 1 Fortune (MJ)
+            </button>
+            <button type="button" class="btn btn-sky" onclick="spendFortuneToken('manual')">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              Dépenser 1 jeton
+            </button>
+          </div>
+
+          <div class="card-grid-3">
+            <div class="panel-low">
+              <span class="coord-label">Usage 1 · Sauvegarde</span>
+              <h3>Obtenir un Avantage</h3>
+              <p class="muted" style="font-size:0.93rem;">
+                Dépenser un jeton avant ou après un jet de Sauvegarde pour lancer 1d20 supplémentaire (Avantage) ou relancer le dé.
+              </p>
+            </div>
+            <div class="panel-low">
+              <span class="coord-label">Usage 2 · Ressource</span>
+              <h3>Sauver un palier</h3>
+              <p class="muted" style="font-size:0.93rem;">
+                Ignorer un résultat de 1 ou 2 sur un dé de Ressource (ou stabiliser un test critique de Santé mentale ou de Matériel).
+              </p>
+            </div>
+            <div class="panel-low">
+              <span class="coord-label">Usage 3 · Narration</span>
+              <h3>Coup de pouce scénaristique</h3>
+              <p class="muted" style="font-size:0.93rem;">
+                Introduire un détail plausible dans la scène (une porte dérobée, un outil à portée de main) avec l’accord du MJ.
+              </p>
+            </div>
+          </div>
+
+          <div class="observation-well" id="fortune-log">
+            Le MJ accorde des jetons de Fortune lorsqu’un joueur interprète brillamment sa Faiblesse, prend un risque héroïque ou trouve une piste inventive.
+          </div>
+        </div>
+
+        <aside class="panel-low">
+          <h3>Progression entre les scénarios</h3>
+          <p>
+            Si votre investigateur survit à l’aventure, il progresse selon un cycle régulier :
+          </p>
+          <ul style="margin:0;padding-left:var(--space-lg);display:grid;gap:var(--space-sm);font-size:0.95rem;">
+            <li><strong>Après chaque scénario :</strong> lancez votre Dé de Vie + 8 pour tenter d’augmenter vos PV max. Un score maximal sur le dé place un astérisque (*) ; un second score maximal augmente le Dé de Vie d’un cran.</li>
+            <li><strong>Scénarios impairs (1er, 3e…) :</strong> choisissez une Sauvegarde et lancez 1d20 (avec Avantage s’il s’agit de la Sauvegarde primaire *). Un résultat strictement supérieur à la valeur actuelle l’augmente de 1 point.</li>
+            <li><strong>Scénarios pairs (2e, 4e…) :</strong> gagnez une nouvelle Compétence, une Capacité spéciale, ou +1 niveau de dé en Bagou, Torche, Santé mentale ou Dégâts.</li>
+          </ul>
+          <div class="callout is-sky">
+            <span class="coord-label">Continuité de groupe</span>
+            <p style="font-size:0.93rem;">
+              Lorsqu’un investigateur périt ou sombre dans la folie, la campagne continue grâce à ses carnets, lettres et testaments — et aux <em>Connexions</em> qui lient l’équipe de relève.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <span class="coord-label">Sources &amp; références éditoriales</span>
+      <p>
+        Règles et tableaux synthétisés d’après <em>Cthulhu Hack</em> (Paul Baldowski, édition française rééditée par Les XII Singes, collection Dark Monkeys) ainsi que les suppléments
+        <em>Rites Nocturnes</em>, <em>Libri Arcanorum (Magie, Cultes, Cabales)</em>, <em>Celui qui hante les ténèbres</em>, <em>Shub-Niggurath</em>, <em>Wendigo</em> et <em>L’Affaire Deluze</em>.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DICE_CHAIN = [12, 10, 8, 6, 4, 0];
+
+    const ARCHETYPES = {
+      voyou: {
+        name: `Voyou (Archétype)`,
+        saves: { force: 10, dexterite: 12, constitution: 11, sagesse: 13, intelligence: 10, charisme: 14 },
+        hp: 12,
+        maxHp: 12,
+        hitDie: 6,
+        fortune: 2,
+        resources: {
+          torche: { label: `Torche`, desc: `Fouille, repérage & archives`, die: 10, start: 10 },
+          bagou: { label: `Bagou`, desc: `Rumeurs, interrogatoire & charme`, die: 8, start: 8 },
+          san: { label: `Santé mentale`, desc: `Résistance aux horreurs`, die: 8, start: 8 },
+          materiel: { label: `Matériel`, desc: `Arme, lampe-torche, outils`, die: 8, start: 8 },
+          richesse: { label: `Richesse`, desc: `Fonds, pots-de-vin & achats`, die: 6, start: 6 }
+        }
+      },
+      savant: {
+        name: `Savant (Archétype)`,
+        saves: { force: 8, dexterite: 10, constitution: 9, sagesse: 14, intelligence: 15, charisme: 11 },
+        hp: 10,
+        maxHp: 10,
+        hitDie: 4,
+        fortune: 2,
+        resources: {
+          torche: { label: `Torche`, desc: `Fouille, repérage & archives`, die: 10, start: 10 },
+          bagou: { label: `Bagou`, desc: `Rumeurs, interrogatoire & charme`, die: 6, start: 6 },
+          san: { label: `Santé mentale`, desc: `Résistance aux horreurs`, die: 8, start: 8 },
+          materiel: { label: `Matériel`, desc: `Carnets, lanterne, revolver`, die: 6, start: 6 },
+          richesse: { label: `Richesse`, desc: `Subventions & achats`, die: 8, start: 8 }
+        }
+      }
+    };
+
+    const ENEMIES = {
+      vermine: { name: `Nuée de vermines`, dv: 1, malus: 0, hp: 4, maxHp: 4, pa: 0, atkText: `Piqûres (1 dégât, +1/round)` },
+      raviere: { name: `La Ravière`, dv: 2, malus: -1, hp: 10, maxHp: 10, pa: 0, atkText: `Revolver (3 dégâts) × 2` },
+      commando: { name: `Commando`, dv: 4, malus: -4, hp: 16, maxHp: 16, pa: 2, atkText: `Fusil d’assaut (6 dégâts) × 2` },
+      hante: { name: `Celui qui hante`, dv: 9, malus: -8, hp: 36, maxHp: 36, pa: 2, atkText: `Assaut ténébreux (10 dégâts)` },
+      shoggoth: { name: `Shoggoth`, dv: 12, malus: -11, hp: 48, maxHp: 48, pa: 8, atkText: `Écraser (18 dégâts)` }
+    };
+
+    const INV_SCENES = {
+      manifeste: {
+        resKey: `torche`,
+        btnLabel: `Tester Torche`,
+        clue: `Vous fouillez le journal d’enregistrement de la capitainerie : un cargo étrange, l’Expédition Pharaon, a accosté à un quai privé sans procédure habituelle. Le manifeste porte un gribouillage : « L C Gilmore ».`,
+        ouiEt: `Oui, et… Vous rassemblez les papiers et quittez les lieux discrètement avant la relève du gardien, avec l’adresse de l’entrepôt privé en prime.`,
+        ouiMais: `Oui, mais… Alors que vous rassemblez les papiers, un craquement retentit et un faisceau de lampe-torche balaie la fenêtre du bureau ! (Torche baisse d’un palier.)`
+      },
+      voisinage: {
+        resKey: `bagou`,
+        btnLabel: `Tester Bagou`,
+        clue: `En discutant avec les voisins, vous apprenez que « Monsieur Deluze est parti le 13 décembre », et qu’une jeune femme nommée Esméralda ne sort jamais de la maison.`,
+        ouiEt: `Oui, et… En leur tirant les vers du nez, un voisin lâche incidemment l’existence des jumeaux Deluze et vous décrit l’allure du frère disparu.`,
+        ouiMais: `Oui, mais… Votre insistance éveille la méfiance du quartier : un voisin s’éclipse discrètement pour prévenir un individu louche au bout de la rue. (Bagou baisse d’un palier.)`
+      },
+      bibliotheque: {
+        resKey: `torche`,
+        btnLabel: `Tester Torche`,
+        clue: `Le registre foncier révèle que la demeure a été bâtie à la fin du XVIIIe siècle par la famille De Poivre, puis payée en or en 1802 par la Maison de la Rivière à la Pluie pour les enfants perdus.`,
+        ouiEt: `Oui, et… Glissé entre deux feuillets, un ancien plan cadastral indique une cave murée sous l’aile nord.`,
+        ouiMais: `Oui, mais… Le greffier remarque votre intérêt pour ce dossier scellé et note votre nom dans son cahier d’appel. (Torche baisse d’un palier.)`
+      }
+    };
+
+    const HJ_MESSAGES = {
+      1: `1 — Mort : Le personnage n’est plus de ce monde.`,
+      2: `2 — Détruit : Enlevez définitivement 6 points parmi deux Sauvegardes différentes.`,
+      3: `3 — Ravagé : Enlevez définitivement 4 points parmi les Sauvegardes de Personnalité.`,
+      4: `4 — Estropié : Enlevez définitivement 2 points parmi les Sauvegardes de Physique.`,
+      5: `5 — Os brisés : Sauvegardes de Physique à -4 jusqu’à la fin de la journée suivante ou de la session.`,
+      6: `6 — Inconscient : Le personnage reste inconscient jusqu’à la fin de la Scène actuelle.`,
+      7: `7 — Commotion : Désavantage à tous les tests durant les 20 prochaines minutes de jeu.`,
+      8: `8 — Titubant : Désavantage à tous les tests durant les 10 prochaines minutes de jeu.`,
+      9: `9+ — Essoufflé : Désavantage à tous les tests durant la prochaine minute de jeu.`
+    };
+
+    const CHOC_MESSAGES = {
+      1: `1 — Tremblements : Malus de -1d6 aux Sauvegardes de Force et Dextérité (diminue de 1 par Moment).`,
+      2: `2 — Confus : Désavantage aux Sauvegardes d’Intelligence, Sagesse et Charisme pendant 1d6 Moments.`,
+      3: `3 — Immobile : Aucune action ni Sauvegarde physique pendant 1d3 Moments.`,
+      4: `4 — Inconscience : Le personnage s’évanouit pendant 1d2 Moments (1 Moment d’un allié pour le réveiller).`,
+      5: `5–6 — Choc majeur / Fuite : Crise aiguë de panique ou trouble psychique grave selon la table complète du livre de base.`
+    };
+
+    let appState = cloneDefaultState('voyou');
+    let saveMode = 'normal';
+    let currentInvScene = 'manifeste';
+    let currentEnemyKey = 'raviere';
+    let currentEnemyHp = ENEMIES.raviere.hp;
+    let pulpHits = 0;
+    let resourceChart = null;
+
+    function cloneDefaultState(key) {
+      const src = ARCHETYPES[key] || ARCHETYPES.voyou;
+      return {
+        archetypeKey: key,
+        name: src.name,
+        saves: Object.assign({}, src.saves),
+        hp: src.hp,
+        maxHp: src.maxHp,
+        hitDie: src.hitDie,
+        fortune: src.fortune,
+        maxFortuneVisual: 4,
+        resources: {
+          torche: Object.assign({}, src.resources.torche),
+          bagou: Object.assign({}, src.resources.bagou),
+          san: Object.assign({}, src.resources.san),
+          materiel: Object.assign({}, src.resources.materiel),
+          richesse: Object.assign({}, src.resources.richesse)
+        }
+      };
+    }
+
+    function rollDie(sides) {
+      return Math.floor(Math.random() * sides) + 1;
+    }
+
+    function nextSmallerDie(die) {
+      const idx = DICE_CHAIN.indexOf(die);
+      if (idx === -1 || idx >= DICE_CHAIN.length - 1) return 0;
+      return DICE_CHAIN[idx + 1];
+    }
+
+    function dieIconSvg(die) {
+      if (die === 0) {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+      }
+      if (die === 4) {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12,3 21,19 3,19"/></svg>`;
+      }
+      if (die === 6) {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>`;
+      }
+      if (die === 8) {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12,2 21,12 12,22 3,12"/></svg>`;
+      }
+      if (die === 10) {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12,2 20,10 12,22 4,10"/></svg>`;
+      }
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12,2 20,6 22,15 16,21 8,21 2,15 4,6"/></svg>`;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors silently in local preview
+        }
+      }
+    }
+
+    function renderAll() {
+      renderHud();
+      renderResourcesGrid();
+      renderFortuneBar();
+      syncSavePreset();
+      updateInvestigationPanel();
+    }
+
+    function renderHud() {
+      const nameEl = document.getElementById('hud-archetype-name');
+      const hpEl = document.getElementById('hud-hp');
+      const sanEl = document.getElementById('hud-san');
+      const fortEl = document.getElementById('hud-fortune');
+      const badgeEl = document.getElementById('hud-status-badge');
+
+      if (nameEl) nameEl.textContent = appState.name;
+      if (hpEl) {
+        hpEl.textContent = `${appState.hp} / ${appState.maxHp}`;
+        hpEl.className = appState.hp <= 0 ? 'hud-stat-val is-danger' : 'hud-stat-val is-sky';
+      }
+      if (sanEl) {
+        const sanDie = appState.resources.san.die;
+        sanEl.textContent = sanDie > 0 ? `d${sanDie}` : `0 (Épuisée)`;
+        sanEl.className = sanDie <= 4 ? 'hud-stat-val is-danger' : 'hud-stat-val is-brass';
+      }
+      if (fortEl) fortEl.textContent = String(appState.fortune);
+      if (badgeEl) {
+        if (appState.hp <= 0) {
+          badgeEl.textContent = `Hors Jeu`;
+          badgeEl.className = `badge badge-error`;
+        } else if (appState.resources.san.die === 0) {
+          badgeEl.textContent = `Esprit brisé`;
+          badgeEl.className = `badge badge-error`;
+        } else {
+          badgeEl.textContent = `Opérationnel`;
+          badgeEl.className = `badge badge-positive`;
+        }
+      }
+    }
+
+    function renderResourcesGrid() {
+      const grid = document.getElementById('resources-grid');
+      if (!grid) return;
+      const keys = ['torche', 'bagou', 'san', 'materiel', 'richesse'];
+      let html = '';
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const r = appState.resources[k];
+        const isZero = r.die === 0;
+        const dieText = isZero ? `Épuisée (0)` : `d${r.die}`;
+        html += `
+          <div class="resource-tile ${isZero ? 'is-depleted' : ''}">
+            <div>
+              <div class="resource-top">
+                <strong style="font-family:var(--font-headline);font-size:1.2rem;font-weight:500;">${r.label}</strong>
+                <span class="resource-die-badge">${dieIconSvg(r.die)} ${dieText}</span>
+              </div>
+              <p class="muted" style="font-size:0.88rem;margin-top:var(--space-xs);">${r.desc}</p>
+            </div>
+            <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" style="flex:1;" ${isZero ? 'disabled' : ''} onclick="testResource('${k}', false)">Tester</button>
+              <button type="button" class="btn btn-sky" title="Restaurer ce dé" onclick="restoreResource('${k}')">Rétablir</button>
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderFortuneBar() {
+      const bar = document.getElementById('fortune-visual-bar');
+      const badge = document.getElementById('fortune-count-badge');
+      const saveBtn = document.getElementById('btn-save-fortune');
+      if (badge) {
+        badge.textContent = `${appState.fortune} jeton${appState.fortune > 1 ? 's' : ''} disponible${appState.fortune > 1 ? 's' : ''}`;
+      }
+      if (saveBtn) {
+        saveBtn.disabled = appState.fortune <= 0;
+      }
+      if (!bar) return;
+      const slots = Math.max(4, appState.fortune);
+      let html = '';
+      for (let i = 0; i < slots; i++) {
+        const active = i < appState.fortune;
+        html += `<span class="fortune-coin ${active ? '' : 'is-spent'}" aria-label="${active ? 'Jeton disponible' : 'Emplacement vide'}">${active ? 'F' : '·'}</span>`;
+      }
+      bar.innerHTML = html;
+    }
+
+    function loadArchetype(key) {
+      appState = cloneDefaultState(key);
+      pulpHits = 0;
+      renderAll();
+      persistState();
+      const log = document.getElementById('resource-log');
+      if (log) log.textContent = `Profil « ${appState.name} » chargé sur la fiche active.`;
+    }
+
+    function resetSheet(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmer ?`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Réinitialiser`;
+      }
+      loadArchetype(appState.archetypeKey || 'voyou');
+    }
+
+    /* --- SECTION 2 : SAUVEGARDES --- */
+    function syncSavePreset() {
+      const sel = document.getElementById('save-select');
+      const input = document.getElementById('save-score');
+      if (!sel || !input) return;
+      const key = sel.value;
+      if (appState.saves[key] !== undefined) {
+        input.value = appState.saves[key];
+      }
+      updateSaveThreshold();
+    }
+
+    function updateSaveThreshold() {
+      const scoreEl = document.getElementById('save-score');
+      const modEl = document.getElementById('save-mod');
+      const lbl = document.getElementById('save-effective-label');
+      if (!scoreEl || !modEl || !lbl) return;
+      const base = parseInt(scoreEl.value, 10) || 10;
+      const mod = parseInt(modEl.value, 10) || 0;
+      const eff = base + mod;
+      lbl.textContent = `Seuil effectif : ≤ ${eff} (1d20)`;
+    }
+
+    function setSaveMode(mode) {
+      saveMode = mode;
+      const btns = document.querySelectorAll('[data-save-mode]');
+      for (let i = 0; i < btns.length; i++) {
+        const b = btns[i];
+        const active = b.dataset.saveMode === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+    }
+
+    function rollSaveTest(useFortune) {
+      const scoreEl = document.getElementById('save-score');
+      const modEl = document.getElementById('save-mod');
+      const stage = document.getElementById('save-roll-stage');
+      const verdict = document.getElementById('save-roll-verdict');
+      if (!scoreEl || !modEl || !stage || !verdict) return;
+
+      if (useFortune) {
+        if (appState.fortune <= 0) return;
+        appState.fortune -= 1;
+        renderHud();
+        renderFortuneBar();
+        persistState();
+      }
+
+      const base = parseInt(scoreEl.value, 10) || 10;
+      const mod = parseInt(modEl.value, 10) || 0;
+      const threshold = base + mod;
+
+      let effectiveMode = saveMode;
+      if (useFortune) {
+        if (saveMode === 'dis') effectiveMode = 'normal';
+        else if (saveMode === 'normal') effectiveMode = 'adv';
+        else effectiveMode = 'adv2';
+      }
+
+      let count = 1;
+      if (effectiveMode === 'adv' || effectiveMode === 'dis') count = 2;
+      if (effectiveMode === 'adv2') count = 3;
+
+      const rolls = [];
+      for (let i = 0; i < count; i++) rolls.push(rollDie(20));
+
+      let chosenIdx = 0;
+      if (effectiveMode === 'dis') {
+        for (let i = 1; i < rolls.length; i++) {
+          if (rolls[i] > rolls[chosenIdx]) chosenIdx = i;
+        }
+      } else {
+        for (let i = 1; i < rolls.length; i++) {
+          if (rolls[i] < rolls[chosenIdx]) chosenIdx = i;
+        }
+      }
+
+      const chosen = rolls[chosenIdx];
+      const success = chosen <= threshold;
+
+      let diceHtml = '';
+      for (let i = 0; i < rolls.length; i++) {
+        const isPicked = i === chosenIdx;
+        const cls = isPicked ? (success ? 'is-success' : 'is-fail') : '';
+        const tag = isPicked ? (effectiveMode === 'dis' ? 'Choisi (MJ)' : (count > 1 ? 'Choisi (PJ)' : 'Retenu')) : 'Écarté';
+        diceHtml += `<div class="die-token ${cls}">${rolls[i]}<span class="die-tag">${tag}</span></div>`;
+      }
+      stage.innerHTML = diceHtml;
+
+      const fortuneNote = useFortune ? ` (Jeton de Fortune dépensé !) ` : ` `;
+      if (success) {
+        verdict.innerHTML = `<strong style="color:var(--positive);">Réussite !</strong>${fortuneNote}${chosen} &le; ${threshold} : la Menace est évitée.`;
+      } else {
+        verdict.innerHTML = `<strong style="color:var(--error);">Échec !</strong>${fortuneNote}${chosen} &gt; ${threshold} : le MJ déclenche un revers ou des dégâts.`;
+      }
+    }
+
+    /* --- SECTION 3 : RESSOURCES --- */
+    function testResource(key, usedFortune) {
+      const r = appState.resources[key];
+      const log = document.getElementById('resource-log');
+      const advCheck = document.getElementById('res-adv-check');
+      if (!r || r.die === 0) return;
+
+      const hasAdv = advCheck ? advCheck.checked : false;
+      const d1 = rollDie(r.die);
+      const d2 = hasAdv ? rollDie(r.die) : null;
+      const finalRoll = hasAdv ? Math.max(d1, d2) : d1;
+      const declined = finalRoll <= 2;
+
+      if (usedFortune && declined && appState.fortune > 0) {
+        appState.fortune -= 1;
+        renderHud();
+        renderFortuneBar();
+        persistState();
+        if (log) {
+          log.innerHTML = `<strong>${r.label} (d${r.die})</strong> : jet ${finalRoll} sauvé par un <strong>Jeton de Fortune</strong> ! Le dé reste à d${r.die}.`;
+        }
+        return;
+      }
+
+      let msg = `<strong>${r.label} (d${r.die})</strong> : `;
+      if (hasAdv) {
+        msg += `Avantage [${d1}, ${d2}] &rarr; retenu <strong>${finalRoll}</strong>. `;
+      } else {
+        msg += `résultat <strong>${finalRoll}</strong>. `;
+      }
+
+      if (declined) {
+        const nextDie = nextSmallerDie(r.die);
+        r.die = nextDie;
+        if (nextDie === 0) {
+          msg += `<span style="color:var(--error);">1 ou 2 sur un d4 : la Ressource est épuisée (0) !</span>`;
+          if (key === 'san') {
+            msg += ` Déclenchez la table des Chocs ci-dessous.`;
+          }
+        } else {
+          msg += `<span style="color:var(--warning);">1 ou 2 : le dé rétrograde à d${nextDie}.</span>`;
+          if (appState.fortune > 0) {
+            msg += ` <button type="button" class="btn btn-sky" style="min-height:34px;padding:2px 10px;margin-left:6px;" onclick="undoDeclineWithFortune('${key}', ${nextDie})">Annuler avec 1 Fortune</button>`;
+          }
+        }
+      } else {
+        msg += `<span style="color:var(--positive);">3+ : la Ressource reste intacte à d${r.die}.</span>`;
+      }
+
+      renderHud();
+      renderResourcesGrid();
+      updateInvestigationPanel();
+      persistState();
+      if (log) log.innerHTML = msg;
+    }
+
+    function undoDeclineWithFortune(key, currentDie) {
+      if (appState.fortune <= 0) return;
+      const prevIdx = DICE_CHAIN.indexOf(currentDie) - 1;
+      if (prevIdx < 0) return;
+      appState.fortune -= 1;
+      appState.resources[key].die = DICE_CHAIN[prevIdx];
+      renderHud();
+      renderResourcesGrid();
+      renderFortuneBar();
+      updateInvestigationPanel();
+      persistState();
+      const log = document.getElementById('resource-log');
+      if (log) {
+        log.innerHTML = `<strong style="color:var(--primary);">Jeton de Fortune dépensé :</strong> la chute de ${appState.resources[key].label} est annulée (maintenue à d${appState.resources[key].die}).`;
+      }
+    }
+
+    function restoreResource(key) {
+      const def = ARCHETYPES[appState.archetypeKey] || ARCHETYPES.voyou;
+      appState.resources[key].die = def.resources[key].die;
+      renderHud();
+      renderResourcesGrid();
+      updateInvestigationPanel();
+      persistState();
+      const log = document.getElementById('resource-log');
+      if (log) log.textContent = `${appState.resources[key].label} rétablie à d${appState.resources[key].die}.`;
+    }
+
+    /* --- SECTION 4 : ENQUÊTE --- */
+    function selectInvScene(sceneKey) {
+      currentInvScene = sceneKey;
+      const btns = document.querySelectorAll('[data-inv-scene]');
+      for (let i = 0; i < btns.length; i++) {
+        const b = btns[i];
+        const active = b.dataset.invScene === sceneKey;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+      updateInvestigationPanel();
+      const box = document.getElementById('inv-outcome-box');
+      if (box) {
+        box.innerHTML = `<strong>2. Résolution narrative :</strong> lancez le dé de Ressource pour découvrir si vous obtenez un « Oui, et… » ou un « Oui, mais… ».`;
+      }
+    }
+
+    function updateInvestigationPanel() {
+      const sc = INV_SCENES[currentInvScene];
+      if (!sc) return;
+      const clueEl = document.getElementById('inv-clue-text');
+      const btnLbl = document.getElementById('inv-btn-label');
+      const dieLbl = document.getElementById('inv-current-die');
+      const r = appState.resources[sc.resKey];
+      if (clueEl) clueEl.textContent = sc.clue;
+      if (btnLbl) btnLbl.textContent = sc.btnLabel;
+      if (dieLbl) dieLbl.textContent = r.die > 0 ? `Dé actuel : d${r.die}` : `Ressource épuisée (rétablissez-la pour retester)`;
+    }
+
+    function runInvestigationTest() {
+      const sc = INV_SCENES[currentInvScene];
+      const box = document.getElementById('inv-outcome-box');
+      if (!sc || !box) return;
+      const r = appState.resources[sc.resKey];
+      if (r.die === 0) {
+        box.innerHTML = `<strong style="color:var(--error);">Ressource épuisée !</strong> Rétablissez ${r.label} dans le banc d’essai ci-dessus ou laissez un allié prendre le relais.`;
+        return;
+      }
+
+      const roll = rollDie(r.die);
+      if (roll <= 2) {
+        const nextDie = nextSmallerDie(r.die);
+        r.die = nextDie;
+        renderHud();
+        renderResourcesGrid();
+        updateInvestigationPanel();
+        persistState();
+        box.innerHTML = `<span class="badge badge-error" style="margin-bottom:var(--space-xs);">Jet d${r.die === 0 ? 4 : DICE_CHAIN[DICE_CHAIN.indexOf(nextDie)-1]} : ${roll}</span><br><strong style="color:var(--warning);">${sc.ouiMais}</strong>`;
+      } else {
+        box.innerHTML = `<span class="badge badge-positive" style="margin-bottom:var(--space-xs);">Jet d${r.die} : ${roll}</span><br><strong style="color:var(--positive);">${sc.ouiEt}</strong>`;
+      }
+    }
+
+    /* --- SECTION 5 : COMBAT --- */
+    function selectEnemy() {
+      const sel = document.getElementById('combat-enemy');
+      if (!sel) return;
+      currentEnemyKey = sel.value;
+      const e = ENEMIES[currentEnemyKey];
+      currentEnemyHp = e.hp;
+      updateEnemyBanner();
+    }
+
+    function resetCombatEnemy() {
+      const e = ENEMIES[currentEnemyKey];
+      currentEnemyHp = e.hp;
+      updateEnemyBanner();
+      const log = document.getElementById('combat-log');
+      if (log) log.textContent = `${e.name} remis à ${e.maxHp} PV.`;
+    }
+
+    function updateEnemyBanner() {
+      const e = ENEMIES[currentEnemyKey];
+      const st = document.getElementById('enemy-status-line');
+      const atk = document.getElementById('enemy-attack-line');
+      if (st) st.textContent = `Adversaire : ${e.name} — ${currentEnemyHp} / ${e.maxHp} PV (PA ${e.pa})`;
+      if (atk) atk.textContent = `Riposte : ${e.atkText}`;
+    }
+
+    function resolveCombatMoment() {
+      const e = ENEMIES[currentEnemyKey];
+      const styleSel = document.getElementById('combat-style');
+      const coverChk = document.getElementById('combat-cover');
+      const log = document.getElementById('combat-log');
+      if (!styleSel || !log) return;
+
+      const style = styleSel.value;
+      const isRanged = style === 'ranged';
+      const saveBase = isRanged ? appState.saves.dexterite : appState.saves.force;
+      const saveName = isRanged ? `Dextérité` : `Force`;
+      const threshold = saveBase + e.malus;
+      const roll = rollDie(20);
+
+      if (roll <= threshold) {
+        const dmgDie = style === 'unarmed' ? 4 : 6;
+        const rawDmg = rollDie(dmgDie);
+        let netDmg = Math.max(0, rawDmg - e.pa);
+        if (currentEnemyKey === 'shoggoth' && rawDmg > 0) {
+          netDmg = 1; // Capacité spéciale : ne subit que le minimum des dégâts
+        }
+        currentEnemyHp = Math.max(0, currentEnemyHp - netDmg);
+        updateEnemyBanner();
+        const extra = currentEnemyKey === 'shoggoth' ? ` (le Shoggoth réduit toute attaque au minimum : 1 dégât)` : ``;
+        log.innerHTML = `<strong style="color:var(--positive);">Touché et esquivé !</strong> Sauvegarde de ${saveName} : <strong>${roll}</strong> &le; ${threshold} (base ${saveBase}, malus ${e.malus}). Vous infligez ${rawDmg} - ${e.pa} PA = <strong>${netDmg} PV</strong>${extra}.`;
+      } else {
+        let incoming = e.dv <= 2 ? 3 : (e.dv <= 4 ? 6 : 10);
+        if (currentEnemyKey === 'shoggoth') incoming = 18;
+        const hasCover = coverChk && coverChk.checked;
+        if (hasCover) incoming = Math.max(1, incoming - 2);
+        appState.hp = Math.max(0, appState.hp - incoming);
+        renderHud();
+        persistState();
+        const hjMsg = appState.hp <= 0 ? ` <strong style="color:var(--error);">Vous tombez à 0 PV (Hors Jeu) !</strong>` : ``;
+        log.innerHTML = `<strong style="color:var(--error);">Échec de ${saveName} !</strong> Jet : <strong>${roll}</strong> &gt; ${threshold}. L’ennemi riposte pour <strong>${incoming} dégâts</strong>${hasCover ? ' (réduit par le Couvert)' : ''}.${hjMsg}`;
+      }
+    }
+
+    function healDaily() {
+      const gain = rollDie(appState.hitDie);
+      appState.hp = Math.min(appState.maxHp, appState.hp + gain);
+      renderHud();
+      persistState();
+    }
+
+    function takeSampleDamage() {
+      appState.hp = Math.max(0, appState.hp - 4);
+      renderHud();
+      persistState();
+    }
+
+    /* --- SECTION 6 : HORS JEU & CHOCS --- */
+    function clearRowHighlights(tableId, cls) {
+      const rows = document.querySelectorAll(`#${tableId} tbody tr`);
+      for (let i = 0; i < rows.length; i++) rows[i].classList.remove(cls);
+    }
+
+    function rollHorsJeu() {
+      const pulp = document.getElementById('hj-pulp-mode');
+      const box = document.getElementById('hj-result-box');
+      if (!box) return;
+      const raw = rollDie(10);
+      const isPulp = pulp && pulp.checked;
+      const effective = isPulp ? Math.max(1, raw - pulpHits) : raw;
+      if (isPulp) pulpHits += 1;
+
+      const rowKey = effective >= 9 ? 9 : effective;
+      clearRowHighlights('hj-table', 'is-danger-row');
+      const row = document.querySelector(`#hj-table tr[data-hj="${rowKey}"]`);
+      if (row) row.classList.add('is-danger-row');
+
+      let survivalText = ``;
+      if (effective > 1) {
+        const recover = rollDie(4);
+        appState.hp = Math.min(appState.maxHp, appState.hp + recover);
+        renderHud();
+        persistState();
+        survivalText = ` Survie : vous regagnez immédiatement <strong>${recover} PV</strong> (1d4).`;
+      } else {
+        appState.hp = 0;
+        renderHud();
+        persistState();
+      }
+
+      const modNote = isPulp ? ` (brut ${raw}, malus pulp -${pulpHits - 1})` : ``;
+      box.innerHTML = `<strong style="color:${effective === 1 ? 'var(--error)' : 'var(--warning)'};">Jet 1d10 : ${effective}${modNote}</strong> &mdash; ${HJ_MESSAGES[rowKey]}${survivalText}`;
+    }
+
+    function rollChoc() {
+      const box = document.getElementById('choc-result-box');
+      if (!box) return;
+      const roll = rollDie(6);
+      const rowKey = roll >= 5 ? 5 : roll;
+      clearRowHighlights('choc-table', 'is-highlighted');
+      const row = document.querySelector(`#choc-table tr[data-choc="${rowKey}"]`);
+      if (row) row.classList.add('is-highlighted');
+      box.innerHTML = `<strong style="color:var(--primary);">Jet 1d6 : ${roll}</strong> &mdash; ${CHOC_MESSAGES[rowKey]}`;
+    }
+
+    /* --- SECTION 7 : FORTUNE --- */
+    function addFortuneToken() {
+      appState.fortune += 1;
+      renderHud();
+      renderFortuneBar();
+      persistState();
+      const log = document.getElementById('fortune-log');
+      if (log) log.textContent = `Le MJ vous remet un jeton de Fortune (total : ${appState.fortune}).`;
+    }
+
+    function spendFortuneToken(mode) {
+      const log = document.getElementById('fortune-log');
+      if (appState.fortune <= 0) {
+        if (log) log.textContent = `Aucun jeton de Fortune en réserve. Jouez votre Faiblesse ou prenez un risque pour en gagner un !`;
+        return;
+      }
+      appState.fortune -= 1;
+      renderHud();
+      renderFortuneBar();
+      persistState();
+      if (log && mode === 'manual') {
+        log.textContent = `1 jeton de Fortune dépensé pour obtenir une relance, annuler une chute de Ressource ou introduire un détail narratif.`;
+      }
+    }
+
+    /* --- CHART.JS : COURBE DE DÉCLIN --- */
+    function initResourceChart() {
+      const canvas = document.getElementById('resourceDecayChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const styles = getComputedStyle(document.documentElement);
+      const cBrass = styles.getPropertyValue('--data-1').trim();
+      const cSky = styles.getPropertyValue('--data-2').trim();
+      const cText = styles.getPropertyValue('--on-surface-variant').trim();
+      const cGrid = styles.getPropertyValue('--outline-variant').trim();
+
+      const ctx = canvas.getContext('2d');
+      resourceChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['d12', 'd10', 'd8', 'd6', 'd4'],
+          datasets: [
+            {
+              label: 'Utilisations moyennes jusqu’à 0',
+              data: [20, 14, 9, 5, 2],
+              backgroundColor: cBrass,
+              borderRadius: 3,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Risque de chute par jet (%)',
+              data: [16.7, 20.0, 25.0, 33.3, 50.0],
+              type: 'line',
+              borderColor: cSky,
+              backgroundColor: cSky,
+              borderWidth: 2,
+              pointRadius: 4,
+              tension: 0.25,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                color: cText,
+                font: { family: 'JetBrains Mono', size: 11 }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: cText, font: { family: 'JetBrains Mono', size: 12 } },
+              grid: { color: cGrid }
+            },
+            y: {
+              position: 'left',
+              beginAtZero: true,
+              title: { display: true, text: 'Utilisations moy.', color: cBrass, font: { family: 'JetBrains Mono', size: 11 } },
+              ticks: { color: cText, font: { family: 'JetBrains Mono', size: 11 } },
+              grid: { color: cGrid }
+            },
+            y1: {
+              position: 'right',
+              beginAtZero: true,
+              max: 60,
+              title: { display: true, text: 'Risque 1–2 (%)', color: cSky, font: { family: 'JetBrains Mono', size: 11 } },
+              ticks: { color: cSky, font: { family: 'JetBrains Mono', size: 11 } },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
+
+    async function bootApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.resources && saved.saves) {
+            appState = saved;
+          }
+        } catch (err) {
+          // Use default state if unavailable
+        }
+      }
+      renderAll();
+      selectEnemy();
+      initResourceChart();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', bootApp);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d2715f7eb074fa',t:'MTc5NzgwOTUxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d2715f7eb074fa',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

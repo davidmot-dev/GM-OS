@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="neon_noir">
+  <meta name="description" content="Manuel interactif des règles de Blade Runner JdR : dés, santé, stress, combat, poursuites et progression.">
+  <title>Terminal UDR-2037 — Référentiel des Règles Blade Runner JdR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100;200;300;400;500;600;700;800&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: hierarchy by lightness, darkest at the base */
+      --background: #0a0a12;
+      --surface-container-low: #111118;
+      --surface-container: #141422;
+      --surface-container-high: #1e1e30;
+
+      /* Text */
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a098b0;
+
+      /* Lines */
+      --outline: #5a5068;
+      --outline-variant: #302840;
+
+      /* Neon accents */
+      --primary: #ff2d78;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
+
+      /* Data series */
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
+
+      /* Fonts */
+      --font-headline: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 50%, transparent);
+      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+      --cyan-border: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+      --cyan-inset: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --glow-line: drop-shadow(0 0 4px currentColor);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px);
+
+      /* Shared semantic tokens */
+      --positive: var(--secondary);
+      --warning: var(--tertiary);
+      --focus: var(--primary);
+
+      /* Type scale (Dashboard / Tool tight ratio) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.15;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .muted { color: var(--on-surface-variant); }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .neon-text {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+    .cyan-text {
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+    .warn-text {
+      color: var(--tertiary);
+    }
+    .err-text {
+      color: var(--error);
+    }
+
+    /* Top Header */
+    .terminal-header {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+    }
+    .header-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 72ch;
+    }
+    .header-controls-bar {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    /* Panels */
+    .neon-panel {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .neon-panel.is-cyan {
+      border: var(--cyan-border);
+      box-shadow: var(--cyan-inset);
+    }
+    .surface-low {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .surface-high {
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Sidebar Navigation */
+    .sidebar-nav {
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+    .nav-link.is-active {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+      box-shadow: var(--neon-inset);
+    }
+
+    /* Mobile quick nav */
+    .mobile-nav {
+      display: none;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Buttons & Inputs */
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: var(--neon-border-lit);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .btn-neon:hover:not(:disabled) {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      text-shadow: var(--glow-text);
+      background: var(--surface-container-high);
+    }
+    .btn-neon:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-neon:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-neon.is-cyan {
+      color: var(--secondary);
+      border-color: color-mix(in srgb, var(--secondary) 50%, transparent);
+    }
+    .btn-neon.is-cyan:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+    .btn-neon.is-warn {
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+    .btn-neon.is-warn:hover:not(:disabled) {
+      border-color: var(--tertiary);
+    }
+    .btn-neon.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+    .btn-neon.is-cyan.is-active {
+      background: color-mix(in srgb, var(--secondary) 18%, var(--surface-container-high));
+      color: var(--secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+    .input-hud, .select-hud {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-hud {
+      padding-right: var(--space-xl);
+    }
+    .input-hud:focus, .select-hud:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    /* Badges */
+    .badge-neon {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .badge-neon.is-pink {
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      background: color-mix(in srgb, var(--primary-container) 65%, transparent);
+    }
+    .badge-neon.is-warn {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .badge-neon.is-err {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* KPI / Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+    }
+    .kpi-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    /* Main Workspace & Chapter Sections */
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      scroll-margin-top: var(--space-lg);
+    }
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .chapter-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .even-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      background: var(--surface-container);
+    }
+    tbody tr:nth-child(even) {
+      background: color-mix(in srgb, var(--surface-container) 45%, transparent);
+    }
+    tbody tr.is-highlighted {
+      background: var(--surface-container-high);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Dice Pool Visualizer */
+    .dice-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .die-box {
+      min-width: 108px;
+      flex: 1 1 108px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .die-box.is-success {
+      border-color: var(--secondary);
+      box-shadow: var(--cyan-inset);
+    }
+    .die-box.is-crit {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+    .die-box.is-bane {
+      border-color: var(--error);
+      box-shadow: inset 0 0 12px color-mix(in srgb, var(--error) 20%, transparent);
+    }
+    .die-face {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    /* Gauge / Meter */
+    .meter-bar {
+      display: flex;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .meter-pip {
+      flex: 1;
+      height: 10px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .meter-pip.is-filled-health {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .meter-pip.is-filled-resolve {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .meter-pip.is-lost-perm {
+      background: var(--error);
+      border-color: var(--error);
+      opacity: 0.45;
+    }
+
+    /* Chase Track */
+    .chase-track {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .chase-node {
+      padding: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .chase-node.is-current {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+      color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+    .chase-node.is-escaped {
+      border-style: dashed;
+      color: var(--tertiary);
+    }
+
+    /* Time Clock */
+    .shift-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .shift-pill {
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+    }
+    .shift-pill.is-active {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-high);
+    }
+
+    /* Lists */
+    .hud-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .hud-list li {
+      color: var(--on-surface);
+    }
+
+    /* Search filtering helper */
+    .is-hidden-by-filter {
+      display: none !important;
+    }
+
+    /* Footer */
+    .terminal-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .asymmetric-split, .header-controls-bar {
+        grid-template-columns: 1fr;
+      }
+      .chase-track {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .terminal-header {
+        padding: var(--space-lg) var(--space-md) var(--space-md);
+      }
+      aside {
+        display: none;
+      }
+      .mobile-nav {
+        display: flex;
+      }
+      .chase-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    :root { --background:#101521; --surface-container-low:#141a29; --surface-container:#171e2e; --surface-container-high:#222c40; --on-surface:#f4f1ea; --on-surface-variant:#b4bccb; --primary:#d99b52; --on-primary:#101521; --primary-container:#704218; --on-primary-container:#fff0dd; --secondary:#89d1e3; --outline:#73819b; --outline-variant:#334056; --glow-text:none; --glow-primary:none; --glow-secondary:none; --body-size:1rem; --label-size:0.875rem; }
+    .label-mono,.kicker,.field-label,.nav-link { font-size:0.875rem; }
+    .terminal-header,.page-grid { max-width:1600px; }
+    .terminal-footer p { font-size:0.9375rem !important; }
+
+  </style>
+</head>
+<body>
+  <header class="terminal-header">
+    
+    <div class="header-top">
+      <div class="header-title-block">
+        <span class="kicker"><i data-lucide="terminal" aria-hidden="true"></i> Terminal UDR // Los Angeles 2037</span>
+        <h1>Référentiel des Règles — Blade Runner JdR</h1>
+        <p class="muted">
+          Interface tactique de table pour le Blade Meneur et les inspecteurs : jets et forçage, traumatismes, Test de Référentiel, combat, poursuites cinématiques, progression et base de données LAPD / bas-fonds.
+        </p>
+      </div>
+      <div class="controls-row">
+        <button type="button" class="btn-neon is-warn" id="btn-reset-session" onclick="handleResetSession(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i> Réinitialiser l'état
+        </button>
+      </div>
+    </div>
+
+    <div class="header-controls-bar">
+      <!-- Horloge des Quarts (Time & Stress Tracker) -->
+      <div class="neon-panel is-cyan" style="padding: var(--space-md);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <span class="label-mono">Horloge d'enquête (Quarts)</span>
+            <div class="shift-pills" style="margin-top: var(--space-xs);" id="shift-pills">
+              <span class="shift-pill is-active" data-shift="0">Matin</span>
+              <span class="shift-pill" data-shift="1">Journée</span>
+              <span class="shift-pill" data-shift="2">Soirée</span>
+              <span class="shift-pill" data-shift="3">Nuit</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:var(--space-xs);">
+            <span class="label-mono">Quarts sans pause : <strong id="shift-streak-label" class="cyan-text">1 / 3</strong></span>
+            <div class="controls-row">
+              <button type="button" class="btn-neon is-cyan" onclick="advanceShift()">+1 Quart</button>
+              <button type="button" class="btn-neon" onclick="takeDowntimeShift()">Pause (1 Quart)</button>
+            </div>
+          </div>
+        </div>
+        <p id="shift-alert" class="muted" style="margin-top: var(--space-sm); font-size: 0.85rem;">
+          Jour <span id="shift-day">1</span> — Enquête en cours. Pause requise après 3 Quarts consécutifs.
+        </p>
+      </div>
+
+      <!-- Recherche Globale -->
+      <div class="neon-panel" style="padding: var(--space-md); display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-sm);">
+        <div class="field-group">
+          <label class="field-label" for="global-search">Recherche rapide dans les règles, blessures, armes &amp; PNJ</label>
+          <div style="display:flex; gap:var(--space-sm);">
+            <input type="search" id="global-search" class="input-hud" style="flex:1;" placeholder="Ex: PK-D, forcer, TRPT, hémorragie, Barrage, Aurélian…" oninput="filterRules(this.value)">
+            <button type="button" class="btn-neon" onclick="clearSearch()" aria-label="Effacer la recherche">Effacer</button>
+          </div>
+        </div>
+        <p id="search-status" class="label-mono">Tous les chapitres opérationnels affichés (01–07).</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-grid">
+    <!-- Sidebar Index -->
+    <aside class="sidebar-nav" aria-label="Navigation des chapitres">
+      <div class="neon-panel" style="padding: var(--space-md);">
+        <div class="label-mono" style="margin-bottom: var(--space-sm);">Index des Chapitres</div>
+        <ul class="nav-list" id="sidebar-nav-list">
+          <li><a href="#sec-systeme" class="nav-link is-active" onclick="setActiveNav(this)"><span>01. Système &amp; Dés</span><span>D6–D12</span></a></li>
+          <li><a href="#sec-sante" class="nav-link" onclick="setActiveNav(this)"><span>02. Santé &amp; Stress</span><span>Brisé</span></a></li>
+          <li><a href="#sec-referentiel" class="nav-link" onclick="setActiveNav(this)"><span>03. Référentiel N-9</span><span>TRPT</span></a></li>
+          <li><a href="#sec-combat" class="nav-link" onclick="setActiveNav(this)"><span>04. Combat Tactique</span><span>1–10</span></a></li>
+          <li><a href="#sec-poursuites" class="nav-link" onclick="setActiveNav(this)"><span>05. Poursuites</span><span>5 Portées</span></a></li>
+          <li><a href="#sec-evolution" class="nav-link" onclick="setActiveNav(this)"><span>06. Évolution &amp; Rôle</span><span>Pauses</span></a></li>
+          <li><a href="#sec-equipement" class="nav-link" onclick="setActiveNav(this)"><span>07. Arsenal &amp; PNJ</span><span>L.A.</span></a></li>
+        </ul>
+      </div>
+
+      <div class="surface-low">
+        <div class="label-mono">Rappel Express de Table</div>
+        <ul class="hud-list" style="margin-top: var(--space-sm); font-size: 0.85rem;">
+          <li><strong>6–9</strong> : 1 réussite (👁)</li>
+          <li><strong>10–12</strong> : 2 réussites (👁👁)</li>
+          <li><strong>1 (forcé)</strong> : Dégâts ou Stress</li>
+          <li><strong>N-9 forcé</strong> : toujours Stress</li>
+          <li><strong>Critique</strong> : ≥ 2 👁 nettes</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-stack">
+      <!-- Mobile Navigation -->
+      <nav class="mobile-nav" aria-label="Accès rapide chapitres">
+        <a href="#sec-systeme" class="btn-neon">01. Dés</a>
+        <a href="#sec-sante" class="btn-neon">02. Santé</a>
+        <a href="#sec-referentiel" class="btn-neon">03. TRPT</a>
+        <a href="#sec-combat" class="btn-neon">04. Combat</a>
+        <a href="#sec-poursuites" class="btn-neon">05. Poursuites</a>
+        <a href="#sec-evolution" class="btn-neon">06. Rôle</a>
+        <a href="#sec-equipement" class="btn-neon">07. PNJ &amp; Matériel</a>
+      </nav>
+
+      <!-- Top KPI Overview -->
+      <section class="kpi-grid" aria-label="Paramètres fondamentaux">
+        <article class="neon-panel kpi-tile">
+          <span class="label-mono">Échelle des Dés</span>
+          <span class="kpi-val neon-text">D6 → D12</span>
+          <span class="muted" style="font-size:0.85rem;">Niveaux D (D6) à A (D12)</span>
+        </article>
+        <article class="neon-panel is-cyan kpi-tile">
+          <span class="label-mono">Seuil de Réussite</span>
+          <span class="kpi-val cyan-text">6–9 / 10+</span>
+          <span class="muted" style="font-size:0.85rem;">1 succès dès 6, double dès 10</span>
+        </article>
+        <article class="neon-panel kpi-tile">
+          <span class="label-mono">Modèle Nexus-9</span>
+          <span class="kpi-val neon-text">+2 / −2</span>
+          <span class="muted" style="font-size:0.85rem;">+2 Santé, −2 Sang-froid max</span>
+        </article>
+        <article class="neon-panel is-cyan kpi-tile">
+          <span class="label-mono">Amélioration (Pause)</span>
+          <span class="kpi-val cyan-text">5 / 10 / 15</span>
+          <span class="muted" style="font-size:0.85rem;">Points d'Humanité par palier</span>
+        </article>
+      </section>
+
+      <!-- =========================================================
+           CHAPITRE 01 : LE SYSTÈME FONDAMENTAL
+           ========================================================= -->
+      <section id="sec-systeme" class="chapter-section" data-searchable="système fondamental attributs compétences niveaux d6 d8 d10 d12 lecture dés succès double forcer relance dégâts stress avantage désavantage archétypes ancienneté">
+        <div class="chapter-header">
+          <div class="chapter-title-wrap">
+            <span class="kicker">Chapitre 01 // Mécanique de base</span>
+            <h2>Le Système Fondamental : Attributs, Dés &amp; Forçage</h2>
+          </div>
+          <span class="badge-neon">2 Dés de base + Modificateurs</span>
+        </div>
+
+        <div class="asymmetric-split">
+          <!-- Simulateur de Jet & Forçage -->
+          <div class="neon-panel">
+            <h3>Simulateur de Jet &amp; Règle de Forçage</h3>
+            <p class="muted" style="margin-top: var(--space-xs); font-size:0.9rem;">
+              Sélectionnez votre Attribut, votre Compétence et votre nature pour tester un jet et mesurer l'impact du forçage.
+            </p>
+
+            <div class="controls-row" style="margin-top: var(--space-md);">
+              <div class="field-group" style="flex:1 1 130px;">
+                <label class="field-label" for="dice-attr-level">Attribut</label>
+                <select id="dice-attr-level" class="select-hud">
+                  <option value="12">A — D12 (Extraordinaire)</option>
+                  <option value="10">B — D10 (Bon)</option>
+                  <option value="8" selected>C — D8 (Normal)</option>
+                  <option value="6">D — D6 (Faible)</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 130px;">
+                <label class="field-label" for="dice-skill-level">Compétence</label>
+                <select id="dice-skill-level" class="select-hud">
+                  <option value="12">A — D12 (Élite)</option>
+                  <option value="10" selected>B — D10 (Expérimenté)</option>
+                  <option value="8">C — D8 (Novice)</option>
+                  <option value="6">D — D6 (Profane)</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 140px;">
+                <label class="field-label" for="dice-mod">Modificateur</label>
+                <select id="dice-mod" class="select-hud">
+                  <option value="normal" selected>Normal (2 dés)</option>
+                  <option value="adv">Avantage (+1 dé)</option>
+                  <option value="dis">Désavantage (− le plus petit)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="controls-row" style="margin-top: var(--space-sm);">
+              <div class="field-group" style="flex:1 1 150px;">
+                <label class="field-label" for="dice-species">Nature du Blade Runner</label>
+                <select id="dice-species" class="select-hud">
+                  <option value="human" selected>Humain</option>
+                  <option value="replicant">Réplicant (Nexus-9)</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 180px;">
+                <label class="field-label" for="dice-domain">Domaine d'action</label>
+                <select id="dice-domain" class="select-hud">
+                  <option value="physical">Vigueur / Agilité (Physique)</option>
+                  <option value="mental">Intelligence / Empathie / Conduite</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="controls-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn-neon is-cyan" onclick="rollSkillDice()">
+                <i data-lucide="dices" aria-hidden="true"></i> Lancer les dés
+              </button>
+              <button type="button" class="btn-neon" id="btn-push-roll" onclick="pushSkillDice()" disabled>
+                <i data-lucide="zap" aria-hidden="true"></i> Forcer le jet
+              </button>
+            </div>
+
+            <div class="dice-tray" id="dice-tray" aria-live="polite">
+              <div class="surface-low" style="width:100%;">
+                <span class="muted">En attente d'un lancer. Cliquez sur « Lancer les dés » pour simuler une action.</span>
+              </div>
+            </div>
+
+            <div id="dice-summary" class="surface-high" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm);">
+              <span class="label-mono">Résultat : —</span>
+              <span class="label-mono">Contrecoup : Aucun</span>
+            </div>
+          </div>
+
+          <!-- Règles exactes de lecture et forçage -->
+          <div class="neon-panel is-cyan" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Lecture des Dés &amp; Contrecoup</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Niveau</th>
+                    <th>Dé</th>
+                    <th>Qualificatif</th>
+                    <th>Double 👁👁</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono-num">A</td><td class="mono-num">D12</td><td>Extraordinaire / Élite</td><td class="mono-num cyan-text">10–12</td></tr>
+                  <tr><td class="mono-num">B</td><td class="mono-num">D10</td><td>Bon / Expérimenté</td><td class="mono-num cyan-text">10</td></tr>
+                  <tr><td class="mono-num">C</td><td class="mono-num">D8</td><td>Normal / Novice</td><td class="muted">Impossible</td></tr>
+                  <tr><td class="mono-num">D</td><td class="mono-num">D6</td><td>Faible / Profane</td><td class="muted">Impossible</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="surface-low">
+              <div class="label-mono" style="color:var(--primary); margin-bottom:var(--space-xs);">Règle pour Forcer un Jet</div>
+              <ul class="hud-list" style="font-size:0.88rem;">
+                <li>Relancez les dés souhaités après un jet (les dés conservés restent actifs).</li>
+                <li>Chaque <strong>1</strong> obtenu sur les dés de base — <strong>y compris les 1 du jet initial</strong> — déclenche un contrecoup immédiat :</li>
+                <li><strong>Humain (Vigueur / Agilité)</strong> : <span class="err-text">1 point de Dégâts</span> par 1 (la Protection ne s'applique pas).</li>
+                <li><strong>Humain (Intelligence / Empathie / Conduite)</strong> : <span class="warn-text">1 point de Stress</span> par 1.</li>
+                <li><strong>Réplicant (tout attribut)</strong> : <span class="warn-text">1 point de Stress</span> par 1 (y compris sur Vigueur et Agilité).</li>
+                <li>Si le contrecoup vous rend <strong>Brisé</strong>, vous résolvez d'abord l'action en cours.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attributs & 13 Compétences -->
+        <div class="card-grid">
+          <article class="surface-low" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="label-mono cyan-text">Vigueur (VIG)</span>
+              <span class="badge-neon">Physique</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">Force musculaire, résistance et endurance physique.</p>
+            <ul class="hud-list" style="margin-top:var(--space-sm); font-size:0.88rem;">
+              <li><strong>Force</strong> : soulever, enfoncer une porte, manœuvre Barrage.</li>
+              <li><strong>Corps à corps</strong> : combat à mains nues ou arme de mêlée.</li>
+              <li><strong>Endurance</strong> : résister aux toxines et jets de sauvegarde contre la mort.</li>
+            </ul>
+          </article>
+
+          <article class="surface-low" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="label-mono cyan-text">Agilité (AGI)</span>
+              <span class="badge-neon">Moteur</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">Contrôle des mouvements, vitesse et capacités motrices.</p>
+            <ul class="hud-list" style="margin-top:var(--space-sm); font-size:0.88rem;">
+              <li><strong>Armes à feu</strong> : tirs au blaster PK-D ou autre arme à distance.</li>
+              <li><strong>Mobilité</strong> : courir, se désengager au contact, sauter, Traque/Fuite à pied.</li>
+              <li><strong>Discrétion</strong> : se faufiler, Dissimulation, filature (vs Observation).</li>
+            </ul>
+          </article>
+
+          <article class="surface-low" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="label-mono cyan-text">Intelligence (INT)</span>
+              <span class="badge-neon is-pink">Mental</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">Perception, intellect et stabilité psychique.</p>
+            <ul class="hud-list" style="margin-top:var(--space-sm); font-size:0.88rem;">
+              <li><strong>Observation</strong> : fouiller une scène de crime, repérer un fuyard.</li>
+              <li><strong>Assistance médicale</strong> : premiers secours, stabiliser une critique, soigner.</li>
+              <li><strong>Technologie</strong> : Ordinateur central, Mur Esper, serrures, implants.</li>
+            </ul>
+          </article>
+
+          <article class="surface-low" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="label-mono cyan-text">Empathie (EMP)</span>
+              <span class="badge-neon is-pink">Social</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">Charisme, amabilité et stabilité émotionnelle.</p>
+            <ul class="hud-list" style="margin-top:var(--space-sm); font-size:0.88rem;">
+              <li><strong>Manipulation</strong> : convaincre, bluffer, calmer un PJ Brisé par le stress.</li>
+              <li><strong>Psychologie</strong> : sonder les émotions, Tests V-K et de Référentiel.</li>
+              <li><strong>Contacts</strong> : réseau de rue, demandes LAPD, trajets au sol.</li>
+              <li><strong>+ Conduite</strong> : reliée à la <em>Maniabilité</em> du véhicule (pas à un attribut).</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Création & Archétypes -->
+        <div class="table-wrap" data-filter-item>
+          <table>
+            <thead>
+              <tr>
+                <th>Ancienneté</th>
+                <th>Service</th>
+                <th>Augm. Attributs</th>
+                <th>Augm. Compétences</th>
+                <th>Spécialités</th>
+                <th>Promotion / Chinyen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Bleu</strong> (obligatoire N-9)</td><td class="mono-num">0–1 an</td><td class="mono-num">+4</td><td class="mono-num">+8</td><td>Aucune</td><td class="mono-num">D3 / −1 Chinyen</td></tr>
+              <tr><td><strong>Expérimenté</strong></td><td class="mono-num">2–7 ans</td><td class="mono-num">+3</td><td class="mono-num">+10</td><td>1</td><td class="mono-num">D6 / Standard</td></tr>
+              <tr><td><strong>Vétéran</strong></td><td class="mono-num">8–15 ans</td><td class="mono-num">+2</td><td class="mono-num">+12</td><td>2</td><td class="mono-num">D8 / +1 Chinyen</td></tr>
+              <tr><td><strong>Vieux briscard</strong></td><td class="mono-num">16+ ans</td><td class="mono-num">+1</td><td class="mono-num">+14</td><td>3</td><td class="mono-num">D10 / +2 Chinyen</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:0.85rem;">
+          <strong>Archétypes :</strong> Analyste, Commando, Fixer, Inspecteur (Humains &amp; Réplicants) ; Cityspeaker &amp; Magouilleur (Humains uniquement) ; Liaison (Réplicants uniquement). Base de départ : C partout en attributs, D en compétences. Les Réplicants reçoivent +1 augmentation d'attribut en VIG ou AGI et commencent avec −1 Promotion et −1 Chinyen (min 0).
+        </p>
+      </section>
+
+      <!-- =========================================================
+           CHAPITRE 02 : SANTÉ, STRESS ET ÉTATS BRISÉS
+           ========================================================= -->
+      <section id="sec-sante" class="chapter-section" data-searchable="santé sang-froid brisé stress critiques percutantes perforantes hémorragie délai mort stabilisation soins colle médicale soviet happy objet fétiche">
+        <div class="chapter-header">
+          <div class="chapter-title-wrap">
+            <span class="kicker">Chapitre 02 // Traumatismes &amp; Survie</span>
+            <h2>Santé, Stress, États Brisés &amp; Blessures Critiques</h2>
+          </div>
+          <span class="badge-neon is-err">Brisé à 0 — Sauvegarde mortelle</span>
+        </div>
+
+        <div class="asymmetric-split">
+          <!-- Moniteur Biométrique Interactif -->
+          <div class="neon-panel">
+            <h3>Moniteur Biométrique de Session</h3>
+            <p class="muted" style="font-size:0.88rem; margin-top:var(--space-xs);">
+              Calcule vos valeurs maximales selon la formule officielle : <code>⌈(VIG + AGI) / 4⌉</code> et <code>⌈(INT + EMP) / 4⌉</code>.
+            </p>
+
+            <div class="controls-row" style="margin-top: var(--space-md);">
+              <div class="field-group" style="flex:1 1 110px;">
+                <label class="field-label" for="bio-species">Nature</label>
+                <select id="bio-species" class="select-hud" onchange="recalcBioStats()">
+                  <option value="human">Humain</option>
+                  <option value="replicant">Réplicant N-9</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 80px;">
+                <label class="field-label" for="bio-vig">VIG</label>
+                <select id="bio-vig" class="select-hud" onchange="recalcBioStats()">
+                  <option value="12">A (12)</option><option value="10">B (10)</option><option value="8" selected>C (8)</option><option value="6">D (6)</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 80px;">
+                <label class="field-label" for="bio-agi">AGI</label>
+                <select id="bio-agi" class="select-hud" onchange="recalcBioStats()">
+                  <option value="12">A (12)</option><option value="10">B (10)</option><option value="8" selected>C (8)</option><option value="6">D (6)</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 80px;">
+                <label class="field-label" for="bio-int">INT</label>
+                <select id="bio-int" class="select-hud" onchange="recalcBioStats()">
+                  <option value="12">A (12)</option><option value="10">B (10)</option><option value="8" selected>C (8)</option><option value="6">D (6)</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 80px;">
+                <label class="field-label" for="bio-emp">EMP</label>
+                <select id="bio-emp" class="select-hud" onchange="recalcBioStats()">
+                  <option value="12">A (12)</option><option value="10">B (10)</option><option value="8" selected>C (8)</option><option value="6">D (6)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Jauges Santé & Sang-froid -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:var(--space-md); margin-top:var(--space-lg);">
+              <div class="surface-low">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="label-mono cyan-text">Santé</span>
+                  <span class="mono-num" id="bio-health-text">4 / 4</span>
+                </div>
+                <div class="meter-bar" id="bio-health-bar"></div>
+                <div class="controls-row" style="margin-top:var(--space-sm);">
+                  <button type="button" class="btn-neon is-cyan" onclick="adjustHealth(-1)">−1 Dégât</button>
+                  <button type="button" class="btn-neon is-cyan" onclick="adjustHealth(1)">+1 Soin</button>
+                </div>
+                <p id="bio-health-status" class="muted" style="font-size:0.82rem; margin-top:var(--space-xs);">État normal.</p>
+              </div>
+
+              <div class="surface-low">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="label-mono neon-text">Sang-froid</span>
+                  <span class="mono-num" id="bio-resolve-text">4 / 4</span>
+                </div>
+                <div class="meter-bar" id="bio-resolve-bar"></div>
+                <div class="controls-row" style="margin-top:var(--space-sm);">
+                  <button type="button" class="btn-neon" onclick="adjustResolve(-1)">−1 Stress</button>
+                  <button type="button" class="btn-neon" onclick="adjustResolve(1)">+1 Calme</button>
+                </div>
+                <div class="controls-row" style="margin-top:var(--space-xs);">
+                  <button type="button" class="btn-neon is-warn" onclick="adjustPermLoss(1)" style="min-height:36px; padding:var(--space-xs) var(--space-sm);">Perte perm. (−1 max)</button>
+                </div>
+                <p id="bio-resolve-status" class="muted" style="font-size:0.82rem; margin-top:var(--space-xs);">Stabilité mentale intacte.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- États Brisés & Effets Critiques de Stress -->
+          <div class="neon-panel is-cyan" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>États Brisés &amp; Récupération</h3>
+            <div class="surface-low">
+              <div class="label-mono" style="color:var(--secondary);">Brisé par les Dégâts (Santé = 0)</div>
+              <p style="font-size:0.88rem; margin-top:var(--space-xs);">
+                Vous vous effondrez hors combat (ramper uniquement, aucun jet). Chaque nouvelle attaque infligeant des dégâts déclenche automatiquement une <strong>blessure critique</strong>.
+              </p>
+              <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">
+                <strong>Premiers secours</strong> : jet d'<em>Assistance médicale</em> (avantage avec colle médicale) → restaure autant de Santé que de 👁 obtenus (sans effet si non Brisé). Borne MedicAid / soins durant 1 Quart : +1 Santé.
+              </p>
+            </div>
+
+            <div class="surface-low">
+              <div class="label-mono" style="color:var(--primary);">Brisé par le Stress (Sang-froid = 0)</div>
+              <p style="font-size:0.88rem; margin-top:var(--space-xs);">
+                Lancez 1 dé d'<strong>Empathie</strong> : sur un <strong>1</strong>, vous perdez <strong>1 point de Sang-froid maximum de façon permanente</strong> (à 0 max, le personnage est retiré du service). Les N-9 Brisés par le stress doivent passer un <strong>Test de Référentiel</strong> si leurs supérieurs l'apprennent.
+              </p>
+              <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">
+                <strong>Récupération</strong> : <em>Une main secourable</em> (<em>Manipulation</em> en face à face ou via AIC, si Brisé), <em>Objet fétiche</em> (+1 Sang-froid immédiat 1×/session si non Brisé), pilule <em>Soviet Happy</em> (+1, 1×/Quart), ou <em>Quart de Pause</em>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Effets critiques de stress (extraits vérifiés) & Blessures Critiques -->
+        <div class="even-split">
+          <div class="surface-low" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <h3>Effets Critiques de Stress (Exemples)</h3>
+              <span class="badge-neon is-pink">Facteur de Stress 1–3</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-bottom:var(--space-sm);">
+              Face à un événement stressant (Facteur 1 à 3), faites un jet de <strong>Psychologie</strong> (gratuit) : chaque 👁 réduit le stress subi de 1.
+            </p>
+            <ul class="hud-list" style="font-size:0.88rem;">
+              <li><strong>2 — Il est temps de mourir :</strong> Perte totale de volonté de vivre. Vous vous effondrez au sol ; votre inaction vous met en danger de mort.</li>
+              <li><strong>3 — Plus humain que l'humain :</strong> Écrasé par le désespoir. Vous pouvez aller vous mettre en sécurité, mais aucune action nécessitant un jet de compétence n'est possible.</li>
+              <li><strong>4 — Des êtres vivants :</strong> Automutilation volontaire (1 point de dégâts ; si cela vous rend Brisé, lancez 1D6 sur la table des blessures critiques).</li>
+            </ul>
+          </div>
+
+          <div class="surface-low" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <h3>Stabilisation &amp; Guérison Critique</h3>
+              <span class="badge-neon is-err">Déclenchée à ≥ 2 👁 nettes</span>
+            </div>
+            <ul class="hud-list" style="font-size:0.88rem;">
+              <li><strong>Critiques aggravés :</strong> Chaque 👁 supplémentaire au-delà du seuil (ou la spécialité <em>Tueur</em>) permet de lancer un dé de critique additionnel et de choisir l'effet.</li>
+              <li><strong>Jet de sauvegarde contre la mort :</strong> Si la blessure est <em>Mortelle</em>, effectuez un jet d'<strong>Endurance</strong> à chaque expiration du délai (ex. chaque Quart). Possible même Brisé (mais non forçable). Échec = décès.</li>
+              <li><strong>Stabilisation :</strong> Un ou plusieurs jets d'<strong>Assistance médicale</strong> (avantage en hôpital ou trousse de chirurgien ; désavantage si vous vous soignez seul).</li>
+              <li><strong>Guérison :</strong> Recevoir des soins pendant au moins 1 Quart puis réussir un jet d'<em>Assistance médicale</em> au terme de la durée. Échec = infirmité permanente (nécessite un implant médical).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Table interactive des Blessures Critiques -->
+        <div class="neon-panel" data-filter-item>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+            <div>
+              <h3>Table des Blessures Critiques — Percutant (et référence Perforant)</h3>
+              <p class="muted" style="font-size:0.85rem;">Cliquez sur « Tirer une blessure » ou consultez les effets exacts et délais de mortalité.</p>
+            </div>
+            <div class="controls-row">
+              <button type="button" class="btn-neon" onclick="rollCriticalInjury()">
+                <i data-lucide="activity" aria-hidden="true"></i> Tirer 1D9 Percutant
+              </button>
+              <span id="crit-roll-result" class="badge-neon is-warn">Aucun tirage</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="crit-table">
+              <thead>
+                <tr>
+                  <th>Jet</th>
+                  <th>Blessure (Percutant)</th>
+                  <th>Mortel</th>
+                  <th>Délai</th>
+                  <th>Guérison</th>
+                  <th>Effet mécanique</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-crit="1"><td class="mono-num">1</td><td>Dents cassées</td><td>Non</td><td>—</td><td>1 semaine</td><td>Désavantage aux jets de <strong>Manipulation</strong>.</td></tr>
+                <tr data-crit="2"><td class="mono-num">2</td><td>Nez cassé</td><td>Non</td><td>—</td><td>1 semaine</td><td>Désavantage aux jets d'<strong>Observation</strong>.</td></tr>
+                <tr data-crit="3"><td class="mono-num">3</td><td>Fracture des doigts</td><td>Non</td><td>—</td><td>1 semaine</td><td>Désavantage aux jets d'<strong>Armes à feu</strong> et <strong>Corps à corps</strong>.</td></tr>
+                <tr data-crit="4"><td class="mono-num">4</td><td>Œil tuméfié</td><td>Non</td><td>—</td><td>1 mois</td><td>Désavantage aux jets d'<strong>Armes à feu</strong> et <strong>Observation</strong>.</td></tr>
+                <tr data-crit="5"><td class="mono-num">5</td><td>Côtes fêlées</td><td>Non</td><td>—</td><td>1 semaine</td><td>Désavantage aux jets de <strong>Mobilité</strong>.</td></tr>
+                <tr data-crit="6"><td class="mono-num">6</td><td>Commotion</td><td>Non</td><td>—</td><td>1 semaine</td><td>Désavantage aux jets d'<strong>Observation</strong> et <strong>Technologie</strong>.</td></tr>
+                <tr data-crit="7"><td class="mono-num">7</td><td>Fracture de la jambe</td><td>Non</td><td>—</td><td>1 mois</td><td>Impossible de tenir debout ; ramper uniquement.</td></tr>
+                <tr data-crit="8"><td class="mono-num">8</td><td>Fracture du bras</td><td>Non</td><td>—</td><td>1 mois</td><td>Impossible d'utiliser le bras cassé.</td></tr>
+                <tr data-crit="9"><td class="mono-num">9</td><td>Hémorragie interne</td><td class="err-text"><strong>Oui</strong></td><td><strong>Quart</strong></td><td>1 semaine</td><td>Désavantage aux jets d'<strong>Endurance</strong> et <strong>Mobilité</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:0.85rem; margin-top:var(--space-sm);">
+            <strong>Note Perforant (ex. Blaster PK-D, dé de critique D12) :</strong> Les armes à feu infligent des lésions perforantes sur D6 à D12 (ex. sur D12 = 5 : <em>hémorragie abdominale mortelle</em> exigeant une sauvegarde d'Endurance chaque Quart jusqu'à stabilisation). Les armes à haut dé de critique (D10/D12) atteignent les lésions les plus létales.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPITRE 03 : LE TEST DE RÉFÉRENTIEL (TRPT)
+           ========================================================= -->
+      <section id="sec-referentiel" class="chapter-section" data-searchable="test de référentiel trpt baseline nexus-9 psychologie promotion humanité recalibrage retrait voight-kampff empathie">
+        <div class="chapter-header">
+          <div class="chapter-title-wrap">
+            <span class="kicker">Chapitre 03 // Contrôle de conformité Nexus-9</span>
+            <h2>Le Test de Référentiel (TRPT) &amp; Voight-Kampff</h2>
+          </div>
+          <span class="badge-neon is-pink">1 Quart au LAPD (hors pause)</span>
+        </div>
+
+        <div class="asymmetric-split">
+          <!-- Simulateur de Test de Référentiel -->
+          <div class="neon-panel">
+            <h3>Simulateur de Test de Référentiel (N-9)</h3>
+            <p class="muted" style="font-size:0.88rem; margin-top:var(--space-xs);">
+              Déclenché lorsqu'un Blade Runner N-9 tombe à <strong>0 Point de Promotion</strong>, est <strong>Brisé par le stress</strong> (si connu du LAPD), ou sur ordre d'un Dossier.
+            </p>
+
+            <div class="controls-row" style="margin-top:var(--space-md);">
+              <div class="field-group" style="flex:1 1 130px;">
+                <label class="field-label" for="trpt-emp">Empathie</label>
+                <select id="trpt-emp" class="select-hud">
+                  <option value="12">A — D12</option>
+                  <option value="10">B — D10</option>
+                  <option value="8" selected>C — D8</option>
+                  <option value="6">D — D6</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 130px;">
+                <label class="field-label" for="trpt-psy">Psychologie</label>
+                <select id="trpt-psy" class="select-hud">
+                  <option value="12">A — D12</option>
+                  <option value="10">B — D10</option>
+                  <option value="8" selected>C — D8</option>
+                  <option value="6">D — D6</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 170px;">
+                <label class="field-label" for="trpt-resolve-state">État de Sang-froid</label>
+                <select id="trpt-resolve-state" class="select-hud">
+                  <option value="max">Au maximum (Avantage +1 dé)</option>
+                  <option value="mid" selected>≥ 50% du max (Normal)</option>
+                  <option value="low">&lt; 50% du max (Désavantage)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="controls-row" style="margin-top:var(--space-md);">
+              <button type="button" class="btn-neon is-cyan" onclick="runBaselineTest()">
+                <i data-lucide="scan-eye" aria-hidden="true"></i> Exécuter le Test (Psychologie)
+              </button>
+              <button type="button" class="btn-neon" onclick="resetBaselineFails()">Réinitialiser compteur d'échecs</button>
+            </div>
+
+            <div id="trpt-output" class="surface-high" style="margin-top:var(--space-md);">
+              <div class="label-mono">Statut du Sujet N-9</div>
+              <p style="margin-top:var(--space-xs);">Échecs consécutifs actuels : <strong id="trpt-fail-count" class="mono-num">0</strong>. En attente d'évaluation.</p>
+            </div>
+
+            <div class="card-grid" style="margin-top:var(--space-md);">
+              <div class="surface-low">
+                <span class="badge-neon">Réussite (≥ 1 👁)</span>
+                <p style="font-size:0.85rem; margin-top:var(--space-xs);">Signaux émotionnels maîtrisés. Le N-9 gagne immédiatement <strong>+1 Point de Promotion</strong> et remet son compteur d'échecs à zéro.</p>
+              </div>
+              <div class="surface-low">
+                <span class="badge-neon is-err">Échec (0 👁)</span>
+                <p style="font-size:0.85rem; margin-top:var(--space-xs);">Instabilité détectée : <strong>+1 Point d'Humanité</strong>, <strong>−1 Point de Promotion</strong> et sanction progressive selon le cumul d'échecs.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sanctions progressives & Comparatif V-K -->
+          <div class="neon-panel is-cyan" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Sanctions Progressives &amp; Comparatif V-K</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Échecs consécutifs</th>
+                    <th>Conséquence / Protocole LAPD</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono-num warn-text">1er Échec</td>
+                    <td><strong>Avertissement &amp; Handicap initial</strong> : perte de Promotion (−1), mise sous surveillance de l'UDR.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono-num warn-text">2e Échec</td>
+                    <td><strong>Recalibrage Wallace Corp</strong> : le N-9 est envoyé en laboratoire pour reconditionnement mémoriel et évaluation disciplinaire.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono-num err-text">3e Échec+</td>
+                    <td><strong>Instabilité critique / Retrait définitif</strong> : le sujet est déclaré hors contrôle et fait l'objet d'un mandat de retrait.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="surface-low">
+              <div class="label-mono cyan-text">Référentiel (TRPT) vs Voight-Kampff (V-K)</div>
+              <ul class="hud-list" style="font-size:0.86rem; margin-top:var(--space-xs);">
+                <li><strong>Voight-Kampff (1 Quart)</strong> : mesure l'<em>absence d'empathie</em> des N-6, N-8 ou copies clandestines. Jet de <strong>Psychologie</strong> en opposition contre <strong>Manipulation</strong> (sujet désavantagé). <strong>3 succès</strong> = réplicant probable ; <strong>5 succès</strong> = certitude absolue.</li>
+                <li><strong>Test de Référentiel (1 Quart)</strong> : détecte à l'inverse tout signe de <em>compassion excessive</em> ou de dérive émotionnelle chez un N-9 obéissant.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPITRE 04 : COMBAT & AFFRONTEMENTS TACTIQUES
+           ========================================================= -->
+      <section id="sec-combat" class="chapter-section" data-searchable="combat rounds quarts initiative cartes surprise embuscade actions mouvement désengagement portées armure protection balistique dégâts">
+        <div class="chapter-header">
+          <div class="chapter-title-wrap">
+            <span class="kicker">Chapitre 04 // Opérations tactiques</span>
+            <h2>Combat, Initiative aux Cartes, Portées &amp; Protections</h2>
+          </div>
+          <span class="badge-neon">1 Round = 5–10 secondes</span>
+        </div>
+
+        <div class="asymmetric-split">
+          <!-- Tracker d'Initiative & Calculateur de Dégâts / Armure -->
+          <div class="neon-panel" style="display:flex; flex-direction:column; gap:var(--space-lg);">
+            <div>
+              <h3>Pioche d'Initiative (Cartes 1 à 10)</h3>
+              <p class="muted" style="font-size:0.86rem; margin-top:var(--space-xs);">
+                Chaque participant pioche 1 carte (1 à 10). Une attaque par <strong>Surprise / Embuscade</strong> octroie automatiquement la carte <strong>1</strong> au 1er Round.
+              </p>
+              <div class="controls-row" style="margin-top:var(--space-sm);">
+                <div class="field-group" style="flex:1 1 180px;">
+                  <label class="field-label" for="init-name">Nom du combattant (PJ ou PNJ)</label>
+                  <input type="text" id="init-name" class="input-hud" placeholder="Ex: Novak, Ezekiel, Garde Wallace…">
+                </div>
+                <label class="label-mono" style="display:flex; align-items:center; gap:var(--space-xs); min-height:44px; cursor:pointer;">
+                  <input type="checkbox" id="init-surprise"> Surprise (#1)
+                </label>
+                <button type="button" class="btn-neon is-cyan" onclick="addCombatant()">Piocher carte</button>
+                <button type="button" class="btn-neon" onclick="clearInitiative()">Vider</button>
+              </div>
+
+              <div class="table-wrap" style="margin-top:var(--space-sm);">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Carte</th>
+                      <th>Combattant</th>
+                      <th>Statut</th>
+                      <th>Retirer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="init-tbody">
+                    <tr><td colspan="4" class="muted">Aucun combattant engagé. Ajoutez les PJ/PNJ pour générer l'ordre du Round.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Calculateur Dégâts & Protection Balistique -->
+            <div class="surface-low">
+              <h3>Calculateur d'Impact &amp; Protection Balistique</h3>
+              <div class="controls-row" style="margin-top:var(--space-sm);">
+                <div class="field-group" style="flex:1 1 110px;">
+                  <label class="field-label" for="dmg-base">Dégâts arme</label>
+                  <input type="number" id="dmg-base" class="input-hud" min="1" max="10" value="2">
+                </div>
+                <div class="field-group" style="flex:1 1 120px;">
+                  <label class="field-label" for="dmg-successes">👁 obtenus (Attaque)</label>
+                  <input type="number" id="dmg-successes" class="input-hud" min="1" max="8" value="2">
+                </div>
+                <div class="field-group" style="flex:1 1 150px;">
+                  <label class="field-label" for="armor-rating">Protection cible</label>
+                  <select id="armor-rating" class="select-hud">
+                    <option value="0">Aucune (0 dé)</option>
+                    <option value="6">Niveau D (2× D6)</option>
+                    <option value="8" selected>Niveau C (2× D8)</option>
+                    <option value="10">Niveau B (2× D10)</option>
+                    <option value="12">Niveau A (2× D12)</option>
+                  </select>
+                </div>
+                <button type="button" class="btn-neon" onclick="resolveArmorImpact()">Tester Protection</button>
+              </div>
+              <p id="armor-result" class="muted" style="margin-top:var(--space-sm); font-size:0.88rem;">
+                Dégâts bruts = Arme + (👁 − 1). Si Protection réduit à 0, toute blessure critique est annulée.
+              </p>
+            </div>
+          </div>
+
+          <!-- Structure du Round, Actions & Portées -->
+          <div class="neon-panel is-cyan" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Séquence d'un Round &amp; Actions</h3>
+            <div class="surface-low">
+              <div class="label-mono cyan-text">Budget du Tour : 1 Mouvement + 1 Action</div>
+              <ul class="hud-list" style="font-size:0.88rem; margin-top:var(--space-xs);">
+                <li><strong>Mouvement gratuit :</strong> changer de zone, monter/descendre d'un véhicule, ou foncer dans une porte verrouillée (jet de <em>Force</em>).</li>
+                <li><strong>Désengagement :</strong> quitter la portée <em>Au contact</em> d'un ennemi actif exige un jet de <strong>Mobilité</strong> ; en cas d'échec, l'ennemi porte une attaque de mêlée gratuite.</li>
+                <li><strong>Action (principale / lente) :</strong> attaque de <em>Corps à corps</em> ou d'<em>Armes à feu</em>, <em>Course</em> (jet de <em>Mobilité</em> = +1 mouvement par 👁 ; échec = chute), <em>Ramper</em> (se relever ensuite est gratuit), <em>Premiers secours</em>, enfiler/retirer une armure, ou manœuvre spéciale à mains nues.</li>
+                <li><em>Équivalence Year Zero :</em> le système combine 1 déplacement réactif/rapide et 1 action décisive par Round.</li>
+              </ul>
+            </div>
+
+            <div class="surface-low">
+              <div class="label-mono" style="color:var(--primary);">Les 5 Paliers de Portée &amp; Zones</div>
+              <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">
+                Les plans de combat sont divisés en <strong>Zones</strong> (pièce, couloir, ruelle). Les tirs et déplacements utilisent 5 portées graduées :
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-sm);">
+                <span class="badge-neon is-pink">1. Au contact</span>
+                <span class="badge-neon">2. Courte</span>
+                <span class="badge-neon">3. Moyenne</span>
+                <span class="badge-neon">4. Longue</span>
+                <span class="badge-neon is-warn">5. Extrême</span>
+              </div>
+              <p class="muted" style="font-size:0.84rem; margin-top:var(--space-sm);">
+                <strong>Munitions :</strong> les Blade Runners disposent d'une réserve suffisante et ne comptent pas leurs balles. Les armures tactiques lourdes imposent parfois un désavantage sur certaines compétences (ex. Discrétion/Mobilité).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPITRE 05 : POURSUITES CINÉMATIQUES
+           ========================================================= -->
+      <section id="sec-poursuites" class="chapter-section" data-searchable="poursuites cinématiques piéton véhicule spinner paliers distance manœuvres secrètes traque fuite dissimulation barrage raccourci tir statique obstacles">
+        <div class="chapter-header">
+          <div class="chapter-title-wrap">
+            <span class="kicker">Chapitre 05 // Chasse à travers L.A.</span>
+            <h2>Poursuites Cinématiques : Paliers, Manœuvres &amp; Obstacles</h2>
+          </div>
+          <span class="badge-neon is-warn">Choix simultané &amp; secret</span>
+        </div>
+
+        <div class="neon-panel">
+          <h3>Console Tactique de Poursuite</h3>
+          <p class="muted" style="font-size:0.88rem; margin-top:var(--space-xs);">
+            Cliquez sur un palier pour ajuster la distance (départ max : <strong>Longue</strong>). Choisissez le milieu, les manœuvres secrètes des deux camps, puis révélez l'obstacle environnemental.
+          </p>
+
+          <!-- Piste des 5 Paliers + Évasion -->
+          <div class="chase-track" id="chase-track">
+            <button type="button" class="chase-node" data-dist="0" onclick="setChaseDist(0)"><span>1. Au contact</span><span class="label-mono">Mêlée / Bélier</span></button>
+            <button type="button" class="chase-node" data-dist="1" onclick="setChaseDist(1)"><span>2. Courte</span><span class="label-mono">Ruelle</span></button>
+            <button type="button" class="chase-node is-current" data-dist="2" onclick="setChaseDist(2)"><span>3. Moyenne</span><span class="label-mono">Départ type</span></button>
+            <button type="button" class="chase-node" data-dist="3" onclick="setChaseDist(3)"><span>4. Longue</span><span class="label-mono">Max initial</span></button>
+            <button type="button" class="chase-node" data-dist="4" onclick="setChaseDist(4)"><span>5. Extrême</span><span class="label-mono">Limite visuelle</span></button>
+            <button type="button" class="chase-node is-escaped" data-dist="5" onclick="setChaseDist(5)"><span>Au-delà</span><span class="label-mono">Évasion !</span></button>
+          </div>
+
+          <div class="controls-row">
+            <div class="field-group" style="flex:1 1 160px;">
+              <label class="field-label" for="chase-env">Environnement</label>
+              <select id="chase-env" class="select-hud">
+                <option value="foot">À pied (Mobilité / Force)</option>
+                <option value="ground">Véhicule terrestre (Conduite)</option>
+                <option value="air">Spinner aérien (Conduite)</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex:1 1 170px;">
+              <label class="field-label" for="chase-pursuer">Manœuvre Poursuivant</label>
+              <select id="chase-pursuer" class="select-hud">
+                <option value="Traque">Traque (Mobilité / Conduite)</option>
+                <option value="Raccourci">Raccourci (Opposition)</option>
+                <option value="Tir statique">Tir statique (Armes à feu)</option>
+                <option value="Autre">Autre (Arbitrage MJ)</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex:1 1 170px;">
+              <label class="field-label" for="chase-prey">Manœuvre Proie</label>
+              <select id="chase-prey" class="select-hud">
+                <option value="Fuite">Fuite (Mobilité / Conduite)</option>
+                <option value="Dissimulation">Dissimulation (Discrétion / Conduite)</option>
+                <option value="Barrage">Barrage (Force / Conduite)</option>
+                <option value="Tir statique">Tir statique (Armes à feu)</option>
+                <option value="Autre">Autre (Arbitrage MJ)</option>
+              </select>
+            </div>
+            <button type="button" class="btn-neon is-cyan" onclick="revealChaseRound()">
+              <i data-lucide="shuffle" aria-hidden="true"></i> Tirer Obstacle &amp; Révéler
+            </button>
+          </div>
+
+          <div id="chase-round-result" class="surface-high" style="margin-top:var(--space-md);">
+            <span class="label-mono">En attente de résolution du Round de poursuite</span>
+            <p class="muted" style="margin-top:var(--space-xs); font-size:0.88rem;">
+              En groupe de 3+ participants, seul le personnage ou véhicule le plus lent de chaque camp effectue la manœuvre (sauf <em>Tir statique</em>, ouvert à tous).
+            </p>
+          </div>
+        </div>
+
+        <!-- Récapitulatif des Manœuvres & Obstacles -->
+        <div class="table-wrap" data-filter-item>
+          <table>
+            <thead>
+              <tr>
+                <th>Manœuvre</th>
+                <th>Rôle</th>
+                <th>Compétence [Véhicule]</th>
+                <th>Effet mécanique</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Traque / Fuite</strong></td>
+                <td>Les deux</td>
+                <td>Mobilité [Conduite]</td>
+                <td>Chaque 👁 modifie la distance d'un palier. Arriver <em>Au contact</em> déclenche une attaque de mêlée [ou bélier]. Dépasser <em>Extrême</em> clôt la poursuite.</td>
+              </tr>
+              <tr>
+                <td><strong>Dissimulation</strong></td>
+                <td>Proie</td>
+                <td>Discrétion [Conduite]</td>
+                <td>Tentative de semer le poursuivant hors ligne de vue (influencée par le brouillard, la pollution et la densité urbaine).</td>
+              </tr>
+              <tr>
+                <td><strong>Barrage</strong></td>
+                <td>Proie</td>
+                <td>Force [Conduite]</td>
+                <td>Si réussi : +1 palier d'écart et le poursuivant doit réussir Force [Conduite], sinon sa manœuvre du Round est annulée.</td>
+              </tr>
+              <tr>
+                <td><strong>Raccourci</strong></td>
+                <td>Poursuivant</td>
+                <td>Mobilité [Conduite] (Opp.)</td>
+                <td>Désavantage à portée Longue/Extrême. Victoire = réduit immédiatement <em>Au contact</em> + attaque immédiate. Échec/Égalité = repoussé à Extrême.</td>
+              </tr>
+              <tr>
+                <td><strong>Tir statique</strong></td>
+                <td>Les deux</td>
+                <td>Armes à feu</td>
+                <td>Effectue une attaque à distance normale sans mouvement relatif. Les passagers tirent avec désavantage si le pilote fait autre chose qu'un Tir statique.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPITRE 06 : ÉVOLUTION & RÔLE
+           ========================================================= -->
+      <section id="sec-evolution" class="chapter-section" data-searchable="évolution rôle promotion humanité points amélioration compétences pause downtime spécialité distinction souvenir clé relation clé">
+        <div class="chapter-header">
+          <div class="chapter-title-wrap">
+            <span class="kicker">Chapitre 06 // Progression &amp; Dilemmes moraux</span>
+            <h2>Promotion, Humanité, Pauses (Downtime) &amp; Amélioration</h2>
+          </div>
+          <span class="badge-neon">5+ Promotion = Distinction</span>
+        </div>
+
+        <div class="asymmetric-split">
+          <!-- Suivi interactif Promotion & Humanité -->
+          <div class="neon-panel" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Compteurs de Carrière &amp; Calculateur d'Amélioration</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:var(--space-md);">
+              <div class="surface-low">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="label-mono cyan-text">Points de Promotion</span>
+                  <span class="kpi-val cyan-text" id="promo-points-val">2</span>
+                </div>
+                <div class="controls-row" style="margin-top:var(--space-sm);">
+                  <button type="button" class="btn-neon is-cyan" onclick="adjustPromo(1)">+1</button>
+                  <button type="button" class="btn-neon is-cyan" onclick="adjustPromo(-1)">−1</button>
+                  <button type="button" class="btn-neon" onclick="spendSpecialty()">Spécialité (−5)</button>
+                </div>
+                <p id="promo-status" class="muted" style="font-size:0.82rem; margin-top:var(--space-xs);">
+                  5 pts + 1 Quart d'entraînement = 1 nouvelle Spécialité. 1×/Dossier : 1 Promotion → 1 Chinyen.
+                </p>
+              </div>
+
+              <div class="surface-low">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="label-mono neon-text">Points d'Humanité</span>
+                  <span class="kpi-val neon-text" id="humanity-points-val">0</span>
+                </div>
+                <div class="controls-row" style="margin-top:var(--space-sm);">
+                  <button type="button" class="btn-neon" onclick="adjustHumanity(1)">+1</button>
+                  <button type="button" class="btn-neon" onclick="adjustHumanity(-1)">−1</button>
+                </div>
+                <p class="muted" style="font-size:0.82rem; margin-top:var(--space-xs);">
+                  Les attributs ne progressent jamais ; seule une compétence à la fois est augmentée durant une Pause.
+                </p>
+              </div>
+            </div>
+
+            <!-- Amélioration de compétence -->
+            <div class="surface-low">
+              <div class="label-mono" style="margin-bottom:var(--space-sm);">Simulateur d'amélioration (pendant un Quart de Pause)</div>
+              <div class="controls-row">
+                <div class="field-group" style="flex:1 1 180px;">
+                  <label class="field-label" for="upgrade-tier">Palier souhaité</label>
+                  <select id="upgrade-tier" class="select-hud">
+                    <option value="5">De D → C (5 points d'Humanité)</option>
+                    <option value="10">De C → B (10 points d'Humanité)</option>
+                    <option value="15">De B → A (15 points d'Humanité)</option>
+                  </select>
+                </div>
+                <button type="button" class="btn-neon" onclick="applySkillUpgrade()">Dépenser &amp; Améliorer</button>
+              </div>
+              <p id="upgrade-msg" class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">Coût vérifié : D→C (5), C→B (10), B→A (15).</p>
+            </div>
+          </div>
+
+          <!-- Générateur d'Événements de Pause (Downtime) -->
+          <div class="neon-panel is-cyan" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Scènes de Pause (Downtime)</h3>
+            <p class="muted" style="font-size:0.86rem;">
+              Après 3 Quarts d'enquête, la Pause (1 Quart) soigne dégâts et stress, permet l'amélioration des compétences et déclenche des scènes personnelles.
+            </p>
+            <div class="controls-row">
+              <div class="field-group" style="flex:1 1 160px;">
+                <label class="field-label" for="downtime-loc">Lieu de la pause</label>
+                <select id="downtime-loc" class="select-hud">
+                  <option value="home">Chez soi (Appartement)</option>
+                  <option value="street">Dans la rue (L.A.)</option>
+                </select>
+              </div>
+              <button type="button" class="btn-neon is-cyan" onclick="drawDowntimeEvent()">Tirer Événement (1D8)</button>
+            </div>
+            <div id="downtime-output" class="surface-high">
+              <span class="label-mono">Événement de Pause</span>
+              <p class="muted" style="font-size:0.86rem; margin-top:var(--space-xs);">Cliquez pour tirer une péripétie impliquant votre Souvenir clé, votre Relation clé ou Holden.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table comparative Gains & Pertes -->
+        <div class="even-split" data-filter-item>
+          <div class="surface-low">
+            <h3 class="cyan-text" style="margin-bottom:var(--space-sm);">Conditions — Points de Promotion</h3>
+            <ul class="hud-list" style="font-size:0.88rem;">
+              <li><strong>Gains (+1 chacun, max 1×/entrée/session) :</strong> indice majeur découvert ; N-8 fugitif révélé ; suspect arrêté ; crime grave empêché ; preuve téléversée via l'AIC ; vie d'un officier sauvée ; faute d'un autre PJ rapportée avec preuves ; Test de Référentiel réussi (N-9).</li>
+              <li><strong>Pertes (−1 &amp; jet de <em>Contacts</em>) :</strong> laisser un fugitif s'échapper ; désobéir à un ordre ; blesser un innocent ; fuite dans <em>KILL</em> ; accuser Wallace Corp. Échec en <em>Contacts</em> = sanction disciplinaire de Holden.</li>
+            </ul>
+          </div>
+          <div class="surface-low">
+            <h3 class="neon-text" style="margin-bottom:var(--space-sm);">Conditions — Points d'Humanité</h3>
+            <ul class="hud-list" style="font-size:0.88rem;">
+              <li><strong>Gains (+1 chacun, max 1×/entrée/session) :</strong> faire preuve de compassion ; épargner un réplicant fugitif ; refuser de téléverser une preuve pour protéger quelqu'un ; refuser un ordre jugé injuste ; utiliser ou interagir avec son <strong>Souvenir clé</strong> ; interagir avec sa <strong>Relation clé</strong> ; jouer une scène de Pause ; échouer à un Test de Référentiel (N-9).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPITRE 07 : ÉQUIPEMENT ET PROFILS PNJ
+           ========================================================= -->
+      <section id="sec-equipement" class="chapter-section" data-searchable="équipement armement blaster pk-d fkm890 ender m1887 357 subcompact matraque couteau armure aic voight-kampff colle médicale trousse soviet happy spinner pnj lapd wallace aurélian séraphine ezekiel mccoy coco">
+        <div class="chapter-header">
+          <div class="chapter-title-wrap">
+            <span class="kicker">Chapitre 07 // Base de données tactique</span>
+            <h2>Équipement, Véhicules &amp; Profils PNJ de Los Angeles</h2>
+          </div>
+          <div class="controls-row" id="db-filter-bar">
+            <button type="button" class="btn-neon is-active" onclick="setDbCategory('all', this)">Tout</button>
+            <button type="button" class="btn-neon" onclick="setDbCategory('weapon', this)">Armes</button>
+            <button type="button" class="btn-neon" onclick="setDbCategory('gear', this)">Matériel &amp; Véhicules</button>
+            <button type="button" class="btn-neon" onclick="setDbCategory('npc-law', this)">PNJ LAPD / Corpo</button>
+            <button type="button" class="btn-neon" onclick="setDbCategory('npc-street', this)">PNJ Bas-fonds</button>
+          </div>
+        </div>
+
+        <!-- Armement & Équipement -->
+        <div class="card-grid" id="gear-grid">
+          <article class="neon-panel" data-db-cat="weapon" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4>Blaster PK-D 5223</h4>
+              <span class="badge-neon is-pink">Dotation UDR</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">
+              Arme de service emblématique des Blade Runners, tirant des munitions sans douille de calibre .44. Dé de critique redoutable : <strong>D12</strong> (perforant).
+            </p>
+          </article>
+
+          <article class="neon-panel" data-db-cat="weapon" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4>PK-D FKM890 &amp; .357 Subcompact</h4>
+              <span class="badge-neon">Armurerie / Dissimulé</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">
+              Le <strong>PK-D FKM890</strong> complète l'armurerie réglementaire du LAPD. Le <strong>.357 Subcompact</strong> permet un port dissimulé d'urgence (utilisé lors d'infiltrations désarmées).
+            </p>
+          </article>
+
+          <article class="neon-panel" data-db-cat="weapon" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4>Fusil Ender / PK-D M1887 cal. 20</h4>
+              <span class="badge-neon is-err">Arme lourde Corpo</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">
+              Dotation des assassins corporatistes et forces de sécurité privées pour les opérations d'élimination à forte puissance d'arrêt.
+            </p>
+          </article>
+
+          <article class="neon-panel" data-db-cat="weapon" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4>Matraque &amp; Couteau pliant</h4>
+              <span class="badge-neon">Corps à corps</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">
+              Armes de mêlée standard (forces de l'ordre en tenue de maintien de l'ordre, suprémacistes humains et clandestins de la rue).
+            </p>
+          </article>
+
+          <article class="neon-panel is-cyan" data-db-cat="gear" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4>Unité AIC &amp; Mallette V-K</h4>
+              <span class="badge-neon">Renseignement UDR</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">
+              <strong>AIC :</strong> communication chiffrée LAPD, scanner oculaire N-8/N-9, accès distant à l'Ordinateur central (mais pas au Mur Esper). <strong>Mallette V-K :</strong> scanner rétinien et biocapteur pour tests d'empathie.
+            </p>
+          </article>
+
+          <article class="neon-panel is-cyan" data-db-cat="gear" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4>Soins, Stimulants &amp; Protections</h4>
+              <span class="badge-neon">Survie</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">
+              <strong>Colle médicale</strong> (avantage premiers secours), <strong>Trousse de chirurgien</strong> (avantage stabilisation), <strong>Soviet Happy</strong> (soigne 1 Sang-froid, 1×/Quart), <strong>Ko-Kuma</strong>, <strong>Tenue de maintien de l'ordre / Gilet pare-balles</strong>.
+            </p>
+          </article>
+
+          <article class="neon-panel is-cyan" data-db-cat="gear" data-filter-item>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4>Spinner Detective Special &amp; Combat</h4>
+              <span class="badge-neon">Véhicule aérien</span>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-xs);">
+              <strong>Detective Special :</strong> relie n'importe quel secteur de L.A. en quelques minutes. <strong>Spinner de combat :</strong> équipé d'un autocanon et d'un lance-missiles tactique. <strong>Moto Spinner &amp; Metrokab</strong> au sol.
+            </p>
+          </article>
+        </div>
+
+        <!-- Profils PNJ -->
+        <div class="table-wrap" id="npc-table-wrap" data-filter-item>
+          <table>
+            <thead>
+              <tr>
+                <th>Profil PNJ</th>
+                <th>Faction</th>
+                <th>Attributs (VIG / AGI / INT / EMP)</th>
+                <th>Santé / Sang-froid</th>
+                <th>Compétences notables &amp; Équipement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-db-cat="npc-law" data-filter-item>
+                <td><strong>Blade Runner (Standard)</strong></td>
+                <td>LAPD / UDR</td>
+                <td class="mono-num">B / B / B / C</td>
+                <td class="mono-num">5 (+2 si N-9) / —</td>
+                <td>Corps à corps C, Armes à feu B, Discrétion C, Observation B, Psychologie B, Conduite C. Blaster PK-D 5223.</td>
+              </tr>
+              <tr data-db-cat="npc-law" data-filter-item>
+                <td><strong>Ray McCoy / Ezekiel</strong></td>
+                <td>Clandestin (Dossier N°2)</td>
+                <td class="mono-num">B / A / B / C</td>
+                <td class="mono-num">10 / 3</td>
+                <td>Corps à corps C, Armes à feu A. Copie réplicante infiltrée du vétéran Ray McCoy.</td>
+              </tr>
+              <tr data-db-cat="npc-law" data-filter-item>
+                <td><strong>Coco (Légiste RIT)</strong></td>
+                <td>LAPD Labo</td>
+                <td class="mono-num">D / C / A / C</td>
+                <td class="mono-num">4 / 5</td>
+                <td>Technologie A, Assistance médicale A. Expert balistique et autopsies UDR.</td>
+              </tr>
+              <tr data-db-cat="npc-law" data-filter-item>
+                <td><strong>Assassin des corpos</strong></td>
+                <td>Mégacorpos</td>
+                <td class="mono-num">B / B / C / D</td>
+                <td class="mono-num">5 / —</td>
+                <td>Corps à corps C, Armes à feu B, Discrétion C, Conduite C. Fusil Ender ou PK-D M1887 cal. 20.</td>
+              </tr>
+              <tr data-db-cat="npc-law" data-filter-item>
+                <td><strong>Technicien de laboratoire</strong></td>
+                <td>Wallace / LAPD</td>
+                <td class="mono-num">C / C / B / C</td>
+                <td class="mono-num">4 / —</td>
+                <td>Observation C, Technologie B. Accès aux terminaux et implants mémoriels.</td>
+              </tr>
+              <tr data-db-cat="npc-street" data-filter-item>
+                <td><strong>L'Aurélian (N-8)</strong></td>
+                <td>Underground-R</td>
+                <td class="mono-num">C / C / A / B</td>
+                <td class="mono-num">6 / 4</td>
+                <td>Discrétion B, Assistance médicale B, Observation C, Tech B, Manipulation C, Psychologie B. Animoid Row.</td>
+              </tr>
+              <tr data-db-cat="npc-street" data-filter-item>
+                <td><strong>Séraphine (Bright Eyes)</strong></td>
+                <td>Sympathisante</td>
+                <td class="mono-num">C / B / — / —</td>
+                <td class="mono-num">4 / 5</td>
+                <td>Observation B, Manipulation B, Psychologie C. Aide les fugitifs N-8 à changer d'apparence.</td>
+              </tr>
+              <tr data-db-cat="npc-street" data-filter-item>
+                <td><strong>Réplicant Underground (N-8)</strong></td>
+                <td>Digue maritime</td>
+                <td class="mono-num">B / B / C / C</td>
+                <td class="mono-num">7 / 2</td>
+                <td>Corps à corps C. Matraque ou couteau pliant (non armé lors d'évacuations clandestines).</td>
+              </tr>
+              <tr data-db-cat="npc-street" data-filter-item>
+                <td><strong>Brute Underground / Styles</strong></td>
+                <td>Underground-R</td>
+                <td class="mono-num">A / — / D / D</td>
+                <td class="mono-num">10 / 1</td>
+                <td>Force A, Corps à corps A, Endurance A, Mobilité B. Spécialités : Arts martiaux, Coriace ×2.</td>
+              </tr>
+              <tr data-db-cat="npc-street" data-filter-item>
+                <td><strong>Suprémaciste humain</strong></td>
+                <td>Mouvement Empathie</td>
+                <td class="mono-num">B / C / D / D</td>
+                <td class="mono-num">5 / —</td>
+                <td>Corps à corps C. Matraque. Manifestations et ratonnades anti-Nexus.</td>
+              </tr>
+              <tr data-db-cat="npc-street" data-filter-item>
+                <td><strong>Arnaqueur des rues</strong></td>
+                <td>Bas-fonds</td>
+                <td class="mono-num">C / C / B / B</td>
+                <td class="mono-num">4 / —</td>
+                <td>Mobilité C, Manipulation B. Couteau pliant.</td>
+              </tr>
+              <tr data-db-cat="npc-street" data-filter-item>
+                <td><strong>Paparazzi (ex. Jelle Schylar)</strong></td>
+                <td>Tabloïd KILL</td>
+                <td class="mono-num">C / C / B / B</td>
+                <td class="mono-num">4 / —</td>
+                <td>Observation C, Manipulation C, Psychologie B. Appareil photo. Peut nuire à la Promotion des PJ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="terminal-footer">
+        <div class="label-mono">Sources &amp; Références documentaires</div>
+        <p style="font-size:0.85rem; color:var(--on-surface-variant);">
+          Contenu mécanique et profils issus des extraits fournis : <em>Blade Runner : Le Jeu de Rôle — Livre de Base</em> (Free League / Arkhane Asylum), <em>Starter Set — Electric Dreams</em>, <em>Case File — Fiery Angels</em>, et compte-rendu de campagne <em>Dossier N°2 : Les Anges en Feu</em>.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+(function () {
+  var key = 'blade-runner-regles-session-v1';
+  if (!window.notebookAppApi) window.notebookAppApi = {
+    getAppState: async function () { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { return null; } },
+    setAppState: async function (state) { try { localStorage.setItem(key, JSON.stringify(state)); } catch (_) {} },
+    notifyAppReady: function () {}
+  };
+})();
+</script>
+  <script>
+    // =========================================================
+    // STATE MANAGEMENT (notebookAppApi)
+    // =========================================================
+    function escapeTerminalText(value) { return String(value).replace(/[&<>"']/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;",'\'':"&#39;"})[c]; }); }
+    var appState = {
+      day: 1,
+      shiftIndex: 0,
+      shiftStreak: 1,
+      health: 4,
+      maxHealth: 4,
+      resolve: 4,
+      maxResolve: 4,
+      permResolveLoss: 0,
+      species: 'human',
+      vig: 8,
+      agi: 8,
+      intVal: 8,
+      emp: 8,
+      trptFails: 0,
+      promoPoints: 2,
+      humanityPoints: 0,
+      chaseDist: 2,
+      combatants: []
+    };
+
+    var lastDiceState = null;
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient persistence errors
+        }
+      }
+    }
+
+    async function initApp() {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          // Fallback to defaults
+        }
+      }
+      restoreUI();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function restoreUI() {
+      var elSpecies = document.getElementById('bio-species');
+      var elVig = document.getElementById('bio-vig');
+      var elAgi = document.getElementById('bio-agi');
+      var elInt = document.getElementById('bio-int');
+      var elEmp = document.getElementById('bio-emp');
+      if (elSpecies) elSpecies.value = appState.species;
+      if (elVig) elVig.value = String(appState.vig);
+      if (elAgi) elAgi.value = String(appState.agi);
+      if (elInt) elInt.value = String(appState.intVal);
+      if (elEmp) elEmp.value = String(appState.emp);
+
+      renderShiftUI();
+      renderBioMeters();
+      renderTrptCounter();
+      renderCareerPoints();
+      renderChaseTrack();
+      renderInitiativeTable();
+    }
+
+    function handleResetSession(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmer la réinitialisation`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Réinitialiser l'état`;
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+      appState = {
+        day: 1,
+        shiftIndex: 0,
+        shiftStreak: 1,
+        health: 4,
+        maxHealth: 4,
+        resolve: 4,
+        maxResolve: 4,
+        permResolveLoss: 0,
+        species: 'human',
+        vig: 8,
+        agi: 8,
+        intVal: 8,
+        emp: 8,
+        trptFails: 0,
+        promoPoints: 2,
+        humanityPoints: 0,
+        chaseDist: 2,
+        combatants: []
+      };
+      restoreUI();
+      persistState();
+    }
+
+    // =========================================================
+    // NAVIGATION & GLOBAL FILTERING
+    // =========================================================
+    function setActiveNav(el) {
+      var links = document.querySelectorAll('#sidebar-nav-list .nav-link');
+      links.forEach(function(item) { item.classList.remove('is-active'); });
+      if (el) el.classList.add('is-active');
+    }
+
+    function clearSearch() {
+      var input = document.getElementById('global-search');
+      if (input) {
+        input.value = '';
+        filterRules('');
+      }
+    }
+
+    function filterRules(query) {
+      var q = (query || '').trim().toLowerCase();
+      var sections = document.querySelectorAll('.chapter-section');
+      var status = document.getElementById('search-status');
+      if (!q) {
+        sections.forEach(function(sec) { sec.classList.remove('is-hidden-by-filter'); });
+        document.querySelectorAll('[data-filter-item]').forEach(function(it) { it.classList.remove('is-hidden-by-filter'); });
+        if (status) status.textContent = `Tous les chapitres opérationnels affichés (01–07).`;
+        return;
+      }
+      var matchCount = 0;
+      sections.forEach(function(sec) {
+        var text = (sec.textContent + ' ' + (sec.dataset.searchable || '')).toLowerCase();
+        if (text.indexOf(q) !== -1) {
+          sec.classList.remove('is-hidden-by-filter');
+          matchCount++;
+        } else {
+          sec.classList.add('is-hidden-by-filter');
+        }
+      });
+      if (status) {
+        status.textContent = matchCount > 0
+          ? `${matchCount} chapitre(s) correspondent à « ${query} ».`
+          : `Aucun chapitre ne correspond à « ${query} ».`;
+      }
+    }
+
+    // =========================================================
+    // TIME / SHIFT CLOCK
+    // =========================================================
+    function advanceShift() {
+      appState.shiftIndex = (appState.shiftIndex + 1) % 4;
+      if (appState.shiftIndex === 0) {
+        appState.day += 1;
+      }
+      appState.shiftStreak += 1;
+      renderShiftUI();
+      persistState();
+    }
+
+    function takeDowntimeShift() {
+      appState.shiftIndex = (appState.shiftIndex + 1) % 4;
+      if (appState.shiftIndex === 0) {
+        appState.day += 1;
+      }
+      appState.shiftStreak = 0;
+      renderShiftUI();
+      persistState();
+    }
+
+    function renderShiftUI() {
+      var pills = document.querySelectorAll('#shift-pills .shift-pill');
+      pills.forEach(function(p) {
+        var idx = parseInt(p.dataset.shift, 10);
+        if (idx === appState.shiftIndex) p.classList.add('is-active');
+        else p.classList.remove('is-active');
+      });
+      var dayEl = document.getElementById('shift-day');
+      var streakEl = document.getElementById('shift-streak-label');
+      var alertEl = document.getElementById('shift-alert');
+      if (dayEl) dayEl.textContent = String(appState.day);
+      if (streakEl) {
+        streakEl.textContent = `${appState.shiftStreak} / 3`;
+        streakEl.className = appState.shiftStreak > 3 ? 'err-text' : 'cyan-text';
+      }
+      if (alertEl) {
+        if (appState.shiftStreak > 3) {
+          alertEl.innerHTML = `<strong class="err-text">Jour ${appState.day} — SURCHARGE :</strong> +1 point de Stress immédiat pour ce Quart sans Pause !`;
+        } else if (appState.shiftStreak === 0) {
+          alertEl.innerHTML = `<span class="cyan-text">Jour ${appState.day} — Quart de Pause effectué :</span> Dégâts et Stress soignés, progression possible.`;
+        } else {
+          alertEl.innerHTML = `Jour ${appState.day} — Enquête en cours. Pause requise après 3 Quarts consécutifs.`;
+        }
+      }
+    }
+
+    // =========================================================
+    // CHAPTER 01 : DICE ROLLER & PUSH
+    // =========================================================
+    function rollSingleDie(sides) {
+      return Math.floor(Math.random() * sides) + 1;
+    }
+
+    function evaluateDieSuccesses(val) {
+      if (val >= 10) return 2;
+      if (val >= 6) return 1;
+      return 0;
+    }
+
+    function rollSkillDice() {
+      var attrEl = document.getElementById('dice-attr-level');
+      var skillEl = document.getElementById('dice-skill-level');
+      var modEl = document.getElementById('dice-mod');
+      if (!attrEl || !skillEl || !modEl) return;
+
+      var attrSides = parseInt(attrEl.value, 10);
+      var skillSides = parseInt(skillEl.value, 10);
+      var mod = modEl.value;
+
+      var pool = [
+        { label: `Attribut D${attrSides}`, sides: attrSides, value: rollSingleDie(attrSides) },
+        { label: `Compétence D${skillSides}`, sides: skillSides, value: rollSingleDie(skillSides) }
+      ];
+
+      if (mod === 'adv') {
+        pool.push({ label: `Avantage D${skillSides}`, sides: skillSides, value: rollSingleDie(skillSides) });
+      } else if (mod === 'dis') {
+        if (attrSides <= skillSides) pool.shift();
+        else pool.pop();
+      }
+
+      lastDiceState = {
+        pool: pool,
+        pushed: false
+      };
+      renderDiceTray();
+      var pushBtn = document.getElementById('btn-push-roll');
+      if (pushBtn) pushBtn.disabled = false;
+    }
+
+    function pushSkillDice() {
+      if (!lastDiceState || lastDiceState.pushed) return;
+      lastDiceState.pool.forEach(function(die) {
+        if (evaluateDieSuccesses(die.value) === 0 && die.value !== 1) {
+          die.value = rollSingleDie(die.sides);
+          die.rerolled = true;
+        }
+      });
+      lastDiceState.pushed = true;
+      renderDiceTray();
+      var pushBtn = document.getElementById('btn-push-roll');
+      if (pushBtn) pushBtn.disabled = true;
+    }
+
+    function renderDiceTray() {
+      var tray = document.getElementById('dice-tray');
+      var summary = document.getElementById('dice-summary');
+      var speciesEl = document.getElementById('dice-species');
+      var domainEl = document.getElementById('dice-domain');
+      if (!tray || !summary || !lastDiceState) return;
+
+      var totalSucc = 0;
+      var totalOnes = 0;
+      tray.innerHTML = '';
+
+      lastDiceState.pool.forEach(function(die) {
+        var s = evaluateDieSuccesses(die.value);
+        totalSucc += s;
+        if (die.value === 1) totalOnes += 1;
+
+        var cls = 'die-box';
+        var tag = `Échec`;
+        if (s === 2) { cls += ' is-crit'; tag = `2 Succès (👁👁)`; }
+        else if (s === 1) { cls += ' is-success'; tag = `1 Succès (👁)`; }
+        else if (die.value === 1) { cls += ' is-bane'; tag = `Résultat 1`; }
+
+        var box = document.createElement('div');
+        box.className = cls;
+        box.innerHTML = `
+          <span class="label-mono">${die.label}${die.rerolled ? ' (Relancé)' : ''}</span>
+          <span class="die-face">${die.value}</span>
+          <span class="label-mono">${tag}</span>
+        `;
+        tray.appendChild(box);
+      });
+
+      var isRep = speciesEl && speciesEl.value === 'replicant';
+      var isPhys = domainEl && domainEl.value === 'physical';
+      var backlashText = `Aucun (jet non forcé)`;
+      if (lastDiceState.pushed) {
+        if (totalOnes === 0) {
+          backlashText = `Aucun 1 obtenu après forçage !`;
+        } else if (isRep) {
+          backlashText = `${totalOnes} × Stress (Réplicant : toujours du Stress)`;
+        } else if (isPhys) {
+          backlashText = `${totalOnes} × Dégâts physiques (Humain VIG/AGI)`;
+        } else {
+          backlashText = `${totalOnes} × Stress mental (Humain INT/EMP/Conduite)`;
+        }
+      }
+
+      var verdict = totalSucc > 0
+        ? `<span class="cyan-text">${totalSucc} Réussite(s) 👁</span>`
+        : `<span class="err-text">Échec (0 👁)</span>`;
+
+      summary.innerHTML = `
+        <span class="label-mono">Résultat : ${verdict}</span>
+        <span class="label-mono">Contrecoup : ${backlashText}</span>
+      `;
+    }
+
+    // =========================================================
+    // CHAPTER 02 : HEALTH, RESOLVE & CRITICAL INJURIES
+    // =========================================================
+    function recalcBioStats() {
+      var sp = document.getElementById('bio-species');
+      var vig = document.getElementById('bio-vig');
+      var agi = document.getElementById('bio-agi');
+      var intEl = document.getElementById('bio-int');
+      var emp = document.getElementById('bio-emp');
+      if (!sp || !vig || !agi || !intEl || !emp) return;
+
+      appState.species = sp.value;
+      appState.vig = parseInt(vig.value, 10);
+      appState.agi = parseInt(agi.value, 10);
+      appState.intVal = parseInt(intEl.value, 10);
+      appState.emp = parseInt(emp.value, 10);
+
+      var baseH = Math.ceil((appState.vig + appState.agi) / 4);
+      var baseR = Math.ceil((appState.intVal + appState.emp) / 4);
+
+      appState.maxHealth = baseH + (appState.species === 'replicant' ? 2 : 0);
+      var effectiveMaxR = Math.max(0, baseR + (appState.species === 'replicant' ? -2 : 0) - appState.permResolveLoss);
+      appState.maxResolve = effectiveMaxR;
+
+      if (appState.health > appState.maxHealth) appState.health = appState.maxHealth;
+      if (appState.resolve > appState.maxResolve) appState.resolve = appState.maxResolve;
+
+      renderBioMeters();
+      persistState();
+    }
+
+    function adjustHealth(delta) {
+      appState.health = Math.max(0, Math.min(appState.maxHealth, appState.health + delta));
+      renderBioMeters();
+      persistState();
+    }
+
+    function adjustResolve(delta) {
+      appState.resolve = Math.max(0, Math.min(appState.maxResolve, appState.resolve + delta));
+      renderBioMeters();
+      persistState();
+    }
+
+    function adjustPermLoss(delta) {
+      appState.permResolveLoss = Math.max(0, appState.permResolveLoss + delta);
+      recalcBioStats();
+    }
+
+    function renderBioMeters() {
+      var hText = document.getElementById('bio-health-text');
+      var rText = document.getElementById('bio-resolve-text');
+      var hBar = document.getElementById('bio-health-bar');
+      var rBar = document.getElementById('bio-resolve-bar');
+      var hStat = document.getElementById('bio-health-status');
+      var rStat = document.getElementById('bio-resolve-status');
+
+      if (hText) hText.textContent = `${appState.health} / ${appState.maxHealth}`;
+      if (rText) rText.textContent = `${appState.resolve} / ${appState.maxResolve}`;
+
+      if (hBar) {
+        hBar.innerHTML = '';
+        for (var i = 0; i < appState.maxHealth; i++) {
+          var pip = document.createElement('div');
+          pip.className = 'meter-pip' + (i < appState.health ? ' is-filled-health' : '');
+          hBar.appendChild(pip);
+        }
+      }
+      if (rBar) {
+        rBar.innerHTML = '';
+        var totalSlots = Math.max(1, appState.maxResolve + appState.permResolveLoss);
+        for (var j = 0; j < totalSlots; j++) {
+          var rpip = document.createElement('div');
+          if (j >= appState.maxResolve) rpip.className = 'meter-pip is-lost-perm';
+          else if (j < appState.resolve) rpip.className = 'meter-pip is-filled-resolve';
+          else rpip.className = 'meter-pip';
+          rBar.appendChild(rpip);
+        }
+      }
+
+      if (hStat) {
+        hStat.innerHTML = appState.health === 0
+          ? `<strong class="err-text">BRISÉ PAR LES DÉGÂTS :</strong> Hors de combat. Toute nouvelle blessure = Critique !`
+          : `Opérationnel (${appState.species === 'replicant' ? '+2 bonus N-9 inclus' : 'Humain'}).`;
+      }
+      if (rStat) {
+        if (appState.maxResolve === 0) {
+          rStat.innerHTML = `<strong class="err-text">INAPTE AU SERVICE :</strong> Sang-froid max tombé à 0. Nouveau PJ requis.`;
+        } else if (appState.resolve === 0) {
+          rStat.innerHTML = `<strong class="err-text">BRISÉ PAR LE STRESS :</strong> Lancez Empathie (1 = −1 max permanent).${appState.species === 'replicant' ? ' TRPT requis !' : ''}`;
+        } else if (appState.resolve < appState.maxResolve / 2) {
+          rStat.innerHTML = `<span class="warn-text">Sous les 50% :</span> Désavantage au Test de Référentiel (N-9).`;
+        } else {
+          rStat.innerHTML = `Stabilité mentale intacte${appState.permResolveLoss > 0 ? ` (−${appState.permResolveLoss} perte permanente)` : ''}.`;
+        }
+      }
+    }
+
+    function rollCriticalInjury() {
+      var roll = Math.floor(Math.random() * 9) + 1;
+      var rows = document.querySelectorAll('#crit-table tbody tr');
+      rows.forEach(function(r) {
+        if (parseInt(r.dataset.crit, 10) === roll) r.classList.add('is-highlighted');
+        else r.classList.remove('is-highlighted');
+      });
+      var out = document.getElementById('crit-roll-result');
+      var titles = [
+        `1 — Dents cassées`, `2 — Nez cassé`, `3 — Fracture des doigts`,
+        `4 — Œil tuméfié`, `5 — Côtes fêlées`, `6 — Commotion`,
+        `7 — Fracture de la jambe`, `8 — Fracture du bras`, `9 — Hémorragie interne (MORTEL)`
+      ];
+      if (out) out.textContent = titles[roll - 1];
+    }
+
+    // =========================================================
+    // CHAPTER 03 : BASELINE TEST (TRPT)
+    // =========================================================
+    function runBaselineTest() {
+      var empEl = document.getElementById('trpt-emp');
+      var psyEl = document.getElementById('trpt-psy');
+      var stateEl = document.getElementById('trpt-resolve-state');
+      var out = document.getElementById('trpt-output');
+      if (!empEl || !psyEl || !stateEl || !out) return;
+
+      var empSides = parseInt(empEl.value, 10);
+      var psySides = parseInt(psyEl.value, 10);
+      var mod = stateEl.value;
+
+      var dice = [rollSingleDie(empSides), rollSingleDie(psySides)];
+      var note = `Jet normal`;
+      if (mod === 'max') {
+        dice.push(rollSingleDie(psySides));
+        note = `Avantage (+1 dé D${psySides})`;
+      } else if (mod === 'low') {
+        if (empSides <= psySides) dice.shift();
+        else dice.pop();
+        note = `Désavantage (plus petit dé retiré)`;
+      }
+
+      var successes = 0;
+      dice.forEach(function(v) { successes += evaluateDieSuccesses(v); });
+
+      if (successes > 0) {
+        appState.trptFails = 0;
+        appState.promoPoints += 1;
+        out.innerHTML = `
+          <div class="label-mono cyan-text">RÉUSSITE AU TEST DE RÉFÉRENTIEL (${note})</div>
+          <p style="margin-top:var(--space-xs);">Dés obtenus : <strong class="mono-num">[${dice.join(', ')}]</strong> → <strong>${successes} 👁</strong>. Le sujet N-9 conserve son sang-froid : <strong>+1 Point de Promotion</strong> (total : ${appState.promoPoints}).</p>
+        `;
+      } else {
+        appState.trptFails += 1;
+        appState.humanityPoints += 1;
+        appState.promoPoints = Math.max(0, appState.promoPoints - 1);
+        var sanction = `<strong>1er Échec — Avertissement :</strong> Surveillance accrue par l'UDR.`;
+        if (appState.trptFails === 2) {
+          sanction = `<strong class="warn-text">2e Échec — Recalibrage Wallace :</strong> Reconditionnement mémoriel forcé.`;
+        } else if (appState.trptFails >= 3) {
+          sanction = `<strong class="err-text">3e Échec+ — Retrait définitif :</strong> Le N-9 est jugé instable et mis hors service !`;
+        }
+        out.innerHTML = `
+          <div class="label-mono err-text">ÉCHEC AU TEST DE RÉFÉRENTIEL (${note})</div>
+          <p style="margin-top:var(--space-xs);">Dés obtenus : <strong class="mono-num">[${dice.join(', ')}]</strong> → 0 👁. <strong>+1 Humanité</strong>, <strong>−1 Promotion</strong>. ${sanction}</p>
+        `;
+      }
+      renderTrptCounter();
+      renderCareerPoints();
+      persistState();
+    }
+
+    function resetBaselineFails() {
+      appState.trptFails = 0;
+      renderTrptCounter();
+      persistState();
+    }
+
+    function renderTrptCounter() {
+      var el = document.getElementById('trpt-fail-count');
+      if (el) el.textContent = String(appState.trptFails);
+    }
+
+    // =========================================================
+    // CHAPTER 04 : INITIATIVE & ARMOR
+    // =========================================================
+    function addCombatant() {
+      var nameEl = document.getElementById('init-name');
+      var surpEl = document.getElementById('init-surprise');
+      if (!nameEl) return;
+      var name = nameEl.value.trim() || `Combattant ${appState.combatants.length + 1}`;
+      var isSurprise = surpEl && surpEl.checked;
+      var card = isSurprise ? 1 : (Math.floor(Math.random() * 10) + 1);
+
+      appState.combatants.push({
+        name: name,
+        card: card,
+        status: isSurprise ? `Surprise (#1 auto)` : `Standard`
+      });
+      appState.combatants.sort(function(a, b) { return a.card - b.card; });
+      nameEl.value = '';
+      if (surpEl) surpEl.checked = false;
+      renderInitiativeTable();
+      persistState();
+    }
+
+    function removeCombatant(idx) {
+      appState.combatants.splice(idx, 1);
+      renderInitiativeTable();
+      persistState();
+    }
+
+    function clearInitiative() {
+      appState.combatants = [];
+      renderInitiativeTable();
+      persistState();
+    }
+
+    function renderInitiativeTable() {
+      var tbody = document.getElementById('init-tbody');
+      if (!tbody) return;
+      if (appState.combatants.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="muted">Aucun combattant engagé. Ajoutez les PJ/PNJ pour générer l'ordre du Round.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = '';
+      appState.combatants.forEach(function(c, idx) {
+        var tr = document.createElement('tr');
+        if (idx === 0) tr.className = 'is-highlighted';
+        tr.innerHTML = `
+          <td class="mono-num neon-text">${c.card}</td>
+          <td><strong>${escapeTerminalText(c.name)}</strong></td>
+          <td class="muted">${c.status}</td>
+          <td><button type="button" class="btn-neon" style="min-height:36px; padding:2px 10px;" onclick="removeCombatant(${idx})">×</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function resolveArmorImpact() {
+      var baseEl = document.getElementById('dmg-base');
+      var succEl = document.getElementById('dmg-successes');
+      var armEl = document.getElementById('armor-rating');
+      var out = document.getElementById('armor-result');
+      if (!baseEl || !succEl || !armEl || !out) return;
+
+      var baseDmg = Math.max(1, parseInt(baseEl.value, 10) || 2);
+      var succ = Math.max(1, parseInt(succEl.value, 10) || 1);
+      var armSides = parseInt(armEl.value, 10);
+
+      var rawDmg = baseDmg + (succ - 1);
+      var blocked = 0;
+      var rolls = [];
+      if (armSides > 0) {
+        rolls = [rollSingleDie(armSides), rollSingleDie(armSides)];
+        rolls.forEach(function(r) { blocked += evaluateDieSuccesses(r); });
+      }
+      var finalDmg = Math.max(0, rawDmg - blocked);
+      var critTriggered = (succ >= 3 && finalDmg > 0);
+      var critMsg = finalDmg === 0
+        ? `Dégâts réduits à 0 : toute blessure critique est annulée.`
+        : (critTriggered ? `<strong class="err-text">Touche critique potentielle</strong> (vérifier 👁 nettes ≥ 2).` : `Dégâts standards appliqués.`);
+
+      out.innerHTML = `Dégâts bruts : <strong>${rawDmg}</strong> | Armure ${armSides > 0 ? `[${rolls.join(', ')}] bloque <strong>${blocked}</strong>` : `absente`} → <strong class="neon-text">${finalDmg} dégât(s) subi(s)</strong>. ${critMsg}`;
+    }
+
+    // =========================================================
+    // CHAPTER 05 : CHASE TRACKER & OBSTACLES
+    // =========================================================
+    var chaseObstacles = {
+      foot: [
+        `D6 voyous bloquent la ruelle. La proie tente un jet de Contacts : échec = manœuvre annulée + attaque ; réussite = les voyous attaquent le poursuivant !`,
+        `Manifestation de suprémacistes humains : ils bloquent la proie (désavantage Fuite/Dissimulation) et guident le poursuivant (avantage Traque/Raccourci).`,
+        `Foule dense sous pluie acide dans Little Tokyo : ligne de vue réduite entre les étals de nouilles.`
+      ],
+      ground: [
+        `Patrouille de Spinner LAPD sirènes hurlantes : désavantage Traque/Fuite, Dissimulation et Tir statique. Un Blade Runner peut les rappeler à l'ordre sur Contacts.`,
+        `Axe dégagé à plusieurs voies : avantage Traque/Fuite et Tir statique, mais désavantage Dissimulation et Barrage.`,
+        `Ruelle étroite : jet de Conduite séparé requis avant la manœuvre, sinon véhicule Démoli (sauf traversée prudente sans manœuvre).`
+      ],
+      air: [
+        `Nuage de pollution épais : avantage Dissimulation pour la proie ; le poursuivant doit réussir Observation sinon sa manœuvre échoue automatiquement.`,
+        `Descente en piqué entre les tours et ruelles étroites : avantage Dissimulation, Barrage et Raccourci ; désavantage Traque/Fuite et Tir statique (échec = D3 dégâts au spinner).`,
+        `Couloir aérien encombré de panneaux holographiques Wallace : manœuvre serrée au milieu du trafic vertical.`
+      ]
+    };
+
+    function setChaseDist(d) {
+      appState.chaseDist = Math.max(0, Math.min(5, d));
+      renderChaseTrack();
+      persistState();
+    }
+
+    function renderChaseTrack() {
+      var nodes = document.querySelectorAll('#chase-track .chase-node');
+      nodes.forEach(function(n) {
+        if (parseInt(n.dataset.dist, 10) === appState.chaseDist) n.classList.add('is-current');
+        else n.classList.remove('is-current');
+      });
+    }
+
+    function revealChaseRound() {
+      var envEl = document.getElementById('chase-env');
+      var purEl = document.getElementById('chase-pursuer');
+      var preyEl = document.getElementById('chase-prey');
+      var out = document.getElementById('chase-round-result');
+      if (!envEl || !purEl || !preyEl || !out) return;
+
+      var list = chaseObstacles[envEl.value] || chaseObstacles.foot;
+      var obs = list[Math.floor(Math.random() * list.length)];
+      out.innerHTML = `
+        <div class="label-mono cyan-text">Manœuvres révélées : Poursuivant [${purEl.value}] vs Proie [${preyEl.value}]</div>
+        <p style="margin-top:var(--space-xs);"><strong>Obstacle environnemental :</strong> ${obs}</p>
+      `;
+    }
+
+    // =========================================================
+    // CHAPTER 06 : PROMOTION, HUMANITY & DOWNTIME
+    // =========================================================
+    function adjustPromo(delta) {
+      appState.promoPoints = Math.max(0, appState.promoPoints + delta);
+      renderCareerPoints();
+      persistState();
+    }
+
+    function spendSpecialty() {
+      var status = document.getElementById('promo-status');
+      if (appState.promoPoints < 5) {
+        if (status) status.innerHTML = `<span class="err-text">Promotion insuffisante : il faut 5 points et 1 Quart d'entraînement au LAPD.</span>`;
+        return;
+      }
+      appState.promoPoints -= 5;
+      renderCareerPoints();
+      persistState();
+      if (status) status.innerHTML = `<span class="cyan-text">5 points dépensés : nouvelle Spécialité acquise après 1 Quart au centre d'entraînement !</span>`;
+    }
+
+    function adjustHumanity(delta) {
+      appState.humanityPoints = Math.max(0, appState.humanityPoints + delta);
+      renderCareerPoints();
+      persistState();
+    }
+
+    function applySkillUpgrade() {
+      var tierEl = document.getElementById('upgrade-tier');
+      var msg = document.getElementById('upgrade-msg');
+      if (!tierEl || !msg) return;
+      var cost = parseInt(tierEl.value, 10);
+      if (appState.humanityPoints < cost) {
+        msg.innerHTML = `<span class="err-text">Humanité insuffisante (${appState.humanityPoints} / ${cost} requis).</span>`;
+        return;
+      }
+      appState.humanityPoints -= cost;
+      renderCareerPoints();
+      persistState();
+      msg.innerHTML = `<span class="cyan-text">Compétence améliorée d'un palier pendant la Pause (−${cost} Humanité) !</span>`;
+    }
+
+    function renderCareerPoints() {
+      var pEl = document.getElementById('promo-points-val');
+      var hEl = document.getElementById('humanity-points-val');
+      var pStat = document.getElementById('promo-status');
+      if (pEl) pEl.textContent = String(appState.promoPoints);
+      if (hEl) hEl.textContent = String(appState.humanityPoints);
+      if (pStat && appState.promoPoints === 0 && appState.species === 'replicant') {
+        pStat.innerHTML = `<strong class="err-text">Promotion à 0 : un Réplicant N-9 doit passer un Test de Référentiel au prochain Quart !</strong>`;
+      }
+    }
+
+    var downtimeEvents = {
+      home: [
+        `1–2 : Rien d'inhabituel. Décrivez un moment de solitude, de repos ou d'entretien de votre équipement.`,
+        `3 : Rêve déformé de votre Souvenir clé (aucun soin de stress ; Facteur de Stress 1–2). Un jet de Psychologie réussi révèle un indice pour l'affaire.`,
+        `7 : Appel Vid-Phon du chef-adjoint Holden. Il exige un rapport d'avancement et votre avis sur vos collègues.`,
+        `8 : Appel Vid-Phon d'un PNJ du Dossier actuel ou passé : il possède une information mais veut un service en échange.`
+      ],
+      street: [
+        `1–2 : Rien d'inhabituel dans les rues noyées de pluie. Décrivez votre balade ou votre bol de nouilles.`,
+        `3 : Vous apercevez une personne ou un objet issu de votre Souvenir clé (Facteur de Stress 1).`,
+        `4 : Votre Relation clé vous confronte en pleine rue (aide, rancœur, réconfort ou indice lié à l'affaire).`,
+        `5 : Agression dans une ruelle par deux voyous (VIG B, AGI C, Corps à corps C, Santé 5) armés de couteaux et matraques.`,
+        `8 : Un PNJ vous aborde dans la rue pour négocier une piste cruciale.`
+      ]
+    };
+
+    function drawDowntimeEvent() {
+      var locEl = document.getElementById('downtime-loc');
+      var out = document.getElementById('downtime-output');
+      if (!locEl || !out) return;
+      var list = downtimeEvents[locEl.value] || downtimeEvents.home;
+      var pick = list[Math.floor(Math.random() * list.length)];
+      out.innerHTML = `
+        <div class="label-mono cyan-text">Tirage de Pause (${locEl.value === 'home' ? 'Chez soi' : 'Dans la rue'})</div>
+        <p style="margin-top:var(--space-xs);">${pick}</p>
+      `;
+    }
+
+    // =========================================================
+    // CHAPTER 07 : GEAR & NPC CATEGORY FILTER
+    // =========================================================
+    function setDbCategory(cat, btn) {
+      var bar = document.getElementById('db-filter-bar');
+      if (bar) {
+        bar.querySelectorAll('button').forEach(function(b) { b.classList.remove('is-active'); });
+      }
+      if (btn) btn.classList.add('is-active');
+
+      var items = document.querySelectorAll('[data-db-cat]');
+      items.forEach(function(item) {
+        if (cat === 'all' || item.dataset.dbCat === cat) {
+          item.classList.remove('is-hidden-by-filter');
+        } else {
+          item.classList.add('is-hidden-by-filter');
+        }
+      });
+
+      var npcWrap = document.getElementById('npc-table-wrap');
+      if (npcWrap) {
+        if (cat === 'weapon' || cat === 'gear') npcWrap.classList.add('is-hidden-by-filter');
+        else npcWrap.classList.remove('is-hidden-by-filter');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d2715c0faf206d',t:'MTc5NzgwOTUwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d2715c0faf206d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

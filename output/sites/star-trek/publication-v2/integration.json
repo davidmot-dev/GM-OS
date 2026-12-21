@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "provider": "cloudflare",
+  "status": "preparation-locale",
+  "game": {
+    "name": "Star Trek Adventures",
+    "slug": "star-trek"
+  },
+  "route": "/jeux-de-role/star-trek/",
+  "pages": [
+    {
+      "role": "accueil",
+      "title": "Star Trek Adventures",
+      "url": "/jeux-de-role/star-trek/"
+    },
+    {
+      "role": "decouvrir",
+      "title": "Découvrir Star Trek Adventures",
+      "url": "/jeux-de-role/star-trek/decouvrir/"
+    },
+    {
+      "role": "regles",
+      "title": "Règles et aides de jeu",
+      "url": "/jeux-de-role/star-trek/regles/"
+    },
+    {
+      "role": "tablette-player",
+      "title": "Jouer avec la Tablette Player",
+      "url": "/jeux-de-role/star-trek/tablette-player/"
+    }
+  ],
+  "files": [
+    {
+      "path": "/assets/univers/star-trek/0a98d35d0e8cd276-jeu-star-trek-tablette-test.jpg",
+      "bytes": 96493,
+      "sha256": "0a98d35d0e8cd2767df1f8e5d1849c9daf41af0dc880c1aea71a8654d03ec520"
+    },
+    {
+      "path": "/assets/univers/star-trek/4fcde3ce69586f07-jeu-star-trek-tablette-ma-fiche.jpg",
+      "bytes": 70826,
+      "sha256": "4fcde3ce69586f073e626b0db25431ae0995c179ea7c4fce90c6bdfd779a87fc"
+    },
+    {
+      "path": "/assets/univers/star-trek/d3682bcf966cf911-jeu-star-trek-tablette-resultat.jpg",
+      "bytes": 103068,
+      "sha256": "d3682bcf966cf91141890795b73c872d4c87282c21f8ade3dee8c641121e07c5"
+    },
+    {
+      "path": "/assets/univers/star-trek/e67f23f38bc8b788.png",
+      "bytes": 2901092,
+      "sha256": "e67f23f38bc8b788989979ac41d5f692f8d7319bd2d203ccdd2dd76d65bda77f"
+    },
+    {
+      "path": "/assets/univers/star-trek/f2bf618e6bf4d449-jeu-star-trek-tablette-synthese.jpg",
+      "bytes": 35945,
+      "sha256": "f2bf618e6bf4d4497c28af11c19985d57fc11c00c106fc0dbb91854fefd277f6"
+    },
+    {
+      "path": "/assets/univers/star-trek/theme.css",
+      "bytes": 5425,
+      "sha256": "4bc2860f48fef8dff931a521a7d0e61c75a0cf7355d7b5867fbcae80fa7112ee"
+    },
+    {
+      "path": "/guides/star-trek/index.html",
+      "bytes": 107386,
+      "sha256": "05e9c767e200a3be7988c2b788315f3976f34e61e43eb6b5086da4a75e8b1135"
+    },
+    {
+      "path": "/jeux-de-role/star-trek/decouvrir/index.html",
+      "bytes": 3896,
+      "sha256": "8bfa5582ee88aa9932114d7fe3a0d631457d837d580a2edc954843f8d4ca210a"
+    },
+    {
+      "path": "/jeux-de-role/star-trek/index.html",
+      "bytes": 4633,
+      "sha256": "0c696075cd1b2052b3edb0f1637f8bad06fecf4691d5bdf672e55d9bc78a8dfd"
+    },
+    {
+      "path": "/jeux-de-role/star-trek/regles/index.html",
+      "bytes": 3513,
+      "sha256": "9ee89fc46eb60d81eb173d767957b4bcc2bab9628a693ea0f3b581a84b8557ca"
+    },
+    {
+      "path": "/jeux-de-role/star-trek/tablette-player/index.html",
+      "bytes": 53971,
+      "sha256": "42086ba9f2575f8c6c2616f1be80ea57db181a5b6ccf3442a687205b93c7661f"
+    }
+  ],
+  "portalCard": {
+    "title": "Star Trek Adventures",
+    "description": "Explorer l’inconnu, comprendre l’autre. Incarnez des officiers de Starfleet et faites avancer la mission par la science, la coopération et vos choix.",
+    "url": "/jeux-de-role/star-trek/",
+    "image": "/assets/univers/star-trek/e67f23f38bc8b788.png"
+  },
+  "navigationEntry": {
+    "family": "Science-fiction",
+    "label": "Star Trek Adventures",
+    "url": "/jeux-de-role/star-trek/"
+  },
+  "globalNavigationProvided": true,
+  "protectedContentIncluded": false,
+  "workerReplacementAllowed": false,
+  "requiresMergeWithExistingSite": true,
+  "guide": {
+    "path": "/guides/star-trek/index.html",
+    "source": "C:\\Projet_David\\GM-OS-v5\\docs\\Reference\\Star Trek\\Guide_Interactif_des_Règles_de_Star_Trek_Adventures.html",
+    "unchanged": true
+  },
+  "stitch": {
+    "projectId": "6571535263948597174",
+    "screenId": "c8a76491cfa946a8b15e960d6e1513ef"
+  }
+}

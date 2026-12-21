@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "provider": "cloudflare",
+  "status": "preparation-locale",
+  "game": {
+    "name": "Delta Green",
+    "slug": "delta-green"
+  },
+  "route": "/jeux-de-role/delta-green/",
+  "pages": [
+    {
+      "role": "accueil",
+      "title": "Delta Green",
+      "url": "/jeux-de-role/delta-green/"
+    },
+    {
+      "role": "decouvrir",
+      "title": "Découvrir Delta Green",
+      "url": "/jeux-de-role/delta-green/decouvrir/"
+    },
+    {
+      "role": "regles",
+      "title": "Règles et aides de jeu",
+      "url": "/jeux-de-role/delta-green/regles/"
+    },
+    {
+      "role": "tablette-player",
+      "title": "Jouer avec la Tablette Player",
+      "url": "/jeux-de-role/delta-green/tablette-player/"
+    }
+  ],
+  "files": [
+    {
+      "path": "/assets/univers/delta-green/ea8d9243900013fd.png",
+      "bytes": 2729584,
+      "sha256": "ea8d9243900013fd1a4c84cd181098b6d3dde25dda4708eae9f64538c16b68cf"
+    },
+    {
+      "path": "/assets/univers/delta-green/tablette-32c693eb77a5fc65.jpg",
+      "bytes": 47048,
+      "sha256": "32c693eb77a5fc651534275249dba37c73781f669370209f09ddb02b8b7f5e68"
+    },
+    {
+      "path": "/assets/univers/delta-green/tablette-5ffadb836312fbc1.jpg",
+      "bytes": 95557,
+      "sha256": "5ffadb836312fbc13dfe0eeb8e7ac0449116c5b4c4d7f66c07a7c5e166d74dcf"
+    },
+    {
+      "path": "/assets/univers/delta-green/tablette-9022af1a44b7130e.jpg",
+      "bytes": 43900,
+      "sha256": "9022af1a44b7130ec492e662873564aeafcdbb529b52ae18e80b42695ea370d5"
+    },
+    {
+      "path": "/assets/univers/delta-green/tablette-b9a5797e5c79be4c.jpg",
+      "bytes": 70269,
+      "sha256": "b9a5797e5c79be4cc7d96cfa8eacb1376071087bf71bd622c386ac5deedefc49"
+    },
+    {
+      "path": "/assets/univers/delta-green/theme.css",
+      "bytes": 5247,
+      "sha256": "372eddb15cbe1957e672b876b735ceeda6694ce86369efd17546baa8dcab7c8e"
+    },
+    {
+      "path": "/guides/delta-green/index.html",
+      "bytes": 90907,
+      "sha256": "edd8aca17ca9c7a9b2bb9a2270b1dca58937b7939f7720f95adb5c8b072e93fd"
+    },
+    {
+      "path": "/jeux-de-role/delta-green/decouvrir/index.html",
+      "bytes": 4521,
+      "sha256": "702f7069fcb785d8743bd1ede076260649254fe030e24fa86aa41973ac429ade"
+    },
+    {
+      "path": "/jeux-de-role/delta-green/index.html",
+      "bytes": 4728,
+      "sha256": "5a4452d4340232ff0437b9cdebda2f7183c29886e9c44a4d1ccbdc7840d66456"
+    },
+    {
+      "path": "/jeux-de-role/delta-green/regles/index.html",
+      "bytes": 3484,
+      "sha256": "6013e6308131fd8f3a41c780d2b8814ff639d6a9f25960c586e56e4752b18ad5"
+    },
+    {
+      "path": "/jeux-de-role/delta-green/tablette-player/index.html",
+      "bytes": 48182,
+      "sha256": "cb55644de37821f79234b0d6ccd60bace796cba6459dcb9781817059ec92cada"
+    }
+  ],
+  "portalCard": {
+    "title": "Delta Green",
+    "description": "Des enquêtes sous couverture, l’Inconcevable et le prix humain du secret.",
+    "url": "/jeux-de-role/delta-green/",
+    "image": "/assets/univers/delta-green/ea8d9243900013fd.png",
+    "imageAlt": "Deux enquêteurs approchent une installation isolée sous la pluie, entre forêt et voiture banalisée.",
+    "layout": {
+      "strategy": "reuse-existing-card",
+      "referenceSlug": "symbaroum",
+      "preserveStructure": true,
+      "preserveGeneratedClasses": true,
+      "compareSpacing": true
+    },
+    "eyebrow": "Horreur contemporaine · Enquête clandestine",
+    "imageWidth": 2172,
+    "imageHeight": 724,
+    "imagePosition": "30% center",
+    "palette": {
+      "surface": "#F1F1E8",
+      "text": "#202C25",
+      "muted": "#526057",
+      "label": "#526057",
+      "heading": "#284E40",
+      "accent": "#284E40",
+      "buttonText": "#F1F1E8",
+      "secondary": "#E1E5DA",
+      "border": "#AAB6AA",
+      "headingFont": "Georgia,serif"
+    }
+  },
+  "navigationEntry": {
+    "family": "Mystères & horreur",
+    "label": "Delta Green",
+    "url": "/jeux-de-role/delta-green/"
+  },
+  "globalNavigationProvided": true,
+  "player": {
+    "status": "complete",
+    "publicationAllowed": true,
+    "sections": [
+      "connexion",
+      "fiche",
+      "actions",
+      "suites",
+      "meneur",
+      "quitter"
+    ],
+    "documentation": [
+      "documentation/Player Guides/10-Jeu-Delta-Green.md",
+      "documentation/Player Guides/01-La-tablette-du-joueur.md",
+      "documentation/User Guides/54-Jeu-Delta-Green.md"
+    ],
+    "manuals": [
+      {
+        "role": "game",
+        "title": "Le manuel du joueur — Delta Green",
+        "sha256": "8483bda5aa57d1351ff13ee28dd0d893fb38c4a5f097dbe8a88c690d1a6feba7"
+      },
+      {
+        "role": "common",
+        "title": "Les gestes communs de la tablette",
+        "sha256": "6586d5c08bf3ddb000b099a0dc7f6bd5fa9c050e8ae0ffd8c050745f26001817"
+      }
+    ],
+    "screenshots": [
+      {
+        "url": "/assets/univers/delta-green/tablette-9022af1a44b7130e.jpg",
+        "sha256": "9022af1a44b7130ec492e662873564aeafcdbb529b52ae18e80b42695ea370d5",
+        "alt": "Vue synthétique de l’Agent Daryl sur la Tablette Player Delta Green.",
+        "caption": "Vue synthétique — Agent Daryl, personnage de démonstration.",
+        "demonstration": true,
+        "publicUseApproved": true
+      },
+      {
+        "url": "/assets/univers/delta-green/tablette-5ffadb836312fbc1.jpg",
+        "sha256": "5ffadb836312fbc13dfe0eeb8e7ac0449116c5b4c4d7f66c07a7c5e166d74dcf",
+        "alt": "Ma fiche : le formulaire DD 315 de l’Agent Daryl sur la tablette.",
+        "caption": "Ma fiche — le dossier d’Agent relié à GM-OS.",
+        "demonstration": true,
+        "publicUseApproved": true
+      },
+      {
+        "url": "/assets/univers/delta-green/tablette-32c693eb77a5fc65.jpg",
+        "sha256": "32c693eb77a5fc651534275249dba37c73781f669370209f09ddb02b8b7f5e68",
+        "alt": "Test préparé sur la tablette Delta Green avec modificateur et suites du jet.",
+        "caption": "Composer et préparer le test avant le lancer.",
+        "demonstration": true,
+        "publicUseApproved": true
+      },
+      {
+        "url": "/assets/univers/delta-green/tablette-b9a5797e5c79be4c.jpg",
+        "sha256": "b9a5797e5c79be4cc7d96cfa8eacb1376071087bf71bd622c386ac5deedefc49",
+        "alt": "Résultat du test et carte Delta Green : suites du jet, sur la tablette.",
+        "caption": "Lire le résultat et retrouver les suites du jet.",
+        "demonstration": true,
+        "publicUseApproved": true
+      }
+    ],
+    "originalImagesUnmodified": true
+  },
+  "publicationReady": true,
+  "protectedContentIncluded": false,
+  "workerReplacementAllowed": false,
+  "requiresMergeWithExistingSite": true,
+  "guide": {
+    "path": "/guides/delta-green/index.html",
+    "source": "C:\\Projet_David\\GM-OS-v5\\docs\\Reference\\Delta Green\\Guide_Interactif_des_Règles_de_Delta_Green.html",
+    "sha256": "edd8aca17ca9c7a9b2bb9a2270b1dca58937b7939f7720f95adb5c8b072e93fd",
+    "unchanged": true,
+    "externalDependencies": [
+      "Chart.js 4.5.1 sur jsDelivr",
+      "Polices Google"
+    ]
+  },
+  "stitch": {
+    "projectId": "10468911622039531465",
+    "originalIllustrationIsProvisional": true
+  }
+}

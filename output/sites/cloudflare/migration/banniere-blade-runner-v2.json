@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-21",
+  "authorization": "David demande : régénère une nouvelle illustration pour la bannière de Blade Runner",
+  "tool": "image_gen (outil intégré)",
+  "originalReference": "https://davidmot.wordpress.com/wp-content/uploads/2026/12/blade-runner-banner.png",
+  "source": "..\\..\\blade-runner\\assets\\banniere-los-angeles-2037-v2.png",
+  "publicPath": "/assets/media/21a4a1ea8b0a1000-blade-runner-banniere-los-angeles-2037-v2.png",
+  "width": 2172,
+  "height": 724,
+  "bytes": 2548743,
+  "sha256": "21a4a1ea8b0a10006cf8cfe6d56d3e51d3e76796e466d5d4c1e2197f14d9f33c",
+  "notRecoveredOriginal": true
+}

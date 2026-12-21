@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Nephilim Légende — Guide interactif des règles</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic states */
+      --positive: #52d19c;
+      --on-positive: #071b13;
+      --warning: #e09f4f;
+      --on-warning: #1c1003;
+      --focus: #dfaa5b;
+
+      /* Data series & elemental tokens (harmonized with Nocturne) */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      --el-feu: #e87b5e;
+      --el-air: #7cc4e8;
+      --el-eau: #52c7b8;
+      --el-terre: #6bc486;
+      --el-lune: #cbd5e8;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects & translucent tints */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 40%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --positive-border: color-mix(in srgb, var(--positive) 38%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --warning-border: color-mix(in srgb, var(--warning) 40%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 42%, transparent);
+      --lune-tint: color-mix(in srgb, var(--el-lune) 12%, transparent);
+      --lune-border: color-mix(in srgb, var(--el-lune) 36%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--on-surface); font-weight: 600; }
+
+    /* Layout container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      margin-top: var(--space-sm);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-md);
+    }
+    .hero-lede {
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+    .hero-roles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    /* Panels & Cards */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+    .callout {
+      border-left: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .callout-sky { border-left-color: var(--tertiary); }
+    .callout-error { border-left-color: var(--error); }
+
+    /* Navigation index (Sommaire fluide) */
+    .toc-nav {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .toc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .toc-link:hover, .toc-link:focus-visible {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Section structure */
+    .rule-section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      margin-top: var(--space-xs);
+    }
+    .back-top {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .back-top:hover {
+      background: var(--surface-container);
+      text-decoration: underline;
+    }
+
+    /* Grids */
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-even {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+    .badge-warning {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+
+    /* Formula display */
+    .formula-box {
+      background: var(--background);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .formula-accent {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Buttons & Controls */
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-danger {
+      background: var(--error-tint);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 76px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .num-compact {
+      width: 100%;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Hero metric readout */
+    .stat-figure {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 2.35rem;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* D100 Simulator readout */
+    .dice-result-box {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+    }
+    .dice-big {
+      font-family: var(--font-label);
+      font-size: 2.4rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    /* Pentacle SVG */
+    .pentacle-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .pentacle-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+    .pentacle-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .pentacle-node:hover {
+      opacity: 0.92;
+    }
+    .el-pill {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .el-feu { color: var(--el-feu); }
+    .el-air { color: var(--el-air); }
+    .el-eau { color: var(--el-eau); }
+    .el-terre { color: var(--el-terre); }
+    .el-lune { color: var(--el-lune); }
+
+    /* Stepper */
+    .stepper-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .step-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .step-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Health Wound Track */
+    .wound-boxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .wound-box {
+      min-width: 56px;
+      min-height: 52px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      cursor: pointer;
+    }
+    .wound-box.checked {
+      background: var(--warning-tint);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+    .consequence-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .consequence-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .consequence-row.active {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+
+    /* Chutes Meter */
+    .tier-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .tier-block {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+    .tier-block.active-p1 { background: var(--sky-tint); border-color: var(--tertiary); color: var(--tertiary); }
+    .tier-block.active-p2 { background: var(--warning-tint); border-color: var(--warning); color: var(--warning); }
+    .tier-block.active-p3 { background: var(--error-tint); border-color: var(--error); color: var(--error); }
+    .tier-block.active-p4 { background: var(--error); border-color: var(--error); color: var(--on-error); font-weight: 600; }
+
+    /* Rosenkreutz Cups */
+    .cups-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .cup-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .tokens-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 20px;
+    }
+    .token-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-strong);
+      background: transparent;
+    }
+    .token-dot.filled {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .token-dot.filled-danger {
+      background: var(--error);
+      border-color: var(--error);
+    }
+    .intensity-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .intensity-step {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .intensity-step.current {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-xl);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .two-col-asymmetric {
+        grid-template-columns: 1fr;
+      }
+      .cups-grid {
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      }
+      .intensity-track {
+        grid-template-columns: 1fr;
+      }
+      .tier-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .panel, .panel-low {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header" id="top">
+    <div class="hero-inner">
+      <div class="coord-label">Manuel de référence &amp; laboratoire de règles · 5e édition</div>
+      <h1 class="hero-title">Nephilim Légende : le guide des <em>règles</em></h1>
+      <div class="deck-brass">Système D100 · Pentacle élémentaire · Combat &amp; Santé · Chutes · Effet Rosenkreutz · Sciences Occultes</div>
+      <p class="hero-lede">
+        Dans <em>Nephilim Légende</em>, vous incarnez des esprits immortels composés de cinq énergies élémentaires, réincarnés dans des corps humains contemporains pour retrouver les secrets du monde malgré les sociétés secrètes qui vous traquent. Ce guide interactif détaille chaque mécanique pas à pas.
+      </p>
+
+      <div class="hero-roles">
+        <div class="panel-low">
+          <span class="badge badge-brass">Débutants &amp; Joueurs (PJ)</span>
+          <p style="margin-top: var(--space-sm);">
+            Comprendre comment lire votre feuille de Pentacle, lancer un jet de D100 en combinant un Vécu et une approche, gérer vos blessures physiques ou magiques et maîtriser vos Chutes sans basculer hors de contrôle.
+          </p>
+        </div>
+        <div class="panel-low">
+          <span class="badge">Meneurs de Jeu (MJ)</span>
+          <p style="margin-top: var(--space-sm);">
+            Arbitrer les marges de réussite, déclencher l’Effet Jésus ou les maladresses d’Ombre et de Khaïba, calibrer les jauges de l’Effet Rosenkreutz et faire vivre les factions occultes des années 2020.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SOMMAIRE FLUIDE -->
+    <nav class="toc-nav" aria-label="Sommaire des sections de règles" id="sommaire">
+      <div class="toc-header">
+        <span class="coord-label">Index du système · Navigation directe</span>
+        <span class="badge">8 chapitres · 6 simulateurs intégrés</span>
+      </div>
+      <div class="toc-grid">
+        <a class="toc-link" href="#sec-resolution"><span class="toc-num">01</span>Résolution D100 &amp; marges</a>
+        <a class="toc-link" href="#sec-pentacle"><span class="toc-num">02</span>Pentacle &amp; approches</a>
+        <a class="toc-link" href="#sec-vecus"><span class="toc-num">03</span>Vécus &amp; création</a>
+        <a class="toc-link" href="#sec-combat"><span class="toc-num">04</span>Combat &amp; actions</a>
+        <a class="toc-link" href="#sec-sante"><span class="toc-num">05</span>Santé &amp; dommages</a>
+        <a class="toc-link" href="#sec-chutes"><span class="toc-num">06</span>Chutes &amp; perte de contrôle</a>
+        <a class="toc-link" href="#sec-rk"><span class="toc-num">07</span>Effet Rosenkreutz &amp; factions</a>
+        <a class="toc-link" href="#sec-sciences"><span class="toc-num">08</span>Trois Sciences occultes</a>
+      </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 01 : RÉSOLUTION D100 -->
+    <!-- =================================================================== -->
+    <section class="rule-section" id="sec-resolution">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">01 · Mécanique fondamentale</div>
+          <h2 class="section-title">Un jet de D100 sous le seuil pour mesurer l’<em>action</em> et sa qualité</h2>
+        </div>
+        <a class="back-top" href="#sommaire">↑ Sommaire</a>
+      </div>
+
+      <p>
+        Toute l’architecture de <em>Nephilim Légende</em> repose sur des <strong>degrés</strong> (généralement mesurés de 0 à 10, parfois au-delà). Chaque degré vaut <strong>10 %</strong> sur un jet de deux dés à dix faces lus comme un pourcentage (D100). Seules les actions présentant un enjeu réel — où réussite comme échec sont envisageables — nécessitent un jet.
+      </p>
+
+      <div class="formula-box">
+        <span>Seuil de réussite (%) =</span>
+        <span class="formula-accent">(Vécu + Ka de l’approche + Bonus − Malus) × 10</span>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="three-col">
+            <div class="panel-low">
+              <div class="coord-label">Réussite &amp; Marge</div>
+              <p style="margin-top: var(--space-sm);">
+                Le test réussit si le D100 est <strong>inférieur ou égal</strong> au seuil. La <strong>marge de réussite</strong> se lit directement sur le <strong>dé des dizaines</strong> (0 = réussite limite, 9 = exploit mémorable). Au-delà de 10 degrés (100 %), chaque degré supplémentaire ajoute <strong>+1 à la marge</strong> (ex. 12 degrés et jet de 53 → marge de 5 + 2 = 7).
+              </p>
+            </div>
+            <div class="panel-low">
+              <div class="coord-label">Réussite critique</div>
+              <p style="margin-top: var(--space-sm);">
+                Tout <strong>double sur les dés</strong> (11, 22, 33, 44…) inférieur ou égal au seuil est une réussite critique. Si le test met en jeu un <strong>Ka</strong>, un Ka-élément ou une Science occulte, le joueur gagne immédiatement <strong>1 Point de Sapience (PS)</strong>.
+              </p>
+            </div>
+            <div class="panel-low">
+              <div class="coord-label">Échec &amp; Maladresse</div>
+              <p style="margin-top: var(--space-sm);">
+                Un résultat brut de <strong>00</strong> (avant tout modificateur) est toujours une <strong>maladresse</strong>. Un 00 obtenu après modificateur est toujours un échec. Une maladresse sur un <strong>Vécu contemporain</strong> inflige <strong>+1 degré d’Ombre</strong> ; sur un <strong>Art occulte</strong>, elle inflige <strong>+1 degré de Khaïba</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout callout-sky">
+            <strong>Deuxième chance &amp; Effet Mnémos :</strong> Si un test échoue et que la situation s’y prête, le Nephilim peut retenter l’action une seule fois en choisissant obligatoirement une <strong>nouvelle approche</strong> élémentaire (qu’il doit justifier). En cas d’échec ou de désaccord sur un Vécu, dépenser <strong>1 Point de Sapience (PS)</strong> permet d’invoquer un <em>Effet Mnémos</em> (un souvenir ponctuel valant Vécu ou bonus), ou <strong>6 PS</strong> au total pour l’ancrer de manière permanente.
+          </div>
+        </div>
+
+        <!-- SIMULATEUR D100 -->
+        <div class="panel" id="sim-d100">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="coord-label">Simulateur · Banc d’essai D100</span>
+            <span class="badge badge-brass">Interactif</span>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="d100-vecu-slider">Degré du Vécu (0 à 10)</label>
+              <div class="slider-row">
+                <input type="range" id="d100-vecu-slider" min="0" max="10" value="5" oninput="syncD100VecuSlider(this.value)">
+                <input type="number" id="d100-vecu-num" class="input-control num-compact" min="0" max="10" value="5" oninput="syncD100VecuNum(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="d100-ka-slider">Approche Ka-élément (0 = sans approche)</label>
+              <div class="slider-row">
+                <input type="range" id="d100-ka-slider" min="0" max="10" value="4" oninput="syncD100KaSlider(this.value)">
+                <input type="number" id="d100-ka-num" class="input-control num-compact" min="0" max="10" value="4" oninput="syncD100KaNum(this.value)">
+              </div>
+            </div>
+
+            <div class="two-col-even" style="gap: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="d100-mod-select">Bonus / Malus</label>
+                <select id="d100-mod-select" class="select-control" onchange="updateD100Target()">
+                  <option value="-6">−6 (Conséquence grave)</option>
+                  <option value="-4">−4 (Conséquence sérieuse)</option>
+                  <option value="-2">−2 (Défense suiv. / mineure)</option>
+                  <option value="-1">−1 (Légère gêne)</option>
+                  <option value="0" selected>0 (Standard)</option>
+                  <option value="1">+1 (Vécu connexe / aide)</option>
+                  <option value="2">+2 (2 Vécus connexes max)</option>
+                  <option value="3">+3 (Condition idéale)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="d100-type-select">Nature du test</label>
+                <select id="d100-type-select" class="select-control" onchange="updateD100Target()">
+                  <option value="passe">Vécu passé</option>
+                  <option value="contemporain">Vécu contemporain (Simulacre)</option>
+                  <option value="occulte">Science occulte / Test de Ka</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="observation-well" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <div>
+                <div class="coord-label">Total calculé</div>
+                <div class="mono-val" id="d100-total-degrees">9 degrés</div>
+              </div>
+              <div style="text-align: right;">
+                <div class="coord-label">Seuil cible</div>
+                <div class="stat-figure" id="d100-target-pct">90 %</div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="rollD100Random()" style="flex: 1;">Lancer 1D100</button>
+              <div class="field-group" style="width: 155px;">
+                <label class="field-label" for="d100-manual-roll">Tester un jet (1–99, 100=00)</label>
+                <input type="number" id="d100-manual-roll" class="input-control num-compact" min="1" max="100" value="44" oninput="evaluateD100Roll(this.value)">
+              </div>
+            </div>
+
+            <div class="dice-result-box" id="d100-outcome-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span class="dice-big" id="d100-roll-display">44</span>
+                <span class="badge badge-positive" id="d100-status-badge">Réussite critique</span>
+              </div>
+              <div id="d100-outcome-detail" style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                Double 44 ≤ 90 % : réussite critique avec une marge de 4.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 02 : PENTACLE ET APPROCHES -->
+    <!-- =================================================================== -->
+    <section class="rule-section" id="sec-pentacle">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">02 · L’âme élémentaire</div>
+          <h2 class="section-title">Le Pentacle des <em>Ka-éléments</em> et la symbolique des approches</h2>
+        </div>
+        <a class="back-top" href="#sommaire">↑ Sommaire</a>
+      </div>
+
+      <p>
+        Avant la Chute de l’Atlantide, les Nephilim étaient des <em>Kaïm</em>, des créatures de pure magie. Aujourd’hui, chaque Nephilim possède une caractéristique maîtresse nommée <strong>Ka</strong>, décomposée en cinq branches autour d’un Pentacle : <strong>Feu, Air, Eau, Terre et Lune</strong>. L’un d’eux domine toujours sa personnalité ; les deux voisins sont ses Ka neutres, et les deux plus éloignés forment ses Ka opposés (un mineur et un majeur).
+      </p>
+
+      <div class="two-col-asymmetric">
+        <!-- PENTACLE INTERACTIF -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+            <span class="coord-label">Pentacle interactif · Cliquez sur un sommet</span>
+            <span class="badge badge-brass" id="pentacle-dominant-badge">Dominant : Feu</span>
+          </div>
+
+          <div class="pentacle-stage">
+            <svg class="pentacle-svg" viewBox="0 0 360 345" role="img" aria-label="Schéma interactif du Pentacle des cinq Ka-éléments">
+              <!-- Outer circle -->
+              <circle cx="180" cy="175" r="122" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+              <!-- Pentagon perimeter (Neutral links) -->
+              <polygon points="180,53 296,137 252,274 108,274 64,137" fill="none" stroke="var(--outline)" stroke-width="1.5"></polygon>
+              <!-- Star chords (Opposed links) -->
+              <polygon points="180,53 252,274 64,137 296,137 108,274" fill="none" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="3 3"></polygon>
+
+              <!-- Dynamic highlight links drawn by JS -->
+              <g id="pentacle-links"></g>
+
+              <!-- Vertex Nodes: Feu (top), Terre (top-right), Lune (bottom-right), Eau (bottom-left), Air (top-left) -->
+              <!-- Wait: Let's verify exact adjacency from Livre 0 p. 35!
+                   Feu neutral = Terre & Air; opposed = Lune & Eau
+                   Air neutral = Eau & Feu; opposed = Lune & Terre
+                   Eau neutral = Air & Lune; opposed = Feu & Terre
+                   Lune neutral = Eau & Terre; opposed = Feu & Air
+                   Terre neutral = Feu & Lune; opposed = Eau & Air
+                   Clockwise order around pentagon: Feu (top) -> Terre (right) -> Lune (bottom-right) -> Eau (bottom-left) -> Air (left) -> Feu!
+                   Let's check neighbors in that order:
+                   Feu neighbors: Air, Terre. Opposed: Lune, Eau. EXACT!
+                   Terre neighbors: Feu, Lune. Opposed: Eau, Air. EXACT!
+                   Lune neighbors: Terre, Eau. Opposed: Feu, Air. EXACT!
+                   Eau neighbors: Lune, Air. Opposed: Feu, Terre. EXACT!
+                   Air neighbors: Eau, Feu. Opposed: Lune, Terre. EXACT!
+              -->
+              <g class="pentacle-node" id="node-Feu" onclick="selectDominantElement('Feu')" onkeydown="handlePentacleKey(event, 'Feu')" tabindex="0" role="button" aria-label="Sélectionner Ka-Feu comme dominant">
+                <circle cx="180" cy="53" r="28" fill="var(--surface-container-high)" stroke="var(--el-feu)" stroke-width="2"></circle>
+                <text x="180" y="49" text-anchor="middle" fill="var(--el-feu)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">FEU</text>
+                <text id="val-node-Feu" x="180" y="64" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">5</text>
+              </g>
+
+              <g class="pentacle-node" id="node-Terre" onclick="selectDominantElement('Terre')" onkeydown="handlePentacleKey(event, 'Terre')" tabindex="0" role="button" aria-label="Sélectionner Ka-Terre comme dominant">
+                <circle cx="296" cy="137" r="28" fill="var(--surface-container-high)" stroke="var(--el-terre)" stroke-width="2"></circle>
+                <text x="296" y="133" text-anchor="middle" fill="var(--el-terre)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">TERRE</text>
+                <text id="val-node-Terre" x="296" y="148" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">4</text>
+              </g>
+
+              <g class="pentacle-node" id="node-Lune" onclick="selectDominantElement('Lune')" onkeydown="handlePentacleKey(event, 'Lune')" tabindex="0" role="button" aria-label="Sélectionner Ka-Lune comme dominant">
+                <circle cx="252" cy="274" r="28" fill="var(--surface-container-high)" stroke="var(--el-lune)" stroke-width="2"></circle>
+                <text x="252" y="270" text-anchor="middle" fill="var(--el-lune)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">LUNE</text>
+                <text id="val-node-Lune" x="252" y="285" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">3</text>
+              </g>
+
+              <g class="pentacle-node" id="node-Eau" onclick="selectDominantElement('Eau')" onkeydown="handlePentacleKey(event, 'Eau')" tabindex="0" role="button" aria-label="Sélectionner Ka-Eau comme dominant">
+                <circle cx="108" cy="274" r="28" fill="var(--surface-container-high)" stroke="var(--el-eau)" stroke-width="2"></circle>
+                <text x="108" y="270" text-anchor="middle" fill="var(--el-eau)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">EAU</text>
+                <text id="val-node-Eau" x="108" y="285" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">2</text>
+              </g>
+
+              <g class="pentacle-node" id="node-Air" onclick="selectDominantElement('Air')" onkeydown="handlePentacleKey(event, 'Air')" tabindex="0" role="button" aria-label="Sélectionner Ka-Air comme dominant">
+                <circle cx="64" cy="137" r="28" fill="var(--surface-container-high)" stroke="var(--el-air)" stroke-width="2"></circle>
+                <text x="64" y="133" text-anchor="middle" fill="var(--el-air)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">AIR</text>
+                <text id="val-node-Air" x="64" y="148" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">4</text>
+              </g>
+            </svg>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); justify-content: center;">
+              <span class="coord-label" style="color: var(--tertiary);">── Neutres (Ka − 1)</span>
+              <span class="coord-label" style="color: var(--data-context);">┄┄ Opposés (Ka − 2 / Ka − 3)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL ELEMENTAIRE -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="panel-low" style="display: grid; gap: var(--space-md);">
+            <div class="two-col-even" style="gap: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="pentacle-ka-slider">Valeur du Ka dominant</label>
+                <div class="slider-row">
+                  <input type="range" id="pentacle-ka-slider" min="3" max="10" value="5" oninput="syncPentacleSlider(this.value)">
+                  <input type="number" id="pentacle-ka-num" class="input-control num-compact" min="3" max="10" value="5" oninput="syncPentacleNum(this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pentacle-major-opp">Opposé majeur (Ka − 3)</label>
+                <select id="pentacle-major-opp" class="select-control" onchange="renderPentacle()"></select>
+              </div>
+            </div>
+
+            <div class="observation-well" id="pentacle-profile-readout">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+                <h3 id="pentacle-title" style="font-size: var(--subhead-size);">Pyrim — Le Nephilim de Feu</h3>
+                <span class="badge badge-brass" id="pentacle-metamorphs">Djinn · Phénix</span>
+              </div>
+              <p id="pentacle-desc" style="margin-top: var(--space-sm); color: var(--on-surface-variant); font-size: 0.95rem;"></p>
+              <div class="coord-label" style="margin-top: var(--space-sm); color: var(--primary);">En Approche :</div>
+              <p id="pentacle-approach" style="margin-top: var(--space-xs); font-size: 0.94rem;"></p>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rôle dans le Pentacle</th>
+                    <th>Élément</th>
+                    <th class="num-cell">Degré</th>
+                    <th class="num-cell">Valeur %</th>
+                  </tr>
+                </thead>
+                <tbody id="pentacle-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="observation-well" id="pentacle-derived-stats" style="display: flex; flex-wrap: wrap; gap: var(--space-md); justify-content: space-between;">
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Attention à la révélation du Métamorphe :</strong> Choisir une approche élémentaire mobilise votre Pentacle, ce qui fait brièvement transparaître votre <strong>métamorphe</strong> (de 1 à 10 degrés, max. égal au Ka dominant à la création). Aux yeux de témoins humains ou de capteurs, cela déclenche souvent un jeton d’Effet Rosenkreutz.
+          </div>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="panel-low">
+          <div class="coord-label">Vision-Ka</div>
+          <p style="margin-top: var(--space-sm); font-size: 0.94rem;">
+            Perception magique naturelle permettant de distinguer les courants et poches de champs élémentaires, le Ka dominant d’un pair ou les fluctuations occultes d’un lieu.
+          </p>
+        </div>
+        <div class="panel-low">
+          <div class="coord-label">La Stase</div>
+          <p style="margin-top: var(--space-sm); font-size: 0.94rem;">
+            Objet ou réceptacle personnel permettant au Nephilim de reposer entre deux incarnations, de stocker du Ka, d’absorber des conséquences magiques et d’éviter la Narcose après un Effet Jésus.
+          </p>
+        </div>
+        <div class="panel-low">
+          <div class="coord-label">Champs singuliers</div>
+          <p style="margin-top: var(--space-sm); font-size: 0.94rem;">
+            Le <strong>Ka-Soleil</strong> anime les humains (degré 1–4 ; 5+ pour de rares Initiés). La <strong>Lune Noire</strong> nourrit les maudits <em>Selenim</em>, tandis que l’<strong>Orichalque</strong> détruit irrémédiablement les Ka-éléments.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 03 : VÉCUS ET CRÉATION -->
+    <!-- =================================================================== -->
+    <section class="rule-section" id="sec-vecus">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">03 · Identité &amp; incarnations</div>
+          <h2 class="section-title">Les <em>Vécus</em> remplacent les compétences : bâtir des siècles d’expérience</h2>
+        </div>
+        <a class="back-top" href="#sommaire">↑ Sommaire</a>
+      </div>
+
+      <p>
+        Fini les longues listes de compétences isolées : dans <em>Nephilim Légende</em>, un personnage agit à travers ses <strong>Vécus</strong>, qui condensent chacun un métier, une époque, un milieu social, une culture et des savoir-faire entiers.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type d’acquis</th>
+              <th>Origine &amp; portée</th>
+              <th>Règle d’utilisation &amp; cumul</th>
+              <th>Risque sur maladresse</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vécu passé</strong></td>
+              <td>Souvenir d’un Simulacre d’une époque révolue (ex. <em>Condottiere du XVIe</em>, <em>Maître-verrier de Murano</em>).</td>
+              <td>Non cumulables directement : le joueur choisit un Vécu principal. Le MJ peut accorder <strong>+1 degré</strong> par autre Vécu pertinent (max. <strong>+2</strong>).</td>
+              <td>Échec critique standard.</td>
+            </tr>
+            <tr>
+              <td><strong>Vécu contemporain</strong></td>
+              <td>Corps et vie sociale du <strong>Simulacre actuel</strong> (ex. <em>Sapeur-pompier</em>, <em>Community manager</em>). Base standard : Ka-Soleil 2, Vécu 5, 2 ressources.</td>
+              <td>Couvre toutes les connaissances modernes (conduire, informatique, réseau professionnel).</td>
+              <td>Inflige immédiatement <strong>+1 degré d’Ombre</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Savoir ésotérique</strong></td>
+              <td>Connaissance instinctive liée à la nature magique et à l’Histoire invisible (<em>Akasha</em>, <em>Orichalque</em>, <em>Nephilim</em>, <em>Arcane XV</em>…).</td>
+              <td>Testé indépendamment des Vécus (3 Savoirs gratuits par époque d’incarnation).</td>
+              <td>Échec d’érudition occulte.</td>
+            </tr>
+            <tr>
+              <td><strong>Effet Mnémos</strong></td>
+              <td>Réminiscence précise débloquée en jeu par la dépense de Points de Sapience.</td>
+              <td><strong>1 PS</strong> : crée un Vécu ou bonus ponctuel. <strong>+5 PS</strong> (6 total) : gravé définitivement (rare, 1 à 2 par Vécu).</td>
+              <td>Selon l’action entreprise.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="three-col">
+        <div class="panel-low">
+          <span class="badge">Profil 1 · Jeune</span>
+          <h3 style="margin-top: var(--space-sm); font-size: var(--subhead-size);">Nephilim Éveillé</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.94rem;">
+            A connu relativement peu d’incarnations passées. Moins chargé en savoirs et en effets magiques au départ, mais doté d’un faible niveau de Chute et d’un fort potentiel d’évolution.
+          </p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-brass">Profil 2 · Équilibré</span>
+          <h3 style="margin-top: var(--space-sm); font-size: var(--subhead-size);">Nephilim Révélé</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.94rem;">
+            Le profil standard de campagne (ex. 30 Points d’Incarnation, jusqu’à 5 incarnations passées plus 2 périodes obligatoires incluant l’ère actuelle), équilibrant puissance magique et Chutes modérées.
+          </p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-warning">Profil 3 · Vétéran</span>
+          <h3 style="margin-top: var(--space-sm); font-size: var(--subhead-size);">Nephilim Immortel</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.94rem;">
+            Riche d’un grand nombre d’incarnations, de Vécus variés et d’effets occultes accumulés au fil des siècles, mais marqué par des Chutes initiales plus lourdes à contenir.
+          </p>
+        </div>
+      </div>
+
+      <!-- PARCOURS 9 ETAPES -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="coord-label">Atelier · Les 9 étapes de création d’un personnage</span>
+          <span class="badge badge-brass" id="step-counter-badge">Étape 1 / 9</span>
+        </div>
+
+        <div class="stepper-rail" id="creation-stepper">
+          <button type="button" class="step-btn active" onclick="showCreationStep(0)">01 · Ka</button>
+          <button type="button" class="step-btn" onclick="showCreationStep(1)">02 · Pentacle</button>
+          <button type="button" class="step-btn" onclick="showCreationStep(2)">03 · Profil</button>
+          <button type="button" class="step-btn" onclick="showCreationStep(3)">04 · Époques &amp; PI</button>
+          <button type="button" class="step-btn" onclick="showCreationStep(4)">05 · Sorts &amp; Stase</button>
+          <button type="button" class="step-btn" onclick="showCreationStep(5)">06 · Chutes</button>
+          <button type="button" class="step-btn" onclick="showCreationStep(6)">07 · Simulacre</button>
+          <button type="button" class="step-btn" onclick="showCreationStep(7)">08 · Attributs</button>
+          <button type="button" class="step-btn" onclick="showCreationStep(8)">09 · Nom</button>
+        </div>
+
+        <div class="observation-well" style="margin-top: var(--space-md);">
+          <h3 id="creation-step-title" style="font-size: var(--subhead-size); color: var(--primary);">1. Choisir le Ka dominant</h3>
+          <p id="creation-step-body" style="margin-top: var(--space-sm); color: var(--on-surface);"></p>
+          <div id="creation-step-tip" class="coord-label" style="margin-top: var(--space-sm); color: var(--tertiary);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 04 : COMBAT ET ACTION -->
+    <!-- =================================================================== -->
+    <section class="rule-section" id="sec-combat">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">04 · Confrontations</div>
+          <h2 class="section-title">Un système de <em>combat</em> bref, létal et exposé au regard du monde</h2>
+        </div>
+        <a class="back-top" href="#sommaire">↑ Sommaire</a>
+      </div>
+
+      <p>
+        Dans le monde contemporain, les affrontements durent quelques secondes (quelques rounds), infligent vite des blessures sérieuses et attirent l’attention des autorités comme des sociétés secrètes. Les règles combinent gestion des approches et pénalités d’attaques multiples.
+      </p>
+
+      <div class="three-col">
+        <div class="panel-low">
+          <div class="coord-label">1. Initiative du round</div>
+          <p style="margin-top: var(--space-sm);">
+            <strong>Nephilim :</strong> <span class="mono-val">Ka-Eau × 2</span><br>
+            <strong>PNJ humains :</strong> <span class="mono-val">Menace</span><br>
+            <strong>Créatures :</strong> <span class="mono-val">Ka-Soleil</span> ou <span class="mono-val">Ka-élément</span>
+          </p>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            En cas d’égalité, le Nephilim agit avant un non-Nephilim. Dépenser <strong>1 PS</strong> (ou sacrifier 1 Ka-Soleil pour un Initié) permet d’agir en premier. Les sorts préparés au round précédent se déclenchent en premier.
+          </p>
+        </div>
+
+        <div class="panel-low">
+          <div class="coord-label">2. Actions &amp; Défenses</div>
+          <p style="margin-top: var(--space-sm); font-size: 0.94rem;">
+            À son tour, l’attaquant choisit une <strong>Attaque</strong> (corps-à-corps, distance, science occulte) ou une <strong>Action commune</strong> (déplacement, sprint, recharger, fuir).
+          </p>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            À distance, la cible ne peut se défendre que si elle voit l’assaillant ou est prévenue. La 1re Défense du round est sans malus ; chaque défense supplémentaire subit un <strong>malus cumulatif de −2</strong>.
+          </p>
+        </div>
+
+        <div class="panel-low">
+          <div class="coord-label">3. Mouvement &amp; Dommages</div>
+          <p style="margin-top: var(--space-sm); font-size: 0.94rem;">
+            <strong>Capacité de Mouvement (MV)</strong> en mètres : égale à l’Initiative de base (<span class="mono-val">Ka-Eau × 2</span> m/round). Renoncer à attaquer et défendre autorise un second déplacement.
+          </p>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            <strong>Dégâts</strong> = Degré d’arme/sort +/− modificateurs − Protection. Toute attaque qui touche inflige au minimum <strong>1 degré de dommage</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mode / Protections</th>
+              <th>Règle clé</th>
+              <th>Référence chiffrée</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Protections courantes</strong></td>
+              <td>Soustrait son degré aux dégâts reçus (minimum 1 dégât conservé si l’attaque touche).</td>
+              <td class="num-cell">Cuir : 1–2 · Pare-balles : 2–3</td>
+            </tr>
+            <tr>
+              <td><strong>Combat simplifié (option)</strong></td>
+              <td>Choix d’une action unique par round (Science occulte, Tirer, S’affronter, Se déplacer ~30 m).</td>
+              <td class="num-cell">Critique = Dommages × 2</td>
+            </tr>
+            <tr>
+              <td><strong>Concéder / Fuir</strong></td>
+              <td>Réussir l’action <em>Fuir</em> pour se désengager : le personnage est sauf mais sort du combat en cours.</td>
+              <td class="num-cell">Fin de participation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 05 : SANTÉ ET DOMMAGES -->
+    <!-- =================================================================== -->
+    <section class="rule-section" id="sec-sante">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">05 · Santé, blessures &amp; mort du Simulacre</div>
+          <h2 class="section-title">Encaisser dans des <em>cases</em> de dommages avant d’ouvrir les conséquences</h2>
+        </div>
+        <a class="back-top" href="#sommaire">↑ Sommaire</a>
+      </div>
+
+      <p>
+        Un Nephilim possède deux pistes de santé indépendantes : les <strong>dommages physiques</strong> (qui frappent le Simulacre) et les <strong>dommages magiques</strong> (qui frappent son Pentacle). À chaque coup reçu, on coche une case de dommage libre égale aux dégâts — ou une case libre de valeur supérieure. Si aucune case ne suffit, il faut cocher une <strong>Conséquence</strong>.
+      </p>
+
+      <div class="two-col-asymmetric">
+        <!-- SIMULATEUR DE SANTÉ -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="coord-label">Simulateur · Piste de dommages &amp; guérison</span>
+            <span class="badge badge-brass">Interactif</span>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="two-col-even" style="gap: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="health-track-type">Piste inspectée</label>
+                <select id="health-track-type" class="select-control" onchange="switchHealthTrack(this.value)">
+                  <option value="phys">Physique (Simulacre)</option>
+                  <option value="mag">Magique (Pentacle)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="health-katerre">Ka-Terre du Nephilim (1–12)</label>
+                <input type="number" id="health-katerre" class="input-control num-compact" min="1" max="12" value="5" oninput="updateHealthKaTerre(this.value)">
+              </div>
+            </div>
+
+            <div>
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Cases de dommages temporaires (cliquez pour cocher/décocher)</div>
+              <div class="wound-boxes" id="health-boxes-container"></div>
+            </div>
+
+            <div>
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Lignes de Conséquences persistantes</div>
+              <div class="consequence-list" id="health-consequences-container"></div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="applyDamage(2)">+2 dégâts</button>
+              <button type="button" class="btn" onclick="applyDamage(4)">+4 dégâts</button>
+              <button type="button" class="btn" onclick="applyDamage(6)">+6 dégâts</button>
+              <button type="button" class="btn btn-danger" onclick="applyDamage(13)">Rafale (+13)</button>
+              <button type="button" class="btn btn-primary" onclick="restFiveMinutes()">Repos 5 min</button>
+              <button type="button" class="btn" onclick="resetHealthSim()">Réinitialiser</button>
+            </div>
+
+            <div class="observation-well" id="health-status-readout"></div>
+          </div>
+        </div>
+
+        <!-- EXPLICATIONS SANTÉ & ORICHALQUE -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="panel-low">
+            <div class="coord-label">Malus de Conséquences &amp; Épuisement</div>
+            <p style="margin-top: var(--space-sm); font-size: 0.94rem;">
+              Une conséquence <strong>Mineure</strong> absorbe 2 degrés (malus <strong>−2</strong>), une <strong>Sérieuse</strong> absorbe 4 (malus <strong>−4</strong>) et une <strong>Grave</strong> absorbe 6 (malus <strong>−6</strong>). Les malus se cumulent.
+            </p>
+            <p style="font-size: 0.94rem; color: var(--on-surface-variant);">
+              Sur la piste physique, le malus est d’abord soustrait au Vécu (minimum 0). Si le Vécu tombe à 0, un Nephilim peut encore agir grâce à une <strong>Approche</strong>, mais chaque geste lui inflige <strong>1 dommage magique</strong>.
+            </p>
+          </div>
+
+          <div class="panel-low">
+            <div class="coord-label">Hors de combat &amp; Effet Jésus</div>
+            <p style="margin-top: var(--space-sm); font-size: 0.94rem;">
+              Si aucune case ni conséquence n’est libre, le Simulacre est inconscient. S’il est achevé (après un nombre de rounds égal à son <strong>Ka-Terre</strong>) ou succombe à une maladresse lors du soin d’une blessure sérieuse/grave, le Nephilim subit l’<strong>Effet Jésus</strong> : il est éjecté du corps et doit réussir un test de <strong>Stase</strong> (sauf si stase pleine) ou prendre des degrés de Narcose.
+            </p>
+          </div>
+
+          <div class="callout callout-error">
+            <strong>Orichalque &amp; Cruxim :</strong> L’orichalque détruit directement les Ka-éléments. Si le Ka dominant tombe à 0, le Nephilim devient un <strong>Cruxim</strong> (un Pentacle amputé à 4 branches en croix). S’il perd un second Ka neutre, son Pentacle se brise : il encaisse aussitôt <strong>4 degrés de Narcose</strong> et devient vulnérable au rituel de mise en homoncule.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 06 : LES CHUTES -->
+    <!-- =================================================================== -->
+    <section class="rule-section" id="sec-chutes">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">06 · Dégénérescence du Ka</div>
+          <h2 class="section-title">Les trois <em>Chutes</em> : Khaïba, Narcose et Ombre</h2>
+        </div>
+        <a class="back-top" href="#sommaire">↑ Sommaire</a>
+      </div>
+
+      <p>
+        Depuis le cataclysme de l’Atlantide, l’essence des Nephilim reste fragile. Les excès magiques, les traumatismes de réincarnation et les échecs critiques alimentent trois formes de Chutes mesurées de <strong>0 à 10 degrés</strong>.
+      </p>
+
+      <div class="three-col">
+        <div class="panel-low">
+          <span class="badge badge-error">Chute 1 · Altération</span>
+          <h3 style="margin-top: var(--space-sm); font-size: var(--subhead-size);">Le Khaïba</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem; color: var(--on-surface-variant);">
+            Corruption du Ka dominant qui déforme le métamorphe (géant, nain, forme éthérale ou élémentaire). Déclenché par une <strong>maladresse sur un Art occulte</strong>. Dès le palier 5–7, le Nephilim ne peut plus pratiquer la Kabbale de son élément dominant.
+          </p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-warning">Chute 2 · Cristallisation</span>
+          <h3 style="margin-top: var(--space-sm); font-size: var(--subhead-size);">La Narcose</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem; color: var(--on-surface-variant);">
+            Immobilisation progressive dans les champs magiques et attachement compulsif à un lieu. Déclenchée lorsqu’un Nephilim ne peut réintégrer sa Stase après un <strong>Effet Jésus</strong> ou suite à des blessures d’Orichalque.
+          </p>
+        </div>
+        <div class="panel-low">
+          <span class="badge">Chute 3 · Dissociation</span>
+          <h3 style="margin-top: var(--space-sm); font-size: var(--subhead-size);">L’Ombre</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem; color: var(--on-surface-variant);">
+            Perte de contrôle au profit du <strong>Simulacre humain</strong>, qui reprend le dessus et relègue le Nephilim dans un coin de son esprit sans aucun souvenir. Déclenchée par une <strong>maladresse sur un Vécu contemporain</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- MONITEUR DE CHUTES -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="coord-label">Moniteur interactif des 4 paliers de Chutes</span>
+          <span class="badge badge-brass">Interactif</span>
+        </div>
+
+        <div class="three-col">
+          <div class="field-group">
+            <label class="field-label" for="chute-khaiba">Khaïba (0–10)</label>
+            <div class="slider-row">
+              <input type="range" id="chute-khaiba" min="0" max="10" value="2" oninput="syncChuteSlider('khaiba', this.value)">
+              <input type="number" id="chute-khaiba-num" class="input-control num-compact" min="0" max="10" value="2" oninput="syncChuteNum('khaiba', this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="chute-narcose">Narcose (0–10)</label>
+            <div class="slider-row">
+              <input type="range" id="chute-narcose" min="0" max="10" value="1" oninput="syncChuteSlider('narcose', this.value)">
+              <input type="number" id="chute-narcose-num" class="input-control num-compact" min="0" max="10" value="1" oninput="syncChuteNum('narcose', this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="chute-ombre">Ombre (0–10)</label>
+            <div class="slider-row">
+              <input type="range" id="chute-ombre" min="0" max="10" value="0" oninput="syncChuteSlider('ombre', this.value)">
+              <input type="number" id="chute-ombre-num" class="input-control num-compact" min="0" max="10" value="0" oninput="syncChuteNum('ombre', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="tier-strip" id="chutes-tier-strip">
+          <div class="tier-block" id="tier-b1"><strong>1–4 · Palier 1</strong><br>Contrôlable · Mise en jeu (+PS)</div>
+          <div class="tier-block" id="tier-b2"><strong>5–7 · Palier 2</strong><br>État avancé · Effets permanents</div>
+          <div class="tier-block" id="tier-b3"><strong>8–9 · Palier 3</strong><br>Perte de contrôle · Devient PNJ</div>
+          <div class="tier-block" id="tier-b4"><strong>10 · Palier 4</strong><br>Perte définitive du personnage</div>
+        </div>
+
+        <div class="observation-well" style="margin-top: var(--space-md); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);" id="chutes-readout">
+          <div id="chutes-diagnostic" style="flex: 1; min-width: 240px;"></div>
+          <button type="button" class="btn btn-primary" id="btn-mise-en-jeu" onclick="triggerMiseEnJeu()">Mettre une Chute en jeu (+PS)</button>
+        </div>
+
+        <p style="margin-top: var(--space-md); font-size: 0.92rem; color: var(--on-surface-variant);">
+          <strong>Guérir une Chute :</strong> réussir un critique lors d’un sort/invocation/formule (dépenser immédiatement le PS obtenu pour −1 degré), résoudre une enquête occulte (−1 degré pour 1 PS), recourir à un rituel de l’<strong>Arcane XIV (La Tempérance)</strong> contre une dette (<em>Tribut du Guérisseur</em>), ou s’immerger dans un <strong>Nexus</strong> pendant autant de semaines que son degré de Chute le plus élevé.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 07 : EFFET ROSENKREUTZ -->
+    <!-- =================================================================== -->
+    <section class="rule-section" id="sec-rk">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">07 · Surveillance &amp; Traque occulte</div>
+          <h2 class="section-title">L’<em>Effet Rosenkreutz (RK)</em> face aux sociétés secrètes</h2>
+        </div>
+        <a class="back-top" href="#sommaire">↑ Sommaire</a>
+      </div>
+
+      <p>
+        Jusqu’à la fin des années 1990, le <strong>Voile occulte</strong> dissimulait les Nephilim au monde profane. Mais après les Chroniques de l’Apocalypse, le Voile s’est déchiré. Appuyés sur le <em>Logos</em> mathématique et la <em>Pierre Angulaire</em>, les Synarques ont déployé l’<strong>Effet Rosenkreutz</strong> : un maillage techno-magique qui exploite smartphones, caméras et capteurs pour traquer les signatures élémentaires.
+      </p>
+
+      <!-- SIMULATEUR ROSENKREUTZ -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="coord-label">Tableau de bord de la Traque · Effet Rosenkreutz V2</span>
+          <span class="badge badge-brass">Interactif</span>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="two-col-even" style="gap: var(--space-sm); align-items: end;">
+            <div class="field-group">
+              <label class="field-label" for="rk-threshold-select">Seuil RK de la scène (échelle inverse)</label>
+              <select id="rk-threshold-select" class="select-control" onchange="updateRKThreshold(this.value)">
+                <option value="2">Seuil 2 — Hyper-surveillance urbaine (paliers rapides)</option>
+                <option value="3" selected>Seuil 3 — Ville moyenne / vigilance standard</option>
+                <option value="4">Seuil 4 — Périphérie discrète</option>
+                <option value="5">Seuil 5 — Zone rurale ou campagne longue</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="rk-element-select">Élément manifesté (action occulte)</label>
+              <select id="rk-element-select" class="select-control">
+                <option value="Feu">Feu</option>
+                <option value="Air">Air</option>
+                <option value="Eau">Eau</option>
+                <option value="Terre">Terre</option>
+                <option value="Lune">Lune</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="addRKToken()">+1 Jeton d’exposition</button>
+            <button type="button" class="btn" onclick="useVoileRK()">Voile Ka-Lune (−1 jeton / session)</button>
+            <button type="button" class="btn btn-danger" onclick="braveTraque()">Braver la Traque</button>
+            <button type="button" class="btn" onclick="endSceneRK()">Fin de scène (vider Intensité)</button>
+            <button type="button" class="btn" onclick="midnightResetRK()">Minuit / 24h (vider Coupes)</button>
+          </div>
+
+          <div>
+            <div class="coord-label" style="margin-bottom: var(--space-xs);">5 Coupes Élémentaires (vidées toutes les 24 heures)</div>
+            <div class="cups-grid" id="rk-cups-grid"></div>
+          </div>
+
+          <div>
+            <div class="coord-label" style="margin-bottom: var(--space-xs);">Jauge d’Intensité de la Traque (vidée en fin de scène ; passe au palier suivant à chaque seuil atteint)</div>
+            <div class="intensity-track" id="rk-intensity-track"></div>
+          </div>
+
+          <div class="observation-well" id="rk-status-readout"></div>
+        </div>
+      </div>
+
+      <h3 style="font-size: var(--subhead-size); margin-top: var(--space-sm);">Les trois grands Arcanes Mineurs à l’assaut des Nephilim</h3>
+      <div class="three-col">
+        <div class="panel-low">
+          <span class="badge badge-brass">Le Denier</span>
+          <h4 style="margin-top: var(--space-sm); font-size: 1.25rem;">La Synarchie</h4>
+          <p style="margin-top: var(--space-xs); font-size: 0.93rem; color: var(--on-surface-variant);">
+            Née des figures d’Hiram et Salomon, obsédée par l’<strong>Équation</strong> et le contrôle rationnel du monde. Maîtrise la magie conditionnelle du <strong>Logos</strong> (« Si… alors… »), les algorithmes de données, les capteurs Ka-Air et les cellules violentes comme <em>NoMoreDept</em>. C’est elle qui déploie l’Effet Rosenkreutz.
+          </p>
+        </div>
+        <div class="panel-low">
+          <span class="badge">La Coupe</span>
+          <h4 style="margin-top: var(--space-sm); font-size: 1.25rem;">Les Rose+Croix</h4>
+          <p style="margin-top: var(--space-xs); font-size: 0.93rem; color: var(--on-surface-variant);">
+            Société initiatique d’élite (Sages docteurs, Scriptorium eïdétique, écoles secrètes) cherchant la perfection humaine par la gnose et l’art. Spécialistes de l’<strong>Effet Nephélé</strong> : ils sèment de fausses pistes et des chimères pour égarer les Nephilim dans leurs Quêtes ésotériques.
+          </p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-error">L’Épée &amp; le Bâton</span>
+          <h4 style="margin-top: var(--space-sm); font-size: 1.25rem;">Les Templiers</h4>
+          <p style="margin-top: var(--space-xs); font-size: 0.93rem; color: var(--on-surface-variant);">
+            Organisation militaire et inquisitoriale structurée en <strong>Bailliages</strong> (comme le <em>Bailliage Francia</em>) et obédiences (Ordre des Croisiers, biolaboratoires <em>The Orchard</em>, armement <em>EtherX</em>). Ils traquent les Immortels à l’<strong>Orichalque</strong> pour les enfermer en <strong>homoncules</strong> dans des prisons de Terres Noires.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 08 : SCIENCES OCCULTES -->
+    <!-- =================================================================== -->
+    <section class="rule-section" id="sec-sciences">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">08 · Le Sentier d’or</div>
+          <h2 class="section-title">Les trois <em>Sciences occultes</em> : Magie, Kabbale et Alchimie</h2>
+        </div>
+        <a class="back-top" href="#sommaire">↑ Sommaire</a>
+      </div>
+
+      <p>
+        En pratiquant les Sciences occultes, les Nephilim accumulent de la <strong>Sapience</strong> pour se libérer du cycle des réincarnations et atteindre l’<strong>Agartha</strong>. Chaque science progresse à travers trois degrés initiatiques appelés <strong>Cercles</strong> (ou mondes des 10 Sephiroth en Kabbale).
+      </p>
+
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="coord-label">Explorateur des Cercles initiatiques</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-active" id="btn-cercle-1" onclick="selectScienceCircle(1)">1er Cercle · Initiation</button>
+            <button type="button" class="btn" id="btn-cercle-2" onclick="selectScienceCircle(2)">2e Cercle · Maîtrise</button>
+            <button type="button" class="btn" id="btn-cercle-3" onclick="selectScienceCircle(3)">3e Cercle · Transcendance</button>
+          </div>
+        </div>
+
+        <div class="three-col" id="sciences-cards-grid"></div>
+      </div>
+
+      <div class="panel-low">
+        <div class="coord-label">Horizon de campagne · Qu’est-ce qu’un Nephilim Agarthien ?</div>
+        <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
+          Bien que l’Agartha reste un accomplissement mythique adapté au rythme de chaque table, le Livre de base fixe six repères symboliques pour y prétendre :
+        </p>
+        <div class="three-col" style="margin-top: var(--space-md);">
+          <div class="observation-well"><span class="mono-val" style="color: var(--primary);">10</span> · Degré de Ka dominant</div>
+          <div class="observation-well"><span class="mono-val" style="color: var(--primary);">10</span> · Une Quête ésotérique achevée</div>
+          <div class="observation-well"><span class="mono-val" style="color: var(--primary);">10</span> · Un Art occulte du 3e Cercle</div>
+          <div class="observation-well"><span class="mono-val" style="color: var(--primary);">10</span> · Dix Savoirs ésotériques à 10</div>
+          <div class="observation-well"><span class="mono-val" style="color: var(--primary);">10</span> · Degrés de Métamorphe visibles</div>
+          <div class="observation-well"><span class="mono-val" style="color: var(--positive);">≤ 5</span> · Degrés de Chute maximum</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER SOURCES -->
+    <footer class="site-footer">
+      <div class="coord-label" style="margin-bottom: var(--space-xs);">Sources &amp; documentation de référence</div>
+      <p>
+        Synthèse rédigée à partir de la gamme <em>Nephilim Légende</em> (5e édition, Éditions Mnémos — Fabrice Lamidey &amp; Frédéric Weil) : <em>Livre 0 · Nephilim Quintessence</em>, <em>Le Grimoire des Nephilim</em>, <em>Grimoire du 3e Cercle</em>, les cinq <em>Codex élémentaires</em> (Air, Eau, Feu, Terre, Lune), <em>Les Arcanes Majeurs</em>, <em>Les Templiers</em>, <em>Les Synarques</em>, <em>Les Rose+Croix</em> et <em>Selenim</em>, ainsi que les guides vidéo de présentation de la chaîne <em>Time To Roll</em> et le <em>Nephilim Wiki</em>.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* =======================================================================
+       1. SIMULATEUR D100 (SECTION 01)
+       ======================================================================= */
+    function clampInt(val, min, max) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function syncD100VecuSlider(val) {
+      const numEl = document.getElementById('d100-vecu-num');
+      if (numEl) numEl.value = val;
+      updateD100Target();
+    }
+
+    function syncD100VecuNum(val) {
+      const clamped = clampInt(val, 0, 10);
+      const sliderEl = document.getElementById('d100-vecu-slider');
+      if (sliderEl) sliderEl.value = clamped;
+      updateD100Target();
+    }
+
+    function syncD100KaSlider(val) {
+      const numEl = document.getElementById('d100-ka-num');
+      if (numEl) numEl.value = val;
+      updateD100Target();
+    }
+
+    function syncD100KaNum(val) {
+      const clamped = clampInt(val, 0, 10);
+      const sliderEl = document.getElementById('d100-ka-slider');
+      if (sliderEl) sliderEl.value = clamped;
+      updateD100Target();
+    }
+
+    function getD100TotalDegrees() {
+      const vEl = document.getElementById('d100-vecu-num');
+      const kEl = document.getElementById('d100-ka-num');
+      const mEl = document.getElementById('d100-mod-select');
+      const v = vEl ? clampInt(vEl.value, 0, 10) : 5;
+      const k = kEl ? clampInt(kEl.value, 0, 10) : 4;
+      const m = mEl ? parseInt(mEl.value, 10) || 0 : 0;
+      return Math.max(0, v + k + m);
+    }
+
+    function updateD100Target() {
+      const total = getD100TotalDegrees();
+      const targetPct = total * 10;
+      const degEl = document.getElementById('d100-total-degrees');
+      const pctEl = document.getElementById('d100-target-pct');
+      if (degEl) degEl.textContent = `${total} degré${total > 1 ? `s` : ``}`;
+      if (pctEl) pctEl.textContent = `${targetPct} %`;
+
+      const manualEl = document.getElementById('d100-manual-roll');
+      if (manualEl) evaluateD100Roll(manualEl.value);
+    }
+
+    function rollD100Random() {
+      const roll = Math.floor(Math.random() * 100) + 1;
+      const manualEl = document.getElementById('d100-manual-roll');
+      if (manualEl) manualEl.value = roll;
+      evaluateD100Roll(roll);
+    }
+
+    function evaluateD100Roll(rawVal) {
+      const roll = clampInt(rawVal, 1, 100);
+      const total = getD100TotalDegrees();
+      const targetPct = total * 10;
+      const typeEl = document.getElementById('d100-type-select');
+      const testType = typeEl ? typeEl.value : `passe`;
+      const kaEl = document.getElementById('d100-ka-num');
+      const kaVal = kaEl ? clampInt(kaEl.value, 0, 10) : 0;
+
+      const rollDisplay = document.getElementById('d100-roll-display');
+      const badgeEl = document.getElementById('d100-status-badge');
+      const detailEl = document.getElementById('d100-outcome-detail');
+      if (!rollDisplay || !badgeEl || !detailEl) return;
+
+      const formatted = roll === 100 ? `00` : (roll < 10 ? `0${roll}` : `${roll}`);
+      rollDisplay.textContent = formatted;
+
+      const tens = roll === 100 ? 0 : Math.floor(roll / 10);
+      const units = roll === 100 ? 0 : roll % 10;
+      const isDouble = (roll !== 100 && tens === units);
+      const excessDegrees = Math.max(0, total - 10);
+      const margin = tens + excessDegrees;
+
+      if (roll === 100) {
+        badgeEl.className = `badge badge-error`;
+        badgeEl.textContent = `Maladresse (00)`;
+        if (testType === `contemporain`) {
+          detailEl.textContent = `Un 00 brut est toujours une maladresse. Sur un Vécu contemporain du Simulacre, vous subissez +1 degré d'Ombre.`;
+        } else if (testType === `occulte`) {
+          detailEl.textContent = `Un 00 brut est toujours une maladresse. Sur un test d'Art occulte, vous subissez +1 degré de Khaïba.`;
+        } else {
+          detailEl.textContent = `Un 00 brut est toujours une maladresse (échec catastrophique aggravé par le MJ).`;
+        }
+        return;
+      }
+
+      if (roll <= targetPct) {
+        if (isDouble) {
+          badgeEl.className = `badge badge-brass`;
+          badgeEl.textContent = `Réussite critique`;
+          const psNote = (testType === `occulte` || kaVal > 0)
+            ? ` Gain immédiat de +1 Point de Sapience (PS) si le test engage votre Ka ou un Art occulte.`
+            : ``;
+          detailEl.textContent = `Double ${formatted} ≤ ${targetPct} % : qualité exceptionnelle, marge de réussite de ${margin} (${tens} aux dizaines${excessDegrees > 0 ? ` + ${excessDegrees} au-delà de 10` : ``}).${psNote}`;
+        } else {
+          badgeEl.className = `badge badge-positive`;
+          badgeEl.textContent = `Réussite`;
+          detailEl.textContent = `${formatted} ≤ ${targetPct} % : l'action aboutit avec une marge de ${margin} (${tens} aux dizaines${excessDegrees > 0 ? ` + ${excessDegrees} de surplus` : ``}).`;
+        }
+      } else {
+        badgeEl.className = `badge badge-warning`;
+        badgeEl.textContent = `Échec`;
+        detailEl.textContent = `${formatted} > ${targetPct} % : l'action échoue. Si la logique le permet, une deuxième chance reste possible avec une autre approche élémentaire.`;
+      }
+    }
+
+    /* =======================================================================
+       2. PENTACLE DES KA-ELEMENTS (SECTION 02)
+       ======================================================================= */
+    const ELEMENTS_DATA = {
+      Feu: {
+        name: `Pyrim`,
+        colorVar: `var(--el-feu)`,
+        neutrals: [`Terre`, `Air`],
+        opposed: [`Lune`, `Eau`],
+        metamorphs: `Djinn · Phénix`,
+        coords: { x: 180, y: 53 },
+        desc: `Impulsifs, passionnés, animés par la volonté et le désir d'agir directement sur le monde. Le Feu éclaire, forge ou consume.`,
+        approach: `Action directe, force brute, courage, passion impétueuse ou intimidation ardente.`
+      },
+      Air: {
+        name: `Éolim`,
+        colorVar: `var(--el-air)`,
+        neutrals: [`Eau`, `Feu`],
+        opposed: [`Lune`, `Terre`],
+        metamorphs: `Sylphe · Ange`,
+        coords: { x: 64, y: 137 },
+        desc: `Penseurs, chercheurs, voyageurs et communicateurs. Les Éolim recherchent le mouvement, l'innovation, le sens et l'élévation intellectuelle.`,
+        approach: `Réflexion, éloquence, célérité, analyse scientifique ou perspective aérienne.`
+      },
+      Eau: {
+        name: `Hydrim`,
+        colorVar: `var(--el-eau)`,
+        neutrals: [`Air`, `Lune`],
+        opposed: [`Feu`, `Terre`],
+        metamorphs: `Triton · Ondine`,
+        coords: { x: 108, y: 274 },
+        desc: `Fluides, adaptables, capables de passer d'un torrent impétueux à un fleuve paisible. Gouverne la réactivité, l'initiative et le mouvement.`,
+        approach: `Souplesse, esquive, adaptation au terrain, empathie changeante ou poursuite véloce.`
+      },
+      Terre: {
+        name: `Faërim`,
+        colorVar: `var(--el-terre)`,
+        neutrals: [`Feu`, `Lune`],
+        opposed: [`Eau`, `Air`],
+        metamorphs: `Elfe · Satyre`,
+        coords: { x: 296, y: 137 },
+        desc: `Ancrés dans la matière, patients et endurants. La Terre stabilise le Pentacle, protège le Simulacre et accélère la guérison.`,
+        approach: `Endurance, méthode rigoureuse, construction solide, résistance physique ou patience.`
+      },
+      Lune: {
+        name: `Onirim`,
+        colorVar: `var(--el-lune)`,
+        neutrals: [`Eau`, `Terre`],
+        opposed: [`Feu`, `Air`],
+        metamorphs: `Ophidien · Serpent`,
+        coords: { x: 252, y: 274 },
+        desc: `Discrets, érudits des marges et maîtres des secrets. Les Onirim excellent dans l'ombre, l'intuition et l'effacement face aux autorités.`,
+        approach: `Ruse, charme, dissimulation, intuition onirique, tromperie ou recherche cachée.`
+      }
+    };
+
+    let currentDominant = `Feu`;
+
+    function handlePentacleKey(evt, el) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        selectDominantElement(el);
+      }
+    }
+
+    function selectDominantElement(el) {
+      if (!ELEMENTS_DATA[el]) return;
+      currentDominant = el;
+      const oppSelect = document.getElementById('pentacle-major-opp');
+      if (oppSelect) {
+        const opps = ELEMENTS_DATA[el].opposed;
+        oppSelect.innerHTML = `<option value="${opps[1]}">${opps[1]}</option><option value="${opps[0]}">${opps[0]}</option>`;
+      }
+      renderPentacle();
+    }
+
+    function syncPentacleSlider(val) {
+      const numEl = document.getElementById('pentacle-ka-num');
+      if (numEl) numEl.value = val;
+      renderPentacle();
+    }
+
+    function syncPentacleNum(val) {
+      const clamped = clampInt(val, 3, 10);
+      const sliderEl = document.getElementById('pentacle-ka-slider');
+      if (sliderEl) sliderEl.value = clamped;
+      renderPentacle();
+    }
+
+    function renderPentacle() {
+      const data = ELEMENTS_DATA[currentDominant];
+      const kaInput = document.getElementById('pentacle-ka-num');
+      const kaVal = kaInput ? clampInt(kaInput.value, 3, 10) : 5;
+      const oppSelect = document.getElementById('pentacle-major-opp');
+      const majorOpp = oppSelect ? oppSelect.value : data.opposed[1];
+      const minorOpp = data.opposed[0] === majorOpp ? data.opposed[1] : data.opposed[0];
+
+      const values = {};
+      values[currentDominant] = kaVal;
+      values[data.neutrals[0]] = Math.max(1, kaVal - 1);
+      values[data.neutrals[1]] = Math.max(1, kaVal - 1);
+      values[minorOpp] = Math.max(1, kaVal - 2);
+      values[majorOpp] = Math.max(1, kaVal - 3);
+
+      /* Update SVG node labels and highlight dominant */
+      Object.keys(ELEMENTS_DATA).forEach(function(el) {
+        const valText = document.getElementById(`val-node-${el}`);
+        if (valText) valText.textContent = values[el];
+        const nodeGroup = document.getElementById(`node-${el}`);
+        if (nodeGroup) {
+          const circle = nodeGroup.querySelector('circle');
+          if (circle) {
+            circle.setAttribute('stroke-width', el === currentDominant ? '3.5' : '1.5');
+            circle.setAttribute('fill', el === currentDominant ? 'var(--primary-container)' : 'var(--surface-container-high)');
+          }
+        }
+      });
+
+      /* Draw active neutral & opposed lines */
+      const linksGroup = document.getElementById('pentacle-links');
+      if (linksGroup) {
+        const c0 = data.coords;
+        let svgLines = ``;
+        data.neutrals.forEach(function(n) {
+          const cn = ELEMENTS_DATA[n].coords;
+          svgLines += `<line x1="${c0.x}" y1="${c0.y}" x2="${cn.x}" y2="${cn.y}" stroke="var(--tertiary)" stroke-width="2.5"></line>`;
+        });
+        data.opposed.forEach(function(o) {
+          const co = ELEMENTS_DATA[o].coords;
+          svgLines += `<line x1="${c0.x}" y1="${c0.y}" x2="${co.x}" y2="${co.y}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5 4"></line>`;
+        });
+        linksGroup.innerHTML = svgLines;
+      }
+
+      /* Update text panel */
+      const domBadge = document.getElementById('pentacle-dominant-badge');
+      const titleEl = document.getElementById('pentacle-title');
+      const metaEl = document.getElementById('pentacle-metamorphs');
+      const descEl = document.getElementById('pentacle-desc');
+      const appEl = document.getElementById('pentacle-approach');
+      if (domBadge) domBadge.textContent = `Dominant : ${currentDominant} (${kaVal})`;
+      if (titleEl) titleEl.textContent = `${data.name} — Le Nephilim de ${currentDominant}`;
+      if (metaEl) metaEl.textContent = data.metamorphs;
+      if (descEl) descEl.textContent = data.desc;
+      if (appEl) appEl.textContent = data.approach;
+
+      const tbody = document.getElementById('pentacle-table-body');
+      if (tbody) {
+        const rows = [
+          { role: `Dominant (Ka)`, el: currentDominant, val: values[currentDominant] },
+          { role: `Neutre 1 (Ka − 1)`, el: data.neutrals[0], val: values[data.neutrals[0]] },
+          { role: `Neutre 2 (Ka − 1)`, el: data.neutrals[1], val: values[data.neutrals[1]] },
+          { role: `Opposé mineur (Ka − 2)`, el: minorOpp, val: values[minorOpp] },
+          { role: `Opposé majeur (Ka − 3)`, el: majorOpp, val: values[majorOpp] }
+        ];
+        tbody.innerHTML = rows.map(function(r) {
+          return `<tr>
+            <td>${r.role}</td>
+            <td><strong style="color: ${ELEMENTS_DATA[r.el].colorVar};">${r.el}</strong></td>
+            <td class="num-cell">${r.val}</td>
+            <td class="num-cell">${r.val * 10} %</td>
+          </tr>`;
+        }).join(``);
+      }
+
+      const derivedEl = document.getElementById('pentacle-derived-stats');
+      if (derivedEl) {
+        const initMv = values.Eau * 2;
+        const kaTerre = values.Terre;
+        const extraBox = kaTerre >= 10 ? 2 : (kaTerre >= 5 ? 1 : 0);
+        const healBase = Math.max(1, 11 - kaTerre);
+        derivedEl.innerHTML = `
+          <div><span class="coord-label">Initiative &amp; MV</span><div class="mono-val">${initMv} / ${initMv} m</div></div>
+          <div><span class="coord-label">Bonus cases physiques</span><div class="mono-val">+${extraBox} case${extraBox > 1 ? `s` : ``} de 1</div></div>
+          <div><span class="coord-label">Base guérison (11−Terre)</span><div class="mono-val">${healBase} unités</div></div>
+        `;
+      }
+    }
+
+    /* =======================================================================
+       3. ETAPES DE CREATION (SECTION 03)
+       ======================================================================= */
+    const CREATION_STEPS = [
+      {
+        title: `1. Choisir le Ka dominant`,
+        body: `Sélectionnez l'élément qui définit la nature profonde et le tempérament du Nephilim : Feu (Pyrim), Air (Éolim), Eau (Hydrim), Terre (Faërim) ou Lune (Onirim).`,
+        tip: `Repère : ce choix oriente vos Vécus privilégiés et votre manière d'aborder les obstacles.`
+      },
+      {
+        title: `2. Déterminer les Ka neutres, opposés et le Métamorphe`,
+        body: `Placez votre élément sur le Pentacle : les deux éléments adjacents deviennent neutres (Ka − 1) et les deux plus éloignés deviennent opposés (Ka − 2 et Ka − 3). Choisissez ensuite l'un des Métamorphes de votre élément.`,
+        tip: `Repère : à la création, le degré de votre Métamorphe ne peut pas dépasser celui de votre Ka dominant.`
+      },
+      {
+        title: `3. Choisir le profil d'âge du Nephilim`,
+        body: `Optez pour un Nephilim Éveillé (jeune, peu de Chutes), Révélé (équilibré, ex. 30 PI et jusqu'à 5 incarnations + 2 obligatoires dont l'actuelle) ou Immortel (nombreuses vies passées mais Chutes initiales plus lourdes).`,
+        tip: `Repère : ce profil fixe votre réserve de Points d'Incarnation (PI) et votre plafond d'incarnations.`
+      },
+      {
+        title: `4. Parcourir les époques d'incarnation & dépenser les PI`,
+        body: `Pour chaque époque choisie, payez son coût en PI et notez les acquis gratuits : 1 degré dans un Vécu (+1 gratuit s'il correspond à votre Ka dominant), des degrés de Quête ésotérique et 3 Savoirs ésotériques gratuits. Vous pouvez aussi rejoindre un unique Arcane Majeur ou fonder une Fraternité entre PJ.`,
+        tip: `Astuce : accepter 1 degré de Chute lors d'une époque octroie +5 PI supplémentaires à dépenser.`
+      },
+      {
+        title: `5. Choisir les effets magiques & la Stase`,
+        body: `Une fois le nombre total d'effets magiques connu à l'issue des incarnations, sélectionnez vos sorts, formules d'Alchimie ou invocations de Kabbale dans les Cercles où vous possédez au moins 1 degré. Définissez également votre Stase personnelle.`,
+        tip: `Repère : un nombre d'effets égal à votre Ka est gravé dans votre Pentacle ; les autres sont sur focus.`
+      },
+      {
+        title: `6. Répartir les degrés de Chutes`,
+        body: `Selon le profil d'âge choisi et les options prises durant les incarnations passées, répartissez les degrés de Chutes imposés entre Khaïba, Narcose et Ombre.`,
+        tip: `Prudence : gardez vos Chutes sous le degré 5 pour éviter les effets permanents dès le début de la campagne.`
+      },
+      {
+        title: `7. Choisir le Simulacre actuel`,
+        body: `Sélectionnez l'hôte humain dans lequel le Nephilim s'est incarné à l'époque contemporaine (ou créez-le sur la base standard : Ka-Soleil 2, Vécu contemporain 5, 2 ressources).`,
+        tip: `Attention : les contraintes sociales et professionnelles de votre Simulacre rythmeront aussi vos journées !`
+      },
+      {
+        title: `8. Calculer les Attributs & convertir les PI en PS`,
+        body: `Déduisez vos Attributs (Initiative, Mouvement, bonus de dommages, Perspicacité, cases de dommages physiques selon votre Ka-Terre, Voile selon le Ka-Lune). Les PI non dépensés sont convertis en Points de Sapience (PS) initiaux.`,
+        tip: `Repère : les Points d'Incarnation ne servent qu'à la création du personnage.`
+      },
+      {
+        title: `9. Nommer le Nephilim & le résumer en une phrase`,
+        body: `Choisissez un nom occulte reflétant ses origines et rédigez une phrase synthétique qui résume son histoire, sa personnalité et sa quête aux yeux de sa Fraternité.`,
+        tip: `Votre Immortel est prêt à fouler les rues du XXIe siècle et les quartiers secrets d'Arcadia.`
+      }
+    ];
+
+    function showCreationStep(index) {
+      const idx = clampInt(index, 0, CREATION_STEPS.length - 1);
+      const step = CREATION_STEPS[idx];
+      const titleEl = document.getElementById('creation-step-title');
+      const bodyEl = document.getElementById('creation-step-body');
+      const tipEl = document.getElementById('creation-step-tip');
+      const badgeEl = document.getElementById('step-counter-badge');
+      if (titleEl) titleEl.textContent = step.title;
+      if (bodyEl) bodyEl.textContent = step.body;
+      if (tipEl) tipEl.textContent = step.tip;
+      if (badgeEl) badgeEl.textContent = `Étape ${idx + 1} / 9`;
+
+      const btns = document.querySelectorAll('#creation-stepper .step-btn');
+      btns.forEach(function(b, i) {
+        if (i === idx) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+    }
+
+    /* =======================================================================
+       4. SIMULATEUR DE SANTE & DOMMAGES (SECTION 05)
+       ======================================================================= */
+    const healthState = {
+      type: `phys`,
+      kaTerre: 5,
+      physBoxes: [false, false, false, false, false, false],
+      magBoxes: [false, false, false, false],
+      physCons: [false, false, false], // Mineure(2), Sérieuse(4), Grave(6)
+      magCons: [false, false, false],
+      overflowAlert: ``
+    };
+
+    function getBoxesTemplate(type, kaTerre) {
+      if (type === `phys`) {
+        const extra = kaTerre >= 10 ? 2 : (kaTerre >= 5 ? 1 : 0);
+        const arr = [1];
+        for (let i = 0; i < extra; i++) arr.push(1);
+        arr.push(2, 3, 4);
+        return arr;
+      }
+      return [1, 2, 3, 4];
+    }
+
+    function switchHealthTrack(val) {
+      healthState.type = val === `mag` ? `mag` : `phys`;
+      healthState.overflowAlert = ``;
+      renderHealthSim();
+    }
+
+    function updateHealthKaTerre(val) {
+      healthState.kaTerre = clampInt(val, 1, 12);
+      healthState.overflowAlert = ``;
+      renderHealthSim();
+    }
+
+    function toggleBox(idx) {
+      const arr = healthState.type === `phys` ? healthState.physBoxes : healthState.magBoxes;
+      arr[idx] = !arr[idx];
+      healthState.overflowAlert = ``;
+      renderHealthSim();
+    }
+
+    function handleConsKey(evt, idx) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        toggleCons(idx);
+      }
+    }
+
+    function toggleCons(idx) {
+      const arr = healthState.type === `phys` ? healthState.physCons : healthState.magCons;
+      arr[idx] = !arr[idx];
+      healthState.overflowAlert = ``;
+      renderHealthSim();
+    }
+
+    function applyDamage(dmg) {
+      const tpl = getBoxesTemplate(healthState.type, healthState.kaTerre);
+      const boxes = healthState.type === `phys` ? healthState.physBoxes : healthState.magBoxes;
+      const cons = healthState.type === `phys` ? healthState.physCons : healthState.magCons;
+      const consVals = [2, 4, 6];
+
+      /* Try exact or next greater free box */
+      let absorbed = false;
+      for (let i = 0; i < tpl.length; i++) {
+        if (!boxes[i] && tpl[i] >= dmg) {
+          boxes[i] = true;
+          absorbed = true;
+          healthState.overflowAlert = `Impact de ${dmg} absorbé par la case temporaire de valeur ${tpl[i]}.`;
+          break;
+        }
+      }
+
+      if (!absorbed) {
+        /* Try consequences from smallest fitting, or combine if large burst */
+        let remaining = dmg;
+        let newlyChecked = [];
+        for (let c = 0; c < 3; c++) {
+          if (!cons[c] && consVals[c] >= remaining) {
+            cons[c] = true;
+            newlyChecked.push([`Mineure`, `Sérieuse`, `Grave`][c]);
+            remaining = 0;
+            break;
+          }
+        }
+        /* If burst > 6 (e.g. 13 damage burst), consume available consequences + highest boxes */
+        if (remaining > 0) {
+          for (let c = 2; c >= 0 && remaining > 0; c--) {
+            if (!cons[c]) {
+              cons[c] = true;
+              newlyChecked.push([`Mineure`, `Sérieuse`, `Grave`][c]);
+              remaining -= consVals[c];
+            }
+          }
+          for (let i = tpl.length - 1; i >= 0 && remaining > 0; i--) {
+            if (!boxes[i]) {
+              boxes[i] = true;
+              remaining -= tpl[i];
+            }
+          }
+        }
+
+        if (remaining > 0) {
+          healthState.overflowAlert = healthState.type === `phys`
+            ? `Débordement ! Plus aucune case ni conséquence disponible : le Simulacre est mis hors de combat (inconscient, risque d'Effet Jésus).`
+            : `Débordement magique ! Le Pentacle sature : vous subissez immédiatement +1 degré de Chute.`;
+        } else {
+          healthState.overflowAlert = `Impact de ${dmg} encaissé via Conséquence(s) : ${newlyChecked.join(`, `)}.`;
+        }
+      }
+
+      renderHealthSim();
+    }
+
+    function restFiveMinutes() {
+      const boxes = healthState.type === `phys` ? healthState.physBoxes : healthState.magBoxes;
+      for (let i = 0; i < boxes.length; i++) boxes[i] = false;
+      healthState.overflowAlert = healthState.type === `phys`
+        ? `Repos physique de 5 minutes : toutes les cases de dommages temporaires sont décochées (sauf si une conséquence sérieuse ou grave n'a reçu aucun soin).`
+        : `Repos du Pentacle pendant 5 minutes sans magie : les cases de dommages magiques sont récupérées.`;
+      renderHealthSim();
+    }
+
+    function resetHealthSim() {
+      healthState.physBoxes = [false, false, false, false, false, false];
+      healthState.magBoxes = [false, false, false, false];
+      healthState.physCons = [false, false, false];
+      healthState.magCons = [false, false, false];
+      healthState.overflowAlert = `Piste réinitialisée à zéro.`;
+      renderHealthSim();
+    }
+
+    function renderHealthSim() {
+      const tpl = getBoxesTemplate(healthState.type, healthState.kaTerre);
+      const boxes = healthState.type === `phys` ? healthState.physBoxes : healthState.magBoxes;
+      const cons = healthState.type === `phys` ? healthState.physCons : healthState.magCons;
+
+      const boxesEl = document.getElementById('health-boxes-container');
+      if (boxesEl) {
+        boxesEl.innerHTML = tpl.map(function(val, idx) {
+          const isChecked = !!boxes[idx];
+          return `<button type="button" class="wound-box ${isChecked ? `checked` : ``}" onclick="toggleBox(${idx})">
+            <span class="coord-label" style="color: inherit;">Case</span>
+            <span class="mono-val">${val}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      const consMeta = [
+        { name: `Mineure`, absorb: 2, malus: -2, unitPhys: `jours`, unitMag: `heures` },
+        { name: `Sérieuse`, absorb: 4, malus: -4, unitPhys: `semaines`, unitMag: `jours` },
+        { name: `Grave`, absorb: 6, malus: -6, unitPhys: `mois`, unitMag: `semaines` }
+      ];
+      const healFactor = Math.max(1, 11 - healthState.kaTerre);
+
+      const consEl = document.getElementById('health-consequences-container');
+      if (consEl) {
+        consEl.innerHTML = consMeta.map(function(c, idx) {
+          const active = !!cons[idx];
+          const unit = healthState.type === `phys` ? c.unitPhys : c.unitMag;
+          return `<div class="consequence-row ${active ? `active` : ``}" onclick="toggleCons(${idx})" onkeydown="handleConsKey(event, ${idx})" role="button" tabindex="0">
+            <div>
+              <strong>${c.name}</strong> <span class="coord-label" style="margin-left: var(--space-xs);">(absorbe ${c.absorb})</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              <span class="coord-label">Guérison : ${healFactor} ${unit}</span>
+              <span class="badge ${active ? `badge-error` : ``}">${active ? `Malus ${c.malus}` : `Libre`}</span>
+            </div>
+          </div>`;
+        }).join(``);
+      }
+
+      let totalMalus = 0;
+      cons.forEach(function(active, idx) {
+        if (active) totalMalus += consMeta[idx].malus;
+      });
+
+      const readoutEl = document.getElementById('health-status-readout');
+      if (readoutEl) {
+        const trackLabel = healthState.type === `phys` ? `actions physiques du Simulacre` : `actions magiques du Pentacle`;
+        readoutEl.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span><strong>Malus cumulé actif :</strong> <span class="mono-val" style="color: ${totalMalus < 0 ? `var(--error)` : `var(--positive)`};">${totalMalus}</span> sur les ${trackLabel}</span>
+            <span class="coord-label">11 − Ka-Terre = ${healFactor}</span>
+          </div>
+          ${healthState.overflowAlert ? `<p style="margin-top: var(--space-xs); font-size: 0.92rem; color: var(--primary);">${healthState.overflowAlert}</p>` : ``}
+        `;
+      }
+    }
+
+    /* =======================================================================
+       5. MONITEUR DES CHUTES (SECTION 06)
+       ======================================================================= */
+    const chutesState = { khaiba: 2, narcose: 1, ombre: 0 };
+
+    function syncChuteSlider(kind, val) {
+      chutesState[kind] = clampInt(val, 0, 10);
+      const numEl = document.getElementById(`chute-${kind}-num`);
+      if (numEl) numEl.value = chutesState[kind];
+      renderChutes();
+    }
+
+    function syncChuteNum(kind, val) {
+      chutesState[kind] = clampInt(val, 0, 10);
+      const sliderEl = document.getElementById(`chute-${kind}`);
+      if (sliderEl) sliderEl.value = chutesState[kind];
+      renderChutes();
+    }
+
+    function renderChutes() {
+      const maxVal = Math.max(chutesState.khaiba, chutesState.narcose, chutesState.ombre);
+      let highestName = `Khaïba`;
+      if (chutesState.narcose >= chutesState.khaiba && chutesState.narcose >= chutesState.ombre) highestName = `Narcose`;
+      if (chutesState.ombre >= chutesState.khaiba && chutesState.ombre >= chutesState.narcose) highestName = `Ombre`;
+
+      const b1 = document.getElementById('tier-b1');
+      const b2 = document.getElementById('tier-b2');
+      const b3 = document.getElementById('tier-b3');
+      const b4 = document.getElementById('tier-b4');
+      [b1, b2, b3, b4].forEach(function(b) {
+        if (b) b.className = `tier-block`;
+      });
+
+      const diagEl = document.getElementById('chutes-diagnostic');
+      const btnMise = document.getElementById('btn-mise-en-jeu');
+      if (!diagEl || !btnMise) return;
+
+      if (maxVal === 0) {
+        diagEl.innerHTML = `<strong>Pentacle intact (0 degré) :</strong> Aucune Chute active. Votre Nephilim maîtrise pleinement son incarnation.`;
+        btnMise.disabled = true;
+      } else if (maxVal <= 4) {
+        if (b1) b1.classList.add('active-p1');
+        diagEl.innerHTML = `<strong>Palier 1 (${highestName} à ${maxVal}) :</strong> Premiers symptômes maîtrisables. Vous pouvez mettre cette Chute en jeu (1×/session) pour gagner <strong>+${maxVal} PS</strong> en échange d'un revers narratif ou d'un malus.`;
+        btnMise.disabled = false;
+      } else if (maxVal <= 7) {
+        if (b2) b2.classList.add('active-p2');
+        diagEl.innerHTML = `<strong>Palier 2 (${highestName} à ${maxVal}) :</strong> État avancé. Les effets deviennent permanents ou cycliques (ex. Kabbale bloquée sur le Ka dominant en Khaïba 5–7). Mise en jeu impossible.`;
+        btnMise.disabled = true;
+      } else if (maxVal <= 9) {
+        if (b3) b3.classList.add('active-p3');
+        diagEl.innerHTML = `<strong>Palier 3 (${highestName} à ${maxVal}) :</strong> Perte de contrôle ! Le Nephilim devient un <strong>PNJ joué par le MJ</strong>. Des soins exceptionnels (Arcane XIV, Nexus) peuvent encore le sauver.`;
+        btnMise.disabled = true;
+      } else {
+        if (b4) b4.classList.add('active-p4');
+        diagEl.innerHTML = `<strong>Palier 4 (${highestName} à 10) :</strong> Perte définitive. Le Simulacre périt ou s'approprie le corps à jamais ; le personnage quitte la campagne.`;
+        btnMise.disabled = true;
+      }
+    }
+
+    function triggerMiseEnJeu() {
+      const eligible = [];
+      if (chutesState.khaiba >= 1 && chutesState.khaiba <= 4) eligible.push({ name: `Khaïba`, val: chutesState.khaiba });
+      if (chutesState.narcose >= 1 && chutesState.narcose <= 4) eligible.push({ name: `Narcose`, val: chutesState.narcose });
+      if (chutesState.ombre >= 1 && chutesState.ombre <= 4) eligible.push({ name: `Ombre`, val: chutesState.ombre });
+      if (eligible.length === 0) return;
+
+      eligible.sort(function(a, b) { return b.val - a.val; });
+      const chosen = eligible[0];
+      const diagEl = document.getElementById('chutes-diagnostic');
+      if (diagEl) {
+        diagEl.innerHTML = `<strong style="color: var(--primary);">Mise en jeu déclenchée (${chosen.name} degré ${chosen.val}) :</strong> Vous gagnez immédiatement <strong>+${chosen.val} Points de Sapience (PS)</strong> en acceptant un malus de −${chosen.val} ou une complication narrative liée à cette Chute (1 fois max par session, si vous n'avez pas déjà pris un degré dans cette Chute).`;
+      }
+    }
+
+    /* =======================================================================
+       6. SIMULATEUR EFFET ROSENKREUTZ (SECTION 07)
+       ======================================================================= */
+    const rkState = {
+      threshold: 3,
+      cups: { Feu: 0, Air: 0, Eau: 0, Terre: 0, Lune: 0 },
+      intensityLevel: 0, // 0 to 5
+      intensityTokens: 0,
+      voileUsed: false,
+      lastLog: `Scène initialisée : aucune trace occulte détectée par les algorithmes synarques.`
+    };
+
+    const RK_INTENSITY_EFFECTS = [
+      `Niveau 0 · Vigilance dormante : le Logos surveille passivement la zone sans restriction active.`,
+      `Intensité 1 · Filtrage initial : les capteurs repèrent une anomalie élémentaire. Premières restrictions mineures.`,
+      `Intensité 2 · Cercle de piste : certains effets ou approches d'un élément identifié sont entravés.`,
+      `Intensité 3 · Alerte active : braver l'interdiction expose instantanément le groupe aux Arcanes Mineurs (+1 à 2 Chutes).`,
+      `Intensité 4 · Verrouillage occulte : une Science occulte ou les Vécus passés sont restreints sous peine de 2 jetons + conséquence magique.`,
+      `Intensité 5 · Traque maximale : l'usage du Pentacle ou des pouvoirs est proscrit ; braver l'interdit inflige jusqu'à 3 degrés de Chute et déclenche une intervention directe.`
+    ];
+
+    function updateRKThreshold(val) {
+      rkState.threshold = clampInt(val, 2, 5);
+      if (rkState.intensityTokens >= rkState.threshold) {
+        rkState.intensityTokens = rkState.threshold - 1;
+      }
+      renderRK();
+    }
+
+    function addRKToken() {
+      const elSelect = document.getElementById('rk-element-select');
+      const el = elSelect ? elSelect.value : `Feu`;
+
+      rkState.cups[el] = Math.min(rkState.threshold, rkState.cups[el] + 1);
+      rkState.intensityTokens += 1;
+
+      if (rkState.intensityTokens >= rkState.threshold) {
+        if (rkState.intensityLevel < 5) {
+          rkState.intensityLevel += 1;
+          rkState.intensityTokens = 0;
+          rkState.lastLog = `Jeton en ${el} : le palier RK (${rkState.threshold}) est plein ! La Traque monte à l'Intensité ${rkState.intensityLevel} et le palier se remet à zéro.`;
+        } else {
+          rkState.intensityTokens = rkState.threshold;
+          rkState.lastLog = `Jeton en ${el} : Traque au seuil critique maximal (Intensité 5) ! Les escouades des Arcanes Mineurs convergent.`;
+        }
+      } else {
+        rkState.lastLog = `Action occulte de ${el} détectée : +1 jeton dans la Coupe ${el} et dans la jauge d'Intensité (${rkState.intensityTokens}/${rkState.threshold}).`;
+      }
+      renderRK();
+    }
+
+    function useVoileRK() {
+      if (rkState.voileUsed) {
+        rkState.lastLog = `Votre pouvoir de Voile (Ka-Lune) a déjà été utilisé durant cette session.`;
+        renderRK();
+        return;
+      }
+      if (rkState.intensityTokens > 0) {
+        rkState.intensityTokens -= 1;
+        rkState.voileUsed = true;
+        rkState.lastLog = `Voile activé (Ka-Lune) : vous détournez l'attention des capteurs et retirez 1 jeton de la réserve d'Intensité.`;
+      } else if (rkState.intensityLevel > 0) {
+        rkState.intensityLevel -= 1;
+        rkState.voileUsed = true;
+        rkState.lastLog = `Voile activé (Ka-Lune) : l'Intensité de la Traque recule d'un palier.`;
+      } else {
+        rkState.lastLog = `Aucun jeton RK présent à dissimuler pour le moment.`;
+      }
+      renderRK();
+    }
+
+    function braveTraque() {
+      if (rkState.intensityLevel === 0) {
+        rkState.lastLog = `Aucune interdiction active à braver au niveau 0.`;
+      } else if (rkState.intensityLevel < 3) {
+        rkState.lastLog = `En Intensité ${rkState.intensityLevel}, braver l'interdiction attire fortement l'attention et ajoute +1 jeton d'exposition immédiat.`;
+        addRKToken();
+        return;
+      } else {
+        const chuteGain = rkState.intensityLevel >= 5 ? 3 : (rkState.intensityLevel === 4 ? 2 : 1);
+        rkState.lastLog = `Alerte ! Braver la Traque à l'Intensité ${rkState.intensityLevel} expose aussitôt votre fraternité aux Arcanes Mineurs : le groupe doit se répartir ${chuteGain} degré(s) de Chute !`;
+      }
+      renderRK();
+    }
+
+    function endSceneRK() {
+      rkState.intensityLevel = 0;
+      rkState.intensityTokens = 0;
+      rkState.lastLog = `Fin de scène : la jauge d'Intensité est vidée à zéro. Les Coupes élémentaires restent actives jusqu'à minuit.`;
+      renderRK();
+    }
+
+    function midnightResetRK() {
+      rkState.cups = { Feu: 0, Air: 0, Eau: 0, Terre: 0, Lune: 0 };
+      rkState.voileUsed = false;
+      rkState.lastLog = `Cycle de 24 heures (minuit) : les 5 Coupes élémentaires sont vidées et le Voile de session est réarmé.`;
+      renderRK();
+    }
+
+    function renderRK() {
+      const cupsEl = document.getElementById('rk-cups-grid');
+      if (cupsEl) {
+        const order = [`Feu`, `Air`, `Eau`, `Terre`, `Lune`];
+        cupsEl.innerHTML = order.map(function(el) {
+          const count = rkState.cups[el];
+          const isFull = count >= rkState.threshold;
+          let dots = ``;
+          for (let i = 0; i < rkState.threshold; i++) {
+            dots += `<span class="token-dot ${i < count ? (isFull ? `filled-danger` : `filled`) : ``}"></span>`;
+          }
+          return `<div class="cup-card" style="${isFull ? `border-color: var(--error); background: var(--error-tint);` : ``}">
+            <span class="coord-label" style="color: ${ELEMENTS_DATA[el].colorVar};">${el}</span>
+            <div class="tokens-dots">${dots}</div>
+            <span class="mono-val">${count} / ${rkState.threshold}</span>
+            ${isFull ? `<span class="badge badge-error" style="padding: 2px var(--space-xs); font-size: 0.68rem;">Identifié</span>` : ``}
+          </div>`;
+        }).join(``);
+      }
+
+      const trackEl = document.getElementById('rk-intensity-track');
+      if (trackEl) {
+        let html = ``;
+        for (let lvl = 1; lvl <= 5; lvl++) {
+          const isCurrent = (lvl === rkState.intensityLevel);
+          const isPassed = (lvl < rkState.intensityLevel);
+          html += `<div class="intensity-step ${isCurrent ? `current` : ``}">
+            <div>Intensité ${lvl}</div>
+            <div style="font-size: 0.72rem; color: var(--on-surface-variant); margin-top: 2px;">
+              ${isPassed ? `Palier franchi` : (isCurrent ? `ACTIF (${rkState.intensityTokens}/${rkState.threshold})` : `En attente`)}
+            </div>
+          </div>`;
+        }
+        trackEl.innerHTML = html;
+      }
+
+      const readoutEl = document.getElementById('rk-status-readout');
+      if (readoutEl) {
+        let tokenDots = ``;
+        for (let i = 0; i < rkState.threshold; i++) {
+          tokenDots += `<span class="token-dot ${i < rkState.intensityTokens ? `filled-danger` : ``}"></span>`;
+        }
+        readoutEl.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span><strong>Palier en cours :</strong> ${rkState.intensityTokens} / ${rkState.threshold} jetons</span>
+            <div class="tokens-dots">${tokenDots}</div>
+          </div>
+          <p style="margin-top: var(--space-sm); font-size: 0.94rem; color: var(--primary);">${RK_INTENSITY_EFFECTS[rkState.intensityLevel]}</p>
+          <p style="margin-top: var(--space-xs); font-size: 0.9rem; color: var(--on-surface-variant);">${rkState.lastLog}</p>
+        `;
+      }
+    }
+
+    /* =======================================================================
+       7. EXPLORATEUR DES SCIENCES OCCULTES (SECTION 08)
+       ======================================================================= */
+    const SCIENCES_BY_CIRCLE = {
+      1: [
+        {
+          name: `Magie`,
+          subtitle: `Basse Magie`,
+          badge: `Focus & Pentacle`,
+          desc: `Lancement de sorts codifiés après la Chute pour manipuler les champs élémentaires autour de soi. Un nombre de sorts égal au Ka peut être gravé dans le Pentacle ; les autres nécessitent la lecture ou le contact d'un focus.`,
+          risk: `Maladresse = +1 degré de Khaïba.`
+        },
+        {
+          name: `Kabbale`,
+          subtitle: `Premières Sephiroth (Yetsirah)`,
+          badge: `Invocations & Pactes`,
+          desc: `Science occulte révélée par Jésus permettant d'ouvrir un pentacle d'invocation pour appeler des créatures élémentaires et négocier avec elles un service concret (garde, recherche, confinement).`,
+          risk: `Négociation risquée si la créature résiste ou se libère.`
+        },
+        {
+          name: `Alchimie`,
+          subtitle: `Œuvre au Noir`,
+          badge: `Constructs & Matière`,
+          desc: `Extraction et transmutation des Ka-éléments enfouis dans la matière profane à l'aide de constructs de laboratoire (alambic, creuset, athanor) alimentés en Materiae Primae (MP).`,
+          risk: `Activer un construct demande de sacrifier 1 degré de Ka.`
+        }
+      ],
+      2: [
+        {
+          name: `Magie`,
+          subtitle: `Haute Magie`,
+          badge: `Rituels majeurs`,
+          desc: `Sortilèges complexes altérant durablement l'environnement, les stases, les liens symboliques ou les champs akashiques. Exige une maîtrise poussée et la résonance avec des focus rares.`,
+          risk: `Forte visibilité occulte : exposition rapide aux jetons RK.`
+        },
+        {
+          name: `Kabbale`,
+          subtitle: `Mondes de Briah`,
+          badge: `Entités supérieures`,
+          desc: `Invocation de puissances kabbalistiques majeures issues des plans subtils profonds, capables d'accomplir des prodiges à l'échelle d'un quartier ou d'altérer les lois locales.`,
+          risk: `Bloquée sur le Ka dominant dès que le Khaïba atteint 5–7.`
+        },
+        {
+          name: `Alchimie`,
+          subtitle: `Œuvre au Blanc`,
+          badge: `Purification & Alliages`,
+          desc: `Raffinement spagyrique permettant de produire des liqueurs, onguents, artefacts durables et substances magiques libérées de l'élément personnel de l'alchimiste.`,
+          risk: `Dépend des réserves de MP et de la sécurité du laboratoire.`
+        }
+      ],
+      3: [
+        {
+          name: `Magie`,
+          subtitle: `Magie Analogique & He-Ka`,
+          badge: `Royaume élémentaire`,
+          desc: `Rencontre mystique avec He-Ka, la voix du Graal primordial : le Magistère se libère des focus, reçoit son nom-Ka secret, perçoit la magie à 100 m et érige son Royaume élémentaire entre son Pentacle et Arcadia.`,
+          risk: `Draconisation du Pentacle (dissymétrie) ou aggravation brutale du Khaïba ; plus de bonus de stase.`
+        },
+        {
+          name: `Kabbale`,
+          subtitle: `Sommets d'Atziluth`,
+          badge: `Seigneurie & Noms sacrés`,
+          desc: `Communion avec les archétypes les plus élevés des mondes kabbalistiques et les mystères du Tétragramme, touchant aux fondements mêmes de la création et du langage sacré.`,
+          risk: `Épreuves initiatiques majeures et surveillance des Arcanes.`
+        },
+        {
+          name: `Alchimie`,
+          subtitle: `Œuvre au Rouge`,
+          badge: `Pierre philosophale & Ka-Soleil`,
+          desc: `Transmutation ultime de l'être (ex. Poudre de l'Escarboucle, éclat de la Table d'émeraude) permettant de distiller le Ka-Soleil et de fusionner le Simulacre et l'essence élémentaire vers l'Agartha.`,
+          risk: `Dissolution possible du Pentacle ou bannissement alchimique sur maladresse.`
+        }
+      ]
+    };
+
+    function selectScienceCircle(circle) {
+      const c = clampInt(circle, 1, 3);
+      [1, 2, 3].forEach(function(num) {
+        const btn = document.getElementById(`btn-cercle-${num}`);
+        if (btn) {
+          if (num === c) btn.classList.add('btn-active');
+          else btn.classList.remove('btn-active');
+        }
+      });
+
+      const grid = document.getElementById('sciences-cards-grid');
+      if (!grid) return;
+      const items = SCIENCES_BY_CIRCLE[c];
+      grid.innerHTML = items.map(function(item) {
+        return `<div class="panel-low" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); flex-wrap: wrap;">
+            <span class="coord-label">${item.subtitle}</span>
+            <span class="badge badge-brass">${item.badge}</span>
+          </div>
+          <h3 style="font-size: var(--subhead-size);">${item.name}</h3>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant); flex: 1;">${item.desc}</p>
+          <div class="observation-well" style="font-size: 0.88rem; border-color: var(--error-border); color: var(--on-surface);">
+            <span class="coord-label" style="color: var(--error);">Contrecoup :</span> ${item.risk}
+          </div>
+        </div>`;
+      }).join(``);
+    }
+
+    /* =======================================================================
+       INITIALISATION AU CHARGEMENT
+       ======================================================================= */
+    document.addEventListener('DOMContentLoaded', function() {
+      updateD100Target();
+      selectDominantElement('Feu');
+      showCreationStep(0);
+      renderHealthSim();
+      renderChutes();
+      renderRK();
+      selectScienceCircle(1);
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d271659dbf916f',t:'MTc5NzgwOTUxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d271659dbf916f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

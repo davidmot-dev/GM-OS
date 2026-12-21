@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>Codex KatharSys — Aide de Jeu &amp; Référentiel Tactique Degenesis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Dashboard / Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 40%, transparent);
+      --mint-border: color-mix(in srgb, var(--positive) 38%, transparent);
+      --coral-border: color-mix(in srgb, var(--error) 40%, transparent);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.52;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    p { margin: 0; }
+    ul { margin: 0; padding-left: var(--space-lg); }
+    li + li { margin-top: var(--space-xs); }
+
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+    .hero-subtitle {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    /* Panels & Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: var(--mint-border);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--error);
+      border-color: var(--coral-border);
+    }
+
+    /* Buttons & Controls */
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+    }
+    .btn-danger {
+      border-color: var(--coral-border);
+      color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--coral-tint);
+      border-color: var(--error);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input-ctrl, .select-ctrl {
+      min-height: 44px;
+      width: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-ctrl {
+      padding-right: var(--space-xl);
+    }
+    .input-ctrl:hover, .select-ctrl:hover {
+      border-color: var(--tertiary);
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-pill {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .filter-pill.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+
+    /* Top Interactive Workbench */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .dice-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      min-height: 48px;
+      align-items: center;
+    }
+    .die-face {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .die-face.is-trigger {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .die-face.is-success {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .die-face.is-one {
+      background: var(--coral-tint);
+      border-color: var(--coral-border);
+      color: var(--error);
+    }
+    .result-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-val {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+
+    /* Gauges Tracker */
+    .gauge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .gauge-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .gauge-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .gauge-num {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .gauge-bar-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .gauge-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+      background: var(--primary);
+    }
+    .gauge-bar-fill.is-sky { background: var(--tertiary); }
+    .gauge-bar-fill.is-coral { background: var(--error); }
+    .gauge-bar-fill.is-mint { background: var(--positive); }
+    .gauge-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .step-btns {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .step-btn {
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:hover { background: var(--surface-container-high); border-color: var(--primary); }
+
+    /* Rule Modules */
+    .modules-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .rule-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+    .rule-section.is-hidden { display: none; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    .section-sub {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Asymmetric Card Layouts inside Sections */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-rev {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .rule-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .rule-card.is-hidden { display: none; }
+    .rule-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .rule-card h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    .rule-formula {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--primary);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .rule-body {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+    .rule-body strong { color: var(--on-surface); font-weight: 600; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      font-weight: 500;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.is-hidden { display: none; }
+
+    /* Interactive Checklist (Flight Factors, Weather, Complications) */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .check-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-chip:hover { border-color: var(--tertiary); color: var(--on-surface); }
+    .check-chip input { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+    .check-chip span.mod {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Pursuit Track */
+    .chase-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .chase-side {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chase-score {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Empty state for search */
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: var(--space-xl);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .empty-search.is-visible { display: block; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .workbench-grid, .split-grid, .split-grid-rev {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .hero-header { padding: var(--space-md); }
+      .gauge-grid, .result-kpis, .chase-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .search-row { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <span class="coord-label">DOSSIER TACTIQUE · KATHARSYS · DEGENESIS</span>
+          <h1 class="title">Codex <em>KatharSys</em> — Aide de Jeu &amp; Référentiel</h1>
+          <p class="deck-brass">RÉSOLUTION DES ACTIONS · COMBAT · JAUGES · SURVIE · VÉHICULES · POTENTIELS &amp; BRÛLURE</p>
+        </div>
+        <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: center;">
+          <span class="badge" id="save-status-badge">Session locale</span>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-reset-all" onclick="handleResetAll(this)">Réinitialiser la session</button>
+        </div>
+      </div>
+      <p class="hero-subtitle">
+        Console de référence rapide pour le Maître de Jeu et les joueurs : simulateur de réserve de dés et de Déclencheurs, suivi des jauges vitales, calculateurs de tir visé, de fuite, de trajet, d'environnement et index filtrable des manœuvres et dangers.
+      </p>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- SECTION 0 : ATELIER INTERACTIF DE TABLE (LANCEUR KATHARSYS + FICHE DE JAUGES) -->
+    <section class="workbench-grid" aria-label="Outils de table en direct">
+      <!-- Simulateur de Test KatharSys -->
+      <article class="panel">
+        <div class="rule-card-head">
+          <div>
+            <span class="coord-label">SIMULATEUR DE RÉSOLUTION</span>
+            <h2 style="font-size: var(--headline-size); margin-top: var(--space-xs);">Lanceur KatharSys &amp; Déclencheurs</h2>
+          </div>
+          <span class="badge badge-brass" id="dice-pool-badge">Réserve : 6D</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="sim-attr">Attribut (1–6)</label>
+            <input class="input-ctrl" type="number" id="sim-attr" min="1" max="8" value="3" oninput="updateDicePreview()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-skill">Compétence (0–6)</label>
+            <input class="input-ctrl" type="number" id="sim-skill" min="0" max="8" value="3" oninput="updateDicePreview()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-mod">Modif. dés (Aide/Malus)</label>
+            <input class="input-ctrl" type="number" id="sim-mod" min="-10" max="12" value="0" oninput="updateDicePreview()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-diff">Difficulté</label>
+            <input class="input-ctrl" type="number" id="sim-diff" min="1" max="12" value="2" oninput="updateDicePreview()">
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="sim-ego">Dépense d'Égo (+1D / pt)</label>
+            <input class="input-ctrl" type="number" id="sim-ego" min="0" max="3" value="0" oninput="updateDicePreview()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-scars">Cicatrices (3 = +1 Décl.)</label>
+            <select class="select-ctrl" id="sim-scars" onchange="updateDicePreview()">
+              <option value="0">0 Cicatrice (+0 Décl.)</option>
+              <option value="1">3 Cicatrices (+1 Décl. si réussite)</option>
+              <option value="2">6 Cicatrices (+2 Décl. si réussite)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-apply-malus">Malus actifs de la fiche</label>
+            <select class="select-ctrl" id="sim-apply-malus" onchange="updateDicePreview()">
+              <option value="none">Aucun malus automatique</option>
+              <option value="discomfort">Appliquer Inconfort</option>
+              <option value="vision">Appliquer Vision</option>
+              <option value="both">Appliquer Inconfort + Vision</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="rollKatharsys()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/><circle cx="8.5" cy="15.5" r="1.2"/></svg>
+            Lancer les d6
+          </button>
+        </div>
+
+        <div class="observation-well">
+          <div class="dice-tray" id="dice-tray" aria-live="polite">
+            <span class="coord-label" style="color: var(--on-surface-variant);">Prêt — cliquez sur « Lancer les d6 » pour simuler un test (4–5 = Succès, 6 = Déclencheur).</span>
+          </div>
+        </div>
+
+        <div class="result-kpis">
+          <div class="kpi-tile">
+            <span class="field-label">Succès (4–6)</span>
+            <div class="kpi-val" id="res-successes">—</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="field-label">Déclencheurs (6)</span>
+            <div class="kpi-val" id="res-triggers" style="color: var(--primary);">—</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="field-label">Verdict</span>
+            <div class="kpi-val" id="res-verdict" style="font-size: 1.2rem; padding-top: var(--space-xs);">En attente</div>
+          </div>
+        </div>
+        <p class="rule-body" id="res-detail" style="font-size: 0.875rem;">
+          Les <strong>6</strong> comptent à la fois comme <strong>1 Succès</strong> et comme <strong>1 Déclencheur</strong>. Un test raté comptant plus de <strong>1</strong> que de Succès est un <strong>Échec Critique (Botch)</strong>.
+        </p>
+      </article>
+
+      <!-- Fiche de Jauges & Ressources Individuelles -->
+      <article class="panel">
+        <div class="rule-card-head">
+          <div>
+            <span class="coord-label">SUIVI OPÉRATIONNEL DU PERSONNAGE</span>
+            <h2 style="font-size: var(--headline-size); margin-top: var(--space-xs);">Jauges &amp; Pools de Malus</h2>
+          </div>
+          <span class="badge" id="char-alert-badge">État stable</span>
+        </div>
+
+        <div class="gauge-grid">
+          <!-- Égo -->
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <span class="field-label">Égo</span>
+              <span class="gauge-num" id="val-ego">10 / 10</span>
+            </div>
+            <div class="gauge-bar-track"><div class="gauge-bar-fill" id="bar-ego" style="width: 100%;"></div></div>
+            <div class="gauge-actions">
+              <div class="step-btns">
+                <button type="button" class="step-btn" aria-label="Retirer 1 Égo" onclick="adjustGauge('ego', -1)">−</button>
+                <button type="button" class="step-btn" aria-label="Ajouter 1 Égo" onclick="adjustGauge('ego', 1)">+</button>
+              </div>
+              <span class="coord-label" id="note-ego">Réserve active</span>
+            </div>
+          </div>
+
+          <!-- Sporulation -->
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <span class="field-label">Sporulation</span>
+              <span class="gauge-num" id="val-spore">0 / 12</span>
+            </div>
+            <div class="gauge-bar-track"><div class="gauge-bar-fill is-mint" id="bar-spore" style="width: 0%;"></div></div>
+            <div class="gauge-actions">
+              <div class="step-btns">
+                <button type="button" class="step-btn" aria-label="Retirer 1 Sporulation" onclick="adjustGauge('spore', -1)">−</button>
+                <button type="button" class="step-btn" aria-label="Ajouter 1 Sporulation" onclick="adjustGauge('spore', 1)">+</button>
+              </div>
+              <span class="coord-label" id="note-spore">Tentation : Diff 0</span>
+            </div>
+          </div>
+
+          <!-- Blessures Superficielles -->
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <span class="field-label">Blessures Sup.</span>
+              <span class="gauge-num" id="val-flesh">0 / 6</span>
+            </div>
+            <div class="gauge-bar-track"><div class="gauge-bar-fill is-sky" id="bar-flesh" style="width: 0%;"></div></div>
+            <div class="gauge-actions">
+              <div class="step-btns">
+                <button type="button" class="step-btn" aria-label="Retirer 1 Blessure Superficielle" onclick="adjustGauge('flesh', -1)">−</button>
+                <button type="button" class="step-btn" aria-label="Ajouter 1 Blessure Superficielle" onclick="adjustGauge('flesh', 1)">+</button>
+              </div>
+              <span class="coord-label" id="note-flesh">Intact</span>
+            </div>
+          </div>
+
+          <!-- Traumatismes -->
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <span class="field-label">Traumatismes</span>
+              <span class="gauge-num" id="val-trauma">0 / 6</span>
+            </div>
+            <div class="gauge-bar-track"><div class="gauge-bar-fill is-coral" id="bar-trauma" style="width: 0%;"></div></div>
+            <div class="gauge-actions">
+              <div class="step-btns">
+                <button type="button" class="step-btn" aria-label="Retirer 1 Traumatisme" onclick="adjustGauge('trauma', -1)">−</button>
+                <button type="button" class="step-btn" aria-label="Ajouter 1 Traumatisme" onclick="adjustGauge('trauma', 1)">+</button>
+              </div>
+              <span class="coord-label" id="note-trauma">Infection : Diff 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="malus-discomfort">Malus Inconfort (max −4D)</label>
+            <select class="select-ctrl" id="malus-discomfort" onchange="setMalus('discomfort', this.value)">
+              <option value="0">0D (Aucun)</option>
+              <option value="1">−1D</option>
+              <option value="2">−2D</option>
+              <option value="3">−3D</option>
+              <option value="4">−4D (Plafond atteint)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="malus-vision">Malus Vision (max −4D)</label>
+            <select class="select-ctrl" id="malus-vision" onchange="setMalus('vision', this.value)">
+              <option value="0">0D (Claire)</option>
+              <option value="1">−1D</option>
+              <option value="2">−2D</option>
+              <option value="3">−3D</option>
+              <option value="4">−4D (Plafond atteint)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="gauge-max-ego">Plafond Égo / Spore</label>
+            <div style="display: flex; gap: var(--space-xs);">
+              <input class="input-ctrl" type="number" id="gauge-max-ego" min="2" max="30" value="10" aria-label="Égo maximum" oninput="updateGaugeMax('egoMax', this.value)">
+              <input class="input-ctrl" type="number" id="gauge-max-spore" min="4" max="30" value="12" aria-label="Sporulation maximale" oninput="updateGaugeMax('sporeMax', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-low" style="display: flex; flex-direction: column; gap: var(--space-xs);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="field-label">Complications &amp; États actifs</span>
+            <span class="coord-label" id="active-comp-count">0 actif</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);" id="active-comp-list">
+            <span style="color: var(--on-surface-variant); font-size: 0.85rem;">Aucune complication en cours. Utilisez les boutons du Module 03 pour en épingler ici.</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- BARRE DE RECHERCHE & FILTRES PAR PILIER -->
+    <section class="toolbar-panel" aria-label="Recherche et filtres des règles">
+      <div class="search-row">
+        <div class="field-group">
+          <label class="field-label" for="rule-search">Recherche rapide dans tout le Codex KatharSys</label>
+          <input class="input-ctrl" type="search" id="rule-search" placeholder="Ex : désarmer, couvert, garrot, pluie, sevrage, 120 Qt, chenilles, fuite…" oninput="filterRules()">
+        </div>
+        <button type="button" class="btn" onclick="clearSearch()">Effacer</button>
+      </div>
+      <div class="filter-pills" role="tablist" aria-label="Filtrer par chapitre de règles">
+        <button type="button" class="filter-pill is-active" data-cat="all" onclick="setCategoryFilter('all', this)">Tout afficher (7 modules)</button>
+        <button type="button" class="filter-pill" data-cat="resolution" onclick="setCategoryFilter('resolution', this)">01 · Résolution &amp; Tests</button>
+        <button type="button" class="filter-pill" data-cat="combat" onclick="setCategoryFilter('combat', this)">02 · Combat &amp; Initiative</button>
+        <button type="button" class="filter-pill" data-cat="jauges" onclick="setCategoryFilter('jauges', this)">03 · Jauges &amp; Complications</button>
+        <button type="button" class="filter-pill" data-cat="deplacement" onclick="setCategoryFilter('deplacement', this)">04 · Déplacements &amp; Portées</button>
+        <button type="button" class="filter-pill" data-cat="environnement" onclick="setCategoryFilter('environnement', this)">05 · Environnement &amp; Dangers</button>
+        <button type="button" class="filter-pill" data-cat="poursuites" onclick="setCategoryFilter('poursuites', this)">06 · Poursuites &amp; Véhicules</button>
+        <button type="button" class="filter-pill" data-cat="potentiels" onclick="setCategoryFilter('potentiels', this)">07 · Potentiels, Brûlure &amp; Groupe</button>
+      </div>
+    </section>
+
+    <div class="empty-search" id="empty-search-state">
+      <h3 style="font-size: var(--headline-size); color: var(--primary);">Aucune règle ne correspond à cette recherche</h3>
+      <p class="rule-body" style="margin-top: var(--space-sm);">Essayez un terme plus général (ex. « Égo », « Trauma », « Distance », « Initiative ») ou réinitialisez le filtre.</p>
+      <button type="button" class="btn btn-primary" style="margin-top: var(--space-md);" onclick="clearSearch()">Tout réafficher</button>
+    </div>
+
+    <!-- CONTENU DES 7 MODULES DE RÈGLES -->
+    <div class="modules-stack">
+
+      <!-- MODULE 01 : RÉSOLUTION DES ACTIONS ET TESTS -->
+      <section class="rule-section" data-section="resolution" id="sec-resolution">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">MODULE 01 · MÉCANIQUE FONDAMENTALE</span>
+            <h2 class="section-title">Résolution des actions, Attributs, Compétences &amp; Déclencheurs</h2>
+          </div>
+          <span class="badge">Base d6 · Seuil 4+</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="card-grid">
+            <article class="rule-card" data-search="attributs compétences réserve d6 succès déclencheurs trigger botch échec critique">
+              <div class="rule-card-head">
+                <h3>Jet de base &amp; Déclencheurs</h3>
+                <span class="badge badge-brass">4–6 = Succès</span>
+              </div>
+              <div class="rule-formula">Réserve = Attribut + Compétence ± Modificateurs (en d6)</div>
+              <p class="rule-body">
+                Chaque dé affichant <strong>4, 5 ou 6</strong> génère <strong>1 Succès</strong>. Le test réussit si le total de Succès atteint ou dépasse la <strong>Difficulté</strong> fixée par le MJ (de 1 pour une tâche simple à 8+ pour un exploit technique ou un artefact de Tech VI).
+              </p>
+              <p class="rule-body">
+                Chaque <strong>6</strong> est un <strong>Déclencheur (Trigger)</strong> : il compte pour 1 Succès ET permet d'activer des effets (dégâts supplémentaires, qualité d'arme, vitesse doublée, complication ou bonus tactique). Un test échoué avec <strong>plus de 1 que de Succès</strong> provoque un <strong>Échec Critique (Botch)</strong> aux conséquences graves (électrocution, enrayement, ouverture mortelle).
+              </p>
+            </article>
+
+            <article class="rule-card" data-search="tests combinés combination roll opposition conflit coopération aide collectif culte">
+              <div class="rule-card-head">
+                <h3>Conflits, Tests combinés &amp; Aide</h3>
+                <span class="badge">+1D / +2D</span>
+              </div>
+              <div class="rule-formula">Aide standard : +1D / Succès · Collectif de Culte : +2D / Déclencheur</div>
+              <ul class="rule-body">
+                <li><strong>Conflit (Opposition)</strong> : les deux camps lancent leur réserve ; le plus grand nombre de Succès l'emporte (en cas d'égalité, les Déclencheurs tranchent).</li>
+                <li><strong>Test Combiné</strong> : exige la réussite de deux jets liés (ex. <em>INT+Médecine</em> et <em>INS+Survie</em> pour cueillir des herbes, ou <em>PSY+Ruse</em> et <em>CHA+Arts</em> pour une Provocation).</li>
+                <li><strong>Coopération</strong> : un allié assistant ajoute <strong>+1D par Succès</strong> au jet principal. Dans un <strong>Collectif mono-Culte</strong> partageant le même entraînement, chaque Succès de l'assistant octroie <strong>+2D</strong>.</li>
+              </ul>
+            </article>
+
+            <article class="rule-card" data-search="malus pool vision inconfort discomfort défense mentale égo plafond -4D">
+              <div class="rule-card-head">
+                <h3>Pools de Malus : Vision &amp; Inconfort</h3>
+                <span class="badge badge-coral">Plafond −4D</span>
+              </div>
+              <div class="rule-formula">Vision ≤ −4D · Inconfort ≤ −4D · Défense Mentale 1×/jour</div>
+              <p class="rule-body">
+                Les pénalités environnementales se cumulent par catégorie mais ne peuvent jamais dépasser <strong>−4D de Vision</strong> ni <strong>−4D d'Inconfort</strong> (faim, soif, froid, chaleur, pluie).
+              </p>
+              <p class="rule-body">
+                <strong>Surmonter l'Inconfort</strong> : une fois par jour, le personnage peut tenter un jet de <strong>Défense Mentale (PSY+Volonté/Foi)</strong> : chaque Succès annule <strong>1D d'Inconfort</strong> pour la journée (les <strong>Déclencheurs comptent double</strong>). Avant un jet crucial, il peut aussi dépenser jusqu'à <strong>3 Égo</strong> pour annuler 1D par point sur ce jet.
+              </p>
+            </article>
+          </div>
+
+          <!-- Tableau des Attributs, Compétences clés & Échelle -->
+          <div class="panel-low" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <span class="coord-label">MATRICE DE RÉFÉRENCE DES TESTS</span>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Attribut</th>
+                    <th>Usage &amp; Tests fréquents</th>
+                    <th class="num">Plage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-search="corps bod endurance force athlétisme robustesse">
+                    <td><strong>COR (BOD)</strong></td>
+                    <td>Endurance (infections, faim, course), Force (dégâts mêlée, charge, résister au désarmement), Athlétisme (poursuite).</td>
+                    <td class="num">1–6</td>
+                  </tr>
+                  <tr data-search="agilité agi discrétion dextérité artisanat">
+                    <td><strong>AGI</strong></td>
+                    <td>Discrétion (attaque furtive), Dextérité, Artisanat (modifications véhicules, chenilles).</td>
+                    <td class="num">1–6</td>
+                  </tr>
+                  <tr data-search="charisme cha commandement négociation arts">
+                    <td><strong>CHA</strong></td>
+                    <td>Commandement (rallier des troupes), Négociation (audit sur site), Arts (provocation).</td>
+                    <td class="num">1–6</td>
+                  </tr>
+                  <tr data-search="intellect int médecine ingénierie concentration légendes science">
+                    <td><strong>INT</strong></td>
+                    <td>Médecine (soins, chirurgie), Ingénierie (failles, cellules Tech IV–VI), Légendes (+Secrets), Concentration (remplace Déf. Mentale).</td>
+                    <td class="num">1–6</td>
+                  </tr>
+                  <tr data-search="psyché psy réaction volonté foi ruse domination tromperie">
+                    <td><strong>PSY</strong></td>
+                    <td>Réaction (Initiative, Défense de groupe), Volonté/Foi (Défense Mentale, Fuite), Ruse (Feinte), Domination (Intimidation).</td>
+                    <td class="num">1–6</td>
+                  </tr>
+                  <tr data-search="instinct ins perception survie empathie primal orientation">
+                    <td><strong>INS</strong></td>
+                    <td>Perception (repérer embuscade), Survie (terrain difficile, herbes), Empathie, Primal (remplace Volonté en Fuite), Orientation.</td>
+                    <td class="num">1–6</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-formula">Difficultés indicatives : Simple (1) · Courant (2) · Difficile (4) · Extrême (6–8)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 02 : COMBAT, INITIATIVE & MANŒUVRES -->
+      <section class="rule-section" data-section="combat" id="sec-combat">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">MODULE 02 · AFFRONTEMENTS TACTIQUES</span>
+            <h2 class="section-title">Combat, Initiative, Couvert &amp; Manœuvres</h2>
+          </div>
+          <span class="badge badge-brass">Round · Initiative PSY+Réaction</span>
+        </div>
+
+        <div class="split-grid">
+          <!-- Colonne gauche : Séquence & Manœuvres -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="rule-card" data-search="initiative round action retarder défense passive active défense de groupe 2m">
+              <div class="rule-card-head">
+                <h3>Séquence du Round, Initiative &amp; Défenses</h3>
+                <span class="badge">PSY+Réaction</span>
+              </div>
+              <ul class="rule-body">
+                <li><strong>Initiative</strong> : jet de <strong>PSY+Réaction</strong>. Dépense maximale de <strong>3 Égo</strong> pour ajouter +1D/pt (portée à 6 sous <em>Cataracte</em>). Les Actions supplémentaires s'obtiennent via les Déclencheurs ou capacités.</li>
+                <li><strong>Défense Passive vs Active</strong> : la Défense Passive (1 de base) s'applique sans action. La Défense Active consomme une Action pour tenter d'esquiver ou parer.</li>
+                <li><strong>Défense de Groupe</strong> : sans dépenser d'Action, un combattant peut céder une part de sa Défense Passive (jusqu'aux Déclencheurs d'un jet de <strong>PSY+Réaction</strong>) à un allié situé à <strong>2 m max</strong> ayant une Initiative inférieure, pour le reste du Round.</li>
+                <li><strong>Retarder une Action (Delaying)</strong> : déclarer une Action à son tour sans la jouer immédiatement. Elle peut interrompre n'importe quelle Action ennemie dès son annonce (avant le jet de dés), mais est perdue au tour suivant si inutilisée.</li>
+                <li><strong>Supériorité numérique</strong> : <strong>+1D</strong> aux attaques par allié engageant le même ennemi (maximum <strong>+3D</strong>).</li>
+              </ul>
+            </div>
+
+            <div class="card-grid">
+              <article class="rule-card" data-search="silence mortel attaque furtive traumatismes discrétion perception">
+                <h3>Silence Mortel (Furtif)</h3>
+                <div class="rule-formula">AGI+Discrétion vs INS+Perception (−2D si distrait)</div>
+                <p class="rule-body">Les Déclencheurs obtenus se reportent sur le jet d'attaque suivant. Si l'attaque touche, tous les Déclencheurs du jet d'attaque infligent des <strong>Traumatismes directs ignorant l'armure</strong>.</p>
+              </article>
+
+              <article class="rule-card" data-search="désarmer arme fragile distance mètres force">
+                <h3>Désarmer (Disarm)</h3>
+                <div class="rule-formula">Tir visé sur l'arme · Résistance COR+Force</div>
+                <p class="rule-body">Chaque Déclencheur projette l'arme d'autant de <strong>mètres</strong>. La cible résiste si son <em>COR+Force</em> obtient au moins autant de Déclencheurs. Arme Fragile/Sensible intacte si <strong>2T</strong> (mêlée) ou <strong>4T</strong> (distance).</p>
+              </article>
+
+              <article class="rule-card" data-search="feinte provocation ruse arts défense mentale">
+                <h3>Feinte &amp; Provocation</h3>
+                <div class="rule-formula">Feinte : PSY+Ruse vs Déf. Mentale · Taunt : +CHA+Arts</div>
+                <p class="rule-body"><strong>Feinte</strong> : chaque Déclencheur inflige <strong>−1D</strong> à la prochaine Défense Active. Sur <strong>Botch</strong> : pas de Défense Active et les Déclencheurs ennemis donnent <strong>+2 Dégâts</strong>. <strong>Provocation</strong> : force la cible à vous attaquer pendant <strong>(Déclencheurs) Rounds</strong> (jet de Déf. Mentale ou <em>INT+Concentration</em> chaque Round, Diff = Rounds restants).</p>
+              </article>
+
+              <article class="rule-card" data-search="point faible avantage environnemental ingénierie légendes">
+                <h3>Point Faible &amp; Environnement</h3>
+                <div class="rule-formula">INS+Perception &amp; INT+Ingénierie · INT+Légendes (+Secrets)</div>
+                <p class="rule-body">Repérer une poutre ou conduite instable (Diff 1–4+) stocke des Déclencheurs qui augmentent les dégâts ou le nombre de cibles lors de l'effondrement. Contre un ennemi méconnu, un jet d'<em>INT+Légendes (+Secrets)</em> précède l'exploitation de sa faille.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Calculateurs interactifs (Tir Visé + Intégrité Structurelle & Facteurs de Fuite) -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <!-- Calculateur Tir Visé & Couvert -->
+            <article class="rule-card" data-search="tir visé couvert intégrité structurelle matériaux titane acier béton briques">
+              <div class="rule-card-head">
+                <h3>Calculateur : Tir Visé &amp; Intégrité Structurelle</h3>
+                <span class="badge badge-brass">Couvert &amp; Percée</span>
+              </div>
+              <div class="controls-row">
+                <div class="field-group">
+                  <label class="field-label" for="aim-size">Portion visible</label>
+                  <select class="select-ctrl" id="aim-size" onchange="calcCover()">
+                    <option value="0">Cible entière (+0 Diff)</option>
+                    <option value="1">1/2 cible · Muret / Enfant (+1)</option>
+                    <option value="2">1/4 cible · Bras / Bouclier (+2)</option>
+                    <option value="4">1/8 cible · Tête / Meurtrière (+4)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="cover-mat">Matériau du couvert</label>
+                  <select class="select-ctrl" id="cover-mat" onchange="calcCover()">
+                    <option value="7,20">Titane / Fibre carbone (Arm. 7 · 20 PS)</option>
+                    <option value="6,15">Acier (Arm. 6 · 15 PS)</option>
+                    <option value="5,15">Métal / Fibre de verre (Arm. 5 · 15 PS)</option>
+                    <option value="4,10">Béton / Bois dur (Arm. 4 · 10 PS)</option>
+                    <option value="3,10">Plastique (Arm. 3 · 10 PS)</option>
+                    <option value="2,5">Bois tendre (Arm. 2 · 5 PS)</option>
+                    <option value="1,5" selected>Briques (Arm. 1 · 5 PS)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="controls-row">
+                <div class="field-group">
+                  <label class="field-label" for="cover-thick">Épaisseur (cm)</label>
+                  <input class="input-ctrl" type="number" id="cover-thick" min="1" max="200" value="10" oninput="calcCover()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="cover-dmg">Dégâts du projectile</label>
+                  <input class="input-ctrl" type="number" id="cover-dmg" min="1" max="50" value="8" oninput="calcCover()">
+                </div>
+              </div>
+              <div class="observation-well" id="cover-output" style="font-size: 0.85rem; line-height: 1.5;"></div>
+              <p class="rule-body" style="font-size: 0.85rem;">
+                Si le tir rate la cible visée mais aurait réussi sans le malus de couvert, <strong>le couvert encaisse l'impact</strong>. Si l'arme détruit la tranche de structure, les dégâts restants touchent la cible derrière.
+              </p>
+            </article>
+
+            <!-- Calculateur de Test de Fuite (Flight Factors) -->
+            <article class="rule-card" data-search="fuite moral abandonner le combat flight roll facteurs peur">
+              <div class="rule-card-head">
+                <h3>Calculateur : Jet de Fuite (Flight Roll)</h3>
+                <span class="badge badge-coral" id="flight-diff-badge">Diff. totale : 1</span>
+              </div>
+              <p class="rule-body" style="font-size: 0.85rem;">
+                Jet de <strong>PSY+Volonté/Foi</strong> (ou <em>INS+Primal</em>) requis dès la 1re arme létale dégainée, le 1er Traumatisme allié, la 1re mort ou la chute du chef. Échec = reddition ou fuite (ralliement : <em>CHA+Commandement</em> vs <em>PSY+Volonté</em>).
+              </p>
+              <div class="check-grid" id="flight-factors-grid">
+                <label class="check-chip"><span>Infériorité numérique</span><input type="checkbox" data-mod="1" onchange="calcFlight()"><span class="mod">+1</span></label>
+                <label class="check-chip"><span>Infériorité &gt; 2:1</span><input type="checkbox" data-mod="2" onchange="calcFlight()"><span class="mod">+2</span></label>
+                <label class="check-chip"><span>Combattant blessé</span><input type="checkbox" data-mod="1" onchange="calcFlight()"><span class="mod">+1</span></label>
+                <label class="check-chip"><span>Armes létales actives</span><input type="checkbox" data-mod="1" onchange="calcFlight()"><span class="mod">+1</span></label>
+                <label class="check-chip"><span>Pris de flanc</span><input type="checkbox" data-mod="2" onchange="calcFlight()"><span class="mod">+2</span></label>
+                <label class="check-chip"><span>Encerclé</span><input type="checkbox" data-mod="-1" onchange="calcFlight()"><span class="mod">−1</span></label>
+                <label class="check-chip"><span>Ennemi haï</span><input type="checkbox" data-mod="-1" onchange="calcFlight()"><span class="mod">−1</span></label>
+                <label class="check-chip"><span>Aucune issue</span><input type="checkbox" data-mod="-2" onchange="calcFlight()"><span class="mod">−2</span></label>
+                <label class="check-chip"><span>Défend sa cause</span><input type="checkbox" data-mod="-2" onchange="calcFlight()"><span class="mod">−2</span></label>
+                <label class="check-chip"><span>Protège son foyer</span><input type="checkbox" data-mod="-1" onchange="calcFlight()"><span class="mod">−1</span></label>
+                <label class="check-chip"><span>Protège sa famille</span><input type="checkbox" data-mod="-3" onchange="calcFlight()"><span class="mod">−3</span></label>
+              </div>
+              <div class="controls-row">
+                <div class="field-group">
+                  <label class="field-label" for="flight-dead">Camarades tués (+1 / mort)</label>
+                  <input class="input-ctrl" type="number" id="flight-dead" min="0" max="20" value="0" oninput="calcFlight()">
+                </div>
+                <div class="observation-well" style="font-size: 0.85rem;">
+                  Difficulté min. 1 · Intimidation ennemie : <em>PSY+Domination</em> (+1D/test déjà subi) force un nouveau jet à <strong>−2D</strong>.
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 03 : JAUGES INDIVIDUELLES, SANTÉ & COMPLICATIONS -->
+      <section class="rule-section" data-section="jauges" id="sec-jauges">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">MODULE 03 · SANTÉ, ÉGO &amp; SPORULATION</span>
+            <h2 class="section-title">Jauges individuelles, Complications &amp; Médecine</h2>
+          </div>
+          <span class="badge badge-coral">Blessures · Traumatismes · Soins</span>
+        </div>
+
+        <div class="card-grid">
+          <article class="rule-card" data-search="égo zéro absolu inconscient dégâts égo somnique sonique">
+            <div class="rule-card-head">
+              <h3>Égo &amp; Zéro Absolu</h3>
+              <span class="badge badge-brass">Ressource mentale</span>
+            </div>
+            <p class="rule-body">
+              L'Égo alimente les bonus de dés (+1D/pt), l'Initiative, les manœuvres, la résistance au sommeil et la réduction d'Inconfort.
+            </p>
+            <ul class="rule-body">
+              <li><strong>Zéro Absolu</strong> : tomber à 0 Égo par <em>dépense volontaire</em> laisse le personnage épuisé mais conscient.</li>
+              <li><strong>Dégâts d'Égo</strong> (poings, armes soniques, anesthésiques) : tomber à 0 Égo par dégâts rend immédiatement <strong>inconscient</strong>.</li>
+              <li><strong>Récupération</strong> : jeu de Concept, sommeil (<strong>+1 Égo</strong> par tranche de 2h ininterrompues), Alignement de groupe (<strong>+3 Égo</strong> par jalon) ou <strong>1 Cicatrice = 1 Égo</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card" data-search="sporulation sepsis psychonautes brûlure limite">
+            <div class="rule-card-head">
+              <h3>Sporulation &amp; Sepsis</h3>
+              <span class="badge badge-mint">Contamination</span>
+            </div>
+            <p class="rule-body">
+              Mesure l'invasion des spores de la Sepsis dans l'organisme. Dès que la jauge dépasse <strong>0</strong>, toute opportunité de prendre de la Brûlure impose un jet de <strong>Défense Mentale (Diff = ⌈Sporulation / 2⌉)</strong>.
+            </p>
+            <p class="rule-body">
+              Au-delà de <strong>50 % de la Sporulation maximale</strong>, le duvet blanc bourgeonne sur le torse et un ancien consommateur déclenche le cycle de <strong>Sevrage</strong>. Certains Héritages modifient ces seuils (<em>Marked</em> +5 max, <em>Abducted</em> +3 permanents).
+            </p>
+          </article>
+
+          <article class="rule-card" data-search="soins médecine chirurgie hippocratique transfusion garrot amputation herbes folklorique purge rouge">
+            <div class="rule-card-head">
+              <h3>Soins, Garrot, Transfusion &amp; Amputation</h3>
+              <span class="badge">INT+Médecine</span>
+            </div>
+            <ul class="rule-body">
+              <li><strong>Infection post-Trauma</strong> : le lendemain d'un Traumatisme, test de <strong>COR+Endurance (Diff = ⌊Traumatismes / 2⌋)</strong>. En cas d'échec : <strong>−1 COR</strong> par jour jusqu'à réussite. 1h de soins (<em>INT+Médecine</em>) ajoute ses Déclencheurs en Succès au patient.</li>
+              <li><strong>Centre Tech IV+ (Hippocratique)</strong> : vitesse de guérison ×2 ; chaque Déclencheur de chirurgie retire <strong>1 rang</strong> d'une Complication (sauf <em>Intraitable</em>).</li>
+              <li><strong>Garrot &amp; Amputation</strong> : stoppe un saignement 1h max ; au-delà, le membre doit être amputé (<strong>−1 COR</strong> permanent, <strong>−6D</strong> aux actions nécessitant les deux membres, mouvement réduit à 1 m/Round si jambe perdue sans prothèse).</li>
+              <li><strong>Transfusion</strong> : réduit de 1 semaine la guérison d'un point de COR perdu par saignement (échange 1:1 possible en urgence).</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Tableau des Complications avec bouton d'épinglage vers la fiche -->
+        <div class="panel-low" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="coord-label">TABLE DES COMPLICATIONS (DÉPENSE DE DÉCLENCHEMENT SUR JET D'ATTAQUE)</span>
+            <span class="rule-body" style="font-size: 0.8125rem;">Seule la Complication de plus haut rang d'un même type s'applique à la fois. Disparaît à la guérison totale de la jauge associée (sauf mention contraire).</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Complication</th>
+                  <th>Catégorie</th>
+                  <th>Coût (T)</th>
+                  <th>Effet mécanique &amp; Traitement</th>
+                  <th class="num">Fiche</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-search="désorientation complication blessure superficielle">
+                  <td><strong>Désorientation</strong></td>
+                  <td><span class="badge">Superficielle</span></td>
+                  <td style="font-family: var(--font-label);">1T / rang</td>
+                  <td>Malus égal au rang sur la prochaine Action (hors Initiative). Disparaît juste après l'Action.</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('Désorientation')">Épingler</button></td>
+                </tr>
+                <tr data-search="souffle coupé breathless initiative égo">
+                  <td><strong>Souffle coupé</strong></td>
+                  <td><span class="badge">Superficielle</span></td>
+                  <td style="font-family: var(--font-label);">1T / rang</td>
+                  <td><strong>−2D / rang</strong> au prochain jet d'Initiative, sauf dépense de <strong>2 Égo</strong>. Retiré après l'Action suivante.</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('Souffle coupé')">Épingler</button></td>
+                </tr>
+                <tr data-search="saignement lent slow bleed corps bod">
+                  <td><strong>Saignement lent</strong></td>
+                  <td><span class="badge">Superficielle</span></td>
+                  <td style="font-family: var(--font-label);">1T / rang</td>
+                  <td>Perte de <strong>1 COR</strong> par heure (intervalle divisé par 2/rang, jusqu'à 7,5 min au rang 4). Soin : Action complexe <em>INT+Médecine</em> (Diff = rang). Pression manuelle double l'intervalle.</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('Saignement lent')">Épingler</button></td>
+                </tr>
+                <tr data-search="infection complication corps bod">
+                  <td><strong>Infection</strong></td>
+                  <td><span class="badge">Superficielle</span></td>
+                  <td style="font-family: var(--font-label);">1T / rang</td>
+                  <td>Après 24h : jet quotidien <em>COR+Endurance</em> (Diff = rang, Déclencheurs = +1 Succès). Échec = <strong>−1 COR</strong> (rachetable en XP après guérison). Sans désinfectant : <strong>−1D</strong>.</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('Infection')">Épingler</button></td>
+                </tr>
+                <tr data-search="saignement rapide rapid bleed trauma">
+                  <td><strong>Saignement rapide</strong></td>
+                  <td><span class="badge badge-coral">Traumatisme</span></td>
+                  <td style="font-family: var(--font-label);">1T / rang</td>
+                  <td><strong>1 Dégât</strong> tous les <strong>4 Rounds</strong> (−1 Round par rang supplémentaire, min 1/Round). Soin : Action complexe <em>INT+Médecine</em> (Diff = rang, bandages).</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('Saignement rapide')">Épingler</button></td>
+                </tr>
+                <tr data-search="état de choc shellshock trauma">
+                  <td><strong>État de choc (Shellshock)</strong></td>
+                  <td><span class="badge badge-coral">Traumatisme</span></td>
+                  <td style="font-family: var(--font-label);">3T</td>
+                  <td>Tétanisé par la douleur ou la terreur : le personnage ne peut entreprendre <strong>aucune Action</strong> au Round suivant.</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('État de choc')">Épingler</button></td>
+                </tr>
+                <tr data-search="commotion concussion psy int trauma">
+                  <td><strong>Commotion</strong></td>
+                  <td><span class="badge badge-coral">Traumatisme</span></td>
+                  <td style="font-family: var(--font-label);">1T / rang</td>
+                  <td>Perte temporaire de <strong>PSY et INT = rang</strong> (+1/heure ; ×2 avec perfusion IV). À 0 en PSY ou INT : arrêt cardiaque et mort.</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('Commotion')">Épingler</button></td>
+                </tr>
+                <tr data-search="réouverture reopening trauma">
+                  <td><strong>Réouverture</strong></td>
+                  <td><span class="badge badge-coral">Traumatisme</span></td>
+                  <td style="font-family: var(--font-label);">2T / rang</td>
+                  <td>Avant guérison totale des Traumatismes, tout effort physique intense impose <em>COR+Endurance (Diff = rang)</em> ; échec = tous les dégâts soignés reviennent. Attelle : <strong>+2D</strong>.</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('Réouverture')">Épingler</button></td>
+                </tr>
+                <tr data-search="intraitable untreatable chirurgie trauma">
+                  <td><strong>Intraitable</strong></td>
+                  <td><span class="badge badge-coral">Traumatisme</span></td>
+                  <td style="font-family: var(--font-label);">2T</td>
+                  <td>La chirurgie ne peut pas restaurer les points de Traumatisme : guérison naturelle uniquement (les Complications comme l'Infection restent traitables).</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('Intraitable')">Épingler</button></td>
+                </tr>
+                <tr data-search="inconscience unconsciousness trauma">
+                  <td><strong>Inconscience</strong></td>
+                  <td><span class="badge badge-coral">Traumatisme</span></td>
+                  <td style="font-family: var(--font-label);">5T</td>
+                  <td>Trauma crânien : cible incapable d'agir pendant <strong>3D minutes</strong> (risque de noyade ou brûlure selon le terrain).</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('Inconscience')">Épingler</button></td>
+                </tr>
+                <tr data-search="défiguration disfigurement permanent attribut compétence">
+                  <td><strong>Défiguration</strong></td>
+                  <td><span class="badge badge-coral">Traumatisme</span></td>
+                  <td style="font-family: var(--font-label);">3T (Comp.) / 5T (Attr.)</td>
+                  <td>Perte <strong>permanente de 1 point</strong> en Compétence (aléatoire dans l'Attribut choisi) ou en Attribut. Rachetable uniquement par XP. 0 Attribut = mort.</td>
+                  <td class="num"><button type="button" class="btn btn-sm" onclick="toggleComplication('Défiguration')">Épingler</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 04 : DÉPLACEMENTS, PORTÉES & CHARGE -->
+      <section class="rule-section" data-section="deplacement" id="sec-deplacement">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">MODULE 04 · LOGISTIQUE &amp; DISTANCES</span>
+            <h2 class="section-title">Déplacements, Portées &amp; Capacité de Charge</h2>
+          </div>
+          <span class="badge">Trajets · Terrain difficile · Encombrement</span>
+        </div>
+
+        <div class="split-grid">
+          <!-- Calculateur de Voyage interactif -->
+          <article class="rule-card" data-search="voyage vitesse distance à pied monture véhicule forcer limites égo terrain difficile">
+            <div class="rule-card-head">
+              <h3>Calculateur de Voyage &amp; Forçage des Limites</h3>
+              <span class="badge badge-brass">km/h · km/jour</span>
+            </div>
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="trav-mode">Mode de déplacement</label>
+                <select class="select-ctrl" id="trav-mode" onchange="calcTravel()">
+                  <option value="foot">À pied</option>
+                  <option value="mount">Monture (cheval, mammouth…)</option>
+                  <option value="vehicle">Véhicule motorisé</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="trav-stat" id="lbl-trav-stat">COR + Endurance</label>
+                <input class="input-ctrl" type="number" id="trav-stat" min="1" max="15" value="6" oninput="calcTravel()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="trav-enc">Malus Encombr. / Vitesse max</label>
+                <input class="input-ctrl" type="number" id="trav-enc" min="0" max="12" value="1" oninput="calcTravel()">
+              </div>
+            </div>
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="trav-dist">Distance à couvrir (km)</label>
+                <input class="input-ctrl" type="number" id="trav-dist" min="1" max="1000" value="35" oninput="calcTravel()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="trav-terrain">Type de terrain</label>
+                <select class="select-ctrl" id="trav-terrain" onchange="calcTravel()">
+                  <option value="normal">Route / Terrain normal (×1)</option>
+                  <option value="difficult">Terrain difficile : neige, marais, sable, montagne (×2)</option>
+                </select>
+              </div>
+            </div>
+            <div class="observation-well" id="travel-output" style="font-size: 0.875rem; line-height: 1.55;"></div>
+          </article>
+
+          <!-- Règles d'encombrement, portées & forçage -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <article class="rule-card" data-search="forçage limites égo blessures structure body points">
+              <h3>Formules de Voyage &amp; Surrégime</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Mode</th>
+                      <th>Vitesse / Jour</th>
+                      <th>Forcer les limites (Coût)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>À pied</strong></td>
+                      <td style="font-family: var(--font-label);">5 km/h · (COR+End − Enc) × 5 km/j</td>
+                      <td><strong>3 Égo</strong> = +5 km · <strong>5 Égo</strong> = +1 km/h · À 0 Égo : <strong>1 Blessure Sup./km</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Monture</strong></td>
+                      <td style="font-family: var(--font-label);">(5 + Vit. Max) km/h · Vit. × 8 km/j</td>
+                      <td><strong>2 Égo</strong> = +10 km · <strong>4 Égo</strong> = +1 niveau Vit. · À 0 Égo : <strong>1 Trauma/km</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Véhicule</strong></td>
+                      <td style="font-family: var(--font-label);">10 × Niveau Vit. Max km/h</td>
+                      <td><strong>3 Body Points/h</strong> = +1 niveau Vit. · Sinon <strong>1 Dégât Structure/km</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="rule-card" data-search="encombrement poids 5kg soulever body lift portée tactique 2m">
+              <h3>Encombrement, Port de Charge &amp; Portées Tactiques</h3>
+              <ul class="rule-body">
+                <li><strong>Petits objets accumulés</strong> : tout lot d'objets sans encombrement individuel atteignant <strong>5 kg</strong> équivaut à <strong>Encombrement (1)</strong>.</li>
+                <li><strong>Soulèvement prolongé (Body Lift)</strong> : porter un total d'encombrement supérieur à <strong>2 × (COR+Force)</strong> coûte un nombre d'<strong>Égo égal à l'excédent par heure</strong> de marche.</li>
+                <li><strong>Repères de portée tactique</strong> : Défense de Groupe à <strong>2 m</strong> max ; Désarmement projette à <strong>(Déclencheurs) m</strong> ; Jambe amputée sans prothèse = <strong>1 m / Round</strong> ; Cible à couvert de 1/2, 1/4 ou 1/8 ajoute respectivement <strong>+1, +2 ou +4</strong> en Difficulté de Tir Visé.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 05 : ENVIRONNEMENT, SURVIE & DANGERS -->
+      <section class="rule-section" data-section="environnement" id="sec-environnement">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">MODULE 05 · CLIMAT, PRIVATION &amp; HAZARDS</span>
+            <h2 class="section-title">Environnement, Survie &amp; Dangers Énergétiques</h2>
+          </div>
+          <span class="badge badge-mint">Météo · Sommeil · Faim · Quanta · Pétro</span>
+        </div>
+
+        <div class="split-grid-rev">
+          <!-- Simulateur Survie & Météo -->
+          <article class="rule-card" data-search="sommeil privation eau nourriture famine déshydratation météo froid polaire chaleur pluie vent neige">
+            <div class="rule-card-head">
+              <h3>Calculateur : Sommeil, Privation &amp; Climat</h3>
+              <span class="badge badge-brass" id="env-malus-badge">Inconfort 0D · Vision 0D</span>
+            </div>
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="env-end">COR+Endurance</label>
+                <input class="input-ctrl" type="number" id="env-end" min="1" max="12" value="5" oninput="calcEnv()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="env-will">PSY+Volonté/Foi</label>
+                <input class="input-ctrl" type="number" id="env-will" min="1" max="12" value="4" oninput="calcEnv()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="env-nofood">Jours sans manger</label>
+                <input class="input-ctrl" type="number" id="env-nofood" min="0" max="30" value="0" oninput="calcEnv()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="env-nowater">Jours sans boire</label>
+                <input class="input-ctrl" type="number" id="env-nowater" min="0" max="10" value="0" oninput="calcEnv()">
+              </div>
+            </div>
+
+            <span class="field-label">Conditions météorologiques actives</span>
+            <div class="check-grid" id="weather-grid">
+              <label class="check-chip"><span>Froid (pas de régén. Égo)</span><input type="checkbox" data-disc="1" data-vis="0" onchange="calcEnv()"><span class="mod">−1D Inc.</span></label>
+              <label class="check-chip"><span>Polaire (−1 Égo/jour)</span><input type="checkbox" data-disc="2" data-vis="0" onchange="calcEnv()"><span class="mod">−2D Inc.</span></label>
+              <label class="check-chip"><span>Chaleur modérée / extrême</span><input type="checkbox" data-disc="1" data-vis="0" onchange="calcEnv()"><span class="mod">−1D/−2D</span></label>
+              <label class="check-chip"><span>Pluie battante</span><input type="checkbox" data-disc="1" data-vis="1" onchange="calcEnv()"><span class="mod">−1D I/V</span></label>
+              <label class="check-chip"><span>Brouillard épais</span><input type="checkbox" data-disc="0" data-vis="2" onchange="calcEnv()"><span class="mod">−2D Vis.</span></label>
+              <label class="check-chip"><span>Chute de neige (Difficile)</span><input type="checkbox" data-disc="1" data-vis="1" onchange="calcEnv()"><span class="mod">−1D I/V</span></label>
+              <label class="check-chip"><span>Tempête / Vent violent</span><input type="checkbox" data-disc="2" data-vis="0" onchange="calcEnv()"><span class="mod">−1D à −3D</span></label>
+            </div>
+
+            <div class="observation-well" id="env-output" style="font-size: 0.85rem; line-height: 1.55;"></div>
+          </article>
+
+          <!-- Dangers Énergétiques & Équipements -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <article class="rule-card" data-search="énergie quantum qt e-cube électrocution pétro réservoir charbon machine à vapeur explosion">
+              <div class="rule-card-head">
+                <h3>Dangers Énergétiques : Électricité, Pétro &amp; Charbon</h3>
+                <span class="badge badge-coral">Explosions &amp; Arcs</span>
+              </div>
+              <ul class="rule-body">
+                <li><strong>Quanta (Qt) &amp; Électrocution</strong> : 1 E-Cube = <strong>120 Qt</strong> (1 Qt = 1 CD ; cube neuf = 1 000 CD). Transfert Tech IV / V / VI = 1 Qt par <strong>heure / minute / seconde</strong>. Extraire une cellule interne : <em>INT+Ingénierie (2 / 4 / 8)</em>. Un <strong>Botch</strong> sans isolation inflige <strong>Étourdi (Qt / 10 arrondi sup.)</strong> + <strong>1 Traumatisme par tranche de 12 Égo</strong> subis.</li>
+                <li><strong>Pétro (1L = 15 CD · Afrique 4L = 1 Dinar)</strong> : 5L = Enc. 1. Un réservoir <em>pressurisé</em> recevant <strong>4+ Dégâts</strong> explose après <strong>1D6 Rounds</strong> (Dégâts = Litres, max 25, Explosif, Incendiaire). Un réservoir <em>standard</em> se perce à 4+ Dégâts et explose sur <strong>6</strong> ou contact avec flamme (Dégâts = Litres / 2, max 20).</li>
+                <li><strong>Charbon (4kg = 1 CD) &amp; Vapeur</strong> : chauffe en <em>5 × Capacité min</em>, alimenté toutes les <em>10 × Cap. min</em>. Boucher les valves (Action complexe, <em>Cap.</em> Succès) fait exploser la chaudière après <em>Cap.</em> Rounds (<strong>Dégâts = 2 × Capacité</strong>, max 15).</li>
+              </ul>
+            </article>
+
+            <article class="rule-card" data-search="équipement survie tagalmast fourrures imperméable lunettes polarisées raquettes alcool">
+              <h3>Équipement de Survie &amp; Alcool</h3>
+              <ul class="rule-body">
+                <li><strong>Fourrures d'hiver / Tagalmast / Imperméable / Raquettes</strong> : neutralisent les pénalités de Froid, Chaleur désertique + essaims, Pluie/Vent ou Neige profonde.</li>
+                <li><strong>Lunettes polarisées</strong> : annulent l'éblouissement et révèlent les poches de Distorsion (<em>Warpage</em>) comme un halo chatoyant.</li>
+                <li><strong>Alcool</strong> : ignore jusqu'à sa <em>Puissance</em> en malus d'Inconfort pendant <em>Puissance</em> heures ; mais en condition Froide ou Polaire, fait perdre un montant d'<strong>Égo supplémentaire égal à sa Puissance</strong> par jour.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 06 : POURSUITES & VÉHICULES -->
+      <section class="rule-section" data-section="poursuites" id="sec-poursuites">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">MODULE 06 · MOBILITÉ SOUS PRESSION</span>
+            <h2 class="section-title">Poursuites à pied &amp; Modifications de Véhicules</h2>
+          </div>
+          <span class="badge">COR+Athlétisme · Écart de 5 Succès</span>
+        </div>
+
+        <div class="split-grid">
+          <!-- Tracker de Poursuite Interactif -->
+          <article class="rule-card" data-search="poursuite chase athlétisme endurance écart 5 succès">
+            <div class="rule-card-head">
+              <h3>Tracker de Poursuite à Pied</h3>
+              <span class="badge badge-brass" id="chase-round-badge">Jet n° 0</span>
+            </div>
+            <p class="rule-body" style="font-size: 0.875rem;">
+              Conflit cumulatif de <strong>COR+Athlétisme</strong> : les <strong>Déclencheurs valent 2 Succès</strong>. Tous les <strong>3 jets</strong>, chaque coureur lance <strong>COR+Endurance (4)</strong> (échec = <strong>−2D</strong> en Athlétisme ; jusqu'à 2 Égo dépensables pour +1D/pt). Victoire dès qu'un écart de <strong>5 Succès</strong> est atteint.
+            </p>
+            <div class="chase-bar">
+              <div class="chase-side">
+                <span class="field-label">Poursuivant</span>
+                <div class="chase-score" id="chase-hunter">0</div>
+                <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+                  <button type="button" class="btn btn-sm" onclick="addChase('hunter', 1)">+1 Succès</button>
+                  <button type="button" class="btn btn-sm badge-brass" onclick="addChase('hunter', 2)">+1 Décl. (2)</button>
+                </div>
+              </div>
+              <div style="text-align: center;">
+                <span class="field-label">Écart</span>
+                <div class="chase-score" id="chase-diff" style="color: var(--primary);">0</div>
+                <button type="button" class="btn btn-sm" onclick="nextChaseRoll()">+1 Tour</button>
+              </div>
+              <div class="chase-side">
+                <span class="field-label">Proie / Fuyard</span>
+                <div class="chase-score" id="chase-prey">0</div>
+                <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+                  <button type="button" class="btn btn-sm" onclick="addChase('prey', 1)">+1 Succès</button>
+                  <button type="button" class="btn btn-sm badge-brass" onclick="addChase('prey', 2)">+1 Décl. (2)</button>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="status-note" id="chase-status">En attente du premier jet de COR+Athlétisme.</span>
+              <button type="button" class="btn btn-sm" onclick="resetChase()">Réinitialiser la poursuite</button>
+            </div>
+          </article>
+
+          <!-- Véhicules & Modifications -->
+          <article class="rule-card" data-search="véhicules modifications chenilles tracks réservoir blindé efficacité groupement rendement">
+            <div class="rule-card-head">
+              <h3>Modifications de Véhicules &amp; Énergie</h3>
+              <span class="badge">Slots &amp; Artisanat</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Modification</th>
+                    <th>Slots</th>
+                    <th>Effet &amp; Coût technique</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-search="chenilles tracks sable neige terrain normal">
+                    <td><strong>Chenilles (Tracks)</strong></td>
+                    <td style="font-family: var(--font-label);">1 Slot</td>
+                    <td>Sable et neige comptent comme <strong>terrain normal</strong>. Requiert <em>10 × Structure</em> kg de ferraille de même Tech, 5 semaines (−1 sem/Décl. sur <em>AGI+Artisanat</em> ou <em>INT+Ingénierie</em>, min 1).</td>
+                  </tr>
+                  <tr data-search="réservoir blindé plated tank armure pétro">
+                    <td><strong>Réservoir blindé</strong></td>
+                    <td style="font-family: var(--font-label);">1 Slot</td>
+                    <td>Confère <strong>Armure (2)</strong> au réservoir uniquement ; Encombrement +1. Indissociable du réservoir modifié.</td>
+                  </tr>
+                  <tr data-search="efficacité énergétique consommation -20%">
+                    <td><strong>Efficacité énergétique</strong></td>
+                    <td style="font-family: var(--font-label);">1 Slot</td>
+                    <td>Réduit la consommation d'électricité, Pétro ou charbon de <strong>−20 %</strong> (cumulable par addition).</td>
+                  </tr>
+                  <tr data-search="groupement stockage +100%">
+                    <td><strong>Groupement (Stockage)</strong></td>
+                    <td style="font-family: var(--font-label);">2 Slots</td>
+                    <td><strong>+100 %</strong> capacité de stockage (cellules/réservoir à acheter séparément), Encombrement <strong>+50 %</strong> (arrondi sup.).</td>
+                  </tr>
+                  <tr data-search="rendement amélioré dégâts +10%">
+                    <td><strong>Rendement amélioré</strong></td>
+                    <td style="font-family: var(--font-label);">1 Slot</td>
+                    <td>Pour armes énergétiques : <strong>+10 % Dégâts</strong> et <strong>+10 % Consommation</strong> (arrondi sup.).</td>
+                  </tr>
+                  <tr data-search="charge rapide nouveau connecteur">
+                    <td><strong>Charge rapide / Connecteur</strong></td>
+                    <td style="font-family: var(--font-label);">0–1 Slot</td>
+                    <td><strong>Charge rapide</strong> (1 Slot) : transfère les Qt au rythme de Tech +1. <strong>Nouveau connecteur</strong> : 1 Slot pour ajouter, 0 Slot pour remplacer.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- MODULE 07 : POTENTIELS, BRÛLURE & DYNAMIQUE DE GROUPE -->
+      <section class="rule-section" data-section="potentiels" id="sec-potentiels">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">MODULE 07 · SINGULARITÉS, SEPSIS &amp; COHÉSION</span>
+            <h2 class="section-title">Potentiels, Brûlure (Burn) &amp; Règles de Groupe</h2>
+          </div>
+          <span class="badge badge-brass">Potentiels · Sevrage · Cicatrices · Infamie</span>
+        </div>
+
+        <div class="card-grid">
+          <article class="rule-card" data-search="potentiels ascétisme héritages legacies création xp">
+            <div class="rule-card-head">
+              <h3>Potentiels &amp; Héritages</h3>
+              <span class="badge">Avantages uniques</span>
+            </div>
+            <p class="rule-body">
+              Les <strong>Potentiels</strong> distinguent un personnage au-delà de ses Attributs et Compétences. Ils s'acquièrent à la création (ou avec l'XP) et interagissent souvent avec les <strong>Héritages (Legacies)</strong> (max 3 par personnage, ex. <em>Heritage</em>, <em>Experienced</em> +2 niveaux, <em>Vigilant</em> +1, <em>Programmed</em> +1).
+            </p>
+            <div class="rule-formula">Exemple — Ascétisme : annule 1 niveau d'Inconfort (faim/soif) et +1 semaine/niveau avant perte de COR par famine.</div>
+          </article>
+
+          <article class="rule-card" data-search="brûlure burn bion glory soulagement tentation craving sevrage withdrawal">
+            <div class="rule-card-head">
+              <h3>La Brûlure (Burn) : Soulagement, Tentation &amp; Sevrage</h3>
+              <span class="badge badge-coral">Addiction &amp; Éveil</span>
+            </div>
+            <ul class="rule-body">
+              <li><strong>Soulagement (Relief)</strong> : durant les phases d'<em>Intoxication</em> et de <em>Stimulus</em>, ignore tous les malus d'Épuisement et d'Inconfort (faim/soif) tout en régénérant l'Égo. Avec du <strong>Bion</strong> ou de la <strong>Glory</strong>, l'Intoxication restaure <strong>1/4 de la limite naturelle de sommeil / heure</strong>.</li>
+              <li><strong>Tentation (Craving)</strong> : si Sporulation &gt; 0, résister à une prise exige <strong>Défense Mentale (⌈Sporulation / 2⌉)</strong>. Chaque Déclencheur immunise <strong>1 jour</strong> de plus ; consommer immunise <strong>2 × Puissance</strong> jours.</li>
+              <li><strong>Sevrage (Withdrawal)</strong> : si Sporulation &gt; 50 % du max, résiste pendant <em>COR+Résistance</em> jours ; puis subit <strong>−1D cumulatif</strong> tous les <em>COR+Résistance</em> jours sans dose. Passé <strong>−4D</strong>, le sevrage cesse jusqu'à la prochaine rechute.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card" data-search="groupe alignement constellation cicatrices scars infamie collectif culte">
+            <div class="rule-card-head">
+              <h3>Alignements, Constellations, Cicatrices &amp; Infamie</h3>
+              <span class="badge badge-mint">Dynamique de groupe</span>
+            </div>
+            <ul class="rule-body">
+              <li><strong>Alignement (6 choix)</strong> : Ambition, Loyauté, Hasard, Destin, Dogme, Vengeance. Chaque jalon accompli restaure <strong>+3 Égo</strong> à tout le groupe. Si tous les Concepts sont en <em>Affinité</em>, une <strong>Constellation</strong> se forme (bonus majeurs ; mais un nouvel arrivant en <em>Aversion</em> triple les pénalités !).</li>
+              <li><strong>Cicatrices (Scars)</strong> : +1 Cicatrice par jalon d'Alignement. Dépense : <strong>1 Cicatrice = +1 Égo</strong> · <strong>2 Cicatrices = +Infamie à un Historique</strong> · <strong>3 Cicatrices = +1 Déclencheur</strong> sur un jet réussi.</li>
+              <li><strong>Infamie (0–6)</strong> : progresse dès que les Cicatrices dépensées dépassent <strong>10 × rang suivant</strong> (ou <strong>8 × rang</strong> pour un Collectif de Culte, dont les Ressources gagnent +Infamie max 6).</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span>Codex KatharSys — Aide de jeu interactive conçue pour le Maître de Jeu et les joueurs de Degenesis.</span>
+      <span>Sources : règles du système KatharSys &amp; supplément <em>Artifacts</em> (chapitres Héritages, Cicatrices, Survie, Santé, Combat, Énergie, Potentiels).</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+// Standalone hosting: save only this guide's local session in this browser.
+if (!window.notebookAppApi) window.notebookAppApi = {
+  async getAppState() { try { return JSON.parse(localStorage.getItem('karic-degenesis-codex-v1') || 'null'); } catch { return null; } },
+  async setAppState(state) { localStorage.setItem('karic-degenesis-codex-v1', JSON.stringify(state)); },
+  notifyAppReady() {}
+};
+</script>
+<script>
+    const DEFAULT_STATE = {
+      gauges: {
+        ego: 10,
+        egoMax: 10,
+        spore: 0,
+        sporeMax: 12,
+        flesh: 0,
+        fleshMax: 6,
+        trauma: 0,
+        traumaMax: 6
+      },
+      malus: {
+        discomfort: 0,
+        vision: 0
+      },
+      complications: [],
+      chase: {
+        hunter: 0,
+        prey: 0,
+        rolls: 0
+      },
+      sim: {
+        attr: 3,
+        skill: 3,
+        mod: 0,
+        diff: 2,
+        ego: 0,
+        scars: 0,
+        applyMalus: `none`
+      },
+      activeCategory: `all`,
+      searchQuery: ``
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let saveTimeoutId = null;
+
+    function setStatusText(msg) {
+      const badge = document.getElementById(`save-status-badge`);
+      if (badge) badge.textContent = msg;
+    }
+
+    async function persistState() {
+      if (saveTimeoutId) clearTimeout(saveTimeoutId);
+      setStatusText(`Sauvegarde…`);
+      saveTimeoutId = setTimeout(async () => {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+            await window.notebookAppApi.setAppState(appState);
+          }
+          setStatusText(`Enregistré sur cet appareil`);
+        } catch (err) {
+          setStatusText(`Session locale`);
+        }
+      }, 150);
+    }
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function renderGauges() {
+      const g = appState.gauges;
+      const egoEl = document.getElementById(`val-ego`);
+      const egoBar = document.getElementById(`bar-ego`);
+      const egoNote = document.getElementById(`note-ego`);
+      if (egoEl && egoBar && egoNote) {
+        egoEl.textContent = `${g.ego} / ${g.egoMax}`;
+        egoBar.style.width = `${clamp((g.ego / Math.max(1, g.egoMax)) * 100, 0, 100)}%`;
+        egoNote.textContent = g.ego === 0 ? `Zéro Absolu / Inconscient` : `Réserve active`;
+      }
+
+      const sporeEl = document.getElementById(`val-spore`);
+      const sporeBar = document.getElementById(`bar-spore`);
+      const sporeNote = document.getElementById(`note-spore`);
+      if (sporeEl && sporeBar && sporeNote) {
+        sporeEl.textContent = `${g.spore} / ${g.sporeMax}`;
+        sporeBar.style.width = `${clamp((g.spore / Math.max(1, g.sporeMax)) * 100, 0, 100)}%`;
+        const cravingDiff = Math.ceil(g.spore / 2);
+        const halfLimit = g.spore > g.sporeMax / 2;
+        sporeNote.textContent = halfLimit
+          ? `Seuil Sevrage · Tentation Diff ${cravingDiff}`
+          : `Tentation : Diff ${cravingDiff}`;
+      }
+
+      const fleshEl = document.getElementById(`val-flesh`);
+      const fleshBar = document.getElementById(`bar-flesh`);
+      const fleshNote = document.getElementById(`note-flesh`);
+      if (fleshEl && fleshBar && fleshNote) {
+        fleshEl.textContent = `${g.flesh} / ${g.fleshMax}`;
+        fleshBar.style.width = `${clamp((g.flesh / Math.max(1, g.fleshMax)) * 100, 0, 100)}%`;
+        fleshNote.textContent = g.flesh >= g.fleshMax ? `Saturé → bascule en Trauma` : (g.flesh > 0 ? `Blessé léger` : `Intact`);
+      }
+
+      const trEl = document.getElementById(`val-trauma`);
+      const trBar = document.getElementById(`bar-trauma`);
+      const trNote = document.getElementById(`note-trauma`);
+      if (trEl && trBar && trNote) {
+        trEl.textContent = `${g.trauma} / ${g.traumaMax}`;
+        trBar.style.width = `${clamp((g.trauma / Math.max(1, g.traumaMax)) * 100, 0, 100)}%`;
+        const infDiff = Math.floor(g.trauma / 2);
+        trNote.textContent = g.trauma >= g.traumaMax ? `Mort : Traumatismes au maximum` : `Infection : Diff ${infDiff}`;
+      }
+
+      const discSel = document.getElementById(`malus-discomfort`);
+      const visSel = document.getElementById(`malus-vision`);
+      if (discSel) discSel.value = String(appState.malus.discomfort);
+      if (visSel) visSel.value = String(appState.malus.vision);
+
+      const maxEgoInp = document.getElementById(`gauge-max-ego`);
+      const maxSporeInp = document.getElementById(`gauge-max-spore`);
+      if (maxEgoInp) maxEgoInp.value = g.egoMax;
+      if (maxSporeInp) maxSporeInp.value = g.sporeMax;
+
+      const alertBadge = document.getElementById(`char-alert-badge`);
+      if (alertBadge) {
+        if (g.trauma >= g.traumaMax || g.ego === 0) {
+          alertBadge.className = `badge badge-coral`;
+          alertBadge.textContent = g.trauma >= g.traumaMax ? `Mort : Traumatismes au maximum` : `Alerte : 0 Égo`;
+        } else if (g.spore > g.sporeMax / 2 || appState.malus.discomfort >= 3 || appState.malus.vision >= 3) {
+          alertBadge.className = `badge badge-brass`;
+          alertBadge.textContent = `Sous contrainte`;
+        } else {
+          alertBadge.className = `badge badge-mint`;
+          alertBadge.textContent = `État stable`;
+        }
+      }
+
+      renderComplications();
+    }
+
+    function adjustGauge(key, delta) {
+      const g = appState.gauges;
+      const maxKey = `${key}Max`;
+      const maxVal = g[maxKey] || 12;
+      g[key] = clamp((g[key] || 0) + delta, 0, maxVal);
+      renderGauges();
+      updateDicePreview();
+      persistState();
+    }
+
+    function updateGaugeMax(maxKey, rawVal) {
+      const val = clamp(parseInt(rawVal, 10) || 6, 2, 30);
+      appState.gauges[maxKey] = val;
+      if (maxKey === `egoMax`) appState.gauges.ego = clamp(appState.gauges.ego, 0, val);
+      if (maxKey === `sporeMax`) appState.gauges.spore = clamp(appState.gauges.spore, 0, val);
+      renderGauges();
+      persistState();
+    }
+
+    function setMalus(type, rawVal) {
+      appState.malus[type] = clamp(parseInt(rawVal, 10) || 0, 0, 4);
+      updateDicePreview();
+      renderGauges();
+      persistState();
+    }
+
+    function toggleComplication(name) {
+      const idx = appState.complications.indexOf(name);
+      if (idx === -1) {
+        appState.complications.push(name);
+      } else {
+        appState.complications.splice(idx, 1);
+      }
+      renderComplications();
+      persistState();
+    }
+
+    function renderComplications() {
+      const list = document.getElementById(`active-comp-list`);
+      const count = document.getElementById(`active-comp-count`);
+      if (!list || !count) return;
+      count.textContent = `${appState.complications.length} actif${appState.complications.length > 1 ? `s` : ``}`;
+      if (appState.complications.length === 0) {
+        list.innerHTML = `<span style="color: var(--on-surface-variant); font-size: 0.85rem;">Aucune complication en cours. Utilisez les boutons du Module 03 pour en épingler ici.</span>`;
+        return;
+      }
+      list.innerHTML = appState.complications.map(c =>
+        `<button type="button" class="badge badge-coral" style="cursor: pointer;" onclick="toggleComplication('${c.replace(/'/g, `\\'`)}')" title="Cliquer pour retirer">${c} ×</button>`
+      ).join(``);
+    }
+
+    function getCurrentPool() {
+      const attrEl = document.getElementById(`sim-attr`);
+      const skillEl = document.getElementById(`sim-skill`);
+      const modEl = document.getElementById(`sim-mod`);
+      const diffEl = document.getElementById(`sim-diff`);
+      const egoEl = document.getElementById(`sim-ego`);
+      const scarsEl = document.getElementById(`sim-scars`);
+      const malusEl = document.getElementById(`sim-apply-malus`);
+
+      const attr = parseInt(attrEl ? attrEl.value : 3, 10) || 0;
+      const skill = parseInt(skillEl ? skillEl.value : 3, 10) || 0;
+      const mod = parseInt(modEl ? modEl.value : 0, 10) || 0;
+      const diff = clamp(parseInt(diffEl ? diffEl.value : 2, 10) || 1, 1, 20);
+      const ego = clamp(parseInt(egoEl ? egoEl.value : 0, 10) || 0, 0, 3);
+      const scars = parseInt(scarsEl ? scarsEl.value : 0, 10) || 0;
+      const applyMalus = malusEl ? malusEl.value : `none`;
+
+      let sheetMalus = 0;
+      if (applyMalus === `discomfort`) sheetMalus = appState.malus.discomfort;
+      if (applyMalus === `vision`) sheetMalus = appState.malus.vision;
+      if (applyMalus === `both`) sheetMalus = appState.malus.discomfort + appState.malus.vision;
+
+      appState.sim = { attr, skill, mod, diff, ego, scars, applyMalus };
+
+      const pool = Math.max(0, attr + skill + mod + ego - sheetMalus);
+      return { pool, diff, ego, scars, sheetMalus };
+    }
+
+    function updateDicePreview() {
+      const { pool, sheetMalus } = getCurrentPool();
+      const badge = document.getElementById(`dice-pool-badge`);
+      if (badge) {
+        badge.textContent = sheetMalus > 0 ? `Réserve : ${pool}D (−${sheetMalus}D fiche)` : `Réserve : ${pool}D`;
+      }
+      persistState();
+    }
+
+    function rollKatharsys() {
+      const { pool, diff, ego, scars } = getCurrentPool();
+      const tray = document.getElementById(`dice-tray`);
+      const sucEl = document.getElementById(`res-successes`);
+      const trigEl = document.getElementById(`res-triggers`);
+      const verdEl = document.getElementById(`res-verdict`);
+      const detEl = document.getElementById(`res-detail`);
+      if (!tray || !sucEl || !trigEl || !verdEl || !detEl) return;
+
+      if (pool <= 0) {
+        tray.innerHTML = `<span class="coord-label" style="color: var(--error);">Réserve réduite à 0D — test impossible sans bonus ni dépense d'Égo.</span>`;
+        sucEl.textContent = `0`;
+        trigEl.textContent = `0`;
+        verdEl.textContent = `Impossible`;
+        verdEl.style.color = `var(--error)`;
+        return;
+      }
+
+      const rolls = [];
+      const rolledDice = Math.min(12, pool);
+      const automaticSuccesses = Math.max(0, pool - 12);
+      let successes = automaticSuccesses;
+      let triggers = 0;
+      let ones = 0;
+
+      for (let i = 0; i < rolledDice; i++) {
+        const face = Math.floor(Math.random() * 6) + 1;
+        rolls.push(face);
+        if (face >= 4) successes++;
+        if (face === 6) triggers++;
+        if (face === 1) ones++;
+      }
+
+      const passed = successes >= diff;
+      const bonusTriggers = passed ? scars : 0;
+      const totalTriggers = triggers + bonusTriggers;
+      const isBotch = !passed && ones > successes;
+
+      tray.innerHTML = (automaticSuccesses > 0 ? `<span class="coord-label">${automaticSuccesses} succès automatique(s)</span>` : ``) + rolls.map(r => {
+        let cls = `die-face`;
+        if (r === 6) cls += ` is-trigger`;
+        else if (r >= 4) cls += ` is-success`;
+        else if (r === 1) cls += ` is-one`;
+        return `<span class="${cls}" aria-label="Dé ${r}">${r}</span>`;
+      }).join(``);
+
+      sucEl.textContent = `${successes} / ${diff}`;
+      trigEl.textContent = `${totalTriggers}`;
+
+      if (isBotch) {
+        verdEl.textContent = `Botch !`;
+        verdEl.style.color = `var(--error)`;
+        detEl.innerHTML = `<strong>Échec Critique :</strong> ${successes} Succès sur ${diff} requis et <strong>${ones} face(s) « 1 »</strong> (&gt; Succès). Le MJ applique une complication majeure.`;
+      } else if (passed) {
+        verdEl.textContent = `Réussite`;
+        verdEl.style.color = `var(--positive)`;
+        const scarNote = bonusTriggers > 0 ? ` (dont +${bonusTriggers} via Cicatrices)` : ``;
+        const egoNote = ego > 0 ? ` Dépense d'Égo incluse (+${ego}D).` : ``;
+        detEl.innerHTML = `<strong>Test réussi</strong> avec ${successes} Succès (seuil ${diff}) et <strong>${totalTriggers} Déclencheur(s)</strong>${scarNote}.${egoNote}`;
+      } else {
+        verdEl.textContent = `Échec`;
+        verdEl.style.color = `var(--on-surface-variant)`;
+        detEl.innerHTML = `<strong>Échec simple :</strong> ${successes} Succès obtenus sur ${diff} requis (${ones} face(s) « 1 », pas de Botch).`;
+      }
+    }
+
+    function calcCover() {
+      const aimSel = document.getElementById(`aim-size`);
+      const matSel = document.getElementById(`cover-mat`);
+      const thickInp = document.getElementById(`cover-thick`);
+      const dmgInp = document.getElementById(`cover-dmg`);
+      const out = document.getElementById(`cover-output`);
+      if (!aimSel || !matSel || !thickInp || !dmgInp || !out) return;
+
+      const aimMod = parseInt(aimSel.value, 10) || 0;
+      const parts = matSel.value.split(`,`);
+      const armor = parseInt(parts[0], 10) || 1;
+      const structPer10 = parseInt(parts[1], 10) || 5;
+      const thick = clamp(parseInt(thickInp.value, 10) || 10, 1, 500);
+      const dmg = clamp(parseInt(dmgInp.value, 10) || 1, 1, 100);
+
+      const slices = thick / 10;
+      const totalStruct = Math.max(1, Math.round(structPer10 * slices));
+      const afterArmor = Math.max(0, dmg - armor);
+      const pierced = afterArmor > totalStruct;
+      const remainingDmg = pierced ? afterArmor - totalStruct : 0;
+
+      out.innerHTML =
+        `<div><strong>Modificateur de Tir Visé :</strong> +${aimMod} à la Difficulté (+ Défense Passive cible).</div>` +
+        `<div><strong>Résistance du couvert (${thick} cm) :</strong> Armure ${armor} · Structure ${totalStruct} PS.</div>` +
+        `<div><strong>Impact sur le couvert :</strong> ${afterArmor} dégâts après Armure → ` +
+        (pierced
+          ? `<span style="color: var(--error);">COUVERT PERCÉ ! ${remainingDmg} Dégât(s) traversent vers la cible.</span>`
+          : `<span style="color: var(--positive);">Le couvert résiste (${Math.max(0, totalStruct - afterArmor)} PS restants).</span>`) +
+        `</div>`;
+    }
+
+    function calcFlight() {
+      const grid = document.getElementById(`flight-factors-grid`);
+      const deadInp = document.getElementById(`flight-dead`);
+      const badge = document.getElementById(`flight-diff-badge`);
+      if (!grid || !deadInp || !badge) return;
+
+      let total = 1;
+      const boxes = grid.querySelectorAll(`input[type="checkbox"]`);
+      boxes.forEach(cb => {
+        if (cb.checked) total += parseInt(cb.dataset.mod || 0, 10);
+      });
+      const dead = clamp(parseInt(deadInp.value, 10) || 0, 0, 20);
+      total += dead;
+      const finalDiff = Math.max(1, total);
+      badge.textContent = `Diff. totale : ${finalDiff}`;
+    }
+
+    function calcTravel() {
+      const modeEl = document.getElementById(`trav-mode`);
+      const statEl = document.getElementById(`trav-stat`);
+      const encEl = document.getElementById(`trav-enc`);
+      const distEl = document.getElementById(`trav-dist`);
+      const terrEl = document.getElementById(`trav-terrain`);
+      const lblStat = document.getElementById(`lbl-trav-stat`);
+      const out = document.getElementById(`travel-output`);
+      if (!modeEl || !statEl || !encEl || !distEl || !terrEl || !out) return;
+
+      const mode = modeEl.value;
+      const stat = clamp(parseInt(statEl.value, 10) || 1, 1, 20);
+      const encOrSpeed = clamp(parseInt(encEl.value, 10) || 0, 0, 20);
+      const rawDist = clamp(parseInt(distEl.value, 10) || 1, 1, 2000);
+      const isDiff = terrEl.value === `difficult`;
+      const effectiveDist = isDiff ? rawDist * 2 : rawDist;
+
+      let speedKmh = 5;
+      let dailyKm = 20;
+      let pushNote = ``;
+
+      if (mode === `foot`) {
+        if (lblStat) lblStat.textContent = `COR + Endurance`;
+        speedKmh = 5;
+        dailyKm = Math.max(5, (stat - encOrSpeed) * 5);
+        const extraKm = Math.max(0, effectiveDist - dailyKm);
+        const egoNeeded = Math.ceil(extraKm / 5) * 3;
+        pushNote = extraKm > 0
+          ? `Dépassement de <strong>${extraKm} km</strong> → forcer coûte <strong>${egoNeeded} Égo</strong> (ou ${extraKm} Blessures Sup. à 0 Égo).`
+          : `Trajet couvert en une journée normale sans dépenser d'Égo.`;
+      } else if (mode === `mount`) {
+        if (lblStat) lblStat.textContent = `Vitesse Max monture`;
+        speedKmh = 5 + stat;
+        dailyKm = speedKmh * 8;
+        const extraKm = Math.max(0, effectiveDist - dailyKm);
+        const egoNeeded = Math.ceil(extraKm / 10) * 2;
+        pushNote = extraKm > 0
+          ? `Dépassement de <strong>${extraKm} km</strong> → forcer la monture coûte <strong>${egoNeeded} Égo</strong> (ou ${extraKm} Traumatismes à 0 Égo).`
+          : `Trajet couvert sans surmener la monture.`;
+      } else {
+        if (lblStat) lblStat.textContent = `Niveau Vitesse Max (1–6)`;
+        speedKmh = 10 * stat;
+        dailyKm = speedKmh * 8;
+        pushNote = `Surrégime (+1 niveau vitesse) : <strong>3 Body Points / heure</strong> (sinon 1 Dégât Structure / km). Distance illimitée tant que le Pétro suit.`;
+      }
+
+      if (isDiff) speedKmh = Math.max(1, speedKmh / 2);
+      const hours = (rawDist / speedKmh).toFixed(1);
+
+      out.innerHTML =
+        `<div><strong>Vitesse effective :</strong> ${speedKmh} km/h · <strong>Distance comptabilisée :</strong> ${effectiveDist} km${isDiff ? ` (×2 terrain difficile)` : ``}.</div>` +
+        `<div><strong>Durée de trajet estimée :</strong> ${hours} heure(s) · <strong>Capacité journalière standard :</strong> ${dailyKm} km/j.</div>` +
+        `<div style="margin-top: var(--space-xs); color: var(--primary);">${pushNote}</div>`;
+    }
+
+    function calcEnv() {
+      const endEl = document.getElementById(`env-end`);
+      const willEl = document.getElementById(`env-will`);
+      const foodEl = document.getElementById(`env-nofood`);
+      const waterEl = document.getElementById(`env-nowater`);
+      const wGrid = document.getElementById(`weather-grid`);
+      const badge = document.getElementById(`env-malus-badge`);
+      const out = document.getElementById(`env-output`);
+      if (!endEl || !willEl || !foodEl || !waterEl || !wGrid || !badge || !out) return;
+
+      const end = clamp(parseInt(endEl.value, 10) || 1, 1, 12);
+      const will = clamp(parseInt(willEl.value, 10) || 1, 1, 12);
+      const noFood = clamp(parseInt(foodEl.value, 10) || 0, 0, 60);
+      const noWater = clamp(parseInt(waterEl.value, 10) || 0, 0, 20);
+
+      const sleepLimit = 24 + Math.min(end, will);
+      const foodPenalty = noFood >= 14 ? 0 : noFood;
+      const waterPenalty = noWater;
+
+      let wDisc = 0;
+      let wVis = 0;
+      wGrid.querySelectorAll(`input[type="checkbox"]`).forEach(cb => {
+        if (cb.checked) {
+          wDisc += parseInt(cb.dataset.disc || 0, 10);
+          wVis += parseInt(cb.dataset.vis || 0, 10);
+        }
+      });
+
+      const totalDisc = Math.min(4, foodPenalty + waterPenalty + wDisc);
+      const totalVis = Math.min(4, wVis);
+      const lostCorFood = Math.floor(noFood / 14);
+      const lostCorWater = Math.floor(noWater / 2);
+
+      badge.textContent = `Inconfort −${totalDisc}D · Vision −${totalVis}D`;
+
+      out.innerHTML =
+        `<div><strong>Limite naturelle d'éveil :</strong> ${sleepLimit} h (puis 1 Égo/h &amp; −1D ; à ${sleepLimit + 6} h : +1 Égo sup./h &amp; −2D).</div>` +
+        `<div><strong>Pools de Malus cumulés :</strong> Inconfort <strong>−${totalDisc}D</strong> (plafonné à −4D) · Vision <strong>−${totalVis}D</strong> (plafonné à −4D).</div>` +
+        `<div><strong>Privation :</strong> Famine : <strong>−${lostCorFood} COR</strong>${noFood >= 14 ? ` (malus d'inconfort faim/soif éteints)` : ``} · Déshydratation : <strong>−${lostCorWater} COR</strong> (${noWater >= 2 ? `danger mortel à 0 COR` : `−1 COR tous les 2 jours`}).</div>`;
+    }
+
+    function renderChase() {
+      const hEl = document.getElementById(`chase-hunter`);
+      const pEl = document.getElementById(`chase-prey`);
+      const dEl = document.getElementById(`chase-diff`);
+      const rEl = document.getElementById(`chase-round-badge`);
+      const sEl = document.getElementById(`chase-status`);
+      if (!hEl || !pEl || !dEl || !rEl || !sEl) return;
+
+      const { hunter, prey, rolls } = appState.chase;
+      const diff = Math.abs(hunter - prey);
+      hEl.textContent = hunter;
+      pEl.textContent = prey;
+      dEl.textContent = diff;
+      rEl.textContent = `Jet n° ${rolls}`;
+
+      if (diff >= 5) {
+        const winner = hunter > prey ? `Le Poursuivant attrape sa cible !` : `La Proie sème son poursuivant !`;
+        sEl.textContent = `${winner} (Écart ≥ 5 Succès)`;
+        sEl.style.color = `var(--positive)`;
+      } else if (rolls > 0 && rolls % 3 === 0) {
+        sEl.textContent = `3e jet atteint : test de COR+Endurance (Diff 4) requis pour les deux camps !`;
+        sEl.style.color = `var(--primary)`;
+      } else {
+        sEl.textContent = `Écart actuel : ${diff} / 5 Succès requis pour conclure la poursuite.`;
+        sEl.style.color = `var(--tertiary)`;
+      }
+    }
+
+    function addChase(side, amount) {
+      appState.chase[side] += amount;
+      renderChase();
+      persistState();
+    }
+
+    function nextChaseRoll() {
+      appState.chase.rolls += 1;
+      renderChase();
+      persistState();
+    }
+
+    function resetChase() {
+      appState.chase = { hunter: 0, prey: 0, rolls: 0 };
+      renderChase();
+      persistState();
+    }
+
+    function setCategoryFilter(cat, btn) {
+      appState.activeCategory = cat;
+      document.querySelectorAll(`.filter-pill`).forEach(el => el.classList.remove(`is-active`));
+      if (btn) btn.classList.add(`is-active`);
+      filterRules();
+      persistState();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById(`rule-search`);
+      if (inp) inp.value = ``;
+      appState.searchQuery = ``;
+      const allBtn = document.querySelector(`.filter-pill[data-cat="all"]`);
+      setCategoryFilter(`all`, allBtn);
+    }
+
+    function filterRules() {
+      const inp = document.getElementById(`rule-search`);
+      const q = (inp ? inp.value : ``).trim().toLowerCase();
+      appState.searchQuery = q;
+
+      const sections = document.querySelectorAll(`.rule-section`);
+      let visibleSections = 0;
+
+      sections.forEach(sec => {
+        const secCat = sec.dataset.section;
+        const catMatch = appState.activeCategory === `all` || appState.activeCategory === secCat;
+
+        if (!catMatch) {
+          sec.classList.add(`is-hidden`);
+          return;
+        }
+
+        if (!q) {
+          sec.classList.remove(`is-hidden`);
+          sec.querySelectorAll(`.rule-card, tbody tr`).forEach(item => item.classList.remove(`is-hidden`));
+          visibleSections++;
+          return;
+        }
+
+        let secHasMatch = false;
+        const items = sec.querySelectorAll(`.rule-card, tbody tr`);
+        items.forEach(item => {
+          const text = `${item.textContent || ``} ${item.dataset.search || ``}`.toLowerCase();
+          if (text.includes(q)) {
+            item.classList.remove(`is-hidden`);
+            secHasMatch = true;
+          } else {
+            item.classList.add(`is-hidden`);
+          }
+        });
+
+        const secTitleText = sec.querySelector(`.section-title`) ? sec.querySelector(`.section-title`).textContent.toLowerCase() : ``;
+        if (secTitleText.includes(q)) {
+          secHasMatch = true;
+          items.forEach(item => item.classList.remove(`is-hidden`));
+        }
+
+        if (secHasMatch) {
+          sec.classList.remove(`is-hidden`);
+          visibleSections++;
+        } else {
+          sec.classList.add(`is-hidden`);
+        }
+      });
+
+      const emptyEl = document.getElementById(`empty-search-state`);
+      if (emptyEl) {
+        if (visibleSections === 0) emptyEl.classList.add(`is-visible`);
+        else emptyEl.classList.remove(`is-visible`);
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer la réinitialisation ?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Réinitialiser la session`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser la session`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyStateToUI();
+      persistState();
+    }
+
+    function applyStateToUI() {
+      const s = appState.sim || DEFAULT_STATE.sim;
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal(`sim-attr`, s.attr);
+      setVal(`sim-skill`, s.skill);
+      setVal(`sim-mod`, s.mod);
+      setVal(`sim-diff`, s.diff);
+      setVal(`sim-ego`, s.ego);
+      setVal(`sim-scars`, s.scars);
+      setVal(`sim-apply-malus`, s.applyMalus);
+      setVal(`rule-search`, appState.searchQuery || ``);
+
+      const catBtn = document.querySelector(`.filter-pill[data-cat="${appState.activeCategory || `all`}"]`);
+      document.querySelectorAll(`.filter-pill`).forEach(el => el.classList.remove(`is-active`));
+      if (catBtn) catBtn.classList.add(`is-active`);
+
+      renderGauges();
+      renderChase();
+      updateDicePreview();
+      calcCover();
+      calcFlight();
+      calcTravel();
+      calcEnv();
+      filterRules();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async () => {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...DEFAULT_STATE,
+              ...saved,
+              gauges: { ...DEFAULT_STATE.gauges, ...(saved.gauges || {}) },
+              malus: { ...DEFAULT_STATE.malus, ...(saved.malus || {}) },
+              chase: { ...DEFAULT_STATE.chase, ...(saved.chase || {}) },
+              sim: { ...DEFAULT_STATE.sim, ...(saved.sim || {}) },
+              complications: Array.isArray(saved.complications) ? saved.complications : []
+            };
+          }
+        }
+      } catch (err) {
+        setStatusText(`Session locale`);
+      }
+
+      applyStateToUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d27161df811dfe',t:'MTc5NzgwOTUxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d27161df811dfe',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

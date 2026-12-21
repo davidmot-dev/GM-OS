@@ -1,0 +1,7 @@
+interface:
+  display_name: Publier sur Cloudflare
+  short_description: Sous-sites et accès privés
+  default_prompt: Construis et publie ce sous-site sur le Worker Cloudflare
+    existant, en préservant les accès privés.
+policy:
+  allow_implicit_invocation: true

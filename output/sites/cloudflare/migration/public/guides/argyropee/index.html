@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Argyropée — Précis Interactif des Règles &amp; du Moteur de Jeu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="assets/lucide.min.js"></script>
+  <script src="assets/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Semantic */
+      --positive: #1f6b48;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape (Broadsheet square corners) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.4rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      text-align: left;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.18;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    .lede {
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Broadsheet Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+      margin-top: var(--space-lg);
+    }
+    .masthead-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .masthead-nav a:hover,
+    .masthead-nav a.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Key figures strip (Broadsheet columns with hairlines) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+    .kpi-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    /* Sections */
+    .rule-section {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Two-column editorial + workbench split */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .editorial-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Filled newsprint object (used sparingly for interactive workbenches) */
+    .workbench {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .workbench-dense {
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .workbench-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+      max-width: 52ch;
+    }
+
+    /* Tables (Broadsheet rules only) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.95rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-ink);
+    }
+    table.broadsheet-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table .num {
+      text-align: right;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+    table.broadsheet-table tr.is-highlighted td {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Controls & Forms */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 140px;
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    input[type="text"],
+    input[type="number"],
+    select {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: 2rem;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Buttons (square, Broadsheet) */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.7rem 1.15rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-toggle {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-toggle.is-selected {
+      background: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Checkbox inline */
+    .check-field {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .check-field input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Dice readout */
+    .dice-stage {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+    }
+    .die-face {
+      width: 78px;
+      height: 78px;
+      border: 2px solid var(--on-surface);
+      display: grid;
+      place-items: center;
+      background: var(--background);
+      position: relative;
+    }
+    .die-face-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 2.25rem;
+      line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .die-face-sub {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      position: absolute;
+      bottom: 4px;
+    }
+    .verdict-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      display: inline-block;
+      border: 1px solid currentColor;
+    }
+    .verdict-crit-fail { color: var(--error); background: var(--primary-container); }
+    .verdict-fail { color: var(--on-surface-variant); background: var(--surface-container-low); }
+    .verdict-partial { color: var(--warning); background: var(--background); }
+    .verdict-success { color: var(--positive); background: var(--background); }
+    .verdict-crit-success { color: var(--primary); background: var(--primary-container); }
+
+    /* Threshold bar */
+    .threshold-scale {
+      display: grid;
+      grid-template-columns: 1fr 3fr 1.5fr 2.5fr 2fr;
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .threshold-seg {
+      padding: var(--space-sm) var(--space-xs);
+      border-right: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .threshold-seg:last-child { border-right: 0; }
+    .threshold-seg.is-hit {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .threshold-seg strong {
+      font-family: var(--font-headline);
+      font-size: 0.85rem;
+      color: var(--on-surface);
+    }
+
+    /* Chart container */
+    .chart-box {
+      position: relative;
+      min-height: 250px;
+      width: 100%;
+      background: var(--background);
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+
+    /* Skills catalog */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .skill-item {
+      padding: var(--space-md);
+      border-bottom: var(--rule-column);
+      border-right: var(--rule-column);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .skill-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    /* Panache pips */
+    .panache-pips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .pip {
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .pip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pip.is-bonus {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Combat meter & Eye SVG */
+    .combat-status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid var(--outline);
+      background: var(--background);
+    }
+    .combat-stat {
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--rule-column);
+    }
+    .combat-stat:first-child { border-left: 0; }
+
+    .log-feed {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+      max-height: 170px;
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+    }
+    .log-entry {
+      padding: var(--space-xs) 0;
+      border-bottom: 1px dotted var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .log-entry strong { color: var(--on-surface); }
+
+    /* Character Builder 7 steps */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .step-block {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+    .skill-alloc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-xs) var(--space-md);
+    }
+    .skill-alloc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding: 4px 0;
+      border-bottom: var(--rule-column);
+      font-size: 0.9rem;
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .step-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .step-val {
+      width: 24px;
+      text-align: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dossier-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+    }
+    .inline-notice {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+      background: var(--background);
+      font-size: 0.92rem;
+    }
+    .inline-notice.is-warn {
+      border-left-color: var(--warning);
+    }
+    .inline-notice.is-ok {
+      border-left-color: var(--positive);
+    }
+
+    /* Footer sources */
+    .colophon {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .dice-stage { grid-template-columns: 1fr; }
+      .combat-status-grid { grid-template-columns: 1fr; }
+      .combat-stat { border-left: 0; border-top: var(--rule-column); }
+      .combat-stat:first-child { border-top: 0; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 820px) {
+      .editorial-split,
+      .editorial-split-reverse,
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .dossier-card {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .columns {
+        grid-template-columns: 1fr;
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child { border-top: 0; }
+      .threshold-scale {
+        grid-template-columns: 1fr;
+      }
+      .threshold-seg {
+        border-right: 0;
+        border-bottom: 1px solid var(--outline-variant);
+      }
+      .threshold-seg:last-child { border-bottom: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line label-voice">
+        <span>Les Sentiers d’Argent · An 502</span>
+        <span>Manuel de Jeu &amp; Précis Mécanique — Édition Renaissance-Fantastique</span>
+      </div>
+      <div style="padding-top: var(--space-lg);">
+        <h1>Argyropée : Le Moteur des Sentiers d’Argent</h1>
+        <p class="lede">
+          Un seul dé à dix faces où le zéro vaut zéro. Des citoyens ordinaires sans classe ni niveau, propulsés par leur métier, leur caractère et leur Panache dans une métropole d’argent, de poudre noire et de secrets.
+        </p>
+      </div>
+      <nav class="masthead-nav" aria-label="Chapitres des règles">
+        <a href="#resolution" class="is-active">I. Résolution &amp; d10</a>
+        <a href="#competences">II. Les 32 Compétences</a>
+        <a href="#panache">III. Panache &amp; Exubérance</a>
+        <a href="#combat">IV. Combat, Armures &amp; Vermeil</a>
+        <a href="#thaumaturgie">V. Art Thaumaturgique</a>
+        <a href="#creation">VI. Création d’Avatar</a>
+      </nav>
+    </header>
+
+    <!-- KEY METRICS STRIP -->
+    <section class="columns" aria-label="Repères fondamentaux du système">
+      <div>
+        <span class="kpi-label">Dé principal</span>
+        <span class="kpi-value">1d10 (0 à 9)</span>
+        <span class="kpi-delta">Le « 0 » vaut zéro</span>
+      </div>
+      <div>
+        <span class="kpi-label">Compétences &amp; Métiers</span>
+        <span class="kpi-value">32 aptitudes</span>
+        <span class="kpi-delta">Bonus métier +1 à +5</span>
+      </div>
+      <div>
+        <span class="kpi-label">Réserve d’éclat</span>
+        <span class="kpi-value">1d10 + 10 pts</span>
+        <span class="kpi-delta">Exubérance dès 3 pts</span>
+      </div>
+      <div>
+        <span class="kpi-label">Rythme de combat</span>
+        <span class="kpi-value">5 secondes / tour</span>
+        <span class="kpi-delta">2 actions · Inconscient &lt; 0 PS</span>
+      </div>
+    </section>
+
+    <!-- SECTION I : RESOLUTION & D10 -->
+    <section id="resolution" class="rule-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre I · La Règle d’Or</span>
+        <h2>Chaque action incertaine tient en un jet de 1d10 où le zéro fait basculer le destin</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Le moteur d’Argyropée refuse l’accumulation de tables complexes pour privilégier l’enquête, le rythme et le drame urbain. Lorsqu’une situation devient urgente, périlleuse ou incertaine — crocheter une lucarne, repérer un espion impérial, parer un coup de rapière — le joueur lance un unique <strong>d10 numéroté de 0 à 9</strong>.
+          </p>
+          <p>
+            Contrairement à la majorité des jeux de rôle, <strong>le « 0 » sur le dé vaut véritablement zéro</strong>, et non dix. On additionne à ce tirage la valeur de la compétence sollicitée (de 0 à 7 ; plafonnée à 5 lors de la création) et l’éventuel bonus de métier (de +1 à +5 si l’action relève de la profession exercée).
+          </p>
+          <div class="pull-quote">
+            « Test = 1d10 (0–9) + Valeur de compétence + Bonus de métier. L’échelle totale s’étend de 0 à 21, face à cinq seuils fixes invariables. »
+          </div>
+          <p>
+            <strong>Test complexe :</strong> si une action mêle deux compétences distinctes (par exemple <em>Escalade</em> et <em>Furtivité</em>) et que le test combiné échoue, on vérifie le résultat avec la compétence la plus élevée seule. S’il atteint au moins 8, l’action est <em>partiellement ratée</em> : l’avatar échoue à grimper, mais n’est pas repéré.
+          </p>
+          <p>
+            <strong>Faveur divine :</strong> grâce à ses points en <em>Sciences religieuses</em>, un croyant peut adresser une courte prière pour relancer n’importe quel dé et conserver le meilleur des deux résultats.
+          </p>
+
+          <div class="table-wrap">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th>Total obtenu</th>
+                  <th>Verdict</th>
+                  <th>Effet en jeu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">0</td>
+                  <td><strong>Échec critique</strong></td>
+                  <td>Revers sérieux ; arme enrayée, alarme déclenchée ou chute lourde.</td>
+                </tr>
+                <tr>
+                  <td class="num">1 – 7</td>
+                  <td><strong>Échec simple</strong></td>
+                  <td>L’intention n’aboutit pas ; le Conteur fait avancer l’intrigue autrement.</td>
+                </tr>
+                <tr>
+                  <td class="num">8 – 9</td>
+                  <td><strong>Réussite partielle</strong></td>
+                  <td>L’objectif est atteint, mais au prix d’une complication ou d’un contretemps.</td>
+                </tr>
+                <tr>
+                  <td class="num">10 – 14</td>
+                  <td><strong>Réussite simple</strong></td>
+                  <td>Succès franc et net, sans accroc ni coût caché.</td>
+                </tr>
+                <tr>
+                  <td class="num">15 et +</td>
+                  <td><strong>Réussite critique</strong></td>
+                  <td>Exécution magistrale assortie d’un avantage concret ou d’un indice bonus.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE D10 RESOLVER + PROBABILITY CHART -->
+        <div class="workbench card-wrapper">
+          <div class="workbench-head">
+            <h3>Banc de Résolution &amp; Probabilités</h3>
+            <span class="tag">Simulateur temps réel</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="res-skill">Compétence (<span id="res-skill-out">3</span>)</label>
+              <input type="range" id="res-skill" min="0" max="7" value="3" oninput="updateResolutionParams()">
+            </div>
+            <div class="field">
+              <label for="res-job">Rang de métier</label>
+              <select id="res-job" onchange="updateResolutionParams()">
+                <option value="0">Hors métier (+0)</option>
+                <option value="1">Profane (+1)</option>
+                <option value="2" selected>Apprenti (+2)</option>
+                <option value="3">Compagnon (+3)</option>
+                <option value="4">Maître (+4)</option>
+                <option value="5">Virtuose (+5)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="res-panache">Panache après lancer (<span id="res-panache-out">0</span> pts)</label>
+              <input type="range" id="res-panache" min="0" max="9" value="0" oninput="renderResolutionResult()">
+            </div>
+            <label class="check-field">
+              <input type="checkbox" id="res-prayer" onchange="prepareFaveur()">
+              <span>Faveur divine (2d10, meilleur conservé)</span>
+            </label>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="rollResolutionDie()">
+              <i data-lucide="dices" aria-hidden="true"></i>
+              Lancer 1d10 (0–9)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="forceZeroDie()">
+              Tester la face « 0 »
+            </button>
+          </div>
+
+          <div class="dice-stage">
+            <div class="die-face" aria-live="polite">
+              <span class="die-face-num" id="res-die-face">5</span>
+              <span class="die-face-sub" id="res-die-note">brut</span>
+            </div>
+            <div>
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+                <span class="kpi-value" style="margin: 0;" id="res-total">Total : 10</span>
+                <span class="verdict-badge verdict-success" id="res-verdict">Réussite simple</span>
+              </div>
+              <p id="res-breakdown" style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+                Dé (5) + Panache (+0) + Compétence (3) + Métier (+2) = 10.
+              </p>
+              <p id="res-prayer-note" style="margin: var(--space-xs) 0 0; font-size: 0.85rem; color: var(--primary);"></p>
+            </div>
+          </div>
+
+          <div class="threshold-scale" aria-label="Échelle des cinq seuils">
+            <div class="threshold-seg" id="seg-0"><span>0</span><strong>Critique</strong></div>
+            <div class="threshold-seg" id="seg-1"><span>1 – 7</span><strong>Échec</strong></div>
+            <div class="threshold-seg" id="seg-8"><span>8 – 9</span><strong>Partielle</strong></div>
+            <div class="threshold-seg is-hit" id="seg-10"><span>10 – 14</span><strong>Réussite</strong></div>
+            <div class="threshold-seg" id="seg-15"><span>15 +</span><strong>Critique</strong></div>
+          </div>
+
+          <div>
+            <span class="kpi-label" style="margin-bottom: var(--space-xs);">Répartition du d10 brut, sans Panache ni Faveur, pour Compétence + Métier = <span id="res-mod-sum">5</span></span>
+            <div class="chart-box">
+              <canvas id="probChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II : LES 32 COMPÉTENCES -->
+    <section id="competences" class="rule-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre II · Savoir-faire &amp; Professions</span>
+        <h2>Trente-deux compétences et cinq rangs de métier remplacent les classes de personnage</h2>
+      </div>
+
+      <p>
+        Dans Argyropée, aucun arbre de talents ni montée de niveau figée : l’avatar progresse organiquement. En fin de scénario, les actions marquantes (réussies ou ratées avec panache) permettent de noircir des cercles gris sur sa fiche jusqu’à un maximum de <strong>7 points</strong> par compétence. Le rang dans un métier confère un bonus circonstanciel de <strong>+1 (Profane)</strong> à <strong>+5 (Virtuose)</strong> uniquement lorsque la tâche relève directement de cette profession.
+      </p>
+
+      <div class="controls-row" style="padding-bottom: var(--space-sm);">
+        <div class="field" style="max-width: 300px;">
+          <label for="skill-search">Rechercher une aptitude</label>
+          <input type="text" id="skill-search" placeholder="Ex. Urbanisme, Serrurerie, Rixe…" oninput="filterSkills()">
+        </div>
+        <div class="btn-group" role="group" aria-label="Filtrer par pôle">
+          <button type="button" class="btn btn-toggle is-selected" data-cat="all" onclick="setSkillCategory('all', this)">Toutes (32)</button>
+          <button type="button" class="btn btn-toggle" data-cat="action" onclick="setSkillCategory('action', this)">Action &amp; Combat</button>
+          <button type="button" class="btn btn-toggle" data-cat="savoir" onclick="setSkillCategory('savoir', this)">Sciences &amp; Savoirs</button>
+          <button type="button" class="btn btn-toggle" data-cat="social" onclick="setSkillCategory('social', this)">Social &amp; Rue</button>
+          <button type="button" class="btn btn-toggle" data-cat="technique" onclick="setSkillCategory('technique', this)">Métiers &amp; Survie</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <!-- SECTION III : PANACHE & EXUBÉRANCE -->
+    <section id="panache" class="rule-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre III · L’Éclat &amp; La Démesure</span>
+        <h2>Le Panache plie les probabilités, mais l’Exubérance défie la mort elle-même</h2>
+      </div>
+
+      <div class="editorial-split-reverse">
+        <div class="workbench">
+          <div class="workbench-head">
+            <h3>Simulateur d’une Journée de Panache</h3>
+            <span class="tag" id="panache-dawn-tag">Réserve du jour</span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md);">
+            <div>
+              <span class="kpi-label">Points restants</span>
+              <span class="kpi-value" id="panache-count">14 / 14</span>
+            </div>
+            <div>
+              <span class="kpi-label">Panache magique en ce combat</span>
+              <span class="kpi-value" id="combat-magic-spent">0 pt</span>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="rollNewDawn()">
+              <i data-lucide="sunrise" aria-hidden="true"></i>
+              Nouvelle aube (1d10 + 10)
+            </button>
+          </div>
+
+          <div class="panache-pips" id="panache-pips" aria-label="Jauge de points de Panache"></div>
+
+          <div class="field">
+            <label for="panache-narration">Description audacieuse de l’action (obligatoire pour dépenser)</label>
+            <input type="text" id="panache-narration" value="Je bondis sur le lustre de cristal pour désarmer le duelliste avant qu’il ne tire.">
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="spendPanache(1, 'jet')">+1 au d10</button>
+            <button type="button" class="btn btn-primary" onclick="spendPanache(2, 'jet')">+2 au d10</button>
+            <button type="button" class="btn btn-secondary" onclick="spendPanache(1, 'sort-visible')">Sort visible (-1)</button>
+            <button type="button" class="btn btn-secondary" onclick="spendPanache(2, 'sort-discret')">Sort discret (-2)</button>
+            <button type="button" class="btn btn-secondary" onclick="gainPanache(1, 'Acte splendide')">Éclat narratif (+1)</button>
+            <button type="button" class="btn btn-primary" id="btn-exuberance" onclick="triggerExuberance()">Exubérance (tout sacrifier)</button>
+          </div>
+
+          <div id="panache-alert" class="inline-notice" aria-live="polite">
+            Prêt : décrivez votre action avec fougue pour valider la dépense auprès du Conteur.
+          </div>
+
+          <div class="log-feed" id="panache-log" aria-label="Journal de la journée"></div>
+        </div>
+
+        <div>
+          <p>
+            Chaque matin, après une nuit ininterrompue de six à huit heures, un personnage joueur reçoit <strong>1d10 + 10 points de Panache</strong> (soit entre 10 et 19, auxquels s’ajoutent d’éventuels points permanents gagnés par de grands faits d’armes). Les points non dépensés s’évanouissent au coucher.
+          </p>
+          <p>
+            <strong>Deux usages majeurs :</strong> améliorer la face d’un dé après le tirage (1 point dépensé = +1 sur le dé) ou alimenter l’art thaumaturgique. Mais deux garde-fous stricts encadrent cette ressource :
+          </p>
+          <ul>
+            <li><strong>Plafond absolu :</strong> on ne peut jamais hausser un d10 au-delà de sa valeur faciale maximale, soit <strong>9</strong>.</li>
+            <li><strong>Interdiction sur les dégâts :</strong> le Panache ne s’applique jamais aux dés de dégâts d’une arme, car la fougue humaine ne se transfère pas aux objets inanimés.</li>
+            <li><strong>Exigence narrative :</strong> toute dépense exige une description haute en couleur. Le Conteur peut refuser une dépense dont la description manque de fougue. La Guigne sert à relancer les péripéties ; elle ne sanctionne pas automatiquement une description.</li>
+          </ul>
+          <p>
+            <strong>L’Exubérance :</strong> tant qu’il reste conscient et possède <strong>au moins 3 points de Panache</strong>, un héros peut tout sacrifier — même hors de son tour — pour réussir l’impossible ou survivre in extremis à une situation mortelle (comme traverser une voûte pulvérisée au canon pour atterrir dans le lit d’un chirurgien).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV : COMBAT, PROTECTIONS & CHATIMENT VERMEIL -->
+    <section id="combat" class="rule-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre IV · L’Acier, la Poudre &amp; le Sang</span>
+        <h2>Des tours de cinq secondes où la parade s’anticipe et où tuer marque l’iris à vie</h2>
+      </div>
+
+      <p>
+        Au premier coup d’éclat, chaque protagoniste conscient du danger calcule son <strong>Initiative = 1d10 + Agilité + Détection</strong> (en cas d’égalité, le personnage joueur agit avant le PNJ). Le combat se déroule ensuite en <strong>tours de 5 secondes</strong> offrant exactement <strong>2 actions</strong> : se déplacer, dégainer/recharger, attaquer (<em>Rixe</em>, <em>Combat rapproché</em> ou <em>Combat à distance</em> contre le seuil 10), lancer un sort, tenter une manœuvre (<em>Lutter</em> pour agripper, <em>Mettre à bas</em>) ou <strong>déclarer une parade</strong>.
+      </p>
+
+      <div class="editorial-split">
+        <div>
+          <h3>La règle d’or de la Parade et de l’Inconscience</h3>
+          <p>
+            On ne pare jamais par réflexe hors de son tour : il faut <strong>sacrifier l’une de ses deux actions</strong> durant son propre tour pour annoncer sa garde face à un assaillant visible. Si ce dernier touche, le défenseur tente un test d’<strong>Agilité</strong> pour esquiver et annuler la blessure.
+          </p>
+          <p>
+            Grâce à la consommation généralisée des champignons <em>salmycètes</em>, un citoyen qui tombe sous <strong>0 Point de Santé (PS)</strong> sombre dans l’<strong>inconscience</strong> au lieu de mourir sur le coup. Donner la mort devient un choix délibéré (achever un vaincu ou frapper pour tuer) — un choix lourd de conséquences sous le regard du Temple dyadique.
+          </p>
+
+          <div class="table-wrap">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th>État / Maladie</th>
+                  <th>Déclencheur &amp; Effet mécanique</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Affamé</strong></td>
+                  <td>-1 à toutes les compétences par tranche de 24h sans manger (jusqu’à -5 à 120h, puis décès).</td>
+                </tr>
+                <tr>
+                  <td><strong>Fracturé</strong></td>
+                  <td>Membre inutilisable sans attelle ; -3 aux tests liés pendant 1 mois (ou essence de salmycètes).</td>
+                </tr>
+                <tr>
+                  <td><strong>Hémorragique</strong></td>
+                  <td>-1 PS par tour de combat (5s) ou par minute au calme jusqu’aux sutures ou au garrot.</td>
+                </tr>
+                <tr>
+                  <td><strong>Craqu’os</strong></td>
+                  <td>Intoxication au plomb : -2 PS et -3 aux tests de discrétion (articulations bruyantes à 2 m).</td>
+                </tr>
+                <tr>
+                  <td><strong>Fièvre de l’ardoise</strong></td>
+                  <td>Peau grise et cassante : vitesse ÷ 2, malus -4 aux mouvements (7 tests d’Endurance phys.).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE COMBAT & X/Y ARMOR + VERMEIL EYE SIMULATOR -->
+        <div class="workbench">
+          <div class="workbench-head">
+            <h3>Banc de Combat, Protections (X/Y) &amp; Châtiment Vermeil</h3>
+            <span class="tag">Simulation d’impact</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="armor-preset">Protection portée</label>
+              <select id="armor-preset" onchange="resetCombatSim()">
+                <option value="0,0,0,0">Tenue civile (aucune · 0/0)</option>
+                <option value="1,3,0,0">Vêtement renforcé cuir (1/3)</option>
+                <option value="1,9,0,0" selected>Vêtement verre plombé (1/9)</option>
+                <option value="3,9,0,0">Cuirasse impériale (3/9 · illégale aux civils)</option>
+                <option value="3,9,2,5">Cuirasse (3/9) + Bouclier (2/5)</option>
+              </select>
+            </div>
+            <div class="field" style="max-width: 140px;">
+              <label for="ps-max">PS max (<span id="ps-max-out">7</span>)</label>
+              <input type="range" id="ps-max" min="4" max="14" value="7" oninput="resetCombatSim()">
+            </div>
+          </div>
+
+          <div class="combat-status-grid">
+            <div class="combat-stat">
+              <span class="kpi-label">Santé actuelle</span>
+              <span class="kpi-value" id="sim-ps">7 / 7</span>
+              <span class="kpi-delta" id="sim-ps-state">Conscient</span>
+            </div>
+            <div class="combat-stat">
+              <span class="kpi-label">Armure (X / Y)</span>
+              <span class="kpi-value" id="sim-armor">1 / 9</span>
+              <span class="kpi-delta" id="sim-armor-state">Intacte</span>
+            </div>
+            <div class="combat-stat">
+              <span class="kpi-label">Bouclier (X / Y)</span>
+              <span class="kpi-value" id="sim-shield">0 / 0</span>
+              <span class="kpi-delta" id="sim-shield-state">Aucun</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="incoming-weapon">Coup reçu</label>
+              <select id="incoming-weapon">
+                <option value="4">Dague (1d4 dégâts)</option>
+                <option value="6" selected>Rapière de duel (1d6 dégâts)</option>
+                <option value="8">Épée longue (1d8 dégâts)</option>
+                <option value="10">Arquebuse / Pistolet (1d10 dégâts)</option>
+              </select>
+            </div>
+            <label class="check-field">
+              <input type="checkbox" id="parry-active">
+              <span>Parade déclarée ce tour</span>
+            </label>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="resolveIncomingHit(false)">Subir le coup</button>
+            <button type="button" class="btn btn-secondary" onclick="restNight()">Dormir 8h (+1/3 PS)</button>
+            <button type="button" class="btn btn-secondary" onclick="resetCombatSim()">Réinitialiser</button>
+          </div>
+
+          <div id="combat-feedback" class="inline-notice" aria-live="polite">
+            Rappel : à chaque coup reçu, la résistance Y diminue de 1 même si X absorbe tous les dégâts.
+          </div>
+
+          <!-- Châtiment vermeil visual gauge -->
+          <div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: center; padding-top: var(--space-sm); border-top: var(--rule-column);">
+            <svg width="88" height="56" viewBox="0 0 88 56" aria-hidden="true">
+              <path d="M4,28 Q44,2 84,28 Q44,54 4,28 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+              <circle id="vermeil-iris" cx="44" cy="28" r="14" fill="var(--secondary)"/>
+              <circle cx="44" cy="28" r="6" fill="var(--on-surface)"/>
+              <circle cx="48" cy="24" r="2.2" fill="var(--on-primary)"/>
+            </svg>
+            <div>
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-xs);">
+                <span class="kpi-label">Stigmate du Châtiment vermeil (<span id="vermeil-count">0</span> homicide)</span>
+                <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 0.3rem 0.7rem;" onclick="addMurderStigma()">Frapper pour tuer (+1)</button>
+              </div>
+              <p id="vermeil-desc" style="margin: var(--space-xs) 0 0; font-size: 0.88rem; color: var(--on-surface-variant);">
+                Iris intact : aucune marque de Châtiment vermeil.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V : ART THAUMATURGIQUE -->
+    <section id="thaumaturgie" class="rule-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre V · L’Art Thaumaturgique</span>
+        <h2>Une magie innée, intime et liée aux humeurs, bridée par la lueur et le souffle</h2>
+      </div>
+
+      <div class="editorial-split-reverse">
+        <div class="workbench">
+          <div class="workbench-head">
+            <h3>Atelier de Lancement Thaumaturgique</h3>
+            <span class="tag">Calculateur d’arcanes</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="magic-sens">Sens magique (<span id="magic-sens-out">2</span>)</label>
+              <input type="range" id="magic-sens" min="0" max="5" value="2" oninput="updateMagicLab()">
+            </div>
+            <label class="check-field">
+              <input type="checkbox" id="magic-double-humor" onchange="updateMagicLab()">
+              <span>2 humeurs dans le même domaine</span>
+            </label>
+          </div>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="magic-spell">Sortilège étudié</label>
+              <select id="magic-spell" onchange="updateMagicLab()">
+                <option value="saignee">Saignée (Personnel · soin bénin)</option>
+                <option value="toxine">Toxine corporelle (Personnel · contact corrosif)</option>
+                <option value="vitrification">Vitrification (Contact · objet inanimé)</option>
+                <option value="scrutation">Scrutation (Secret Conteur · 3 m)</option>
+                <option value="serment">Rituel du serment de sang (Secret · domaine)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="magic-mode">Discrétion souhaitée</label>
+              <select id="magic-mode" onchange="updateMagicLab()">
+                <option value="visible">Visible (lueur d’une bougie)</option>
+                <option value="discret">Discret (sans lueur visible)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="combat-status-grid">
+            <div class="combat-stat">
+              <span class="kpi-label">Sorts connus</span>
+              <span class="kpi-value" id="magic-known">2 sorts</span>
+              <span class="kpi-delta" id="magic-bonus-note">Standard</span>
+            </div>
+            <div class="combat-stat">
+              <span class="kpi-label">Coût en Panache</span>
+              <span class="kpi-value" id="magic-cost">1 pt</span>
+              <span class="kpi-delta" id="magic-glow-note">Lueur visible</span>
+            </div>
+            <div class="combat-stat">
+              <span class="kpi-label">Seuil Silenciada</span>
+              <span class="kpi-value">7 pts / combat</span>
+              <span class="kpi-delta">Maladie magique</span>
+            </div>
+          </div>
+
+          <div id="magic-spell-detail" class="inline-notice"></div>
+        </div>
+
+        <div>
+          <p>
+            Réapparue en Vélanidias autour de l’an 280, la magie irrigue aujourd’hui près des <strong>deux tiers de la population</strong>. Elle n’exige ni robe de mage, ni formule latine, ni geste rituel : chacun exprime son don à sa façon — en sifflotant une comptine, en claquant des mains ou en fermant les yeux.
+          </p>
+          <p>
+            <strong>Humeurs &amp; Capacité :</strong> à la création, le joueur choisit au moins deux <em>humeurs</em> dominantes qui ouvrent ses domaines de magie. Il connaît autant de sorts que son score en <strong>Sens magique</strong>. Si ses deux humeurs appartiennent au même domaine, il gagne <strong>un sort bonus</strong> et rend sa magie discrète pour un coût réduit.
+          </p>
+          <ul>
+            <li><strong>Visibilité (1 Panache) :</strong> tout sort ordinaire coûte 1 point de Panache et allume une lueur de la force d’une bougie sur les yeux, les lèvres ou les doigts.</li>
+            <li><strong>Discrétion (2 Panache) :</strong> dépenser 2 points efface la lueur (1 seul point avec le bonus de double humeur).</li>
+            <li><strong>Limites strictes :</strong> la magie commune n’affecte que le lanceur lui-même ou la matière inanimée au contact ; on ne cible jamais directement un autre être vivant.</li>
+            <li><strong>La Silenciada :</strong> si un arcaniste dépense <strong>7 points de Panache ou plus</strong> en sorts lors d’un seul combat, il risque de contracter la <em>silenciada</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION VI : CRÉATION D'AVATAR (7 ÉTAPES INTERACTIVES) -->
+    <section id="creation" class="rule-section">
+      <div class="section-header">
+        <span class="section-label">Chapitre VI · Fiche de Citoyen</span>
+        <h2>Construire son avatar en sept étapes, de la naissance au premier matin dans la cité</h2>
+      </div>
+
+      <p>
+        Ici, le caractère et le vécu précèdent les chiffres. Suivez les sept jalons officiels pour façonner votre personnage, distribuez vos <strong>50 points de création</strong> (maximum 5 par compétence) et exportez sa fiche prête à jouer. Vos réglages sont enregistrés automatiquement.
+      </p>
+
+      <div class="builder-grid">
+        <div>
+          <!-- Étape 1 -->
+          <div class="step-block">
+            <span class="step-num">Étape 1 · Anthropométrie</span>
+            <div class="controls-row">
+              <div class="field">
+                <label for="av-name">Prénom &amp; Nom</label>
+                <input type="text" id="av-name" value="Vanille Castillon" oninput="updateAvatarState()">
+              </div>
+              <div class="field" style="max-width: 110px;">
+                <label for="av-age">Âge (ans)</label>
+                <input type="number" id="av-age" min="15" max="75" value="26" oninput="updateAvatarState()">
+              </div>
+              <div class="field" style="max-width: 140px;">
+                <label for="av-phys">Taille / Poids</label>
+                <input type="text" id="av-phys" value="1m68 · 61 kg" oninput="updateAvatarState()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Étape 2 -->
+          <div class="step-block">
+            <span class="step-num">Étape 2 · Humeurs &amp; Magie</span>
+            <div class="controls-row">
+              <div class="field">
+                <label for="av-h1">Humeur dominante 1</label>
+                <select id="av-h1" onchange="updateAvatarState()">
+                  <option value="Calme (Eau/Esprit)">Calme (Eau / Esprit)</option>
+                  <option value="Enjoué (Air/Lumière)">Enjoué (Air / Lumière)</option>
+                  <option value="Colérique (Feu/Énergie)">Colérique (Feu / Énergie)</option>
+                  <option value="Mélancolique (Terre/Ombre)">Mélancolique (Terre / Ombre)</option>
+                  <option value="Envieux (Métal/Altération)">Envieux (Métal / Altération)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="av-h2">Humeur dominante 2</label>
+                <select id="av-h2" onchange="updateAvatarState()">
+                  <option value="Enjoué (Air/Lumière)">Enjoué (Air / Lumière)</option>
+                  <option value="Calme (Eau/Esprit)">Calme (Eau / Esprit)</option>
+                  <option value="Colérique (Feu/Énergie)">Colérique (Feu / Énergie)</option>
+                  <option value="Mélancolique (Terre/Ombre)">Mélancolique (Terre / Ombre)</option>
+                  <option value="Envieux (Métal/Altération)">Envieux (Métal / Altération)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Étape 3 -->
+          <div class="step-block">
+            <span class="step-num">Étape 3 · Naissance, Citoyenneté &amp; Points innés</span>
+            <div class="controls-row">
+              <div class="field">
+                <label for="av-origin">Origine avant 12 ans</label>
+                <select id="av-origin" onchange="updateAvatarState()">
+                  <option value="gyropeen">Gyropéen (+1 Art, Sciences nat., Sciences tech.)</option>
+                  <option value="imperial">Impérial (+1 Artisanat, Endurance phys., Rixe)</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="rollInnateSkills()">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                Tirer les 32 points innés (d10 pair)
+              </button>
+            </div>
+            <p id="av-innate-summary" style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">
+              Lancez le tirage inné (résultat pair sur 1d10 = +1 point gratuit dans la compétence).
+            </p>
+          </div>
+
+          <!-- Étapes 4 & 5 -->
+          <div class="step-block">
+            <span class="step-num">Étapes 4 &amp; 5 · Parcours de vie &amp; 50 Points de Compétence</span>
+            <div class="controls-row">
+              <div class="field">
+                <label for="av-youth-job">Occupation de jeunesse (dès 12 ans)</label>
+                <input type="text" id="av-youth-job" value="Apprentie horlogère à Saint-Verbe" oninput="updateAvatarState()">
+              </div>
+              <div class="field">
+                <label for="av-adult-job">Métier actuel &amp; Rang</label>
+                <input type="text" id="av-adult-job" value="Horlogère · Compagnon (+3)" oninput="updateAvatarState()">
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <span class="label-voice" id="av-points-left">Points à répartir : 50 / 50 (plafond 5 / compétence)</span>
+              <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 0.3rem 0.7rem;" onclick="autoDistribute50()">Répartition équilibrée</button>
+            </div>
+
+            <div class="skill-alloc-grid" id="av-skills-alloc"></div>
+          </div>
+
+          <!-- Étape 6 -->
+          <div class="step-block">
+            <span class="step-num">Étape 6 · Cercles intimes</span>
+            <div class="controls-row">
+              <div class="field">
+                <label for="av-ally">Allié / Famille</label>
+                <input type="text" id="av-ally" value="Maître Gaspard, verrier de la Miroiterie" oninput="updateAvatarState()">
+              </div>
+              <div class="field">
+                <label for="av-rival">Rival / Tension</label>
+                <input type="text" id="av-rival" value="Un percepteur impérial curieux de mes dettes" oninput="updateAvatarState()">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOSSIER / LIVE SHEET -->
+        <aside class="dossier-card" aria-label="Fiche synthétique d’avatar">
+          <div class="workbench-head" style="border-bottom-color: var(--on-surface);">
+            <span class="section-label">Étape 7 · Dernières Touches</span>
+            <span class="tag" id="sheet-origin-tag">Gyropéenne</span>
+          </div>
+
+          <div>
+            <h3 id="sheet-name">Vanille Castillon</h3>
+            <p id="sheet-meta" style="margin: 2px 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+              26 ans · 1m68 · 61 kg · Horlogère · Compagnon (+3)
+            </p>
+          </div>
+
+          <div class="combat-status-grid">
+            <div class="combat-stat">
+              <span class="kpi-label">Santé (2+EM+EP)</span>
+              <span class="kpi-value" id="sheet-ps">2</span>
+            </div>
+            <div class="combat-stat">
+              <span class="kpi-label">Panache initial</span>
+              <span class="kpi-value" id="sheet-panache">15</span>
+            </div>
+            <div class="combat-stat">
+              <span class="kpi-label">Sorts connus</span>
+              <span class="kpi-value" id="sheet-sorts">0</span>
+            </div>
+          </div>
+
+          <div style="font-size: 0.9rem;">
+            <div><strong>Humeurs :</strong> <span id="sheet-humors"></span></div>
+            <div style="margin-top: 4px;"><strong>Cercles :</strong> <span id="sheet-circles"></span></div>
+            <div style="margin-top: 4px;"><strong>Châtiment vermeil :</strong> 0 (iris intact)</div>
+          </div>
+
+          <div style="border-top: var(--rule-column); padding-top: var(--space-sm);">
+            <span class="kpi-label" style="margin-bottom: var(--space-xs);">Compétences notables (&ge; 2)</span>
+            <div id="sheet-top-skills" style="font-size: 0.9rem; color: var(--on-surface-variant);">
+              Aucune compétence au-dessus de 1 pour l’instant.
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="rerollSheetPanache()">Tirer Panache (1d10+10)</button>
+            <button type="button" class="btn btn-secondary" onclick="exportCharacterSheet()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              Exporter (.txt)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-sheet" onclick="resetAvatarConfirm(this)">Réinitialiser</button>
+          </div>
+          <div id="sheet-status-msg" style="font-size: 0.85rem; color: var(--secondary);" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- COLOPHON / SOURCES -->
+    <footer class="colophon">
+      <div class="label-voice">Sources &amp; Périmètre de l’Ouvrage</div>
+      <p style="margin: 0; max-width: 78ch;">
+        Synthèse mécanique et ludique établie d’après les manuels d’<em>Argyropée : Les Sentiers d’Argent</em> — Livre 1 « Univers &amp; Secrets », Livre 2 « Règles &amp; Bestiaire » (auteur : Frédéric Marin, 2023) et le supplément introductif « Premiers pas ». Ce précis interactif couvre l’ensemble des règles publiques destinées aux joueurs et au Conteur.
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+if (!window.notebookAppApi) window.notebookAppApi = {
+ async getAppState(){ try{return JSON.parse(localStorage.getItem('karic-argyropee-guide-v1')||'null');}catch{return null;} },
+ async setAppState(state){ localStorage.setItem('karic-argyropee-guide-v1',JSON.stringify(state)); },
+ triggerFileDownload({content,contentType,filename}){ const blob=new Blob([content],{type:contentType+';charset=UTF-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000); },
+ notifyAppReady(){}
+};
+</script>
+<script>
+    /* ================================================================
+       DATA (All strings wrapped in backticks for apostrophe safety)
+       ================================================================ */
+    const SKILLS_DATA = [
+      { name: `Agilité`, cat: `action`, desc: `Esquiver lors d’une parade déclarée, garder son équilibre, se faufiler et calculer l’Initiative.` },
+      { name: `Alchimie`, cat: `savoir`, desc: `Distiller des décoctions de salmycètes, poudres réactives, colles et onguents curatifs.` },
+      { name: `Art`, cat: `social`, desc: `Maîtrise du théâtre, musique, peinture ou danse ; bonus d’éducation gyropéenne.` },
+      { name: `Artificerie`, cat: `technique`, desc: `Manier la poudre noire, les mèches, feux d’artifice, bombes et mécanismes explosifs.` },
+      { name: `Artisanat`, cat: `technique`, desc: `Travail manuel, forge, menuiserie, soufflage du verre ou réparation courante ; bonus impérial.` },
+      { name: `Bagout`, cat: `social`, desc: `Baratiner, improviser un mensonge convaincant, marchander sur les places de la Pénéplaine.` },
+      { name: `Charisme`, cat: `social`, desc: `Inspirer le respect, négocier dans les hautes sphères, imposer son aura en société.` },
+      { name: `Combat à distance`, cat: `action`, desc: `Tirer à l’arquebuse, au pistolet à chien ou à l’arbalète (seuil de réussite 10).` },
+      { name: `Combat rapproché`, cat: `action`, desc: `Manier la rapière de duel, l’épée courte ou le fauchon en combat (seuil 10).` },
+      { name: `Commerce`, cat: `social`, desc: `Évaluer la valeur d’un bien, boursicoter, négocier des contrats avec les corporations.` },
+      { name: `Conduite`, cat: `technique`, desc: `Piloter un attelage, une carriole ou manœuvrer les commandes d’un ballon dirigeable.` },
+      { name: `Déduction`, cat: `savoir`, desc: `Relier des indices, analyser une scène de crime, deviner les intentions d’un adversaire.` },
+      { name: `Détection`, cat: `action`, desc: `Repérer une embuscade, entendre un bruit suspect et contribuer au score d’Initiative.` },
+      { name: `Empathie animale`, cat: `technique`, desc: `Apaiser, dresser ou comprendre les bêtes de somme et la faune de la grande plaine.` },
+      { name: `Endurance morale`, cat: `action`, desc: `Résister à la peur, à la torture psychologique ou aux terreurs nocturnes ; augmente les PS.` },
+      { name: `Endurance physique`, cat: `action`, desc: `Encaisser les fatigues, résister aux maladies urbaines et retenir son souffle ; augmente les PS.` },
+      { name: `Escalade`, cat: `action`, desc: `Grimper sur les façades à encorbellement, les remparts ou les puits miniers.` },
+      { name: `Faux et usage de faux`, cat: `social`, desc: `Contrefaire un sceau, imiter une signature ou déceler des papiers falsifiés.` },
+      { name: `Fouille`, cat: `savoir`, desc: `Inspecter méthodiquement un bureau, trouver un double fond ou une cachette.` },
+      { name: `Furtivité`, cat: `action`, desc: `Se mouvoir sans bruit dans les strates souterraines ou les ruelles embrumées.` },
+      { name: `Herboristerie`, cat: `savoir`, desc: `Identifier les plantes médicinales, préparer des baumes et reconnaître les champignons.` },
+      { name: `Médecine`, cat: `savoir`, desc: `Soigner les blessures (+1d4 PS sur test réussi), poser une attelle ou stopper une hémorragie.` },
+      { name: `Piégeage`, cat: `technique`, desc: `Concevoir, détecter et désamorcer des pièges mécaniques à balancier ou collets.` },
+      { name: `Pratique nautique`, cat: `technique`, desc: `Naviguer sur la Brisebélandres, manœuvrer les barges fluviales et lire les courants.` },
+      { name: `Rixe`, cat: `action`, desc: `Bagarre de taverne à mains nues ou armes improvisées, lutte pour agripper un ennemi.` },
+      { name: `Sciences naturelles`, cat: `savoir`, desc: `Biologie, chimie élémentaire, géologie des strates et étude des créatures ; bonus gyropéen.` },
+      { name: `Sciences religieuses`, cat: `savoir`, desc: `Connaissance du Temple dyadique et de l’Opus Dei ; permet de solliciter la Faveur divine.` },
+      { name: `Sciences sociales`, cat: `savoir`, desc: `Histoire politique, droit gyropéen, étiquette des classes dirigeantes et diplomatie.` },
+      { name: `Sciences techniques`, cat: `savoir`, desc: `Horlogerie de précision, optique, mécanique et ingénierie des aéronefs ; bonus gyropéen.` },
+      { name: `Sens magique`, cat: `savoir`, desc: `Détermine le nombre de sorts innés connus au départ et la perception des flux arcaniques.` },
+      { name: `Serrurerie`, cat: `technique`, desc: `Crocheter un loquet en quelques minutes ou réparer un automate horloger complexe.` },
+      { name: `Urbanisme`, cat: `social`, desc: `Connaître les 91 quartiers, les ramifications de la pègre et la fiabilité locale de la Garde.` }
+    ];
+
+    const SPELLS_INFO = {
+      saignee: {
+        name: `Saignée`,
+        range: `Personnel · Résistance : non`,
+        detail: `Guérit une maladie bénigne ou un poison mineur (à la discrétion du Conteur), mais inflige un malus de -3 PS et -1 aux tests d’Endurance physique jusqu’au prochain repos complet. Mortel si le lanceur a moins de 3 PS.`
+      },
+      toxine: {
+        name: `Toxine corporelle`,
+        range: `Personnel (peau ou mains) · Résistance : non`,
+        detail: `Sécrète une substance corrosive sur la peau infligeant 1 point de dégât par tour (5 secondes) pendant 5 tours (25 secondes) à tout contact physique. Peut détériorer vêtements et armure.`
+      },
+      vitrification: {
+        name: `Vitrification`,
+        range: `Contact (objet inanimé) · Résistance : non`,
+        detail: `Recouvre un objet d’une très fine couche de verre qui le rigidifie et le protège de la pluie, de l’acide ou de la poussière. Fragile, la couche se brise sans effort.`
+      },
+      scrutation: {
+        name: `Scrutation (Secret réservé au Conteur)`,
+        range: `Personnel · Zone : rayon de 3 m · Résistance : oui`,
+        detail: `Révèle immédiatement les PS restants des créatures vivantes à moins de 3 mètres et détecte maladies, drogues ou poisons durant 10 minutes.`
+      },
+      serment: {
+        name: `Rituel du serment de sang (Secret réservé au Conteur)`,
+        range: `Contact (deux volontaires) · Résistance : non`,
+        detail: `Scelle un pacte mutuellement contraignant pendant 1 an dans les limites du domaine gyropéen ; une douleur intense frappe quiconque envisage sérieusement de le rompre.`
+      }
+    };
+
+    /* ================================================================
+       STATE
+       ================================================================ */
+    let currentDieRoll = 5;
+    let probChartInstance = null;
+    let currentSkillCategory = `all`;
+
+    let panacheState = {
+      max: 14,
+      current: 14,
+      combatMagic: 0,
+      noDescStreak: 0,
+      logs: [`Aube : 1d10 + 10 = 14 points de Panache reçus.`]
+    };
+
+    let combatState = {
+      psMax: 7,
+      ps: 7,
+      armorX: 1,
+      armorY: 9,
+      armorMaxY: 9,
+      shieldX: 0,
+      shieldY: 0,
+      shieldMaxY: 0,
+      murders: 0
+    };
+
+    let avatarState = {
+      name: `Vanille Castillon`,
+      age: 26,
+      phys: `1m68 · 61 kg`,
+      h1: `Calme (Eau/Esprit)`,
+      h2: `Enjoué (Air/Lumière)`,
+      origin: `gyropeen`,
+      youthJob: `Apprentie horlogère à Saint-Verbe`,
+      adultJob: `Horlogère · Compagnon (+3)`,
+      ally: `Maître Gaspard, verrier de la Miroiterie`,
+      rival: `Un percepteur impérial curieux de mes dettes`,
+      innate: new Array(32).fill(0),
+      spent: new Array(32).fill(0),
+      panache: 15
+    };
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* ================================================================
+       SECTION I : D10 RESOLUTION & CHART
+       ================================================================ */
+    function classifyTotal(total, isNaturalZero) {
+      if (total <= 0) return { label: `Échec critique`, cls: `verdict-crit-fail`, seg: `seg-0` };
+      if (total <= 7) return { label: `Échec simple`, cls: `verdict-fail`, seg: `seg-1` };
+      if (total <= 9) return { label: `Réussite partielle`, cls: `verdict-partial`, seg: `seg-8` };
+      if (total <= 14) return { label: `Réussite simple`, cls: `verdict-success`, seg: `seg-10` };
+      return { label: `Réussite critique`, cls: `verdict-crit-success`, seg: `seg-15` };
+    }
+
+    function updateResolutionParams() {
+      const skillEl = document.getElementById(`res-skill`);
+      const outEl = document.getElementById(`res-skill-out`);
+      if (skillEl && outEl) outEl.textContent = skillEl.value;
+      renderResolutionResult();
+      updateProbChart();
+    }
+
+    function rollResolutionDie() {
+      const r1 = Math.floor(Math.random() * 10);
+      const prayerEl = document.getElementById(`res-prayer`);
+      const prayerNoteEl = document.getElementById(`res-prayer-note`);
+      if (prayerEl && prayerEl.checked) {
+        const r2 = Math.floor(Math.random() * 10);
+        currentDieRoll = Math.max(r1, r2);
+        if (prayerNoteEl) {
+          prayerNoteEl.textContent = `Faveur divine : jets obtenus ${r1} et ${r2} → meilleur conservé (${currentDieRoll}).`;
+        }
+      } else {
+        currentDieRoll = r1;
+        if (prayerNoteEl) prayerNoteEl.textContent = ``;
+      }
+      renderResolutionResult();
+    }
+
+    function forceZeroDie() {
+      currentDieRoll = 0;
+      const prayerNoteEl = document.getElementById(`res-prayer-note`);
+      if (prayerNoteEl) prayerNoteEl.textContent = `Règle d’or : le « 0 » sur le dé vaut 0, jamais 10.`;
+      renderResolutionResult();
+    }
+
+    function renderResolutionResult() {
+      const skillVal = Number((document.getElementById(`res-skill`) || {}).value || 0);
+      const jobVal = Number((document.getElementById(`res-job`) || {}).value || 0);
+      const panacheInput = document.getElementById(`res-panache`);
+      const panacheOut = document.getElementById(`res-panache-out`);
+      let panacheReq = Number((panacheInput || {}).value || 0);
+
+      const maxAllowed = Math.max(0, 9 - currentDieRoll);
+      const effectivePanache = Math.min(panacheReq, maxAllowed);
+      if (panacheOut) panacheOut.textContent = `${effectivePanache}`;
+
+      const dieWithPanache = currentDieRoll + effectivePanache;
+      const total = dieWithPanache + skillVal + jobVal;
+
+      const faceEl = document.getElementById(`res-die-face`);
+      const noteEl = document.getElementById(`res-die-note`);
+      const totalEl = document.getElementById(`res-total`);
+      const verdictEl = document.getElementById(`res-verdict`);
+      const breakdownEl = document.getElementById(`res-breakdown`);
+
+      if (faceEl) faceEl.textContent = `${dieWithPanache}`;
+      if (noteEl) {
+        noteEl.textContent = effectivePanache > 0 ? `${currentDieRoll}+${effectivePanache} (max 9)` : `brut`;
+      }
+      if (totalEl) totalEl.textContent = `Total : ${total}`;
+
+      const info = classifyTotal(total, currentDieRoll === 0);
+      if (verdictEl) {
+        verdictEl.textContent = info.label;
+        verdictEl.className = `verdict-badge ${info.cls}`;
+      }
+      if (breakdownEl) {
+        const capHint = panacheReq > maxAllowed ? ` (plafonné à 9 sur le d10)` : ``;
+        breakdownEl.textContent = `Dé (${currentDieRoll}) + Panache (+${effectivePanache})${capHint} + Compétence (${skillVal}) + Métier (+${jobVal}) = ${total}.`;
+      }
+
+      [`seg-0`, `seg-1`, `seg-8`, `seg-10`, `seg-15`].forEach(id => {
+        const seg = document.getElementById(id);
+        if (seg) seg.classList.toggle(`is-hit`, id === info.seg);
+      });
+    }
+
+    function updateProbChart() {
+      const skillVal = Number((document.getElementById(`res-skill`) || {}).value || 0);
+      const jobVal = Number((document.getElementById(`res-job`) || {}).value || 0);
+      const mod = skillVal + jobVal;
+      const sumEl = document.getElementById(`res-mod-sum`);
+      if (sumEl) sumEl.textContent = `${mod}`;
+
+      const counts = [0, 0, 0, 0, 0];
+      for (let d = 0; d <= 9; d++) {
+        const tot = d + mod;
+        if (tot <= 0) counts[0]++;
+        else if (tot <= 7) counts[1]++;
+        else if (tot <= 9) counts[2]++;
+        else if (tot <= 14) counts[3]++;
+        else counts[4]++;
+      }
+      const pcts = counts.map(c => c * 10);
+
+      const canvas = document.getElementById(`probChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cPrimary = getCssToken(`--data-1`);
+      const cTeal = getCssToken(`--data-2`);
+      const cOchre = getCssToken(`--data-4`);
+      const cContext = getCssToken(`--data-context`);
+      const cInk = getCssToken(`--on-surface`);
+      const cMuted = getCssToken(`--on-surface-variant`);
+      const cGrid = getCssToken(`--outline-variant`);
+
+      const colors = [cPrimary, cContext, cOchre, cTeal, cPrimary];
+
+      if (probChartInstance) {
+        probChartInstance.data.datasets[0].data = pcts;
+        probChartInstance.update();
+        return;
+      }
+
+      probChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`Échec crit. (0)`, `Échec (1–7)`, `Partielle (8–9)`, `Réussite (10–14)`, `Critique (15+)`],
+          datasets: [{
+            label: `Probabilité (%)`,
+            data: pcts,
+            backgroundColor: colors,
+            borderRadius: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.parsed.y}% des lancers de 1d10`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                callback: (v) => `${v}%`
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: cInk }
+            }
+          }
+        }
+      });
+    }
+
+    /* ================================================================
+       SECTION II : 32 SKILLS CATALOG
+       ================================================================ */
+    function renderSkillsGrid() {
+      const grid = document.getElementById(`skills-grid`);
+      if (!grid) return;
+      const query = ((document.getElementById(`skill-search`) || {}).value || ``).trim().toLowerCase();
+      const catNames = {
+        action: `Action & Combat`,
+        savoir: `Sciences & Savoirs`,
+        social: `Social & Rue`,
+        technique: `Métiers & Survie`
+      };
+
+      const filtered = SKILLS_DATA.filter(s => {
+        const matchCat = currentSkillCategory === `all` || s.cat === currentSkillCategory;
+        const matchQ = !query || s.name.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query);
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="skill-item" style="grid-column: 1 / -1;"><strong>Aucune compétence correspondante.</strong><span style="color: var(--on-surface-variant);">Effacez votre recherche pour retrouver les trente-deux aptitudes du manuel.</span></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => `
+        <div class="skill-item">
+          <div class="skill-head">
+            <span class="skill-name">${s.name}</span>
+            <span class="tag">${catNames[s.cat]}</span>
+          </div>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">${s.desc}</p>
+        </div>
+      `).join(``);
+    }
+
+    function filterSkills() {
+      renderSkillsGrid();
+    }
+
+    function setSkillCategory(cat, btn) {
+      currentSkillCategory = cat;
+      document.querySelectorAll(`[data-cat]`).forEach(el => el.classList.remove(`is-selected`));
+      if (btn) btn.classList.add(`is-selected`);
+      renderSkillsGrid();
+    }
+
+    /* ================================================================
+       SECTION III : PANACHE & EXUBÉRANCE
+       ================================================================ */
+    function rollNewDawn() {
+      const d = Math.floor(Math.random() * 10);
+      const total = d + 10;
+      panacheState.max = total;
+      panacheState.current = total;
+      panacheState.combatMagic = 0;
+      panacheState.noDescStreak = 0;
+      panacheState.logs.unshift(`Nouvelle aube : 1d10 (${d}) + 10 = ${total} points de Panache.`);
+      renderPanache();
+    }
+
+    function spendPanache(cost, mode) {
+      const narrEl = document.getElementById(`panache-narration`);
+      const narr = narrEl ? narrEl.value.trim() : ``;
+      const alertEl = document.getElementById(`panache-alert`);
+
+      if (panacheState.current < cost) {
+        if (alertEl) {
+          alertEl.className = `inline-notice is-warn`;
+          alertEl.textContent = `Panache insuffisant (${panacheState.current} pt restant). Il vous faut dormir 6 à 8h ou réussir un acte mémorable.`;
+        }
+        return;
+      }
+
+      if (mode === `jet` && !narr) {
+        panacheState.noDescStreak++;
+        if (alertEl) {
+          alertEl.className = `inline-notice is-warn`;
+          alertEl.textContent = panacheState.noDescStreak >= 2
+            ? `Description à préciser : le Conteur décide de la validité de votre dépense.`
+            : `Action refusée : le Conteur exige une description audacieuse et imagée pour valider ce Panache.`;
+        }
+        return;
+      }
+
+      panacheState.noDescStreak = 0;
+      panacheState.current -= cost;
+      if (mode.startsWith(`sort`)) panacheState.combatMagic += cost;
+
+      let msg = ``;
+      if (mode === `jet`) msg = `Bonus au d10 (+${cost}) avec éclat : « ${narr} »`;
+      else if (mode === `sort-visible`) msg = `Sort visible lancé (-1 pt) : une lueur d’intensité bougie éclaire vos doigts.`;
+      else msg = `Sort discret lancé (-2 pts) : aucune lueur ne trahit votre magie.`;
+
+      panacheState.logs.unshift(msg);
+      if (alertEl) {
+        if (panacheState.combatMagic >= 7) {
+          alertEl.className = `inline-notice is-warn`;
+          alertEl.textContent = `Alerte Silenciada ! ${panacheState.combatMagic} pts dépensés en magie dans ce combat (seuil >= 7 pts).`;
+        } else {
+          alertEl.className = `inline-notice is-ok`;
+          alertEl.textContent = msg;
+        }
+      }
+      renderPanache();
+    }
+
+    function gainPanache(amount, reason) {
+      panacheState.current += amount;
+      panacheState.logs.unshift(`+${amount} Panache (${reason}).`);
+      const alertEl = document.getElementById(`panache-alert`);
+      if (alertEl) {
+        alertEl.className = `inline-notice is-ok`;
+        alertEl.textContent = `Le Conteur salue votre panache : +${amount} point regagné !`;
+      }
+      renderPanache();
+    }
+
+    function triggerExuberance() {
+      const alertEl = document.getElementById(`panache-alert`);
+      if (panacheState.current < 3 || combatState.ps < 0) {
+        if (alertEl) {
+          alertEl.className = `inline-notice is-warn`;
+          alertEl.textContent = `Exubérance impossible : il faut être conscient et posséder au moins 3 points de Panache restants.`;
+        }
+        return;
+      }
+      const sacrificed = panacheState.current;
+      panacheState.current = 0;
+      const msg = `EXUBÉRANCE (${sacrificed} pts sacrifiés) ! Vous bernez la mort par un exploit rocambolesque.`;
+      panacheState.logs.unshift(msg);
+      if (alertEl) {
+        alertEl.className = `inline-notice is-ok`;
+        alertEl.textContent = msg;
+      }
+      renderPanache();
+    }
+
+    function renderPanache() {
+      const countEl = document.getElementById(`panache-count`);
+      const magicEl = document.getElementById(`combat-magic-spent`);
+      const pipsEl = document.getElementById(`panache-pips`);
+      const logEl = document.getElementById(`panache-log`);
+      const exubBtn = document.getElementById(`btn-exuberance`);
+
+      if (countEl) countEl.textContent = `${panacheState.current} / ${panacheState.max}`;
+      if (magicEl) magicEl.textContent = `${panacheState.combatMagic} pt${panacheState.combatMagic > 1 ? `s` : ``}`;
+      if (exubBtn) exubBtn.disabled = panacheState.current < 3 || combatState.ps < 0;
+
+      if (pipsEl) {
+        const totalShow = Math.max(panacheState.max, panacheState.current);
+        let html = ``;
+        for (let i = 1; i <= totalShow; i++) {
+          const cls = i <= panacheState.current ? (i > panacheState.max ? `pip is-bonus` : `pip is-active`) : `pip`;
+          html += `<span class="${cls}">${i}</span>`;
+        }
+        pipsEl.innerHTML = html;
+      }
+
+      if (logEl) {
+        logEl.innerHTML = panacheState.logs.slice(0, 6).map(l => `<div class="log-entry">${l}</div>`).join(``);
+      }
+    }
+
+    /* ================================================================
+       SECTION IV : COMBAT, X/Y & CHÂTIMENT VERMEIL
+       ================================================================ */
+    function resetCombatSim() {
+      const preset = ((document.getElementById(`armor-preset`) || {}).value || `1,9,0,0`).split(`,`).map(Number);
+      const psMax = Number((document.getElementById(`ps-max`) || {}).value || 7);
+      const psOut = document.getElementById(`ps-max-out`);
+      if (psOut) psOut.textContent = `${psMax}`;
+
+      combatState.psMax = psMax;
+      combatState.ps = psMax;
+      combatState.armorX = preset[0];
+      combatState.armorY = preset[1];
+      combatState.armorMaxY = preset[1];
+      combatState.shieldX = preset[2];
+      combatState.shieldY = preset[3];
+      combatState.shieldMaxY = preset[3];
+
+      const fb = document.getElementById(`combat-feedback`);
+      if (fb) {
+        fb.className = `inline-notice`;
+        fb.textContent = `Équipement prêt. Déclarez une parade durant votre tour pour tenter une esquive en Agilité.`;
+      }
+      renderCombatSim();
+    }
+
+    function resolveIncomingHit(killBlow) {
+      const dieMax = Number((document.getElementById(`incoming-weapon`) || {}).value || 6);
+      const parry = (document.getElementById(`parry-active`) || {}).checked;
+      const fb = document.getElementById(`combat-feedback`);
+
+      if (parry) {
+        const dodgeRoll = Math.floor(Math.random() * 10) + 3; // simulated Agilité +3
+        if (dodgeRoll >= 10) {
+          if (fb) {
+            fb.className = `inline-notice is-ok`;
+            fb.textContent = `Parade réussie ! Votre test d’Agilité (${dodgeRoll}) annule intégralement la blessure et préserve votre équipement.`;
+          }
+          return;
+        }
+      }
+
+      const rawDmg = Math.floor(Math.random() * dieMax) + 1;
+      let rem = rawDmg;
+      let notes = [`Dégâts bruts : ${rawDmg}`];
+
+      if (combatState.shieldY > 0) {
+        const absorbed = Math.min(rem, combatState.shieldX);
+        rem = Math.max(0, rem - combatState.shieldX);
+        combatState.shieldY = Math.max(0, combatState.shieldY - 1);
+        notes.push(`Bouclier absorbe ${combatState.shieldX} (usure Y → ${combatState.shieldY})`);
+      }
+
+      if (rem > 0 && combatState.armorY > 0) {
+        rem = Math.max(0, rem - combatState.armorX);
+        combatState.armorY = Math.max(0, combatState.armorY - 1);
+        notes.push(`Armure soustrait ${combatState.armorX} (usure Y → ${combatState.armorY})`);
+      } else if (combatState.armorY > 0 && combatState.shieldY === 0 && rawDmg > 0 && notes.length === 1) {
+        rem = Math.max(0, rem - combatState.armorX);
+        combatState.armorY = Math.max(0, combatState.armorY - 1);
+        notes.push(`Armure soustrait ${combatState.armorX} (usure Y → ${combatState.armorY})`);
+      }
+
+      combatState.ps -= rem;
+      notes.push(`PS perdus : ${rem}`);
+
+      if (fb) {
+        fb.className = combatState.ps < 0 ? `inline-notice is-warn` : `inline-notice`;
+        const parryFail = parry ? `Parade manquée. ` : ``;
+        const statusExtra = combatState.ps < 0
+          ? ` Seuil négatif atteint : votre avatar sombre dans l’inconscience (non mortel sauf mise à mort volontaire).`
+          : ``;
+        fb.textContent = `${parryFail}${notes.join(` · `)}.${statusExtra}`;
+      }
+      renderCombatSim();
+    }
+
+    function restNight() {
+      const heal = Math.ceil(combatState.psMax / 3);
+      combatState.ps = Math.min(combatState.psMax, Math.max(0, combatState.ps) + heal);
+      const fb = document.getElementById(`combat-feedback`);
+      if (fb) {
+        fb.className = `inline-notice is-ok`;
+        fb.textContent = `Repos de 8h : vous récupérez ${heal} PS (tiers des PS max arrondi au supérieur) et regagnez votre Panache.`;
+      }
+      renderCombatSim();
+    }
+
+    function addMurderStigma() {
+      combatState.murders++;
+      renderCombatSim();
+    }
+
+    function renderCombatSim() {
+      const psEl = document.getElementById(`sim-ps`);
+      const psStateEl = document.getElementById(`sim-ps-state`);
+      const armEl = document.getElementById(`sim-armor`);
+      const armStateEl = document.getElementById(`sim-armor-state`);
+      const shEl = document.getElementById(`sim-shield`);
+      const shStateEl = document.getElementById(`sim-shield-state`);
+
+      if (psEl) psEl.textContent = `${combatState.ps} / ${combatState.psMax}`;
+      if (psStateEl) psStateEl.textContent = combatState.ps < 0 ? `Inconscient` : (combatState.ps === 0 ? `Critique (0)` : `Conscient`);
+
+      if (armEl) armEl.textContent = `${combatState.armorX} / ${combatState.armorY}`;
+      if (armStateEl) {
+        armStateEl.textContent = combatState.armorMaxY === 0 ? `Aucune` : (combatState.armorY === 0 ? `Hors d’usage` : `Protège`);
+      }
+
+      if (shEl) shEl.textContent = `${combatState.shieldX} / ${combatState.shieldY}`;
+      if (shStateEl) {
+        shStateEl.textContent = combatState.shieldMaxY === 0 ? `Aucun` : (combatState.shieldY === 0 ? `Brisé` : `Absorbe d’abord`);
+      }
+
+      const irisEl = document.getElementById(`vermeil-iris`);
+      const mCountEl = document.getElementById(`vermeil-count`);
+      const mDescEl = document.getElementById(`vermeil-desc`);
+      if (mCountEl) mCountEl.textContent = `${combatState.murders}`;
+      const marks = combatState.murders;
+      if (irisEl) irisEl.setAttribute('fill', marks === 0 ? 'var(--secondary)' : marks < 5 ? 'var(--warning)' : marks < 9 ? 'var(--primary)' : 'var(--error)');
+      if (mDescEl) mDescEl.textContent = marks === 0 ? 'Iris intact : aucune marque de Châtiment vermeil.' : marks <= 2 ? 'Une teinte vermeille pâle apparaît.' : marks <= 4 ? 'La teinte exige l’attention d’un spécialiste pour être identifiée.' : marks <= 6 ? 'La marque devient visible : Détection à −2 pour la remarquer.' : marks <= 8 ? 'La couleur rouge est évidente.' : 'Neuf marques ou plus : iris couleur de sang, situation à traiter avec le Conteur.';
+      renderPanache();
+    }
+
+    /* ================================================================
+       SECTION V : ART THAUMATURGIQUE
+       ================================================================ */
+    function updateMagicLab() {
+      const sensEl = document.getElementById(`magic-sens`);
+      const sensOut = document.getElementById(`magic-sens-out`);
+      const dblEl = document.getElementById(`magic-double-humor`);
+      const spellEl = document.getElementById(`magic-spell`);
+      const modeEl = document.getElementById(`magic-mode`);
+
+      const sens = Number((sensEl || {}).value || 0);
+      if (sensOut) sensOut.textContent = `${sens}`;
+
+      const hasDouble = Boolean(dblEl && dblEl.checked);
+      const known = sens + (hasDouble && sens > 0 ? 1 : 0);
+
+      const mode = (modeEl || {}).value || `visible`;
+      const cost = mode === `visible` ? 1 : (hasDouble ? 1 : 2);
+
+      const knownEl = document.getElementById(`magic-known`);
+      const bonusNote = document.getElementById(`magic-bonus-note`);
+      const costEl = document.getElementById(`magic-cost`);
+      const glowNote = document.getElementById(`magic-glow-note`);
+      const detailEl = document.getElementById(`magic-spell-detail`);
+
+      if (knownEl) knownEl.textContent = `${known} sort${known > 1 ? `s` : ``}`;
+      if (bonusNote) bonusNote.textContent = hasDouble && sens > 0 ? `+1 bonus double humeur` : `Égal à Sens magique`;
+      if (costEl) costEl.textContent = `${cost} pt${cost > 1 ? `s` : ``}`;
+      if (glowNote) {
+        glowNote.textContent = mode === `visible`
+          ? `Lueur colorée (bougie)`
+          : (hasDouble ? `Discret (tarif réduit !)` : `Discret (sans lueur)`);
+      }
+
+      const spellKey = (spellEl || {}).value || `saignee`;
+      const sp = SPELLS_INFO[spellKey];
+      if (detailEl && sp) {
+        detailEl.innerHTML = `<strong>${sp.name}</strong> (${sp.range}) — ${sp.detail}`;
+      }
+    }
+
+    /* ================================================================
+       SECTION VI : 7-STEP AVATAR BUILDER & PERSISTENCE
+       ================================================================ */
+    function buildSkillAllocGrid() {
+      const container = document.getElementById(`av-skills-alloc`);
+      if (!container) return;
+
+      container.innerHTML = SKILLS_DATA.map((sk, idx) => {
+        const eduBonus = getEduBonusForIndex(idx);
+        const total = avatarState.innate[idx] + eduBonus + avatarState.spent[idx];
+        const leftToSpend = 50 - avatarState.spent.reduce((a, b) => a + b, 0);
+        const canInc = total < 5 && leftToSpend > 0;
+        const canDec = avatarState.spent[idx] > 0;
+
+        return `
+          <div class="skill-alloc-row">
+            <span title="${sk.desc}">${sk.name}${eduBonus > 0 ? ` <small style="color: var(--secondary);">(+${eduBonus})</small>` : ``}</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" aria-label="Retirer 1 point en ${sk.name}" onclick="adjustSkill(${idx}, -1)" ${canDec ? `` : `disabled`}>-</button>
+              <span class="step-val">${total}</span>
+              <button type="button" class="step-btn" aria-label="Ajouter 1 point en ${sk.name}" onclick="adjustSkill(${idx}, 1)" ${canInc ? `` : `disabled`}>+</button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function getEduBonusForIndex(idx) {
+      const name = SKILLS_DATA[idx].name;
+      if (avatarState.origin === `gyropeen`) {
+        return (name === `Art` || name === `Sciences naturelles` || name === `Sciences techniques`) ? 1 : 0;
+      }
+      return (name === `Artisanat` || name === `Endurance physique` || name === `Rixe`) ? 1 : 0;
+    }
+
+    function adjustSkill(idx, delta) {
+      const edu = getEduBonusForIndex(idx);
+      const curTotal = avatarState.innate[idx] + edu + avatarState.spent[idx];
+      const spentTotal = avatarState.spent.reduce((a, b) => a + b, 0);
+
+      if (delta > 0) {
+        if (curTotal >= 5 || spentTotal >= 50) return;
+        avatarState.spent[idx]++;
+      } else {
+        if (avatarState.spent[idx] <= 0) return;
+        avatarState.spent[idx]--;
+      }
+      renderAvatarBuilder();
+      saveState();
+    }
+
+    function rollInnateSkills() {
+      let count = 0;
+      for (let i = 0; i < 32; i++) {
+        const d = Math.floor(Math.random() * 10);
+        const isEven = (d % 2 === 0);
+        avatarState.innate[i] = isEven ? 1 : 0;
+        if (isEven) count++;
+        // Clamp spent if total exceeds 5
+        const edu = getEduBonusForIndex(i);
+        while (avatarState.innate[i] + edu + avatarState.spent[i] > 5 && avatarState.spent[i] > 0) {
+          avatarState.spent[i]--;
+        }
+      }
+      const sumEl = document.getElementById(`av-innate-summary`);
+      if (sumEl) sumEl.textContent = `Tirage effectué : ${count} compétences sur 32 ont reçu +1 point inné (résultat pair).`;
+      renderAvatarBuilder();
+      saveState();
+    }
+
+    function autoDistribute50() {
+      avatarState.spent = new Array(32).fill(0);
+      // Prioritize a balanced urban investigator / artisan build
+      const priority = [11, 12, 14, 15, 0, 8, 28, 29, 30, 31, 5, 6, 21, 19, 16, 4];
+      let remaining = 50;
+      let pass = 0;
+      while (remaining > 0 && pass < 20) {
+        for (const idx of priority) {
+          if (remaining <= 0) break;
+          const total = avatarState.innate[idx] + getEduBonusForIndex(idx) + avatarState.spent[idx];
+          if (total < 5) {
+            avatarState.spent[idx]++;
+            remaining--;
+          }
+        }
+        pass++;
+      }
+      renderAvatarBuilder();
+      saveState();
+    }
+
+    function rerollSheetPanache() {
+      avatarState.panache = Math.floor(Math.random() * 10) + 10;
+      renderAvatarBuilder();
+      saveState();
+    }
+
+    function updateAvatarState() {
+      const readVal = (id, fallback) => {
+        const el = document.getElementById(id);
+        return el ? el.value : fallback;
+      };
+      avatarState.name = readVal(`av-name`, `Citoyen d’Argyropée`);
+      avatarState.age = Number(readVal(`av-age`, 25));
+      avatarState.phys = readVal(`av-phys`, `1m70 · 65 kg`);
+      avatarState.h1 = readVal(`av-h1`, `Calme (Eau/Esprit)`);
+      avatarState.h2 = readVal(`av-h2`, `Enjoué (Air/Lumière)`);
+      avatarState.origin = readVal(`av-origin`, `gyropeen`);
+      avatarState.youthJob = readVal(`av-youth-job`, ``);
+      avatarState.adultJob = readVal(`av-adult-job`, ``);
+      avatarState.ally = readVal(`av-ally`, ``);
+      avatarState.rival = readVal(`av-rival`, ``);
+
+      // Re-clamp spent if origin change bumped a skill over 5
+      for (let i = 0; i < 32; i++) {
+        const edu = getEduBonusForIndex(i);
+        while (avatarState.innate[i] + edu + avatarState.spent[i] > 5 && avatarState.spent[i] > 0) {
+          avatarState.spent[i]--;
+        }
+      }
+
+      renderAvatarBuilder();
+      saveState();
+    }
+
+    function renderAvatarBuilder() {
+      const spentTotal = avatarState.spent.reduce((a, b) => a + b, 0);
+      const left = 50 - spentTotal;
+      const leftEl = document.getElementById(`av-points-left`);
+      if (leftEl) leftEl.textContent = `Points à répartir : ${left} / 50 (plafond 5 / compétence)`;
+
+      buildSkillAllocGrid();
+
+      const getSkillTotal = (name) => {
+        const idx = SKILLS_DATA.findIndex(s => s.name === name);
+        if (idx < 0) return 0;
+        return avatarState.innate[idx] + getEduBonusForIndex(idx) + avatarState.spent[idx];
+      };
+
+      const em = getSkillTotal(`Endurance morale`);
+      const ep = getSkillTotal(`Endurance physique`);
+      const sens = getSkillTotal(`Sens magique`);
+      const sameDomain = avatarState.h1 === avatarState.h2;
+      const sorts = sens + (sameDomain && sens > 0 ? 1 : 0);
+      const ps = 2 + em + ep;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText(`sheet-name`, avatarState.name || `Citoyen sans nom`);
+      setText(`sheet-origin-tag`, avatarState.origin === `gyropeen` ? `Gyropéen` : `Impérial`);
+      setText(`sheet-meta`, `${avatarState.age} ans · ${avatarState.phys} · ${avatarState.adultJob}`);
+      setText(`sheet-ps`, `${ps}`);
+      setText(`sheet-panache`, `${avatarState.panache}`);
+      setText(`sheet-sorts`, `${sorts}`);
+      setText(`sheet-humors`, `${avatarState.h1} & ${avatarState.h2}${sameDomain ? ` (bonus +1 sort)` : ``}`);
+      setText(`sheet-circles`, `${avatarState.ally} / ${avatarState.rival}`);
+
+      const notables = SKILLS_DATA.map((sk, idx) => ({
+        name: sk.name,
+        val: avatarState.innate[idx] + getEduBonusForIndex(idx) + avatarState.spent[idx]
+      })).filter(x => x.val >= 2).sort((a, b) => b.val - a.val);
+
+      const topEl = document.getElementById(`sheet-top-skills`);
+      if (topEl) {
+        topEl.textContent = notables.length
+          ? notables.map(x => `${x.name} (${x.val})`).join(` · `)
+          : `Aucune compétence au-dessus de 1 pour l’instant.`;
+      }
+    }
+
+    function syncInputsFromAvatarState() {
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal(`av-name`, avatarState.name);
+      setVal(`av-age`, avatarState.age);
+      setVal(`av-phys`, avatarState.phys);
+      setVal(`av-h1`, avatarState.h1);
+      setVal(`av-h2`, avatarState.h2);
+      setVal(`av-origin`, avatarState.origin);
+      setVal(`av-youth-job`, avatarState.youthJob);
+      setVal(`av-adult-job`, avatarState.adultJob);
+      setVal(`av-ally`, avatarState.ally);
+      setVal(`av-rival`, avatarState.rival);
+    }
+
+    function exportCharacterSheet() {
+      const lines = [
+        `=== FICHE D'AVATAR ARGYROPÉE ===`,
+        `Nom : ${avatarState.name}`,
+        `Âge & Physique : ${avatarState.age} ans · ${avatarState.phys}`,
+        `Citoyenneté : ${avatarState.origin === `gyropeen` ? `Gyropéen` : `Impérial`}`,
+        `Jeunesse : ${avatarState.youthJob}`,
+        `Métier actuel : ${avatarState.adultJob}`,
+        `Humeurs : ${avatarState.h1} / ${avatarState.h2}`,
+        `Cercles intimes : ${avatarState.ally} | ${avatarState.rival}`,
+        `Santé : ${(document.getElementById(`sheet-ps`) || {}).textContent || 2} PS | Panache : ${avatarState.panache} | Sorts : ${(document.getElementById(`sheet-sorts`) || {}).textContent || 0}`,
+        ``,
+        `--- COMPÉTENCES ---`,
+        ...SKILLS_DATA.map((sk, idx) => {
+          const val = avatarState.innate[idx] + getEduBonusForIndex(idx) + avatarState.spent[idx];
+          return `${sk.name.padEnd(22, ` `)} : ${val}`;
+        })
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fiche-argyropee.txt`
+        });
+      }
+      const msgEl = document.getElementById(`sheet-status-msg`);
+      if (msgEl) msgEl.textContent = `Fiche exportée au format texte.`;
+    }
+
+    function resetAvatarConfirm(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer ?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser`;
+      avatarState.innate = new Array(32).fill(0);
+      avatarState.spent = new Array(32).fill(0);
+      avatarState.panache = 15;
+      syncInputsFromAvatarState();
+      renderAvatarBuilder();
+      saveState();
+      const msgEl = document.getElementById(`sheet-status-msg`);
+      if (msgEl) msgEl.textContent = `Compétences remises à zéro.`;
+    }
+
+    /* ================================================================
+       PERSISTENCE (notebookAppApi shim)
+       ================================================================ */
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({ avatarState });
+        } catch (e) {
+          /* silent fallback */
+        }
+      }
+    }
+
+    async function initApp() {
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.avatarState) {
+            avatarState = Object.assign(avatarState, saved.avatarState);
+          }
+        } catch (e) {
+          /* use defaults */
+        }
+      }
+
+      syncInputsFromAvatarState();
+      renderResolutionResult();
+      updateProbChart();
+      renderSkillsGrid();
+      renderPanache();
+      renderCombatSim();
+      updateMagicLab();
+      renderAvatarBuilder();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function prepareFaveur(){const note=document.getElementById('res-prayer-note');if(note)note.textContent=document.getElementById('res-prayer').checked?'Deux d10 seront lancés au prochain test.':'';}
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d27158de75fc5e',t:'MTc5NzgwOTUwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d27158de75fc5e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

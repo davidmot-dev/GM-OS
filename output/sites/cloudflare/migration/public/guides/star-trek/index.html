@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>Star Trek Adventures (2e édition) — Guide interactif des règles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep oceanic slate steps */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series, in order of use */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Division colors (Starfleet 24e siècle) */
+      --div-command: #d95b5b;
+      --div-science: #5ca4d6;
+      --div-ops: #e8b954;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Shared semantic tokens */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .muted { color: var(--on-surface-variant); }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--hairline);
+    }
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Quick-jump index */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .toc-num {
+      color: var(--primary);
+    }
+
+    /* Section structure */
+    .rule-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Panels & wells */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Grids */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Prose blocks & examples */
+    .prose-stack {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .callout-example {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout-warning {
+      border-left-color: var(--data-3);
+    }
+    .callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .callout-warning .callout-title {
+      color: var(--data-3);
+    }
+
+    /* Status chips */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      white-space: nowrap;
+    }
+    .status-chip.cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .status-chip.amber {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .status-chip.danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-cell {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Controls & Inputs */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field select,
+    .field input[type="number"],
+    .field input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .field select {
+      padding-right: var(--space-xl);
+    }
+    .field input:hover,
+    .field select:hover {
+      border-color: var(--primary);
+    }
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+    }
+    .range-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .range-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      min-width: 2ch;
+      text-align: right;
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+    .btn-amber {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 45%, transparent);
+    }
+    .btn-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Segmented toggle group */
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--background);
+      padding: var(--space-xs);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .seg-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: calc(var(--rounded) - 2px);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Dice tray */
+    .dice-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      min-height: 68px;
+    }
+    .die-token {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      display: grid;
+      place-items: center;
+      position: relative;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .die-token.crit {
+      border-color: var(--tertiary);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+    }
+    .die-token.success {
+      border-color: var(--primary);
+      background: var(--cyan-tint);
+      color: var(--on-primary-container);
+    }
+    .die-token.complication {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .die-token.assist {
+      border-style: dashed;
+    }
+    .die-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      font-size: 0.625rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Probability SVG chart */
+    .chart-box {
+      width: 100%;
+      min-height: 220px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Resource counters */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .resource-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .pips-row {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .pip {
+      width: 22px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pip.filled-cyan { background: var(--primary); border-color: var(--primary); }
+    .pip.filled-sage { background: var(--tertiary); border-color: var(--tertiary); }
+    .pip.filled-amber { background: var(--data-3); border-color: var(--data-3); }
+
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .log-list li {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--outline);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Bridge schematic & Character builder */
+    .bridge-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .station-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .station-node:hover rect,
+    .station-node.active rect {
+      stroke: var(--primary);
+      stroke-width: 2;
+      fill: var(--primary-container);
+    }
+    .station-node:focus-visible {
+      outline: none;
+    }
+    .station-node:focus-visible rect {
+      stroke: var(--tertiary);
+      stroke-width: 2.5;
+    }
+
+    .uniform-swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: var(--space-xs);
+    }
+    .swatch-red { background: var(--div-command); }
+    .swatch-blue { background: var(--div-science); }
+    .swatch-gold { background: var(--div-ops); }
+
+    /* Extended Task gauge */
+    .effort-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+      gap: var(--space-xs);
+    }
+    .effort-cell {
+      height: 28px;
+      border-radius: 4px;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .effort-cell.done {
+      background: var(--sage-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    /* Range & Pursuit track */
+    .zone-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .zone-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .zone-box.highlight {
+      border-color: var(--primary);
+      background: var(--cyan-tint);
+    }
+
+    /* Treknobabillage slots */
+    .trekno-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .trekno-slot {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .trekno-slot.locked {
+      border-color: var(--data-3);
+    }
+    .trekno-word {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .trekno-sentence {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    /* Collapsible details */
+    details.inline-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    details.inline-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    @media (max-width: 780px) {
+      .split-layout,
+      .split-layout-wide {
+        grid-template-columns: 1fr;
+      }
+      .zone-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .zone-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="data-label">Manuel de référence interactif — Système 2d20</div>
+      <h1>Star Trek Adventures (2e édition) : le guide complet des règles à la table</h1>
+      <p class="hero-lede">
+        Du premier jet de 2d20 aux manœuvres de passerelle sous le feu ennemi, explorez les mécaniques de la deuxième édition, testez vos probabilités en direct et gérez les ressources de votre équipage.
+      </p>
+
+      <div class="hero-metrics">
+        <div class="metric-tile">
+          <span class="data-label">Réserve de Tâche</span>
+          <span class="metric-value">2d20 à 5d20</span>
+          <span class="metric-delta">Seuil = Attribut + Fonction</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Succès Critique</span>
+          <span class="metric-value">2 réussites</span>
+          <span class="metric-delta">Sur 1 ou ≤ Spécialisation</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Élan d'équipe</span>
+          <span class="metric-value">0 → 6 Impulsion</span>
+          <span class="metric-delta">−1 point à la fin de chaque scène</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Initiative &amp; Protagonisme</span>
+          <span class="metric-value">3 Déterminations</span>
+          <span class="metric-delta">Activées par vos Idéaux</span>
+        </div>
+      </div>
+
+      <nav class="toc-strip" aria-label="Navigation des chapitres">
+        <a class="toc-link" href="#taches"><span class="toc-num">01</span> Système 2d20</a>
+        <a class="toc-link" href="#ressources"><span class="toc-num">02</span> Ressources</a>
+        <a class="toc-link" href="#fiche"><span class="toc-num">03</span> Fiche &amp; Passerelle</a>
+        <a class="toc-link" href="#etendues"><span class="toc-num">04</span> Tâches étendues</a>
+        <a class="toc-link" href="#combat"><span class="toc-num">05</span> Combat &amp; Poursuites</a>
+        <a class="toc-link" href="#treknobabillage"><span class="toc-num">06</span> Treknobabillage</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: SYSTEME 2D20 -->
+    <section id="taches" class="rule-section">
+      <div class="section-header">
+        <span class="section-kicker">01 — Résolution des Tâches</span>
+        <h2>Lancer entre 2d20 et 5d20 sous un seuil combiné d'Attribut et de Fonction</h2>
+        <p class="section-intro">
+          Lorsque vous déclarez une intention, le MJ répond « Oui », « Non » ou « Peut-être ». Les dés ne roulent que lorsque l'issue est incertaine et que l'échec ou une complication enrichissent l'histoire.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-stack">
+          <div class="panel">
+            <h3>La mécanique en quatre temps</h3>
+            <p>
+              <strong>1. Fixer le seuil et la difficulté :</strong> additionnez l'<strong>Attribut</strong> et la <strong>Fonction</strong> choisis par le MJ. La difficulté de base vaut généralement <strong>1 ou 2</strong> pour les actions courantes, mais les <em>traits</em> hostiles de la scène peuvent l'augmenter.
+            </p>
+            <p>
+              <strong>2. Assembler la réserve :</strong> partez toujours de <strong>2d20</strong>. Ajoutez d'éventuels d20 issus de talents, puis achetez jusqu'à trois dés supplémentaires (<em>Créer une opportunité</em>) pour <strong>1, puis 2, puis 3 points</strong> d'Impulsion ou de Menace. Limite absolue : <strong>5d20</strong> par tâche.
+            </p>
+            <p>
+              <strong>3. Compter les réussites :</strong> chaque dé inférieur ou égal au seuil rapporte <strong>1 réussite</strong>. Si une <strong>Spécialisation</strong> s'applique, tout dé inférieur ou égal à sa valeur (et toujours le <strong>1</strong>) vaut <strong>2 réussites</strong>.
+            </p>
+            <p>
+              <strong>4. Aider un allié ou solliciter le vaisseau :</strong> un assistant lance <strong>1d20</strong> avec son propre seuil (ou <em>Système + Fonction</em> pour le vaisseau). Attention : le meneur de l'action doit obtenir <strong>au moins 1 réussite</strong> personnelle pour que les succès de l'aide s'ajoutent.
+            </p>
+          </div>
+
+          <div class="callout-example">
+            <span class="callout-title">Exemples du livre de base</span>
+            <p>
+              <strong>Scotty en salle des machines :</strong> Maîtrise (11) + Ingénierie (4) = Seuil <strong>15</strong>, Spécialisation en Propulsion de vaisseau (Difficulté 2). Il lance 2d20 et obtient <strong>4</strong> et <strong>19</strong> : le 4 compte pour 2 réussites, le 19 pour 0. Mission accomplie !
+            </p>
+            <p>
+              <strong>O'Brien et Rom sur DS9 :</strong> O'Brien génère 2 réussites pour réparer un conduit, puis Rom ajoute 1 réussite avec son dé d'aide, portant le total à 3.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Marge de Complication</th>
+                  <th>Résultat sur d20</th>
+                  <th>Effet en jeu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num-cell">1 (Standard)</td>
+                  <td class="num-cell">20</td>
+                  <td>1 complication (ou annulation pour <strong>+2 Menace</strong>)</td>
+                </tr>
+                <tr>
+                  <td class="num-cell">2</td>
+                  <td class="num-cell">19–20</td>
+                  <td>Complication sur 19 ou 20</td>
+                </tr>
+                <tr>
+                  <td class="num-cell">3</td>
+                  <td class="num-cell">18–20</td>
+                  <td>Complication sur 18, 19 ou 20</td>
+                </tr>
+                <tr>
+                  <td class="num-cell">4</td>
+                  <td class="num-cell">17–20</td>
+                  <td>Complication sur 17 à 20</td>
+                </tr>
+                <tr>
+                  <td class="num-cell">5</td>
+                  <td class="num-cell">16–20</td>
+                  <td>Risque critique sur un quart des faces</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted">
+            Note sur la <strong>réussite mitigée</strong> : si vous acceptez de réussir au prix d'une complication ou d'un coût imposé par le MJ, vous ne pouvez dépenser aucune Impulsion pour améliorer cette tâche.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE 2D20 SIMULATOR -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <h3>Simulateur de Tâche 2d20</h3>
+            <span class="status-chip cyan tabular" id="sim-target-badge">Seuil : 13</span>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="sim-attr">Attribut (6–12)</label>
+              <div class="range-wrap">
+                <input type="range" id="sim-attr" min="6" max="12" value="10" oninput="updateSimParams()">
+                <span class="range-val" id="sim-attr-val">10</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sim-disc">Fonction (1–5)</label>
+              <div class="range-wrap">
+                <input type="range" id="sim-disc" min="1" max="5" value="3" oninput="updateSimParams()">
+                <span class="range-val" id="sim-disc-val">3</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sim-spec">Spécialisation</label>
+              <select id="sim-spec" onchange="updateSimParams()">
+                <option value="0">Aucune (critique sur 1)</option>
+                <option value="1">Appliquée (critique ≤ 1)</option>
+                <option value="2">Appliquée (critique ≤ 2)</option>
+                <option value="3" selected>Appliquée (critique ≤ 3)</option>
+                <option value="4">Appliquée (critique ≤ 4)</option>
+                <option value="5">Appliquée (critique ≤ 5)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sim-diff">Difficulté (1–5)</label>
+              <div class="range-wrap">
+                <input type="range" id="sim-diff" min="1" max="5" value="2" oninput="updateSimParams()">
+                <span class="range-val" id="sim-diff-val">2</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sim-comp">Marge de complication</label>
+              <select id="sim-comp" onchange="updateSimParams()">
+                <option value="1" selected>1 (20)</option>
+                <option value="2">2 (19–20)</option>
+                <option value="3">3 (18–20)</option>
+                <option value="4">4 (17–20)</option>
+                <option value="5">5 (16–20)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sim-buy">Dés achetés (Opportunité)</label>
+              <select id="sim-buy" onchange="updateSimParams()">
+                <option value="0">0 dé (réserve 2d20 — coût 0)</option>
+                <option value="1">+1 dé (3d20 — coût 1 pt)</option>
+                <option value="2">+2 dés (4d20 — coût 3 pts)</option>
+                <option value="3">+3 dés (5d20 — coût 6 pts)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="sim-assist">Aide (+1d20 séparé)</label>
+              <select id="sim-assist" onchange="updateSimParams()">
+                <option value="0">Aucune aide</option>
+                <option value="12">Allié (seuil 12)</option>
+                <option value="11" selected>Vaisseau (Système 8 + Fonction 3 = 11)</option>
+                <option value="14">Vaisseau renforcé (dé système = 1)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Options de protagoniste</label>
+              <div class="btn-row">
+                <button type="button" class="btn" id="btn-star-cross" aria-pressed="false" onclick="toggleSimOption('starCross')">Croix Étoilée (×2 spé)</button>
+                <button type="button" class="btn" id="btn-determ" aria-pressed="false" onclick="toggleSimOption('determination')">Détermination (un 1)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="rollTask()">Lancer la tâche</button>
+            <button type="button" class="btn btn-sage" onclick="rollTaskWithPay('impulsion')">Lancer en payant l'Impulsion</button>
+            <button type="button" class="btn btn-amber" onclick="rollTaskWithPay('menace')">Lancer en ajoutant de la Menace</button>
+          </div>
+
+          <div class="well">
+            <div class="data-label" style="margin-bottom:var(--space-sm);">Résultat du lancer</div>
+            <div class="dice-tray" id="sim-dice-tray">
+              <span class="muted">Cliquez sur « Lancer la tâche » pour tester la réserve configurée.</span>
+            </div>
+            <div id="sim-outcome" style="margin-top:var(--space-md); display:grid; gap:var(--space-xs);"></div>
+          </div>
+
+          <!-- Probability Distribution Chart -->
+          <div class="well chart-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="data-label">Probabilité exacte de réussite selon le nombre de d20</span>
+              <span class="data-label" id="prob-summary" style="color:var(--primary);"></span>
+            </div>
+            <svg id="prob-chart" class="chart-svg" viewBox="0 0 460 155" role="img" aria-label="Probabilité de réussite de 2d20 à 5d20"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ECONOMIE DES RESSOURCES -->
+    <section id="ressources" class="rule-section">
+      <div class="section-header">
+        <span class="section-kicker">02 — Économie des Ressources</span>
+        <h2>Impulsion, Menace et Détermination : le moteur de tension du système 2d20</h2>
+        <p class="section-intro">
+          Chaque réussite excédentaire alimente votre élan collectif, mais la prise de risque nourrit la réserve du MJ. À chaque scène, l'Impulsion s'érode naturellement pour maintenir le rythme dramatique.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <div>
+            <h3>Compteur Tactique de Table (persistant)</h3>
+            <p class="muted">Manipulez les réserves en direct pendant vos parties ; l'état est automatiquement sauvegardé.</p>
+          </div>
+          <button type="button" class="btn btn-danger" id="btn-reset-state" onclick="handleResetState(this)">Réinitialiser la table</button>
+        </div>
+
+        <div class="resource-grid">
+          <!-- Impulsion -->
+          <div class="resource-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="data-label">Impulsion du groupe</span>
+              <span class="status-chip cyan tabular" id="res-imp-label">0 / 6</span>
+            </div>
+            <div class="pips-row" id="res-imp-pips" aria-hidden="true"></div>
+            <p class="muted" style="font-size:0.875rem;">Démarre à 0 en début de mission. Surplus au-delà de 6 perdu.</p>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="adjustResource('impulsion', 1)">+1</button>
+              <button type="button" class="btn" onclick="adjustResource('impulsion', -1)">−1</button>
+              <button type="button" class="btn btn-sage" onclick="spendMomentumTrait()">Créer trait (−2)</button>
+            </div>
+          </div>
+
+          <!-- Menace -->
+          <div class="resource-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="data-label">Menace du MJ</span>
+              <span class="status-chip amber tabular" id="res-thr-label">2</span>
+            </div>
+            <div class="pips-row" id="res-thr-pips" aria-hidden="true"></div>
+            <p class="muted" style="font-size:0.875rem;">Alimentée par les prises de risque des joueurs et les complications évitées.</p>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="adjustResource('menace', 1)">+1</button>
+              <button type="button" class="btn" onclick="adjustResource('menace', -1)">−1</button>
+              <button type="button" class="btn btn-amber" onclick="cancelComplicationWithThreat()">Annuler compl. (+2)</button>
+            </div>
+          </div>
+
+          <!-- Détermination -->
+          <div class="resource-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="data-label">Détermination (PJ)</span>
+              <span class="status-chip tabular" id="res-det-label">3 / 3</span>
+            </div>
+            <div class="pips-row" id="res-det-pips" aria-hidden="true"></div>
+            <p class="muted" style="font-size:0.875rem;">Liée à un Idéal : permet de forcer un dé à 1 (succès critique).</p>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="adjustResource('determination', -1)">Dépenser (−1)</button>
+              <button type="button" class="btn" onclick="adjustResource('determination', 1)">Regagner (+1)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="justify-content:space-between; border-top:var(--hairline); padding-top:var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="endSceneCycle()">Fin de scène : Cycle Perpétuel (−1 Impulsion)</button>
+          <span class="data-label" id="res-status-msg" style="color:var(--tertiary);">Prêt pour la mission</span>
+        </div>
+
+        <div class="well">
+          <div class="data-label" style="margin-bottom:var(--space-xs);">Journal des transactions</div>
+          <ul class="log-list" id="res-log">
+            <li>Initialisation de la table : Impulsion à 0, Détermination à 3.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dépense / Mécanique</th>
+              <th>Coût</th>
+              <th>Type</th>
+              <th>Effet principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Créer une opportunité</strong></td>
+              <td class="num-cell">1 / 2 / 3 pts</td>
+              <td>Immédiate, multiple</td>
+              <td>Acheter 1, 2 ou 3 d20 supplémentaires avant le jet (max 5d20). Payé en Impulsion ou en ajoutant de la Menace.</td>
+            </tr>
+            <tr>
+              <td><strong>Obtenir des informations</strong></td>
+              <td class="num-cell">1 pt</td>
+              <td>Multiple</td>
+              <td>Poser une question précise au MJ après une analyse ou recherche réussie (ex. Data étudiant une anomalie).</td>
+            </tr>
+            <tr>
+              <td><strong>Créer un trait</strong></td>
+              <td class="num-cell">2 pts</td>
+              <td>Standard</td>
+              <td>Établir un nouveau trait de scène, modifier, intensifier ou supprimer un trait existant.</td>
+            </tr>
+            <tr>
+              <td><strong>Conserver l'initiative</strong></td>
+              <td class="num-cell">2 pts</td>
+              <td>Immédiate</td>
+              <td>Passer le tour suivant à un allié plutôt qu'à un adversaire (coût réduit à 0 avec le talent <em>Tir en rafale</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Action rapide</strong></td>
+              <td class="num-cell">2 pts</td>
+              <td>Standard</td>
+              <td>Effectuer une deuxième tâche (avec difficulté augmentée, sauf pilotage avec le talent <em>Survol</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Repousser une complication</strong></td>
+              <td class="num-cell">+2 Menace</td>
+              <td>Immédiate</td>
+              <td>Annule un souci immédiat (ex. erreur de traducteur universel) en le transformant en Menace pour plus tard.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: FICHE DE PERSONNAGE & PASSERELLE -->
+    <section id="fiche" class="rule-section">
+      <div class="section-header">
+        <span class="section-kicker">03 — Personnages &amp; Rôles de Passerelle</span>
+        <h2>Construire un officier de Starfleet et coordonner les consoles en scène</h2>
+        <p class="section-intro">
+          La 2e édition propose le parcours de vie complet ou la création en jeu en quelques minutes. Sur la passerelle, chaque console répond à une règle stricte : un seul poste actif par personnage et par tour.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel">
+          <span class="data-label">Méthode 1 — Parcours de vie</span>
+          <h3>L'histoire complète avant le jeu</h3>
+          <p>
+            Succession d'étapes narratives façonnant l'individu : Espèce, Environnement, Éducation, <strong>Carrière</strong> (Commandement, Opérations ou Scientifique : +1 trait, +1 idéal, 3 pts d'attributs, +2 à une fonction et +1 à deux autres), Événements marquants, Rôle et Équipement.
+          </p>
+        </div>
+        <div class="panel">
+          <span class="data-label">Méthode 2 — Création en jeu (6 étapes)</span>
+          <h3>Prêt à jouer en 5 minutes</h3>
+          <p>
+            1. Choisissez le Rôle et un trait de carrière. 2. Répartissez les valeurs d'attributs <strong>10, 10, 9, 9, 8, 7</strong>. 3. Choisissez l'espèce et ajustez. 4. Attribuez deux Fonctions principales. 5. Définissez un Idéal. 6. Commencez à jouer !
+          </p>
+        </div>
+        <div class="panel">
+          <span class="data-label">Équipement &amp; Secondaires</span>
+          <h3>Uniformes et Soutien de l'équipage</h3>
+          <p>
+            Un officier débute avec uniforme, communicateur, tricordeur, phaseur standard et outils. Couleurs 24e s. :
+            <span class="uniform-swatch swatch-red" aria-hidden="true"></span>Rouge Commandement,
+            <span class="uniform-swatch swatch-blue" aria-hidden="true"></span>Bleu Sciences/Médecine,
+            <span class="uniform-swatch swatch-gold" aria-hidden="true"></span>Or Opérations/Sécurité.
+          </p>
+          <p class="muted" style="font-size:0.9rem;">
+            <strong>Personnages secondaires :</strong> créés pour 1 point de Soutien (ou <strong>2 points</strong> pour un officier d'encadrement supérieur). Peuvent recevoir une <em>Promotion</em> ou une <em>Réaffectation</em> (comme Miles O'Brien entre TNG et DS9).
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE BRIDGE CONSOLE EXPLORER + EXPRESS BUILDER -->
+      <div class="split-layout-wide">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3>Passerelle interactive</h3>
+            <span class="data-label">Cliquez sur un poste</span>
+          </div>
+
+          <svg class="bridge-svg" viewBox="0 0 420 265" role="img" aria-label="Schéma des postes de passerelle">
+            <!-- Hull arc -->
+            <ellipse cx="210" cy="145" rx="195" ry="110" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <path d="M 85 52 Q 210 22 335 52" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="210" y="34" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10" letter-spacing="2">ÉCRAN PRINCIPAL</text>
+
+            <!-- Conn / Barre -->
+            <g class="station-node active" id="node-barre" tabindex="0" role="button" aria-label="Poste Barre et Navigation" onclick="selectBridgeStation('barre')" onkeydown="handleBridgeKey(event, 'barre')">
+              <rect x="135" y="65" width="150" height="44" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="210" y="84" text-anchor="middle" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Barre &amp; Navigation</text>
+              <text x="210" y="100" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">TIMONIER / PILOTE</text>
+            </g>
+
+            <!-- Tactique -->
+            <g class="station-node" id="node-tactique" tabindex="0" role="button" aria-label="Poste Tactique et Sécurité" onclick="selectBridgeStation('tactique')" onkeydown="handleBridgeKey(event, 'tactique')">
+              <rect x="35" y="122" width="122" height="48" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="96" y="142" text-anchor="middle" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Tactique</text>
+              <text x="96" y="158" text-anchor="middle" fill="var(--data-3)" font-family="Geist Mono, monospace" font-size="10">ARMEMENT / BOUCLIERS</text>
+            </g>
+
+            <!-- Commandement -->
+            <g class="station-node" id="node-commandement" tabindex="0" role="button" aria-label="Poste Commandement" onclick="selectBridgeStation('commandement')" onkeydown="handleBridgeKey(event, 'commandement')">
+              <rect x="165" y="122" width="90" height="52" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="210" y="144" text-anchor="middle" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Capitaine</text>
+              <text x="210" y="160" text-anchor="middle" fill="var(--div-command)" font-family="Geist Mono, monospace" font-size="10">COMMANDEMENT</text>
+            </g>
+
+            <!-- Opérations / Ingénierie -->
+            <g class="station-node" id="node-operations" tabindex="0" role="button" aria-label="Poste Opérations et Ingénierie" onclick="selectBridgeStation('operations')" onkeydown="handleBridgeKey(event, 'operations')">
+              <rect x="263" y="122" width="122" height="48" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="324" y="142" text-anchor="middle" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Opérations</text>
+              <text x="324" y="158" text-anchor="middle" fill="var(--data-3)" font-family="Geist Mono, monospace" font-size="10">ÉNERGIE / INGÉNIERIE</text>
+            </g>
+
+            <!-- Sciences / Détecteurs -->
+            <g class="station-node" id="node-sciences" tabindex="0" role="button" aria-label="Poste Sciences et Détecteurs" onclick="selectBridgeStation('sciences')" onkeydown="handleBridgeKey(event, 'sciences')">
+              <rect x="135" y="190" width="150" height="44" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="210" y="209" text-anchor="middle" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Sciences &amp; Détecteurs</text>
+              <text x="210" y="225" text-anchor="middle" fill="var(--div-science)" font-family="Geist Mono, monospace" font-size="10">SONDES / ANALYSES</text>
+            </g>
+          </svg>
+
+          <div class="well" id="bridge-detail"></div>
+        </div>
+
+        <!-- EXPRESS CHARACTER SHEET BUILDER -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3>Fiche Express « Création en jeu »</h3>
+            <span class="status-chip" id="char-div-badge">Division Commandement</span>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="char-name">Nom &amp; Grade</label>
+              <input type="text" id="char-name" value="Lieutenant T'Varek" oninput="saveCharacterState()">
+            </div>
+            <div class="field">
+              <label for="char-div">Division Starfleet</label>
+              <select id="char-div" onchange="updateCharacterDivision()">
+                <option value="commandement">Commandement (Rouge)</option>
+                <option value="sciences">Sciences &amp; Médecine (Bleu)</option>
+                <option value="operations">Opérations &amp; Sécurité (Or)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="char-role">Rôle &amp; Trait de carrière</label>
+              <input type="text" id="char-role" value="Officier de navigation — Pilote chevronné" oninput="saveCharacterState()">
+            </div>
+            <div class="field">
+              <label for="char-ideal">Idéal (Détermination)</label>
+              <input type="text" id="char-ideal" value="La logique est le commencement de la sagesse, pas la fin" oninput="saveCharacterState()">
+            </div>
+          </div>
+
+          <div class="well">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm); flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="data-label">Attributs à répartir (10, 10, 9, 9, 8, 7)</span>
+              <button type="button" class="btn" onclick="shuffleCharAttributes()">Permuter les valeurs</button>
+            </div>
+            <div class="controls-grid" id="char-attrs-grid"></div>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="char-fn1">Fonction principale (+2)</label>
+              <select id="char-fn1" onchange="saveCharacterState()">
+                <option value="Commandement">Commandement</option>
+                <option value="Navigation" selected>Navigation</option>
+                <option value="Ingénierie">Ingénierie</option>
+                <option value="Sécurité">Sécurité</option>
+                <option value="Science">Science</option>
+                <option value="Médecine">Médecine</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="char-fn2">Fonction secondaire (+1)</label>
+              <select id="char-fn2" onchange="saveCharacterState()">
+                <option value="Commandement">Commandement</option>
+                <option value="Navigation">Navigation</option>
+                <option value="Ingénierie">Ingénierie</option>
+                <option value="Sécurité">Sécurité</option>
+                <option value="Science" selected>Science</option>
+                <option value="Médecine">Médecine</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="well" id="char-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: TACHES ETENDUES -->
+    <section id="etendues" class="rule-section">
+      <div class="section-header">
+        <span class="section-kicker">04 — Tâches Étendues</span>
+        <h2>Résoudre les crises longues avec Jauge d'Effort, Impact et Obstacle</h2>
+        <p class="section-intro">
+          Désamorcer une rupture du noyau de distorsion, pister une torpille volée ou mener une négociation diplomatique : une seule tâche ne suffit pas. Il faut accumuler de l'Impact sur une Jauge d'Effort.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-stack">
+          <div class="panel">
+            <h3>La formule de progression</h3>
+            <p>
+              <strong>1. Jauge d'Effort &amp; Magnitude :</strong> la jauge indique le nombre total de points à cocher (ex. <strong>Effort 12, Magnitude 4, Difficulté 4</strong> pour suivre la trace radioactive d'une torpille takarienne).
+            </p>
+            <p>
+              <strong>2. Déterminez votre Impact :</strong> en cas de tâche réussie, votre Impact est égal à la valeur de la <strong>Fonction</strong> utilisée (ou celle du vaisseau s'il vous assiste).
+            </p>
+            <p>
+              <strong>3. Soustrayez l'Obstacle :</strong> réduisez votre Impact de <strong>1 point par niveau d'Obstacle</strong> (jusqu'à un minimum de 1).
+            </p>
+            <p>
+              <strong>4. Appliquez l'Impact :</strong> cochez autant de cases sur la Jauge d'Effort. En <strong>tâche étendue sociale</strong>, un argument qui échoue ne peut pas être réinvoqué : il faut changer d'approche, bonifier l'offre ou produire une preuve.
+            </p>
+          </div>
+          <div class="callout-example callout-warning">
+            <span class="callout-title">Activité « hors champ » &amp; Précision</span>
+            <p>
+              Certaines tâches étendues durent sur plusieurs missions, comme les recherches médicales du docteur M'Benga sur son temps libre. Une percée obtenue en mission sur Majalis lui confère un bonus d'aide augmentant son Impact.
+            </p>
+          </div>
+        </div>
+
+        <!-- EXTENDED TASK SIMULATOR -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3>Simulateur de Jauge d'Effort</h3>
+            <span class="status-chip cyan tabular" id="ext-progress-badge">0 / 12 Effort</span>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="ext-preset">Scénario de crise</label>
+              <select id="ext-preset" onchange="applyExtendedPreset()">
+                <option value="takarien">Pistage torpille takarienne (Effort 12, Diff 4, Obst 0)</option>
+                <option value="noyau">Stabiliser le noyau de distorsion (Effort 10, Diff 2, Obst 2)</option>
+                <option value="social">Pourparlers romuliens avec Taleria (Effort 8, Diff 2, Obst 1)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ext-fn">Fonction utilisée (Impact brut)</label>
+              <div class="range-wrap">
+                <input type="range" id="ext-fn" min="1" max="5" value="4" oninput="updateExtendedUI()">
+                <span class="range-val" id="ext-fn-val">4</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ext-obst">Obstacle</label>
+              <div class="range-wrap">
+                <input type="range" id="ext-obst" min="0" max="3" value="0" oninput="updateExtendedUI()">
+                <span class="range-val" id="ext-obst-val">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="well">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm); flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="data-label" id="ext-impact-info">Impact net par réussite : 4 cases</span>
+              <span class="data-label" id="ext-intervals">Intervalles écoulés : 0</span>
+            </div>
+            <div class="effort-track" id="ext-track"></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="stepExtendedTask()">Tenter un intervalle (2d20)</button>
+            <button type="button" class="btn" onclick="resetExtendedTask()">Remettre la jauge à zéro</button>
+          </div>
+          <p class="muted" id="ext-log" style="font-family:var(--font-label); font-size:var(--label-size);">
+            Prêt : difficulté de base 4 (réduite de −1 par réussite dans le scénario takarien).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: COMBAT, DISTANCES & POURSUITES -->
+    <section id="combat" class="rule-section">
+      <div class="section-header">
+        <span class="section-kicker">05 — Distances, Combat &amp; Poursuites</span>
+        <h2>Des zones tactiques au champ de bataille spatial</h2>
+        <p class="section-intro">
+          Qu'il s'agisse de repousser des drones Borgs au phaseur ou de fuir des croiseurs en distorsion, la 2e édition s'appuie sur quatre portées abstraites et un partage strict des actions par tour.
+        </p>
+      </div>
+
+      <!-- ZONES & RANGES -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3>Échelle universelle des Zones et Portées</h3>
+          <span class="data-label">Combat personnel &amp; bataille spatiale</span>
+        </div>
+        <div class="zone-strip">
+          <div class="zone-box highlight">
+            <span class="data-label" style="color:var(--primary);">Courte — 0 zone</span>
+            <strong>Même zone</strong>
+            <p class="muted" style="font-size:0.875rem;">Atteinte aux propulseurs ou par inertie. Seule portée valide pour le rayon tracteur.</p>
+          </div>
+          <div class="zone-box">
+            <span class="data-label">Moyenne — 1 zone</span>
+            <strong>Zone adjacente</strong>
+            <p class="muted" style="font-size:0.875rem;">Distance standard des échanges de phaseurs et des manœuvres à l'impulsion.</p>
+          </div>
+          <div class="zone-box">
+            <span class="data-label">Longue — 2 zones</span>
+            <strong>Portée tactique</strong>
+            <p class="muted" style="font-size:0.875rem;">Difficulté accrue aux détecteurs et armes courtes ; idéale pour les torpilles.</p>
+          </div>
+          <div class="zone-box">
+            <span class="data-label">Extrême — 3+ zones</span>
+            <strong>Hors champ immédiat</strong>
+            <p class="muted" style="font-size:0.875rem;">Nécessite détecteurs puissants (ou talent <em>Portée de détection étendue</em> : −2 diff.).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspect tactique</th>
+                <th>Combat personnel</th>
+                <th>Bataille spatiale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ordre des tours</strong></td>
+                <td>Alternance PJ / PNJ ; 1 action majeure + 1 mineure (max 2 majeures/round).</td>
+                <td>Les <strong>personnages</strong> agissent aux consoles. Un PNJ d'Envergure 5 (ex. <em>Lakota</em>) joue 5 tours/round.</td>
+              </tr>
+              <tr>
+                <td><strong>Parler</strong></td>
+                <td>Action gratuite entre équipiers à portée de voix.</td>
+                <td>Gratuit dans la même salle (ou sur tout le vaisseau sauf si Communications endommagées).</td>
+              </tr>
+              <tr>
+                <td><strong>Défense active</strong></td>
+                <td>Esquive ou riposte en tâche d'opposition.</td>
+                <td><em>Éviter</em> / <em>Se défendre</em> : le défenseur lance d'abord pour fixer la difficulté de l'attaque.</td>
+              </tr>
+              <tr>
+                <td><strong>Dégâts &amp; Énergie</strong></td>
+                <td>Blessures infligées à l'adversaire (ex. Data abattant un Borg avec 2 réussites).</td>
+                <td>Épuisent d'abord les <strong>Boucliers</strong>, puis causent des <strong>Brèches</strong>. Réserves d'énergie binaires (pleine / nulle).</td>
+              </tr>
+              <tr>
+                <td><strong>Limite système</strong></td>
+                <td>Liée à l'équipement personnel (phaseur type 2).</td>
+                <td><strong>1 tâche par système/round</strong> (contournable par le MJ pour +1 Menace). <em>Rediriger l'énergie</em> fixe le dé système à 1 mais double les complications !</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- WARP PURSUIT SIMULATOR -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3>Simulateur de Fuite &amp; Poursuite en Distorsion</h3>
+            <span class="status-chip cyan">Action majeure : Enclencher la distorsion</span>
+          </div>
+          <p class="muted" style="font-size:0.9375rem;">
+            Tâche de <em>Maîtrise + Navigation</em> (difficulté 1) aidée par <em>Moteurs + Navigation</em> du vaisseau. Pour s'échapper (comme le <em>Titan-A</em> devant deux croiseurs <em>Echelon</em>), le fuyard établit un score de réussites que chaque poursuivant doit égaler.
+          </p>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="pursuit-target">Réussites du fuyard (ex. La Forge : 4)</label>
+              <div class="range-wrap">
+                <input type="range" id="pursuit-target" min="1" max="7" value="4" oninput="updatePursuitTarget()">
+                <span class="range-val" id="pursuit-target-val">4</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pursuit-seuil">Seuil des poursuivants (2d20 + aide)</label>
+              <div class="range-wrap">
+                <input type="range" id="pursuit-seuil" min="8" max="15" value="12" oninput="updatePursuitTarget()">
+                <span class="range-val" id="pursuit-seuil-val">12</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="runPursuitCheck()">Simuler la poursuite (2 vaisseaux)</button>
+          </div>
+          <div class="well" id="pursuit-result">
+            <span class="muted">Réglez le score de fuite et lancez la poursuite.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: TREKNOBABILLAGE -->
+    <section id="treknobabillage" class="rule-section">
+      <div class="section-header">
+        <span class="section-kicker">06 — Générateur de Treknobabillage</span>
+        <h2>Improviser un diagnostic de salle des machines avec cinq jets de 1d20</h2>
+        <p class="section-intro">
+          Pour parler comme un ingénieur de Starfleet, lancez 1d20 pour chacune des cinq colonnes : Action, Appareil, Source, Description et Effet. Verrouillez les colonnes qui vous plaisent et relancez le reste.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <div class="trekno-sentence" id="trekno-sentence">« Nous devons (re)calibrer le collecteur à nadions auxiliaire magnatomique ! »</div>
+          <button type="button" class="btn btn-primary" onclick="rollAllTrekno()">Lancer 5d20</button>
+        </div>
+
+        <div class="trekno-grid" id="trekno-grid"></div>
+
+        <details class="inline-details">
+          <summary>Exemples officiels du tableau (lignes 1 à 3 du livre de base) &amp; historique</summary>
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>d20</th>
+                    <th>Action</th>
+                    <th>Appareil</th>
+                    <th>Source</th>
+                    <th>Description</th>
+                    <th>Effet</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num-cell">1</td>
+                    <td>(ré)initialiser</td>
+                    <td>discriminateur</td>
+                    <td>thermal</td>
+                    <td>multiphase</td>
+                    <td>gravitique</td>
+                  </tr>
+                  <tr>
+                    <td class="num-cell">2</td>
+                    <td>(re)calibrer</td>
+                    <td>collecteur</td>
+                    <td>nadions</td>
+                    <td>auxiliaire</td>
+                    <td>magnatomique</td>
+                  </tr>
+                  <tr>
+                    <td class="num-cell">3</td>
+                    <td>(dé)magnétiser</td>
+                    <td>atténuateur</td>
+                    <td>baryons</td>
+                    <td>duotronique</td>
+                    <td>flux</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="log-list" id="trekno-history">
+              <li>Aucune procédure enregistrée pour le moment.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="data-label">Sources de référence</div>
+      <p>
+        Contenu structuré d'après les ouvrages de référence de la gamme : <em>Star Trek Adventures — 2e édition : Livre de base (VF)</em>, <em>Manuel technique (VF)</em>, <em>Le dernier voyage — Recueil de missions (VF)</em>, ainsi que les suppléments de divisions et de quadrants.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    var appState = {
+      impulsion: 0,
+      menace: 2,
+      determination: 3,
+      log: [`Initialisation de la table : Impulsion à 0, Détermination à 3.`],
+      char: {
+        name: `Lieutenant T'Varek`,
+        division: `commandement`,
+        role: `Officier de navigation — Pilote chevronné`,
+        ideal: `La logique est le commencement de la sagesse, pas la fin`,
+        attrs: { Maitrise: 10, Raison: 10, Audace: 9, Intuition: 9, Presence: 8, Forme: 7 },
+        fn1: `Navigation`,
+        fn2: `Science`
+      },
+      treknoHistory: []
+    };
+
+    var simOptions = {
+      starCross: false,
+      determination: false
+    };
+
+    var extState = {
+      effortMax: 12,
+      effortDone: 0,
+      baseDiff: 4,
+      intervals: 0,
+      scenario: `takarien`
+    };
+
+    var bridgeStationsData = {
+      barre: {
+        title: `Barre & Navigation (Timonier / Pilote)`,
+        summary: `Gère le déplacement infraluminique et supraluminique du vaisseau. Timonier et pilote peuvent être fusionnés sur une même console.`,
+        actions: `Piloter à l'impulsion (action mineure), Enclencher la distorsion (Maîtrise + Navigation, diff. 1 + Moteurs + Navigation), tracer des routes et créer des traits d'itinéraire.`,
+        talents: `Survol (Nav 2+ : pas de pénalité d'action rapide), Couverture (Nav 3+, 2 Impulsion : diff. attaque = Envergure), Inertie (Nav 3+, 1 Impulsion : +1 zone), Tir en rafale (Nav 3+), Éclaireur (Nav 4+), Le chas de l'aiguille (Nav 4+).`
+      },
+      tactique: {
+        title: `Tactique & Sécurité`,
+        summary: `Contrôle l'armement, les boucliers et le rayon tracteur. Attention : engager l'armement est immédiatement détectable par les vaisseaux ennemis.`,
+        actions: `Attaquer (arme à énergie ou torpille), Activer le rayon tracteur (Maîtrise + Sécurité, diff. 2 + Structure + Sécurité, portée courte uniquement), marquer une cible avec une Trace radio-isotopique (1 Impulsion après touche).`,
+        talents: `Munitions étendues (ajoute torpilles quantiques ou arme à énergie), Poseur de mines.`
+      },
+      commandement: {
+        title: `Commandement (Capitaine / Officier en second)`,
+        summary: `Coordonne l'équipage et gère les priorités tactiques. Parler dans la même salle est une action gratuite ; à distance, cela reste gratuit tant que les Communications fonctionnent.`,
+        actions: `Assister un officier de passerelle, inspirer l'équipage, gérer la dépense de la réserve d'Impulsion et décider de la reddition ou de la poursuite.`,
+        talents: `Croix Étoilée (1×/mission : double la marge de spécialisation).`
+      },
+      operations: {
+        title: `Opérations & Ingénierie`,
+        summary: `Supervise les réserves d'énergie, les téléporteurs et l'intégrité structurelle. L'énergie du vaisseau est binaire en début de scène : pleine ou nulle.`,
+        actions: `Rediriger l'énergie (renforce un système : son dé affiche 1 au prochain jet, mais les complications des autres dés comptent double !), Téléporter depuis la passerelle (difficulté +1).`,
+        talents: `Moteur à impulsion amélioré (2 Impulsion : +1 difficulté d'attaque ennemie), Retour automatique (retour au port après 10 jours sans ordre).`
+      },
+      sciences: {
+        title: `Sciences & Détecteurs`,
+        summary: `Analyse les anomalies, suit les traces radio-isotopiques jusqu'à 5 années-lumière (Raison + Science diff. 2 + Détecteurs + Sécurité) et déploie les sondes.`,
+        actions: `Lancer une sonde (action mineure), effectuer des balayages scientifiques ou assister la barre.`,
+        talents: `Baie de sondes améliorée (portée 5 zones, 3 pts de bouclier), Portée de détection étendue (−2 difficulté due à la portée, sauf brèche sur les Détecteurs).`
+      }
+    };
+
+    var treknoTable = {
+      action: [
+        `(ré)initialiser`, `(re)calibrer`, `(dé)magnétiser`, `inverser`, `moduler`,
+        `stabiliser`, `polariser`, `synchroniser`, `purger`, `contourner`,
+        `amplifier`, `isoler`, `rediriger`, `découpler`, `harmoniser`,
+        `compresser`, `filtrer`, `surcharger`, `réaligner`, `verrouiller`
+      ],
+      appareil: [
+        `discriminateur`, `collecteur`, `atténuateur`, `injecteur`, `déflecteur`,
+        `relais`, `matrice`, `condensateur`, `stabilisateur`, `émetteur`,
+        `modulateur`, `convertisseur`, `conduit`, `coupleur`, `résonateur`,
+        `processeur`, `bouclier`, `analyseur`, `oscillateur`, `capteur`
+      ],
+      source: [
+        `thermal`, `nadions`, `baryons`, `plasma`, `tachyons`,
+        `tétryons`, `chronitons`, `antimatière`, `subespace`, `ions`,
+        `photons`, `positrons`, `neutrinos`, `vertéons`, `électrons`,
+        `dilithium`, `deutérium`, `oméga`, `polarons`, `métaphasique`
+      ],
+      description: [
+        `multiphase`, `auxiliaire`, `duotronique`, `isolinéaire`, `quantique`,
+        `harmonique`, `bioneural`, `coaxial`, `subspatial`, `asymétrique`,
+        `secondaire`, `inversé`, `haute fréquence`, `linéaire`, `modulaire`,
+        `biphasique`, `dynamique`, `cryogénique`, `récursif`, `interstitiel`
+      ],
+      effet: [
+        `gravitique`, `magnatomique`, `flux`, `champ`, `résonance`,
+        `cascade`, `impulsion`, `radiation`, `polarité`, `interférence`,
+        `distortion`, `confinement`, `surcharge`, `signature`, `dispersion`,
+        `cohérence`, `oscillation`, `dérive`, `décharge`, `rupture`
+      ]
+    };
+
+    var treknoCols = [
+      { key: `action`, label: `Action` },
+      { key: `appareil`, label: `Appareil` },
+      { key: `source`, label: `Source` },
+      { key: `description`, label: `Description` },
+      { key: `effet`, label: `Effet` }
+    ];
+
+    var treknoRoll = {
+      action: 2,
+      appareil: 2,
+      source: 2,
+      description: 2,
+      effet: 2
+    };
+    var treknoLocked = {
+      action: false,
+      appareil: false,
+      source: false,
+      description: false,
+      effet: false
+    };
+
+    function persistState() {
+      if (typeof window.notebookAppApi !== 'undefined' && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore transient host error */
+        }
+      }
+    }
+
+    function addLogEntry(msg) {
+      appState.log.unshift(msg);
+      if (appState.log.length > 6) appState.log.length = 6;
+      renderResources();
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 01: 2D20 TASK SIMULATOR & EXACT PROBABILITY
+       ========================================================================= */
+    function getSimValues() {
+      var attrEl = document.getElementById('sim-attr');
+      var discEl = document.getElementById('sim-disc');
+      var specEl = document.getElementById('sim-spec');
+      var diffEl = document.getElementById('sim-diff');
+      var compEl = document.getElementById('sim-comp');
+      var buyEl = document.getElementById('sim-buy');
+      var assistEl = document.getElementById('sim-assist');
+
+      var attr = attrEl ? parseInt(attrEl.value, 10) : 10;
+      var disc = discEl ? parseInt(discEl.value, 10) : 3;
+      var spec = specEl ? parseInt(specEl.value, 10) : 0;
+      var diff = diffEl ? parseInt(diffEl.value, 10) : 2;
+      var comp = compEl ? parseInt(compEl.value, 10) : 1;
+      var buy = buyEl ? parseInt(buyEl.value, 10) : 0;
+      var assist = assistEl ? parseInt(assistEl.value, 10) : 0;
+
+      return {
+        attr: attr,
+        disc: disc,
+        target: attr + disc,
+        spec: spec,
+        effSpec: simOptions.starCross && spec > 0 ? Math.min(20, spec * 2) : (spec > 0 ? spec : 1),
+        hasSpec: spec > 0,
+        diff: diff,
+        comp: comp,
+        compMin: 21 - comp,
+        buy: buy,
+        diceCount: Math.min(5, 2 + buy),
+        buyCost: (buy * (buy + 1)) / 2,
+        assist: assist
+      };
+    }
+
+    function updateSimParams() {
+      var v = getSimValues();
+      var attrVal = document.getElementById('sim-attr-val');
+      var discVal = document.getElementById('sim-disc-val');
+      var diffVal = document.getElementById('sim-diff-val');
+      var targetBadge = document.getElementById('sim-target-badge');
+
+      if (attrVal) attrVal.textContent = String(v.attr);
+      if (discVal) discVal.textContent = String(v.disc);
+      if (diffVal) diffVal.textContent = String(v.diff);
+      if (targetBadge) targetBadge.textContent = `Seuil : ` + v.target;
+
+      renderProbabilityChart(v);
+    }
+
+    function toggleSimOption(optKey) {
+      simOptions[optKey] = !simOptions[optKey];
+      var btn = document.getElementById(optKey === 'starCross' ? 'btn-star-cross' : 'btn-determ');
+      if (btn) {
+        btn.setAttribute('aria-pressed', simOptions[optKey] ? 'true' : 'false');
+        btn.classList.toggle('is-active', simOptions[optKey]);
+      }
+      updateSimParams();
+    }
+
+    function evalDie(face, target, critMax, compMin) {
+      if (face >= compMin) {
+        return { successes: face <= target ? (face <= critMax ? 2 : 1) : 0, crit: face <= critMax && face <= target, complication: true };
+      }
+      if (face <= critMax && face <= target) {
+        return { successes: 2, crit: true, complication: false };
+      }
+      if (face <= target) {
+        return { successes: 1, crit: false, complication: false };
+      }
+      return { successes: 0, crit: false, complication: false };
+    }
+
+    function rollTaskWithPay(mode) {
+      var v = getSimValues();
+      if (v.buyCost > 0) {
+        if (mode === 'impulsion') {
+          if (appState.impulsion < v.buyCost) {
+            var outEl = document.getElementById('sim-outcome');
+            if (outEl) {
+              outEl.innerHTML = `<span class="status-chip danger">Impulsion insuffisante (${appState.impulsion} disponible, ${v.buyCost} requis) — utilisez la Menace ou achetez moins de dés.</span>`;
+            }
+            return;
+          }
+          appState.impulsion -= v.buyCost;
+          addLogEntry(`Tâche 2d20 : −${v.buyCost} Impulsion pour acheter ${v.buy} dé(s).`);
+        } else if (mode === 'menace') {
+          appState.menace += v.buyCost;
+          addLogEntry(`Tâche 2d20 : +${v.buyCost} Menace au MJ pour acheter ${v.buy} dé(s).`);
+        }
+      }
+      rollTask();
+    }
+
+    function rollTask() {
+      var v = getSimValues();
+      var tray = document.getElementById('sim-dice-tray');
+      var out = document.getElementById('sim-outcome');
+      if (!tray || !out) return;
+
+      var rolls = [];
+      for (var i = 0; i < v.diceCount; i++) {
+        rolls.push(Math.floor(Math.random() * 20) + 1);
+      }
+      if (simOptions.determination && rolls.length > 0) {
+        rolls[0] = 1;
+      }
+
+      var leadSuccesses = 0;
+      var complications = 0;
+      var htmlDice = ``;
+
+      for (var j = 0; j < rolls.length; j++) {
+        var face = rolls[j];
+        var res = evalDie(face, v.target, v.effSpec, v.compMin);
+        leadSuccesses += res.successes;
+        if (res.complication) complications += 1;
+
+        var cls = `die-token`;
+        var badge = ``;
+        if (res.complication) {
+          cls += ` complication`;
+          badge = `COMPL`;
+        } else if (res.crit) {
+          cls += ` crit`;
+          badge = `+2`;
+        } else if (res.successes === 1) {
+          cls += ` success`;
+          badge = `+1`;
+        }
+        htmlDice += `<div class="${cls}" title="Dé principal : ${face}">${face}${badge ? `<span class="die-badge">${badge}</span>` : ``}</div>`;
+      }
+
+      var assistSuccesses = 0;
+      var assistAdded = 0;
+      var assistComplication = false;
+      if (v.assist > 0) {
+        var aFace = v.assist === 14 ? 1 : Math.floor(Math.random() * 20) + 1;
+        var aTarget = v.assist === 14 ? 11 : v.assist;
+        var aRes = evalDie(aFace, aTarget, 1, v.compMin);
+        assistSuccesses = aRes.successes;
+        if (aRes.complication) {
+          complications += 1;
+          assistComplication = true;
+        }
+        if (leadSuccesses >= 1) {
+          assistAdded = assistSuccesses;
+        }
+        var aCls = `die-token assist`;
+        var aBadge = `AIDE`;
+        if (aRes.complication) {
+          aCls += ` complication`;
+          aBadge = `COMPL`;
+        } else if (aRes.crit) {
+          aCls += ` crit`;
+          aBadge = `A+2`;
+        } else if (aRes.successes === 1) {
+          aCls += ` success`;
+          aBadge = `A+1`;
+        }
+        htmlDice += `<div class="${aCls}" title="Dé d'aide : ${aFace}">${aFace}<span class="die-badge">${aBadge}</span></div>`;
+      }
+
+      tray.innerHTML = htmlDice;
+
+      var totalSuccesses = leadSuccesses + assistAdded;
+      var momentumGen = Math.max(0, totalSuccesses - v.diff);
+      var statusChip = ``;
+      var detailText = ``;
+
+      if (totalSuccesses >= v.diff) {
+        statusChip = `<span class="status-chip">Réussite (${totalSuccesses} succès / diff. ${v.diff}) — +${momentumGen} Impulsion générée</span>`;
+        if (momentumGen > 0) {
+          detailText = `Vous pouvez dépenser cette Impulsion immédiatement ou verser le reliquat dans la réserve de groupe (max 6).`;
+        } else {
+          detailText = `Tâche accomplie exactement au seuil de difficulté demandé.`;
+        }
+      } else {
+        statusChip = `<span class="status-chip danger">Échec (${totalSuccesses} succès / diff. ${v.diff})</span>`;
+        detailText = `Manque ${v.diff - totalSuccesses} réussite(s). Le MJ peut proposer une réussite mitigée ou faire évoluer la scène.`;
+      }
+
+      if (v.assist > 0 && assistSuccesses > 0 && leadSuccesses === 0) {
+        detailText += ` L'aide a obtenu ${assistSuccesses} réussite(s), mais sans réussite personnelle du meneur, elle ne s'applique pas !`;
+      }
+      if (complications > 0) {
+        detailText += ` Attention : ${complications} complication(s) déclenchée(s)${assistComplication ? ` (dont le dé d'aide)` : ``}. Vous pouvez en annuler une pour +2 Menace.`;
+      }
+
+      out.innerHTML = `<div class="btn-row">${statusChip}</div><p class="muted" style="font-size:0.9rem;">${detailText}</p>`;
+    }
+
+    /* Exact dynamic programming probability of >= diff successes with N d20 */
+    function computeSuccessProb(nDice, target, critMax, diff, hasAssist, assistTarget, forceOne) {
+      var p2 = Math.min(target, critMax) / 20;
+      var p1 = Math.max(0, target - critMax) / 20;
+      var p0 = Math.max(0, 1 - p1 - p2);
+
+      var maxS = nDice * 2 + 2;
+      var dp = new Array(maxS + 1).fill(0);
+      dp[0] = 1;
+
+      for (var d = 0; d < nDice; d++) {
+        var next = new Array(maxS + 1).fill(0);
+        for (var s = 0; s <= maxS; s++) {
+          if (dp[s] === 0) continue;
+          if (d === 0 && forceOne) {
+            if (s + 2 <= maxS) next[s + 2] += dp[s];
+          } else {
+            next[s] += dp[s] * p0;
+            if (s + 1 <= maxS) next[s + 1] += dp[s] * p1;
+            if (s + 2 <= maxS) next[s + 2] += dp[s] * p2;
+          }
+        }
+        dp = next;
+      }
+
+      var totalPass = 0;
+      var ap2 = hasAssist ? (assistTarget === 14 ? 1 : 1 / 20) : 0;
+      var ap1 = hasAssist ? (assistTarget === 14 ? 0 : Math.max(0, assistTarget - 1) / 20) : 0;
+      var ap0 = hasAssist ? Math.max(0, 1 - ap1 - ap2) : 1;
+
+      for (var lead = 0; lead <= maxS; lead++) {
+        if (dp[lead] === 0) continue;
+        if (!hasAssist || lead === 0) {
+          if (lead >= diff) totalPass += dp[lead];
+        } else {
+          if (lead >= diff) totalPass += dp[lead] * ap0;
+          if (lead + 1 >= diff) totalPass += dp[lead] * ap1;
+          if (lead + 2 >= diff) totalPass += dp[lead] * ap2;
+        }
+      }
+      return Math.min(1, Math.max(0, totalPass));
+    }
+
+    function renderProbabilityChart(v) {
+      var svg = document.getElementById('prob-chart');
+      var sumEl = document.getElementById('prob-summary');
+      if (!svg) return;
+
+      var probs = [];
+      for (var n = 2; n <= 5; n++) {
+        probs.push({
+          n: n,
+          p: computeSuccessProb(n, v.target, v.effSpec, v.diff, v.assist > 0, v.assist, simOptions.determination)
+        });
+      }
+
+      var cur = probs[v.diceCount - 2];
+      if (sumEl && cur) {
+        sumEl.textContent = `Sélection (${cur.n}d20) : ${Math.round(cur.p * 100)}%`;
+      }
+
+      var barW = 72;
+      var gap = 28;
+      var startX = 48;
+      var baseY = 122;
+      var maxH = 92;
+
+      var out = ``;
+      for (var g = 0; g <= 4; g++) {
+        var gy = baseY - (g / 4) * maxH;
+        out += `<line x1="38" y1="${gy}" x2="442" y2="${gy}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+        out += `<text x="32" y="${gy + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">${g * 25}%</text>`;
+      }
+
+      for (var i = 0; i < probs.length; i++) {
+        var item = probs[i];
+        var x = startX + i * (barW + gap);
+        var h = Math.max(4, item.p * maxH);
+        var y = baseY - h;
+        var isCurrent = item.n === v.diceCount;
+        var fillCol = isCurrent ? `var(--data-1)` : `var(--data-context)`;
+        var pct = Math.round(item.p * 100);
+
+        out += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${fillCol}"/>`;
+        out += `<text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" fill="${isCurrent ? 'var(--on-surface)' : 'var(--on-surface-variant)'}" font-family="Geist Mono, monospace" font-size="11" font-weight="600">${pct}%</text>`;
+        out += `<text x="${x + barW / 2}" y="${baseY + 18}" text-anchor="middle" fill="${isCurrent ? 'var(--primary)' : 'var(--on-surface-variant)'}" font-family="Geist Mono, monospace" font-size="11" font-weight="${isCurrent ? '600' : '400'}">${item.n}d20</text>`;
+      }
+      svg.innerHTML = out;
+    }
+
+    /* =========================================================================
+       SECTION 02: RESOURCES TRACKER
+       ========================================================================= */
+    function renderResources() {
+      var impLabel = document.getElementById('res-imp-label');
+      var thrLabel = document.getElementById('res-thr-label');
+      var detLabel = document.getElementById('res-det-label');
+      var impPips = document.getElementById('res-imp-pips');
+      var thrPips = document.getElementById('res-thr-pips');
+      var detPips = document.getElementById('res-det-pips');
+      var logEl = document.getElementById('res-log');
+
+      if (impLabel) impLabel.textContent = `${appState.impulsion} / 6`;
+      if (thrLabel) thrLabel.textContent = String(appState.menace);
+      if (detLabel) detLabel.textContent = `${appState.determination} / 3`;
+
+      if (impPips) {
+        var impHtml = ``;
+        for (var i = 0; i < 6; i++) {
+          impHtml += `<span class="pip ${i < appState.impulsion ? 'filled-cyan' : ''}"></span>`;
+        }
+        impPips.innerHTML = impHtml;
+      }
+      if (thrPips) {
+        var thrMax = Math.max(8, appState.menace);
+        var thrHtml = ``;
+        for (var t = 0; t < Math.min(12, thrMax); t++) {
+          thrHtml += `<span class="pip ${t < appState.menace ? 'filled-amber' : ''}"></span>`;
+        }
+        thrPips.innerHTML = thrHtml;
+      }
+      if (detPips) {
+        var detHtml = ``;
+        for (var d = 0; d < 3; d++) {
+          detHtml += `<span class="pip ${d < appState.determination ? 'filled-sage' : ''}"></span>`;
+        }
+        detPips.innerHTML = detHtml;
+      }
+      if (logEl) {
+        var logHtml = ``;
+        for (var l = 0; l < appState.log.length; l++) {
+          logHtml += `<li>${appState.log[l]}</li>`;
+        }
+        logEl.innerHTML = logHtml;
+      }
+    }
+
+    function setResStatus(msg) {
+      var el = document.getElementById('res-status-msg');
+      if (el) el.textContent = msg;
+    }
+
+    function adjustResource(key, delta) {
+      if (key === 'impulsion') {
+        appState.impulsion = Math.max(0, Math.min(6, appState.impulsion + delta));
+        addLogEntry(`Impulsion ${delta > 0 ? '+' : ''}${delta} → réserve à ${appState.impulsion}/6.`);
+      } else if (key === 'menace') {
+        appState.menace = Math.max(0, appState.menace + delta);
+        addLogEntry(`Menace du MJ ${delta > 0 ? '+' : ''}${delta} → réserve à ${appState.menace}.`);
+      } else if (key === 'determination') {
+        appState.determination = Math.max(0, Math.min(3, appState.determination + delta));
+        addLogEntry(`Détermination ${delta > 0 ? '+' : ''}${delta} → jetons à ${appState.determination}/3.`);
+      }
+      setResStatus(`Mise à jour enregistrée`);
+    }
+
+    function spendMomentumTrait() {
+      if (appState.impulsion < 2) {
+        setResStatus(`2 points d'Impulsion requis pour créer un trait`);
+        return;
+      }
+      appState.impulsion -= 2;
+      addLogEntry(`Dépense de 2 Impulsions : Création ou modification d'un trait de scène.`);
+      setResStatus(`Trait créé (−2 Impulsion)`);
+    }
+
+    function cancelComplicationWithThreat() {
+      appState.menace += 2;
+      addLogEntry(`Complication immédiate annulée au prix de +2 Menace pour le MJ.`);
+      setResStatus(`Complication repoussée (+2 Menace)`);
+    }
+
+    function endSceneCycle() {
+      if (appState.impulsion > 0) {
+        appState.impulsion -= 1;
+        addLogEntry(`Fin de scène (Cycle Perpétuel) : −1 Impulsion → reste ${appState.impulsion}.`);
+        setResStatus(`Fin de scène appliquée`);
+      } else {
+        addLogEntry(`Fin de scène : l'Impulsion était déjà à 0.`);
+        setResStatus(`Réserve déjà à 0`);
+      }
+    }
+
+    function handleResetState(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmer la réinitialisation`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Réinitialiser la table`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Réinitialiser la table`;
+      appState.impulsion = 0;
+      appState.menace = 2;
+      appState.determination = 3;
+      appState.log = [`Table réinitialisée : Impulsion à 0, Menace à 2, Détermination à 3.`];
+      appState.treknoHistory = [];
+      renderResources();
+      renderTreknoHistory();
+      persistState();
+      setResStatus(`Table réinitialisée`);
+    }
+
+    /* =========================================================================
+       SECTION 03: BRIDGE & EXPRESS CHARACTER BUILDER
+       ========================================================================= */
+    function selectBridgeStation(key) {
+      var detail = document.getElementById('bridge-detail');
+      var data = bridgeStationsData[key];
+      if (!detail || !data) return;
+
+      var allNodes = document.querySelectorAll('.station-node');
+      for (var i = 0; i < allNodes.length; i++) {
+        allNodes[i].classList.remove('active');
+      }
+      var activeNode = document.getElementById('node-' + key);
+      if (activeNode) activeNode.classList.add('active');
+
+      detail.innerHTML =
+        `<div class="data-label" style="color:var(--primary); margin-bottom:var(--space-xs);">${data.title}</div>` +
+        `<p style="font-size:0.9375rem; margin-bottom:var(--space-sm);">${data.summary}</p>` +
+        `<p style="font-size:0.875rem; margin-bottom:var(--space-xs);"><strong>Actions clés :</strong> ${data.actions}</p>` +
+        `<p class="muted" style="font-size:0.875rem;"><strong>Talents associés :</strong> ${data.talents}</p>`;
+    }
+
+    function handleBridgeKey(ev, key) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        selectBridgeStation(key);
+      }
+    }
+
+    function renderCharacterBuilder() {
+      var attrsGrid = document.getElementById('char-attrs-grid');
+      var nameEl = document.getElementById('char-name');
+      var divEl = document.getElementById('char-div');
+      var roleEl = document.getElementById('char-role');
+      var idealEl = document.getElementById('char-ideal');
+      var fn1El = document.getElementById('char-fn1');
+      var fn2El = document.getElementById('char-fn2');
+
+      if (nameEl) nameEl.value = appState.char.name;
+      if (divEl) divEl.value = appState.char.division;
+      if (roleEl) roleEl.value = appState.char.role;
+      if (idealEl) idealEl.value = appState.char.ideal;
+      if (fn1El) fn1El.value = appState.char.fn1;
+      if (fn2El) fn2El.value = appState.char.fn2;
+
+      if (attrsGrid) {
+        var keys = Object.keys(appState.char.attrs);
+        var html = ``;
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          html += `<div class="metric-tile" style="padding:var(--space-sm) var(--space-md);">` +
+                  `<span class="data-label">${k}</span>` +
+                  `<span class="metric-value" style="font-size:1.375rem;">${appState.char.attrs[k]}</span>` +
+                  `</div>`;
+        }
+        attrsGrid.innerHTML = html;
+      }
+
+      updateCharacterDivisionUI();
+      renderCharacterSummary();
+    }
+
+    function updateCharacterDivisionUI() {
+      var badge = document.getElementById('char-div-badge');
+      var div = appState.char.division;
+      if (!badge) return;
+      if (div === 'commandement') {
+        badge.className = `status-chip danger`;
+        badge.textContent = `Division Commandement — Rouge`;
+      } else if (div === 'sciences') {
+        badge.className = `status-chip cyan`;
+        badge.textContent = `Division Sciences — Bleu`;
+      } else {
+        badge.className = `status-chip amber`;
+        badge.textContent = `Division Opérations — Or`;
+      }
+    }
+
+    function updateCharacterDivision() {
+      var divEl = document.getElementById('char-div');
+      if (divEl) appState.char.division = divEl.value;
+      updateCharacterDivisionUI();
+      saveCharacterState();
+    }
+
+    function shuffleCharAttributes() {
+      var vals = [10, 10, 9, 9, 8, 7];
+      for (var i = vals.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = vals[i];
+        vals[i] = vals[j];
+        vals[j] = tmp;
+      }
+      var keys = Object.keys(appState.char.attrs);
+      for (var k = 0; k < keys.length; k++) {
+        appState.char.attrs[keys[k]] = vals[k];
+      }
+      renderCharacterBuilder();
+      persistState();
+    }
+
+    function saveCharacterState() {
+      var nameEl = document.getElementById('char-name');
+      var roleEl = document.getElementById('char-role');
+      var idealEl = document.getElementById('char-ideal');
+      var fn1El = document.getElementById('char-fn1');
+      var fn2El = document.getElementById('char-fn2');
+
+      if (nameEl) appState.char.name = nameEl.value;
+      if (roleEl) appState.char.role = roleEl.value;
+      if (idealEl) appState.char.ideal = idealEl.value;
+      if (fn1El) appState.char.fn1 = fn1El.value;
+      if (fn2El) appState.char.fn2 = fn2El.value;
+
+      renderCharacterSummary();
+      persistState();
+    }
+
+    function renderCharacterSummary() {
+      var sum = document.getElementById('char-summary');
+      if (!sum) return;
+      sum.innerHTML =
+        `<div class="data-label" style="margin-bottom:var(--space-xs);">Aperçu prêt à jouer</div>` +
+        `<p style="font-size:0.9375rem;"><strong>${appState.char.name || 'Officier sans nom'}</strong> · ${appState.char.role || 'Rôle libre'}</p>` +
+        `<p class="muted" style="font-size:0.875rem;">Fonctions majeures : <strong>${appState.char.fn1}</strong> (+2) et <strong>${appState.char.fn2}</strong> (+1). Équipement standard : uniforme, communicateur, tricordeur, phaseur.</p>` +
+        `<p class="muted" style="font-size:0.875rem;">Idéal : « ${appState.char.ideal || 'Non défini'} »</p>`;
+    }
+
+    /* =========================================================================
+       SECTION 04: EXTENDED TASK SIMULATOR
+       ========================================================================= */
+    function applyExtendedPreset() {
+      var sel = document.getElementById('ext-preset');
+      var fnEl = document.getElementById('ext-fn');
+      var obstEl = document.getElementById('ext-obst');
+      if (!sel || !fnEl || !obstEl) return;
+
+      extState.scenario = sel.value;
+      extState.effortDone = 0;
+      extState.intervals = 0;
+      if (sel.value === 'takarien') {
+        extState.effortMax = 12;
+        extState.baseDiff = 4;
+        fnEl.value = `4`;
+        obstEl.value = `0`;
+      } else if (sel.value === 'noyau') {
+        extState.effortMax = 10;
+        extState.baseDiff = 2;
+        fnEl.value = `4`;
+        obstEl.value = `2`;
+      } else {
+        extState.effortMax = 8;
+        extState.baseDiff = 2;
+        fnEl.value = `3`;
+        obstEl.value = `1`;
+      }
+      updateExtendedUI();
+    }
+
+    function updateExtendedUI() {
+      var fnEl = document.getElementById('ext-fn');
+      var obstEl = document.getElementById('ext-obst');
+      var fnVal = document.getElementById('ext-fn-val');
+      var obstVal = document.getElementById('ext-obst-val');
+      var progBadge = document.getElementById('ext-progress-badge');
+      var impactInfo = document.getElementById('ext-impact-info');
+      var intEl = document.getElementById('ext-intervals');
+      var track = document.getElementById('ext-track');
+
+      var fn = fnEl ? parseInt(fnEl.value, 10) : 4;
+      var obst = obstEl ? parseInt(obstEl.value, 10) : 0;
+      var netImpact = Math.max(1, fn - obst);
+
+      if (fnVal) fnVal.textContent = String(fn);
+      if (obstVal) obstVal.textContent = String(obst);
+      if (progBadge) progBadge.textContent = `${extState.effortDone} / ${extState.effortMax} Effort`;
+      if (impactInfo) impactInfo.textContent = `Impact net par réussite : ${netImpact} case(s) (minimum 1)`;
+      if (intEl) intEl.textContent = `Intervalles écoulés : ${extState.intervals}`;
+
+      if (track) {
+        var html = ``;
+        for (var i = 1; i <= extState.effortMax; i++) {
+          html += `<div class="effort-cell ${i <= extState.effortDone ? 'done' : ''}">${i}</div>`;
+        }
+        track.innerHTML = html;
+      }
+    }
+
+    function stepExtendedTask() {
+      var fnEl = document.getElementById('ext-fn');
+      var obstEl = document.getElementById('ext-obst');
+      var logEl = document.getElementById('ext-log');
+      if (!fnEl || !obstEl || !logEl) return;
+
+      if (extState.effortDone >= extState.effortMax) {
+        logEl.textContent = `Jauge déjà complète ! Réinitialisez ou changez de scénario.`;
+        return;
+      }
+
+      var fn = parseInt(fnEl.value, 10);
+      var obst = parseInt(obstEl.value, 10);
+      var netImpact = Math.max(1, fn - obst);
+      var target = 10 + fn;
+      var curDiff = extState.baseDiff;
+      if (extState.scenario === 'takarien') {
+        curDiff = Math.max(1, 4 - extState.intervals);
+      }
+
+      var r1 = Math.floor(Math.random() * 20) + 1;
+      var r2 = Math.floor(Math.random() * 20) + 1;
+      var succ = (r1 <= target ? (r1 <= 2 ? 2 : 1) : 0) + (r2 <= target ? (r2 <= 2 ? 2 : 1) : 0);
+      extState.intervals += 1;
+
+      if (succ >= curDiff) {
+        extState.effortDone = Math.min(extState.effortMax, extState.effortDone + netImpact);
+        if (extState.effortDone >= extState.effortMax) {
+          logEl.textContent = `Intervalle ${extState.intervals} : dés [${r1}, ${r2}] sur seuil ${target} → ${succ} succès (diff. ${curDiff}). Tâche étendue résolue !`;
+        } else {
+          logEl.textContent = `Intervalle ${extState.intervals} : dés [${r1}, ${r2}] sur seuil ${target} → ${succ} succès (diff. ${curDiff}). +${netImpact} cases cochées.`;
+        }
+      } else {
+        logEl.textContent = `Intervalle ${extState.intervals} : dés [${r1}, ${r2}] sur seuil ${target} → ${succ} succès (diff. ${curDiff}). Aucune progression (en tâche sociale, changez d'approche).`;
+      }
+      updateExtendedUI();
+    }
+
+    function resetExtendedTask() {
+      extState.effortDone = 0;
+      extState.intervals = 0;
+      var logEl = document.getElementById('ext-log');
+      if (logEl) logEl.textContent = `Jauge remise à zéro.`;
+      updateExtendedUI();
+    }
+
+    /* =========================================================================
+       SECTION 05: WARP PURSUIT SIMULATOR
+       ========================================================================= */
+    function updatePursuitTarget() {
+      var tEl = document.getElementById('pursuit-target');
+      var sEl = document.getElementById('pursuit-seuil');
+      var tVal = document.getElementById('pursuit-target-val');
+      var sVal = document.getElementById('pursuit-seuil-val');
+      if (tEl && tVal) tVal.textContent = tEl.value;
+      if (sEl && sVal) sVal.textContent = sEl.value;
+    }
+
+    function runPursuitCheck() {
+      var tEl = document.getElementById('pursuit-target');
+      var sEl = document.getElementById('pursuit-seuil');
+      var out = document.getElementById('pursuit-result');
+      if (!tEl || !sEl || !out) return;
+
+      var needed = parseInt(tEl.value, 10);
+      var seuil = parseInt(sEl.value, 10);
+      var ships = [`Croiseur Echelon Alpha`, `Croiseur Echelon Bêta`];
+      var html = `<div style="display:grid; gap:var(--space-xs);">`;
+
+      for (var i = 0; i < ships.length; i++) {
+        var d1 = Math.floor(Math.random() * 20) + 1;
+        var d2 = Math.floor(Math.random() * 20) + 1;
+        var da = Math.floor(Math.random() * 20) + 1;
+        var s = (d1 <= seuil ? (d1 <= 2 ? 2 : 1) : 0) + (d2 <= seuil ? (d2 <= 2 ? 2 : 1) : 0) + (da <= 11 ? (da === 1 ? 2 : 1) : 0);
+        var caught = s >= needed;
+        html += `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">` +
+                `<span><strong>${ships[i]}</strong> — dés [${d1}, ${d2}] + vaisseau [${da}] = <strong>${s} réussites</strong></span>` +
+                `<span class="status-chip ${caught ? 'danger' : ''}">${caught ? `Rattrape la cible (≥ ${needed})` : `Semé (< ${needed})`}</span>` +
+                `</div>`;
+      }
+      html += `</div>`;
+      out.innerHTML = html;
+    }
+
+    /* =========================================================================
+       SECTION 06: TREKNOBABILLAGE GENERATOR
+       ========================================================================= */
+    function rollAllTrekno() {
+      for (var i = 0; i < treknoCols.length; i++) {
+        var key = treknoCols[i].key;
+        if (!treknoLocked[key]) {
+          treknoRoll[key] = Math.floor(Math.random() * 20) + 1;
+        }
+      }
+      renderTrekno(true);
+    }
+
+    function rerollTreknoCol(key) {
+      if (treknoLocked[key]) return;
+      treknoRoll[key] = Math.floor(Math.random() * 20) + 1;
+      renderTrekno(false);
+    }
+
+    function toggleLockTrekno(key) {
+      treknoLocked[key] = !treknoLocked[key];
+      renderTrekno(false);
+    }
+
+    function renderTrekno(addToHist) {
+      var grid = document.getElementById('trekno-grid');
+      var sentenceEl = document.getElementById('trekno-sentence');
+      if (!grid || !sentenceEl) return;
+
+      var html = ``;
+      var words = {};
+
+      for (var i = 0; i < treknoCols.length; i++) {
+        var col = treknoCols[i];
+        var d20 = treknoRoll[col.key];
+        var word = treknoTable[col.key][d20 - 1];
+        words[col.key] = word;
+        var locked = treknoLocked[col.key];
+
+        html += `<div class="trekno-slot ${locked ? 'locked' : ''}">` +
+                `<div style="display:flex; justify-content:space-between; align-items:center;">` +
+                `<span class="data-label">${col.label} · d20=${d20}</span>` +
+                (d20 <= 3 ? `<span class="status-chip" title="Présent textuellement dans le livre de base">Officiel</span>` : ``) +
+                `</div>` +
+                `<div class="trekno-word">${word}</div>` +
+                `<div class="btn-row">` +
+                `<button type="button" class="btn" style="min-height:36px; padding:var(--space-xs) var(--space-sm);" onclick="rerollTreknoCol('${col.key}')" ${locked ? 'disabled' : ''}>Relancer</button>` +
+                `<button type="button" class="btn ${locked ? 'btn-amber' : ''}" style="min-height:36px; padding:var(--space-xs) var(--space-sm);" onclick="toggleLockTrekno('${col.key}')">${locked ? 'Déverrouiller' : 'Garder'}</button>` +
+                `</div>` +
+                `</div>`;
+      }
+      grid.innerHTML = html;
+
+      var phrase = `« Il faut ${words.action} le ${words.appareil} à ${words.source} ${words.description} pour contenir la ${words.effet} ! »`;
+      sentenceEl.textContent = phrase;
+
+      if (addToHist) {
+        appState.treknoHistory.unshift(phrase);
+        if (appState.treknoHistory.length > 5) appState.treknoHistory.length = 5;
+        renderTreknoHistory();
+        persistState();
+      }
+    }
+
+    function renderTreknoHistory() {
+      var histEl = document.getElementById('trekno-history');
+      if (!histEl) return;
+      if (!appState.treknoHistory || appState.treknoHistory.length === 0) {
+        histEl.innerHTML = `<li>Aucune procédure enregistrée pour le moment.</li>`;
+        return;
+      }
+      var html = ``;
+      for (var i = 0; i < appState.treknoHistory.length; i++) {
+        html += `<li>${appState.treknoHistory[i]}</li>`;
+      }
+      histEl.innerHTML = html;
+    }
+
+    /* =========================================================================
+       INIT
+       ========================================================================= */
+    async function initApp() {
+      if (typeof window.notebookAppApi !== 'undefined' && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.impulsion === 'number') appState.impulsion = saved.impulsion;
+            if (typeof saved.menace === 'number') appState.menace = saved.menace;
+            if (typeof saved.determination === 'number') appState.determination = saved.determination;
+            if (Array.isArray(saved.log) && saved.log.length > 0) appState.log = saved.log;
+            if (saved.char && typeof saved.char === 'object') appState.char = saved.char;
+            if (Array.isArray(saved.treknoHistory)) appState.treknoHistory = saved.treknoHistory;
+          }
+        } catch (err) {
+          /* Fallback to default state */
+        }
+      }
+
+      updateSimParams();
+      renderResources();
+      selectBridgeStation('barre');
+      renderCharacterBuilder();
+      applyExtendedPreset();
+      updatePursuitTarget();
+      renderTrekno(false);
+      renderTreknoHistory();
+
+      if (typeof window.notebookAppApi !== 'undefined' && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

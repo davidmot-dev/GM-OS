@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="neon_noir">
+  <title>Shadowrun : Anarchy 2.0 — Manuel Tactique des Règles &amp; Fiches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100;200;300;400;500;600;700;800&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces */
+      --background: #0a0a12;
+      --surface-container-low: #111118;
+      --surface-container: #141422;
+      --surface-container-high: #1e1e30;
+
+      /* Text */
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a098b0;
+
+      /* Lines */
+      --outline: #5a5068;
+      --outline-variant: #302840;
+
+      /* Neon accents */
+      --primary: #ff2d78;
+      --primary-accessible: #ff6ba1;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
+
+      /* Data series */
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
+
+      /* Semantic */
+      --positive: #00ffcc;
+      --warning: #ffe04a;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style effects */
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+      --cyan-border: 1px solid color-mix(in srgb, var(--secondary) 32%, transparent);
+      --cyan-inset: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --yellow-border: 1px solid color-mix(in srgb, var(--tertiary) 40%, transparent);
+      --glow-line: drop-shadow(0 0 4px currentColor);
+      --scanlines: repeating-linear-gradient(
+        to bottom,
+        transparent 0 3px,
+        color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px
+      );
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p + p { margin-top: var(--space-md); }
+    strong { font-weight: 600; color: var(--on-surface); }
+
+    .muted { color: var(--on-surface-variant); }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kicker.is-pink { color: var(--primary-accessible); }
+    .neon-text { color: var(--primary); text-shadow: var(--glow-text); }
+    .neon-cyan { color: var(--secondary); text-shadow: var(--glow-text); }
+    .neon-yellow { color: var(--tertiary); text-shadow: var(--glow-text); }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Defining treatments */
+    .neon-panel {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .neon-panel.is-cyan {
+      border: var(--cyan-border);
+      box-shadow: var(--cyan-inset);
+    }
+    .neon-panel.is-neutral {
+      border: 1px solid var(--outline-variant);
+      box-shadow: none;
+    }
+    .inset-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .raised-panel {
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Buttons & Interactive elements */
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      background: var(--surface-container);
+      color: var(--primary-accessible);
+      border: var(--neon-border-lit);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .btn-neon:hover:not(:disabled) {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+    .btn-neon:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-neon:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-neon.is-cyan {
+      color: var(--secondary);
+      border: 1px solid color-mix(in srgb, var(--secondary) 55%, transparent);
+    }
+    .btn-neon.is-cyan:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      color: var(--on-surface);
+    }
+    .btn-neon.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+    .btn-neon.is-cyan.is-active {
+      background: color-mix(in srgb, var(--secondary) 18%, var(--surface-container-high));
+      color: var(--secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      border: 1px solid var(--outline);
+      color: var(--on-surface-variant);
+      background: transparent;
+      white-space: nowrap;
+    }
+    .badge.is-pink { border-color: var(--primary); color: var(--primary-accessible); }
+    .badge.is-cyan { border-color: var(--secondary); color: var(--secondary); }
+    .badge.is-yellow { border-color: var(--tertiary); color: var(--tertiary); }
+    .badge.is-error { border-color: var(--error); color: var(--error); }
+
+    /* Form inputs */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .field input[type="number"],
+    .field input[type="text"],
+    .field select {
+      min-height: 44px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: none;
+      border-bottom: 1px solid var(--primary);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field select {
+      padding-right: 2.2rem;
+    }
+    .field input:focus,
+    .field select:focus {
+      border-bottom-color: var(--secondary);
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--secondary) 28%, transparent);
+    }
+    input[type="range"] {
+      accent-color: var(--primary);
+      width: 100%;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    /* Hero & Navigation */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      line-height: 1.5;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      transition: color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  text-shadow var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover,
+    .jump-link:focus-visible {
+      color: var(--secondary);
+      border-color: color-mix(in srgb, var(--secondary) 40%, transparent);
+      text-shadow: var(--glow-text);
+    }
+
+    /* Section anatomy */
+    .rule-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-head-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+    }
+    tbody tr:nth-child(even) {
+      background: color-mix(in srgb, var(--surface-container) 45%, transparent);
+    }
+    tbody tr.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    td.num, th.num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    /* Interactive specific components */
+    .card-wrapper { container-type: inline-size; }
+    .fiche-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    @container (min-width: 720px) {
+      .fiche-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .attr-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .attr-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .attr-box .attr-val {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .wound-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .wound-pip {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .wound-pip.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Dice tray */
+    .dice-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      min-height: 60px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      align-items: center;
+    }
+    .die-chip {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+    }
+    .die-chip.is-risk {
+      border-color: var(--primary);
+      box-shadow: inset 0 0 8px color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+    .die-chip.is-success {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .die-chip.is-glitch {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 22%, var(--surface-container-high));
+      color: var(--error);
+    }
+    .die-chip.is-mitigated {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      text-decoration: line-through;
+    }
+
+    /* Range visual SVG */
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Inline collapsible details */
+    details.inline-detail {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-detail summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.inline-detail[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* List style */
+    ul.clean-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    ul.clean-list li::marker {
+      color: var(--primary);
+    }
+
+    /* Status message */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container-low);
+      font-size: 0.92rem;
+    }
+    .status-banner.is-warn { border-left-color: var(--tertiary); }
+    .status-banner.is-danger { border-left-color: var(--error); }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-asymmetric,
+      .split-balanced { grid-template-columns: minmax(0, 1fr); }
+      .attr-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .kpi-strip { grid-template-columns: minmax(0, 1fr); }
+      .attr-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- HERO / OVERVIEW -->
+      <header class="hero">
+        <div class="hero-top">
+          <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <span class="kicker">
+              <i data-lucide="terminal" aria-hidden="true" style="width:16px;height:16px;"></i>
+              SYSTÈME DE RÉFÉRENCE · SIXIÈME MONDE 2084
+            </span>
+            <h1>Shadowrun : Anarchy 2.0 — Codex des Règles &amp; Fiches</h1>
+            <p class="hero-lede">
+              Guide tactique et interactif organisant l'ensemble des mécaniques de <em>Shadowrun : Anarchy 2.0</em> et du supplément <em>Anarchistes</em> : ton de campagne, anatomie de la fiche de runner, prise de risque, planification en deux temps, portées, poursuites, Matrice, drain magique et rigging.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-neon" id="btn-reset-state" onclick="handleResetState(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true" style="width:15px;height:15px;"></i>
+              Réinitialiser l'état
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="neon-panel kpi-tile">
+            <span class="mono-label">Principe directeur</span>
+            <span class="kpi-value neon-text">Arbitrages</span>
+            <span class="muted">« Des arbitrages, pas des règles » : la narration prime.</span>
+          </div>
+          <div class="neon-panel is-cyan kpi-tile">
+            <span class="mono-label">Mécanique centrale</span>
+            <span class="kpi-value neon-cyan">Dés de Risque</span>
+            <span class="muted">Les « 1 » génèrent des complications, filtrés par la RR (max 3).</span>
+          </div>
+          <div class="neon-panel kpi-tile">
+            <span class="mono-label">Préparation de run</span>
+            <span class="kpi-value neon-text">2 Étapes</span>
+            <span class="muted">Actions préparatoires → Réserve commune → Flashbacks (1–4 pts).</span>
+          </div>
+          <div class="neon-panel is-cyan kpi-tile">
+            <span class="mono-label">3 Plans d'action</span>
+            <span class="kpi-value neon-cyan">Physique · Matrice · Astral</span>
+            <span class="muted">Combat unifié, portées en 4 zones, RV riggée &amp; rituels.</span>
+          </div>
+        </div>
+
+        <nav class="jump-nav" aria-label="Navigation directe des modules de règles">
+          <a class="jump-link" href="#ton">01. Ton &amp; Ambiance</a>
+          <a class="jump-link" href="#fiche">02. Fiche de Personnage</a>
+          <a class="jump-link" href="#risque">03. Prise de Risque</a>
+          <a class="jump-link" href="#planification">04. Planification &amp; Flashbacks</a>
+          <a class="jump-link" href="#portees">05. Distances &amp; Portées</a>
+          <a class="jump-link" href="#poursuites">06. Poursuites</a>
+          <a class="jump-link" href="#matrice">07. Matrice &amp; Piratage</a>
+          <a class="jump-link" href="#magie">08. Magie &amp; Drain</a>
+          <a class="jump-link" href="#rigging">09. Rigging &amp; Plongée</a>
+        </nav>
+      </header>
+
+      <!-- SECTION 1: TON, AMBIANCE & NARRATION PARTAGÉE -->
+      <section id="ton" class="rule-section reveal-item">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker">01 · DIRECTION ARTISTIQUE &amp; TABLE DE JEU</span>
+            <h2>Le Ton, l'Ambiance et la Narration Partagée</h2>
+            <p class="muted">Avant de lancer le premier dé, la table fixe son registre — du polar corporatiste impitoyable à l'action débridée — et le degré de partage narratif.</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Sélecteur de ton de campagne">
+            <button type="button" class="btn-neon is-active" id="btn-tone-trench" onclick="setToneMode('trench')">Black Trench-coat</button>
+            <button type="button" class="btn-neon is-cyan" id="btn-tone-mohawk" onclick="setToneMode('mohawk')">Pink Mohawk</button>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <div class="neon-panel" id="tone-detail-panel">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="neon-panel is-cyan" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <h3>Leviers d'implication : le V.I.C.E.</h3>
+              <span class="badge is-cyan">1 Principal + 1–2 Secondaires</span>
+            </div>
+            <p class="muted" style="font-size:0.93rem;">Quatre moteurs psychologiques et dramatiques pour ancrer chaque runner dans le Sixième Monde et déclencher des scènes personnelles.</p>
+            <div class="card-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+              <div class="inset-panel">
+                <div class="mono-label neon-cyan">V — Vénalité</div>
+                <p style="font-size:0.88rem; margin-top:var(--space-xs);">Appât du gain, dette à rembourser, train de vie coûteux à maintenir.</p>
+              </div>
+              <div class="inset-panel">
+                <div class="mono-label neon-cyan">I — Idéologie</div>
+                <p style="font-size:0.88rem; margin-top:var(--space-xs);">Convictions politiques, néo-anarchisme, défense d'une communauté ou d'une tradition.</p>
+              </div>
+              <div class="inset-panel">
+                <div class="mono-label neon-cyan">C — Contrainte</div>
+                <p style="font-size:0.88rem; margin-top:var(--space-xs);">Chantage corporatiste, SIN criminel, famille ou contact menacé.</p>
+              </div>
+              <div class="inset-panel">
+                <div class="mono-label neon-cyan">É — Égo</div>
+                <p style="font-size:0.88rem; margin-top:var(--space-xs);">Réputation dans les Ombres, rivalité avec une autre équipe, fierté professionnelle.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="neon-panel is-neutral" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3>Les 3 Niveaux de Narration Partagée</h3>
+            <span class="badge is-yellow">Fils narratifs en 5 phases : Briefing · Planification · Run · Apogée · Paiement</span>
+          </div>
+          <div class="card-grid">
+            <div class="inset-panel">
+              <div class="mono-label">Niveau 0 · Classique</div>
+              <p style="font-size:0.9rem; margin-top:var(--space-xs);">Le MJ décrit le monde, fixe les difficultés et gère les obstacles ; les joueurs incarnent uniquement les actions de leurs runners.</p>
+            </div>
+            <div class="inset-panel" style="border-color:color-mix(in srgb, var(--secondary) 35%, transparent);">
+              <div class="mono-label neon-cyan">Niveau 1 · Partielle (à la carte)</div>
+              <ul class="clean-list" style="font-size:0.88rem; margin-top:var(--space-xs);">
+                <li><strong>Points d'Anarchy (1–3 pts)</strong> : introduire un détail ou rebondissement cohérent sans faire dérailler la scène.</li>
+                <li><strong>Complications</strong> : les joueurs co-décrivent les imprévus générés par leurs « 1 ».</li>
+                <li><strong>Perception &amp; Planification réussies</strong> : le joueur décrit ce que son runner observe ou découvre.</li>
+              </ul>
+            </div>
+            <div class="inset-panel" style="border-color:color-mix(in srgb, var(--primary) 35%, transparent);">
+              <div class="mono-label neon-text">Niveau 2 · Totale (coopérative)</div>
+              <ul class="clean-list" style="font-size:0.88rem; margin-top:var(--space-xs);">
+                <li><strong>MJ tournant</strong> : le rôle change entre chaque scène ou étape clé.</li>
+                <li><strong>Réserve de Menace</strong> : visible de tous ; dépenser 3 pts déclenche un événement. Si <em>Menace &gt; Planification</em>, un <strong>Désastre collectif</strong> frappe l'équipe et remet la Menace à zéro.</li>
+                <li><strong>Trames émergentes</strong> : conséquences de runs réinvesties au Briefing.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: COMPOSITION DE LA FICHE DE PERSONNAGE -->
+      <section id="fiche" class="rule-section reveal-item">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker is-pink">02 · ANATOMIE DU RUNNER &amp; CRÉATION</span>
+            <h2>Composition de la Fiche de Personnage (Anarchy 2.0)</h2>
+            <p class="muted">Chaque bloc de la fiche relie directement le concept narratif aux réserves de dés, à la Réduction du Risque et aux points d'Anarchy.</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Archétypes de création">
+            <button type="button" class="btn-neon is-active" id="btn-arch-equilibre" onclick="selectArchetype('equilibre')">Runner Équilibré</button>
+            <button type="button" class="btn-neon" id="btn-arch-magicien" onclick="selectArchetype('magicien')">Magicien</button>
+            <button type="button" class="btn-neon" id="btn-arch-combattant" onclick="selectArchetype('combattant')">Combattant</button>
+            <button type="button" class="btn-neon is-cyan" id="btn-arch-ganger" onclick="selectArchetype('ganger')">Niveau Ganger</button>
+          </div>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="neon-panel" style="display:flex; flex-direction:column; gap:var(--space-lg);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-md);">
+              <div>
+                <span class="mono-label">Budget de création sélectionné</span>
+                <h3 id="arch-title" style="margin-top:var(--space-xs);">Runner Équilibré</h3>
+              </div>
+              <div class="btn-row">
+                <span class="badge is-pink" id="arch-attr-badge">14 pts Attributs (1 max)</span>
+                <span class="badge is-cyan" id="arch-comp-badge">35 pts Compétences</span>
+                <span class="badge is-yellow" id="arch-atout-badge">24 pts Atouts</span>
+              </div>
+            </div>
+
+            <div class="fiche-grid">
+              <!-- Left column: Identity, Keywords, Behaviors, Attributes -->
+              <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+                <div class="inset-panel">
+                  <div class="mono-label">1. Identité, Essence &amp; Anarchy</div>
+                  <div class="controls-row" style="margin-top:var(--space-sm);">
+                    <div class="field">
+                      <label for="sheet-pseudo">Pseudo</label>
+                      <input type="text" id="sheet-pseudo" value="Spectre-7" oninput="updateSheetState()">
+                    </div>
+                    <div class="field">
+                      <label for="sheet-metatype">Métatype (Anarchy départ)</label>
+                      <select id="sheet-metatype" onchange="updateSheetState()">
+                        <option value="humain">Humain (4 pts Anarchy)</option>
+                        <option value="elfe">Elfe (3 pts Anarchy)</option>
+                        <option value="nain">Nain (3 pts Anarchy)</option>
+                        <option value="ork">Ork (3 pts Anarchy)</option>
+                        <option value="troll">Troll (3 pts Anarchy)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p class="muted" style="font-size:0.86rem; margin-top:var(--space-sm);" id="sheet-anarchy-note">
+                    Départ de scénario : 4 points d'Anarchy (non conservés entre scénarios).
+                  </p>
+                </div>
+
+                <div class="inset-panel">
+                  <div class="mono-label">2. Attributs &amp; Essence</div>
+                  <div class="attr-bar" style="margin-top:var(--space-sm);" id="arch-attr-grid">
+                    <!-- JS populated -->
+                  </div>
+                </div>
+
+                <div class="inset-panel">
+                  <div class="mono-label">3. 5 Mots-clés · 4 Comportements · 4 Répliques</div>
+                  <ul class="clean-list" style="font-size:0.88rem; margin-top:var(--space-sm);">
+                    <li><strong>5 Mots-clés</strong> : Métatype/Statut social, Rôle/Occupation, Train de vie, Origine, Affiliation — définissent les <strong>Connaissances</strong> acquises.</li>
+                    <li><strong>4 Comportements &amp; 4 Répliques</strong> : incarner un défaut ou une réplique contre l'intérêt immédiat du PJ rapporte <strong>+1 pt d'Anarchy</strong>.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Right column: Skills, Atouts, Wounds -->
+              <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+                <div class="inset-panel">
+                  <div class="mono-label">4. Compétences (Indice + Attribut = RD · Spé +2)</div>
+                  <p class="muted" style="font-size:0.86rem; margin-top:var(--space-xs);">
+                    Socle recommandé à la création (au moins rang 2) : <strong>Furtivité</strong>, <strong>Perception</strong>, <strong>Influence</strong>, <strong>Réseau</strong>.
+                  </p>
+                  <div class="table-wrap" style="margin-top:var(--space-sm);">
+                    <table>
+                      <thead>
+                        <tr><th>Compétence</th><th class="num">Indice+Att</th><th class="num">RD</th><th class="num">RR</th></tr>
+                      </thead>
+                      <tbody id="arch-skills-body">
+                        <!-- JS populated -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="inset-panel">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="mono-label">5. Moniteur de Blessures (cliquer pour tester)</span>
+                    <span class="badge is-pink" id="wound-status-badge">Indemne</span>
+                  </div>
+                  <p class="muted" style="font-size:0.84rem; margin-top:var(--space-xs);" id="arch-wound-thresholds">
+                    Seuils (Force + Armure) : Légère 6 · Grave 9 · Incapacitante 12
+                  </p>
+                  <div class="wound-track" style="margin-top:var(--space-sm);" id="wound-track">
+                    <button type="button" class="wound-pip" data-idx="0" onclick="toggleWoundPip(0)">Lég. 1</button>
+                    <button type="button" class="wound-pip" data-idx="1" onclick="toggleWoundPip(1)">Lég. 2</button>
+                    <button type="button" class="wound-pip" data-idx="2" onclick="toggleWoundPip(2)">Grave 1</button>
+                    <button type="button" class="wound-pip" data-idx="3" onclick="toggleWoundPip(3)">Grave 2</button>
+                    <button type="button" class="wound-pip" data-idx="4" onclick="toggleWoundPip(4)">Incap.</button>
+                  </div>
+                  <p class="muted" style="font-size:0.84rem; margin-top:var(--space-sm);" id="arch-dotation">
+                    Dotation : 1 commlink, 1 faux SIN, 1 armure (3), 2 armes normales, 2 équipements.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Atouts + Seconds Roles Reference -->
+        <div class="split-balanced">
+          <div class="neon-panel is-cyan">
+            <h3>Coûts &amp; Niveaux de Base des Atouts (5 000 ¥ / niveau)</h3>
+            <p class="muted" style="font-size:0.88rem; margin-top:var(--space-xs); margin-bottom:var(--space-sm);">
+              Exemple : un <em>Smartlink</em> (Cyberware base 1 + RR 1 Compétence +5) = niveau 6 = 30 000 ¥.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Type d'atout</th><th class="num">Niv. de base</th><th>Notes &amp; Effets</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Trait</td><td class="num">0 / 3</td><td>0 pour le 1er, 3 pour les suivants</td></tr>
+                  <tr><td>Éveil</td><td class="num">1+</td><td>Accès magie / adeptes / esprits</td></tr>
+                  <tr><td>Cyberware</td><td class="num">1</td><td>Essence −1 par implant</td></tr>
+                  <tr><td>Bioware</td><td class="num">2</td><td>Essence −0,5 par implant</td></tr>
+                  <tr><td>Pouvoir d'adepte</td><td class="num">1</td><td>Capacités mystiques internes</td></tr>
+                  <tr><td>Équipement / Contact</td><td class="num">0</td><td>Équipement acheté à part ; Contact RR 0–3</td></tr>
+                  <tr><td>Cyberdeck / Véhicule</td><td class="num">1</td><td>Prérequis Matrice ou Rigging</td></tr>
+                  <tr><td>Réduction du Risque (RR)</td><td class="num">+2 / +5 / +10</td><td>Spécialisation (+2), Compétence (+5), Attribut (+10)</td></tr>
+                  <tr><td>Initiative (Plongée)</td><td class="num">Variable</td><td>+1 pt Anarchy/scène ; actions supp. illimitées</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="neon-panel is-neutral">
+            <h3>Seconds Rôles : Valeur Moyenne (S) sans lancer les dés</h3>
+            <p class="muted" style="font-size:0.88rem; margin-top:var(--space-xs); margin-bottom:var(--space-sm);">
+              Le MJ utilise directement le seuil moyen <strong>S</strong> noté <code>5 (5+A, RR 1)</code>. Si le PNJ subit un désavantage, le PJ opposé obtient un avantage (et inversement).
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Réserve de Dés (RDD)</th><th class="num">RR 0</th><th class="num">RR 1</th><th class="num">RR 2</th><th class="num">RR 3</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1 – 4 dés</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td></tr>
+                  <tr><td>5 – 7 dés</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td></tr>
+                  <tr><td>8 – 10 dés</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td></tr>
+                  <tr><td>11 – 13 dés</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td></tr>
+                  <tr><td>14 – 16 dés</td><td class="num">6</td><td class="num">7</td><td class="num">8</td><td class="num">9</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin-top:var(--space-sm);">
+              Passer un PNJ en <strong>Premier rôle</strong> : octroyer 3–4 pts d'Anarchy et lancer normalement les dés.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRISE DE RISQUE & RÉDUCTION DU RISQUE -->
+      <section id="risque" class="rule-section reveal-item">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker">03 · CŒUR DU SYSTÈME ANARCHY 2.0</span>
+            <h2>La Prise de Risque : Dés de Risque &amp; Réduction du Risque (RR)</h2>
+            <p class="muted">Avant de lancer les dés, le joueur choisit combien de <strong>dés de risque</strong> il engage en accord avec la narration. Seuls les « 1 » sur les dés de risque provoquent des complications — et chaque point de <strong>RR</strong> annule un « 1 ».</p>
+          </div>
+          <span class="badge is-pink">Cumul maximum : RR 3</span>
+        </div>
+
+        <div class="split-asymmetric">
+          <!-- Interactive Risk Simulator -->
+          <div class="neon-panel" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <h3>Simulateur de Jet &amp; Complication</h3>
+              <span class="badge is-cyan" id="risk-preset-tag">Risque Normal</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="field">
+                <label for="sim-rdd">Réserve de dés totale (RDD)</label>
+                <input type="number" id="sim-rdd" min="1" max="20" value="10" oninput="onRiskInputChange()">
+              </div>
+              <div class="field">
+                <label for="sim-rr">Réduction du Risque (RR 0–3)</label>
+                <select id="sim-rr" onchange="onRiskInputChange()">
+                  <option value="0">RR 0 (aucun « 1 » ignoré)</option>
+                  <option value="1">RR 1 (1 « 1 » ignoré)</option>
+                  <option value="2" selected>RR 2 (2 « 1 » ignorés)</option>
+                  <option value="3">RR 3 (3 « 1 » ignorés)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sim-seuil">Seuil de difficulté</label>
+                <select id="sim-seuil" onchange="onRiskInputChange()">
+                  <option value="2">2 — Facile</option>
+                  <option value="3" selected>3 — Normal</option>
+                  <option value="4">4 — Difficile</option>
+                  <option value="5">5 — Difficile +</option>
+                  <option value="6">6 — Ardu</option>
+                  <option value="8">8 — Extrême</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sim-risk-slider">Dés de risque engagés : <span id="sim-risk-count-label" class="neon-text">8</span> / <span id="sim-risk-max-label">10</span></label>
+              <input type="range" id="sim-risk-slider" min="0" max="10" value="8" oninput="syncRiskFromSlider(this.value)">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-neon is-cyan" onclick="applyRiskPreset('low')">Faible</button>
+              <button type="button" class="btn-neon is-cyan" onclick="applyRiskPreset('normal')">Normal</button>
+              <button type="button" class="btn-neon is-cyan" onclick="applyRiskPreset('high')">Fort</button>
+              <button type="button" class="btn-neon is-cyan" onclick="applyRiskPreset('extreme')">Extrême</button>
+              <button type="button" class="btn-neon" onclick="rollRiskDice()">
+                <i data-lucide="dices" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Lancer les dés
+              </button>
+              <button type="button" class="btn-neon" id="btn-reroll-anarchy" onclick="rerollWithAnarchy()" disabled>
+                Relancer (1 pt Anarchy)
+              </button>
+            </div>
+
+            <div class="dice-tray" id="risk-dice-tray" aria-live="polite">
+              <span class="muted" style="font-size:0.9rem;">Cliquez sur « Lancer les dés » pour tester votre prise de risque et la RR.</span>
+            </div>
+
+            <div class="status-banner" id="risk-result-banner">
+              <strong>Prêt :</strong> 8 dés de risque + 2 dés normaux. Les « 1 » sur les dés normaux sont sans effet.
+            </div>
+          </div>
+
+          <!-- Official Reference Tables -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="neon-panel is-cyan">
+              <h3>Table officielle : Combien prendre de dés de risque ?</h3>
+              <div class="table-wrap" style="margin-top:var(--space-sm);">
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="num">RR</th>
+                      <th class="num">Faible<br><span style="font-weight:400;">(~0,5% crit.)</span></th>
+                      <th class="num">Normal<br><span style="font-weight:400;">(~3% crit.)</span></th>
+                      <th class="num">Fort<br><span style="font-weight:400;">(~7% crit.)</span></th>
+                      <th class="num">Extrême<br><span style="font-weight:400;">(&gt;10% crit.)</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="risk-table-body">
+                    <tr data-rr="0"><td class="num">0</td><td class="num">1 dé</td><td class="num">2 dés</td><td class="num">4 dés</td><td class="num">6+ dés</td></tr>
+                    <tr data-rr="1"><td class="num">1</td><td class="num">3 dés</td><td class="num">5 dés</td><td class="num">7 dés</td><td class="num">10+ dés</td></tr>
+                    <tr data-rr="2" class="is-selected"><td class="num">2</td><td class="num">5 dés</td><td class="num">8 dés</td><td class="num">11 dés</td><td class="num">13+ dés</td></tr>
+                    <tr data-rr="3"><td class="num">3</td><td class="num">8 dés</td><td class="num">12 dés</td><td class="num">15 dés</td><td class="num">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="neon-panel is-neutral">
+              <h3>Conséquences des « 1 » (après RR) &amp; Relances</h3>
+              <ul class="clean-list" style="font-size:0.9rem; margin-top:var(--space-sm);">
+                <li><strong>0 « 1 » retenu</strong> : aucun incident.</li>
+                <li><strong>1 « 1 » retenu</strong> : <span class="neon-yellow">Complication mineure</span> (léger contretemps).</li>
+                <li><strong>2 « 1 » retenus</strong> : <span class="neon-text">Complication critique</span> → <strong>+1 pt d'Anarchy</strong>.</li>
+                <li><strong>3+ « 1 » retenus</strong> : <span style="color:var(--error); font-weight:700;">Désastre</span> → <strong>+2 pts d'Anarchy</strong>.</li>
+                <li><strong>Règle de relance (1 pt d'Anarchy)</strong> : relance tous les dés avec le même risque, mais <em>la complication (ou son absence) du premier jet demeure acquise</em>.</li>
+              </ul>
+              <details class="inline-detail" style="margin-top:var(--space-md);">
+                <summary>Règle alternative (sans dés de risque)</summary>
+                <p style="font-size:0.88rem;">Si la table préfère accélérer les jets sans improvisation : aucun dé de risque n'est lancé ; chaque niveau de <strong>RR (1 à 3)</strong> octroie simplement un dé spécial ajouté à la réserve normale.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: PLANIFICATION EN DEUX ÉTAPES & FLASHBACK -->
+      <section id="planification" class="rule-section reveal-item">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker is-pink">04 · INSPIRATION OCEAN'S ELEVEN / LA CASA DE PAPEL</span>
+            <h2>Le Flashback et la Planification en Deux Étapes</h2>
+            <p class="muted">Plus besoin de passer deux heures à anticiper chaque caméra : l'équipe pose une approche générale, génère une réserve commune, puis résout les imprévus sur le terrain par des flashbacks.</p>
+          </div>
+        </div>
+
+        <div class="split-balanced">
+          <!-- Step 1: Preparatory Actions -->
+          <div class="neon-panel is-cyan" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3>Étape 1 : Actions préparatoires</h3>
+              <span class="badge is-cyan">1 succès = 1 pt Planif.</span>
+            </div>
+            <p style="font-size:0.92rem;">Chaque joueur choisit un angle préparatoire sans entrer dans les micro-détails et effectue un test unique :</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Approche préparatoire</th><th>Compétence + Attribut</th></tr></thead>
+                <tbody>
+                  <tr><td>Reconnaissance à distance (physique, astrale, drones)</td><td class="mono-val">Perception + Logique</td></tr>
+                  <tr><td>Reconnaissance matricielle</td><td class="mono-val">Piratage + Logique</td></tr>
+                  <tr><td>Infiltration / repérage</td><td class="mono-val">Furtivité + Agilité</td></tr>
+                  <tr><td>Matériel &amp; contacts</td><td class="mono-val">Réseau + Charisme</td></tr>
+                  <tr><td>Recherches sur la Matrice</td><td class="mono-val">Électronique + Logique</td></tr>
+                  <tr><td>Ingénierie sociale</td><td class="mono-val">Influence + Charisme</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="inset-panel" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <span class="mono-label">Réserve de Planification &amp; Menace (Live)</span>
+                <span class="badge is-yellow" id="pool-disaster-badge">Équilibre stable</span>
+              </div>
+              <div class="controls-row">
+                <div>
+                  <span class="mono-label">Réserve de Planification</span>
+                  <div style="display:flex; align-items:center; gap:var(--space-sm); margin-top:var(--space-xs);">
+                    <button type="button" class="btn-neon is-cyan" onclick="adjustPool('plan', -1)" aria-label="Retirer 1 point de planification">−1</button>
+                    <span class="kpi-value neon-cyan mono-val" id="pool-plan-val" style="min-width:2.5rem; text-align:center;">5</span>
+                    <button type="button" class="btn-neon is-cyan" onclick="adjustPool('plan', 1)" aria-label="Ajouter 1 point de planification">+1</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="mono-label">Réserve de Menace (Niv. 2)</span>
+                  <div style="display:flex; align-items:center; gap:var(--space-sm); margin-top:var(--space-xs);">
+                    <button type="button" class="btn-neon" onclick="adjustPool('threat', -1)" aria-label="Retirer 1 point de menace">−1</button>
+                    <span class="kpi-value neon-text mono-val" id="pool-threat-val" style="min-width:2.5rem; text-align:center;">2</span>
+                    <button type="button" class="btn-neon" onclick="adjustPool('threat', 1)" aria-label="Ajouter 1 point de menace">+1</button>
+                  </div>
+                </div>
+              </div>
+              <p class="muted" style="font-size:0.84rem;">
+                Astuce officielle : obtenir la <strong>carte du lieu</strong> pendant la préparation coûte <strong>2 pts</strong> sur la réserve de planification générée. Si le temps presse : 2 succès = 1 pt.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2: Flashback Cost Estimator -->
+          <div class="neon-panel" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3>Étape 2 : Flashbacks dans le feu de l'action</h3>
+              <span class="badge is-pink">Défaut : 2 pts (1 à 4)</span>
+            </div>
+            <p style="font-size:0.92rem;">Face à un obstacle, le joueur dépense des points de la <strong>Réserve de planification</strong> (actions liées au plan) ou de sa <strong>Réserve personnelle</strong> pour justifier un équipement, une info ou un service préparé.</p>
+
+            <div class="controls-row">
+              <div class="field">
+                <label for="fb-complexite">Complexité</label>
+                <select id="fb-complexite" onchange="calcFlashbackCost()">
+                  <option value="-1">Routine / cœur de métier (−1)</option>
+                  <option value="0" selected>Standard / crédible (0)</option>
+                  <option value="1">Ardue / coïncidence forte (+1)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fb-aide">Impact / Aide apportée</label>
+                <select id="fb-aide" onchange="calcFlashbackCost()">
+                  <option value="0" selected>Franchit un obstacle ciblé (0)</option>
+                  <option value="1">Crée un raccourci majeur (+1)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fb-oeuvre">Mise en œuvre</label>
+                <select id="fb-oeuvre" onchange="calcFlashbackCost()">
+                  <option value="0" selected>Bénéfice immédiat (0)</option>
+                  <option value="-1">Ouvre une nouvelle séquence (−1)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fb-redondance">Redondance</label>
+                <select id="fb-redondance" onchange="calcFlashbackCost()">
+                  <option value="0" selected>Idée originale (0)</option>
+                  <option value="1">Solution déjà recyclée (+1)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="raised-panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-md);">
+              <div>
+                <span class="mono-label">Coût estimé du Flashback</span>
+                <div class="kpi-value neon-text mono-val" id="fb-cost-display">2 pts d'Anarchy</div>
+                <span class="muted" style="font-size:0.84rem;" id="fb-cost-note">Base 2 pts (bornée entre 1 et 4 pts par le MJ).</span>
+              </div>
+              <button type="button" class="btn-neon" onclick="spendFlashback()">Dépenser de la Planification</button>
+            </div>
+            <div class="status-banner" id="fb-feedback">
+              Équipement déposé à l'avance = 1 dépense distincte de l'obtention de l'objet. Si l'obstacle n'existe plus (ex. caméra déjà piratée), le MJ refuse la dépense.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: DISTANCES & PORTÉES -->
+      <section id="portees" class="rule-section reveal-item">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker">05 · GÉOMÉTRIE TACTIQUE &amp; DÉPLACEMENTS</span>
+            <h2>Les Distances, Portées et Déplacements</h2>
+            <p class="muted">Anarchy 2.0 remplace le comptage au mètre par <strong>4 portées abstraites</strong>. Se déplacer ne coûte pas d'action : chaque personnage peut se déplacer et agir durant sa Narration.</p>
+          </div>
+        </div>
+
+        <div class="neon-panel is-cyan" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="controls-row">
+            <div class="field">
+              <label for="range-origin">Position actuelle</label>
+              <select id="range-origin" onchange="updateRangeExplorer()">
+                <option value="0">Contact (≤ 2 m)</option>
+                <option value="1" selected>Portée courte (3 à 15 m)</option>
+                <option value="2">Portée moyenne (16 à 60 m)</option>
+                <option value="3">Portée longue (&gt; 60 m)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="range-target">Cible / Destination</label>
+              <select id="range-target" onchange="updateRangeExplorer()">
+                <option value="0">Contact (≤ 2 m)</option>
+                <option value="1">Portée courte (3 à 15 m)</option>
+                <option value="2" selected>Portée moyenne (16 à 60 m)</option>
+                <option value="3">Portée longue (&gt; 60 m)</option>
+              </select>
+            </div>
+            <div class="inset-panel" style="display:flex; flex-direction:column; justify-content:center;">
+              <span class="mono-label">Coût de déplacement</span>
+              <span class="mono-val neon-cyan" style="font-size:1.15rem; font-weight:700;" id="range-move-result">2 Narrations</span>
+              <span class="muted" style="font-size:0.82rem;">Accélérable avec 1 pt d'Anarchy</span>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 860 150" role="img" aria-label="Schéma des 4 portées d'Anarchy 2.0 et coûts de déplacement" id="range-svg">
+              <line x1="80" y1="68" x2="780" y2="68" stroke="var(--outline)" stroke-width="2" />
+              <!-- Transition labels -->
+              <text x="195" y="48" text-anchor="middle" fill="var(--secondary)" font-family="Space Mono, monospace" font-size="12">1 Narration</text>
+              <text x="430" y="48" text-anchor="middle" fill="var(--secondary)" font-family="Space Mono, monospace" font-size="12">2 Narrations</text>
+              <text x="665" y="48" text-anchor="middle" fill="var(--secondary)" font-family="Space Mono, monospace" font-size="12">3 Narrations</text>
+
+              <!-- Active arc highlight -->
+              <line id="range-active-line" x1="312" y1="68" x2="548" y2="68" stroke="var(--primary)" stroke-width="5" style="filter:var(--glow-line);" />
+
+              <!-- Nodes -->
+              <g>
+                <circle id="range-node-0" cx="80" cy="68" r="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+                <text x="80" y="106" text-anchor="middle" fill="var(--on-surface)" font-family="Sora, sans-serif" font-weight="700" font-size="13">Contact</text>
+                <text x="80" y="126" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Mono, monospace" font-size="11">≤ 2 m</text>
+              </g>
+              <g>
+                <circle id="range-node-1" cx="312" cy="68" r="14" fill="var(--surface-container-high)" stroke="var(--secondary)" stroke-width="2" />
+                <text x="312" y="106" text-anchor="middle" fill="var(--on-surface)" font-family="Sora, sans-serif" font-weight="700" font-size="13">Courte</text>
+                <text x="312" y="126" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Mono, monospace" font-size="11">3 à 15 m</text>
+              </g>
+              <g>
+                <circle id="range-node-2" cx="548" cy="68" r="14" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2" />
+                <text x="548" y="106" text-anchor="middle" fill="var(--on-surface)" font-family="Sora, sans-serif" font-weight="700" font-size="13">Moyenne</text>
+                <text x="548" y="126" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Mono, monospace" font-size="11">16 à 60 m</text>
+              </g>
+              <g>
+                <circle id="range-node-3" cx="780" cy="68" r="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+                <text x="780" y="106" text-anchor="middle" fill="var(--on-surface)" font-family="Sora, sans-serif" font-weight="700" font-size="13">Longue</text>
+                <text x="780" y="126" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Mono, monospace" font-size="11">&gt; 60 m</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Catégorie d'arme</th><th class="num">VD</th><th class="num">Contact (≤2 m)</th><th class="num">Courte (3–15 m)</th><th class="num">Moyenne (16–60 m)</th><th class="num">Longue (&gt;60 m)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Mains nues</td><td class="num">FOR</td><td class="num">OK</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+                <tr><td>Armes courtes (couteau, poing américain, griffes cyber)</td><td class="num">FOR+1</td><td class="num">OK</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+                <tr><td>Armes longues (katana, épée, hache, matraque)</td><td class="num">FOR+2</td><td class="num">OK</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+                <tr><td>Armes de contact avancées (électromatraque, électro-gants)</td><td class="num">5</td><td class="num">OK</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+                <tr><td>Armes de jet (shuriken, couteau de lancer, tomahawk)</td><td class="num">FOR+1</td><td class="num">OK</td><td class="num">OK</td><td class="num">Dés.</td><td class="num">—</td></tr>
+                <tr><td>Arcs / Arbalètes</td><td class="num">FOR+1 / 4</td><td class="num">OK</td><td class="num">OK</td><td class="num">OK</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:0.86rem;">
+            <strong>Résolution des attaques :</strong> À distance, <em>Arme à distance + Agilité</em> (ou <em>Ingénierie + Logique</em> pour tourelles/drones) vs <em>Athlétisme (défense à distance) + Agilité</em> (ou <em>Pilotage + Agilité</em> pour véhicules). Au contact (mêlée, astral, cybercombat) : test opposé simultané avec objectif déclaré ; en cas d'égalité, celui qui cherche uniquement à se défendre est touché.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 6: POURSUITES -->
+      <section id="poursuites" class="rule-section reveal-item">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker is-pink">06 · COURSES-POURSUITES MOTORISÉES</span>
+            <h2>Les Poursuites</h2>
+            <p class="muted">Résolues par des tests opposés de <strong>Pilotage</strong> où le vainqueur progresse vers son objectif (fuir, rattraper, éperonner) — et où le terrain dicte quel attribut véhicule octroie l'<strong>Avantage</strong>.</p>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <div class="neon-panel" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Comparateur de Poursuite en direct</h3>
+            <div class="field">
+              <label for="pursuit-terrain">Environnement de la course-poursuite</label>
+              <select id="pursuit-terrain" onchange="updatePursuit()">
+                <option value="maneuver">Ruelles encombrées / Parking / Trafic dense → Maniabilité</option>
+                <option value="speed">Autoroute / Ligne droite / Pont → Vitesse</option>
+                <option value="both">Échangeur complexe / Circuit mixte → Vitesse + Maniabilité</option>
+              </select>
+            </div>
+            <div class="split-balanced">
+              <div class="inset-panel">
+                <div class="mono-label neon-cyan">Véhicule A (Runners)</div>
+                <div class="field" style="margin-top:var(--space-sm);">
+                  <label for="va-speed">Vitesse A</label>
+                  <input type="number" id="va-speed" min="1" max="10" value="5" oninput="updatePursuit()">
+                </div>
+                <div class="field" style="margin-top:var(--space-sm);">
+                  <label for="va-man">Maniabilité A</label>
+                  <input type="number" id="va-man" min="-3" max="10" value="2" oninput="updatePursuit()">
+                </div>
+              </div>
+              <div class="inset-panel">
+                <div class="mono-label neon-text">Véhicule B (Poursuivant)</div>
+                <div class="field" style="margin-top:var(--space-sm);">
+                  <label for="vb-speed">Vitesse B</label>
+                  <input type="number" id="vb-speed" min="1" max="10" value="4" oninput="updatePursuit()">
+                </div>
+                <div class="field" style="margin-top:var(--space-sm);">
+                  <label for="vb-man">Maniabilité B</label>
+                  <input type="number" id="vb-man" min="-3" max="10" value="4" oninput="updatePursuit()">
+                </div>
+              </div>
+            </div>
+            <div class="status-banner" id="pursuit-outcome">
+              <!-- JS populated -->
+            </div>
+          </div>
+
+          <div class="neon-panel is-neutral" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Règles clés des poursuites</h3>
+            <ul class="clean-list" style="font-size:0.92rem;">
+              <li><strong>Test opposé :</strong> <em>Pilotage + Agilité</em> (ou <em>Autopilote</em> en risque faible) contre le pilote adverse.</li>
+              <li><strong>Avantage matériel :</strong> Le véhicule ayant la valeur supérieure sur l'attribut favorisé par le décor (<em>Vitesse</em>, <em>Maniabilité</em> ou leur somme) obtient un <strong>Avantage</strong> à son test de Pilotage.</li>
+              <li><strong>Manœuvres critiques :</strong> Dépenser <strong>1 pt d'Anarchy</strong> permet une action supplémentaire, un effet spécial (bloquer la voie, saut audacieux) ou d'accélérer la distance parcourue.</li>
+              <li><strong>À pied / mixte :</strong> Chaque action de poursuite est indépendante (le trafic et la cible bougent entre chaque Narration).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: PIRATAGE & MODES DE CONNEXION À LA MATRICE -->
+      <section id="matrice" class="rule-section reveal-item">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker">07 · MONDE VIRTUEL &amp; SURVEILLANCE DU DIEU</span>
+            <h2>Le Piratage et les Modes de Connexion à la Matrice</h2>
+            <p class="muted">Les actions matricielles exigent un <strong>Cyberdeck</strong> ou le don de <strong>Technomancien</strong>. Entre Réalité Augmentée et Réalité Virtuelle, le hacker balance entre vitesse de frappe, discrétion et vigilance du DIEU.</p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="neon-panel is-cyan">
+            <span class="badge is-cyan">Mode RA</span>
+            <h3 style="margin-top:var(--space-sm);">Réalité Augmentée (RA)</h3>
+            <p style="font-size:0.9rem; margin-top:var(--space-xs);">Superpose les flux de données et icônes ORA sur le champ de vision réel. Permet de déployer des <strong>tactiques augmentées</strong> en équipe tout en restant conscient de l'environnement physique et en conservant sa défense physique normale.</p>
+          </div>
+          <div class="neon-panel">
+            <span class="badge is-pink">Mode RV</span>
+            <h3 style="margin-top:var(--space-sm);">Réalité Virtuelle (Cold-sim / Hot-sim)</h3>
+            <p style="font-size:0.9rem; margin-top:var(--space-xs);">Immersion neurale complète (requiert datajack/interface). En <strong>Cold-sim</strong>, le biofeedback est filtré ; en <strong>Hot-sim</strong>, la réactivité explose au péril du cerveau. Prérequis pour les bonus de vitesse extrêmes (<em>Booster Simsens</em>, forme complexe <em>Overclock</em>, plongée rigger).</p>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <div class="neon-panel is-neutral" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Arsenal d'actions matricielles</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Action</th><th>Mécanique &amp; Effet clé</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Forcer l'accès</strong></td><td>Approche frontale. Si réussie, <strong>1 pt d'Anarchy</strong> inflige <strong>3 cases</strong> de dommages matriciels Étourdissants à la cible (hors serveurs).</td></tr>
+                  <tr><td><strong>Créer une backdoor</strong></td><td>Approche discrète avec sondage temporel (+1 à +6 dés). <strong>1 pt d'Anarchy</strong> livre une information narrative utile sur la cible.</td></tr>
+                  <tr><td><strong>Élever l'accès</strong></td><td>Passer à Utilisateur ou Administrateur contre Seuil (ex. <code>Firewall + 1</code>). Nécessite d'éviter les Glaces Patrouilleuses (<em>Furtivité [discrétion matricielle] + Logique</em>).</td></tr>
+                  <tr><td><strong>Cybercombat</strong></td><td>Résolu comme le combat rapproché : <em>Piratage (cybercombat) + Volonté</em> opposé.</td></tr>
+                  <tr><td><strong>S'interposer</strong></td><td>Dépenser <strong>1 pt d'Anarchy</strong> pour substituer sa défense matricielle à celle d'un appareil allié visible.</td></tr>
+                  <tr><td><strong>Agents &amp; Programmes</strong></td><td>Un Agent dispose d'<strong>1 action d'attaque/Narration</strong> (réserve = Indice), partage le moniteur du deck et sa Surveillance. Ex. <em>Mouchard</em> (accès Admin), <em>Agresseur</em>, <em>Armure</em>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Interactive Backdoor Probe + DIEU Escalator -->
+          <div class="neon-panel" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Sondage Backdoor &amp; Convergence du DIEU</h3>
+            <div class="field">
+              <label for="hack-probe-time">Temps passé à sonder la cible (Créer une backdoor)</label>
+              <select id="hack-probe-time" onchange="updateMatrixSim()">
+                <option value="0">Immédiat (0 min) → +0 dé</option>
+                <option value="1">15 minutes → +1 dé</option>
+                <option value="2">30 minutes → +2 dés</option>
+                <option value="3">1 heure → +3 dés</option>
+                <option value="4">2 heures → +4 dés</option>
+                <option value="5">4 heures → +5 dés</option>
+                <option value="6">8 heures (maximum) → +6 dés</option>
+              </select>
+            </div>
+            <div class="status-banner" id="hack-probe-note">
+              Bonus de sondage actif : +0 dé sur l'action Créer une backdoor.
+            </div>
+
+            <div class="inset-panel" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <span class="mono-label">Surveillance du DIEU / Demi-DIEU</span>
+                <span class="badge is-error" id="dieu-risk-badge">Min. 0 dé de risque</span>
+              </div>
+              <p class="muted" style="font-size:0.86rem;">
+                Dans <em>Anarchy 2.0</em>, chaque <strong>complication mineure</strong> sur un test de Piratage resserre l'étau du DIEU et impose <strong>+2 dés de risque minimum</strong> sur les tests de Piratage suivants (hors cybercombat).
+              </p>
+              <div class="btn-row">
+                <button type="button" class="btn-neon" onclick="adjustDieu(1)">+1 Complication mineure DIEU</button>
+                <button type="button" class="btn-neon is-cyan" onclick="adjustDieu(-1)">Réduire / Nouveau run</button>
+              </div>
+            </div>
+
+            <details class="inline-detail">
+              <summary>Technomanciens : Résonance, Sprites &amp; Formes complexes</summary>
+              <ul class="clean-list" style="font-size:0.88rem;">
+                <li><strong>Liaison dermique / distante</strong> : connexion directe au toucher ou à portée proche sans câble.</li>
+                <li><strong>Overclock (RV uniquement)</strong> : Niv. 2 = +1 pt Anarchy/scène ; Niv. 3 = +1 attaque/Narration ; Niv. 4 = +2 pts Anarchy/scène.</li>
+                <li><strong>Suture</strong> : soigne sprites (Niv. 2), agents/IA (Niv. 3) et appareils (Niv. 4) sur <em>Technomancie + Logique</em>.</li>
+                <li><strong>Parangons</strong> : 01 (+1 dé compilation/inscription), Architecte (+1 dé Ingénierie, sprites Machine +1 Logique), Assembleur, Archiviste.</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: DRAIN MAGIQUE & TRADITIONS -->
+      <section id="magie" class="rule-section reveal-item">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker is-pink">08 · MANA, SORTS &amp; ENTITÉS ASTRAUX</span>
+            <h2>Le Drain Magique, la Sorcellerie et les Traditions</h2>
+            <p class="muted">En <em>Anarchy</em>, le drain intervient lors de sollicitations extrêmes (règle optionnelle, esprits libres, forme majeure) et se traduit en <em>Anarchy 2.0</em> par la prise de risque lors d'une canalisation excessive du mana.</p>
+          </div>
+        </div>
+
+        <div class="split-balanced">
+          <!-- Indirect Spell & Spirit Drain Calculator -->
+          <div class="neon-panel" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Calculateur de Sort Indirect &amp; Drain d'Invocation</h3>
+            <div class="controls-row">
+              <div class="field">
+                <label for="mag-will">Volonté du mage</label>
+                <input type="number" id="mag-will" min="1" max="10" value="5" oninput="updateMagicCalc()">
+              </div>
+              <div class="field">
+                <label for="mag-net">Succès nets à répartir</label>
+                <input type="number" id="mag-net" min="0" max="10" value="4" oninput="updateMagicCalc()">
+              </div>
+              <div class="field">
+                <label for="mag-vd-share">Succès alloués aux Dommages (VD)</label>
+                <input type="number" id="mag-vd-share" min="0" max="10" value="2" oninput="updateMagicCalc()">
+              </div>
+            </div>
+            <div class="status-banner" id="mag-spell-output">
+              <!-- JS populated -->
+            </div>
+
+            <div class="inset-panel" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <span class="mono-label">Estimateur de Drain d'Invocation</span>
+              <div class="controls-row">
+                <div class="field">
+                  <label for="mag-spirit-type">Type d'invocation</label>
+                  <select id="mag-spirit-type" onchange="updateMagicCalc()">
+                    <option value="normal">Esprit classique (règle optionnelle / dés de risque)</option>
+                    <option value="majeure">Esprit sous forme majeure (Drain obligatoire ×2)</option>
+                    <option value="libre">Esprit libre (Dés de drain = Volonté de l'esprit)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mag-spirit-will">Volonté / Force de l'esprit</label>
+                  <input type="number" id="mag-spirit-will" min="1" max="12" value="5" oninput="updateMagicCalc()">
+                </div>
+              </div>
+              <div class="status-banner is-warn" id="mag-drain-output">
+                <!-- JS populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Magic rules summary + Traditions Filter -->
+          <div class="neon-panel is-cyan" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Effets spéciaux des sorts &amp; Attributs de Tradition</h3>
+            <ul class="clean-list" style="font-size:0.88rem;">
+              <li><strong>Effets spéciaux (1 pt d'Anarchy) :</strong> <em>Déflagration</em> (au sol), <em>Trait de feu</em> (enflamme), <em>Lance de glace</em> (ralentit), <em>Foudre</em> (perd 1 action), <em>Flot acide</em> (détruit l'armure).</li>
+              <li><strong>Soins (Seuil variable) :</strong> Blessure légère <strong>3</strong> · Grave <strong>5</strong> · Incapacitante <strong>6</strong> · Stabilisation <strong>3</strong>.</li>
+              <li><strong>Augmentation de réflexes :</strong> 3 succès (+1 pt Anarchy, actions supp. illimitées) · 5 succès (+1 action/Narration).</li>
+              <li><strong>Barrières mana :</strong> En force (<em>Combat astral + Volonté</em>, échec = Atout désactivé / inconscience) ou subtilement (1 Narration d'étude + <em>Logique + Charisme</em>).</li>
+            </ul>
+
+            <div class="inset-panel" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <span class="mono-label">Attribut de Conjuration par Tradition</span>
+                <div class="btn-row">
+                  <button type="button" class="btn-neon is-cyan is-active" id="btn-trad-all" onclick="filterTraditions('all')">Toutes</button>
+                  <button type="button" class="btn-neon is-cyan" id="btn-trad-VOL" onclick="filterTraditions('Volonté')">Volonté</button>
+                  <button type="button" class="btn-neon is-cyan" id="btn-trad-CHA" onclick="filterTraditions('Charisme')">Charisme</button>
+                  <button type="button" class="btn-neon is-cyan" id="btn-trad-LOG" onclick="filterTraditions('Logique')">Logique</button>
+                </div>
+              </div>
+              <div id="traditions-list" style="display:flex; flex-wrap:wrap; gap:var(--space-xs); font-size:0.82rem;">
+                <!-- JS populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: RIGGING & PLONGÉE DANS LES VÉHICULES -->
+      <section id="rigging" class="rule-section reveal-item">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker">09 · CONTRÔLE NEURAL, DRONES &amp; VÉHICULES</span>
+            <h2>Le Rigging et la Plongée dans les Véhicules</h2>
+            <p class="muted">Entre l'Autopilote prudent d'usine et la <strong>Plongée en Réalité Virtuelle</strong> via un Câblage de Contrôle de Véhicule (CCV), le rigger fait corps avec la machine.</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Mode de contrôle rigger">
+            <button type="button" class="btn-neon is-active" id="btn-rig-plongee" onclick="setRigMode('plongee')">Plongée (RV + CCV)</button>
+            <button type="button" class="btn-neon is-cyan" id="btn-rig-auto" onclick="setRigMode('autopilote')">Autopilote de série</button>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <div class="neon-panel" id="rig-mode-panel">
+            <!-- JS populated -->
+          </div>
+
+          <div class="neon-panel is-cyan" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <h3>Anatomie &amp; Châssis Véhicule / Drone</h3>
+            <p style="font-size:0.88rem;">Règle de série (niveau 0 avant transformations en atout) : <strong>Autopilote = 6</strong> et <code>Blindage + Résistance + Mobilité ≤ 8</code>.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Attribut / Modif.</th><th>Rôle mécanique</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Structure</strong></td><td>Remplace la <em>Force</em> pour calculer les seuils de dommages du véhicule.</td></tr>
+                  <tr><td><strong>Blindage</strong></td><td>Remplace l'<em>Armure</em> (1 par 3 cases, de 6 à 21 cases).</td></tr>
+                  <tr><td><strong>Maniabilité / Vitesse</strong></td><td>Déterminent l'<strong>Avantage</strong> en poursuite selon l'environnement.</td></tr>
+                  <tr><td><strong>Débridage d'Autopilote (+3)</strong></td><td>Lève la limite de Risque Faible imposée aux autopilotes de série.</td></tr>
+                  <tr><td><strong>Stabilisateurs (+1/pt, max 3)</strong></td><td>Augmentent la valeur de Mobilité en manœuvres engagées.</td></tr>
+                  <tr><td><strong>Suppression commandes (+1)</strong></td><td>Rend toute prise de contrôle impossible sans piratage matriciel.</td></tr>
+                  <tr><td><strong>Cyborgs plongés</strong></td><td>Considérés comme riggers en RV ; bonus max +5 et <strong>−2 dommages de biofeedback</strong>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER / SOURCES -->
+      <footer style="border-top:1px solid var(--outline-variant); padding-top:var(--space-lg); display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-md);">
+        <p class="muted" style="font-size:0.85rem;">
+          <strong>Sources documentaires :</strong> <em>Shadowrun : Anarchy 2.0</em> (Black Book Éditions / Catalyst Game Labs, 2025) · <em>Anarchistes</em> (supplément VF pour Shadowrun : Anarchy, 2023) · <em>Anarchy Compilation</em> (règles étendues de la communauté francophone).
+        </p>
+        <span class="mono-label">SIXTH WORLD TACTICAL CODEX</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings in backtick template literals for safety)
+    // =========================================================================
+
+    const TONE_DATA = {
+      trench: {
+        title: `Black Trench-coat (Imperméable noir)`,
+        badge: `Sombre & Létal`,
+        badgeClass: `is-pink`,
+        summary: `Inspiré des romans noirs les plus grinçants : les mégacorporations sont impitoyables, chaque erreur se paie comptant et les runners survivent par la discrétion et le sang-froid.`,
+        bullets: [
+          `Guérison naturelle ralentie : <strong>8 heures</strong> par blessure légère.`,
+          `Guérison grave : <strong>1 jour</strong> par blessure grave (modulable selon le train de vie).`,
+          `Guérison incapacitante : <strong>3 jours</strong> pour une blessure incapacitante.`,
+          `Privilégie les approches chirurgicales, la collecte d'informations et la gestion rigoureuse des traces (liens matériels, caméras, SIN).`
+        ]
+      },
+      mohawk: {
+        title: `Pink Mohawk (Crête rose)`,
+        badge: `Action Frénétique`,
+        badgeClass: `is-cyan`,
+        summary: `Inspiré des films d'action spectaculaires : cascades improbables, fusillades flamboyantes et prises de risque assumées pour faire sauter la banque avec panache.`,
+        bullets: [
+          `Rythme soutenu et guérison standard entre les scènes pour enchaîner les coups d'éclat.`,
+          `Encourage des descriptions à risque fort ou extrême pour maximiser les réussites et les rebondissements.`,
+          `Points d'Anarchy dépensés généreusement pour des effets spéciaux cinématographiques et des flashbacks audacieux.`,
+          `Les complications servent de tremplin vers des scènes encore plus mémorables.`
+        ]
+      }
+    };
+
+    const ARCHETYPES = {
+      equilibre: {
+        title: `Runner Équilibré (Niveau Runner)`,
+        attrBadge: `14 pts Attributs (1 au max)`,
+        compBadge: `35 pts Compétences`,
+        atoutBadge: `24 pts Atouts`,
+        dotation: `Dotation : 1 commlink, 1 faux SIN, 1 armure (3), 2 armes normales, 2 équipements.`,
+        attrs: [
+          { k: `FOR`, v: 3 }, { k: `AGI`, v: 3 }, { k: `VOL`, v: 3 },
+          { k: `LOG`, v: 3 }, { k: `CHA`, v: 2 }, { k: `ESS`, v: `5.0` }
+        ],
+        wounds: `Seuils indicatifs (FOR 3 + Armure 3) : Légère 6 · Grave 9 · Incapacitante 12`,
+        skills: [
+          { name: `Armes à distance (Pistolets +2)`, spec: `4 + AGI`, rd: `7 (9)`, rr: 1 },
+          { name: `Furtivité`, spec: `3 + AGI`, rd: `6`, rr: 0 },
+          { name: `Perception (Physique +2)`, spec: `3 + LOG`, rd: `6 (8)`, rr: 1 },
+          { name: `Influence`, spec: `2 + CHA`, rd: `4`, rr: 0 },
+          { name: `Réseau`, spec: `2 + CHA`, rd: `4`, rr: 0 }
+        ]
+      },
+      magicien: {
+        title: `Runner Magicien (Niveau Runner)`,
+        attrBadge: `14 pts Attributs (1 au max)`,
+        compBadge: `35 pts Compétences`,
+        atoutBadge: `18 pts Atouts + 6 Sorts`,
+        dotation: `Dotation : 1 commlink, 1 faux SIN, 1 armure (3), 1 arme normale, 3 équipements, 6 sorts.`,
+        attrs: [
+          { k: `FOR`, v: 2 }, { k: `AGI`, v: 2 }, { k: `VOL`, v: 5 },
+          { k: `LOG`, v: 3 }, { k: `CHA`, v: 2 }, { k: `ESS`, v: `6.0` }
+        ],
+        wounds: `Seuils indicatifs (FOR 2 + Armure 3) : Légère 5 · Grave 8 · Incapacitante 11`,
+        skills: [
+          { name: `Sorcellerie`, spec: `5 + VOL`, rd: `10`, rr: 1 },
+          { name: `Conjuration`, spec: `4 + VOL/CHA/LOG`, rd: `9`, rr: 1 },
+          { name: `Combat rapproché (Astral +2)`, spec: `2 + VOL`, rd: `7 (9)`, rr: 0 },
+          { name: `Furtivité & Perception`, spec: `2 + AGI / 3 + LOG`, rd: `4 / 6`, rr: 0 },
+          { name: `Réseau`, spec: `2 + CHA`, rd: `4`, rr: 0 }
+        ]
+      },
+      combattant: {
+        title: `Runner Combattant (Niveau Runner)`,
+        attrBadge: `14 pts Attributs (1 au max)`,
+        compBadge: `35 pts Compétences`,
+        atoutBadge: `22 pts Atouts`,
+        dotation: `Dotation : 1 commlink, 1 faux SIN, 1 armure (3), 4 armes normales, 1 arme de spécialiste, 2 équipements.`,
+        attrs: [
+          { k: `FOR`, v: 4 }, { k: `AGI`, v: 4 }, { k: `VOL`, v: 2 },
+          { k: `LOG`, v: 2 }, { k: `CHA`, v: 2 }, { k: `ESS`, v: `3.0` }
+        ],
+        wounds: `Seuils indicatifs (FOR 4 + Armure 3) : Légère 7 · Grave 10 · Incapacitante 13`,
+        skills: [
+          { name: `Armes à distance`, spec: `5 + AGI`, rd: `9`, rr: 1 },
+          { name: `Combat rapproché (Lames +2)`, spec: `4 + AGI`, rd: `8 (10)`, rr: 1 },
+          { name: `Athlétisme (Déf. à distance +2)`, spec: `4 + AGI`, rd: `8 (10)`, rr: 0 },
+          { name: `Perception (Physique +2)`, spec: `3 + LOG`, rd: `5 (7)`, rr: 1 },
+          { name: `Influence / Réseau`, spec: `2 + CHA`, rd: `4`, rr: 0 }
+        ]
+      },
+      ganger: {
+        title: `Ganger Équilibré (Niveau Ganger)`,
+        attrBadge: `12 pts Attributs (1 au max)`,
+        compBadge: `30 pts Compétences`,
+        atoutBadge: `18 pts Atouts`,
+        dotation: `Dotation : 1 commlink, 1 faux SIN, 1 armure (3), 2 armes normales, 1 équipement.`,
+        attrs: [
+          { k: `FOR`, v: 3 }, { k: `AGI`, v: 3 }, { k: `VOL`, v: 2 },
+          { k: `LOG`, v: 2 }, { k: `CHA`, v: 2 }, { k: `ESS`, v: `5.0` }
+        ],
+        wounds: `Seuils indicatifs (FOR 3 + Armure 3) : Légère 6 · Grave 9 · Incapacitante 12`,
+        skills: [
+          { name: `Armes à distance`, spec: `3 + AGI`, rd: `6`, rr: 0 },
+          { name: `Combat rapproché`, spec: `3 + AGI`, rd: `6`, rr: 0 },
+          { name: `Furtivité`, spec: `2 + AGI`, rd: `5`, rr: 0 },
+          { name: `Influence (Intimidation +2)`, spec: `3 + CHA`, rd: `5 (7)`, rr: 0 },
+          { name: `Réseau (La rue +2)`, spec: `2 + CHA`, rd: `4 (6)`, rr: 0 }
+        ]
+      }
+    };
+
+    const RISK_PRESETS = {
+      0: { low: 1, normal: 2, high: 4, extreme: 6 },
+      1: { low: 3, normal: 5, high: 7, extreme: 10 },
+      2: { low: 5, normal: 8, high: 11, extreme: 13 },
+      3: { low: 8, normal: 12, high: 15, extreme: 15 }
+    };
+
+    const TRADITIONS = [
+      { name: `Aborigène`, attr: `Charisme` },
+      { name: `Bouddhisme`, attr: `Volonté` },
+      { name: `Cabalisme`, attr: `Logique` },
+      { name: `Chamanisme`, attr: `Charisme` },
+      { name: `Druidisme`, attr: `Volonté` },
+      { name: `Hermétisme`, attr: `Volonté` },
+      { name: `Hindouisme`, attr: `Volonté` },
+      { name: `Islam`, attr: `Logique` },
+      { name: `Magie du chaos`, attr: `Volonté` },
+      { name: `Magie noire`, attr: `Volonté` },
+      { name: `Nordique`, attr: `Charisme` },
+      { name: `Shintoïsme`, attr: `Charisme` },
+      { name: `Sorcellerie traditionnelle`, attr: `Charisme` },
+      { name: `Théurgie chrétienne`, attr: `Volonté` },
+      { name: `Tradition aztèque`, attr: `Charisme` },
+      { name: `Tradition démiurge`, attr: `Volonté` },
+      { name: `Tradition sioux`, attr: `Charisme` },
+      { name: `Tradition urbaine`, attr: `Volonté` },
+      { name: `Vaudou`, attr: `Charisme` },
+      { name: `Voie de la roue`, attr: `Charisme` },
+      { name: `Wicca (général)`, attr: `Volonté` },
+      { name: `Wicca (Gardnérianisme)`, attr: `Logique` },
+      { name: `Wuxing`, attr: `Logique` },
+      { name: `Zoroastrisme`, attr: `Logique` }
+    ];
+
+    const RIG_MODES = {
+      plongee: {
+        title: `Plongée en Réalité Virtuelle (Jumping In)`,
+        badge: `Datajack + CCV requis`,
+        badgeClass: `is-pink`,
+        summary: `Le rigger projette sa conscience directement dans le véhicule ou drone en RV (cold-sim ou hot-sim). Il devient le véhicule et peut engager n'importe quel niveau de risque.`,
+        bullets: [
+          `<strong>Prérequis stricts :</strong> accès en RV via implant cybernétique (ex. Datajack) <strong>ET</strong> un Câblage de Contrôle de Véhicule (CCV), ou l'écho/forme de technomancien <em>Esprit machine</em> (+1 dé/niveau en RV).`,
+          `<strong>Armes montées &amp; Drones :</strong> attaque via <em>Ingénierie (armes contrôlées à distance) + Logique</em> contre <em>Pilotage + Agilité</em> ou <em>Athlétisme + Agilité</em>.`,
+          `<strong>Prise de risque libre :</strong> contrairement à l'autopilote, le rigger plongé choisit ses dés de risque librement (Faible à Extrême) et dépense des points d'Anarchy.`,
+          `<strong>Cyborgs plongés :</strong> traités comme riggers plongés avec bonus d'atouts max à +5 et réduction des dommages de biofeedback de 2.`
+        ]
+      },
+      autopilote: {
+        title: `Contrôle par Autopilote de série`,
+        badge: `Risque Faible imposé`,
+        badgeClass: `is-cyan`,
+        summary: `Le véhicule ou drone agit de manière autonome grâce à son processeur interne. Pratique en soutien, mais bride l'audace tactique.`,
+        bullets: [
+          `<strong>Réserve unique :</strong> utilise son indice d'<strong>Autopilote (6 de série)</strong> pour tous les tests (pilotage, attaque, furtivité, perception).`,
+          `<strong>Limitation de risque :</strong> n'effectue <strong>que des actions précautionneuses (risque faible)</strong>.`,
+          `<strong>Débridage d'Autopilote (+3 niveaux d'atout) :</strong> débloque les sécurités constructeur et autorise le joueur à choisir normalement le niveau de risque.`,
+          `<strong>Économie d'action :</strong> le simple pilotage ne consomme pas d'action à l'Autopilote.`
+        ]
+      }
+    };
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      tone: `trench`,
+      archetype: `equilibre`,
+      pseudo: `Spectre-7`,
+      metatype: `humain`,
+      wounds: [false, false, false, false, false],
+      planPool: 5,
+      threatPool: 2,
+      dieuComplications: 0,
+      traditionFilter: `all`,
+      rigMode: `plongee`,
+      lastRoll: null
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore non-fatal sandbox storage errors
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: TONE & AMBIANCE
+    // =========================================================================
+    function setToneMode(mode) {
+      if (!TONE_DATA[mode]) return;
+      appState.tone = mode;
+      renderTonePanel();
+      persistState();
+    }
+
+    function renderTonePanel() {
+      const data = TONE_DATA[appState.tone];
+      const panel = document.getElementById(`tone-detail-panel`);
+      const btnTrench = document.getElementById(`btn-tone-trench`);
+      const btnMohawk = document.getElementById(`btn-tone-mohawk`);
+
+      if (btnTrench) btnTrench.classList.toggle(`is-active`, appState.tone === `trench`);
+      if (btnMohawk) btnMohawk.classList.toggle(`is-active`, appState.tone === `mohawk`);
+
+      if (panel && data) {
+        panel.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3>${data.title}</h3>
+            <span class="badge ${data.badgeClass}">${data.badge}</span>
+          </div>
+          <p style="margin-top:var(--space-sm); font-size:0.95rem;">${data.summary}</p>
+          <ul class="clean-list" style="margin-top:var(--space-md); font-size:0.9rem;">
+            ${data.bullets.map(b => `<li>${b}</li>`).join(``)}
+          </ul>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 2: FICHE DE PERSONNAGE
+    // =========================================================================
+    function selectArchetype(key) {
+      if (!ARCHETYPES[key]) return;
+      appState.archetype = key;
+      renderArchetype();
+      persistState();
+    }
+
+    function updateSheetState() {
+      const pseudoEl = document.getElementById(`sheet-pseudo`);
+      const metaEl = document.getElementById(`sheet-metatype`);
+      if (pseudoEl) appState.pseudo = pseudoEl.value;
+      if (metaEl) appState.metatype = metaEl.value;
+      renderMetaNote();
+      persistState();
+    }
+
+    function renderMetaNote() {
+      const noteEl = document.getElementById(`sheet-anarchy-note`);
+      if (!noteEl) return;
+      const pts = appState.metatype === `humain` ? 4 : 3;
+      noteEl.textContent = `Départ de scénario pour ${appState.pseudo || `ce runner`} : ${pts} points d'Anarchy (non conservés entre scénarios).`;
+    }
+
+    function toggleWoundPip(idx) {
+      if (idx < 0 || idx >= appState.wounds.length) return;
+      appState.wounds[idx] = !appState.wounds[idx];
+      renderWounds();
+      persistState();
+    }
+
+    function renderWounds() {
+      const track = document.getElementById(`wound-track`);
+      const badge = document.getElementById(`wound-status-badge`);
+      if (track) {
+        const pips = track.querySelectorAll(`.wound-pip`);
+        pips.forEach((pip, i) => {
+          pip.classList.toggle(`is-active`, Boolean(appState.wounds[i]));
+        });
+      }
+      if (badge) {
+        const count = appState.wounds.filter(Boolean).length;
+        if (appState.wounds[4]) {
+          badge.textContent = `Incapacité`;
+          badge.className = `badge is-error`;
+        } else if (appState.wounds[2] || appState.wounds[3]) {
+          badge.textContent = `Blessure grave (${count})`;
+          badge.className = `badge is-pink`;
+        } else if (count > 0) {
+          badge.textContent = `Blessure légère (${count})`;
+          badge.className = `badge is-yellow`;
+        } else {
+          badge.textContent = `Indemne`;
+          badge.className = `badge is-cyan`;
+        }
+      }
+    }
+
+    function renderArchetype() {
+      const arch = ARCHETYPES[appState.archetype];
+      if (!arch) return;
+      [`equilibre`, `magicien`, `combattant`, `ganger`].forEach(k => {
+        const b = document.getElementById(`btn-arch-${k}`);
+        if (b) b.classList.toggle(`is-active`, k === appState.archetype);
+      });
+
+      const title = document.getElementById(`arch-title`);
+      const bAttr = document.getElementById(`arch-attr-badge`);
+      const bComp = document.getElementById(`arch-comp-badge`);
+      const bAtout = document.getElementById(`arch-atout-badge`);
+      const attrGrid = document.getElementById(`arch-attr-grid`);
+      const skillsBody = document.getElementById(`arch-skills-body`);
+      const woundsEl = document.getElementById(`arch-wound-thresholds`);
+      const dotEl = document.getElementById(`arch-dotation`);
+
+      if (title) title.textContent = arch.title;
+      if (bAttr) bAttr.textContent = arch.attrBadge;
+      if (bComp) bComp.textContent = arch.compBadge;
+      if (bAtout) bAtout.textContent = arch.atoutBadge;
+      if (woundsEl) woundsEl.textContent = arch.wounds;
+      if (dotEl) dotEl.textContent = arch.dotation;
+
+      if (attrGrid) {
+        attrGrid.innerHTML = arch.attrs.map(a => `
+          <div class="attr-box">
+            <div class="mono-label">${a.k}</div>
+            <div class="attr-val mono-val">${a.v}</div>
+          </div>
+        `).join(``);
+      }
+
+      if (skillsBody) {
+        skillsBody.innerHTML = arch.skills.map(s => `
+          <tr>
+            <td>${s.name}</td>
+            <td class="num">${s.spec}</td>
+            <td class="num">${s.rd}</td>
+            <td class="num">${s.rr}</td>
+          </tr>
+        `).join(``);
+      }
+    }
+
+    // =========================================================================
+    // SECTION 3: PRISE DE RISQUE SIMULATEUR
+    // =========================================================================
+    function onRiskInputChange() {
+      const rddEl = document.getElementById(`sim-rdd`);
+      const rrEl = document.getElementById(`sim-rr`);
+      const sliderEl = document.getElementById(`sim-risk-slider`);
+      const maxLabel = document.getElementById(`sim-risk-max-label`);
+      if (!rddEl || !rrEl || !sliderEl) return;
+
+      let rdd = parseInt(rddEl.value, 10);
+      if (isNaN(rdd) || rdd < 1) rdd = 1;
+      if (rdd > 20) rdd = 20;
+      rddEl.value = rdd;
+
+      const rr = parseInt(rrEl.value, 10) || 0;
+      sliderEl.max = rdd;
+      if (parseInt(sliderEl.value, 10) > rdd) {
+        sliderEl.value = rdd;
+      }
+      if (maxLabel) maxLabel.textContent = String(rdd);
+
+      // Highlight selected RR row in official table
+      const rows = document.querySelectorAll(`#risk-table-body tr`);
+      rows.forEach(r => {
+        r.classList.toggle(`is-selected`, parseInt(r.dataset.rr, 10) === rr);
+      });
+
+      updateRiskCountsUI(parseInt(sliderEl.value, 10), rdd);
+    }
+
+    function syncRiskFromSlider(val) {
+      const rddEl = document.getElementById(`sim-rdd`);
+      const rdd = rddEl ? (parseInt(rddEl.value, 10) || 10) : 10;
+      updateRiskCountsUI(parseInt(val, 10) || 0, rdd);
+    }
+
+    function updateRiskCountsUI(riskDice, rdd) {
+      const countLbl = document.getElementById(`sim-risk-count-label`);
+      const tagLbl = document.getElementById(`risk-preset-tag`);
+      const rrEl = document.getElementById(`sim-rr`);
+      const rr = rrEl ? (parseInt(rrEl.value, 10) || 0) : 0;
+
+      if (countLbl) countLbl.textContent = String(riskDice);
+
+      const ref = RISK_PRESETS[rr] || RISK_PRESETS[0];
+      let levelText = `Personnalisé`;
+      if (riskDice <= ref.low) levelText = `Précautionneux (Faible)`;
+      else if (riskDice <= ref.normal) levelText = `Risque Normal`;
+      else if (riskDice <= ref.high) levelText = `Risque Fort`;
+      else levelText = `Suicidaire (Extrême)`;
+
+      if (tagLbl) tagLbl.textContent = levelText;
+    }
+
+    function applyRiskPreset(level) {
+      const rddEl = document.getElementById(`sim-rdd`);
+      const rrEl = document.getElementById(`sim-rr`);
+      const sliderEl = document.getElementById(`sim-risk-slider`);
+      if (!rddEl || !rrEl || !sliderEl) return;
+
+      const rdd = parseInt(rddEl.value, 10) || 10;
+      const rr = parseInt(rrEl.value, 10) || 0;
+      const target = Math.min(rdd, (RISK_PRESETS[rr] && RISK_PRESETS[rr][level]) ? RISK_PRESETS[rr][level] : 2);
+      sliderEl.value = target;
+      updateRiskCountsUI(target, rdd);
+    }
+
+    function rollDie() {
+      return Math.floor(Math.random() * 6) + 1;
+    }
+
+    function evaluateRoll(riskFaces, normalFaces, rr, seuil, lockedComplication) {
+      let onesOnRisk = 0;
+      let successes = 0;
+      const diceData = [];
+
+      riskFaces.forEach(face => {
+        if (face === 1) onesOnRisk++;
+        if (face >= 5) successes++;
+        diceData.push({ face, isRisk: true, isSuccess: face >= 5, isOne: face === 1, mitigated: false });
+      });
+
+      normalFaces.forEach(face => {
+        if (face >= 5) successes++;
+        diceData.push({ face, isRisk: false, isSuccess: face >= 5, isOne: false, mitigated: false });
+      });
+
+      // Apply RR mitigation to risk dice 1s
+      let remainingRR = rr;
+      diceData.forEach(d => {
+        if (d.isRisk && d.isOne && remainingRR > 0) {
+          d.mitigated = true;
+          remainingRR--;
+        }
+      });
+
+      const retainedOnes = Math.max(0, onesOnRisk - rr);
+      let compLabel = `Aucune complication`;
+      let compClass = ``;
+      let anarchyGain = 0;
+
+      const effectiveOnes = lockedComplication !== null ? lockedComplication : retainedOnes;
+      if (effectiveOnes === 1) {
+        compLabel = `Complication mineure`;
+        compClass = `is-warn`;
+      } else if (effectiveOnes === 2) {
+        compLabel = `Complication critique (+1 pt d'Anarchy)`;
+        compClass = `is-warn`;
+        anarchyGain = 1;
+      } else if (effectiveOnes >= 3) {
+        compLabel = `Désastre (+2 pts d'Anarchy)`;
+        compClass = `is-danger`;
+        anarchyGain = 2;
+      }
+
+      return {
+        diceData,
+        successes,
+        passed: successes >= seuil,
+        retainedOnes: effectiveOnes,
+        onesOnRisk,
+        compLabel,
+        compClass,
+        anarchyGain
+      };
+    }
+
+    function rollRiskDice() {
+      const rddEl = document.getElementById(`sim-rdd`);
+      const rrEl = document.getElementById(`sim-rr`);
+      const seuilEl = document.getElementById(`sim-seuil`);
+      const sliderEl = document.getElementById(`sim-risk-slider`);
+      if (!rddEl || !rrEl || !seuilEl || !sliderEl) return;
+
+      const rdd = parseInt(rddEl.value, 10) || 10;
+      const rr = parseInt(rrEl.value, 10) || 0;
+      const seuil = parseInt(seuilEl.value, 10) || 3;
+      const riskCount = Math.min(rdd, parseInt(sliderEl.value, 10) || 0);
+      const normalCount = Math.max(0, rdd - riskCount);
+
+      const riskFaces = Array.from({ length: riskCount }, () => rollDie());
+      const normalFaces = Array.from({ length: normalCount }, () => rollDie());
+
+      const outcome = evaluateRoll(riskFaces, normalFaces, rr, seuil, null);
+      appState.lastRoll = {
+        rdd,
+        rr,
+        seuil,
+        riskCount,
+        normalCount,
+        lockedComplication: outcome.retainedOnes
+      };
+
+      renderRollOutcome(outcome, seuil, false);
+      const rerollBtn = document.getElementById(`btn-reroll-anarchy`);
+      if (rerollBtn) rerollBtn.disabled = false;
+    }
+
+    function rerollWithAnarchy() {
+      if (!appState.lastRoll) return;
+      const { rr, seuil, riskCount, normalCount, lockedComplication } = appState.lastRoll;
+      const riskFaces = Array.from({ length: riskCount }, () => rollDie());
+      const normalFaces = Array.from({ length: normalCount }, () => rollDie());
+
+      const outcome = evaluateRoll(riskFaces, normalFaces, rr, seuil, lockedComplication);
+      renderRollOutcome(outcome, seuil, true);
+    }
+
+    function renderRollOutcome(outcome, seuil, isReroll) {
+      const tray = document.getElementById(`risk-dice-tray`);
+      const banner = document.getElementById(`risk-result-banner`);
+
+      if (tray) {
+        tray.innerHTML = outcome.diceData.map(d => {
+          const classes = [`die-chip`];
+          if (d.isRisk) classes.push(`is-risk`);
+          if (d.isSuccess) classes.push(`is-success`);
+          if (d.isOne && d.isRisk && !d.mitigated) classes.push(`is-glitch`);
+          if (d.mitigated) classes.push(`is-mitigated`);
+          const title = d.isRisk ? `Dé de risque : ${d.face}` : `Dé normal : ${d.face}`;
+          return `<span class="${classes.join(` `)}" title="${title}">${d.face}</span>`;
+        }).join(``);
+      }
+
+      if (banner) {
+        banner.className = `status-banner ${outcome.compClass}`;
+        const verdict = outcome.passed
+          ? `<span class="neon-cyan">Test réussi (${outcome.successes} succès vs Seuil ${seuil})</span>`
+          : `<span class="neon-text">Test échoué (${outcome.successes} succès vs Seuil ${seuil})</span>`;
+        const rerollNote = isReroll
+          ? ` — <em>Relance Anarchy : l'état de complication initial (${outcome.retainedOnes} « 1 » retenu) reste figé !</em>`
+          : ` — ${outcome.onesOnRisk} « 1 » sur dés de risque → ${outcome.retainedOnes} retenu(s) après RR.`;
+        banner.innerHTML = `${verdict} · <strong>${outcome.compLabel}</strong>${rerollNote}`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 4: PLANIFICATION & FLASHBACK
+    // =========================================================================
+    function adjustPool(type, delta) {
+      if (type === `plan`) {
+        appState.planPool = Math.max(0, appState.planPool + delta);
+      } else {
+        appState.threatPool = Math.max(0, appState.threatPool + delta);
+      }
+      renderPools();
+      persistState();
+    }
+
+    function renderPools() {
+      const planEl = document.getElementById(`pool-plan-val`);
+      const threatEl = document.getElementById(`pool-threat-val`);
+      const badgeEl = document.getElementById(`pool-disaster-badge`);
+
+      if (planEl) planEl.textContent = String(appState.planPool);
+      if (threatEl) threatEl.textContent = String(appState.threatPool);
+      if (badgeEl) {
+        if (appState.threatPool > appState.planPool) {
+          badgeEl.textContent = `Menace > Planification : Désastre collectif !`;
+          badgeEl.className = `badge is-error`;
+        } else {
+          badgeEl.textContent = `Planification suffisante`;
+          badgeEl.className = `badge is-cyan`;
+        }
+      }
+    }
+
+    function calcFlashbackCost() {
+      const c = parseInt(document.getElementById(`fb-complexite`)?.value || `0`, 10);
+      const a = parseInt(document.getElementById(`fb-aide`)?.value || `0`, 10);
+      const o = parseInt(document.getElementById(`fb-oeuvre`)?.value || `0`, 10);
+      const r = parseInt(document.getElementById(`fb-redondance`)?.value || `0`, 10);
+
+      const raw = 2 + c + a + o + r;
+      const clamped = Math.max(1, Math.min(4, raw));
+
+      const disp = document.getElementById(`fb-cost-display`);
+      const note = document.getElementById(`fb-cost-note`);
+      if (disp) disp.textContent = `${clamped} pt${clamped > 1 ? `s` : ``} d'Anarchy`;
+      if (note) {
+        note.textContent = `Base 2 + modificateurs (${raw}) → borné entre 1 et 4 pts selon l'arbitrage du MJ.`;
+      }
+      return clamped;
+    }
+
+    function spendFlashback() {
+      const cost = calcFlashbackCost();
+      const fb = document.getElementById(`fb-feedback`);
+      if (appState.planPool >= cost) {
+        appState.planPool -= cost;
+        renderPools();
+        persistState();
+        if (fb) {
+          fb.className = `status-banner`;
+          fb.innerHTML = `<strong>Flashback validé (−${cost} pts)</strong> depuis la Réserve de planification. Reste : ${appState.planPool} pt(s).`;
+        }
+      } else {
+        if (fb) {
+          fb.className = `status-banner is-warn`;
+          fb.innerHTML = `<strong>Réserve de planification insuffisante (${appState.planPool}/${cost}).</strong> Utilisez votre réserve personnelle d'Anarchy pour couvrir la différence.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 5: DISTANCES & PORTÉES
+    // =========================================================================
+    function updateRangeExplorer() {
+      const origEl = document.getElementById(`range-origin`);
+      const targEl = document.getElementById(`range-target`);
+      const resEl = document.getElementById(`range-move-result`);
+      const activeLine = document.getElementById(`range-active-line`);
+      if (!origEl || !targEl || !resEl) return;
+
+      const a = parseInt(origEl.value, 10);
+      const b = parseInt(targEl.value, 10);
+      const lo = Math.min(a, b);
+      const hi = Math.max(a, b);
+
+      // Step costs: 0<->1 = 1, 1<->2 = 2, 2<->3 = 3
+      const stepCosts = [1, 2, 3];
+      let narrations = 0;
+      for (let i = lo; i < hi; i++) {
+        narrations += stepCosts[i];
+      }
+
+      if (narrations === 0) {
+        resEl.textContent = `Même portée (0 Narration)`;
+      } else {
+        resEl.textContent = `${narrations} Narration${narrations > 1 ? `s` : ``}`;
+      }
+
+      const coords = [80, 312, 548, 780];
+      if (activeLine) {
+        activeLine.setAttribute(`x1`, String(coords[lo]));
+        activeLine.setAttribute(`x2`, String(coords[hi]));
+      }
+      for (let i = 0; i < 4; i++) {
+        const node = document.getElementById(`range-node-${i}`);
+        if (!node) continue;
+        if (i === a) node.setAttribute(`stroke`, `var(--secondary)`);
+        else if (i === b) node.setAttribute(`stroke`, `var(--primary)`);
+        else node.setAttribute(`stroke`, `var(--outline)`);
+      }
+    }
+
+    // =========================================================================
+    // SECTION 6: POURSUITES
+    // =========================================================================
+    function updatePursuit() {
+      const terrain = document.getElementById(`pursuit-terrain`)?.value || `maneuver`;
+      const vaS = parseInt(document.getElementById(`va-speed`)?.value || `0`, 10);
+      const vaM = parseInt(document.getElementById(`va-man`)?.value || `0`, 10);
+      const vbS = parseInt(document.getElementById(`vb-speed`)?.value || `0`, 10);
+      const vbM = parseInt(document.getElementById(`vb-man`)?.value || `0`, 10);
+      const out = document.getElementById(`pursuit-outcome`);
+      if (!out) return;
+
+      let scoreA = vaM;
+      let scoreB = vbM;
+      let metricName = `Maniabilité`;
+      if (terrain === `speed`) {
+        scoreA = vaS;
+        scoreB = vbS;
+        metricName = `Vitesse`;
+      } else if (terrain === `both`) {
+        scoreA = vaS + vaM;
+        scoreB = vbS + vbM;
+        metricName = `Vitesse + Maniabilité`;
+      }
+
+      if (scoreA > scoreB) {
+        out.className = `status-banner`;
+        out.innerHTML = `<strong class="neon-cyan">Avantage aux Runners (Véhicule A)</strong> sur ${metricName} (${scoreA} vs ${scoreB}) : le test de Pilotage du Véhicule A bénéficie d'un Avantage.`;
+      } else if (scoreB > scoreA) {
+        out.className = `status-banner is-warn`;
+        out.innerHTML = `<strong class="neon-text">Avantage au Poursuivant (Véhicule B)</strong> sur ${metricName} (${scoreB} vs ${scoreA}) : le Véhicule B bénéficie d'un Avantage en Pilotage.`;
+      } else {
+        out.className = `status-banner`;
+        out.innerHTML = `<strong>Égalité technique sur ${metricName} (${scoreA} vs ${scoreB}) :</strong> aucun Avantage matériel, seul le test opposé de Pilotage départage.`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 7: MATRICE & DIEU
+    // =========================================================================
+    function updateMatrixSim() {
+      const probe = parseInt(document.getElementById(`hack-probe-time`)?.value || `0`, 10);
+      const note = document.getElementById(`hack-probe-note`);
+      if (note) {
+        note.innerHTML = `Bonus de sondage actif : <strong class="neon-cyan">+${probe} dé${probe > 1 ? `s` : ``}</strong> sur l'action <em>Créer une backdoor</em> (maximum +6 dés au bout de 8 heures).`;
+      }
+    }
+
+    function adjustDieu(delta) {
+      appState.dieuComplications = Math.max(0, appState.dieuComplications + delta);
+      renderDieu();
+      persistState();
+    }
+
+    function renderDieu() {
+      const badge = document.getElementById(`dieu-risk-badge`);
+      if (!badge) return;
+      const minRisk = appState.dieuComplications * 2;
+      badge.textContent = `Min. ${minRisk} dé${minRisk > 1 ? `s` : ``} de risque`;
+      badge.className = minRisk > 0 ? `badge is-error` : `badge is-cyan`;
+    }
+
+    // =========================================================================
+    // SECTION 8: MAGIE & DRAIN
+    // =========================================================================
+    function updateMagicCalc() {
+      const will = parseInt(document.getElementById(`mag-will`)?.value || `5`, 10);
+      const netEl = document.getElementById(`mag-net`);
+      const shareEl = document.getElementById(`mag-vd-share`);
+      const outSpell = document.getElementById(`mag-spell-output`);
+      const sType = document.getElementById(`mag-spirit-type`)?.value || `normal`;
+      const sWill = parseInt(document.getElementById(`mag-spirit-will`)?.value || `5`, 10);
+      const outDrain = document.getElementById(`mag-drain-output`);
+
+      const net = Math.max(0, parseInt(netEl?.value || `0`, 10));
+      let vdShare = Math.max(0, parseInt(shareEl?.value || `0`, 10));
+      if (vdShare > net) {
+        vdShare = net;
+        if (shareEl) shareEl.value = vdShare;
+      }
+      const areaShare = net - vdShare;
+
+      if (outSpell) {
+        const vdTotal = will + vdShare;
+        const diameter = areaShare * 3;
+        outSpell.innerHTML = `<strong>Résultat du sort indirect :</strong> VD = <span class="neon-text">${vdTotal}P</span> (VOL ${will} + ${vdShare}) · Aire d'effet = <span class="neon-cyan">${diameter} m</span> de diamètre (${areaShare} × 3 m).`;
+      }
+
+      if (outDrain) {
+        if (sType === `normal`) {
+          outDrain.className = `status-banner`;
+          outDrain.innerHTML = `<strong>Invocation standard :</strong> en <em>Anarchy 2.0</em>, gérez la canalisation excessive en choisissant davantage de <strong>dés de risque</strong> (filtrés par la RR d'un totem/focus).`;
+        } else if (sType === `majeure`) {
+          outDrain.className = `status-banner is-warn`;
+          outDrain.innerHTML = `<strong>Esprit sous forme majeure (Invocation supérieure) :</strong> règle optionnelle de drain <strong>obligatoire et doublée</strong> (2 × puissance de base) + 1 pt d'Anarchy pour déclencher un pouvoir majeur (Foudre, Tornade, Tremblement de terre…).`;
+        } else {
+          outDrain.className = `status-banner is-danger`;
+          outDrain.innerHTML = `<strong>Contrôle d'Esprit libre :</strong> test opposé <em>Conjuration + Volonté</em> vs <em>Volonté + Volonté</em>. Génère <strong class="neon-text">${sWill} dés de drain</strong> (= Volonté de l'esprit).`;
+        }
+      }
+    }
+
+    function filterTraditions(attr) {
+      appState.traditionFilter = attr;
+      renderTraditions();
+      persistState();
+    }
+
+    function renderTraditions() {
+      const container = document.getElementById(`traditions-list`);
+      const mapBtn = {
+        all: `btn-trad-all`,
+        Volonté: `btn-trad-VOL`,
+        Charisme: `btn-trad-CHA`,
+        Logique: `btn-trad-LOG`
+      };
+      Object.entries(mapBtn).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (b) b.classList.toggle(`is-active`, appState.traditionFilter === k);
+      });
+
+      if (!container) return;
+      const filtered = appState.traditionFilter === `all`
+        ? TRADITIONS
+        : TRADITIONS.filter(t => t.attr === appState.traditionFilter);
+
+      container.innerHTML = filtered.map(t => {
+        const cls = t.attr === `Charisme` ? `is-pink` : (t.attr === `Logique` ? `is-yellow` : `is-cyan`);
+        return `<span class="badge ${cls}" style="font-size:0.72rem;">${t.name} · ${t.attr.slice(0, 3).toUpperCase()}</span>`;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // SECTION 9: RIGGING & PLONGÉE
+    // =========================================================================
+    function setRigMode(mode) {
+      if (!RIG_MODES[mode]) return;
+      appState.rigMode = mode;
+      renderRigMode();
+      persistState();
+    }
+
+    function renderRigMode() {
+      const data = RIG_MODES[appState.rigMode];
+      const panel = document.getElementById(`rig-mode-panel`);
+      const btnPlongee = document.getElementById(`btn-rig-plongee`);
+      const btnAuto = document.getElementById(`btn-rig-auto`);
+
+      if (btnPlongee) btnPlongee.classList.toggle(`is-active`, appState.rigMode === `plongee`);
+      if (btnAuto) btnAuto.classList.toggle(`is-active`, appState.rigMode === `autopilote`);
+
+      if (panel && data) {
+        panel.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3>${data.title}</h3>
+            <span class="badge ${data.badgeClass}">${data.badge}</span>
+          </div>
+          <p style="margin-top:var(--space-sm); font-size:0.95rem;">${data.summary}</p>
+          <ul class="clean-list" style="margin-top:var(--space-md); font-size:0.9rem;">
+            ${data.bullets.map(b => `<li>${b}</li>`).join(``)}
+          </ul>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // RESET & INITIALIZATION
+    // =========================================================================
+    function handleResetState(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer réinitialisation`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:15px;height:15px;"></i> Réinitialiser l'état`;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      appState = {
+        tone: `trench`,
+        archetype: `equilibre`,
+        pseudo: `Spectre-7`,
+        metatype: `humain`,
+        wounds: [false, false, false, false, false],
+        planPool: 5,
+        threatPool: 2,
+        dieuComplications: 0,
+        traditionFilter: `all`,
+        rigMode: `plongee`,
+        lastRoll: null
+      };
+      syncUIWithState();
+      persistState();
+    }
+
+    function syncUIWithState() {
+      const pseudoEl = document.getElementById(`sheet-pseudo`);
+      const metaEl = document.getElementById(`sheet-metatype`);
+      if (pseudoEl) pseudoEl.value = appState.pseudo || `Spectre-7`;
+      if (metaEl) metaEl.value = appState.metatype || `humain`;
+
+      renderTonePanel();
+      renderArchetype();
+      renderMetaNote();
+      renderWounds();
+      onRiskInputChange();
+      renderPools();
+      calcFlashbackCost();
+      updateRangeExplorer();
+      updatePursuit();
+      updateMatrixSim();
+      renderDieu();
+      updateMagicCalc();
+      renderTraditions();
+      renderRigMode();
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(el => obs.observe(el));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async () => {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      syncUIWithState();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d2716dae697b7c',t:'MTc5NzgwOTUxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d2716dae697b7c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

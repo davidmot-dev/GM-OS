@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "game": {
+    "name": "Delta Green",
+    "slug": "delta-green",
+    "description": "Enquêter sur l’Inconcevable. Préserver le secret. Rentrer chez soi, quand c’est encore possible.",
+    "setting": "Horreur contemporaine et enquêtes clandestines",
+    "tone": "Secret, fragilité humaine et conséquences durables"
+  },
+  "hosting": {
+    "provider": "cloudflare",
+    "siteUrl": "https://les-mondes-de-karic.david-mot.workers.dev",
+    "category": "Mystères & horreur"
+  },
+  "site": {
+    "name": "les Mondes de Karic"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "label": "Fantasy",
+        "links": [
+          {
+            "label": "Argyropée",
+            "url": "/jeux-de-role/argyropee/"
+          },
+          {
+            "label": "Barbarians of Lemuria",
+            "url": "/jeux-de-role/barbarians-of-lemuria/"
+          },
+          {
+            "label": "Rêve de Dragon",
+            "url": "/jeux-de-role/reve-de-dragon/"
+          },
+          {
+            "label": "RuneQuest",
+            "url": "/jeux-de-role/runequest/"
+          },
+          {
+            "label": "Symbaroum",
+            "url": "/jeux-de-role/symbaroum/"
+          }
+        ]
+      },
+      {
+        "label": "Science-fiction",
+        "links": [
+          {
+            "label": "Alien",
+            "url": "/jeux-de-role/alien/"
+          },
+          {
+            "label": "Blade Runner",
+            "url": "/jeux-de-role/blade-runner/"
+          },
+          {
+            "label": "Degenesis",
+            "url": "/jeux-de-role/degenesis/"
+          },
+          {
+            "label": "Dune",
+            "url": "/jeux-de-role/dune/"
+          },
+          {
+            "label": "NOC",
+            "url": "/jeux-de-role/noc/"
+          },
+          {
+            "label": "Shadowrun : Anarchy",
+            "url": "/jeux-de-role/shadowrun-anarchy/"
+          },
+          {
+            "label": "Star Trek Adventures",
+            "url": "/jeux-de-role/star-trek/"
+          }
+        ]
+      },
+      {
+        "label": "Mystères & horreur",
+        "links": [
+          {
+            "label": "Crimes",
+            "url": "/jeux-de-role/crimes/"
+          },
+          {
+            "label": "Cthulhu Hack",
+            "url": "/jeux-de-role/cthulhu-hack/"
+          },
+          {
+            "label": "Nephilim",
+            "url": "/jeux-de-role/nephilim/"
+          }
+        ]
+      },
+      {
+        "label": "Aventure",
+        "links": [
+          {
+            "label": "Arkéos Adventures",
+            "url": "/jeux-de-role/arkeos/"
+          },
+          {
+            "label": "COC",
+            "url": "/jeux-de-role/coc/"
+          }
+        ]
+      }
+    ]
+  },
+  "portal": {
+    "referenceSlug": "symbaroum"
+  },
+  "design": {
+    "background": "#F1F1E8",
+    "surface": "#E1E5DA",
+    "text": "#202C25",
+    "accent": "#284E40",
+    "headingFont": "Georgia",
+    "bodyFont": "Manrope",
+    "illustration": "Une installation isolée à la lisière d’une forêt sous la pluie.",
+    "hero": {
+      "file": "assets/banniere-enquete-v1.png",
+      "alt": "Deux enquêteurs approchent une installation isolée sous la pluie, entre forêt et voiture banalisée."
+    }
+  },
+  "media": {
+    "videoUrl": "https://youtu.be/BJ0Ij9vT_hI",
+    "videoTitle": "Delta Green",
+    "podcastUrl": "https://audiomack.com/davidmot/song/le-cot-humain-de-delta-green",
+    "podcastTitle": "Le coût humain de Delta Green"
+  },
+  "resources": [
+    {
+      "type": "guide",
+      "label": "Manuel de terrain interactif — Delta Green",
+      "url": "/guides/delta-green/"
+    }
+  ],
+  "player": {
+    "enabled": true,
+    "documentation": [
+      "documentation/Player Guides/10-Jeu-Delta-Green.md",
+      "documentation/Player Guides/01-La-tablette-du-joueur.md",
+      "documentation/User Guides/54-Jeu-Delta-Green.md"
+    ],
+    "steps": [
+      "Rejoindre le Wi-Fi et le lien du meneur.",
+      "Choisir son Agent puis ouvrir Fiche.",
+      "Préparer et lancer son test.",
+      "Appliquer les suites annoncées.",
+      "Quitter pour libérer le personnage."
+    ],
+    "sections": [
+      {
+        "id": "connexion",
+        "title": "Rejoindre l’opération",
+        "paragraphs": [
+          "Connectez votre appareil au même Wi-Fi que l’ordinateur du meneur. Scannez son QR code ou recopiez l’adresse complète qu’il vous transmet.",
+          "Choisissez votre Agent parmi les personnages de la séance, puis touchez Fiche. Un personnage se joue sur un appareil à la fois ; s’il est déjà pris, demandez au meneur de le libérer."
+        ]
+      },
+      {
+        "id": "fiche",
+        "title": "Votre dossier d’Agent",
+        "paragraphs": [
+          "La Vue synthétique rassemble votre personnage et ses jauges. Ma fiche ouvre le formulaire DD 315 relié à GM-OS, sur deux pages. Les captures utilisent l’Agent Daryl, personnage de démonstration.",
+          "Retrouvez PV, Volonté, SAN, Seuil de rupture et les cinq Attaches. Delta Green ne propose ici ni réserve commune ni module du jeu dédié."
+        ]
+      },
+      {
+        "id": "actions",
+        "title": "Préparer et lancer un test",
+        "paragraphs": [
+          "Dans Fiche › Lancer un test, choisissez une compétence, une caractéristique multipliée par cinq, ou la SAN. Le nom des spécialités vient de votre fiche.",
+          "Réglez le bonus ou malus annoncé par l’Officier Traitant, puis touchez Lancer. Le résultat distingue réussite critique, réussite, échec et échec critique. Une compétence à 0 % ne se tente pas : demandez un test de caractéristique × 5."
+        ]
+      },
+      {
+        "id": "suites",
+        "title": "Lire le résultat et appliquer ses suites",
+        "paragraphs": [
+          "La carte Delta Green : suites du jet est disponible sur la tablette. Après un test de SAN, choisissez le type de perte et le barème annoncés, puis appliquez la perte une seule fois.",
+          "La carte suit aussi l’accoutumance, l’opposition et l’amélioration des compétences cochées. Ces gestes écrivent sur votre fiche : effectuez-les quand l’Officier Traitant vous l’indique. Le manuel complet détaille les options."
+        ]
+      },
+      {
+        "id": "meneur",
+        "title": "Ce que garde l’Officier Traitant",
+        "paragraphs": [
+          "Le combat, les armes, les dégâts et la létalité se traitent sur sa carte de combat. Il garde également les soins, la projection sur une Attache, la répression d’une crise et les dépenses du catalogue.",
+          "Le choix d’un trouble et les conséquences de la fiction se décident avec lui. La mesure d’une distance sur une carte ne règle pas à elle seule le malus de portée d’une arme."
+        ]
+      },
+      {
+        "id": "quitter",
+        "title": "Terminer la séance",
+        "paragraphs": [
+          "Touchez Quitter, puis confirmez pour libérer votre personnage. Les notes et messages se retrouvent dans les outils communs de la tablette ; les manuels repliables expliquent ces gestes."
+        ]
+      }
+    ],
+    "manuals": [
+      {
+        "role": "game",
+        "title": "Le manuel du joueur — Delta Green",
+        "file": "assets/manuels/delta-green.html",
+        "complete": true
+      },
+      {
+        "role": "common",
+        "title": "Les gestes communs de la tablette",
+        "file": "assets/manuels/commun.html",
+        "complete": true
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "../../../documentation/Player Guides/captures/jeu-delta-green-tablette-synthese.jpg",
+        "alt": "Vue synthétique de l’Agent Daryl sur la Tablette Player Delta Green.",
+        "caption": "Vue synthétique — Agent Daryl, personnage de démonstration.",
+        "demonstration": true,
+        "publicUseApproved": true
+      },
+      {
+        "file": "../../../documentation/Player Guides/captures/jeu-delta-green-tablette-ma-fiche.jpg",
+        "alt": "Ma fiche : le formulaire DD 315 de l’Agent Daryl sur la tablette.",
+        "caption": "Ma fiche — le dossier d’Agent relié à GM-OS.",
+        "demonstration": true,
+        "publicUseApproved": true
+      },
+      {
+        "file": "../../../documentation/Player Guides/captures/jeu-delta-green-tablette-test.jpg",
+        "alt": "Test préparé sur la tablette Delta Green avec modificateur et suites du jet.",
+        "caption": "Composer et préparer le test avant le lancer.",
+        "demonstration": true,
+        "publicUseApproved": true
+      },
+      {
+        "file": "../../../documentation/Player Guides/captures/jeu-delta-green-tablette-resultat.jpg",
+        "alt": "Résultat du test et carte Delta Green : suites du jet, sur la tablette.",
+        "caption": "Lire le résultat et retrouver les suites du jet.",
+        "demonstration": true,
+        "publicUseApproved": true
+      }
+    ]
+  },
+  "campaigns": []
+}

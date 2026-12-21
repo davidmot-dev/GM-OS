@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>RuneQuest : Aventures dans Glorantha — Guide de référence interactif des règles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Terracotta style */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --primary-border-featured: #c98a6b;
+      --secondary: #8f6524;
+      --secondary-border: #c4b29e;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --tertiary-border: #b5d6c9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae8e6;
+      --on-error-container: #7a1818;
+      --warning-container: #f5ead6;
+      --on-warning-container: #6b4914;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Semantic & Focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Narrative Type Scale (Cormorant stepped up for small x-height) */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .title em, h2 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.6;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Terracotta Signature Treatments */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      justify-content: center;
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-featured);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.7rem + 1vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border-featured);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-warning {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border: 1px solid var(--secondary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-error {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Navigation / Jump Index */
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-block: var(--space-sm);
+      border-top: var(--warm-hairline);
+      border-bottom: var(--warm-hairline);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border-featured);
+      color: var(--on-primary-container);
+    }
+
+    /* Sections */
+    .rule-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-block: var(--space-md);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .section-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--warm-hairline);
+    }
+
+    /* Cards & Interactive Panels */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .info-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Container queries for interactive widgets */
+    .widget-wrap { container-type: inline-size; }
+    @container (min-width: 620px) {
+      .widget-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: var(--space-lg);
+        align-items: start;
+      }
+    }
+    @container (max-width: 619px) {
+      .widget-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Forms & Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 150px;
+    }
+    label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    button {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+    th.num, td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+    tr.is-highlighted td {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* D100 Probability Bar */
+    .prob-bar {
+      display: flex;
+      height: 28px;
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--warm-hairline);
+      background: var(--surface-container);
+    }
+    .prob-seg {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--on-primary);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .prob-crit { background: var(--tertiary); color: var(--on-primary); }
+    .prob-spec { background: var(--data-3); color: var(--on-surface); }
+    .prob-norm { background: var(--primary); color: var(--on-primary); }
+    .prob-fail { background: var(--surface-container-high); color: var(--on-surface); }
+    .prob-fumb { background: var(--error); color: var(--on-error); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Callouts & Verdicts */
+    .result-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .result-big {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .callout-note {
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Resistance mini-matrix */
+    .res-cell-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Sheet zones & Steps */
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .step-tile {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(105px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .zone-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .metric-pair {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-block: var(--space-xs);
+      border-bottom: var(--warm-hairline);
+    }
+    .metric-pair:last-child {
+      border-bottom: 0;
+    }
+
+    /* Runes SVG grid */
+    .rune-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .rune-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .rune-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .opposed-bar {
+      display: flex;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: var(--warm-hairline);
+    }
+    .opposed-left {
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .opposed-right {
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Body Silhouette SVG */
+    .body-svg-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .hit-zone {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .hit-zone:hover {
+      fill: var(--surface-container-high);
+      stroke: var(--primary);
+    }
+    .hit-zone.is-selected {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .hit-zone.is-critical-wound {
+      fill: var(--error-container);
+      stroke: var(--error);
+    }
+
+    /* Strike Rank Track */
+    .sr-track {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .sr-cell {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: 4px;
+      padding: var(--space-xs) 2px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-height: 44px;
+      justify-content: center;
+    }
+    .sr-cell.has-rune {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .sr-cell.has-melee {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .sr-cell.has-both {
+      background: var(--warning-container);
+      border-color: var(--secondary);
+      color: var(--on-warning-container);
+    }
+
+    /* Collapsible details */
+    details.inline-details {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.inline-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-pending {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .two-col-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sr-track {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & ORIENTATION -->
+    <header class="hero-block">
+      <div class="kicker-row">
+        <span class="kicker">Référence des règles · Âge de bronze mythique</span>
+        <span class="badge-emerald">Édition Aventures dans Glorantha</span>
+      </div>
+
+      <h1 class="title">Les règles fondamentales de <em>Glorantha</em></h1>
+      <p class="lede">
+        Dans <em>RuneQuest : Aventures dans Glorantha</em>, chaque aventurier est lié à un clan, à ses ancêtres et aux Runes cosmiques. Ce guide interactif rassemble les mécanismes essentiels du D100, la structure de la fiche de personnage, la gestion des ressources, les trois voies de la magie, le combat localisé et la survie face aux périls du monde.
+      </p>
+
+      <div class="arch-grid" aria-label="Repères fondamentaux du système">
+        <div class="arch-card is-featured">
+          <span class="arch-label">Résolution centrale</span>
+          <span class="arch-value tabular">D100</span>
+          <span class="arch-caption">01–05 auto · 1/20 critique</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Anatomie &amp; Fiche</span>
+          <span class="arch-value tabular">7</span>
+          <span class="arch-caption">Caractéristiques &amp; localisations</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Arts mystiques</span>
+          <span class="arch-value tabular">3</span>
+          <span class="arch-caption">Spirituelle · Runique · Sorcellerie</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Rangs d’action</span>
+          <span class="arch-value tabular">1–12</span>
+          <span class="arch-caption">Coups localisés jusqu’à 3× PV</span>
+        </div>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Accès rapide aux chapitres">
+        <a class="nav-pill" href="#sec-d100">01 · Résolution D100 &amp; Résistance</a>
+        <a class="nav-pill" href="#sec-fiche">02 · Fiche d’aventurier</a>
+        <a class="nav-pill" href="#sec-jauges">03 · Jauges, Runes &amp; ENC</a>
+        <a class="nav-pill" href="#sec-magie">04 · Les trois magies</a>
+        <a class="nav-pill" href="#sec-combat">05 · Combat &amp; Blessures</a>
+        <a class="nav-pill" href="#sec-perils">06 · Poursuites &amp; Dangers</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01 : D100 & TABLE DE RESISTANCE -->
+    <section id="sec-d100" class="rule-section reveal-item">
+      <div class="section-head">
+        <span class="kicker">01 · Système de résolution</span>
+        <h2>Le <em>D100</em> mesure l’incertitude, de la réussite critique à la maladresse</h2>
+        <p>
+          Toute action dont l’issue est incertaine utilise une aptitude (compétence, Rune ou Passion) exprimée en pourcentage. On lance un D100 : un résultat inférieur ou égal au score modifié indique une réussite. Un jet de <strong>01–05</strong> réussit toujours, tandis que <strong>96–00</strong> échoue toujours, quel que soit le score. Une aptitude à <strong>0 %</strong> ne laisse aucune chance.
+        </p>
+      </div>
+
+      <div class="two-col-split">
+        <div class="info-card">
+          <h3>Degrés de réussite &amp; Augmentations</h3>
+          <p>
+            Les seuils exceptionnels reposent sur des fractions exactes de l’aptitude : la <strong>réussite spéciale</strong> correspond à <strong>1/5 (20 %)</strong> du score et la <strong>réussite critique</strong> à <strong>1/20 (5 %)</strong>. À la différence d’autres jeux au D100 comme <em>L’Appel de Cthulhu</em>, les caractéristiques utilisent 3D6 ou 2D6+6, et il n’existe ni points de chance, ni dés d’avantage, ni possibilité de « pousser » un test.
+          </p>
+          <p>
+            Avant d’agir, un joueur peut solliciter une <strong>inspiration</strong> (Rune, Passion ou Réputation) pour augmenter une compétence durant toute la scène :
+          </p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Résultat de l’augmentation</th>
+                  <th class="num">Bonus à l’aptitude</th>
+                  <th>Expérience</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Réussite simple</td>
+                  <td class="num">+20 %</td>
+                  <td>Test standard</td>
+                </tr>
+                <tr>
+                  <td>Réussite spéciale (1/5)</td>
+                  <td class="num">+30 %</td>
+                  <td>Coche sur la Rune / Passion</td>
+                </tr>
+                <tr>
+                  <td>Réussite critique (1/20)</td>
+                  <td class="num">+50 %</td>
+                  <td>Coche sur la Rune / Passion</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Échelle de maîtrise &amp; Dés complémentaires</h3>
+          <p>
+            Pour situer rapidement le savoir-faire d’un personnage ou improviser une aptitude manquante en cours de séance, les scénarios distinguent cinq paliers de compétence :
+          </p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Palier</th>
+                  <th class="num">Plage</th>
+                  <th>Maîtrise en jeu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Incompétent</td><td class="num">01–24 %</td><td>Très peu d’expérience</td></tr>
+                <tr><td>Novice</td><td class="num">25–49 %</td><td>Apprenti, succès rare</td></tr>
+                <tr><td>Compétent</td><td class="num">50–69 %</td><td>Savoir-faire courant de la population</td></tr>
+                <tr><td>Vétéran</td><td class="num">70–89 %</td><td>Bonne maîtrise éprouvée</td></tr>
+                <tr><td>Maître</td><td class="num">90 %+</td><td>Sommet de l’art</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Outre le D100 et le D20 (localisation), RuneQuest emploie les D10, D8, D6, D4, ainsi que le <strong>D3</strong> (D6 divisé par 2, arrondi au supérieur) et le <strong>D2</strong> (pair/impair).
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 1A : SIMULATEUR D100 -->
+      <div class="panel widget-wrap">
+        <div class="panel-header">
+          <div>
+            <span class="kicker">Simulateur interactif</span>
+            <h3>Calculateur de seuils &amp; jet au D100</h3>
+          </div>
+          <span class="badge-terracotta" id="d100-effective-badge">Score effectif : 70 %</span>
+        </div>
+
+        <div class="widget-split">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="controls-row">
+              <div class="field">
+                <label for="d100-score-slider">Aptitude de base (%)</label>
+                <input type="range" id="d100-score-slider" min="0" max="125" value="70" oninput="onD100Slider(this.value)">
+              </div>
+              <div class="field" style="flex: 0 1 110px;">
+                <label for="d100-score-num">Valeur (%)</label>
+                <input type="number" id="d100-score-num" min="0" max="150" value="70" oninput="onD100Number(this.value)">
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="field">
+                <label for="d100-mod-select">Modificateur situationnel</label>
+                <select id="d100-mod-select" onchange="updateD100View()">
+                  <option value="-50">-50 % (Tempête / Nuit noire / Malus majeur)</option>
+                  <option value="-30">-30 % (Neige épaisse / Obstacle sérieux)</option>
+                  <option value="-20">-20 % (Vent violent / Gêne modérée)</option>
+                  <option value="0" selected>0 % (Conditions normales)</option>
+                  <option value="20">+20 % (Position favorable)</option>
+                  <option value="40">+40 % (Adversaire au sol ou surpris)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="d100-aug-select">Augmentation (Rune / Passion / Rép.)</label>
+                <select id="d100-aug-select" onchange="updateD100View()">
+                  <option value="0" selected>Aucune (+0 %)</option>
+                  <option value="20">Réussite simple (+20 %)</option>
+                  <option value="30">Réussite spéciale (+30 %)</option>
+                  <option value="50">Réussite critique (+50 %)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="field" style="flex: 0 1 130px;">
+                <label for="d100-manual-roll">Tester un jet (1–100)</label>
+                <input type="number" id="d100-manual-roll" min="1" max="100" value="18" oninput="evaluateManualD100(this.value)">
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn-primary" onclick="rollRandomD100()">Lancer 1D100</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div>
+              <div class="prob-bar" id="d100-prob-bar" aria-label="Répartition des probabilités sur 1D100">
+                <div class="prob-seg prob-crit" id="seg-crit" style="width:4%;"></div>
+                <div class="prob-seg prob-spec" id="seg-spec" style="width:10%;"></div>
+                <div class="prob-seg prob-norm" id="seg-norm" style="width:56%;"></div>
+                <div class="prob-seg prob-fail" id="seg-fail" style="width:28%;"></div>
+                <div class="prob-seg prob-fumb" id="seg-fumb" style="width:2%;"></div>
+              </div>
+              <div class="legend-row" style="margin-top:var(--space-xs);">
+                <span class="legend-item"><span class="swatch" style="background:var(--tertiary);"></span>Critique (1/20)</span>
+                <span class="legend-item"><span class="swatch" style="background:var(--data-3);"></span>Spéciale (1/5)</span>
+                <span class="legend-item"><span class="swatch" style="background:var(--primary);"></span>Normale</span>
+                <span class="legend-item"><span class="swatch" style="background:var(--surface-container-high);"></span>Échec</span>
+                <span class="legend-item"><span class="swatch" style="background:var(--error);"></span>Maladresse</span>
+              </div>
+            </div>
+
+            <div class="result-box" id="d100-result-box">
+              <div class="kicker-row">
+                <span class="kicker">Verdict du jet</span>
+                <span class="badge-emerald" id="d100-verdict-badge">Réussite normale</span>
+              </div>
+              <div class="result-big tabular" id="d100-roll-display">Jet : 18</div>
+              <p id="d100-threshold-summary" style="font-size:0.9375rem; color:var(--on-surface-variant);">
+                Critique : 01–04 · Spéciale : 01–14 · Réussite : 01–70 · Échec : 71–98 · Maladresse : 99–00
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 1B : TABLE DE RESISTANCE -->
+      <div class="panel widget-wrap">
+        <div class="panel-header">
+          <div>
+            <span class="kicker">Opposition directe</span>
+            <h3>La Table de résistance (caractéristique contre caractéristique)</h3>
+          </div>
+          <span class="badge-emerald" id="res-odds-badge">Chances de succès : 50 %</span>
+        </div>
+        <p>
+          Les compétences, Runes et Passions n’utilisent jamais la Table de résistance : elle ne s’applique que lorsqu’une caractéristique brute (ou une Puissance de poison/maladie) s’oppose à une autre — par exemple <strong>PUI contre CON</strong>, <strong>FOR contre FOR</strong> lors d’une saisie, ou <strong>FOR contre Vent</strong>. Chaque point d’écart modifie la base de 50 % par paliers de <strong>±5 %</strong>. Sur cette table, un résultat de <strong>01–05</strong> reste un échec pour la résistance lorsque la chance est minime.
+        </p>
+
+        <div class="widget-split">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="controls-row">
+              <div class="field">
+                <label for="res-active">Caractéristique active (attaquant / PUI)</label>
+                <input type="number" id="res-active" min="1" max="30" value="14" oninput="updateResistanceView()">
+              </div>
+              <div class="field">
+                <label for="res-passive">Caractéristique passive (cible / obstacle)</label>
+                <input type="number" id="res-passive" min="1" max="30" value="12" oninput="updateResistanceView()">
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary btn-compact" onclick="setResistancePreset(16, 12)">Saisie (FOR 16 vs FOR 12)</button>
+              <button type="button" class="btn-secondary btn-compact" onclick="setResistancePreset(15, 13)">Poison (PUI 15 vs CON 13)</button>
+              <button type="button" class="btn-secondary btn-compact" onclick="setResistancePreset(12, 20)">Bourrasque (FOR 12 vs Vent 20)</button>
+              <button type="button" class="btn-primary btn-compact" onclick="rollResistanceTest()">Tester (D100)</button>
+            </div>
+            <div class="result-box" id="res-outcome-box">
+              <div class="result-big tabular" id="res-pct-display">60 %</div>
+              <p id="res-formula-note" style="font-size:0.9375rem; color:var(--on-surface-variant);">
+                50 + (14 − 12) × 5 = 60 %. Lancez 1D100 ≤ 60 pour l’emporter.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table aria-label="Extrait dynamique de la Table de résistance">
+              <thead id="res-table-head"></thead>
+              <tbody id="res-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 : FICHE D'AVENTURIER -->
+    <section id="sec-fiche" class="rule-section reveal-item">
+      <div class="section-head">
+        <span class="kicker">02 · Anatomie du personnage</span>
+        <h2>Sept caractéristiques et huit étapes fondent <em>l’aventurier</em></h2>
+        <p>
+          Contrairement aux jeux à classes et niveaux, un aventurier de Glorantha se construit selon sa région natale, son passé familial, ses Runes, son métier et son culte. Ses sept caractéristiques — <strong>FOR, CON, TAI, INT, POU, DEX, CHA</strong> — se situent généralement entre 3 et 18 (8 à 18 pour TAI et INT). À la création, il est permis de relancer tout résultat de 1 sur les dés.
+        </p>
+      </div>
+
+      <div class="step-strip" aria-label="Les huit étapes de création d'aventurier">
+        <div class="step-tile"><span class="step-num">Étape 1</span><strong>Région d’origine</strong><span>Modificateurs culturels</span></div>
+        <div class="step-tile"><span class="step-num">Étape 2</span><strong>Passé familial</strong><span>Grands-parents &amp; parents</span></div>
+        <div class="step-tile"><span class="step-num">Étape 3</span><strong>Affinités runiques</strong><span>Éléments 60/40/20 &amp; paires</span></div>
+        <div class="step-tile"><span class="step-num">Étape 4</span><strong>Caractéristiques</strong><span>7 scores + bonus runiques</span></div>
+        <div class="step-tile"><span class="step-num">Étape 5</span><strong>Occupation</strong><span>Source de revenu &amp; bonus</span></div>
+        <div class="step-tile"><span class="step-num">Étape 6</span><strong>Culte</strong><span>3 points de Rune initiaux</span></div>
+        <div class="step-tile"><span class="step-num">Étape 7</span><strong>Compétences</strong><span>Points libres &amp; âge</span></div>
+        <div class="step-tile"><span class="step-num">Étape 8</span><strong>Équipement</strong><span>Armes, armure &amp; richesse</span></div>
+      </div>
+
+      <!-- INTERACTIVE TOOL 2 : FICHE D'AVENTURIER INTERACTIVE -->
+      <div class="panel widget-wrap">
+        <div class="panel-header">
+          <div>
+            <span class="kicker">Atelier de feuille de personnage</span>
+            <h3>Calculateur d’attributs dérivés &amp; zones de la fiche</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary btn-compact" onclick="loadCharacterPreset('vasana')">Vasana (Sartar)</button>
+            <button type="button" class="btn-secondary btn-compact" onclick="loadCharacterPreset('impala')">Cavalier Impala</button>
+            <button type="button" class="btn-secondary btn-compact" onclick="loadCharacterPreset('bison')">Monteur du Bison</button>
+            <button type="button" class="btn-primary btn-compact" onclick="rollRandomCharacteristics()">Tirer 7 carac. (relance des 1)</button>
+          </div>
+        </div>
+
+        <div class="widget-split">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="field">
+              <label for="char-region">Région d’origine (Étape 1)</label>
+              <select id="char-region" onchange="updateCharacterSheet()">
+                <option value="sartar">Sartar (Aucun modificateur)</option>
+                <option value="esrolia">Esrolia (Aucun modificateur)</option>
+                <option value="paturages">Pâturages (Aucun modificateur)</option>
+                <option value="bison">Monteurs du Bison (+2 TAI, -2 DEX)</option>
+                <option value="lama">Monteurs du Grand Lama (+1 TAI, -1 DEX)</option>
+                <option value="impala">Monteurs de l’Impala (-2 TAI, +2 DEX)</option>
+                <option value="antilope">Monteurs de l’Antilope noire (Aucun)</option>
+                <option value="tarsh">Vieux Tarsh / Tarsh lunar (Aucun)</option>
+              </select>
+            </div>
+
+            <div class="char-grid">
+              <div class="field">
+                <label for="stat-for">FOR (3D6)</label>
+                <input type="number" id="stat-for" min="3" max="24" value="16" oninput="updateCharacterSheet()">
+              </div>
+              <div class="field">
+                <label for="stat-con">CON (3D6)</label>
+                <input type="number" id="stat-con" min="3" max="24" value="12" oninput="updateCharacterSheet()">
+              </div>
+              <div class="field">
+                <label for="stat-tai">TAI base (2D6+6)</label>
+                <input type="number" id="stat-tai" min="6" max="24" value="13" oninput="updateCharacterSheet()">
+              </div>
+              <div class="field">
+                <label for="stat-int">INT (2D6+6)</label>
+                <input type="number" id="stat-int" min="8" max="24" value="14" oninput="updateCharacterSheet()">
+              </div>
+              <div class="field">
+                <label for="stat-pou">POU (3D6)</label>
+                <input type="number" id="stat-pou" min="3" max="24" value="15" oninput="updateCharacterSheet()">
+              </div>
+              <div class="field">
+                <label for="stat-dex">DEX base (3D6)</label>
+                <input type="number" id="stat-dex" min="3" max="24" value="14" oninput="updateCharacterSheet()">
+              </div>
+              <div class="field">
+                <label for="stat-cha">CHA (3D6)</label>
+                <input type="number" id="stat-cha" min="3" max="24" value="13" oninput="updateCharacterSheet()">
+              </div>
+              <div class="field">
+                <label for="stat-hp-total">PV totaux estimés</label>
+                <input type="number" id="stat-hp-total" min="1" max="30" value="13" oninput="updateCharacterSheet()">
+              </div>
+            </div>
+
+            <div class="callout-note" id="char-region-note">
+              Région : Sartar — aucun modificateur. ENC max = moyenne de FOR et CON (14), plafonnée à FOR (16).
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="result-box">
+              <span class="kicker">Attributs dérivés (Zone 6 de la fiche)</span>
+              <div class="metric-pair">
+                <span>TAI / DEX finales</span>
+                <strong class="tabular" id="derived-tai-dex">TAI 13 · DEX 14</strong>
+              </div>
+              <div class="metric-pair">
+                <span>Points de magie (POU)</span>
+                <strong class="tabular" id="derived-mp">15 PM (1 PM / 1h36)</strong>
+              </div>
+              <div class="metric-pair">
+                <span>Plafond Points de Rune / culte</span>
+                <strong class="tabular" id="derived-rp">Max 13 PR (3 au départ)</strong>
+              </div>
+              <div class="metric-pair">
+                <span>ENC maximum sans pénalité</span>
+                <strong class="tabular" id="derived-enc">14 ENC</strong>
+              </div>
+              <div class="metric-pair">
+                <span>Vitesse de guérison naturelle</span>
+                <strong class="tabular" id="derived-heal">2 PV / semaine et par zone</strong>
+              </div>
+              <div class="metric-pair">
+                <span>Dégâts de Combat spirituel (POU+CHA)</span>
+                <strong class="tabular" id="derived-spirit-dmg">1D6+1</strong>
+              </div>
+            </div>
+
+            <div class="result-box">
+              <span class="kicker">Points de vie par localisation (Zone 5)</span>
+              <div id="derived-loc-hp" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-xs) var(--space-md); font-size:0.9375rem;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="inline-details">
+          <summary>Anatomie complète de la fiche officielle &amp; méthode rapide des figurants (CR)</summary>
+          <div class="two-col-split">
+            <div>
+              <p style="margin-bottom:var(--space-sm);">
+                La fiche d’aventurier regroupe l’identité et la parenté (ascendance, grands-parents, réputation), les <strong>Passions</strong> et <strong>Runes</strong>, la <strong>Zone 5</strong> (7 localisations notées <em>Armure / PV</em>), la <strong>Zone 6</strong> (attributs dérivés), la <strong>Zone 13</strong> (équipement, armure, objets magiques, richesse en lunars), la <strong>Zone 14</strong> (objets acquis en jeu) et la <strong>Zone 15</strong> (magie runique commune et spéciale).
+              </p>
+            </div>
+            <div>
+              <p>
+                Pour les figurants (<em>Six Seasons in Sartar</em>), le <strong>Character Rating (CR de 0 à 10)</strong> évite de rédiger un bloc complet :
+                <strong>Caractéristiques &amp; PV totaux</strong> = <code>10 + CR</code> ; <strong>Compétences</strong> = <code>20 % + (CR × 10) %</code> ;
+                <strong>PV par localisation</strong> = Total ÷ 3 arrondi au supérieur (<code>+1</code> Poitrine, <code>-1</code> Bras) ; et autant de points de magie spirituelle que le CR.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true"><span>◆</span> Acte I · Ressources &amp; Arts mystiques <span>◆</span></div>
+
+    <!-- SECTION 03 : JAUGES, RESSOURCES, RUNES, PASSIONS & ENC -->
+    <section id="sec-jauges" class="rule-section reveal-item">
+      <div class="section-head">
+        <span class="kicker">03 · Économie spirituelle et matérielle</span>
+        <h2>Cinq systèmes de ressources lient l’âme, les dieux et <em>la charge portée</em></h2>
+        <p>
+          Les réserves d’un aventurier traduisent son endurance mystique autant que ses attaches sociales. Chaque jauge obéit à des règles propres de plafond, de dépense et de récupération.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="rune-card">
+          <div class="rune-head">
+            <svg class="rune-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="7"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="22" y2="12"></line>
+            </svg>
+            <h3>Points de magie (PM)</h3>
+          </div>
+          <p>
+            Égaux au score de <strong>POU</strong> au repos. Ils alimentent la magie spirituelle, la sorcellerie et le combat spirituel. Un aventurier regagne <strong>1 PM toutes les 1 h 36</strong>. À <strong>0 PM</strong>, il s’effondre inconscient jusqu’à récupérer au moins 1 PM (jamais négatif). Les cristaux enchantés stockent des PM (1 round pour charger 1 PM).
+          </p>
+        </div>
+
+        <div class="rune-card">
+          <div class="rune-head">
+            <svg class="rune-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="12 3 21 19 3 19"></polygon>
+              <circle cx="12" cy="14" r="2.5"></circle>
+            </svg>
+            <h3>Points de Rune (PR)</h3>
+          </div>
+          <p>
+            Obtenus en sacrifiant du <strong>POU</strong> permanent à une divinité (3 PR au départ ; plafond égal au <strong>CHA</strong>). Chaque culte possède une réserve distincte : impossible d’utiliser les PR d’Odayla pour un sort d’Orlanth. Récupérés lors des cérémonies du culte, sauf pour les sorts à <em>usage unique</em>.
+          </p>
+        </div>
+
+        <div class="rune-card">
+          <div class="rune-head">
+            <svg class="rune-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12c2-4 5-4 7 0s5 4 7 0"></path>
+              <path d="M5 17c2-4 5-4 7 0s5 4 7 0"></path>
+            </svg>
+            <h3>Passions &amp; Communauté</h3>
+          </div>
+          <p>
+            Loyauté au clan, Amour (famille, liberté), Dévotion à une divinité ou Honneur : mesurées en %, elles servent à inspirer une compétence (+20 % / +30 % / +50 %) et peuvent évoluer en cours de campagne selon les actes et défis de rencontre.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 3 : RUNES, RECUPERATION & ENCOMBREMENT -->
+      <div class="panel widget-wrap">
+        <div class="panel-header">
+          <div>
+            <span class="kicker">Laboratoire de ressources</span>
+            <h3>Paires runiques opposées, récupération des PM &amp; calcul d’encombrement</h3>
+          </div>
+          <span class="badge-emerald" id="enc-status-badge">Charge : Légère (8 / 14 ENC)</span>
+        </div>
+
+        <div class="two-col-split">
+          <!-- Left: Runes & Magic Points -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div>
+              <h3>Runes de Pouvoir et de Forme (somme = 100 %)</h3>
+              <p style="font-size:0.9375rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">
+                Lorsque l’une des deux Runes opposées progresse, son contraire diminue exactement du même montant. En cas de dilemme moral, un D100 sous la Rune de gauche dicte la réaction.
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="rune-homme-slider">Paire de Forme : Homme (<span id="lbl-homme">75</span> %) / Bête (<span id="lbl-bete">25</span> %)</label>
+              <input type="range" id="rune-homme-slider" min="0" max="100" value="75" oninput="updateOpposedRunes(this.value)">
+              <div class="opposed-bar" aria-hidden="true">
+                <div class="opposed-left" id="bar-homme" style="width:75%;"></div>
+                <div class="opposed-right" id="bar-bete" style="width:25%;"></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="rune-elem-select">Rune élémentaire dominante (bonus de création &amp; inspiration)</label>
+              <select id="rune-elem-select" onchange="updateElementalRuneNote()">
+                <option value="air">Air — Aventuriers violents, passionnés et forts (bonus de FOR)</option>
+                <option value="feu">Feu / Ciel — Aventuriers purs et intellectuels (bonus d’INT)</option>
+                <option value="lune">Lune — Aventuriers mystiques et magiques (bonus de POU)</option>
+                <option value="terre">Terre — Stabilité, agriculture, fertilité et soin</option>
+                <option value="eau">Eau — Mouvement, fluidité et adaptation</option>
+                <option value="tenebres">Ténèbres — Ombre, discrétion et monde souterrain</option>
+              </select>
+            </div>
+
+            <div class="result-box">
+              <div class="controls-row">
+                <div class="field">
+                  <label for="mp-current">PM actuels</label>
+                  <input type="number" id="mp-current" min="0" max="30" value="4" oninput="updateMpRecovery()">
+                </div>
+                <div class="field">
+                  <label for="mp-max">POU (PM max)</label>
+                  <input type="number" id="mp-max" min="1" max="30" value="15" oninput="updateMpRecovery()">
+                </div>
+              </div>
+              <p id="mp-recovery-text" style="font-size:0.9375rem; color:var(--on-surface-variant);">
+                11 PM à récupérer → récupération complète en <strong>17 h 36 min</strong> (à raison de 1 h 36 par point).
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Encumbrance & Coinage -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div>
+              <h3>Encombrement (ENC) et poids des monnaies</h3>
+              <p style="font-size:0.9375rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">
+                Un sac à dos (ENC 2) réduit l’ENC des objets rangés à l’intérieur jusqu’à sa propre valeur. En Glorantha, l’argent circule surtout en <strong>lunars (l)</strong> ou guildaires (20 lunars = 1 roue d’or).
+              </p>
+            </div>
+
+            <div class="controls-row">
+              <div class="field">
+                <label for="enc-gear">Équipement porté (hors bourse)</label>
+                <input type="number" id="enc-gear" min="0" max="40" value="8" oninput="updateEncumbrance()">
+              </div>
+              <div class="field">
+                <label for="enc-bag">Réduction sac à dos (ENC)</label>
+                <input type="number" id="enc-bag" min="0" max="5" value="2" oninput="updateEncumbrance()">
+              </div>
+              <div class="field">
+                <label for="enc-max-input">ENC max du personnage</label>
+                <input type="number" id="enc-max-input" min="1" max="30" value="14" oninput="updateEncumbrance()">
+              </div>
+            </div>
+
+            <div class="char-grid">
+              <div class="field">
+                <label for="coin-lunars">Lunars (160/ENC)</label>
+                <input type="number" id="coin-lunars" min="0" max="5000" step="20" value="160" oninput="updateEncumbrance()">
+              </div>
+              <div class="field">
+                <label for="coin-roues">Roues (100/ENC)</label>
+                <input type="number" id="coin-roues" min="0" max="5000" step="10" value="50" oninput="updateEncumbrance()">
+              </div>
+              <div class="field">
+                <label for="coin-clacks">Clacks (160/ENC)</label>
+                <input type="number" id="coin-clacks" min="0" max="5000" step="20" value="0" oninput="updateEncumbrance()">
+              </div>
+              <div class="field">
+                <label for="coin-bolgs">Bolgs (300/ENC)</label>
+                <input type="number" id="coin-bolgs" min="0" max="5000" step="50" value="0" oninput="updateEncumbrance()">
+              </div>
+            </div>
+
+            <div class="result-box">
+              <div class="metric-pair">
+                <span>ENC des pièces transportées</span>
+                <strong class="tabular" id="enc-coins-out">1.5 ENC</strong>
+              </div>
+              <div class="metric-pair">
+                <span>ENC net après déduction du sac</span>
+                <strong class="tabular" id="enc-total-out">7.5 / 14 ENC</strong>
+              </div>
+              <div class="metric-pair">
+                <span>Équivalence en lunars (1 roue = 20 l)</span>
+                <strong class="tabular" id="enc-wealth-out">1 160 l</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 : LES TROIS FORMES DE MAGIE -->
+    <section id="sec-magie" class="rule-section reveal-item">
+      <div class="section-head">
+        <span class="kicker">04 · Les arts mystiques</span>
+        <h2>Trois voies magiques relient le Temps présent à <em>l’Âge des dieux</em></h2>
+        <p>
+          À l’origine, mortels et divinités cohabitaient hors du Temps, jusqu’à ce que la Guerre des Dieux et l’entrée de la Mort ne fracturent la réalité. Les Érudits de l’ambigu classèrent alors la magie en trois grandes traditions, toutes ancrées dans les Runes de la Cour céleste.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="kicker-row">
+            <span class="kicker">Voie 1 · Animisme</span>
+            <span class="badge-emerald">Coût : PM</span>
+          </div>
+          <h3>Magie spirituelle</h3>
+          <p>
+            Forme la plus répandue en Glorantha : le lanceur communique avec les esprits logés dans les courants d’énergie naturelle (souvent via un focus ou des charmes) et puise dans sa réserve de <strong>POU</strong>.
+          </p>
+          <ul style="margin:0; padding-left:1.1rem; font-size:0.9375rem; color:var(--on-surface-variant);">
+            <li><strong>Durée courte</strong> : généralement 2 minutes.</li>
+            <li><strong>Plafond</strong> : limité par le <strong>CHA</strong> en points de sorts appris.</li>
+            <li><strong>Acquisition</strong> : auprès d’un culte, d’un chaman, d’un esprit désincarné ou par le sort d’<em>Échange de sorts</em> d’Etyries.</li>
+            <li><strong>Exemples</strong> : <em>Détecter l’ennemi (1)</em>, <em>Confusion (2)</em>, <em>Mortelame (2)</em>, <em>Mobilité (1)</em>, <em>Soins</em>.</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="border-color:var(--primary-border-featured); background:var(--primary-container);">
+          <div class="kicker-row">
+            <span class="kicker">Voie 2 · Théisme</span>
+            <span class="badge-terracotta">Coût : PR</span>
+          </div>
+          <h3>Magie runique</h3>
+          <p>
+            En offrant des sacrifices, l’initié rejoue les mythes de son dieu pour manifester une fraction du pouvoir divin dans le monde matériel.
+          </p>
+          <ul style="margin:0; padding-left:1.1rem; font-size:0.9375rem; color:var(--on-surface);">
+            <li><strong>Jet de lancement</strong> : D100 ≤ score de la <strong>Rune</strong> associée (ou n’importe quelle Rune si marqué <em>R</em>).</li>
+            <li><strong>Réussite critique</strong> : aucun Point de Rune dépensé.</li>
+            <li><strong>Sorts communs &amp; spéciaux</strong> : <em>Guérison de blessure (1)</em>, <em>Guérison totale (3)</em>, <em>Bouclier</em>, <em>Invisibilité (3)</em>, <em>La Couronne du Cerf (1)</em>.</li>
+            <li><strong>Intervention divine</strong> : D100 ≤ POU (initié), POU + PR (prêtre) ou <strong>1D10</strong> (seigneur runique).</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="kicker-row">
+            <span class="kicker">Voie 3 · Philosophie logique</span>
+            <span class="badge-warning">PM + Techniques</span>
+          </div>
+          <h3>Sorcellerie</h3>
+          <p>
+            Étude des Runes comme lois immuables et rationnelles du cosmos (pratiquée chez Lhankor Mhy ou dans l’Ouest malkioni). Le sorcier impose sa volonté par la logique pure.
+          </p>
+          <ul style="margin:0; padding-left:1.1rem; font-size:0.9375rem; color:var(--on-surface-variant);">
+            <li><strong>6 Techniques</strong> : <em>Commander, Combiner, Séparer, Invoquer, Dissiper, Drainer</em>.</li>
+            <li><strong>Maîtrise binaire</strong> : une Technique ou Rune n’est pas un % ; on la comprend suffisamment pour l’employer ou non.</li>
+            <li><strong>Rituels</strong> : heures consacrées sans partir à l’aventure pour accroître les effets.</li>
+            <li><strong>Exemples</strong> : <em>Augmenter INT</em>, <em>Clarté de la logique</em>, <em>Géomancie</em>, <em>Mémoire totale</em>, <em>Révéler une Rune</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 4 : CALCULATEUR DE LANCEMENT MAGIQUE -->
+      <div class="panel widget-wrap">
+        <div class="panel-header">
+          <div>
+            <span class="kicker">Simulateur d’incantation</span>
+            <h3>Paramètres de lancement : temps d’action, coût et réussite</h3>
+          </div>
+          <span class="badge-emerald" id="spell-sr-badge">Effet au Rang d’action 1</span>
+        </div>
+
+        <div class="widget-split">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="controls-row">
+              <div class="field">
+                <label for="spell-type">Forme de magie</label>
+                <select id="spell-type" onchange="updateSpellCalculator()">
+                  <option value="runique">Magie runique (Points de Rune)</option>
+                  <option value="spirituelle">Magie spirituelle (Points de magie)</option>
+                  <option value="sorcellerie">Sorcellerie (Techniques &amp; Rituels)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="spell-cost">Coût de base (PR ou PM)</label>
+                <input type="number" id="spell-cost" min="1" max="10" value="1" oninput="updateSpellCalculator()">
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="field">
+                <label for="spell-rune-score">Affinité runique / Compétence (%)</label>
+                <input type="number" id="spell-rune-score" min="5" max="120" value="75" oninput="updateSpellCalculator()">
+              </div>
+              <div class="field">
+                <label for="spell-boost-pm">PM ajoutés (renforcement / cumul)</label>
+                <input type="number" id="spell-boost-pm" min="0" max="10" value="0" oninput="updateSpellCalculator()">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-primary btn-compact" onclick="castSpellRoll()">Lancer le sort (D100)</button>
+              <button type="button" class="btn-secondary btn-compact" onclick="testDivineIntervention()">Test d’Intervention divine</button>
+            </div>
+          </div>
+
+          <div class="result-box" id="spell-output-box">
+            <div class="kicker-row">
+              <span class="kicker" id="spell-mode-label">Magie runique · Base 1 PR</span>
+              <span class="badge-terracotta" id="spell-roll-result">Prêt à incanter</span>
+            </div>
+            <div class="result-big tabular" id="spell-summary-big">Seuil : 75 % · RA 1</div>
+            <p id="spell-rules-detail" style="font-size:0.9375rem; color:var(--on-surface-variant);">
+              D100 ≤ 75 % requis sur la Rune associée. Une réussite critique (01–04) permet de lancer le sort sans dépenser de Point de Rune. Chaque PM supplémentaire au-delà du premier décale l’effet de +1 Rang d’action.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true"><span>◆</span> Acte II · Combat, Santé &amp; Périls <span>◆</span></div>
+
+    <!-- SECTION 05 : COMBAT, RANGS D'ACTION & DEGATS LOCALISES -->
+    <section id="sec-combat" class="rule-section reveal-item">
+      <div class="section-head">
+        <span class="kicker">05 · Violence de l’Âge de bronze</span>
+        <h2>Un coup bien ajusté neutralise un membre ou tue <em>en un seul round</em></h2>
+        <p>
+          Dans RuneQuest, le combat est rapide et mortel : même un adversaire modeste peut obtenir un coup critique dévastateur. Les aventuriers prudents se préparent toujours avec des sorts défensifs (<em>Protection</em>, <em>Bouclier</em>) avant d’engager la mêlée.
+        </p>
+      </div>
+
+      <div class="two-col-split">
+        <div class="info-card">
+          <h3>Rangs d’action (RA) &amp; ordre du round</h3>
+          <p>
+            Le round s’égrène de <strong>RA 1 à RA 12</strong>. Le rang d’action mesure la rapidité d’une attaque ou d’un sort :
+          </p>
+          <ul style="margin:0; padding-left:1.1rem; font-size:0.9375rem; color:var(--on-surface-variant);">
+            <li><strong>Magie runique</strong> : agit dès le <strong>RA 1</strong> (+1 RA par point de magie ajouté au-delà du premier).</li>
+            <li><strong>Attaques physiques</strong> : déterminées par DEX, TAI et allonge de l’arme (ex. les bois magiques de <em>La Couronne du Cerf</em> frappent à un RA de base de <strong>3</strong>).</li>
+            <li><strong>Attaques depuis un char</strong> : contre un fantassin, la localisation se tire sur <strong>1D10 + 10</strong> (ciblant le haut du corps).</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Premiers soins &amp; Survie à l’agonie</h3>
+          <p>
+            Lorsque les dégâts pénètrent l’armure (PA), ils sont retirés <strong>à la fois</strong> des PV de la localisation touchée et des <strong>PV totaux</strong>.
+          </p>
+          <ul style="margin:0; padding-left:1.1rem; font-size:0.9375rem; color:var(--on-surface-variant);">
+            <li><strong>PV totaux à 1 ou 2</strong> : inconscience immédiate.</li>
+            <li><strong>PV totaux ≤ 0</strong> : mort à la fin du round s’ils ne redeviennent pas positifs avant.</li>
+            <li><strong>Premiers soins</strong> : <strong>1 round</strong> pour stopper une hémorragie, <strong>5 rounds</strong> pour rendre <strong>1D3</strong> PV (<strong>2D3</strong> sur spéciale, <strong>1D3+3</strong> sur critique). Une seule tentative par blessure distincte !</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 5 : SIMULATEUR DE TRAUMA LOCALISE & RA -->
+      <div class="panel widget-wrap">
+        <div class="panel-header">
+          <div>
+            <span class="kicker">Simulateur tactique</span>
+            <h3>Impact des dégâts localisés (1×, 2×, 3× PV) &amp; Frise des Rangs d’action</h3>
+          </div>
+          <span class="badge-emerald" id="wound-severity-badge">Blessure légère</span>
+        </div>
+
+        <div class="widget-split">
+          <!-- Left: Interactive SVG Silhouette -->
+          <div class="body-svg-wrap">
+            <span class="kicker">Cliquez une des 7 localisations humaines</span>
+            <svg viewBox="0 0 220 310" width="210" height="295" role="img" aria-label="Silhouette humaine des sept localisations de dégâts">
+              <!-- Tete -->
+              <circle id="zone-tete" class="hit-zone" cx="110" cy="36" r="22" onclick="selectBodyZone('tete')" />
+              <text x="110" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" pointer-events="none">Tête</text>
+
+              <!-- Poitrine -->
+              <rect id="zone-poitrine" class="hit-zone is-selected" x="78" y="64" width="64" height="58" rx="8" onclick="selectBodyZone('poitrine')" />
+              <text x="110" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" pointer-events="none">Poitrine</text>
+
+              <!-- Abdomen -->
+              <rect id="zone-abdomen" class="hit-zone" x="82" y="126" width="56" height="44" rx="6" onclick="selectBodyZone('abdomen')" />
+              <text x="110" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" pointer-events="none">Abdomen</text>
+
+              <!-- Bras D (a gauche du dessin pour le lecteur) -->
+              <rect id="zone-bras-d" class="hit-zone" x="40" y="68" width="32" height="92" rx="10" onclick="selectBodyZone('brasD')" />
+              <text x="56" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" pointer-events="none">Bras D</text>
+
+              <!-- Bras G -->
+              <rect id="zone-bras-g" class="hit-zone" x="148" y="68" width="32" height="92" rx="10" onclick="selectBodyZone('brasG')" />
+              <text x="164" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" pointer-events="none">Bras G</text>
+
+              <!-- Jambe D -->
+              <rect id="zone-jambe-d" class="hit-zone" x="76" y="176" width="30" height="114" rx="10" onclick="selectBodyZone('jambeD')" />
+              <text x="91" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" pointer-events="none">Jambe D</text>
+
+              <!-- Jambe G -->
+              <rect id="zone-jambe-g" class="hit-zone" x="114" y="176" width="30" height="114" rx="10" onclick="selectBodyZone('jambeG')" />
+              <text x="129" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" pointer-events="none">Jambe G</text>
+            </svg>
+            <span style="font-size:0.8125rem; color:var(--on-surface-variant); text-align:center;">
+              Chaque zone suit le format <strong>PA / PV</strong> sur la fiche.
+            </span>
+          </div>
+
+          <!-- Right: Damage & First Aid Calculator -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="controls-row">
+              <div class="field">
+                <label for="wound-zone-select">Localisation touchée</label>
+                <select id="wound-zone-select" onchange="selectBodyZone(this.value)">
+                  <option value="tete">Tête</option>
+                  <option value="poitrine" selected>Poitrine</option>
+                  <option value="abdomen">Abdomen</option>
+                  <option value="brasD">Bras droit</option>
+                  <option value="brasG">Bras gauche</option>
+                  <option value="jambeD">Jambe droite</option>
+                  <option value="jambeG">Jambe gauche</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wound-pa">Armure (PA)</label>
+                <input type="number" id="wound-pa" min="0" max="15" value="2" oninput="updateWoundSimulator()">
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="field">
+                <label for="wound-loc-hp">PV de la localisation</label>
+                <input type="number" id="wound-loc-hp" min="1" max="20" value="6" oninput="updateWoundSimulator()">
+              </div>
+              <div class="field">
+                <label for="wound-raw-dmg">Dégâts bruts reçus</label>
+                <input type="number" id="wound-raw-dmg" min="0" max="30" value="8" oninput="updateWoundSimulator()">
+              </div>
+              <div class="field">
+                <label for="wound-total-hp">PV totaux initiaux</label>
+                <input type="number" id="wound-total-hp" min="1" max="30" value="13" oninput="updateWoundSimulator()">
+              </div>
+            </div>
+
+            <div class="result-box">
+              <div class="metric-pair">
+                <span>Dégâts pénétrants (Bruts − PA)</span>
+                <strong class="tabular" id="wound-net-dmg">6 points</strong>
+              </div>
+              <div class="metric-pair">
+                <span>Impact sur les PV totaux</span>
+                <strong class="tabular" id="wound-total-impact">13 → 7 PV restants</strong>
+              </div>
+              <p id="wound-consequence-text" style="font-size:0.9375rem; color:var(--on-surface);">
+                <strong>Dégâts ≥ 1× PV à la Poitrine :</strong> l’aventurier est hors combat, s’effondre et mourra d’hémorragie dans les 10 minutes sans Premiers soins ou magie.
+              </p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+              <span class="kicker">Rangs d’action du round (1 à 12)</span>
+              <div class="controls-row">
+                <div class="field">
+                  <label for="sr-rune-pm">Sort runique (+PM ajoutés)</label>
+                  <input type="number" id="sr-rune-pm" min="0" max="10" value="2" oninput="updateStrikeRankTrack()">
+                </div>
+                <div class="field">
+                  <label for="sr-melee">Rang d’attaque de mêlée</label>
+                  <input type="number" id="sr-melee" min="1" max="12" value="6" oninput="updateStrikeRankTrack()">
+                </div>
+              </div>
+              <div class="sr-track" id="sr-track" aria-label="Piste des 12 Rangs d'action"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06 : POURSUITES & DANGERS ENVIRONNEMENTAUX -->
+    <section id="sec-perils" class="rule-section reveal-item">
+      <div class="section-head">
+        <span class="kicker">06 · Survie hors du foyer</span>
+        <h2>Le vent, le gel, les flots et la traque mettent <em>les héros à l’épreuve</em></h2>
+        <p>
+          Voyager en Sartar ou dans les étendues de Prax expose autant aux éléments et aux maladies qu’aux embuscades. Les règles traitent la nature comme un adversaire actif doté de ses propres seuils de FOR, de PUI et de malus.
+        </p>
+      </div>
+
+      <div class="two-col-split">
+        <div class="info-card">
+          <h3>Échelle du Vent (FOR) &amp; Blizzards</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">FOR du vent</th>
+                  <th>Intensité</th>
+                  <th>Effet en jeu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">0–2</td><td>Calme</td><td>Aucun mouvement d’air</td></tr>
+                <tr><td class="num">3–6</td><td>Air léger</td><td>Fait vaciller une bougie</td></tr>
+                <tr><td class="num">7–12</td><td>Brise</td><td>Éteint une bougie</td></tr>
+                <tr><td class="num">13–18</td><td>Léger vent</td><td>Bonne navigation, dissipe les gaz</td></tr>
+                <tr><td class="num">19–24</td><td>Vent modéré / Rafales</td><td>Table de résistance (FOR vs Vent) pour tenir debout ; -50 % tir, -20 % perception</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Poursuites, Chars &amp; Pistage</h3>
+          <p>
+            Lors d’une filature en milieu sauvage, le pisteur lance <strong>Pister</strong> en opposition si sa cible tente d’effacer ses traces. Un éclaireur qui ouvre la route combine <strong>Déplacement silencieux</strong> augmenté par <strong>Observation</strong> ou <strong>Écoute</strong>.
+          </p>
+          <p>
+            Face à un char lançant une charge ou fuyant à travers bois, la cible à pied esquive via <strong>Esquive</strong> (ou <strong>Monte</strong> à cheval) contre <strong>Conduite de char</strong>. Se maintenir à bord exige <strong>FOR × 3</strong>, et y bondir en marche un test de <strong>Saut</strong> pénalisé.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 6 : CALCULATEUR DE SURVIE ENVIRONNEMENTALE -->
+      <div class="panel widget-wrap">
+        <div class="panel-header">
+          <div>
+            <span class="kicker">Simulateur d’expédition</span>
+            <h3>Calculateur des périls : Froid, Noyade &amp; Maladie (Poumon tonnerre)</h3>
+          </div>
+          <span class="badge-warning" id="hazard-status-badge">Scénario : Tempête hivernale</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-secondary btn-compact is-active" id="btn-haz-cold" onclick="selectHazardMode('cold')">Froid &amp; Blizzard</button>
+          <button type="button" class="btn-secondary btn-compact" id="btn-haz-water" onclick="selectHazardMode('water')">Flots &amp; Noyade</button>
+          <button type="button" class="btn-secondary btn-compact" id="btn-haz-disease" onclick="selectHazardMode('disease')">Maladie &amp; Poison</button>
+        </div>
+
+        <div class="widget-split" id="hazard-panel-body">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);" id="hazard-inputs-area">
+            <div id="haz-panel-cold" style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <div class="controls-row">
+                <div class="field">
+                  <label for="haz-temp">Température</label>
+                  <select id="haz-temp" onchange="computeHazardOutcome()">
+                    <option value="day">Jour (−20 °C · 1D3 PV/h)</option>
+                    <option value="night">Nuit après 17 h (−30 °C · 1D6 PV/h &amp; −50 % vue)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="haz-gear">Tenue contre le froid</label>
+                  <select id="haz-gear" onchange="computeHazardOutcome()">
+                    <option value="4">Laine + couvre-chef chaud (4 pts)</option>
+                    <option value="3">Laine + casque métallique (3 pts)</option>
+                    <option value="0">Aucune protection (0 pt)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="controls-row">
+                <div class="field">
+                  <label for="haz-for">FOR de l’aventurier</label>
+                  <input type="number" id="haz-for" min="3" max="24" value="14" oninput="computeHazardOutcome()">
+                </div>
+                <div class="field">
+                  <label for="haz-wind">FOR du vent (19–24 blizzard)</label>
+                  <input type="number" id="haz-wind" min="0" max="30" value="21" oninput="computeHazardOutcome()">
+                </div>
+              </div>
+            </div>
+
+            <div id="haz-panel-water" hidden style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <div class="controls-row">
+                <div class="field">
+                  <label for="haz-dex">DEX de l’aventurier</label>
+                  <input type="number" id="haz-dex" min="3" max="24" value="13" oninput="computeHazardOutcome()">
+                </div>
+                <div class="field">
+                  <label for="haz-swim">Compétence Nage (%)</label>
+                  <input type="number" id="haz-swim" min="0" max="100" value="45" oninput="computeHazardOutcome()">
+                </div>
+                <div class="field">
+                  <label for="haz-rune-water">Rune Eau ou Air (%)</label>
+                  <input type="number" id="haz-rune-water" min="5" max="100" value="60" oninput="computeHazardOutcome()">
+                </div>
+              </div>
+            </div>
+
+            <div id="haz-panel-disease" hidden style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <div class="controls-row">
+                <div class="field">
+                  <label for="haz-con">CON de l’aventurier</label>
+                  <input type="number" id="haz-con" min="3" max="24" value="12" oninput="computeHazardOutcome()">
+                </div>
+                <div class="field">
+                  <label for="haz-pui">Puissance (PUI) de la crise / poison</label>
+                  <input type="number" id="haz-pui" min="1" max="30" value="14" oninput="computeHazardOutcome()">
+                </div>
+                <div class="field">
+                  <label for="haz-sev">Gravité de l’affection</label>
+                  <select id="haz-sev" onchange="computeHazardOutcome()">
+                    <option value="1D6">Bénigne (1D6 crises)</option>
+                    <option value="2D6" selected>Aiguë (2D6 crises)</option>
+                    <option value="3D6">Sérieuse (3D6 crises)</option>
+                    <option value="4D6">Terminale (4D6 crises)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="result-box" id="hazard-output-area">
+            <!-- Populated cleanly by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & SOURCES -->
+    <footer class="site-footer">
+      <span class="kicker">Sources documentaires utilisées</span>
+      <p style="max-width:none;">
+        Toutes les règles, tables numériques et illustrations mécaniques de cette page proviennent exclusivement des ouvrages de référence de la gamme :
+        <em>RuneQuest : Aventures dans Glorantha — Livre de base</em>,
+        <em>Coffret de découverte — Livre 1 : Règles</em> et <em>Livre 2 : Le monde de Glorantha</em>,
+        <em>Le Livre rouge de la Magie</em>,
+        <em>Armes &amp; Équipement</em>,
+        <em>Manuel de Glorantha</em>,
+        <em>Le Plateau Pégase</em>,
+        <em>Les Enfants de la Flamme</em>,
+        <em>Les Ruines fumantes</em>
+        et <em>Six Seasons in Sartar</em>.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. D100 SIMULATOR & RESISTANCE TABLE
+       ========================================================================= */
+    var lastD100Roll = 18;
+
+    function computeD100Thresholds(effectiveScore) {
+      var s = Math.max(0, Math.round(effectiveScore));
+      if (s === 0) {
+        return { crit: 0, spec: 0, norm: 0, fumbleStart: 96 };
+      }
+      var crit = Math.max(1, Math.round(s / 20));
+      var spec = Math.max(1, Math.round(s / 5));
+      var norm = Math.min(95, Math.max(5, s));
+      var fumbleStart = 100 - Math.max(0, Math.floor((100 - Math.min(100, s)) / 20));
+      if (s < 20) fumbleStart = 96;
+      if (s >= 100) fumbleStart = 100;
+      return { crit: crit, spec: spec, norm: norm, fumbleStart: fumbleStart };
+    }
+
+    function pad2(n) {
+      if (n === 100) return '00';
+      return n < 10 ? '0' + String(n) : String(n);
+    }
+
+    function onD100Slider(val) {
+      var numEl = document.getElementById('d100-score-num');
+      if (numEl) numEl.value = val;
+      updateD100View();
+    }
+
+    function onD100Number(val) {
+      var clamped = Math.max(0, Math.min(150, Number(val) || 0));
+      var sliderEl = document.getElementById('d100-score-slider');
+      if (sliderEl) sliderEl.value = Math.min(125, clamped);
+      updateD100View();
+    }
+
+    function evaluateManualD100(val) {
+      var n = Math.max(1, Math.min(100, Number(val) || 1));
+      lastD100Roll = n;
+      updateD100View();
+    }
+
+    function rollRandomD100() {
+      var roll = Math.floor(Math.random() * 100) + 1;
+      lastD100Roll = roll;
+      var inp = document.getElementById('d100-manual-roll');
+      if (inp) inp.value = roll;
+      updateD100View();
+    }
+
+    function updateD100View() {
+      var baseEl = document.getElementById('d100-score-num');
+      var modEl = document.getElementById('d100-mod-select');
+      var augEl = document.getElementById('d100-aug-select');
+      if (!baseEl || !modEl || !augEl) return;
+
+      var base = Number(baseEl.value) || 0;
+      var mod = Number(modEl.value) || 0;
+      var aug = Number(augEl.value) || 0;
+      var eff = base === 0 ? 0 : Math.max(5, base + mod + aug);
+      if (base === 0) eff = 0;
+
+      var effBadge = document.getElementById('d100-effective-badge');
+      if (effBadge) effBadge.textContent = `Score effectif : ${eff} %`;
+
+      var t = computeD100Thresholds(eff);
+
+      var critPct = eff === 0 ? 0 : t.crit;
+      var specPct = eff === 0 ? 0 : Math.max(0, t.spec - t.crit);
+      var normPct = eff === 0 ? 0 : Math.max(0, t.norm - t.spec);
+      var fumbPct = 101 - t.fumbleStart;
+      var failPct = Math.max(0, 100 - critPct - specPct - normPct - fumbPct);
+
+      var segCrit = document.getElementById('seg-crit');
+      var segSpec = document.getElementById('seg-spec');
+      var segNorm = document.getElementById('seg-norm');
+      var segFail = document.getElementById('seg-fail');
+      var segFumb = document.getElementById('seg-fumb');
+      if (segCrit) { segCrit.style.width = `${critPct}%`; segCrit.textContent = critPct >= 6 ? `${critPct}%` : ''; }
+      if (segSpec) { segSpec.style.width = `${specPct}%`; segSpec.textContent = specPct >= 7 ? `${specPct}%` : ''; }
+      if (segNorm) { segNorm.style.width = `${normPct}%`; segNorm.textContent = normPct >= 10 ? `${normPct}%` : ''; }
+      if (segFail) { segFail.style.width = `${failPct}%`; segFail.textContent = failPct >= 10 ? `${failPct}%` : ''; }
+      if (segFumb) { segFumb.style.width = `${fumbPct}%`; segFumb.textContent = fumbPct >= 5 ? `${fumbPct}%` : ''; }
+
+      var summaryEl = document.getElementById('d100-threshold-summary');
+      if (summaryEl) {
+        if (eff === 0) {
+          summaryEl.textContent = `Aptitude à 0 % : aucune chance de réussir ce test.`;
+        } else {
+          var fumbleStr = t.fumbleStart === 100 ? `00` : `${pad2(t.fumbleStart)}–00`;
+          summaryEl.textContent = `Critique : 01–${pad2(t.crit)} · Spéciale : 01–${pad2(t.spec)} · Réussite : 01–${pad2(t.norm)} · Échec : ${pad2(t.norm + 1)}–${pad2(t.fumbleStart - 1)} · Maladresse : ${fumbleStr}`;
+        }
+      }
+
+      var r = lastD100Roll;
+      var rollDisp = document.getElementById('d100-roll-display');
+      var verdictBadge = document.getElementById('d100-verdict-badge');
+      if (rollDisp) rollDisp.textContent = `Jet : ${pad2(r)} (${r})`;
+
+      if (verdictBadge) {
+        var label = '';
+        var cls = 'badge-emerald';
+        if (eff === 0) {
+          label = `Impossible (Score 0 %)`;
+          cls = 'badge-error';
+        } else if (r >= t.fumbleStart) {
+          label = `Échec critique (Maladresse)`;
+          cls = 'badge-error';
+        } else if (r > t.norm) {
+          label = r >= 96 ? `Échec automatique (96–00)` : `Échec simple`;
+          cls = 'badge-warning';
+        } else if (r <= t.crit) {
+          label = `Réussite critique !`;
+          cls = 'badge-emerald';
+        } else if (r <= t.spec) {
+          label = `Réussite spéciale`;
+          cls = 'badge-emerald';
+        } else {
+          label = r <= 5 ? `Réussite automatique (01–05)` : `Réussite normale`;
+          cls = 'badge-terracotta';
+        }
+        verdictBadge.className = cls;
+        verdictBadge.textContent = label;
+      }
+    }
+
+    function setResistancePreset(act, pass) {
+      var aEl = document.getElementById('res-active');
+      var pEl = document.getElementById('res-passive');
+      if (aEl) aEl.value = act;
+      if (pEl) pEl.value = pass;
+      updateResistanceView();
+    }
+
+    function updateResistanceView(lastRollResult) {
+      var aEl = document.getElementById('res-active');
+      var pEl = document.getElementById('res-passive');
+      if (!aEl || !pEl) return;
+
+      var act = Math.max(1, Math.min(40, Number(aEl.value) || 1));
+      var pass = Math.max(1, Math.min(40, Number(pEl.value) || 1));
+      var pct = 50 + (act - pass) * 5;
+
+      var badge = document.getElementById('res-odds-badge');
+      var pctDisp = document.getElementById('res-pct-display');
+      var note = document.getElementById('res-formula-note');
+
+      if (badge) badge.textContent = pct <= 0 ? `Chances : ≤ 0 % (Échec)` : `Chances de succès : ${pct} %`;
+      if (pctDisp) pctDisp.textContent = pct <= 0 ? `— (0 %)` : `${pct} %`;
+      if (note) {
+        var extra = '';
+        if (typeof lastRollResult === 'number') {
+          var won = pct > 5 && lastRollResult <= pct && lastRollResult < 96;
+          if (lastRollResult <= 5) {
+            extra = ` | Jet D100 = ${pad2(lastRollResult)} : 01–05 est toujours un échec sur la Table de résistance.`;
+          } else {
+            extra = ` | Jet D100 = ${pad2(lastRollResult)} → ${won ? 'La caractéristique active l’emporte !' : 'Échec du test de résistance.'}`;
+          }
+        }
+        note.textContent = `50 + (${act} − ${pass}) × 5 = ${pct} %. Règle officielle : 01–05 est toujours un échec.${extra}`;
+      }
+
+      /* Render 5x5 slice around active & passive */
+      var headEl = document.getElementById('res-table-head');
+      var bodyEl = document.getElementById('res-table-body');
+      if (!headEl || !bodyEl) return;
+
+      var minP = Math.max(1, pass - 2);
+      var minA = Math.max(1, act - 2);
+
+      var hHtml = `<tr><th>Act \\ Pas</th>`;
+      for (var c = 0; c < 5; c++) {
+        hHtml += `<th class="num">${minP + c}</th>`;
+      }
+      hHtml += `</tr>`;
+      headEl.innerHTML = hHtml;
+
+      var bHtml = '';
+      for (var r = 0; r < 5; r++) {
+        var curA = minA + r;
+        bHtml += `<tr><th>${curA}</th>`;
+        for (var c2 = 0; c2 < 5; c2++) {
+          var curP = minP + c2;
+          var val = 50 + (curA - curP) * 5;
+          var txt = val <= 0 ? `—` : (val < 10 ? `0${val}` : `${val}`);
+          var isTarget = (curA === act && curP === pass);
+          bHtml += `<td class="num ${isTarget ? 'res-cell-active' : ''}">${txt}</td>`;
+        }
+        bHtml += `</tr>`;
+      }
+      bodyEl.innerHTML = bHtml;
+    }
+
+    function rollResistanceTest() {
+      var roll = Math.floor(Math.random() * 100) + 1;
+      updateResistanceView(roll);
+    }
+
+    /* =========================================================================
+       2. CHARACTER SHEET & DERIVED STATS
+       ========================================================================= */
+    var REGION_MODS = {
+      sartar: { tai: 0, dex: 0, label: `Sartar : aucun modificateur régional.` },
+      esrolia: { tai: 0, dex: 0, label: `Esrolia : aucun modificateur régional.` },
+      paturages: { tai: 0, dex: 0, label: `Pâturages : aucun modificateur régional.` },
+      bison: { tai: 2, dex: -2, label: `Monteurs du Bison : +2 TAI, −2 DEX appliqués aux scores finaux.` },
+      lama: { tai: 1, dex: -1, label: `Monteurs du Grand Lama : +1 TAI, −1 DEX appliqués aux scores finaux.` },
+      impala: { tai: -2, dex: 2, label: `Monteurs de l’Impala : −2 TAI, +2 DEX appliqués aux scores finaux.` },
+      antilope: { tai: 0, dex: 0, label: `Monteurs de l’Antilope noire : aucun modificateur régional.` },
+      tarsh: { tai: 0, dex: 0, label: `Vieux Tarsh / Tarsh lunar : aucun modificateur régional.` }
+    };
+
+    function loadCharacterPreset(key) {
+      var reg = document.getElementById('char-region');
+      var f = document.getElementById('stat-for');
+      var c = document.getElementById('stat-con');
+      var t = document.getElementById('stat-tai');
+      var i = document.getElementById('stat-int');
+      var p = document.getElementById('stat-pou');
+      var d = document.getElementById('stat-dex');
+      var ch = document.getElementById('stat-cha');
+      var hp = document.getElementById('stat-hp-total');
+      if (!reg || !f || !c || !t || !i || !p || !d || !ch || !hp) return;
+
+      if (key === 'vasana') {
+        reg.value = 'sartar'; f.value = 16; c.value = 12; t.value = 13; i.value = 14; p.value = 15; d.value = 14; ch.value = 13; hp.value = 13;
+      } else if (key === 'impala') {
+        reg.value = 'impala'; f.value = 12; c.value = 14; t.value = 11; i.value = 13; p.value = 14; d.value = 16; ch.value = 12; hp.value = 13;
+      } else if (key === 'bison') {
+        reg.value = 'bison'; f.value = 17; c.value = 15; t.value = 16; i.value = 11; p.value = 12; d.value = 12; ch.value = 11; hp.value = 17;
+      }
+      updateCharacterSheet();
+    }
+
+    function rollDieNoOnes(sides) {
+      var r = Math.floor(Math.random() * sides) + 1;
+      while (r === 1) {
+        r = Math.floor(Math.random() * sides) + 1;
+      }
+      return r;
+    }
+
+    function rollRandomCharacteristics() {
+      function r3d6() { return rollDieNoOnes(6) + rollDieNoOnes(6) + rollDieNoOnes(6); }
+      function r2d6p6() { return rollDieNoOnes(6) + rollDieNoOnes(6) + 6; }
+
+      var f = document.getElementById('stat-for');
+      var c = document.getElementById('stat-con');
+      var t = document.getElementById('stat-tai');
+      var i = document.getElementById('stat-int');
+      var p = document.getElementById('stat-pou');
+      var d = document.getElementById('stat-dex');
+      var ch = document.getElementById('stat-cha');
+      var hp = document.getElementById('stat-hp-total');
+      if (!f || !c || !t || !i || !p || !d || !ch || !hp) return;
+
+      f.value = r3d6();
+      var conV = r3d6();
+      c.value = conV;
+      t.value = r2d6p6();
+      i.value = r2d6p6();
+      p.value = r3d6();
+      d.value = r3d6();
+      ch.value = r3d6();
+      hp.value = Math.max(8, conV + 1);
+      updateCharacterSheet();
+    }
+
+    function getLocationHpFromTotal(totalHp) {
+      if (totalHp <= 6) return { leg: 2, abd: 2, chest: 3, arm: 1, head: 2 };
+      if (totalHp <= 9) return { leg: 3, abd: 3, chest: 4, arm: 2, head: 3 };
+      if (totalHp <= 12) return { leg: 4, abd: 4, chest: 5, arm: 3, head: 4 };
+      if (totalHp <= 15) return { leg: 5, abd: 5, chest: 6, arm: 4, head: 5 };
+      if (totalHp <= 18) return { leg: 6, abd: 6, chest: 7, arm: 5, head: 6 };
+      if (totalHp <= 21) return { leg: 7, abd: 7, chest: 8, arm: 6, head: 7 };
+      var extra = Math.ceil((totalHp - 21) / 3);
+      return { leg: 7 + extra, abd: 7 + extra, chest: 8 + extra, arm: 6 + extra, head: 7 + extra };
+    }
+
+    function getSpiritCombatDmg(sumPouCha) {
+      if (sumPouCha <= 12) return `1D3`;
+      if (sumPouCha <= 24) return `1D6`;
+      if (sumPouCha <= 32) return `1D6+1`;
+      if (sumPouCha <= 40) return `1D6+3`;
+      if (sumPouCha <= 56) return `2D6+3`;
+      var extra = Math.ceil((sumPouCha - 56) / 16);
+      return `${2 + extra}D6+${3 + extra}`;
+    }
+
+    function updateCharacterSheet() {
+      var reg = document.getElementById('char-region');
+      var fEl = document.getElementById('stat-for');
+      var cEl = document.getElementById('stat-con');
+      var tEl = document.getElementById('stat-tai');
+      var pEl = document.getElementById('stat-pou');
+      var dEl = document.getElementById('stat-dex');
+      var chEl = document.getElementById('stat-cha');
+      var hpEl = document.getElementById('stat-hp-total');
+      if (!reg || !fEl || !cEl || !tEl || !pEl || !dEl || !chEl || !hpEl) return;
+
+      var mod = REGION_MODS[reg.value] || REGION_MODS.sartar;
+      var f = Number(fEl.value) || 10;
+      var c = Number(cEl.value) || 10;
+      var t = Math.max(1, (Number(tEl.value) || 10) + mod.tai);
+      var p = Number(pEl.value) || 10;
+      var d = Math.max(1, (Number(dEl.value) || 10) + mod.dex);
+      var ch = Number(chEl.value) || 10;
+      var hp = Math.max(1, Number(hpEl.value) || 12);
+
+      var avgForCon = Math.round((f + c) / 2);
+      var encMax = Math.min(f, avgForCon);
+      var healRate = c <= 6 ? 1 : (c <= 12 ? 2 : (c <= 18 ? 3 : 3 + Math.ceil((c - 18) / 6)));
+      var spiritDmg = getSpiritCombatDmg(p + ch);
+      var locs = getLocationHpFromTotal(hp);
+
+      var regNote = document.getElementById('char-region-note');
+      if (regNote) {
+        regNote.textContent = `${mod.label} Moyenne FOR/CON = ${avgForCon}, plafonnée à FOR (${f}) → ENC max = ${encMax}.`;
+      }
+
+      var taiDexEl = document.getElementById('derived-tai-dex');
+      var mpEl = document.getElementById('derived-mp');
+      var rpEl = document.getElementById('derived-rp');
+      var encEl = document.getElementById('derived-enc');
+      var healEl = document.getElementById('derived-heal');
+      var spEl = document.getElementById('derived-spirit-dmg');
+      var locBox = document.getElementById('derived-loc-hp');
+
+      if (taiDexEl) taiDexEl.textContent = `TAI ${t} · DEX ${d}`;
+      if (mpEl) mpEl.textContent = `${p} PM (1 PM / 1 h 36)`;
+      if (rpEl) rpEl.textContent = `Max ${ch} PR (3 au départ)`;
+      if (encEl) encEl.textContent = `${encMax} ENC`;
+      if (healEl) healEl.textContent = `${healRate} PV / semaine et par zone`;
+      if (spEl) spEl.textContent = `${spiritDmg} (POU+CHA = ${p + ch})`;
+
+      if (locBox) {
+        locBox.innerHTML = `
+          <div><strong>Tête :</strong> ${locs.head} PV</div>
+          <div><strong>Poitrine :</strong> ${locs.chest} PV</div>
+          <div><strong>Abdomen :</strong> ${locs.abd} PV</div>
+          <div><strong>Bras D / G :</strong> ${locs.arm} / ${locs.arm} PV</div>
+          <div><strong>Jambe D / G :</strong> ${locs.leg} / ${locs.leg} PV</div>
+          <div><strong>Total PV :</strong> ${hp} PV</div>
+        `;
+      }
+
+      /* Sync ENC input convenience */
+      var encMaxInput = document.getElementById('enc-max-input');
+      if (encMaxInput && document.activeElement !== encMaxInput) {
+        encMaxInput.value = encMax;
+        updateEncumbrance();
+      }
+    }
+
+    /* =========================================================================
+       3. JAUGES, RUNES & ENCOMBREMENT
+       ========================================================================= */
+    function updateOpposedRunes(val) {
+      var left = Math.max(0, Math.min(100, Number(val) || 0));
+      var right = 100 - left;
+      var lLbl = document.getElementById('lbl-homme');
+      var rLbl = document.getElementById('lbl-bete');
+      var lBar = document.getElementById('bar-homme');
+      var rBar = document.getElementById('bar-bete');
+      if (lLbl) lLbl.textContent = left;
+      if (rLbl) rLbl.textContent = right;
+      if (lBar) lBar.style.width = `${left}%`;
+      if (rBar) rBar.style.width = `${right}%`;
+    }
+
+    function updateElementalRuneNote() {
+      /* Select itself carries full descriptive text; kept as clean hook */
+    }
+
+    function updateMpRecovery() {
+      var curEl = document.getElementById('mp-current');
+      var maxEl = document.getElementById('mp-max');
+      var out = document.getElementById('mp-recovery-text');
+      if (!curEl || !maxEl || !out) return;
+
+      var cur = Math.max(0, Number(curEl.value) || 0);
+      var mx = Math.max(1, Number(maxEl.value) || 1);
+      if (cur > mx) cur = mx;
+      var missing = mx - cur;
+      var totalMinutes = missing * 96;
+      var hrs = Math.floor(totalMinutes / 60);
+      var mins = totalMinutes % 60;
+
+      if (cur === 0) {
+        out.innerHTML = `<strong>Alerte (0 PM) :</strong> l’aventurier est inconscient jusqu’à récupérer 1 PM (dans 1 h 36). Récupération totale : ${hrs} h ${mins < 10 ? '0' + mins : mins} min.`;
+      } else if (missing === 0) {
+        out.innerHTML = `Réserve complète (${cur} / ${mx} PM).`;
+      } else {
+        out.innerHTML = `${missing} PM à récupérer → récupération complète en <strong>${hrs} h ${mins < 10 ? '0' + mins : mins} min</strong> (1 h 36 par PM).`;
+      }
+    }
+
+    function updateEncumbrance() {
+      var gearEl = document.getElementById('enc-gear');
+      var bagEl = document.getElementById('enc-bag');
+      var maxEl = document.getElementById('enc-max-input');
+      var lunEl = document.getElementById('coin-lunars');
+      var rouEl = document.getElementById('coin-roues');
+      var claEl = document.getElementById('coin-clacks');
+      var bolEl = document.getElementById('coin-bolgs');
+      if (!gearEl || !bagEl || !maxEl || !lunEl || !rouEl || !claEl || !bolEl) return;
+
+      var gear = Math.max(0, Number(gearEl.value) || 0);
+      var bag = Math.max(0, Number(bagEl.value) || 0);
+      var encMax = Math.max(1, Number(maxEl.value) || 1);
+      var lun = Math.max(0, Number(lunEl.value) || 0);
+      var rou = Math.max(0, Number(rouEl.value) || 0);
+      var cla = Math.max(0, Number(claEl.value) || 0);
+      var bol = Math.max(0, Number(bolEl.value) || 0);
+
+      var coinEnc = (lun / 160) + (rou / 100) + (cla / 160) + (bol / 300);
+      var rawTotal = gear + coinEnc;
+      var netTotal = Math.max(0, rawTotal - Math.min(rawTotal, bag));
+      var wealthLunars = lun + (rou * 20);
+
+      var coinsOut = document.getElementById('enc-coins-out');
+      var totalOut = document.getElementById('enc-total-out');
+      var wealthOut = document.getElementById('enc-wealth-out');
+      var badge = document.getElementById('enc-status-badge');
+
+      if (coinsOut) coinsOut.textContent = `${coinEnc.toFixed(2)} ENC`;
+      if (totalOut) totalOut.textContent = `${netTotal.toFixed(2)} / ${encMax} ENC`;
+      if (wealthOut) wealthOut.textContent = `${wealthLunars.toLocaleString('fr-FR')} l`;
+
+      if (badge) {
+        if (netTotal > encMax) {
+          badge.className = 'badge-error';
+          badge.textContent = `Surchargé ! (${netTotal.toFixed(1)} / ${encMax} ENC)`;
+        } else {
+          badge.className = 'badge-emerald';
+          badge.textContent = `Charge : Sans pénalité (${netTotal.toFixed(1)} / ${encMax} ENC)`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       4. MAGIC CALCULATOR
+       ========================================================================= */
+    function updateSpellCalculator(rollVal) {
+      var typeEl = document.getElementById('spell-type');
+      var costEl = document.getElementById('spell-cost');
+      var scoreEl = document.getElementById('spell-rune-score');
+      var boostEl = document.getElementById('spell-boost-pm');
+      if (!typeEl || !costEl || !scoreEl || !boostEl) return;
+
+      var type = typeEl.value;
+      var cost = Math.max(1, Number(costEl.value) || 1);
+      var score = Math.max(5, Math.min(120, Number(scoreEl.value) || 50));
+      var boost = Math.max(0, Number(boostEl.value) || 0);
+
+      var modeLbl = document.getElementById('spell-mode-label');
+      var sumBig = document.getElementById('spell-summary-big');
+      var srBadge = document.getElementById('spell-sr-badge');
+      var detail = document.getElementById('spell-rules-detail');
+      var rollBadge = document.getElementById('spell-roll-result');
+
+      var sr = 1;
+      if (type === 'runique') {
+        sr = 1 + (boost > 1 ? boost - 1 : 0);
+        if (modeLbl) modeLbl.textContent = `Magie runique · Base ${cost} PR`;
+        if (sumBig) sumBig.textContent = `Seuil : ${score} % · RA ${sr}`;
+        if (srBadge) srBadge.textContent = `Effet au Rang d’action ${sr}`;
+        if (detail) detail.textContent = `D100 ≤ ${score} % sur la Rune associée. En cas de réussite critique, les ${cost} PR ne sont pas dépensés. Ajouter ${boost} PM augmente le RA de +1 par PM au-delà du premier.`;
+      } else if (type === 'spirituelle') {
+        sr = 1 + cost + boost;
+        if (modeLbl) modeLbl.textContent = `Magie spirituelle · Base ${cost} PM`;
+        if (sumBig) sumBig.textContent = `Coût : ${cost + boost} PM · Durée 2 min`;
+        if (srBadge) srBadge.textContent = `Sorts spirituels : 1 PM min.`;
+        if (detail) detail.textContent = `Puisé dans le POU (régénéré à 1 PM / 1 h 36). Ne dépassez pas votre limite de CHA en points appris. Durée typique : 2 minutes.`;
+      } else {
+        sr = Math.min(12, 1 + cost + boost);
+        if (modeLbl) modeLbl.textContent = `Sorcellerie · Base ${cost} PM`;
+        if (sumBig) sumBig.textContent = `Techniques requises · ${cost + boost} PM`;
+        if (srBadge) srBadge.textContent = `Rituels longs possibles`;
+        if (detail) detail.textContent = `Exige la compréhension des Runes et des 6 Techniques (Commander, Combiner, Séparer, Invoquer, Dissiper, Drainer). Des rituels dédiés (sans partir à l’aventure) renforcent portée et durée.`;
+      }
+
+      if (typeof rollVal === 'number' && rollBadge) {
+        var t = computeD100Thresholds(score);
+        if (rollVal <= t.crit) {
+          rollBadge.className = 'badge-emerald';
+          rollBadge.textContent = `D100 = ${pad2(rollVal)} : Critique ! (0 PR dépensé)`;
+        } else if (rollVal <= score && rollVal < 96) {
+          rollBadge.className = 'badge-emerald';
+          rollBadge.textContent = `D100 = ${pad2(rollVal)} : Sort réussi !`;
+        } else {
+          rollBadge.className = 'badge-error';
+          rollBadge.textContent = `D100 = ${pad2(rollVal)} : Sort échoué`;
+        }
+      }
+    }
+
+    function castSpellRoll() {
+      var roll = Math.floor(Math.random() * 100) + 1;
+      updateSpellCalculator(roll);
+    }
+
+    function testDivineIntervention() {
+      var pouEl = document.getElementById('stat-pou');
+      var pou = pouEl ? (Number(pouEl.value) || 15) : 15;
+      var roll100 = Math.floor(Math.random() * 100) + 1;
+      var roll10 = Math.floor(Math.random() * 10) + 1;
+      var rollBadge = document.getElementById('spell-roll-result');
+      var detail = document.getElementById('spell-rules-detail');
+      if (rollBadge) {
+        if (roll100 <= pou) {
+          rollBadge.className = 'badge-emerald';
+          rollBadge.textContent = `Initié (${pad2(roll100)} ≤ POU ${pou}) : Exaucé !`;
+        } else {
+          rollBadge.className = 'badge-warning';
+          rollBadge.textContent = `Initié (${pad2(roll100)} > POU ${pou}) : Silence divin`;
+        }
+      }
+      if (detail) {
+        detail.textContent = `Intervention divine — Initié : D100 ≤ POU (${pou}). Prêtre runique : D100 ≤ POU + PR actuels. Seigneur runique : lance 1D10 (tirage d’exemple = ${roll10}).`;
+      }
+    }
+
+    /* =========================================================================
+       5. COMBAT, HIT LOCATIONS & STRIKE RANKS
+       ========================================================================= */
+    var ZONE_NAMES = {
+      tete: { id: 'zone-tete', label: `Tête`, vital: true },
+      poitrine: { id: 'zone-poitrine', label: `Poitrine`, vital: true },
+      abdomen: { id: 'zone-abdomen', label: `Abdomen`, vital: true },
+      brasD: { id: 'zone-bras-d', label: `Bras droit`, vital: false },
+      brasG: { id: 'zone-bras-g', label: `Bras gauche`, vital: false },
+      jambeD: { id: 'zone-jambe-d', label: `Jambe droite`, vital: false },
+      jambeG: { id: 'zone-jambe-g', label: `Jambe gauche`, vital: false }
+    };
+
+    function selectBodyZone(zoneKey) {
+      var sel = document.getElementById('wound-zone-select');
+      if (sel && sel.value !== zoneKey) sel.value = zoneKey;
+
+      Object.keys(ZONE_NAMES).forEach(function(k) {
+        var el = document.getElementById(ZONE_NAMES[k].id);
+        if (el) {
+          if (k === zoneKey) el.classList.add('is-selected');
+          else el.classList.remove('is-selected');
+        }
+      });
+      updateWoundSimulator();
+    }
+
+    function updateWoundSimulator() {
+      var zoneSel = document.getElementById('wound-zone-select');
+      var paEl = document.getElementById('wound-pa');
+      var locHpEl = document.getElementById('wound-loc-hp');
+      var rawEl = document.getElementById('wound-raw-dmg');
+      var totEl = document.getElementById('wound-total-hp');
+      if (!zoneSel || !paEl || !locHpEl || !rawEl || !totEl) return;
+
+      var zKey = zoneSel.value;
+      var zInfo = ZONE_NAMES[zKey] || ZONE_NAMES.poitrine;
+      var pa = Math.max(0, Number(paEl.value) || 0);
+      var locHp = Math.max(1, Number(locHpEl.value) || 1);
+      var raw = Math.max(0, Number(rawEl.value) || 0);
+      var totalHp = Math.max(1, Number(totEl.value) || 1);
+
+      var net = Math.max(0, raw - pa);
+      /* Limb cap: max 2x location HP lost to total HP from a single blow */
+      var totalLoss = zInfo.vital ? net : Math.min(net, locHp * 2);
+      var remainingTotal = totalHp - totalLoss;
+
+      var netEl = document.getElementById('wound-net-dmg');
+      var impEl = document.getElementById('wound-total-impact');
+      var conEl = document.getElementById('wound-consequence-text');
+      var sevBadge = document.getElementById('wound-severity-badge');
+
+      if (netEl) netEl.textContent = `${net} points (après ${pa} PA)`;
+      if (impEl) {
+        var capNote = (!zInfo.vital && net > locHp * 2) ? ` (plafonné à 2× PV = ${totalLoss})` : ``;
+        impEl.textContent = `${totalHp} → ${remainingTotal} PV restants${capNote}`;
+      }
+
+      /* Toggle SVG critical color */
+      Object.keys(ZONE_NAMES).forEach(function(k) {
+        var el = document.getElementById(ZONE_NAMES[k].id);
+        if (el) {
+          if (k === zKey && net >= locHp) el.classList.add('is-critical-wound');
+          else el.classList.remove('is-critical-wound');
+        }
+      });
+
+      var txt = '';
+      var badgeText = 'Blessure légère';
+      var badgeCls = 'badge-emerald';
+
+      if (net === 0) {
+        txt = `L’armure (${pa} PA) absorbe entièrement le coup ! Aucun dégât subi.`;
+      } else if (net < locHp) {
+        txt = `Blessure mineure (${net} / ${locHp} PV en ${zInfo.label}) : l’aventurier reste capable de combattre. Notez cette blessure séparément pour les Premiers soins.`;
+      } else if (net >= locHp * 3) {
+        badgeCls = 'badge-error';
+        if (zInfo.vital) {
+          badgeText = 'Mort immédiate (≥ 3× PV)';
+          txt = `<strong>Dégâts ≥ 3× PV (${net} ≥ ${locHp * 3}) à ${zInfo.label} :</strong> le personnage meurt immédiatement.`;
+        } else {
+          badgeText = 'Membre tranché (≥ 3× PV)';
+          txt = `<strong>Dégâts ≥ 3× PV (${net} ≥ ${locHp * 3}) au ${zInfo.label} :</strong> membre tranché ou définitivement estropié, hors combat (perte totale plafonnée à ${locHp * 2} PV). Nécessite Soins 6 en 10 min avec le membre sectionné ou <em>Régénérer un membre</em>.`;
+        }
+      } else if (net >= locHp * 2) {
+        badgeCls = 'badge-error';
+        if (zInfo.vital) {
+          badgeText = 'Inconscient · −1 PV/round';
+          txt = `<strong>Dégâts ≥ 2× PV (${net} ≥ ${locHp * 2}) à ${zInfo.label} :</strong> l’aventurier tombe inconscient et perd <strong>1 PV par round</strong> jusqu’à recevoir les Premiers soins ou un soin magique.`;
+        } else {
+          badgeText = 'Membre neutralisé (≥ 2× PV)';
+          txt = `<strong>Dégâts ≥ 2× PV (${net} ≥ ${locHp * 2}) au ${zInfo.label} :</strong> état de choc, hors combat jusqu’aux soins (la perte aux PV totaux ne peut dépasser ${locHp * 2} PV sur ce coup).`;
+        }
+      } else {
+        badgeCls = 'badge-warning';
+        badgeText = `Zone handicapée (≥ 1× PV)`;
+        if (zKey === 'jambeD' || zKey === 'jambeG') {
+          txt = `<strong>Jambe inutilisable :</strong> l’aventurier s’effondre et ne peut rien faire d’autre ce round. Aux rounds suivants au sol : attaques ÷ 2, parades intactes, les ennemis gagnent <strong>+40 %</strong> à l’attaque.`;
+        } else if (zKey === 'abdomen') {
+          txt = `<strong>Abdomen hors d’usage :</strong> les deux jambes deviennent inutilisables, l’aventurier tombe au sol et reste hors combat jusqu’aux soins.`;
+        } else if (zKey === 'poitrine') {
+          txt = `<strong>Poitrine perforée :</strong> l’aventurier est hors combat, tombe au sol en crachant du sang et mourra d’hémorragie dans les <strong>10 minutes</strong> sans secours.`;
+        } else if (zKey === 'tete') {
+          txt = `<strong>Trauma crânien :</strong> l’aventurier tombe inconscient et doit recevoir les Premiers soins ou un soin magique dans les <strong>5 minutes</strong> (1 tour complet) ou mourir.`;
+        } else {
+          txt = `<strong>Bras inutilisable :</strong> l’aventurier lâche ce qu’il tenait mais reste debout et peut combattre avec tout membre encore valide.`;
+        }
+      }
+
+      if (remainingTotal <= 0) {
+        txt += ` <strong>PV totaux ≤ 0 :</strong> mort à la fin du round sans soin ramenant les PV au-dessus de 0 !`;
+        badgeCls = 'badge-error';
+        badgeText = 'Agonie mortelle (≤ 0 PV)';
+      } else if (remainingTotal <= 2) {
+        txt += ` <strong>PV totaux à ${remainingTotal} :</strong> l’aventurier sombre dans l’inconscience.`;
+      }
+
+      if (conEl) conEl.innerHTML = txt;
+      if (sevBadge) {
+        sevBadge.className = badgeCls;
+        sevBadge.textContent = badgeText;
+      }
+    }
+
+    function updateStrikeRankTrack() {
+      var pmEl = document.getElementById('sr-rune-pm');
+      var meleeEl = document.getElementById('sr-melee');
+      var track = document.getElementById('sr-track');
+      if (!pmEl || !meleeEl || !track) return;
+
+      var pm = Math.max(0, Number(pmEl.value) || 0);
+      var runeSr = Math.min(12, 1 + (pm > 1 ? pm - 1 : 0));
+      var meleeSr = Math.max(1, Math.min(12, Number(meleeEl.value) || 1));
+
+      var html = '';
+      for (var i = 1; i <= 12; i++) {
+        var isRune = (i === runeSr);
+        var isMelee = (i === meleeSr);
+        var cls = isRune && isMelee ? 'has-both' : (isRune ? 'has-rune' : (isMelee ? 'has-melee' : ''));
+        var tag = isRune && isMelee ? 'Sort+Coup' : (isRune ? 'Runique' : (isMelee ? 'Mêlée' : '—'));
+        html += `<div class="sr-cell ${cls}"><span>RA ${i}</span><span style="font-size:0.6875rem;">${tag}</span></div>`;
+      }
+      track.innerHTML = html;
+    }
+
+    /* =========================================================================
+       6. ENVIRONMENTAL HAZARDS SIMULATOR
+       ========================================================================= */
+    var currentHazardMode = 'cold';
+
+    function selectHazardMode(mode) {
+      currentHazardMode = mode;
+      var btnCold = document.getElementById('btn-haz-cold');
+      var btnWater = document.getElementById('btn-haz-water');
+      var btnDis = document.getElementById('btn-haz-disease');
+      if (btnCold) btnCold.classList.toggle('is-active', mode === 'cold');
+      if (btnWater) btnWater.classList.toggle('is-active', mode === 'water');
+      if (btnDis) btnDis.classList.toggle('is-active', mode === 'disease');
+
+      var pCold = document.getElementById('haz-panel-cold');
+      var pWater = document.getElementById('haz-panel-water');
+      var pDis = document.getElementById('haz-panel-disease');
+      if (pCold) { pCold.hidden = mode !== 'cold'; pCold.style.display = mode === 'cold' ? 'flex' : 'none'; }
+      if (pWater) { pWater.hidden = mode !== 'water'; pWater.style.display = mode === 'water' ? 'flex' : 'none'; }
+      if (pDis) { pDis.hidden = mode !== 'disease'; pDis.style.display = mode === 'disease' ? 'flex' : 'none'; }
+
+      var badge = document.getElementById('hazard-status-badge');
+      if (badge) {
+        if (mode === 'cold') badge.textContent = `Scénario : Froid & Blizzard`;
+        else if (mode === 'water') badge.textContent = `Scénario : Flots & Courants`;
+        else badge.textContent = `Scénario : Maladie (Poumon tonnerre)`;
+      }
+      computeHazardOutcome();
+    }
+
+    function computeHazardOutcome() {
+      var out = document.getElementById('hazard-output-area');
+      if (!out) return;
+
+      if (currentHazardMode === 'cold') {
+        var tempEl = document.getElementById('haz-temp');
+        var gearEl = document.getElementById('haz-gear');
+        var forEl = document.getElementById('haz-for');
+        var windEl = document.getElementById('haz-wind');
+        if (!tempEl || !gearEl || !forEl || !windEl) return;
+
+        var isNight = tempEl.value === 'night';
+        var prot = Number(gearEl.value) || 0;
+        var pFor = Number(forEl.value) || 12;
+        var wFor = Number(windEl.value) || 0;
+        var resistChance = 50 + (pFor - wFor) * 5;
+        var maxDmg = isNight ? 6 : 3;
+        var netMax = Math.max(0, maxDmg - prot);
+        var sightPen = isNight ? `-70 % (-20 % blizzard, -50 % nuit)` : `-20 % (blizzard)`;
+
+        out.innerHTML = `
+          <div class="kicker">Bilan d’exposition hivernale</div>
+          <div class="result-big tabular">0 à ${netMax} PV / heure</div>
+          <div class="metric-pair"><span>Dégâts bruts / Protection</span><strong class="tabular">${isNight ? '1D6 (−30 °C)' : '1D3 (−20 °C)'} − ${prot} pts</strong></div>
+          <div class="metric-pair"><span>Tenir face aux rafales (FOR vs Vent)</span><strong class="tabular">${resistChance <= 0 ? '0 %' : resistChance + ' %'}</strong></div>
+          <div class="metric-pair"><span>Malus Tir / Observation &amp; Pister</span><strong class="tabular">-50 % tir · ${sightPen}</strong></div>
+        `;
+      } else if (currentHazardMode === 'water') {
+        var dexEl = document.getElementById('haz-dex');
+        var swimEl = document.getElementById('haz-swim');
+        var runeEl = document.getElementById('haz-rune-water');
+        if (!dexEl || !swimEl || !runeEl) return;
+
+        var dex = Number(dexEl.value) || 10;
+        var swim = Number(swimEl.value) || 15;
+        var rw = Number(runeEl.value) || 50;
+
+        out.innerHTML = `
+          <div class="kicker">Bilan de crue &amp; submersion</div>
+          <div class="result-big tabular">Esquive : ${Math.min(95, dex * 5)} %</div>
+          <div class="metric-pair"><span>Éviter la vague (Observation ou DEX×5)</span><strong class="tabular">${dex * 5} %</strong></div>
+          <div class="metric-pair"><span>Sortir du courant (Nage, sinon 1D6/round)</span><strong class="tabular">${swim} % (selon ENC)</strong></div>
+          <div class="metric-pair"><span>Survie à 0 PV (Test de Rune Eau/Air)</span><strong class="tabular">${rw} %</strong></div>
+        `;
+      } else {
+        var conEl = document.getElementById('haz-con');
+        var puiEl = document.getElementById('haz-pui');
+        var sevEl = document.getElementById('haz-sev');
+        if (!conEl || !puiEl || !sevEl) return;
+
+        var con = Number(conEl.value) || 10;
+        var pui = Number(puiEl.value) || 10;
+        var sev = sevEl.value;
+        var conChance = Math.min(95, con * 5);
+        var diseaseWin = 50 + (pui - con) * 5;
+
+        out.innerHTML = `
+          <div class="kicker">Bilan pathologique &amp; résistance</div>
+          <div class="result-big tabular">Crise : ${diseaseWin <= 0 ? '0' : diseaseWin} %</div>
+          <div class="metric-pair"><span>Jet quotidien de résistance (CON × 5)</span><strong class="tabular">${conChance} %</strong></div>
+          <div class="metric-pair"><span>PUI ${pui} contre CON ${con} par crise</span><strong class="tabular">${diseaseWin} % → ${pui} PV perdus si échec</strong></div>
+          <div class="metric-pair"><span>Nombre de crises (${sev})</span><strong class="tabular">À 0 PV : éclatement contagieux (3 m)</strong></div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       7. INITIALIZATION & SCROLL REVEAL
+       ========================================================================= */
+    function initPage() {
+      updateD100View();
+      updateResistanceView();
+      updateCharacterSheet();
+      updateOpposedRunes(75);
+      updateMpRecovery();
+      updateEncumbrance();
+      updateSpellCalculator();
+      updateWoundSimulator();
+      updateStrikeRankTrack();
+      selectHazardMode('cold');
+
+      if ('IntersectionObserver' in window) {
+        var items = document.querySelectorAll('.reveal-item');
+        var obs = new IntersectionObserver(function(entries, observer) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('is-pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        items.forEach(function(el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top > window.innerHeight) {
+            el.classList.add('is-pending');
+            obs.observe(el);
+          }
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d2716d292a1037',t:'MTc5NzgwOTUxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d2716d292a1037',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

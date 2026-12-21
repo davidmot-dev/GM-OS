@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Manuel de terrain Delta Green — Système d100, Psyché, Létalité et Hypergéométrie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Additional harmonized tokens */
+      --surface-tag: #f5e6c4;
+      --border-secondary-btn: #c8c4b8;
+      --surface-error-tint: #fdf2f1;
+      --surface-positive-tint: #eef6f2;
+      --surface-secondary-tint: #edf4f7;
+      --data-1-alpha: rgba(31, 78, 95, 0.14);
+      --data-4-alpha: rgba(184, 74, 57, 0.14);
+
+      /* 3. Shared foundation tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Defining Briefing treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.07;
+      margin-bottom: var(--space-md);
+      max-width: 22ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 62ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      margin-bottom: var(--space-sm);
+    }
+    .section-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 66ch;
+      margin-bottom: var(--space-lg);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-sm);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.06em;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-compact {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value,
+    .figure-card-compact .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Quick navigation strip */
+    .briefing-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-sm);
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      padding: var(--space-md) 0;
+      margin-top: var(--space-md);
+    }
+    .nav-anchor {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+    .nav-anchor:hover {
+      background-color: var(--surface-container);
+    }
+    .nav-anchor-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Hero summary row */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .golden-rule-quote {
+      border-left: 3px solid var(--primary-container);
+      padding-left: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.1875rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: var(--space-md) 0;
+    }
+
+    /* Two-column narrative + interactive layout (asymmetric) */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout-wide-left {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--surface-tag);
+      color: var(--tertiary);
+    }
+    .tag-secondary {
+      background: var(--surface-secondary-tint);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--surface-positive-tint);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--surface-error-tint);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
+      padding: 0.625rem 1.05rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-secondary-btn);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .control-value {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    input[type="number"],
+    select {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-secondary-btn);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: 2rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 28px;
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+    }
+    tbody td {
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive specific visuals */
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-md);
+    }
+    .sim-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+    }
+
+    /* Probability Bar for d100 */
+    .prob-track {
+      position: relative;
+      height: 28px;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      margin: var(--space-md) 0 var(--space-xs);
+    }
+    .prob-seg-crit {
+      background: var(--primary-container);
+      height: 100%;
+    }
+    .prob-seg-succ {
+      background: var(--data-1);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .prob-seg-fail {
+      background: var(--surface-container-high);
+      height: 100%;
+      flex-grow: 1;
+    }
+    .prob-seg-fumble {
+      background: var(--data-4);
+      height: 100%;
+    }
+    .prob-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--on-surface);
+      transform: translateX(-50%);
+      transition: left var(--dur-short) var(--ease-out);
+      z-index: 2;
+    }
+    .prob-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Dice display */
+    .dice-result-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .d100-badge {
+      flex-shrink: 0;
+      width: 78px;
+      height: 78px;
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .d100-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .d100-sub {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Derived stats grid */
+    .stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-top: 2px solid var(--outline);
+    }
+    .stat-tile.stat-alert {
+      border-top-color: var(--error);
+      background: var(--surface-error-tint);
+    }
+    .stat-tile.stat-ok {
+      border-top-color: var(--secondary);
+    }
+    .stat-tile-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .stat-tile-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2.1rem;
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-tile-sub {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* SAN Bar */
+    .san-meter-wrap {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .san-bar-outer {
+      position: relative;
+      height: 20px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .san-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .san-bar-fill.danger {
+      background: var(--data-4);
+    }
+    .bp-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--primary-container);
+      outline: 1px solid var(--outline);
+      z-index: 2;
+      transition: left var(--dur-short) var(--ease-out);
+    }
+
+    /* Stat input grid */
+    .carac-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Step list */
+    .rule-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .rule-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .rule-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Status feedback banner */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      margin-top: var(--space-md);
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-secondary-tint);
+    }
+    .status-banner.error {
+      border-left-color: var(--error);
+      background: var(--surface-error-tint);
+    }
+    .status-banner.positive {
+      border-left-color: var(--positive);
+      background: var(--surface-positive-tint);
+    }
+    .status-banner.warning {
+      border-left-color: var(--tertiary);
+      background: var(--surface-tag);
+    }
+
+    /* Chart container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      margin-top: var(--space-md);
+    }
+
+    /* Collapsible details */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    details.dossier-details summary {
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    details.dossier-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.dossier-details[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    /* Hypergeometry jargon display */
+    .equation-card {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      margin-top: var(--space-md);
+    }
+    .equation-tag {
+      color: var(--primary-container);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .equation-text {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-layout,
+      .split-layout-wide-left,
+      .dossier-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .carac-grid,
+      .card-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .dice-result-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- EN-TÊTE DOSSIER -->
+    <header class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BRIEFING RÈGLES</span>
+          <span class="dossier-meta">AGENCE CLANDESTINE // SYSTÈME D100 // LECTURE ~ 8 MIN</span>
+        </div>
+        <span class="dossier-meta">MANUEL DE L’AGENT &amp; PROTOCOLE BLACKSAT</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">Comprendre les règles de Delta Green : survie, psyché et Inconcevable</h1>
+          <p class="standfirst">
+            Dans Delta Green, la mécanique de jeu ne sert pas à fabriquer des héros : elle mesure ce qu’il vous reste d’humanité, de sang-froid et de liens sociaux à mesure que l’opération dégénère.
+          </p>
+          <p>
+            Organe clandestin du gouvernement fédéral des États-Unis, Delta Green poursuit un mandat invariable : enquêter sur les phénomènes relevant de l’Inconcevable, y mettre un terme en exposant le moins possible les Agents, sauver des vies, puis tout maquiller afin de préserver le secret absolu. Ce guide interactif synthétise l’architecture complète des règles — du jet de pourcentage aux équations destructrices de l’hypergéométrie.
+          </p>
+          <blockquote class="golden-rule-quote">
+            « Mieux vaut parfois en savoir juste assez pour que le boulot soit fait, et rien de plus. C’est la règle d’or de Delta Green. »
+          </blockquote>
+        </div>
+
+        <aside class="aside-box">
+          <span class="aside-label">Principes fondamentaux</span>
+          <ul class="rule-list">
+            <li>
+              <span class="index-num">01</span>
+              <span><strong>Agent vs Officier Traitant</strong> : « Agent » (avec majuscule) désigne le personnage d’un joueur ; l’Officier Traitant anime la partie et arbitre quand lancer les dés.</span>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <span><strong>Priorité au terrain</strong> : pour Delta Green, la mission passe toujours avant la carrière, la légalité ou la vie privée d’un Agent.</span>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <span><strong>La violence a un coût</strong> : chaque affrontement ou exposition surnaturelle menace autant la raison et la famille de l’Agent que ses points de vie.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <nav class="briefing-nav" aria-label="Sommaire des chapitres">
+        <a class="nav-anchor" href="#sec-d100">
+          <span class="index-num">01</span>
+          <span class="nav-anchor-title">Résolution au d100</span>
+        </a>
+        <a class="nav-anchor" href="#sec-attributs">
+          <span class="index-num">02</span>
+          <span class="nav-anchor-title">Attributs &amp; Rupture</span>
+        </a>
+        <a class="nav-anchor" href="#sec-attaches">
+          <span class="index-num">03</span>
+          <span class="nav-anchor-title">Attaches &amp; Érosion</span>
+        </a>
+        <a class="nav-anchor" href="#sec-combat">
+          <span class="index-num">04</span>
+          <span class="nav-anchor-title">Combat &amp; Létalité</span>
+        </a>
+        <a class="nav-anchor" href="#sec-hyper">
+          <span class="index-num">05</span>
+          <span class="nav-anchor-title">Hypergéométrie</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01 : RÉSOLUTION AU D100 -->
+    <section id="sec-d100" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 01</span>
+          <span class="dossier-meta">TESTS DE COMPÉTENCE, CRITIQUES, MODIFICATEURS &amp; OPPOSITIONS</span>
+        </div>
+        <span class="index-num">01</span>
+      </div>
+
+      <h2 class="section-title">Un jet de d100 doit rester inférieur ou égal à votre score</h2>
+      <p class="section-standfirst">
+        L’Officier Traitant ne demande les dés que lorsque l’action est incertaine ou désespérée ; en dehors des urgences, la valeur brute de compétence suffit.
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <p>
+            Pour résoudre un test, on lance deux dés à dix faces (<code>1D100</code>) : l’un donne les dizaines, l’autre les unités, afin d’obtenir un nombre compris entre <code>01</code> et <code>00</code> (qui vaut <code>100</code>). La règle centrale est simple : <strong>obtenir un résultat inférieur ou égal (≤)</strong> au score visé indique une réussite ; tout résultat strictement supérieur est un échec.
+          </p>
+
+          <h3 class="subhead">Les quatre issues possibles</h3>
+          <ul class="rule-list">
+            <li>
+              <span class="tag">Critique</span>
+              <span><strong>Réussite critique</strong> : obtenir <code>01</code> ou tout double (<code>11</code>, <code>22</code>, <code>33</code>…) inférieur ou égal au score. L’action réussit deux fois mieux : dégâts doublés en combat, temps divisé par deux ou révélations multiples en enquête.</span>
+            </li>
+            <li>
+              <span class="tag tag-secondary">Réussite</span>
+              <span><strong>Réussite ordinaire</strong> : tout résultat <code>≤</code> au score modifié (hors <code>01</code> et doubles).</span>
+            </li>
+            <li>
+              <span class="tag tag-secondary">Échec</span>
+              <span><strong>Échec ordinaire</strong> : tout résultat <code>&gt;</code> au score modifié (hors <code>00</code> et doubles).</span>
+            </li>
+            <li>
+              <span class="tag tag-error">Fumble</span>
+              <span><strong>Échec critique</strong> : obtenir <code>00</code> (100) ou tout double supérieur au score (ex. <code>55</code> avec 50 % en combat : arme enrayée pour <code>1D4</code> tours, arme lâchée, chute ou tir sur un allié).</span>
+            </li>
+          </ul>
+
+          <h3 class="subhead">Modificateurs, tests × 5 et oppositions</h3>
+          <p>
+            Les circonstances favorables ou défavorables appliquent typiquement un modificateur de <strong>±20 % ou ±40 %</strong> au seuil de réussite (par exemple <code>+20 %</code> en Droit ou Persuasion ciblée, <code>-20 %</code> pour obtenir du matériel réglementé coûteux). Quand aucune compétence ne s’applique, on teste une caractéristique multipliée par 5 (<code>INT × 5</code>, <code>CHA × 5</code>, <code>DEX × 5</code>, <code>CON × 5</code>).
+          </p>
+          <p>
+            Lors d’une <strong>opposition</strong> entre deux protagonistes, chacun effectue son test : si un seul réussit, il l’emporte. Si les deux réussissent, la réussite critique prime sur la réussite ordinaire, et à niveau égal, <strong>le jet réussi le plus élevé</strong> l’emporte.
+          </p>
+
+          <details class="dossier-details">
+            <summary>
+              <span>Seuils sans jet : quand la compétence suffit</span>
+              <span class="index-num">BARÈME</span>
+            </summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Niveau requis</th>
+                    <th>Score</th>
+                    <th>Signification concrète</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Amateur</td>
+                    <td class="num">20 %</td>
+                    <td>Un minimum de pratique sur le terrain.</td>
+                  </tr>
+                  <tr>
+                    <td>Bases</td>
+                    <td class="num">30 %</td>
+                    <td>Connaître les bases ou première année d’études.</td>
+                  </tr>
+                  <tr>
+                    <td>Expérimenté</td>
+                    <td class="num">40 %</td>
+                    <td>Des années d’expérience (ou combinaison de deux compétences à 40 % pour atteindre un seuil de 60 %).</td>
+                  </tr>
+                  <tr>
+                    <td>Expert</td>
+                    <td class="num">60 %</td>
+                    <td>Des décennies d’expérience ou un niveau doctorat.</td>
+                  </tr>
+                  <tr>
+                    <td>Sommité</td>
+                    <td class="num">80 %</td>
+                    <td>L’œuvre d’une vie entière.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- INTERACTIF 01 : SIMULATEUR D100 -->
+        <div class="figure-card">
+          <div class="sim-header">
+            <h3 class="sim-title">Simulateur de résolution d100</h3>
+            <span class="tag tag-secondary">TEST INTERACTIF</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="control-label" for="d100-skill">
+                <span>Compétence de base</span>
+                <span class="control-value" id="d100-skill-lbl">50 %</span>
+              </label>
+              <input type="range" id="d100-skill" min="5" max="95" value="50" oninput="syncD100SkillSlider(this.value)">
+              <input type="number" id="d100-skill-num" min="5" max="95" value="50" aria-label="Score numérique de compétence" oninput="syncD100SkillNumber(this.value)">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="d100-mod">Modificateur circonstanciel</label>
+              <select id="d100-mod" onchange="updateD100Preview()">
+                <option value="-40">-40 % (Handicap majeur)</option>
+                <option value="-20">-20 % (Situation difficile)</option>
+                <option value="0" selected>0 % (Standard)</option>
+                <option value="20">+20 % (Avantage tactique)</option>
+                <option value="40">+40 % (Avantage décisif)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <label class="checkbox-row">
+              <input type="checkbox" id="d100-opposed-toggle" onchange="toggleOpposedControls()">
+              <span>Activer un test en opposition (vs adversaire)</span>
+            </label>
+            <div id="d100-opp-wrap" style="display: none; margin-top: var(--space-sm);">
+              <div class="control-group">
+                <label class="control-label" for="d100-opp-skill">
+                  <span>Compétence de l’adversaire</span>
+                  <span class="control-value" id="d100-opp-lbl">45 %</span>
+                </label>
+                <input type="range" id="d100-opp-skill" min="5" max="95" value="45" oninput="updateOpposedLabel(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Barre de probabilité -->
+          <div class="prob-track" aria-hidden="true">
+            <div class="prob-seg-crit" id="prob-crit" style="width: 5%;"></div>
+            <div class="prob-seg-succ" id="prob-succ" style="width: 45%;"></div>
+            <div class="prob-seg-fail" id="prob-fail"></div>
+            <div class="prob-seg-fumble" id="prob-fumble" style="width: 6%;"></div>
+            <div class="prob-marker" id="prob-marker" style="left: 50%; display: none;"></div>
+          </div>
+          <div class="prob-legend">
+            <span><span class="legend-dot" style="background: var(--primary-container);"></span>Critique (<span id="crit-count-lbl">5</span> %)</span>
+            <span><span class="legend-dot" style="background: var(--data-1);"></span>Seuil final : <strong id="final-target-lbl">50 %</strong></span>
+            <span><span class="legend-dot" style="background: var(--data-4);"></span>Échec critique (<span id="fumble-count-lbl">6</span> %)</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="control-label" for="d100-manual">Tester un résultat précis (01–100)</label>
+              <input type="number" id="d100-manual" min="1" max="100" value="33" oninput="evaluateManualD100(this.value)">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="rollD100()">Lancer 1D100</button>
+              <button type="button" class="btn btn-secondary" onclick="testSampleD100(100)">Simuler 00</button>
+            </div>
+          </div>
+
+          <div class="dice-result-box" id="d100-output" aria-live="polite">
+            <div class="d100-badge">
+              <span class="d100-num" id="d100-roll-val">33</span>
+              <span class="d100-sub" id="d100-roll-dice">30 + 3</span>
+            </div>
+            <div>
+              <span class="tag" id="d100-verdict-tag">Réussite critique</span>
+              <p style="margin-top: var(--space-xs); font-size: 0.9375rem;" id="d100-verdict-desc">
+                Double (33) inférieur ou égal au seuil de 50 % : l’action réussit avec une efficacité doublée.
+              </p>
+              <p style="margin-top: var(--space-xs); font-size: 0.875rem; color: var(--secondary);" id="d100-opp-desc"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 : CARACTÉRISTIQUES ET ATTRIBUTS DÉRIVÉS -->
+    <section id="sec-attributs" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 02</span>
+          <span class="dossier-meta">POINTS DE VIE, VOLONTÉ, SANTÉ MENTALE &amp; SEUIL DE RUPTURE</span>
+        </div>
+        <span class="index-num">02</span>
+      </div>
+
+      <h2 class="section-title">Quatre attributs dérivés chiffrent la résistance du corps et de l’esprit</h2>
+      <p class="section-standfirst">
+        Un Agent se bâtit sur six caractéristiques (72 points à répartir ou six tirages de 4D6 en gardant les trois meilleurs dés), dont découlent directement ses réserves vitales.
+      </p>
+
+      <div class="split-layout-wide-left">
+        <!-- INTERACTIF 02 : CALCULATEUR D'AGENT -->
+        <div class="figure-card">
+          <div class="sim-header">
+            <h3 class="sim-title">Calculateur d’attributs &amp; Seuil de Rupture</h3>
+            <span class="tag tag-secondary">SIMULATEUR</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary" onclick="loadAgentPreset('louis')">Exemple du manuel (Louis)</button>
+            <button type="button" class="btn btn-secondary" onclick="loadAgentPreset('nasa')">Spécialiste NASA</button>
+            <button type="button" class="btn btn-secondary" onclick="loadAgentPreset('medecin')">Médecin de mission</button>
+          </div>
+
+          <div class="carac-grid">
+            <div class="control-group">
+              <label class="control-label" for="stat-for">FOR</label>
+              <input type="number" id="stat-for" min="3" max="18" value="7" oninput="recalcAgentStats()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="stat-con">CON</label>
+              <input type="number" id="stat-con" min="3" max="18" value="14" oninput="recalcAgentStats()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="stat-dex">DEX</label>
+              <input type="number" id="stat-dex" min="3" max="18" value="11" oninput="recalcAgentStats()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="stat-int">INT</label>
+              <input type="number" id="stat-int" min="3" max="18" value="13" oninput="recalcAgentStats()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="stat-pou">POU</label>
+              <input type="number" id="stat-pou" min="3" max="18" value="12" oninput="recalcAgentStats()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="stat-cha">CHA</label>
+              <input type="number" id="stat-cha" min="3" max="18" value="10" oninput="recalcAgentStats()">
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-sm);">
+            <label class="checkbox-row">
+              <input type="checkbox" id="opt-unnatural-vet" onchange="recalcAgentStats()">
+              <span>Appliquer « Ce qu’aucun humain ne devrait savoir » (-POU en SAN, +10 % Inconcevable, +20 % Occultisme)</span>
+            </label>
+          </div>
+
+          <div class="card-grid-2" style="margin-top: var(--space-md);">
+            <div class="stat-tile stat-ok">
+              <div class="stat-tile-label">Points de Vie (PV)</div>
+              <div class="stat-tile-val" id="out-pv">11</div>
+              <div class="stat-tile-sub">⌈(FOR + CON) / 2⌉ · K.-O. à 2 · Mort à 0</div>
+            </div>
+            <div class="stat-tile stat-ok">
+              <div class="stat-tile-label">Volonté (VOL)</div>
+              <div class="stat-tile-val" id="out-vol">12</div>
+              <div class="stat-tile-sub">= POU · Effondrement à 2 · K.-O. à 0</div>
+            </div>
+            <div class="stat-tile stat-ok" id="tile-san">
+              <div class="stat-tile-label">Santé Mentale (SAN)</div>
+              <div class="stat-tile-val" id="out-san">60</div>
+              <div class="stat-tile-sub" id="out-san-sub">Départ = POU × 5 (60) · Folie à 0</div>
+            </div>
+            <div class="stat-tile stat-ok" id="tile-bp">
+              <div class="stat-tile-label">Seuil de Rupture</div>
+              <div class="stat-tile-val" id="out-bp">48</div>
+              <div class="stat-tile-sub" id="out-bp-sub">SAN - POU · Troubles cumulés : <span id="out-disorders">0</span></div>
+            </div>
+          </div>
+
+          <!-- Barre SAN interactive -->
+          <div class="san-meter-wrap">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: 0.78rem;">
+              <span>SAN actuelle : <strong id="san-meter-cur">60</strong> / <span id="san-meter-max">60</span></span>
+              <span>Prochain Seuil de Rupture : <strong id="san-meter-bp">48</strong></span>
+            </div>
+            <div class="san-bar-outer" aria-hidden="true">
+              <div class="san-bar-fill" id="san-bar-fill" style="width: 100%;"></div>
+              <div class="bp-marker" id="san-bp-marker" style="left: 80%;"></div>
+            </div>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="applySanShock(4)">Subir choc (-4 SAN)</button>
+              <button type="button" class="btn btn-secondary" onclick="applySanShock(8)">Trauma lourd (-8 SAN)</button>
+              <button type="button" class="btn btn-secondary" onclick="resetSanSim()">Réinitialiser SAN</button>
+            </div>
+            <div class="status-banner" id="san-sim-msg" aria-live="polite">
+              Total des caractéristiques : <strong id="stat-sum">67</strong> / 72 points recommandés. Cliquez sur « Subir choc » pour observer le déclenchement et la réinitialisation du Seuil de Rupture.
+            </div>
+          </div>
+        </div>
+
+        <!-- PROSE EXPLICATIVE SECTION 02 -->
+        <div>
+          <p>
+            Chaque attribut dérivé obéit à une formule arithmétique stricte et possède ses propres seuils d’alerte avant la perte totale du personnage :
+          </p>
+          <ul class="rule-list">
+            <li>
+              <span class="index-num">PV</span>
+              <div>
+                <strong>Points de Vie = (FOR + CON) / 2, arrondi à l’entier supérieur.</strong><br>
+                À <strong>2 PV</strong>, l’Agent perd connaissance ; à <strong>0 PV</strong>, il meurt. La récupération passe par le repos et les soins médicaux.
+              </div>
+            </li>
+            <li>
+              <span class="index-num">VOL</span>
+              <div>
+                <strong>Points de Volonté = POU.</strong><br>
+                La Volonté sert à réprimer les symptômes d’un trouble, résister à l’épuisement ou à un interrogatoire, alimenter un phénomène inconcevable ou dévier une perte de SAN vers une Attache. À <strong>2 VOL</strong>, effondrement émotionnel ; à <strong>0 VOL</strong>, perte de connaissance.
+              </div>
+            </li>
+            <li>
+              <span class="index-num">SAN</span>
+              <div>
+                <strong>Santé Mentale = POU × 5.</strong><br>
+                Lors d’un traumatisme, un jet de <code>1D100 ≤ SAN</code> permet souvent de limiter les dégâts. Une thérapie ou des motivations ne peuvent jamais faire remonter la SAN au-delà de <code>POU × 5</code>. À <strong>0 SAN</strong>, l’Agent sombre irrémédiablement dans la folie et devient un PNJ sous le contrôle de l’Officier Traitant.
+              </div>
+            </li>
+            <li>
+              <span class="index-num">SR</span>
+              <div>
+                <strong>Seuil de Rupture = SAN de départ - POU.</strong><br>
+                Dès que la SAN atteint ou franchit ce seuil, l’Agent développe un trouble psychique à long terme et perd l’une de ses motivations personnelles. On réinitialise aussitôt le Seuil de Rupture à <code>nouvelle SAN - POU</code>.
+              </div>
+            </li>
+          </ul>
+
+          <div class="aside-box" style="margin-top: var(--space-lg);">
+            <span class="aside-label">Option vétéran · Ce qu’aucun humain ne devrait savoir</span>
+            <p style="font-size: 0.9375rem;">
+              Un Agent déjà exposé à l’horreur avant la mission gagne <strong>+10 % en Inconcevable</strong> et <strong>+20 % en Occultisme</strong>, mais réduit sa SAN initiale de son <strong>POU</strong>, reçoit un trouble et recalcule son Seuil de Rupture à sa nouvelle SAN moins son POU — tout en préservant son <code>POU</code> et ses valeurs d’Attaches de départ.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 : ATTACHES ET ÉROSION -->
+    <section id="sec-attaches" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 03</span>
+          <span class="dossier-meta">PROJECTION DE TRAUMATISMES, ATTACHE DELTA GREEN &amp; VIE QUOTIDIENNE</span>
+        </div>
+        <span class="index-num">03</span>
+      </div>
+
+      <h2 class="section-title">Les Attaches absorbent la folie au prix des liens humains</h2>
+      <p class="section-standfirst">
+        Chaque Attache commence avec un score égal au Charisme (CHA) de l’Agent. Elles ancrent son équilibre psychique — jusqu’à ce que le secret des opérations les détruise.
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <p>
+            Le nombre d’Attaches dépend de la profession : plus un métier est exigeant, moins l’Agent entretient de relations profondes. Aucune Attache ne peut dépasser le <code>CHA</code> actuel de l’Agent (si le <code>CHA</code> baisse, toutes les Attaches baissent d’autant). En parallèle, un Agent possède jusqu’à <strong>cinq motivations personnelles</strong> qui permettent de regagner de la <code>VOL</code> ou de la <code>SAN</code> hors mission, mais disparaissent une à une à chaque Seuil de Rupture.
+          </p>
+
+          <h3 class="subhead">Projeter une perte de SAN sur une Attache</h3>
+          <p>
+            Quand l’Agent perd de la <code>SAN</code>, il peut puiser dans sa Volonté pour sauvegarder sa raison : il lance <strong>1D4</strong> et retire ce résultat de sa <code>VOL</code>. S’il lui reste encore au moins <strong>1 point de VOL</strong>, il réduit la perte de <code>SAN</code> du montant dépensé (minimum 0), puis réduit d’autant le score d’une de ses Attaches. Lors de leur prochaine interaction, cette projection se traduit par une scène tendue : hostilité, accusations injustes, silence ou fuite.
+          </p>
+
+          <h3 class="subhead">L’Attache spéciale « Delta Green »</h3>
+          <p>
+            Lorsqu’un coéquipier subit un traumatisme catastrophique (folie temporaire, nouveau trouble, blessure grave ou mort), un test de <code>SAN</code> raté fait naître ou renforce des Attaches entre survivants (à <code>⌈CHA / 2⌉</code> ou <code>+1D4</code>), mais coûte en contrepartie <code>1D4</code> (ou <code>-1</code>) sur des Attaches civiles. Tôt ou tard, les Agents comptent davantage les uns sur les autres que sur leur propre famille.
+          </p>
+
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Activité entre opérations</th>
+                  <th>Effet principal</th>
+                  <th>Impact sur les Attaches</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Assumer ses responsabilités</strong></td>
+                  <td>Test de SAN : +1D6 à une Attache (+1 SAN sur critique)</td>
+                  <td class="num">Répare l’Attache (échec crit. : -1D4)</td>
+                </tr>
+                <tr>
+                  <td><strong>Thérapie / Motivation</strong></td>
+                  <td>Récupère de la SAN (plafond POU × 5)</td>
+                  <td class="num">-1 à une Attache hors DG</td>
+                </tr>
+                <tr>
+                  <td><strong>Améliorer compétence / carac.</strong></td>
+                  <td>Échec au test : +3D6 % compétence ou +1 carac.</td>
+                  <td class="num">-1 par amélioration</td>
+                </tr>
+                <tr>
+                  <td><strong>Étudier l’Inconcevable</strong></td>
+                  <td>Augmente la compétence Inconcevable</td>
+                  <td class="num">-1D4 sur une Attache</td>
+                </tr>
+                <tr>
+                  <td><strong>Licenciement / Condamnation</strong></td>
+                  <td>Perte de ressources, 0/1 à 0/1D4 SAN</td>
+                  <td class="num">Test CHA pour chaque Attache (-1D4 à -1D6)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- INTERACTIF 03 + COURBE D'ÉROSION -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div class="figure-card">
+            <div class="sim-header">
+              <h3 class="sim-title">Simulateur de Projection sur Attache</h3>
+              <span class="tag">SAUVEGARDE DE SAN</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="control-group">
+                <label class="control-label" for="proj-loss">Perte de SAN subie</label>
+                <input type="number" id="proj-loss" min="1" max="12" value="4">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="proj-vol">VOL disponible</label>
+                <input type="number" id="proj-vol" min="1" max="18" value="11">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="proj-bond">Score Attache (ex. Fiancée)</label>
+                <input type="number" id="proj-bond" min="0" max="18" value="10">
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="simulateProjection()">Projeter (dépenser 1D4 VOL)</button>
+              <button type="button" class="btn btn-secondary" onclick="resetProjectionSim()">Réinitialiser</button>
+            </div>
+
+            <div class="status-banner" id="proj-output" aria-live="polite">
+              Prêt à simuler : la dépense de <code>1D4</code> points de Volonté doit laisser au moins <code>1 VOL</code> pour protéger la Santé Mentale aux dépens de l’Attache.
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <div class="sim-header">
+              <h3 class="sim-title">Trajectoire typique d’érosion sur 5 opérations</h3>
+              <span class="tag tag-secondary">MODÈLE DE RÉFÉRENCE</span>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              Illustration de l’Agent type (<code>POU 12</code>, <code>CHA 10</code>) protégeant sa <code>SAN</code> par projection et subissant les effets de la vie clandestine entre deux missions.
+            </p>
+            <div class="chart-box">
+              <canvas id="erosion-chart" aria-label="Graphique d'évolution de la Santé Mentale, du Seuil de Rupture et de l'Attache civile sur cinq opérations"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 : COMBAT ET LÉTALITÉ -->
+    <section id="sec-combat" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 04</span>
+          <span class="dossier-meta">TOURS PAR DEX, LÉTALITÉ %, RAYON DE MORTALITÉ &amp; NEUTRALISATION</span>
+        </div>
+        <span class="index-num">04</span>
+      </div>
+
+      <h2 class="section-title">La mécanique de Létalité transforme les rafales et explosifs en jet de survie</h2>
+      <p class="section-standfirst">
+        Plutôt que de jeter des poignées de D6, Delta Green résout les armes de guerre, explosions et poisons en un seul jet de pourcentage impitoyable.
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <h3 class="subhead">Déroulement du tour de combat</h3>
+          <p>
+            Un tour dure quelques secondes, le temps pour chaque combattant d’accomplir une action unique. L’Officier Traitant énumère les valeurs de <strong>DEX par ordre décroissant</strong> ; en cas d’égalité, les actions sont simultanées.
+          </p>
+          <p>
+            Sur un tir au coup par coup ou une attaque de mêlée réussie, on lance les dégâts classiques de l’arme (doublés sur réussite critique). En revanche, les tirs en rafale ou en arrosage, les grenades, les missiles et les toxines emploient une valeur de <strong>Létalité (%)</strong> (environ <code>1D6</code> par tranche de <code>3 %</code>).
+          </p>
+
+          <h3 class="subhead">Lire un jet de Létalité (%)</h3>
+          <ul class="rule-list">
+            <li>
+              <span class="index-num">≤ %</span>
+              <span><strong>Mort instantanée</strong> : si le <code>1D100</code> est inférieur ou égal à la Létalité, la cible humaine est tuée sur le coup. En cas de réussite critique au <em>jet d’attaque</em> préalable, la valeur de Létalité ainsi que les dégâts PV éventuels sont doublés.</span>
+            </li>
+            <li>
+              <span class="index-num">&gt; %</span>
+              <span><strong>Dégâts = dizaines + unités</strong> : si le jet échoue à tuer net, additionnez le chiffre des dizaines et celui des unités pour obtenir la perte de PV (un <code>0</code> vaut <code>10</code>). Un jet de <code>80</code> sur une grenade (<code>15 %</code>) inflige ainsi <code>8 + 10 = 18 PV</code> — soit entre <code>2</code> et <code>20</code> PV au total.</span>
+            </li>
+          </ul>
+
+          <h3 class="subhead">Rayon de mortalité, Neutralisation et Poisons</h3>
+          <p>
+            Lorsqu’une arme possède un <strong>rayon de mortalité</strong>, un jet d’attaque réussi impose un test de Létalité à chaque cible dans la zone. Même si le tireur <em>rate</em> son attaque, toute cible consciente d’être prise dans un rayon de mortalité subit l’effet de <strong>Neutralisation</strong> : son réflexe nerveux l’oblige à se plaquer à terre ou plonger à couvert à sa prochaine action — sauf si le joueur dépense <strong>1 point de SAN</strong> pour dominer la terreur et agir normalement.
+          </p>
+          <p>
+            Pour un <strong>poison</strong> dont le test de Létalité échoue, la victime tente un jet de <code>CON × 5</code> (<code>+20 %</code> si hospitalisée) : une réussite divise les dégâts PV par deux, une réussite critique les réduit à <code>1 PV</code>, un échec critique les double.
+          </p>
+        </div>
+
+        <!-- INTERACTIF 04 : SIMULATEUR DE LÉTALITÉ -->
+        <div class="figure-card">
+          <div class="sim-header">
+            <h3 class="sim-title">Calculateur de Létalité &amp; Neutralisation</h3>
+            <span class="tag tag-error">ZONE LÉTALE</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="control-label" for="leth-preset">Type d’attaque ou menace</label>
+              <select id="leth-preset" onchange="applyLethalityPreset(this.value)">
+                <option value="10">Rafale courte PM / Neurotoxine (10 %)</option>
+                <option value="15" selected>Grenade à fragmentation (15 %)</option>
+                <option value="20">Arrosage long fusil d’assaut (20 %)</option>
+                <option value="35">Missile lourd / charge lourde (35 %)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="leth-val">Létalité (%)</label>
+              <input type="number" id="leth-val" min="1" max="90" value="15" oninput="updateLethalityResult()">
+            </div>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-sm);">
+            <label class="checkbox-row">
+              <input type="checkbox" id="leth-crit" onchange="updateLethalityResult()">
+              <span>Réussite critique au jet d’attaque (×2 Létalité et ×2 PV)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="leth-poison" onchange="updateLethalityResult()">
+              <span>Cas d’un poison avec test CON × 5 réussi (÷2 PV)</span>
+            </label>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-sm);">
+            <div class="control-group">
+              <label class="control-label" for="leth-manual">Résultat du 1D100 (01–100)</label>
+              <input type="number" id="leth-manual" min="1" max="100" value="80" oninput="updateLethalityResult()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="rollLethality()">Lancer test de Létalité</button>
+              <button type="button" class="btn btn-secondary" onclick="testNeutralization()">Simuler attaque ratée (Neutralisation)</button>
+            </div>
+          </div>
+
+          <div class="dice-result-box" id="leth-output" aria-live="polite">
+            <div class="d100-badge">
+              <span class="d100-num" id="leth-roll-num">80</span>
+              <span class="d100-sub" id="leth-digits-lbl">8 + 10</span>
+            </div>
+            <div>
+              <span class="tag tag-error" id="leth-status-tag">18 PV de dégâts</span>
+              <p style="margin-top: var(--space-xs); font-size: 0.9375rem;" id="leth-desc">
+                Le jet (80) dépasse 15 % : la cible survit à l’impact mortel, mais subit 8 + 10 = 18 PV (le 0 des unités vaut 10). Avec 10 PV, un humain ordinaire meurt malgré tout.
+              </p>
+            </div>
+          </div>
+
+          <div class="status-banner warning" id="neut-output" style="display: none;" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 : HYPERGÉOMÉTRIE ET INCONCEVABLE -->
+    <section id="sec-hyper" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 05</span>
+          <span class="dossier-meta">OPÉRATIONS ÉSOTÉRIQUES, CALCULS DE COURTIS &amp; CONFRONTATION À L’INCONCEVABLE</span>
+        </div>
+        <span class="index-num">05</span>
+      </div>
+
+      <h2 class="section-title">L’Hypergéométrie altère le réel au prix de l’esprit humain</h2>
+      <p class="section-standfirst">
+        Dans Delta Green, la « magie » n’est pas un folklore rassurant : c’est une science mathématique et physique inconcevable qui détruit quiconque tente de la formuler ou de la contenir.
+      </p>
+
+      <div class="split-layout-wide-left">
+        <div>
+          <p>
+            Par-delà les frontières de notre physique ordinaire existent des puissances qui dépassent l’entendement humain. L’<strong>hypergéométrie</strong> — telle que celle mise en œuvre dans le programme top secret <em>ADAKITE</em> ou la « feuille blanche » du professeur Stephen Courtis dans le scénario <em>BLACKSAT</em> — postule qu’il est possible de modifier « l’essence des choses » par leur description mathématique, via des « différentielles de Courtis » et des « fonctions paradimensionnelles de l’effondrement matriciel ».
+          </p>
+
+          <h3 class="subhead">Mécanique de confrontation à l’Inconcevable</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Situation d’exposition</th>
+                  <th>Coût mécanique</th>
+                  <th>Conséquence en jeu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Comprendre un indice inconcevable</strong></td>
+                  <td class="num">0/1 SAN</td>
+                  <td>Saisir les équations d’une thèse paradimensionnelle révèle l’existence de données hors de nos mesures.</td>
+                </tr>
+                <tr>
+                  <td><strong>Acte atroce ou anomalie directe</strong></td>
+                  <td class="num">1/1D4 SAN</td>
+                  <td>Détérioration rapide de la SAN ; possibilité de projeter la perte sur une Attache via 1D4 VOL.</td>
+                </tr>
+                <tr>
+                  <td><strong>Alimenter un phénomène hypergéométrique</strong></td>
+                  <td class="num">VOL + SAN</td>
+                  <td>Puiser dans sa Volonté pour activer un processus ésotérique (altération d’ondes cérébrales, risques critiques).</td>
+                </tr>
+                <tr>
+                  <td><strong>Étudier l’Inconcevable (hors mission)</strong></td>
+                  <td class="num">+Inconcevable / -1D4 Attache</td>
+                  <td>Déchiffrer ouvrages ou rapports accroît la compétence Inconcevable mais isole l’Agent de ses proches.</td>
+                </tr>
+                <tr>
+                  <td><strong>Détruire l’Inconcevable</strong></td>
+                  <td class="num">Gain de SAN possible</td>
+                  <td>Neutraliser une entité ou un artefact (comme saboter BLACKSAT en orbite) redonne espoir aux survivants.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- INTERACTIF 05 : LABORATOIRE HYPERGÉOMÉTRIQUE -->
+        <div class="figure-card">
+          <div class="sim-header">
+            <h3 class="sim-title">Atelier d’Hypergéométrie &amp; Coût mental</h3>
+            <span class="tag">PROTOCOLE ADAKITE</span>
+          </div>
+          <p style="font-size: 0.9375rem;">
+            Inspectez les coûts d’une opération face à l’Inconcevable et générez une formulation issue de la table officielle du <em>jargon pseudoscientifique de Weintraub</em> (1D4 × 1D6, scénario <em>BLACKSAT</em>) pour illustrer ce que perçoit un Agent non initié.
+          </p>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="hyper-san">SAN actuelle de l’Agent</label>
+              <input type="number" id="hyper-san" min="1" max="90" value="55">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="hyper-vol">VOL actuelle</label>
+              <input type="number" id="hyper-vol" min="1" max="18" value="11">
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="runHyperExperiment()">Exécuter calcul de Courtis (-2 VOL + test SAN)</button>
+            <button type="button" class="btn btn-secondary" onclick="generateWeintraubJargon()">Générer jargon (1D4 × 1D6)</button>
+          </div>
+
+          <div class="equation-card" aria-live="polite">
+            <span class="equation-tag" id="jargon-roll-meta">ÉQUATION MATRICIELLE · TABLE DE WEINTRAUB</span>
+            <div class="equation-text" id="jargon-output">
+              « Transformation paradimensionnelle de l’aplatissement de Courtis par cascade d’exodonnées. »
+            </div>
+          </div>
+
+          <div class="status-banner" id="hyper-log" aria-live="polite">
+            En attente d’activation : les calculs hypergéométriques régulent les ondes cérébrales de leurs praticiens mais consument Volonté et Santé Mentale.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIED DE PAGE SOURCES -->
+    <footer class="dossier-footer">
+      <div>
+        <strong>Sources documentaires</strong><br>
+        Synthèse établie d’après le <em>Manuel de l’Agent — Delta Green</em> (système de résolution au d100, création et attributs dérivés, gestion des Attaches, combat, Létalité et vie quotidienne) et le scénario <em>Delta Green — Groupe Témoin : BLACKSAT</em> (application des tests de caractéristiques, hypergéométrie du projet ADAKITE et table de jargon pseudoscientifique de Weintraub).
+      </div>
+      <div>
+        <strong>Rappel d’usage à la table</strong><br>
+        Ces calculateurs reproduisent les formules officielles pour préparer vos fiches d’Agents ou arbitrer rapidement une scène critique en cours de partie.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ---------- SECTION 01 : D100 RESOLVER ----------
+    function syncD100SkillSlider(val) {
+      var clamped = clampInt(val, 5, 95);
+      var numEl = document.getElementById('d100-skill-num');
+      if (numEl) numEl.value = clamped;
+      updateD100Preview();
+    }
+
+    function syncD100SkillNumber(val) {
+      var clamped = clampInt(val, 5, 95);
+      var sliderEl = document.getElementById('d100-skill');
+      if (sliderEl) sliderEl.value = clamped;
+      updateD100Preview();
+    }
+
+    function toggleOpposedControls() {
+      var chk = document.getElementById('d100-opposed-toggle');
+      var wrap = document.getElementById('d100-opp-wrap');
+      if (!chk || !wrap) return;
+      wrap.style.display = chk.checked ? 'block' : 'none';
+      evaluateManualD100(document.getElementById('d100-manual') ? document.getElementById('d100-manual').value : 33);
+    }
+
+    function updateOpposedLabel(val) {
+      var lbl = document.getElementById('d100-opp-lbl');
+      if (lbl) lbl.textContent = val + ` %`;
+      evaluateManualD100(document.getElementById('d100-manual') ? document.getElementById('d100-manual').value : 33);
+    }
+
+    function getD100Target() {
+      var baseEl = document.getElementById('d100-skill');
+      var modEl = document.getElementById('d100-mod');
+      var base = baseEl ? parseInt(baseEl.value, 10) : 50;
+      var mod = modEl ? parseInt(modEl.value, 10) : 0;
+      if (isNaN(base)) base = 50;
+      if (isNaN(mod)) mod = 0;
+      var target = Math.max(1, Math.min(99, base + mod));
+      return { base: base, mod: mod, target: target };
+    }
+
+    function classifyD100(roll, target) {
+      var isDouble = (roll >= 11 && roll <= 99 && (roll % 11 === 0));
+      if (roll === 1 || (isDouble && roll <= target)) {
+        return 'crit-success';
+      }
+      if (roll === 100 || (isDouble && roll > target)) {
+        return 'crit-fail';
+      }
+      if (roll <= target) {
+        return 'success';
+      }
+      return 'fail';
+    }
+
+    function updateD100Preview() {
+      var info = getD100Target();
+      var skillLbl = document.getElementById('d100-skill-lbl');
+      var finalLbl = document.getElementById('final-target-lbl');
+      var critSeg = document.getElementById('prob-crit');
+      var succSeg = document.getElementById('prob-succ');
+      var fumbleSeg = document.getElementById('prob-fumble');
+      var critCntLbl = document.getElementById('crit-count-lbl');
+      var fumbleCntLbl = document.getElementById('fumble-count-lbl');
+
+      if (skillLbl) skillLbl.textContent = info.base + ` %`;
+      if (finalLbl) finalLbl.textContent = info.target + ` %`;
+
+      var critCount = 1 + Math.floor(info.target / 11);
+      if (info.target >= 11) {
+        // 01 + 11,22... up to target
+        critCount = 1 + Math.floor(info.target / 11);
+      } else {
+        critCount = 1;
+      }
+      var fumbleCount = 1 + (9 - Math.floor(info.target / 11));
+      var normSucc = Math.max(0, info.target - critCount);
+
+      if (critSeg) critSeg.style.width = critCount + `%`;
+      if (succSeg) succSeg.style.width = normSucc + `%`;
+      if (fumbleSeg) fumbleSeg.style.width = fumbleCount + `%`;
+      if (critCntLbl) critCntLbl.textContent = critCount;
+      if (fumbleCntLbl) fumbleCntLbl.textContent = fumbleCount;
+
+      var manualEl = document.getElementById('d100-manual');
+      if (manualEl) evaluateManualD100(manualEl.value);
+    }
+
+    function rollD100() {
+      var roll = Math.floor(Math.random() * 100) + 1;
+      var manualEl = document.getElementById('d100-manual');
+      if (manualEl) manualEl.value = roll;
+      evaluateManualD100(roll);
+    }
+
+    function testSampleD100(val) {
+      var manualEl = document.getElementById('d100-manual');
+      if (manualEl) manualEl.value = val;
+      evaluateManualD100(val);
+    }
+
+    function evaluateManualD100(rawVal) {
+      var roll = clampInt(rawVal, 1, 100);
+      var info = getD100Target();
+      var outcome = classifyD100(roll, info.target);
+
+      var rollValEl = document.getElementById('d100-roll-val');
+      var diceEl = document.getElementById('d100-roll-dice');
+      var tagEl = document.getElementById('d100-verdict-tag');
+      var descEl = document.getElementById('d100-verdict-desc');
+      var markerEl = document.getElementById('prob-marker');
+      var oppDescEl = document.getElementById('d100-opp-desc');
+
+      var displayRoll = roll === 100 ? `00` : (roll < 10 ? `0` + roll : String(roll));
+      var tens = roll === 100 ? `00` : Math.floor(roll / 10) * 10;
+      var ones = roll % 10;
+
+      if (rollValEl) rollValEl.textContent = displayRoll;
+      if (diceEl) diceEl.textContent = tens + ` + ` + ones;
+      if (markerEl) {
+        markerEl.style.display = 'block';
+        markerEl.style.left = Math.min(99, Math.max(1, roll)) + `%`;
+      }
+
+      if (tagEl && descEl) {
+        tagEl.className = 'tag';
+        if (outcome === 'crit-success') {
+          tagEl.textContent = `Réussite critique`;
+          descEl.textContent = `Résultat ${displayRoll} (01 ou double ≤ ${info.target} %) : l’Agent réussit de manière éclatante, avec une efficacité doublée (2× dégâts ou 2× moins de temps).`;
+        } else if (outcome === 'success') {
+          tagEl.className = 'tag tag-positive';
+          tagEl.textContent = `Réussite`;
+          descEl.textContent = `Résultat ${displayRoll} ≤ ${info.target} % (base ${info.base} %, modificateur ${info.mod >= 0 ? '+' : ''}${info.mod} %) : l’action aboutit comme prévu.`;
+        } else if (outcome === 'fail') {
+          tagEl.className = 'tag tag-secondary';
+          tagEl.textContent = `Échec`;
+          descEl.textContent = `Résultat ${displayRoll} > ${info.target} % : l’action échoue sans catastrophe majeure.`;
+        } else {
+          tagEl.className = 'tag tag-error';
+          tagEl.textContent = `Échec critique`;
+          descEl.textContent = `Résultat ${displayRoll} (00 ou double > ${info.target} %) : complication grave immédiate (enrayement 1D4 tours, chute, perte ou tir sur un allié).`;
+        }
+      }
+
+      var oppChk = document.getElementById('d100-opposed-toggle');
+      var oppSkillEl = document.getElementById('d100-opp-skill');
+      if (oppDescEl && oppChk && oppChk.checked && oppSkillEl) {
+        var oppSkill = parseInt(oppSkillEl.value, 10) || 45;
+        var oppRoll = Math.floor(Math.random() * 100) + 1;
+        var oppOutcome = classifyD100(oppRoll, oppSkill);
+        var oppDisplay = oppRoll === 100 ? `00` : (oppRoll < 10 ? `0` + oppRoll : String(oppRoll));
+        var winnerText = ``;
+
+        var agentRank = outcome === 'crit-success' ? 3 : (outcome === 'success' ? 2 : (outcome === 'fail' ? 1 : 0));
+        var oppRank = oppOutcome === 'crit-success' ? 3 : (oppOutcome === 'success' ? 2 : (oppOutcome === 'fail' ? 1 : 0));
+
+        if (agentRank >= 2 && oppRank < 2) {
+          winnerText = `L’Agent remporte l’opposition (adversaire en échec avec ${oppDisplay} sur ${oppSkill} %).`;
+        } else if (oppRank >= 2 && agentRank < 2) {
+          winnerText = `L’adversaire remporte l’opposition (${oppDisplay} ≤ ${oppSkill} %).`;
+        } else if (agentRank >= 2 && oppRank >= 2) {
+          if (agentRank > oppRank) {
+            winnerText = `Les deux réussissent, mais l’Agent l’emporte grâce à sa réussite critique (adversaire : ${oppDisplay}).`;
+          } else if (oppRank > agentRank) {
+            winnerText = `Les deux réussissent, mais l’adversaire l’emporte par réussite critique (${oppDisplay} sur ${oppSkill} %).`;
+          } else if (roll > oppRoll) {
+            winnerText = `Égalité de niveau de réussite : l’Agent l’emporte au jet le plus élevé (${displayRoll} contre ${oppDisplay}).`;
+          } else if (oppRoll > roll) {
+            winnerText = `Égalité de niveau de réussite : l’adversaire l’emporte au jet le plus élevé (${oppDisplay} contre ${displayRoll}).`;
+          } else {
+            winnerText = `Égalité parfaite (${displayRoll}) : statu quo ou nouveau tirage décidé par l’Officier Traitant.`;
+          }
+        } else {
+          winnerText = `Les deux camps échouent (adversaire : ${oppDisplay} sur ${oppSkill} %) : l’initiative échoue et la situation reste bloquée.`;
+        }
+        oppDescEl.textContent = winnerText;
+      } else if (oppDescEl) {
+        oppDescEl.textContent = ``;
+      }
+    }
+
+    // ---------- SECTION 02 : DERIVED ATTRIBUTES & BREAKING POINT ----------
+    var currentSanState = {
+      currentSan: 60,
+      maxSan: 60,
+      bp: 48,
+      pou: 12,
+      disorders: 0
+    };
+
+    function loadAgentPreset(preset) {
+      var presets = {
+        louis: { f: 7, c: 14, d: 11, i: 13, p: 12, ch: 10 },
+        nasa: { f: 11, c: 12, d: 14, i: 13, p: 11, ch: 11 },
+        medecin: { f: 9, c: 11, d: 12, i: 16, p: 13, ch: 11 }
+      };
+      var p = presets[preset] || presets.louis;
+      setVal('stat-for', p.f);
+      setVal('stat-con', p.c);
+      setVal('stat-dex', p.d);
+      setVal('stat-int', p.i);
+      setVal('stat-pou', p.p);
+      setVal('stat-cha', p.ch);
+      recalcAgentStats();
+    }
+
+    function recalcAgentStats() {
+      var f = clampInt(getVal('stat-for', 7), 3, 18);
+      var c = clampInt(getVal('stat-con', 14), 3, 18);
+      var d = clampInt(getVal('stat-dex', 11), 3, 18);
+      var i = clampInt(getVal('stat-int', 13), 3, 18);
+      var p = clampInt(getVal('stat-pou', 12), 3, 18);
+      var ch = clampInt(getVal('stat-cha', 10), 3, 18);
+
+      var vetEl = document.getElementById('opt-unnatural-vet');
+      var isVet = vetEl ? vetEl.checked : false;
+
+      var pv = Math.ceil((f + c) / 2);
+      var vol = p;
+      var maxSan = p * 5;
+      var startSan = isVet ? Math.max(0, maxSan - p) : maxSan;
+      var startBp = Math.max(0, startSan - p);
+
+      currentSanState.maxSan = maxSan;
+      currentSanState.currentSan = startSan;
+      currentSanState.bp = startBp;
+      currentSanState.pou = p;
+      currentSanState.disorders = isVet ? 1 : 0;
+
+      setText('out-pv', pv);
+      setText('out-vol', vol);
+      setText('stat-sum', f + c + d + i + p + ch);
+
+      var sanSubEl = document.getElementById('out-san-sub');
+      if (sanSubEl) {
+        sanSubEl.textContent = isVet
+          ? `Vétéran : ${maxSan} - ${p} = ${startSan} · +10 % Inconcevable`
+          : `Départ = POU × 5 (${maxSan}) · Folie à 0`;
+      }
+      renderSanState(isVet
+        ? `Règle vétéran activée : SAN réduite de ${p} points, +1 trouble initial et nouveau Seuil de Rupture fixé à ${startBp}.`
+        : `Total des caractéristiques : ${f + c + d + i + p + ch} / 72 points recommandés. Simulez une perte de SAN ci-dessus pour observer la rupture.`);
+    }
+
+    function applySanShock(loss) {
+      if (currentSanState.currentSan <= 0) {
+        renderSanState(`SAN à 0 : l’Agent a irrémédiablement perdu la raison et passe sous le contrôle de l’Officier Traitant.`, 'error');
+        return;
+      }
+      var nextSan = Math.max(0, currentSanState.currentSan - loss);
+      currentSanState.currentSan = nextSan;
+
+      if (nextSan === 0) {
+        renderSanState(`SAN tombée à 0 (-${loss}) : effondrement psychique total. L’Agent devient un PNJ.`, 'error');
+        return;
+      }
+
+      if (nextSan <= currentSanState.bp) {
+        currentSanState.disorders += 1;
+        var oldBp = currentSanState.bp;
+        currentSanState.bp = Math.max(0, nextSan - currentSanState.pou);
+        renderSanState(
+          `Seuil de Rupture franchi (${nextSan} ≤ ${oldBp}) ! L’Agent reçoit un trouble psychique durable, perd une motivation personnelle et son nouveau Seuil de Rupture est réinitialisé à ${currentSanState.bp}.`,
+          'error'
+        );
+      } else {
+        renderSanState(
+          `Perte de ${loss} SAN (reste ${nextSan}). Le Seuil de Rupture (${currentSanState.bp}) tient encore.`,
+          'warning'
+        );
+      }
+    }
+
+    function resetSanSim() {
+      recalcAgentStats();
+    }
+
+    function renderSanState(message, tone) {
+      setText('out-san', currentSanState.currentSan);
+      setText('out-bp', currentSanState.bp);
+      setText('out-disorders', currentSanState.disorders);
+      setText('san-meter-cur', currentSanState.currentSan);
+      setText('san-meter-max', currentSanState.maxSan);
+      setText('san-meter-bp', currentSanState.bp);
+
+      var fillEl = document.getElementById('san-bar-fill');
+      var bpEl = document.getElementById('san-bp-marker');
+      var tileSan = document.getElementById('tile-san');
+      var tileBp = document.getElementById('tile-bp');
+      var msgEl = document.getElementById('san-sim-msg');
+
+      var pct = currentSanState.maxSan > 0 ? Math.round((currentSanState.currentSan / currentSanState.maxSan) * 100) : 0;
+      var bpPct = currentSanState.maxSan > 0 ? Math.round((currentSanState.bp / currentSanState.maxSan) * 100) : 0;
+
+      if (fillEl) {
+        fillEl.style.width = pct + `%`;
+        fillEl.className = currentSanState.currentSan <= currentSanState.pou * 2 ? 'san-bar-fill danger' : 'san-bar-fill';
+      }
+      if (bpEl) bpEl.style.left = bpPct + `%`;
+
+      if (tileSan) {
+        tileSan.className = currentSanState.currentSan <= 15 ? 'stat-tile stat-alert' : 'stat-tile stat-ok';
+      }
+      if (tileBp) {
+        tileBp.className = currentSanState.disorders > 0 ? 'stat-tile stat-alert' : 'stat-tile stat-ok';
+      }
+      if (msgEl && message) {
+        msgEl.textContent = message;
+        msgEl.className = tone ? `status-banner ${tone}` : `status-banner`;
+      }
+    }
+
+    // ---------- SECTION 03 : BOND PROJECTION & EROSION CHART ----------
+    function simulateProjection() {
+      var loss = clampInt(getVal('proj-loss', 4), 1, 20);
+      var vol = clampInt(getVal('proj-vol', 11), 0, 20);
+      var bond = clampInt(getVal('proj-bond', 10), 0, 20);
+      var outEl = document.getElementById('proj-output');
+      if (!outEl) return;
+
+      var spend = Math.floor(Math.random() * 4) + 1; // 1D4
+      if (vol - spend < 1) {
+        outEl.className = `status-banner error`;
+        outEl.textContent = `Jet de projection : 1D4 = ${spend}, mais la VOL tomberait sous 1 (actuelle : ${vol}). La projection échoue : l’Agent encaisse l’intégralité des ${loss} points de SAN.`;
+        return;
+      }
+
+      var newVol = vol - spend;
+      var reducedLoss = Math.max(0, loss - spend);
+      var newBond = Math.max(0, bond - spend);
+
+      setVal('proj-vol', newVol);
+      setVal('proj-bond', newBond);
+
+      outEl.className = newBond === 0 ? `status-banner error` : `status-banner positive`;
+      outEl.textContent = newBond === 0
+        ? `1D4 = ${spend} VOL dépensés (reste ${newVol} VOL). Perte de SAN ramenée de ${loss} à ${reducedLoss}, mais l’Attache chute à 0 : la relation est brisée.`
+        : `1D4 = ${spend} VOL dépensés (reste ${newVol} VOL). Perte de SAN ramenée de ${loss} à ${reducedLoss}. L’Attache tombe à ${newBond} : lors de la prochaine rencontre, la tension éclatera (hostilité, silence ou reproches infondés).`;
+    }
+
+    function resetProjectionSim() {
+      setVal('proj-loss', 4);
+      setVal('proj-vol', 11);
+      setVal('proj-bond', 10);
+      var outEl = document.getElementById('proj-output');
+      if (outEl) {
+        outEl.className = `status-banner`;
+        outEl.textContent = `Valeurs réinitialisées : 11 VOL, Attache à 10, choc de 4 SAN prêt à être projeté.`;
+      }
+    }
+
+    function initErosionChart() {
+      var canvas = document.getElementById('erosion-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      var styles = getComputedStyle(document.documentElement);
+      var c1 = styles.getPropertyValue('--data-1').trim();
+      var c2 = styles.getPropertyValue('--data-2').trim();
+      var c4 = styles.getPropertyValue('--data-4').trim();
+      var ctxColor = styles.getPropertyValue('--on-surface-variant').trim();
+      var gridColor = styles.getPropertyValue('--outline-variant').trim();
+      var fontMono = styles.getPropertyValue('--font-label').trim();
+
+      new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: [`Départ`, `Op. 1`, `Op. 2`, `Op. 3`, `Op. 4`, `Op. 5`],
+          datasets: [
+            {
+              label: `Santé Mentale (SAN)`,
+              data: [60, 54, 47, 43, 34, 29],
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              tension: 0.15,
+              pointRadius: 4
+            },
+            {
+              label: `Seuil de Rupture`,
+              data: [48, 48, 35, 35, 22, 22],
+              borderColor: c2,
+              backgroundColor: c2,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              stepped: 'after',
+              pointRadius: 3
+            },
+            {
+              label: `Attache civile (×4 pour lecture)`,
+              data: [40, 32, 24, 20, 12, 4],
+              borderColor: c4,
+              backgroundColor: c4,
+              borderWidth: 2,
+              tension: 0.15,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: ctxColor,
+                font: { family: fontMono, size: 11 },
+                boxWidth: 14
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  if (context.datasetIndex === 2) {
+                    return `Attache civile réelle : ` + (context.parsed.y / 4) + ` / 10`;
+                  }
+                  return context.dataset.label + ` : ` + context.parsed.y;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 65,
+              grid: { color: gridColor },
+              ticks: {
+                color: ctxColor,
+                font: { family: fontMono, size: 11 }
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: ctxColor,
+                font: { family: fontMono, size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ---------- SECTION 04 : LETHALITY SIMULATOR ----------
+    function applyLethalityPreset(val) {
+      setVal('leth-val', val);
+      updateLethalityResult();
+    }
+
+    function rollLethality() {
+      var roll = Math.floor(Math.random() * 100) + 1;
+      setVal('leth-manual', roll);
+      updateLethalityResult();
+    }
+
+    function updateLethalityResult() {
+      var baseLeth = clampInt(getVal('leth-val', 15), 1, 90);
+      var roll = clampInt(getVal('leth-manual', 80), 1, 100);
+      var critEl = document.getElementById('leth-crit');
+      var poisonEl = document.getElementById('leth-poison');
+      var isCrit = critEl ? critEl.checked : false;
+      var isPoison = poisonEl ? poisonEl.checked : false;
+
+      var effLeth = isCrit ? Math.min(99, baseLeth * 2) : baseLeth;
+      var displayRoll = roll === 100 ? `00` : (roll < 10 ? `0` + roll : String(roll));
+
+      var tensDigit = roll === 100 ? 10 : Math.floor(roll / 10);
+      if (tensDigit === 0) tensDigit = 10;
+      var onesDigit = roll % 10;
+      if (onesDigit === 0) onesDigit = 10;
+
+      // Attention: dans Delta Green, un résultat de 01..09 a un chiffre des dizaines = 0 -> vaut 10 (sauf si 01 = 10+1 = 11, car le manuel dit "entre 2 et 20 dégâts", mais 01..09 sur un jet > Létalité n'arrive que si Létalité < 9, auquel cas 0+9 => 10+9 ou 1+1=2 sur 11). Respectons exactement la règle du manuel ("0 compte pour 10", minimum 2 sur 11 et maximum 20 sur 00).
+      var baseDmg = tensDigit + onesDigit;
+      var afterCrit = isCrit ? baseDmg * 2 : baseDmg;
+      var finalDmg = isPoison ? Math.floor(afterCrit / 2) : afterCrit;
+
+      setText('leth-roll-num', displayRoll);
+      setText('leth-digits-lbl', tensDigit + ` + ` + onesDigit);
+
+      var tagEl = document.getElementById('leth-status-tag');
+      var descEl = document.getElementById('leth-desc');
+      if (!tagEl || !descEl) return;
+
+      if (roll <= effLeth) {
+        tagEl.className = 'tag tag-error';
+        tagEl.textContent = `Mort instantanée`;
+        descEl.textContent = `Le jet (${displayRoll}) est ≤ à la Létalité effective (${effLeth} %) : toute cible humaine ordinaire est tuée sur le coup, sans compter les PV.`;
+      } else {
+        tagEl.className = 'tag';
+        tagEl.textContent = finalDmg + ` PV de dégâts`;
+        var details = `Le jet (${displayRoll}) dépasse ${effLeth} % : addition des deux chiffres (${tensDigit} + ${onesDigit} = ${baseDmg} PV)`;
+        if (isCrit) details += `, doublés par la réussite critique (${afterCrit} PV)`;
+        if (isPoison) details += `, divisés par deux grâce au test CON × 5 du poison (${finalDmg} PV)`;
+        details += `.`;
+        descEl.textContent = details;
+      }
+    }
+
+    function testNeutralization() {
+      var box = document.getElementById('neut-output');
+      if (!box) return;
+      box.style.display = 'block';
+      box.textContent = `Neutralisation déclenchée : le jet d’attaque a raté, aucun test de Létalité n’est lancé, mais chaque cible dans le rayon de mortalité doit plonger à couvert lors de sa prochaine action — ou dépenser 1 point de SAN pour résister à la terreur et agir normalement.`;
+    }
+
+    // ---------- SECTION 05 : HYPERGEOMETRY & WEINTRAUB JARGON ----------
+    var weintraubTable = {
+      col1: [`ablatif`, `cascade`, `regroupement`, `conumération`, `cohésion`, `concentration`],
+      col2: [`Courtis`, `délimitation`, `dérivation`, `dièdre`, `enchevêtrement`, `exodonnée`],
+      col3: [`chiffre faussement irrationnel`, `aplatissement`, `indiciarité`, `intégration`, `matrice`, `multivariance`],
+      col4: [`paradimensionnel`, `phase`, `irrationnel / irréel`, `sympathique`, `transformation`, `dérouler`]
+    };
+
+    function generateWeintraubJargon() {
+      var d6a = Math.floor(Math.random() * 6);
+      var d6b = Math.floor(Math.random() * 6);
+      var d6c = Math.floor(Math.random() * 6);
+      var d6d = Math.floor(Math.random() * 6);
+
+      var w1 = weintraubTable.col1[d6a];
+      var w2 = weintraubTable.col2[d6b];
+      var w3 = weintraubTable.col3[d6c];
+      var w4 = weintraubTable.col4[d6d];
+
+      setText('jargon-roll-meta', `TIRAGE WEINTRAUB · D6 : [${d6a + 1}, ${d6b + 1}, ${d6c + 1}, ${d6d + 1}]`);
+      setText('jargon-output', `« ${capitalize(w4)} sur un axe de ${w1} par ${w3} et ${w2}. »`);
+    }
+
+    function runHyperExperiment() {
+      var san = clampInt(getVal('hyper-san', 55), 0, 95);
+      var vol = clampInt(getVal('hyper-vol', 11), 0, 20);
+      var logEl = document.getElementById('hyper-log');
+      if (!logEl) return;
+
+      if (vol < 2) {
+        logEl.className = `status-banner error`;
+        logEl.textContent = `Volonté insuffisante (${vol} VOL) : l’Agent ne peut alimenter l’équation sans s’effondrer émotionnellement ou perdre connaissance.`;
+        return;
+      }
+
+      generateWeintraubJargon();
+      var newVol = vol - 2;
+      var sanRoll = Math.floor(Math.random() * 100) + 1;
+      var sanLoss = sanRoll <= san ? 1 : (Math.floor(Math.random() * 4) + 1);
+      var newSan = Math.max(0, san - sanLoss);
+
+      setVal('hyper-vol', newVol);
+      setVal('hyper-san', newSan);
+
+      logEl.className = sanRoll <= san ? `status-banner warning` : `status-banner error`;
+      logEl.textContent = sanRoll <= san
+        ? `Calcul amorcé (-2 VOL → ${newVol} VOL). Test de SAN réussi (${sanRoll} ≤ ${san}) : perte minimale de 1 SAN (reste ${newSan}).`
+        : `Calcul instable (-2 VOL → ${newVol} VOL). Test de SAN raté (${sanRoll} > ${san}) : perte de 1D4 = ${sanLoss} SAN (reste ${newSan}). L’activité cérébrale entre en résonance.`;
+    }
+
+    // ---------- HELPERS ----------
+    function clampInt(val, min, max) {
+      var n = parseInt(val, 10);
+      if (isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+    function getVal(id, fallback) {
+      var el = document.getElementById(id);
+      return el ? el.value : fallback;
+    }
+    function setVal(id, val) {
+      var el = document.getElementById(id);
+      if (el) el.value = val;
+    }
+    function setText(id, txt) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+    function capitalize(str) {
+      if (!str) return '';
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateD100Preview();
+      recalcAgentStats();
+      updateLethalityResult();
+      initErosionChart();
+    });
+  </script>
+</body>
+</html>

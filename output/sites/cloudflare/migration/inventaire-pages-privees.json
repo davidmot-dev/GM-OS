@@ -1,0 +1,32 @@
+{
+  "pages": 5,
+  "scenarioGroups": 4,
+  "passwordValuesOmitted": true,
+  "items": [
+    {
+      "id": 44,
+      "group": "electric-dreams",
+      "route": "/jeux-de-role/blade-runner/electric-dreams/resume-de-partie/"
+    },
+    {
+      "id": 41,
+      "group": "electric-dreams",
+      "route": "/jeux-de-role/blade-runner/electric-dreams/"
+    },
+    {
+      "id": 42,
+      "group": "fiery-angels",
+      "route": "/jeux-de-role/blade-runner/fiery-angels/"
+    },
+    {
+      "id": 410,
+      "group": "chariot-des-dieux",
+      "route": "/jeux-de-role/alien/nos-parties/le-chariot-des-dieux/"
+    },
+    {
+      "id": 411,
+      "group": "destructeur-des-mondes",
+      "route": "/jeux-de-role/alien/nos-parties/le-destructeur-des-mondes/"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "electric-349122c2c276d775",
+    "source": "serveur-prive/images-originaux/electric-dreams-fourni-20261221.png",
+    "originalReference": "https://davidmot.wordpress.com/wp-content/uploads/2026/12/blade-runner-electric.png",
+    "groups": [
+      "electric-dreams"
+    ],
+    "secret": "KARIC_MEDIA_ELECTRIC_KEY",
+    "route": "/__karic-private/images/electric-349122c2c276d775.png",
+    "assetPath": "/assets/chiffres/b18adf0746edcc9315503a53.bin",
+    "aad": "karic-private-image-v1|electric-349122c2c276d775",
+    "bytes": 60427,
+    "sha256": "349122c2c276d775d0fc33f6900fb541cdf2fd48738867f1c25d0134f6eb2971",
+    "cipherSHA256": "b18adf0746edcc9315503a535c17d7a6ba1ca458a50e5481370aad157f1597a0",
+    "width": 486,
+    "height": 101,
+    "mime": "image/png",
+    "alt": "Bandeau original Case File 01 : Electric Dreams.",
+    "generatedReplacement": false,
+    "providedByUser": true
+  },
+  {
+    "id": "fiery-c944deb127f199ed",
+    "source": "serveur-prive/images-originaux/fiery-angels-fourni-20261221.png",
+    "originalReference": "https://davidmot.wordpress.com/wp-content/uploads/2026/12/blade-runner-fiery.png",
+    "groups": [
+      "fiery-angels"
+    ],
+    "secret": "KARIC_MEDIA_FIERY_KEY",
+    "route": "/__karic-private/images/fiery-c944deb127f199ed.png",
+    "assetPath": "/assets/chiffres/f0ae8a2245dd9d81d23347a2.bin",
+    "aad": "karic-private-image-v1|fiery-c944deb127f199ed",
+    "bytes": 16600,
+    "sha256": "c944deb127f199ed5fcf2e96ccfff4c9190dd915cb6882612bc6fcf6d027ac8b",
+    "cipherSHA256": "f0ae8a2245dd9d81d23347a20257dad9828c9af5a359711dc41dad7bc28ad3f0",
+    "width": 337,
+    "height": 94,
+    "mime": "image/png",
+    "alt": "Bandeau original Case File 02 : Fiery Angels.",
+    "generatedReplacement": false,
+    "providedByUser": true
+  },
+  {
+    "id": "sentinel-4385ee4d839776ce",
+    "source": "serveur-prive/images-originaux/independent-sentinel-fourni-20261221.jpg",
+    "originalReference": "https://davidmot.wordpress.com/wp-content/uploads/2026/12/blade-runner-sentinel.jpg",
+    "groups": [
+      "electric-dreams"
+    ],
+    "secret": "KARIC_MEDIA_SENTINEL_KEY",
+    "route": "/__karic-private/images/sentinel-4385ee4d839776ce.jpg",
+    "assetPath": "/assets/chiffres/3b7e74fdc8fbd277699a041b.bin",
+    "aad": "karic-private-image-v1|sentinel-4385ee4d839776ce",
+    "bytes": 255403,
+    "sha256": "4385ee4d839776cebddcf9d47d26bef1e65a934103714b6d6fb8fbbb0460a2e3",
+    "cipherSHA256": "3b7e74fdc8fbd277699a041b6cbfb40460c053a08aaacb7a9fb2a4c8d8519b26",
+    "width": 964,
+    "height": 1485,
+    "mime": "image/jpeg",
+    "alt": "Article original de The Independent Sentinel : lancement des réplicants Nexus-9.",
+    "generatedReplacement": false,
+    "providedByUser": true
+  },
+  {
+    "id": "alien-717af0521319fd08",
+    "source": "serveur-prive/images-originaux/alien-signing-off-v2.png",
+    "originalReference": "https://davidmot.wordpress.com/wp-content/uploads/2026/12/alien-signing-off-fond-etoile.png",
+    "groups": [
+      "chariot-des-dieux",
+      "destructeur-des-mondes"
+    ],
+    "secret": "KARIC_MEDIA_ALIEN_KEY",
+    "route": "/__karic-private/images/alien-717af0521319fd08.png",
+    "assetPath": "/assets/chiffres/ef2a4e3bab56f31d037af974.bin",
+    "aad": "karic-private-image-v1|alien-717af0521319fd08",
+    "bytes": 1976034,
+    "sha256": "717af0521319fd084337633385d4ddd4ad9d3ac9c191359f3158787c02954b57",
+    "cipherSHA256": "ef2a4e3bab56f31d037af9742d842e3ecb1764678312201d8f3e3853bbdec56d",
+    "width": 1586,
+    "height": 992,
+    "mime": "image/png",
+    "alt": "",
+    "generatedReplacement": true
+  }
+]
