@@ -1,6 +1,7 @@
 interface:
   display_name: Intégrer les médias
   short_description: Vidéo, podcast et illustrations
-  default_prompt: Intègre ces médias au bon univers avec une barre SoundCloud compacte.
+  default_prompt: Intègre la vidéo et le podcast Audiomack ou SoundCloud sur deux
+    colonnes responsives.
 policy:
   allow_implicit_invocation: true

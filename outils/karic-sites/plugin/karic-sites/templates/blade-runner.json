@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "hosting": {"provider": "wordpress"},
   "game": {"name": "Blade Runner", "slug": "blade-runner", "description": "Enquêtes, mémoires et humanité sous les néons de Los Angeles.", "setting": "Los Angeles, 2037", "tone": "Enquête, ville nocturne, mémoire et humanité"},
   "wordpress": {"siteUrl": "https://davidmot.wordpress.com/", "parentPageId": null},
   "design": {"background": "#101521", "surface": "#171e2e", "text": "#f4f1ea", "accent": "#ff2a2a", "headingFont": "Fira Code", "bodyFont": "Manrope", "illustration": "Rue pluvieuse, enquête et néons ; titre rouge"},

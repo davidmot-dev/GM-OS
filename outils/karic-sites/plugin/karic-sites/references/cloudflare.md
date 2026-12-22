@@ -1,0 +1,37 @@
+# Cloudflare — source, intégration et publication
+
+## Choisir la cible réelle
+
+Cloudflare Workers Static Assets est la cible par défaut des Mondes de Karic, y compris si l’utilisateur emploie le mot Pages. Continuer le Worker existant ; ne pas créer un projet Pages parallèle ni revenir à WordPress pour créer un jeu. WordPress reste un parcours explicite pour un autre site historique.
+
+Dans GM-OS, lire les fichiers actuels de `output/sites/cloudflare/migration/` : `README.md`, `livraison.json`, `domaine-personnalise.json`, `ACCES-PRIVES.md`, puis le générateur et les rapports concernés. Ces chemins sont des repères locaux, pas des fichiers à inclure dans le plugin ou à rendre publics. Les IDs, le nombre de pages, les bindings et l’état du domaine doivent être relus ; ne pas les figer d’après une ancienne conversation. `les-mondes-de-karic.be` est un domaine souhaité ; sa configuration ne prouve pas sa résolution, son certificat ou ses accès privés. Le site dispose aussi d’une adresse workers.dev.
+
+Découvrir les outils Cloudflare disponibles. Le MCP officiel connecté permet de lire la zone, les versions et déploiements, d’envoyer une version multipart et d’activer un déploiement. Lire ses schémas avec son outil de recherche avant une écriture. Si la connexion manque, poursuivre la préparation locale et indiquer précisément ce qui attend la connexion ; ne pas réclamer un jeton à coller dans le chat. Le plugin ne démarre pas son propre serveur MCP.
+
+## Construire un univers supplémentaire
+
+Appliquer le [contrat des retours de David](retours-et-qualite.md). `portalCard.layout` demande la réutilisation d’une carte du portail avec sa structure et ses classes CSS ; `referenceSlug` peut désigner la référence choisie. Mesurer les marges dans la cascade et examiner le rendu lorsque possible, sans reconstruire une carte ad hoc. `publicationReady:false` ou `player.status:incomplete` interdit de publier le résultat intermédiaire ; compléter Tablette Player et ses preuves dans les sources, puis reconstruire.
+
+Le générateur du plugin choisit `hosting.provider = "cloudflare"` par défaut. Il produit un dossier neuf : `public/jeux-de-role/<slug>/`, CSS et illustrations sous `public/assets/univers/<slug>/`, puis `integration.json`, brief, prompt Stitch et liste de publication **hors de public/**. Les ressources déjà hébergées utilisent leurs URL HTTPS ou chemins absolus internes (`/guides/<jeu>/`). Les médias restent sur YouTube, Audiomack ou SoundCloud ; aucun téléchargement préalable de vidéo n’est requis.
+
+Remplir `hosting.category` avec la famille retenue par David : Fantasy, Science-fiction, Mystères & horreur ou Aventure. Fournir `navigation.groups`, une liste `{label, links:[{label,url}]}`, issue du menu actuel. Le script ajoute l’entrée du nouveau jeu à sa famille ; cette copie ne remplace pas l’intégration au menu central de tout le site. Si la famille est incertaine, poser la question en préparant le reste.
+
+`design.hero` peut fournir `{file, alt}` ; le chemin est relatif au fichier de projet et la copie PNG/JPEG/WebP reste identique à sa source. Utiliser l’image choisie par l’utilisateur, sans transformer un refus d’image en autorisation de la publier. Si l’utilisateur fournit ensuite l’original, remplacer la proposition générée et garder sa provenance. Les titres de lecteurs sont dans `media.videoTitle` et `media.podcastTitle`. Le script n’invente ni durée, ni auteur, ni guide, ni campagne ; il omet les rubriques sans contenu. Les exemples Blade Runner et Rêve de Dragon restent des profils historiques WordPress explicitement marqués comme tels.
+
+Le dossier de préparation n’est **pas le site complet**. Relire `integration.json`, ajouter ses pages et assets aux sources maintenues du site et intégrer la carte du portail et le menu central. Dans un site migré depuis un XML, ne pas ajouter les nouvelles pages seulement dans le dossier généré : étendre la source ou le registre consommé par le générateur pour qu’une reconstruction les conserve. Ne pas modifier le XML d’archive. Préserver les routes existantes, les familles validées (notamment COC dans Aventure) et les menus internes. Reconstruction et vérification doivent inclure tous les univers, guides et parties privées existants.
+
+## Aperçu puis production
+
+1. Conserver un état antérieur et un manifeste de tous les assets publics : chemin, taille et empreinte. Exclure sources, XML, inventaires, fichiers de connexion, mots de passe, clés et corps privés. Vérifier les limites actuelles du compte ; les erreurs de taille ne justifient pas de rendre les contenus privés publics.
+2. Utiliser une session d’envoi d’assets limitée au manifeste. Les jetons temporaires restent en mémoire ou sur stdin silencieux selon le helper actuel, jamais dans les arguments, fichiers ou rapports. Ne pas afficher la sortie brute d’un outil susceptible de contenir un secret.
+3. Envoyer la version avec ses assets **et les modules du Worker existant**. Conserver ses bindings (assets, limitation, mots de passe, session, clés d’images et autres bindings présents), avec `inherit` pour les secrets inchangés. Conserver les préfixes `run_worker_first`, dont les scénarios privés et `/__karic-private/*`. Pour une correction visuelle, ne jamais remplacer le Worker par un simple transfert vers les assets.
+4. Vérifier l’aperçu HTTPS : ressources publiques identiques au manifeste, navigation et médias, privé anonyme verrouillé, connexion de chaque groupe autorisé, absence de cache, images privées et sources inaccessibles. Examiner le rendu ordinateur/mobile lorsque l’outil natif fonctionne ; sinon signaler cette limite. Une URL d’aperçu ne publie pas la version en production.
+5. Après autorisation applicable, activer la version choisie à 100 % et relire le déploiement. Vérifier la production avec les mêmes critères utiles ; conserver l’ancien ID pour un retour possible. Une annulation restaure un déploiement connu, sans remettre d’anciens mots de passe à la place des actuels.
+
+Les scripts de migration locaux sont des points d’appui, pas des commandes à exécuter aveuglément : `construire.mjs --preparer-prive`, `preparer-serveur-prive.mjs`, `tester-acces-prive.mjs`, `verifier.mjs`, `preparer-envoi.mjs --production`, `verifier-https.mjs` et `verifier-acces-prive-https.mjs`. Relire leurs entrées et sorties. Le dernier lit les mots de passe d’origine pour ses essais : si un code a changé, adapter le contrôle sans rétablir l’ancien.
+
+## Domaine et HTTPS
+
+Un univers utilise un chemin du site, sans nouvel achat ni DNS. Pour changer le domaine du portail : retrouver la zone et le Worker ; conserver les autres services DNS s’ils existent ; utiliser les serveurs attribués, pas des noms d’exemple. Une configuration de domaine acceptée peut précéder son activation. Vérifier d’abord la résolution publique, le certificat, les contenus publics conformes, puis seulement les connexions privées sur cette origine. Ne pas envoyer de mot de passe vers une page de parking du vendeur. Les cookies sont propres à l’origine : les mêmes codes peuvent être réutilisés mais la session de l’ancien domaine ne se transfère pas automatiquement.
+
+Documentation : [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), [Static Assets](https://developers.cloudflare.com/workers/static-assets/). Les schémas MCP et l’état du compte priment sur un exemple ancien.

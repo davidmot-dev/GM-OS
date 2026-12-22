@@ -21,6 +21,8 @@ tags: [cerveau, jeu]
 
 ## Les dossiers de chantier
 
+- [Sous-site COC — maquette et guide autonome](../../Planning/2026-12-20-sous-site-coc.md) ; [registre §365](../../Planning/2026-08-23-chantiers-gares.md#365--sous-site-coc--maquette-et-guide-autonome--20122026).
+
 - [2026-10-31-fiche-coc-studio.md](../../Planning/2026-10-31-fiche-coc-studio.md)
 - [2026-11-04-coc-a1-a3.md](../../Planning/2026-11-04-coc-a1-a3.md)
 - [2026-11-04-coc-a4-a6.md](../../Planning/2026-11-04-coc-a4-a6.md)

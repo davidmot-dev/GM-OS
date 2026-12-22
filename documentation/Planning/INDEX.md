@@ -21,6 +21,26 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 
 ## Les dossiers de chantier
 
+- [Alien — importer et exporter les plans du détecteur M314](2026-12-22-alien-detecteur-import-export-des-plans.md).
+
+- [Pupitre du détecteur M314 — réagencement, prompt Stitch](2026-12-22-alien-pupitre-m314-prompt-stitch.md).
+
+- [Présentations PowerPoint sur Les Mondes de Karic — briefing NOC](2026-12-22-presentations-powerpoint-mondes-de-karic.md).
+
+- [Favicon GM-OS pour Les Mondes de Karic](2026-12-22-favicon-mondes-de-karic.md).
+
+- [Sous-site Delta Green — maquette et aperçu Cloudflare](2026-12-21-sous-site-delta-green.md).
+
+- [Sous-site Star Trek Adventures — maquette et aperçu Cloudflare](2026-12-21-sous-site-star-trek.md).
+
+- [Migration des Mondes de Karic vers Cloudflare — conversion et prévisualisation](2026-12-21-migration-sites-cloudflare.md).
+
+- [Récupération locale des pages WordPress et diagnostic de suspension](2026-12-20-recuperation-sites-wordpress.md).
+
+- [Sous-site Symbaroum — maquette et guide autonome](2026-12-20-sous-site-symbaroum.md).
+
+- [Sous-site COC — maquette, médias et guide autonome](2026-12-20-sous-site-coc.md).
+
 - 2026-11-28-noc-eveil : [Dessin NOC-M4 — 28/11/2026](2026-11-28-noc-eveil/prompt-stitch.md)
 - 2026-11-28-noc-modules : [NOC — Bureau de l’Administration : prompt Stitch, 28/11/2026](2026-11-28-noc-modules/prompt-stitch.md)
 - 2026-12-03-pendragon-m4-m6 : [manuel-ajout](2026-12-03-pendragon-m4-m6/manuel-ajout.md)

@@ -20,6 +20,8 @@ tags: [cerveau, jeu]
 
 ## Les dossiers de chantier
 
+- [Sous-site Star Trek Adventures — maquette et aperçu Cloudflare](../../Planning/2026-12-21-sous-site-star-trek.md) — registre § 369.
+
 - [2026-10-16-analyse-lcars-star-trek.md](../../Planning/2026-10-16-analyse-lcars-star-trek.md)
 - [2026-10-16-integration-lcars-gmos.md](../../Planning/2026-10-16-integration-lcars-gmos.md)
 - [2026-10-16-recette-lcars.md](../../Planning/2026-10-16-recette-lcars.md)
@@ -42,6 +44,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 223 · Clip Playwright — Star Trek, LCARS et Opérations — 06/11/2026
 - § 281 · Crimes, Dune et Star Trek — les chiffres des fiches HTML lisibles — 27/11/2026
 - § 338 · Relecture du corpus de Star Trek contre le livre (15 sur 15) — 09/12/2026
+- § 369 · Sous-site Star Trek Adventures — Cloudflare — 21/12/2026
 
 ## Les pièges propres au jeu
 

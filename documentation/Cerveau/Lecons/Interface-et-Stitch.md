@@ -64,4 +64,16 @@ Un niveau de compétence se saisit en texte, sinon tous les personnages paraisse
 
 *Source : Traveller, [registre](../../Planning/2026-08-23-chantiers-gares.md) § 278.*
 
+## Cloner une présentation inclut ses classes de mise en page
+
+Sur le portail des Mondes de Karic, les classes générées `k…` portent les marges entre enfants. Les retirer ou ajouter un conteneur après clonage annule la géométrie commune. Copier la structure réelle et ses règles, puis comparer image/corps, textes, paddings et boutons avec la référence ; une présence de liens ou un HTTP 200 ne valide pas les espacements.
+
+*Source : deux retours de David sur la carte Star Trek, [note du 21/12/2026](../../Planning/2026-12-21-sous-site-star-trek.md), registre §369.*
+
+## Une rubrique Tablette Player se livre avec son parcours et ses preuves
+
+Quatre étapes génériques et un lien vers les règles ne suffisent pas. Fournir manuel du jeu, gestes communs, captures réelles de démonstration et fonctions effectivement accessibles au joueur. Distinguer le squelette non publiable du contenu complet ; ne pas annoncer un contrôle visuel sur la base de la seule recette HTTP.
+
+*Source : demande de David d’intégrer tous les retours au plugin Karic Sites JDR 0.2.1, [note du 21/12/2026](../../Planning/2026-12-21-sous-site-star-trek.md).* 
+
 Related: [données et persistance](Donnees-et-persistance.md) · [essais et vérification](Essais-et-verification.md) · [Windows et outillage](Windows-et-outillage.md) · [git et push](Git-et-push.md) · [les leçons](INDEX.md)

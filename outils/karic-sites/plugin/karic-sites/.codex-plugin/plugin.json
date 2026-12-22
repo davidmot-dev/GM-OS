@@ -1,15 +1,19 @@
 {
   "name": "karic-sites",
-  "version": "0.1.0",
-  "description": "Créer et entretenir des sites de jeux de rôle avec WordPress, Stitch, des médias, des guides interactifs et des journaux fidèles aux originaux.",
+  "version": "0.2.1",
+  "description": "Construire et publier des sous-sites JDR sur Cloudflare avec Stitch, médias, guides interactifs et parties privées ; conserver les parcours WordPress existants.",
   "author": {
-    "name": "Karic"
+    "email": "sacha.davmot@gmail.com",
+    "name": "Sacha Davmot"
   },
   "keywords": [
     "jeux de rôle",
+    "Cloudflare",
+    "Workers",
     "WordPress",
     "Stitch",
     "NotebookLM",
+    "Audiomack",
     "SoundCloud",
     "YouTube",
     "GM-OS"
@@ -17,8 +21,8 @@
   "interface": {
     "displayName": "Karic Sites JDR",
     "shortDescription": "Des mondes à publier",
-    "longDescription": "Accompagne la création de portails et de sous-sites de jeux de rôle : inventaire des références locales et NotebookLM, organisation des pages, maquettes Stitch, identité propre à chaque univers, illustrations, blocs WordPress natifs, vidéos YouTube, podcasts SoundCloud en barre compacte, PDF, guides interactifs et journaux HTML hébergés séparément. Prévoit les explications Tablette Player GM-OS fondées sur la documentation réelle, les sauvegardes, les liens, l’affichage mobile et la vérification publique. Inclut les profils Blade Runner et Rêve de Dragon ainsi que des outils locaux de préparation sans dépendance. Utilise le connecteur WordPress existant ; Stitch, Sites et NotebookLM sont utilisés lorsqu’ils sont disponibles dans la session. Ce plugin apporte des méthodes, modèles et scripts, sans nouveau serveur ni publication automatique.",
-    "developerName": "Karic",
+    "longDescription": "Construit les sous-sites des Mondes de Karic sur Cloudflare Workers Static Assets : références locales ou NotebookLM, maquettes Stitch, pages HTML avec identité par univers, menu global par familles, vidéo et podcast sur deux colonnes, YouTube, Audiomack et SoundCloud, illustrations et PDF, guides interactifs et journaux fidèles. Prépare les pages et un manifeste d’intégration sans publier automatiquement, puis guide l’aperçu, les contrôles et la publication avec le MCP Cloudflare connecté. Conserve le Worker existant, ses récits privés et les mots de passe par partie ; aucune donnée privée ou clé dans les assets publics. Prévoit la Tablette Player d’après sa documentation, le mobile et le domaine personnalisé. Inclut les profils Blade Runner et Rêve de Dragon ; WordPress et Sites restent disponibles pour les sites historiques ou une demande explicite. Aucun nouveau serveur, abonnement ou paquet à installer.",
+    "developerName": "Sacha Davmot",
     "category": "Creativity",
     "capabilities": [],
     "logo": "./assets/icon.svg",

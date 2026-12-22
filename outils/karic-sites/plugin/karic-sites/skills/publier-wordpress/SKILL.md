@@ -3,6 +3,8 @@ name: publier-wordpress
 description: "Construire, modifier ou publier un site JDR dans WordPress avec des blocs natifs, des modèles par univers et une sauvegarde permettant le retour."
 ---
 
+Parcours historique, uniquement si WordPress est explicitement la cible. Pour les Mondes de Karic migrés, utiliser [publier-cloudflare](../publier-cloudflare/SKILL.md). Ne pas créer de nouvelles pages dans l’ancien WordPress pour ajouter un univers au site Cloudflare.
+
 # Publier dans WordPress
 
 Lire les [connexions](../../references/connexions.md) et la [méthode WordPress](../../references/wordpress.md), puis les guides WordPress courants et le skill de blocs lorsqu’ils sont disponibles.

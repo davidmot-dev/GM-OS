@@ -29,6 +29,7 @@ tags: [cerveau, jeu]
 - [2026-11-28-noc-sources-et-factions.md](../../Planning/2026-11-28-noc-sources-et-factions.md)
 - [2026-12-03-commit-noc-traveller-campagnes.md](../../Planning/2026-12-03-commit-noc-traveller-campagnes.md)
 - [2026-12-15-karic-sites-noc.md](../../Planning/2026-12-15-karic-sites-noc.md)
+- [2026-12-22-presentations-powerpoint-mondes-de-karic.md](../../Planning/2026-12-22-presentations-powerpoint-mondes-de-karic.md) — briefing PowerPoint sur le site, registre §372
 
 ## Les essais de bout en bout
 
@@ -50,6 +51,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 294 · NOC — vidéo explicative des quatre modules — 29–30/11/2026
 - § 314 · Consolidation NOC, Traveller et six campagnes de test — 03/12/2026
 - § 336 · Relecture du corpus de NOC contre le livre (18 sur 18) — 09/12/2026
+- § 372 · NOC en diaporama sur Les Mondes de Karic — lecteur PowerPoint OneDrive — 22/12/2026
 
 ## Les pièges propres au jeu
 

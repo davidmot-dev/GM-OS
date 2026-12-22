@@ -20,6 +20,12 @@ tags: [cerveau, jeu]
 
 ## Les dossiers de chantier
 
+- [Migration des sites vers Cloudflare et prévisualisation](../../Planning/2026-12-21-migration-sites-cloudflare.md) ; [registre § 368](../../Planning/2026-08-23-chantiers-gares.md#368--migration-des-mondes-de-karic-vers-cloudflare--21122026).
+
+- [Récupération des pages WordPress après suspension](../../Planning/2026-12-20-recuperation-sites-wordpress.md).
+
+- [Sous-site Symbaroum — maquette et guide autonome](../../Planning/2026-12-20-sous-site-symbaroum.md) ; [registre§366](../../Planning/2026-08-23-chantiers-gares.md#366--sous-site-symbaroum--maquette-et-guide-autonome--20122026).
+
 - [2026-10-20-symbaroum-propositions.md](../../Planning/2026-10-20-symbaroum-propositions.md)
 - [2026-11-20-campagne-test-symbaroum.md](../../Planning/2026-11-20-campagne-test-symbaroum.md)
 

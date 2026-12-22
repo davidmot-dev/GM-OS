@@ -38,6 +38,9 @@ views:
       - type
       - jeux
       - modules
+    sort:
+      - property: file.name
+        direction: ASC
   - type: table
     name: Barbarians of Lemuria
     filters:

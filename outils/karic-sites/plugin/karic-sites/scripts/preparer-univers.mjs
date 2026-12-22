@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {prepareCloudflare} from './preparer-univers-cloudflare.mjs';
 
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function httpsUrl(value) {
@@ -17,20 +18,25 @@ export function videoId(value) {
   return id;
 }
 export function validateConfig(c) {
+  if(c.hosting?.provider && !['cloudflare','wordpress'].includes(c.hosting.provider))throw new Error('Hébergement attendu : cloudflare ou wordpress.');
   if (c.version !== 1 || !c.game?.name?.trim() || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.game?.slug ?? '')) throw new Error('Version, nom et slug de jeu requis.');
   if (!c.game.description?.trim()) throw new Error('La description du jeu est requise.');
   for (const k of ['background','surface','text','accent']) if (!/^#[a-f\d]{6}$/i.test(c.design?.[k] ?? '')) throw new Error('Couleur hexadécimale invalide : '+k);
   for (const k of ['headingFont','bodyFont']) if (!c.design?.[k]?.trim()) throw new Error('Police requise : '+k);
   for (const k of ['resources','campaigns']) if (!Array.isArray(c[k])) throw new Error('Liste requise : '+k);
   if (c.wordpress?.siteUrl) httpsUrl(c.wordpress.siteUrl);
+  if (c.hosting?.siteUrl) httpsUrl(c.hosting.siteUrl);
   if (c.media?.videoUrl) videoId(c.media.videoUrl);
   if (c.media?.podcastUrl) {
     const u = new URL(httpsUrl(c.media.podcastUrl));
-    if (!['soundcloud.com','www.soundcloud.com'].includes(u.hostname) || u.pathname.split('/').filter(Boolean).length < 2) throw new Error('Fournir le permalien SoundCloud du podcast.');
+    const soundcloud=['soundcloud.com','www.soundcloud.com'].includes(u.hostname)&&u.pathname.split('/').filter(Boolean).length>=2;
+    const audiomack=u.hostname==='audiomack.com'&&/^\/[^/]+\/song\/[^/]+\/?$/.test(u.pathname);
+    if(!soundcloud&&!audiomack)throw new Error('Fournir le permalien SoundCloud ou Audiomack du podcast.');
+    if(audiomack&&c.hosting?.provider==='wordpress')throw new Error('Audiomack : utiliser le parcours Cloudflare ou vérifier une intégration WordPress native.');
   }
   for (const r of c.resources) {
     if (!['guide','journal','pdf','reference'].includes(r.type) || !r.label?.trim()) throw new Error('Type ou libellé de ressource invalide.');
-    httpsUrl(r.url);
+    if(typeof r.url==='string'&&r.url.startsWith('/')&&!r.url.startsWith('//')&&!/[\\\s]|(?:^|\/)\.\.?(?:\/|$)|%2e|%2f|%5c/i.test(r.url)){}else httpsUrl(r.url);
   }
   for (const p of c.campaigns) if (!p.name?.trim() || !p.description?.trim()) throw new Error('Chaque campagne doit avoir un nom et une description réels.');
   if (c.player?.enabled && (!c.player.documentation?.length || !c.player.steps?.length || c.player.steps.some(s => typeof s !== 'string' || !s.trim()))) throw new Error('Tablette Player : fournir la documentation et les étapes vérifiées.');
@@ -41,7 +47,10 @@ const heading = (text, level = 2) => block('heading', `<h${level} class="wp-bloc
 const paragraph = text => block('paragraph', `<p>${escapeHtml(text)}</p>`);
 const resource = r => block('paragraph', `<p><a href="${escapeHtml(httpsUrl(r.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} (nouvel onglet)</a></p>`);
 
-export function prepare(config, output) {
+export function prepare(config,output,options={}){
+  const c=validateConfig(config);return c.hosting?.provider==='wordpress'?prepareWordpress(c,output):prepareCloudflare(c,output,options);
+}
+function prepareWordpress(config, output) {
   const c = validateConfig(config), out = path.resolve(output);
   if (fs.existsSync(out) && (!fs.statSync(out).isDirectory() || fs.readdirSync(out).length)) throw new Error('Le dossier de sortie doit être nouveau ou vide.');
   const docs = c.resources.filter(r => r.type !== 'journal'), journals = c.resources.filter(r => r.type === 'journal');
@@ -77,6 +86,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     const args = process.argv.slice(2), configIndex = args.indexOf('--config'), outIndex = args.indexOf('--out');
     if (args.length !== 4 || configIndex < 0 || outIndex < 0 || !args[configIndex+1] || !args[outIndex+1]) throw new Error('Usage : node preparer-univers.mjs --config projet.json --out nouveau-dossier');
-    console.log(JSON.stringify(prepare(JSON.parse(fs.readFileSync(args[configIndex+1],'utf8')),args[outIndex+1]),null,2));
+    const configPath=path.resolve(args[configIndex+1]);console.log(JSON.stringify(prepare(JSON.parse(fs.readFileSync(configPath,'utf8')),args[outIndex+1],{sourceDir:path.dirname(configPath)}),null,2));
   } catch (e) { console.error(e.message); process.exitCode = 1; }
 }

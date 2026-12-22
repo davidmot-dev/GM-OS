@@ -20,6 +20,7 @@ tags: [cerveau, jeu]
 
 ## Les dossiers de chantier
 
+- [Migration des sites vers Cloudflare, bannière et illustrations des parties Blade Runner — 21/12/2026](../../Planning/2026-12-21-migration-sites-cloudflare.md) — registre § 368.
 - [2026-08-24-correspondance-fiche-blade-runner.md](../../Planning/2026-08-24-correspondance-fiche-blade-runner.md)
 - [2026-10-24-blade-runner-finir.md](../../Planning/2026-10-24-blade-runner-finir.md)
 - [2026-11-21-campagne-test-blade-runner.md](../../Planning/2026-11-21-campagne-test-blade-runner.md)

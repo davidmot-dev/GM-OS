@@ -1,6 +1,6 @@
 ---
 name: creer-un-univers
-description: "Créer ou organiser un portail ou un sous-site de jeu de rôle à partir de références, avec Stitch, WordPress, médias et aides de jeu."
+description: "Créer un portail ou un sous-site JDR sur Cloudflare à partir de références, avec Stitch, médias, guides et parties privées ; WordPress seulement si demandé."
 ---
 
 # Créer un univers de jeu
@@ -13,7 +13,9 @@ Utiliser ce parcours pour un nouveau jeu, une migration depuis Google Sites ou u
 4. Préparer l’accueil, Découvrir, Règles et aides de jeu, et les pages supplémentaires justifiées. Vérifier la place du jeu dans le portail et sa navigation centrale. Garder « Des portes vers l’imaginaire » pour un portail extensible.
 5. Si utile, remplir le [modèle de projet](../../templates/projet-univers.json) et exécuter `scripts/preparer-univers.mjs` depuis la racine du plugin avec `--config` et `--out`. Le dossier de sortie doit être nouveau ou vide. Les résultats restent des brouillons locaux.
 6. Faire concevoir ou adapter la maquette avec le parcours `dessiner-avec-stitch`. Préparer les médias avec `integrer-les-medias`, les guides avec `heberger-guides-et-journaux`, et la tablette avec `presenter-tablette-player` si ces besoins existent.
-7. Respecter la validation convenue pour la maquette. L’intégrer ensuite avec `publier-wordpress` dans le périmètre déjà autorisé, puis utiliser `verifier-et-maintenir`.
+7. Respecter la validation convenue pour la maquette. L’intégrer par défaut avec [publier-cloudflare](../publier-cloudflare/SKILL.md), dans le Worker du site existant, puis utiliser `verifier-et-maintenir`. Réserver `publier-wordpress` à une demande explicite ou à un autre site historique. Ne pas recréer de pages sur l’ancien WordPress pour ajouter un univers aux Mondes de Karic.
 8. Livrer les URL, statuts, sauvegardes et limites. Garder un manifeste local sans secret pour reprendre le chantier.
+
+Appliquer les [retours de David](../../references/retours-et-qualite.md) : carte issue du modèle réel du portail avec ses classes de layout et ses espacements ; Tablette Player complète avec manuels et captures, pas seulement une liste d’étapes. Ne pas annoncer une rubrique terminée sur la seule présence de son URL.
 
 Consulter les [exemples Blade Runner et Rêve de Dragon](../../references/exemples.md) pour retrouver la méthode et les palettes ; leurs IDs ne sont pas ceux d’un nouveau site.

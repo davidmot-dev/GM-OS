@@ -2,6 +2,8 @@
 
 ## Portail
 
+Les [retours de David](retours-et-qualite.md) imposent de reprendre la géométrie d’une carte existante : structure, classes générées de layout, hauteur d’image, paddings, marges et boutons. Une palette cohérente ne suffit pas. Le manifeste propose une carte à intégrer, pas un composant autonome à substituer au modèle du portail.
+
 Fond bleu nuit `#101521`, surface `#171e2e`, texte ivoire `#f4f1ea`, secondaire `#b4bccb`, accent doré `#d99b52`. Manrope est la police générale validée pour les Mondes de Karic. Le portail propose une introduction, une illustration panoramique, les portes vers les univers, puis Découvrir / Comprendre / Jouer.
 
 ## Blade Runner
@@ -14,7 +16,7 @@ Parchemin `#f4f0e7`, lin `#e6e0d5`, encre `#26231e`, forêt `#26473f`, terre cui
 
 ## Brief Stitch
 
-Préciser : support, objectif, contenus réels, palette, polices gratuites, dimensions des sections, navigation et destinations vérifiées, règles mobiles, contraintes des blocs WordPress natifs. Séparer clairement le portail et les identités de jeux. Garder les couleurs propres aux textes, images et boutons de chaque carte.
+Préciser : support, objectif, contenus réels, palette, polices disponibles, dimensions des sections, navigation et destinations vérifiées, règles mobiles. Par défaut, cible HTML/CSS Cloudflare : largeur utile 1120 px, menu du jeu avant le H1, vidéo/podcast sur deux colonnes puis une sur mobile, même géométrie entre univers. Les contraintes des blocs WordPress ne s’appliquent qu’au parcours WordPress explicite. Séparer clairement le portail et les identités de jeux ; garder leurs couleurs, images et boutons.
 
 Demander une proposition, la télécharger, inspecter visuellement les images et le texte, puis corriger les défauts constatés. Un retour `ready` ne prouve pas que les images chargent. Contrôler l’absence de placeholder, les illustrations correspondant au bon jeu et leur cadrage mobile. Utiliser l’outil d’image intégré pour créer ou modifier une illustration lorsque nécessaire ; conserver le fichier final dans le projet et le prompt.
 

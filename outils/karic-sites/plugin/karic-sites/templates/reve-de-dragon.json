@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "hosting": {"provider": "wordpress"},
   "game": {"name": "Rêve de Dragon", "slug": "reve-de-dragon", "description": "Des Voyageurs, des mondes rêvés par les Dragons et des rencontres inattendues.", "setting": "Voyages et mondes rêvés", "tone": "Onirisme, Voyage, poésie et étrangeté"},
   "wordpress": {"siteUrl": "https://davidmot.wordpress.com/", "parentPageId": null},
   "design": {"background": "#f4f0e7", "surface": "#e6e0d5", "text": "#26231e", "accent": "#783b28", "headingFont": "Georgia", "bodyFont": "Manrope", "illustration": "Voyageurs franchissant un passage entre des rêves, Dragon assoupi suggéré par les nuages ; encre et aquarelle"},

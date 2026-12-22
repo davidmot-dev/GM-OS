@@ -16,10 +16,11 @@ const manifest = json(path.join(source,'plugin.json'));
 const info = manifest.extensions['com.openai'].interface;
 const skills = {
   'creer-un-univers':['Créer un univers','Organiser un sous-site JDR','Crée le sous-site de ce jeu à partir de mes références et du portail existant.'],
-  'dessiner-avec-stitch':['Dessiner avec Stitch','Maquettes et identité du jeu','Propose une maquette Stitch cohérente avec l’univers de ce jeu et WordPress gratuit.'],
-  'integrer-les-medias':['Intégrer les médias','Vidéo, podcast et illustrations','Intègre ces médias au bon univers avec une barre SoundCloud compacte.'],
+  'dessiner-avec-stitch':['Dessiner avec Stitch','Maquettes et identité du jeu','Propose une maquette Stitch HTML/CSS pour Cloudflare, cohérente avec cet univers.'],
+  'integrer-les-medias':['Intégrer les médias','Vidéo, podcast et illustrations','Intègre la vidéo et le podcast Audiomack ou SoundCloud sur deux colonnes responsives.'],
+  'publier-cloudflare':['Publier sur Cloudflare','Sous-sites et accès privés','Construis et publie ce sous-site sur le Worker Cloudflare existant, en préservant les accès privés.'],
   'publier-wordpress':['Publier dans WordPress','Blocs, modèles et navigation','Intègre cette maquette dans WordPress, avec sauvegardes et navigation réelle.'],
-  'heberger-guides-et-journaux':['Héberger guides et journaux','HTML interactif fidèle','Prépare ces guides et journaux originaux pour un hébergement externe relié à WordPress.'],
+  'heberger-guides-et-journaux':['Héberger guides et journaux','HTML interactif fidèle','Intègre ces guides et journaux fidèles au site Cloudflare avec leur audience actuelle.'],
   'presenter-tablette-player':['Présenter la Tablette Player','Expliquer l’interface de ce jeu','Prépare le parcours Tablette Player de ce jeu à partir de la documentation réelle.'],
   'verifier-et-maintenir':['Vérifier et maintenir','Liens, affichage et évolutions','Vérifie les liens, les lecteurs, les illustrations et l’affichage mobile de ce site JDR.']
 };
@@ -57,6 +58,8 @@ assert.equal(info.category,'Creativity');
 assert.ok(info.defaultPrompt.length <= 3 && info.defaultPrompt.every(x=>typeof x === 'string' && x.length <= 128));
 assert.equal(manifest.extensions['com.openai'].apps,'./.app.json');
 assert.deepEqual(json(path.join(source,'.app.json')),{apps:{wordpress:{id:'asdk_app_6a2b62fd753c8191bcff02ac79b54c6b'}}});
+const previousFile=path.join(output,'karic-sites-0.1.0-source-distante.json');
+if(fs.existsSync(previousFile)){const previous=json(previousFile).contents,oldManifest=JSON.parse(previous['plugin.json']);assert.deepEqual(info.defaultPrompt,oldManifest.extensions['com.openai'].interface.defaultPrompt,'Invites du plugin modifiées');assert.equal(manifest.name,oldManifest.name);assert.deepEqual(manifest.author,oldManifest.author,'Auteur actuel à préserver');assert.deepEqual(json(path.join(source,'.app.json')),JSON.parse(previous['.app.json']));for(const field of ['displayName','shortDescription','developerName','category','capabilities','logo','composerIcon','brandColor'])assert.deepEqual(info[field],oldManifest.extensions['com.openai'].interface[field],'Présentation à préserver : '+field);}
 for (const icon of [info.logo,info.composerIcon]) assert.ok(files.some(f=>f.path === icon.replace(/^\.\//,'')));
 const skillNames = [];
 for (const file of files) {
@@ -83,7 +86,7 @@ for (const file of files) {
   }
 }
 assert.deepEqual(skillNames.sort(),Object.keys(skills).sort());
-for (const name of ['preparer-univers','inspecter-html','verifier-liens']) assert.ok(files.some(f=>f.path === 'scripts/'+name+'.mjs'));
+for (const name of ['preparer-univers','preparer-univers-cloudflare','tablette-player','inspecter-html','verifier-liens']) assert.ok(files.some(f=>f.path === 'scripts/'+name+'.mjs'));
 assert.equal(files.filter(f=>f.path.startsWith('templates/') && f.path.endsWith('.json')).length,4);
 const zip = new AdmZip();
 for (const file of files) {

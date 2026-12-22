@@ -21,6 +21,7 @@ tags: [cerveau, jeu]
 
 ## Les dossiers de chantier
 
+- [Migration des sites vers Cloudflare et illustration Dune au ver des sables — 21/12/2026](../../Planning/2026-12-21-migration-sites-cloudflare.md) — registre § 368.
 - [2026-10-19-dune-propositions.md](../../Planning/2026-10-19-dune-propositions.md)
 - [2026-10-25-dune-finir.md](../../Planning/2026-10-25-dune-finir.md)
 

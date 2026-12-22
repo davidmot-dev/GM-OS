@@ -1,5 +1,13 @@
 # Exemples réels — à revalider avant modification
 
+## Cible Cloudflare actuelle
+
+Les Mondes de Karic ont migré vers Cloudflare Workers Static Assets. Adresse vérifiée lors de la migration : `https://les-mondes-de-karic.david-mot.workers.dev/`. Le domaine `les-mondes-de-karic.be` est configuré ; relire sa résolution et son état avant de le déclarer actif. Les sous-sites et guides sont désormais servis dans ce Worker, avec des routes locales ; les récits privés gardent des mots de passe par partie. Lire les fichiers locaux de livraison actuels plutôt que déduire une cible depuis les anciennes URL ci-dessous. [Parcours Cloudflare](cloudflare.md).
+
+## Archives WordPress et Sites
+
+Les identifiants, liens et profils suivants décrivent la construction historique. Ne pas les utiliser comme destination de publication d’un nouveau jeu Cloudflare, ni exiger une connexion WordPress pour ce parcours.
+
 Portail : [les Mondes de Karic](https://davidmot.wordpress.com/). Site WordPress de référence `132097419`, accueil page `27`, menu global `119`. Ces identifiants décrivent le chantier de décembre 2026 ; toujours relire le site et les objets avant de les utiliser.
 
 ## Blade Runner

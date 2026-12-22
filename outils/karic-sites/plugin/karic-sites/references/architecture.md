@@ -2,6 +2,10 @@
 
 Le portail présente **Des portes vers l’imaginaire**. Il doit pouvoir recevoir un troisième jeu sans réécriture de son identité ou de sa navigation.
 
+Sur Cloudflare, les univers sont des chemins du Worker du portail, habituellement `/jeux-de-role/<slug>/`, et les guides `/guides/<jeu>/`. Le menu global conserve Accueil, Fantasy, Science-fiction, Mystères & horreur et Aventure ; ajouter le jeu dans la famille choisie, pas comme un nouveau lien de premier niveau. COC reste dans Aventure. Une source centrale maintient la navigation pour tous les univers ; le manifeste d’un nouveau jeu décrit son entrée et sa carte du portail. Intégrer ces sources au générateur, sans écrire seulement dans sa sortie ni dans le XML d’archive.
+
+Géométrie commune : contenu et en-tête centrés sur 1120 px, menu du jeu avant le H1, introduction puis illustration. Vidéo et podcast sur deux colonnes, une sur mobile. Conserver les couleurs et polices propres à chaque univers, ainsi que les documents et images fournis. La partie privée reste un contenu serveur et ne passe jamais dans le générateur public. [Publication Cloudflare](cloudflare.md).
+
 Chaque jeu dispose, selon les contenus réellement disponibles, de :
 
 - un accueil de l’univers ;

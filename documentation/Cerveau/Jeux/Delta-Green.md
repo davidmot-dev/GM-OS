@@ -21,6 +21,8 @@ tags: [cerveau, jeu]
 
 ## Les dossiers de chantier
 
+- [Sous-site Delta Green — maquette et aperçu Cloudflare](../../Planning/2026-12-21-sous-site-delta-green.md) — registre §370.
+
 - [2026-11-12-delta-green-index-et-sommaire.md](../../Planning/2026-11-12-delta-green-index-et-sommaire.md)
 - [2026-11-12-delta-green-studio.md](../../Planning/2026-11-12-delta-green-studio.md)
 - [2026-11-13-delta-green-ameliorations.md](../../Planning/2026-11-13-delta-green-ameliorations.md)
@@ -39,6 +41,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 248 · Delta Green — campagne de recette « Les dossiers de la pluie » — 12/11/2026
 - § 249 · Delta Green — les cinq suites du pilote 2.1.0 — 13/11/2026
 - § 275 · Delta Green finalisé — corpus relu 18/18, catalogue refait depuis le livre — 24/11/2026
+- § 370 · Sous-site Delta Green — Cloudflare — 21/12/2026
 
 ## Les pièges propres au jeu
 
