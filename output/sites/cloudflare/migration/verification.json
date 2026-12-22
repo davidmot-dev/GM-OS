@@ -1,14 +1,16 @@
 {
-  "files": 262,
+  "files": 263,
   "pages": 79,
   "brokenFiles": [],
   "missingAnchors": [],
   "h1Errors": [],
   "scriptSyntaxErrors": [],
-  "scriptsChecked": 40,
+  "scriptsChecked": 41,
   "wordpressMediaRequests": [],
   "protectedBodiesExposed": [],
   "oversizeFiles": [],
   "readablePrivateImagesExposed": [],
-  "privateImageAssetErrors": []
+  "privateImageAssetErrors": [],
+  "presentationsDeclarees": 1,
+  "presentationsAbsentes": []
 }

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "date": "2026-12-22",
+  "presentations": [
+    {
+      "id": "noc-briefing-operationnel",
+      "page": "/jeux-de-role/noc/decouvrir-le-monde/",
+      "fichier": "Briefing_Opérationnel_NOC.pptx",
+      "lecteurHote": "1drv.ms",
+      "ratio": 1.7770833333333333,
+      "titreVisible": null,
+      "iframeTitle": "Présentation PowerPoint — Briefing opérationnel NOC",
+      "allowfullscreen": true,
+      "lienPleinEcran": true,
+      "placeAvant": "Voir et écouter",
+      "public": true
+    }
+  ],
+  "comparaisonVersion17": {
+    "reference": "historique/version-17/fichiers-envoi.json",
+    "fichiersReference": 263,
+    "fichiersLocaux": 263,
+    "changes": [
+      "assets/site.css",
+      "jeux-de-role/noc/decouvrir-le-monde/index.html"
+    ],
+    "absents": [],
+    "ajoutes": [],
+    "inattendus": [],
+    "pagesIdentiquesHorsBloc": true,
+    "feuilleDeStyleSeulementCompletee": true
+  }
+}

@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {JSDOM,root,sites,out,loadExport,route,read,write,json,escape,walk} from './export.mjs';
 import {integrateNavigation,integratePortal,copyExtensionPages} from './extensions-univers.mjs';
+import {installerFaviconDansSorties} from './favicon-site.mjs';
+import {installerPresentationsDansSorties} from './presentations-site.mjs';
 const items=loadExport(),byId=new Map(items.map(p=>[p.id,p])),templates=new Map(items.filter(p=>p.type==='wp_template'&&p.status==='publish').map(p=>[p.slug,p]));
 // David, 21/12/2026 : retirer l'ancienne page Contact, sans afficher son adresse.
 const retiredPageIds=new Set([4]);
@@ -114,6 +116,9 @@ write(path.join(out,'assets/site.js'),`document.querySelectorAll('.menu-toggle')
 write(path.join(out,'404.html'),'<!doctype html><html lang="fr"><meta charset="utf-8"><title>Page introuvable</title><h1>Page introuvable</h1><p><a href="/">Retour aux Mondes de Karic</a></p></html>');
 write(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /\n');
 summaries.push(...copyExtensionPages(summaries));
+installerFaviconDansSorties();
+// David, 22/12/2026 : présentations PowerPoint (lecteur OneDrive) déclarées dans presentations.json, posées après toutes les pages.
+installerPresentationsDansSorties();
 json(path.join(root,'pages.json'),summaries);
 json(path.join(root,'rapport-construction.json'),{pages:summaries.length,protectedPagesExcluded:protectedPages.map(p=>({id:p.id,route:routes.get(p.id)})),unpublishedPagesExcluded:items.filter(p=>p.type==='page'&&p.status!=='publish').map(p=>({id:p.id,status:p.status})),missingMedia:publicMissingMedia,missingDetails:publicMissingDetails,warnings,templatesUsed:[...new Set(summaries.map(p=>p.template))],privateContentsInPublic:false,sourceXMLPublished:false,files:walk(out).length});
 console.log(JSON.stringify({pages:summaries.length,protectedPagesExcluded:protectedPages.length,missingMedia:publicMissingMedia.length,files:walk(out).length}));

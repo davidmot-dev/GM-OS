@@ -1,19 +1,19 @@
 {
   "/2017/07/10/premier-article-de-blog/index.html": {
-    "hash": "00d0cde0f3714dee5f8b5ed64395b3e9",
-    "size": 4366
+    "hash": "f6b285b2bb480cec426d4f278803acf7",
+    "size": 4491
   },
   "/404.html": {
-    "hash": "ff7722cab530f474d66707b0fde667ee",
-    "size": 165
+    "hash": "47d519d578d8c43adaf94985707ea8ca",
+    "size": 290
   },
   "/a-propos/index.html": {
-    "hash": "029845efb5747d71d5dde146a5d3ddc3",
-    "size": 4338
+    "hash": "2fe029f864dec7cc1deac9cac4da85a2",
+    "size": 4463
   },
   "/accueil/index.html": {
-    "hash": "d802447f58d93f31eb109898a74f046c",
-    "size": 4347
+    "hash": "22ba24bead9020da65887815d8308993",
+    "size": 4472
   },
   "/assets/blocks.css": {
     "hash": "70a7d3276265f90c18197c6bdaf928d0",
@@ -34,6 +34,10 @@
   "/assets/chiffres/f0ae8a2245dd9d81d23347a2.bin": {
     "hash": "f0ae8a2245dd9d81d23347a20257dad9",
     "size": 16628
+  },
+  "/assets/favicon-gmos-870f2f6d6a028eaf.png": {
+    "hash": "870f2f6d6a028eaf5ed069a1d1cbceca",
+    "size": 43405
   },
   "/assets/fonts/437dc9f921739a68.ttf": {
     "hash": "437dc9f921739a6893128fa4dfc29942",
@@ -564,8 +568,8 @@
     "size": 38610
   },
   "/assets/site.css": {
-    "hash": "970c656a4080c1f1918e063781865413",
-    "size": 5633
+    "hash": "3379ff8d942523652f61ff53a2c285fe",
+    "size": 7353
   },
   "/assets/site.js": {
     "hash": "6cc36476a076cb2de1ae1c1f26de3944",
@@ -620,12 +624,12 @@
     "size": 5425
   },
   "/blog/index.html": {
-    "hash": "e3a6757d720e37d4678b564b871f05fe",
-    "size": 3839
+    "hash": "c98cf25821d21f3f197118b2d0e8b739",
+    "size": 3964
   },
   "/guides/alien/index.html": {
-    "hash": "11ef8092248a350bf802f720e9217ba6",
-    "size": 95799
+    "hash": "151847fda68037714e15607510a934a0",
+    "size": 95924
   },
   "/guides/argyropee/assets/chart.umd.min.js": {
     "hash": "48444a82d4edcb5bec0f1965faacdde1",
@@ -636,408 +640,408 @@
     "size": 432573
   },
   "/guides/argyropee/index.html": {
-    "hash": "93be212ed829fbf2ebedf5832a94e1b5",
-    "size": 104848
+    "hash": "d2c76f859eca399ef88ec8d19db796f1",
+    "size": 104973
   },
   "/guides/arkeos/index.html": {
-    "hash": "6325299b44de1dc281533b7cab3c4c1f",
-    "size": 109472
+    "hash": "07959e33a58fbdb9035c95de0e94ddec",
+    "size": 109597
   },
   "/guides/barbarians-of-lemuria/index.html": {
-    "hash": "c6fb3c505caa737ae00cec7a8aca207a",
-    "size": 93297
+    "hash": "992a307acb0c9a6392add2b2f1022d59",
+    "size": 93422
   },
   "/guides/blade-runner/index.html": {
-    "hash": "22af372416328517b54872179061edcf",
-    "size": 128273
+    "hash": "4df8f951a01c0242b764c26d1d82f116",
+    "size": 128398
   },
   "/guides/coc/assets/chart.umd.min.js": {
     "hash": "48444a82d4edcb5bec0f1965faacdde1",
     "size": 208522
   },
   "/guides/coc/index.html": {
-    "hash": "921293861375c970c0c6359ac7c782a7",
-    "size": 125819
+    "hash": "d95eee5147d6044847a76d34a974d2c0",
+    "size": 125944
   },
   "/guides/crimes/index.html": {
-    "hash": "7d8548c01c7fba743a1a9b08c72fc7b4",
-    "size": 106733
+    "hash": "c413ceaa25775e9a761b5eefb0d72e9a",
+    "size": 106858
   },
   "/guides/cthulhu-hack/index.html": {
-    "hash": "1c1374462e42fb124d79c635acc0f773",
-    "size": 97570
+    "hash": "158402a5da3e5b1768c1536147b85820",
+    "size": 97695
   },
   "/guides/degenesis/index.html": {
-    "hash": "05392ae52af4e6c1b7c59e6614aa8b29",
-    "size": 118367
+    "hash": "e10478bd07ba54c3f25eb054642389ff",
+    "size": 118492
   },
   "/guides/delta-green/index.html": {
-    "hash": "edd8aca17ca9c7a9b2bb9a2270b1dca5",
-    "size": 90907
+    "hash": "15c4843143ce317ea5707085dbd70f5d",
+    "size": 91032
   },
   "/guides/dune/index.html": {
-    "hash": "71b27e564eda4f21a8f4dc3548911bc1",
-    "size": 131313
+    "hash": "e7347d5dabc93bd2df1814b232cac871",
+    "size": 131438
   },
   "/guides/nephilim/index.html": {
-    "hash": "417771d7829f1e251584b50ec5e956ef",
-    "size": 124688
+    "hash": "fbbce983608758a0e30a7eb9f4bc589c",
+    "size": 124813
   },
   "/guides/noc/index.html": {
-    "hash": "b8ae5b16b4c5713a5648c82f39d00623",
-    "size": 98250
+    "hash": "eaacf4b3bafb851dc6492e3d32fe69f0",
+    "size": 98375
   },
   "/guides/reve-de-dragon/decouvrir.html": {
-    "hash": "d493ce7ff4f33760f1745e4e6964ee8c",
-    "size": 69958
+    "hash": "998ba85858962cf5a8495b3d9abe2f19",
+    "size": 70083
   },
   "/guides/reve-de-dragon/habillage.css": {
     "hash": "e1575601cd7d0691e487a2b910d0ca6a",
     "size": 1753
   },
   "/guides/reve-de-dragon/index.html": {
-    "hash": "55d64e99e0dab93e49cf7e5138002e71",
-    "size": 4082
+    "hash": "0af9163099a2c884e9083a9b6a0890f2",
+    "size": 4207
   },
   "/guides/reve-de-dragon/regles.html": {
-    "hash": "92da94e0ab4d89d84e64502f91d65fb9",
-    "size": 125662
+    "hash": "b996aa3be8d8447b960508cbef080e91",
+    "size": 125787
   },
   "/guides/runequest/index.html": {
-    "hash": "08ea8395f69611763908c04af4171a11",
-    "size": 122923
+    "hash": "a56d1eb307010e37143107c77d0e370c",
+    "size": 123048
   },
   "/guides/shadowrun-anarchy/index.html": {
-    "hash": "ee75e4afdb4176bf327715d189f8005c",
-    "size": 123514
+    "hash": "20c22ecd8e369aad8fa41dd46104939c",
+    "size": 123639
   },
   "/guides/star-trek/index.html": {
-    "hash": "05e9c767e200a3be7988c2b788315f39",
-    "size": 107386
+    "hash": "976dfa7f522bb8aa2930da8e05dc5652",
+    "size": 107511
   },
   "/guides/symbaroum/index.html": {
-    "hash": "20d96b2c1c9f5c46d32696cc461c55b2",
-    "size": 96833
+    "hash": "107075122df1a496483c3246dd341fbc",
+    "size": 96958
   },
   "/index.html": {
-    "hash": "5de15898273ee00c024f0aa735531b01",
-    "size": 50276
+    "hash": "01fb638b028b3acfa9ac9783d62dd1f7",
+    "size": 50401
   },
   "/jeux-de-role/alien/decouvrir-le-monde/index.html": {
-    "hash": "a6185e027a4a520d7158041a7a53165d",
-    "size": 18790
+    "hash": "436bf699898c35eff44ec16a24c88a23",
+    "size": 18915
   },
   "/jeux-de-role/alien/index.html": {
-    "hash": "8b5a3221e116044b21b397c9d599b0b4",
-    "size": 22044
+    "hash": "daaf51062ca6f93f881b2a3e048a6f60",
+    "size": 22169
   },
   "/jeux-de-role/alien/nos-parties/index.html": {
-    "hash": "bbea279c1f5e230d2328ca8d45ee17a7",
-    "size": 12297
+    "hash": "3651ddc633d96a27cd38834400174986",
+    "size": 12422
   },
   "/jeux-de-role/alien/nos-parties/le-chariot-des-dieux/index.html": {
-    "hash": "55e39458d0776e897982c1262337960f",
-    "size": 465
+    "hash": "5cda2ba379dee510ddcf52142764aeab",
+    "size": 590
   },
   "/jeux-de-role/alien/nos-parties/le-destructeur-des-mondes/index.html": {
-    "hash": "55e39458d0776e897982c1262337960f",
-    "size": 465
+    "hash": "5cda2ba379dee510ddcf52142764aeab",
+    "size": 590
   },
   "/jeux-de-role/alien/regles/index.html": {
-    "hash": "fe0f060d11acb13be35567b59a5f358c",
-    "size": 15400
+    "hash": "87654f86a3f25f915b948933216ac21f",
+    "size": 15525
   },
   "/jeux-de-role/alien/tablette-player/index.html": {
-    "hash": "f2d9b3143575387d58c044ee13205040",
-    "size": 71030
+    "hash": "a06d4ca79c738822e8c28147aa464b86",
+    "size": 71155
   },
   "/jeux-de-role/argyropee/decouvrir-le-monde/index.html": {
-    "hash": "4fea845ad57af6e6be0763a75ea2b0b7",
-    "size": 18105
+    "hash": "e4b6165433da1b433b8b276070dd77f0",
+    "size": 18230
   },
   "/jeux-de-role/argyropee/index.html": {
-    "hash": "f278442ef60f8233c932709082d49a13",
-    "size": 17954
+    "hash": "cbe48fe583b5e2c4f21919ff66263bc6",
+    "size": 18079
   },
   "/jeux-de-role/argyropee/regles/index.html": {
-    "hash": "63f8b54e77f121cb06486a0d33ae35e4",
-    "size": 16777
+    "hash": "e7cf4f2d2dc5e71436bfeb4f1db22656",
+    "size": 16902
   },
   "/jeux-de-role/argyropee/tablette-player/index.html": {
-    "hash": "0ac66aa50a23405a5cd2057a4067e459",
-    "size": 56641
+    "hash": "37e15da7720bb76b55ab01571fb62b54",
+    "size": 56766
   },
   "/jeux-de-role/arkeos/decouvrir-le-monde/index.html": {
-    "hash": "ad8522cd7ddb4c399c1344837b7981ac",
-    "size": 17678
+    "hash": "65bcb0e1faa0ff4fe80170d747b62fe3",
+    "size": 17803
   },
   "/jeux-de-role/arkeos/index.html": {
-    "hash": "496ab1731c1410fc792e14af719a3b9e",
-    "size": 19500
+    "hash": "2231b01abea5b92500898732ed0dcd2f",
+    "size": 19625
   },
   "/jeux-de-role/arkeos/regles/index.html": {
-    "hash": "44f3c3cbfa5e8272b1334cf53fcf236b",
-    "size": 16092
+    "hash": "7333ef012f3c4d2005ccaaa856ef8f59",
+    "size": 16217
   },
   "/jeux-de-role/arkeos/tablette-player/index.html": {
-    "hash": "b8dc924f75f7625003e9a2f441e33a33",
-    "size": 61659
+    "hash": "f9b4bd89c3a6d43e0dcd738c9c208b82",
+    "size": 61784
   },
   "/jeux-de-role/barbarians-of-lemuria/decouvrir-le-monde/index.html": {
-    "hash": "3a6afd197affa1d678d6459d4c6100a0",
-    "size": 17779
+    "hash": "d2e5afc9cfa33c50b11a5ffd01eb1562",
+    "size": 17904
   },
   "/jeux-de-role/barbarians-of-lemuria/index.html": {
-    "hash": "e76c9b98a6214e4df2ddf39c94a321f7",
-    "size": 18367
+    "hash": "a430f7a328ad570989b22f39446842ef",
+    "size": 18492
   },
   "/jeux-de-role/barbarians-of-lemuria/regles/index.html": {
-    "hash": "171b3ca27ed5b967f688eb373a457f26",
-    "size": 16414
+    "hash": "96e1f6788aae60fb6fa2b66d63bdfc2f",
+    "size": 16539
   },
   "/jeux-de-role/barbarians-of-lemuria/tablette-player/index.html": {
-    "hash": "45300ac6888453dffa7a925bc41c01e6",
-    "size": 61743
+    "hash": "82e6f160af20fd79bfa76b6b51e6625c",
+    "size": 61868
   },
   "/jeux-de-role/blade-runner/electric-dreams/index.html": {
-    "hash": "55e39458d0776e897982c1262337960f",
-    "size": 465
+    "hash": "5cda2ba379dee510ddcf52142764aeab",
+    "size": 590
   },
   "/jeux-de-role/blade-runner/electric-dreams/resume-de-partie/index.html": {
-    "hash": "55e39458d0776e897982c1262337960f",
-    "size": 465
+    "hash": "5cda2ba379dee510ddcf52142764aeab",
+    "size": 590
   },
   "/jeux-de-role/blade-runner/fiery-angels/index.html": {
-    "hash": "55e39458d0776e897982c1262337960f",
-    "size": 465
+    "hash": "5cda2ba379dee510ddcf52142764aeab",
+    "size": 590
   },
   "/jeux-de-role/blade-runner/index.html": {
-    "hash": "d39ef8960bb36ec47b2b6f7906026ad6",
-    "size": 24130
+    "hash": "82cc42f3970df9922d10e83062809c18",
+    "size": 24255
   },
   "/jeux-de-role/blade-runner/les-blade-runners/index.html": {
-    "hash": "2bf08cebb9a26807aa316cb06439c3ff",
-    "size": 9224
+    "hash": "61144273aecc9c9856a0849985a985fd",
+    "size": 9349
   },
   "/jeux-de-role/blade-runner/nos-parties/index.html": {
-    "hash": "0fe6da25eb9a1023cee8cd14c797b28e",
-    "size": 10677
+    "hash": "997caa4357838d5361d4219bd2a3584d",
+    "size": 10802
   },
   "/jeux-de-role/blade-runner/regles/index.html": {
-    "hash": "f600b04a16f5c8478ec1da0682a18b17",
-    "size": 10655
+    "hash": "4b5081a5380ea991c37dbdda313c106c",
+    "size": 10780
   },
   "/jeux-de-role/blade-runner/tablette-player/index.html": {
-    "hash": "0e209ae0c5e8ec5e0182d5db1f6741f5",
-    "size": 73495
+    "hash": "cd1a6d4f07857c8df7a7495b73dd5766",
+    "size": 73620
   },
   "/jeux-de-role/coc/decouvrir-le-monde/index.html": {
-    "hash": "d136240ebc982062fcb0a5ca057e803c",
-    "size": 17970
+    "hash": "5047197389bf8423131b392cb4f7cdda",
+    "size": 18095
   },
   "/jeux-de-role/coc/index.html": {
-    "hash": "f1a01a383b94cadfa7515708594cfb07",
-    "size": 17696
+    "hash": "ee18f235df069e4ebb02e549e3d30111",
+    "size": 17821
   },
   "/jeux-de-role/coc/regles/index.html": {
-    "hash": "318812545773bdb51c7224f39b87654a",
-    "size": 15468
+    "hash": "4bacb5b9dacad8f8875bc823362960ee",
+    "size": 15593
   },
   "/jeux-de-role/coc/tablette-player/index.html": {
-    "hash": "bc2aba0bf011db0771d1247780bdc280",
-    "size": 55409
+    "hash": "209558d3952172c1bde38c6018488aab",
+    "size": 55534
   },
   "/jeux-de-role/crimes/decouvrir-le-monde/index.html": {
-    "hash": "bb7ed32e306b0645917bb695855b0d7d",
-    "size": 18321
+    "hash": "a735f4eefc664753f928990b27a00cc7",
+    "size": 18446
   },
   "/jeux-de-role/crimes/index.html": {
-    "hash": "23d98fc1b5b3e6587507d809a6eacae9",
-    "size": 18237
+    "hash": "60f33360ea3b1e7c5d55234deac5a15f",
+    "size": 18362
   },
   "/jeux-de-role/crimes/regles/index.html": {
-    "hash": "abedac0d0d454ac95dd9880d2075e2fa",
-    "size": 12514
+    "hash": "7c5e5f9b9b52e93af3389429cda0f7cd",
+    "size": 12639
   },
   "/jeux-de-role/crimes/tablette-player/index.html": {
-    "hash": "4a6bcd82fb54645bf494315e59e2e3c9",
-    "size": 77174
+    "hash": "acca9dfc37ce1730efd68693cfe5a1da",
+    "size": 77299
   },
   "/jeux-de-role/cthulhu-hack/decouvrir-le-monde/index.html": {
-    "hash": "7fc28a239e17d8572431820e71547ff1",
-    "size": 13933
+    "hash": "72e5f9b1ee9a5f4a4fbcbc8768d87de7",
+    "size": 14058
   },
   "/jeux-de-role/cthulhu-hack/index.html": {
-    "hash": "5ede4c6692367e3c020516956d519002",
-    "size": 14606
+    "hash": "543d22fe9b60158df9c1ea147feb2b53",
+    "size": 14731
   },
   "/jeux-de-role/cthulhu-hack/regles/index.html": {
-    "hash": "38e282f8e44878333a752b9376c6c356",
-    "size": 12012
+    "hash": "d221c39941b6822fe2175809ade4716d",
+    "size": 12137
   },
   "/jeux-de-role/cthulhu-hack/tablette-player/index.html": {
-    "hash": "5a0490126c678c62a52fb038cea63d7c",
-    "size": 59727
+    "hash": "9d5c615d852bc7ad50fcb1a4d1ef817d",
+    "size": 59852
   },
   "/jeux-de-role/degenesis/decouvrir-le-monde/index.html": {
-    "hash": "bb942a94d882e37294a42ac9dfcc8597",
-    "size": 18514
+    "hash": "f704d6991c27cb27614af05795311e72",
+    "size": 18639
   },
   "/jeux-de-role/degenesis/index.html": {
-    "hash": "231676d2f463e2b64a47a58cd8d68633",
-    "size": 19648
+    "hash": "1a4d963f7b7876eea6de30e1eaf10197",
+    "size": 19773
   },
   "/jeux-de-role/degenesis/regles/index.html": {
-    "hash": "682026ba78d5904dc74bdc7418dabddc",
-    "size": 15361
+    "hash": "0414486ce08436240e0fe2cdf9f50e4b",
+    "size": 15486
   },
   "/jeux-de-role/degenesis/tablette-player/index.html": {
-    "hash": "1a59dcc7d85b9c3e29bab09a5d477630",
-    "size": 56741
+    "hash": "2c3818c7ca0b6d68c232780d582576f7",
+    "size": 56866
   },
   "/jeux-de-role/delta-green/decouvrir/index.html": {
-    "hash": "8c241107cc07c75c022ab64003c94da0",
-    "size": 4522
+    "hash": "40f4bac999315f50486e3d96c5124e37",
+    "size": 4647
   },
   "/jeux-de-role/delta-green/index.html": {
-    "hash": "44f8229572b96e2ca680c93c49741f7c",
-    "size": 4729
+    "hash": "21c65468ae2781ea37279e50cd891699",
+    "size": 4854
   },
   "/jeux-de-role/delta-green/regles/index.html": {
-    "hash": "1ed872e794e684bf7e1646195812a961",
-    "size": 3485
+    "hash": "07ada9f7058396500b5939dba03c4657",
+    "size": 3610
   },
   "/jeux-de-role/delta-green/tablette-player/index.html": {
-    "hash": "9e452dc2019d0c5b6592372259d1c6e9",
-    "size": 48183
+    "hash": "c6626c309c0aaf6d8759711b453878fb",
+    "size": 48308
   },
   "/jeux-de-role/dune/decouvrir-le-monde/index.html": {
-    "hash": "48422faf911bf05f494dcaf7c6ebf4ca",
-    "size": 17746
+    "hash": "3887d55a4e940dabb1a82e01d1d5ed9a",
+    "size": 17871
   },
   "/jeux-de-role/dune/index.html": {
-    "hash": "289283d44e7e80ed7cfc66c7641b721e",
-    "size": 19068
+    "hash": "94f339acbc3b8d73f8e95c182f0b57d9",
+    "size": 19193
   },
   "/jeux-de-role/dune/regles/index.html": {
-    "hash": "e10ff6a2f8d357a612563f852cfcb333",
-    "size": 14061
+    "hash": "1f35e4499f0b74e681ad2bd8a2aa9914",
+    "size": 14186
   },
   "/jeux-de-role/dune/tablette-player/index.html": {
-    "hash": "16b63343ab3292f81a561f1c9bf5243a",
-    "size": 86312
+    "hash": "8dee039a3560cd434b67bd26e05e2e63",
+    "size": 86437
   },
   "/jeux-de-role/nephilim/decouvrir-le-monde/index.html": {
-    "hash": "d50bf46b60c1e85d40c75a6c30268995",
-    "size": 14744
+    "hash": "a40ef36be41f5380a645d6e249a92ddd",
+    "size": 14869
   },
   "/jeux-de-role/nephilim/index.html": {
-    "hash": "2621c0d032f020bee74847bbccd14eed",
-    "size": 14791
+    "hash": "f385ca58bf544b400550b7ded08f9693",
+    "size": 14916
   },
   "/jeux-de-role/nephilim/regles/index.html": {
-    "hash": "6d2ba6824a30a784c028f1c80d2f62d6",
-    "size": 13678
+    "hash": "0dc1609fe2d9a172d294a1de271416cb",
+    "size": 13803
   },
   "/jeux-de-role/nephilim/tablette-player/index.html": {
-    "hash": "50b353917df1e72b714620fc6d1061d9",
-    "size": 78003
+    "hash": "3405f748502fe54b7657f5b754eea62f",
+    "size": 78128
   },
   "/jeux-de-role/noc/decouvrir-le-monde/index.html": {
-    "hash": "4565bdb8ac15eff0ff9878bc33b3f012",
-    "size": 13341
+    "hash": "248a47a6e7770b491cd631bc6be77199",
+    "size": 14951
   },
   "/jeux-de-role/noc/index.html": {
-    "hash": "43065360d0a0b7cdb690c4694c2e4cd8",
-    "size": 15516
+    "hash": "bc24bf954f4b9e94efb31ba2560836d6",
+    "size": 15641
   },
   "/jeux-de-role/noc/regles/index.html": {
-    "hash": "ea502b00ca7252571972fb28c7332bfa",
-    "size": 14952
+    "hash": "af9fd496a17dca364573e67b890f221c",
+    "size": 15077
   },
   "/jeux-de-role/noc/tablette-player/index.html": {
-    "hash": "3f607e52e784f441f20c34f46b10153e",
-    "size": 82341
+    "hash": "5e785c1edf5f567cefc235f90bf15803",
+    "size": 82466
   },
   "/jeux-de-role/reve-de-dragon/decouvrir-le-monde/index.html": {
-    "hash": "6d23931491e08d91386929e10f63e6bc",
-    "size": 9644
+    "hash": "449b2f245513552c9406a545e6783caa",
+    "size": 9769
   },
   "/jeux-de-role/reve-de-dragon/index.html": {
-    "hash": "083bb4b8d7c417c3683f2daf9e4e9de3",
-    "size": 23909
+    "hash": "bc5893d270ae722e4d58b98357f7d1f6",
+    "size": 24034
   },
   "/jeux-de-role/reve-de-dragon/regles/index.html": {
-    "hash": "93552c3601c55f7a20e417248bd42bbb",
-    "size": 8260
+    "hash": "a151c571fbb865172d22742632a9cf4f",
+    "size": 8385
   },
   "/jeux-de-role/reve-de-dragon/tablette-player/index.html": {
-    "hash": "f3661d83f9c25d1f1f2e544151912520",
-    "size": 66882
+    "hash": "1dde9c32370d1e9fdeeb4fca3fb36089",
+    "size": 67007
   },
   "/jeux-de-role/runequest/decouvrir-le-monde/index.html": {
-    "hash": "ad1c014e69fe31dc88982f46a081a29a",
-    "size": 13403
+    "hash": "f7f72210f5cdafee3d683345a1e1829d",
+    "size": 13528
   },
   "/jeux-de-role/runequest/index.html": {
-    "hash": "e622657f44262ca2eecd1d4f1a2694c9",
-    "size": 15275
+    "hash": "7a85c4b1fdf61ee5eb06a088d5ca5557",
+    "size": 15400
   },
   "/jeux-de-role/runequest/regles/index.html": {
-    "hash": "aaea5f454dd461987beef80ebf144eea",
-    "size": 11928
+    "hash": "1b0dc0ab2b92882f2de605e21768ca58",
+    "size": 12053
   },
   "/jeux-de-role/runequest/tablette-player/index.html": {
-    "hash": "cfa06fa506a0e432469dbc03b85f294e",
-    "size": 79586
+    "hash": "94b012fdcd35c893e99272673e329610",
+    "size": 79711
   },
   "/jeux-de-role/shadowrun-anarchy/decouvrir-le-monde/index.html": {
-    "hash": "ab7a7587b7f648dfd0dec9fe8ae82a0a",
-    "size": 17973
+    "hash": "9d54e253e5175733416da6959f227959",
+    "size": 18098
   },
   "/jeux-de-role/shadowrun-anarchy/index.html": {
-    "hash": "e3738e68a35e650a73cc7cd6101cd5b7",
-    "size": 18089
+    "hash": "64824022716fdb7706d22a7ea3358dfa",
+    "size": 18214
   },
   "/jeux-de-role/shadowrun-anarchy/regles/index.html": {
-    "hash": "70d3d482117f1a99663d46ca3f170250",
-    "size": 12409
+    "hash": "6feb06ffe06f27b546615a9b525576d1",
+    "size": 12534
   },
   "/jeux-de-role/shadowrun-anarchy/tablette-player/index.html": {
-    "hash": "752b9e039ee07b2535999efc42ec6ea8",
-    "size": 76202
+    "hash": "30395f16e1ea9d2f803b7d2283853485",
+    "size": 76327
   },
   "/jeux-de-role/star-trek/decouvrir/index.html": {
-    "hash": "18b97f77446b783bcf43527fdde3a3ed",
-    "size": 3967
+    "hash": "3ce04eb2d85345ca3ccd1bcfae9cf35b",
+    "size": 4092
   },
   "/jeux-de-role/star-trek/index.html": {
-    "hash": "7a8cea5e6515053ddaf21533f6756501",
-    "size": 4704
+    "hash": "21d3820a89017775aa9624357b397d6b",
+    "size": 4829
   },
   "/jeux-de-role/star-trek/regles/index.html": {
-    "hash": "65aa6673d5b9acf4b64ebbacc5046059",
-    "size": 3584
+    "hash": "a69cd28f66aaa11ef7b05c4bde14f81a",
+    "size": 3709
   },
   "/jeux-de-role/star-trek/tablette-player/index.html": {
-    "hash": "dd3304317efe65ec390f23a79ec04008",
-    "size": 54042
+    "hash": "f5b5bc6c9a184a6d28ddbf553a1785f4",
+    "size": 54167
   },
   "/jeux-de-role/symbaroum/decouvrir-le-monde/index.html": {
-    "hash": "518e25df6e60de27dc731a17211edb91",
-    "size": 18374
+    "hash": "7cef2224577c476aac02f4271a3356c3",
+    "size": 18499
   },
   "/jeux-de-role/symbaroum/index.html": {
-    "hash": "55d8aa08a3c7c1a9c00deab0a4928a54",
-    "size": 17721
+    "hash": "4c727a5e38d1fe8a8c4d753313f9c4b0",
+    "size": 17846
   },
   "/jeux-de-role/symbaroum/regles/index.html": {
-    "hash": "4318e9e24514a24351260b507e64d32b",
-    "size": 17992
+    "hash": "aa2a044fa9b90733146d47286ac3f8e8",
+    "size": 18117
   },
   "/jeux-de-role/symbaroum/tablette-player/index.html": {
-    "hash": "ddfe18369294f6d8593df4d57777be7a",
-    "size": 55783
+    "hash": "e082aa2133c0bbbc2bd30e57e8bf30bd",
+    "size": 55908
   },
   "/robots.txt": {
     "hash": "16ceb5ee3e0dc13aa9adf31a3ebbe45a",

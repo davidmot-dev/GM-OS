@@ -1,5 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import vm from 'node:vm';import crypto from 'node:crypto';
 import {JSDOM,root,out,read,walk,json,loadExport,route} from './export.mjs';
+import {presentations} from './presentations-site.mjs';
 const files=walk(out),pages=JSON.parse(read(path.join(root,'pages.json'))),report={files:files.length,pages:pages.length,brokenFiles:[],missingAnchors:[],h1Errors:[],scriptSyntaxErrors:[],scriptsChecked:0,wordpressMediaRequests:[],protectedBodiesExposed:[],oversizeFiles:[]};
 report.readablePrivateImagesExposed=[];report.privateImageAssetErrors=[];
 const privateImages=fs.existsSync(path.join(root,'images-privees.json'))?JSON.parse(read(path.join(root,'images-privees.json'))):[];
@@ -13,6 +14,9 @@ for(const p of pages){const file=path.join(out,p.route,'index.html');const count
 const allPublicText=files.filter(p=>/\.(html|js|json|txt|xml)$/.test(p)).map(read).join('\n');
 for(const p of loadExport().filter(p=>p.type==='page'&&p.protected)){const d=new JSDOM(p.content).window.document;const text=d.body.textContent.trim().replace(/\s+/g,' ');const signature=text.slice(Math.max(0,Math.floor(text.length/2)-100),Math.max(0,Math.floor(text.length/2)-100)+200);if(signature.length>100&&allPublicText.replace(/\s+/g,' ').includes(signature))report.protectedBodiesExposed.push(p.id);d.defaultView.close();}
 assert.ok(!files.some(p=>/\.(?:xml|toml)$|(?:^|[/\\])(?:inventaire[^/\\]*\.json|rapport[^/\\]*\.json|connexion-mcp\.json|\.git)(?:[/\\]|$)/.test(path.relative(out,p))),'Source privée dans le dossier public');
+// David, 22/12/2026 : chaque présentation déclarée doit être dans sa page, une seule fois.
+report.presentationsDeclarees=presentations.length;report.presentationsAbsentes=presentations.filter(p=>{const f=path.join(out,p.page,'index.html');return !fs.existsSync(f)||read(f).split('<!--karic-presentation:'+p.id+'-->').length!==2;}).map(p=>p.id);
 json(path.join(root,'verification.json'),report);for(const d of docs.values())d.defaultView.close();console.log(JSON.stringify({...report,brokenFiles:report.brokenFiles.slice(0,12),missingAnchors:report.missingAnchors.slice(0,12)}));
 assert.equal(report.brokenFiles.length,0,'Liens locaux manquants');assert.equal(report.scriptSyntaxErrors.length,0,'Scripts invalides');assert.equal(report.protectedBodiesExposed.length,0,'Corps protégé exposé');assert.equal(report.oversizeFiles.length,0,'Fichier trop volumineux');assert.equal(report.wordpressMediaRequests.length,0,'Média toujours lié à WordPress');assert.equal(report.h1Errors.length,0,'Nombre de H1 incorrect');
 assert.equal(report.readablePrivateImagesExposed.length,0,'PNG privé exposé');assert.equal(report.privateImageAssetErrors.length,0,'Copie chiffrée non conforme');
+assert.equal(report.presentationsAbsentes.length,0,'Présentation absente de sa page');

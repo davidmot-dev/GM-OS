@@ -3,7 +3,7 @@
 Site public : https://les-mondes-de-karic.be/
 Adresse de secours : https://les-mondes-de-karic.david-mot.workers.dev/
 
-Cette branche contient la copie publique de la version Cloudflare 16 : 78 pages, un article, 18 univers, 20 guides HTML et 262 fichiers. Les quatre pages et la nouvelle bannière Delta Green ainsi que la Tablette Player complète sont incluses. Elle part de production ; les fichiers GM-OS hérités restent présents, mais ce commit ne les modifie pas.
+Cette branche contient la copie publique de la version Cloudflare 18 : 78 pages, un article, 18 univers, 20 guides HTML et 263 fichiers. Le favicon GM-OS est appliqué aux pages, guides et connexions privées ; le briefing PowerPoint NOC est intégré avec le lecteur Microsoft OneDrive. La présentation publique est accessible indépendamment du site ; aucune permission OneDrive modifiée par ce push. Elle part de production ; les fichiers GM-OS hérités restent présents, mais ce commit ne les modifie pas.
 
 ## Où intervenir
 
@@ -22,4 +22,4 @@ Le dossier output reste ignoré par la règle générale du dépôt. Les seuls c
 
 ## Vérifications
 
-Les fichiers publics ont été comparés au manifeste de la version 16, les cinq récits et quatre images contrôlés sur Cloudflare, les mots de passe d’origine recherchés uniquement en mémoire dans le lot proposé, et les chemins privés exclus de la sélection. Les rapports de résultat contiennent des empreintes et statuts, sans les codes ni les récits.
+Les fichiers publics ont été comparés au manifeste de la version 18 (257 ressources HTTPS conformes), les cinq récits et quatre images contrôlés sur Cloudflare ; le PowerPoint a été essayé dans l’aperçu puis sur le .be en Chromium 1280/390 px (diapositives 1 → 2 → 1, plein écran et sortie, lien nouvel onglet, aucun débordement ; Safari réel non essayé). Les erreurs internes Microsoft et Audiomack sont consignées séparément. Ensuite, les mots de passe d’origine recherchés uniquement en mémoire dans le lot proposé, et les chemins privés exclus de la sélection. Les rapports de résultat contiennent des empreintes et statuts, sans les codes ni les récits.

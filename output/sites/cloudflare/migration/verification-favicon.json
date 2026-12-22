@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "publicHTML": 105,
+  "privateHTML": 5,
+  "loginScreenIncluded": true,
+  "onlyFaviconMetadataChanged": true,
+  "idempotent": true,
+  "originalImageUnmodified": true,
+  "source": "public/tablet-hub-icon-192x192.png",
+  "faviconPath": "/assets/favicon-gmos-870f2f6d6a028eaf.png",
+  "sha256": "870f2f6d6a028eaf5ed069a1d1cbceca5253b448d04ee8839d5f529b12662d53",
+  "width": 192,
+  "height": 192
+}

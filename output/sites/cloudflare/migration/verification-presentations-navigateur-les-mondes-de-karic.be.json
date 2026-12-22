@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-22T14:50:51.215Z",
+  "cible": "les-mondes-de-karic.be",
+  "navigateur": "Chromium 153.0.8010.12",
+  "resultats": [
+    {
+      "id": "noc-briefing-operationnel",
+      "profil": "ordinateur",
+      "largeur": 1280,
+      "statutHTTP": 200,
+      "lecteurCharge": true,
+      "diapositiveInitiale": [
+        1,
+        12
+      ],
+      "apresSuivante": [
+        2,
+        12
+      ],
+      "apresPrecedente": [
+        1,
+        12
+      ],
+      "barreDuLecteurVisible": true,
+      "iframe": {
+        "largeur": 1070,
+        "hauteur": 626
+      },
+      "debordementHorizontal": false,
+      "lienNouvelOnglet": true,
+      "boutonPleinEcranVisible": true,
+      "pleinEcran": true,
+      "sortiePleinEcran": true,
+      "erreursDeLaPage": [],
+      "erreursInternesDuLecteurMicrosoft": [
+        "ViewPreview is not defined",
+        "Loading chunk 392 failed.",
+        "appChrome is not defined"
+      ],
+      "erreursInternesAudiomack": [
+        "Failed to read a named property 'document' from 'Window': Blocked a frame with origin \"https://audiomack.com\" from accessing a cross-origin frame.",
+        "window.__tcfapi is not a function",
+        "window.__tcfapi is not a function"
+      ],
+      "reussi": true
+    },
+    {
+      "id": "noc-briefing-operationnel",
+      "profil": "mobile",
+      "largeur": 390,
+      "statutHTTP": 200,
+      "lecteurCharge": true,
+      "diapositiveInitiale": [
+        1,
+        12
+      ],
+      "apresSuivante": [
+        2,
+        12
+      ],
+      "apresPrecedente": [
+        1,
+        12
+      ],
+      "barreDuLecteurVisible": true,
+      "iframe": {
+        "largeur": 316,
+        "hauteur": 240
+      },
+      "debordementHorizontal": false,
+      "lienNouvelOnglet": true,
+      "boutonPleinEcranVisible": true,
+      "pleinEcran": true,
+      "sortiePleinEcran": true,
+      "erreursDeLaPage": [],
+      "erreursInternesDuLecteurMicrosoft": [
+        "ViewPreview is not defined",
+        "Loading chunk 392 failed.",
+        "appChrome is not defined"
+      ],
+      "erreursInternesAudiomack": [
+        "Failed to read a named property 'document' from 'Window': Blocked a frame with origin \"https://audiomack.com\" from accessing a cross-origin frame.",
+        "window.__tcfapi is not a function",
+        "window.__tcfapi is not a function"
+      ],
+      "reussi": true
+    }
+  ],
+  "reussi": true
+}

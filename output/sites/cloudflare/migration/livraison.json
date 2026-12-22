@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "provider": "Cloudflare Workers Static Assets",
   "workerName": "les-mondes-de-karic",
-  "versionId": "556eeff9-2a30-4b21-9e60-d710975e0591",
-  "versionNumber": 16,
-  "deploymentId": "79b21e2f-1f37-47aa-a6fe-4a988abab5e9",
-  "productionURL": "https://les-mondes-de-karic.david-mot.workers.dev",
-  "previewURL": "https://556eeff9-les-mondes-de-karic.david-mot.workers.dev",
+  "versionId": "b2bbd46f-3311-4a1a-99e6-74f571521fe7",
+  "versionNumber": 18,
+  "deploymentId": "00cce55f-32ef-4a13-a4af-8bab2e194052",
+  "productionURL": "https://les-mondes-de-karic.be",
+  "previewURL": "https://b2bbd46f-les-mondes-de-karic.david-mot.workers.dev",
   "pages": 78,
   "posts": 1,
   "privatePagesEnabled": true,
@@ -14,8 +14,12 @@
   "privateImagesEnabled": 4,
   "guidesUniverses": 18,
   "guideDocuments": 20,
-  "filesTransferred": 262,
-  "filesVerifiedByHTTPSAndSHA256": 256,
+  "filesTransferred": 263,
+  "filesVerifiedByHTTPSAndSHA256": 257,
   "publicDomain": "https://les-mondes-de-karic.be",
-  "privateContentsStoredOutsideGit": true
+  "privateContentsStoredOutsideGit": true,
+  "publicFeatures": {
+    "gmosFavicon": true,
+    "powerPointOneDriveNOC": true
+  }
 }

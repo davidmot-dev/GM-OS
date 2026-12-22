@@ -1,0 +1,16 @@
+[
+  {
+    "id": "noc-briefing-operationnel",
+    "page": "/jeux-de-role/noc/decouvrir-le-monde/",
+    "placement": { "avantLeBlocQuiCommencePar": "Voir et écouter" },
+    "fichier": "Briefing_Opérationnel_NOC.pptx",
+    "compte": "OneDrive personnel de David",
+    "lecteur": "https://1drv.ms/p/c/180da9a41ad2330a/IQSsnOYtoJHNTLYbIfv4SRqvAYhuoEsGsn1o8AESYO73LhQ?em=2&wdAr=1.7770833333333333",
+    "titreAccessible": "Présentation PowerPoint — Briefing opérationnel NOC",
+    "titreVisible": null,
+    "public": true,
+    "palette": { "surface": "#15262c", "bordure": "#34444a", "accent": "#d6a461", "texte": "#aab8ba" },
+    "paletteReprise": "carte Vidéo du bloc « Voir et écouter » de la même page",
+    "decision": "David, 22/12/2026 : lecteur Microsoft intégré via OneDrive ; Briefing_Opérationnel_NOC.pptx, compte personnel, sur /jeux-de-role/noc/decouvrir-le-monde/, pour tous les visiteurs, sans titre. Code d’intégration officiel fourni par David depuis PowerPoint pour le web."
+  }
+]
