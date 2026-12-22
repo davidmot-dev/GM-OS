@@ -2,9 +2,10 @@
 import { createElement as h, useCallback, useEffect, useRef, useState } from 'react';
 import '../../core.js';
 import '../../detecteur.js';
-import { DiscretMJ, LectureDiscrete } from './discret-vues.mjs';
+import { DiscretPreparation, DiscretTable, LectureDiscrete, PreparationsDuPlan } from './discret-vues.mjs';
 import { PrereglagesEtRemise } from '../prereglages-vues.mjs';
 import { Orientation } from './orientation-vues.mjs';
+import { EchangeDePrereglages } from './echange-vues.mjs';
 
 const bouton = (texte, props = {}) => h('button', { type: 'button', ...props }, texte);
 function useMouvementsReduits() {
@@ -124,7 +125,7 @@ function Son({ tracker: t, horloge }) {
   return h('div', { className: 'detecteur-son' }, bouton(active ? 'Couper les bips' : 'Activer les bips ici', { onClick: basculer, 'aria-pressed': active }),
     h('small', null, 'Son local à cet appareil. Les bips suivent l’intensité décidée par le meneur.'), erreur && h('p', { role: 'status' }, erreur));
 }
-function Instrument({ vue, children, horloge, envoyer, occupe }) {
+function Instrument({ vue, horloge, envoyer, occupe }) {
   const reduit = useMouvementsReduits();
   const entete = h('header', null, h('p', { className: 'detecteur-sur-titre' }, 'INSTRUMENT PORTATIF · MODÈLE M314'),
     h('h2', null, 'Détecteur de mouvement'), h('p', null, vue.lectureDiscrete ? 'M314 · échos du dernier scan de jeu.' : 'Signal scénarisé · aucune distance physique mesurée.'));
@@ -136,14 +137,11 @@ function Instrument({ vue, children, horloge, envoyer, occupe }) {
     une grille (`style.css`, `.detecteur-joueur`) met le radar à la hauteur de l'écran, comme la
     maquette validée le 15/11. Le pupitre du meneur garde sa disposition.
   */
-  if (!children) {
-    return h('section', { className: 'gmos-detecteur detecteur-vue-joueur' },
-      h('div', { className: 'detecteur-joueur' }, entete,
-        h('div', { className: 'detecteur-joueur-radar' }, h(Radar, { vue, reduit, horloge })),
-        h('div', { className: 'detecteur-joueur-cote' }, ...commandes)));
-  }
-  return h('section', { className: 'gmos-detecteur' }, entete,
-    h('div', { className: 'detecteur-grille' }, h('div', null, h(Radar, { vue, reduit, horloge }), ...commandes), children));
+  // Le pupitre du meneur a sa propre disposition depuis le 22/12/2026 (`PupitreMJ`).
+  return h('section', { className: 'gmos-detecteur detecteur-vue-joueur' },
+    h('div', { className: 'detecteur-joueur' }, entete,
+      h('div', { className: 'detecteur-joueur-radar' }, h(Radar, { vue, reduit, horloge })),
+      h('div', { className: 'detecteur-joueur-cote' }, ...commandes)));
 }
 export function VueJoueur({ vue, horloge, envoyerCommande }) {
   const {envoyer,occupe,erreur}=useCommandesDetecteur(envoyerCommande);
@@ -158,10 +156,10 @@ function Reglages({ vue, envoyer, occupe }) {
     charge.crt = donnees.has('crt'); charge.effetsParasites = donnees.has('effetsParasites');
     void envoyer('configurer', charge);
   }
-  return h('form', { onSubmit: enregistrer, className: 'detecteur-reglages', 'aria-label': 'Réglages du détecteur' },
+  return h('form', { onSubmit: enregistrer, className: 'detecteur-carte', 'aria-label': 'Réglages du détecteur' },
     h('h3', null, 'Mise en scène'),
-    h('p', null, 'Ouvre les accès aux PJ depuis la liste des modules, puis démarre le scan. Un même tirage est partagé entre les destinataires.'),
-    h('fieldset', { disabled: occupe || vue.discret?.actif },
+    h('p', { className: 'detecteur-aide' }, 'Ouvre les accès aux PJ depuis la liste des modules, puis démarre le scan. Un même tirage est partagé entre les destinataires.'),
+    h('fieldset', { disabled: occupe || vue.discret?.actif, className: 'detecteur-champs-3' },
       ...[['Contacts', 'contacts', 'contacts', 9], ['Proximité (0 loin · 100 près)', 'proximite', 'proximity', 100], ['Intensité', 'intensite', 'intensity', 100], ['Volume des bips', 'volume', 'volume', 100], ['Parasites', 'parasites', 'noise', 100]].map(([libelle, nom, cle, max]) =>
         h('label', { key: nom }, libelle, h('input', { type: 'number', name: nom, defaultValue: vue.tracker[cle], min: 0, max, step: 1, required: true }))),
       h('label', { className: 'detecteur-case' }, h('input', { type: 'checkbox', name: 'crt', defaultChecked: vue.config.crt }), 'Effet CRT'),
@@ -175,7 +173,7 @@ function resumeDuPrereglage(pr) {
 }
 function Prereglages({ vue, envoyer, occupe }) {
   return h(PrereglagesEtRemise, { prereglages: vue.prereglages, envoyer, occupe, sujet: 'le détecteur',
-    classes: { section: 'detecteur-reglages', case: 'detecteur-case' },
+    classes: { section: 'detecteur-carte', case: 'detecteur-case' },
     contenu: 'Un préréglage garde toute la préparation : réglages de mise en scène, effets visuels et plan du mode discret (zones, pions, porteur, batterie). Le rappel arrête le scan et repart au Tour 1.',
     remise: 'Remet le détecteur à neuf : réglages, plan, pions et Tours effacés, scan arrêté. Les préréglages et les accès des PJ restent.',
     resume: id => resumeDuPrereglage(vue.prereglages.find(p => p.id === id)) });
@@ -193,16 +191,34 @@ function useCommandesDetecteur(envoyerCommande) {
   }
   return {envoyer,occupe,erreur};
 }
+/**
+ * **Le pupitre du meneur réagencé** — 22/12/2026, David : « on perd énormément de place ». Maquette
+ * Stitch choisie (documentation/Planning/visuels/alien-pupitre-m314-2026-12-22/) : en haut ce qui sert
+ * en jeu (instrument à gauche ; plan, puis déplacements à droite), dessous la préparation en cartes,
+ * en bas les préréglages. Mêmes libellés, mêmes gestes ; avant, tout s'empilait dans 270 px.
+ */
 export function PupitreMJ({ vue, envoyerCommande }) {
   const {envoyer,occupe,erreur}=useCommandesDetecteur(envoyerCommande);
-  return h(Instrument, { vue,envoyer,occupe }, h('aside', null,
-    h('h3', null, 'Poste meneur'),
-    h('div', { className: 'detecteur-actions' },
-      bouton(vue.tracker.power ? 'Arrêter le scan' : 'Démarrer le scan', { disabled: occupe || (vue.discret?.actif && !vue.tracker.power), 'aria-pressed': vue.tracker.power, onClick: () => envoyer('scanner', { actif: !vue.tracker.power }) }),
-      bouton('Faux écho · 9 s', { disabled: occupe || !vue.tracker.power || vue.discret?.actif, onClick: () => envoyer('faux-echo', {}) })),
-    erreur && h('p', { role: 'alert' }, erreur),
-    h(Reglages, { key: JSON.stringify([vue.config, vue.tracker.contacts, vue.tracker.proximity, vue.tracker.intensity, vue.tracker.volume, vue.tracker.noise]), vue, envoyer, occupe }),
-    h(DiscretMJ, { d:vue.discret, envoyer, occupe,personnages:vue.personnagesOrientables }),
-    h(Prereglages, { vue, envoyer, occupe }),
-    h('p', null, 'Arrêter le scan conserve les accès et les réglages. Aucun effet automatique sur le Stress.')));
+  const reduit = useMouvementsReduits(), d = vue.discret, avecPlan = d.zones.length > 0;
+  const reglages = h(Reglages, { key: JSON.stringify([vue.config, vue.tracker.contacts, vue.tracker.proximity, vue.tracker.intensity, vue.tracker.volume, vue.tracker.noise]), vue, envoyer, occupe });
+  return h('section', { className: 'gmos-detecteur detecteur-pupitre' },
+    h('header', { className: 'detecteur-entete-ligne' }, h('p', { className: 'detecteur-sur-titre' }, 'INSTRUMENT PORTATIF · MODÈLE M314'),
+      h('h2', null, 'Détecteur de mouvement'), h('p', null, vue.lectureDiscrete ? 'M314 · échos du dernier scan de jeu.' : 'Signal scénarisé · aucune distance physique mesurée.')),
+    h('div', { className: 'detecteur-bande-jeu' },
+      h('div', { className: 'detecteur-col-instrument' },
+        h(Radar, { vue, reduit }),
+        h('div', { className: 'detecteur-actions' },
+          bouton(vue.tracker.power ? 'Arrêter le scan' : 'Démarrer le scan', { disabled: occupe || (d.actif && !vue.tracker.power), 'aria-pressed': vue.tracker.power, onClick: () => envoyer('scanner', { actif: !vue.tracker.power }) }),
+          bouton('Faux écho · 9 s', { disabled: occupe || !vue.tracker.power || d.actif, onClick: () => envoyer('faux-echo', {}) })),
+        erreur && h('p', { role: 'alert' }, erreur),
+        h(Orientation, { vue, envoyer, occupe }), h(Son, { tracker: vue.tracker }),
+        vue.lectureDiscrete && h(LectureDiscrete, { lecture: vue.lectureDiscrete })),
+      h('div', { className: 'detecteur-col-table' }, avecPlan ? h(DiscretTable, { d, envoyer, occupe }) : reglages)),
+    h('div', { className: 'detecteur-bande' }, avecPlan && reglages,
+      h(DiscretPreparation, { d, envoyer, occupe, personnages: vue.personnagesOrientables }),
+      ...PreparationsDuPlan({ d, envoyer, occupe })),
+    h('div', { className: 'detecteur-bande detecteur-bande-3' },
+      h(Prereglages, { vue, envoyer, occupe }),
+      h(EchangeDePrereglages, { prereglages: vue.prereglages, envoyer, occupe })),
+    h('p', { className: 'detecteur-aide' }, 'Arrêter le scan conserve les accès et les réglages. Aucun effet automatique sur le Stress.'));
 }

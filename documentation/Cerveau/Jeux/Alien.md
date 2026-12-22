@@ -21,6 +21,9 @@ tags: [cerveau, jeu]
 
 ## Les dossiers de chantier
 
+- [Importer et exporter les plans du détecteur M314 — 22/12/2026](../../Planning/2026-12-22-alien-detecteur-import-export-des-plans.md) — registre § 373.
+- [Pupitre du détecteur M314 — réagencement, prompt Stitch — 22/12/2026](../../Planning/2026-12-22-alien-pupitre-m314-prompt-stitch.md) — registre § 373.
+- [Migration des sites vers Cloudflare, accès privés et fond étoilé des parties — 21/12/2026](../../Planning/2026-12-21-migration-sites-cloudflare.md) — registre § 368.
 - [2026-10-15-alien-tablet-hub.md](../../Planning/2026-10-15-alien-tablet-hub.md)
 - [2026-10-15-recette-modules-alien.md](../../Planning/2026-10-15-recette-modules-alien.md)
 - [2026-10-16-recette-materielle-alien.md](../../Planning/2026-10-16-recette-materielle-alien.md)
@@ -68,6 +71,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 255 · Alien — vidéo des trois modules, détail du M314 orientable — 15/11/2026
 - § 277 · Le M314 en paysage sur la tablette de la table — 25/11/2026
 - § 326 · Alien — la colonie de *Building Better Worlds* (livrée, essai validé par David le 20/12/2026) — 06/12/2026
+- § 373 · Alien — importer et exporter les plans du détecteur M314 — 22/12/2026
 
 ## Les pièges propres au jeu
 

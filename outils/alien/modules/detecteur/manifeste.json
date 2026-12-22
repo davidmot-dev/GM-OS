@@ -3,7 +3,7 @@
   "id": "alien-detecteur",
   "libelle": "Détecteur de mouvement",
   "description": "Radar Alien scénarisé : contacts partagés, proximité, faux écho et intensité contrôlés par le meneur.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "versionDonnees": 5,
   "corpusCompatibles": [
     "alien"
@@ -27,6 +27,7 @@
     {"id": "enregistrer-prereglage", "roles": ["mj"]},
     {"id": "rappeler-prereglage", "roles": ["mj"]},
     {"id": "supprimer-prereglage", "roles": ["mj"]},
+    {"id": "importer-prereglage", "roles": ["mj"]},
     {"id": "reinitialiser", "roles": ["mj"]}
   ]
 }

@@ -27,8 +27,12 @@ export type CommandeDetecteur =
   | { id: 'configurer'; charge: { intensite?: number; volume?: number; contacts?: number; proximite?: number; parasites?: number; crt?: boolean; effetsParasites?: boolean } }
   | { id: 'enregistrer-prereglage'; charge: { prereglageId: string; nom: string } }
   | { id: 'rappeler-prereglage' | 'supprimer-prereglage'; charge: { prereglageId: string } }
+  | { id: 'importer-prereglage'; charge: { prereglageId: string; nom: string; contenu: ContenuDuPrereglage } }
   | { id: 'scanner'; charge: { actif: boolean } }
   | { id: 'faux-echo' | 'reinitialiser'; charge: Record<string, never> };
+/** Un préréglage complet sans son identifiant ni son nom (depuis la v4). */
+export interface ContenuDuPrereglage { reglages: EtatDetecteur['prereglages'][number]['reglages']; config: EtatDetecteur['config']; discret: DiscretAlien }
+export function validerContenuDuPrereglage(contenu: unknown): asserts contenu is ContenuDuPrereglage;
 export function creerEtat(): EtatDetecteur;
 export function validerEtat(etat: unknown): asserts etat is EtatDetecteur;
 export function migrerEtat(donnees: unknown, versionDonnees: number): EtatDetecteur;

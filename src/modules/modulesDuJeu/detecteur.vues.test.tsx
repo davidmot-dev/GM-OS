@@ -145,6 +145,43 @@ describe('instrument du détecteur', () => {
         expect(etat.prereglages.map(p => p.id)).toEqual(['exemple-relais']);
         expect(commandes.map(c => c.id)).toEqual(['enregistrer-prereglage', 'rappeler-prereglage', 'supprimer-prereglage', 'rappeler-prereglage', 'reinitialiser']);
     });
+    it('écraser un préréglage existant demande sa propre confirmation (22/12/2026)', async () => {
+        let etat = actif();
+        const commandes: moteur.CommandeDetecteur[] = [];
+        const props = () => ({ vue: etat, envoyerCommande: async (commande: moteur.CommandeDetecteur) => {
+            commandes.push(commande); etat = moteur.appliquerCommande(etat, commande, { role: 'mj' });
+            vue.rerender(<PupitreMJ {...props()} />); return { ok: true as const };
+        } });
+        const vue = render(<PupitreMJ {...props()} />);
+        const contenuAvant = structuredClone(etat.prereglages[0]);
+        fireEvent.change(vue.getByLabelText('Préréglage'), { target: { value: 'exemple-relais' } });
+        const remplacer = vue.getByRole('button', { name: 'Remplacer par la préparation actuelle' }) as HTMLButtonElement;
+        expect(remplacer.disabled).toBe(true);
+        await act(async () => fireEvent.submit(remplacer.closest('form')!));
+        expect(commandes).toEqual([]);
+        expect(etat.prereglages[0]).toEqual(contenuAvant);
+        await cliquer(vue.getByLabelText('Confirmer l’écrasement de ce préréglage'));
+        expect(remplacer.disabled).toBe(false);
+        await cliquer(remplacer);
+        expect(commandes.map(c => c.id)).toEqual(['enregistrer-prereglage']);
+        expect(etat.prereglages[0].discret?.zones).toEqual([]);
+        expect((vue.getByLabelText('Confirmer l’écrasement de ce préréglage') as HTMLInputElement).checked).toBe(false);
+    });
+    it('un plan serré se dessine en numéros avec une légende, un plan espacé garde ses noms (22/12/2026)', () => {
+        const relais = moteur.appliquerCommande(moteur.creerEtat(), { id: 'rappeler-prereglage', charge: { prereglageId: 'exemple-relais' } }, { role: 'mj' });
+        const espace = render(<PupitreMJ vue={moteur.vuePour(relais, { role: 'mj' })} envoyerCommande={envoyerCommande} />);
+        expect(espace.getByRole('img', { name: 'Plan privé des zones' }).textContent).toContain('Laboratoire');
+        expect(espace.queryByRole('list', { name: 'Légende du plan' })).toBeNull();
+        espace.unmount();
+        let serre = moteur.creerEtat();
+        for (const [id, nom, x, liens] of [['sas', 'Sas A', 0, []], ['coursive', 'Coursive C–B', 3, ['sas']], ['soute', 'Soute', 6, ['coursive']]] as const)
+            serre = moteur.appliquerCommande(serre, { id: 'zone-discrete', charge: { id, nom, x, y: 0, liens: [...liens] } }, { role: 'mj' });
+        const vue = render(<PupitreMJ vue={moteur.vuePour(serre, { role: 'mj' })} envoyerCommande={envoyerCommande} />);
+        const plan = vue.getByRole('img', { name: 'Plan privé des zones' });
+        expect([...plan.querySelectorAll('text')].map(t => t.textContent)).toEqual(['1', '2', '3']);
+        expect([...vue.getByRole('list', { name: 'Légende du plan' }).querySelectorAll('li')].map(li => li.textContent))
+            .toEqual(['1. Sas A · 0 pion(s)', '2. Coursive C–B · 0 pion(s)', '3. Soute · 0 pion(s)']);
+    });
     it('le joueur ne reçoit aucun contrôle MJ et les bips demandent un geste local', async () => {
         const vue = render(<VueJoueur vue={actif()} envoyerCommande={envoyerCommande} />);
         expect(vue.queryByRole('button', { name: 'Démarrer le scan' })).toBeNull();

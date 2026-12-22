@@ -1,7 +1,28 @@
 # Détecteur Alien — module du Tablet Hub
 
-Version 0.5.0, contrat v1, données v5. A11 du 14/11/2026 : orientation manuelle et commande
-rapide de mouvement ; A8 et préréglages conservés.
+Version 0.6.0, contrat v1, données v5. A11 du 14/11/2026 : orientation manuelle et commande
+rapide de mouvement ; A8 et préréglages conservés. 22/12/2026 : import et export des préréglages.
+
+**Échanger un préréglage (22/12/2026, 0.6.0) :** `fichier.mjs` traduit un préréglage complet en fichier
+`.m314.json` (format `gmos-alien-detecteur-prereglage`, version 1) et retour ; `echange-vues.mjs` est la section
+du pupitre. Le fichier ne porte ni Tour, ni scan, ni pas dépensés, ni `joueurPorteurId`. La commande
+`importer-prereglage` (MJ) crée toujours un nouveau préréglage, sans toucher à `tracker`, `config` ni `discret` ;
+elle refait les contrôles (`validerContenuDuPrereglage`, nom et identifiant libres, Tour 1). `diagnostiquerPlan`
+nomme la faute pour le pupitre ; le moteur reste l'autorité. Essais : `detecteurFichier.test.ts`,
+`detecteurEchange.vues.test.tsx`, `e2e/prereglagesAlien.spec.ts`.
+
+**Le même jour, après l'essai de David :** le panneau commun `../prereglages-vues.mjs` fait confirmer
+l'écrasement d'un préréglage existant (« Confirmer l'écrasement de ce préréglage ») ; le bouton Remplacer avait
+écrasé le Cheiron importé par le plan affiché. Le plan privé (`discret-vues.mjs`) passe en **numéros et légende**
+quand la médiane des plus courtes distances entre zones (`ecartementDesZones`) est sous 15 m ; le rayon des points
+suit la plus courte distance. Les plans espacés ne changent pas.
+
+**Pupitre réagencé (22/12/2026, maquette Stitch) :** `PupitreMJ` (`vues.mjs`) range le pupitre en trois bandes :
+`.detecteur-bande-jeu` (instrument à gauche, `DiscretTable` à droite, ou les réglages sans plan), la préparation
+(`Reglages`, `DiscretPreparation`, `PreparationsDuPlan`), puis préréglages, échange et remise. `Instrument` ne sert
+plus qu'au joueur. La table est un conteneur CSS : légende à côté du plan dès 540 px. Hauteur mesurée : 5 460 →
+2 915 px à 1 044 px de large. Région « Mode discret du détecteur » conservée pour les captures. Note :
+`documentation/Planning/2026-12-22-alien-pupitre-m314-prompt-stitch.md`.
 
 **Orientation A11 :** Maman choisit 45/90/180/360° et désigne explicitement le personnage
 de tablette qui peut tourner l'appareil. Nord en haut du plan, degrés horaires. Le porteur

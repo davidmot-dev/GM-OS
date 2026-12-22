@@ -1,0 +1,10 @@
+import type { ContenuDuPrereglage, EtatDetecteur, DiscretAlien } from './moteur.mjs';
+export const FORMAT_DU_FICHIER: 'gmos-alien-detecteur-prereglage';
+export const VERSION_DU_FICHIER: 1;
+export const TAILLE_MAX_DU_FICHIER: number;
+export const EXTENSION_DU_FICHIER: '.m314.json';
+export function diagnostiquerPlan(plan: Pick<DiscretAlien, 'zones' | 'porteurId'> & { pions: unknown[] }): void;
+export function versFichier(prereglage: EtatDetecteur['prereglages'][number]): string;
+export function nomDeFichier(nom: string): string;
+export function depuisFichier(texte: string): { nom: string; contenu: ContenuDuPrereglage };
+export function resumeDuFichier(lu: { nom: string; contenu: ContenuDuPrereglage }): string;

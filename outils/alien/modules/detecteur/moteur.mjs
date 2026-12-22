@@ -22,6 +22,11 @@ function validerContenu(contenu, version = 5) {
     && Number.isInteger(contenu.reglages.contacts) && Object.hasOwn(contenu, 'config') === Object.hasOwn(contenu, 'discret'));
   if (contenu.config) { validerConfig(contenu.config); validerDiscret(contenu.discret,version); }
 }
+/** Le contrôle d'un préréglage complet, partagé avec la lecture des fichiers (`fichier.mjs`). */
+export function validerContenuDuPrereglage(contenu) {
+  forme(contenu, ['reglages', 'config', 'discret']);
+  validerContenu(contenu);
+}
 export function validerEtat(etat, version = 5) {
   forme(etat, ['version', 'system', 'revision', 'config', 'tracker', ...(version >= 2 ? ['prereglages'] : []), ...(version >= 3 ? ['discret'] : [])]);
   exiger(etat.version === version && etat.system === 'alien' && Number.isSafeInteger(etat.revision) && etat.revision >= 0);
@@ -94,6 +99,22 @@ export function appliquerCommande(etat, commande, contexte, table = { personnage
     if (commande.id === 'scanner-discret') suivant.tracker.power = true;
     if (['mode-discret','tour-discret'].includes(commande.id)) suivant.tracker.power = false;
     suivant.tracker.anomalyUntil = 0; suivant.revision++;
+    validerEtat(suivant); return suivant;
+  }
+  if (commande.id === 'importer-prereglage') {
+    // Import d'un fichier (22/12/2026) : toujours un nouveau préréglage, jamais le plan en cours.
+    forme(charge, ['prereglageId', 'nom', 'contenu']);
+    if (typeof charge.prereglageId !== 'string' || !/^[a-z][a-z0-9-]{0,79}$/.test(charge.prereglageId)
+      || etat.prereglages.some(p => p.id === charge.prereglageId)) throw new Error('Identifiant de préréglage déjà pris ou invalide.');
+    if (typeof charge.nom !== 'string' || etat.prereglages.some(p => p.nom.toLocaleLowerCase('fr') === charge.nom.trim().toLocaleLowerCase('fr')))
+      throw new Error('Ce nom de préréglage est déjà pris : choisis-en un autre.');
+    validerContenuDuPrereglage(charge.contenu);
+    const d = charge.contenu.discret;
+    // Rien de ce qui s'est joué ne voyage : Tour 1, aucun scan, aucun pas, personne pour orienter.
+    if (d.tour !== 1 || d.dernierScan !== null || d.joueurPorteurId !== '' || d.pions.some(p => p.depense !== 0))
+      throw new Error('Un préréglage importé repart au Tour 1, sans scan ni joueur qui oriente.');
+    suivant.prereglages = enregistrerPrereglage(etat.prereglages, { prereglageId: charge.prereglageId, nom: charge.nom }, charge.contenu, validerContenu);
+    suivant.revision = etat.revision + 1;
     validerEtat(suivant); return suivant;
   }
   if (COMMANDES_DE_PREREGLAGE.includes(commande.id) || commande.id === 'reinitialiser') {

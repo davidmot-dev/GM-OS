@@ -29,6 +29,9 @@
 @media (max-width:760px) { .gmos-detecteur .detecteur-grille { grid-template-columns:minmax(0,1fr); } }
 .gmos-detecteur select { width: 100%; min-height: 44px; font: inherit; color: inherit; background: var(--detecteur-fond, #0b1711); border: 1px solid currentColor; border-radius: 4px; padding: 8px; }
 .gmos-detecteur .detecteur-plan { width:100%; max-height:360px; border:1px solid currentColor; margin:12px 0; }
+.gmos-detecteur .detecteur-plan-serre { max-height:560px; }
+.gmos-detecteur .detecteur-plan-numero { fill:#06130d; font-weight:700; }
+.gmos-detecteur .detecteur-legende { columns:2 14rem; column-gap:24px; margin:0 0 12px; padding-left:0; list-style:none; font-size:.85em; line-height:1.5; }
 .gmos-detecteur summary { cursor:pointer; padding:12px 0; }
 .gmos-detecteur form { min-width:0; }
 .gmos-detecteur form.detecteur-reglages > strong { display:block; margin-bottom:8px; }
@@ -67,3 +70,73 @@
   .gmos-detecteur .detecteur-joueur-cote h3 { margin-bottom:6px; }
   .gmos-detecteur .detecteur-joueur-cote ul { margin:0; padding-left:18px; }
 }
+
+/* Le pupitre du meneur réagencé (22/12/2026, maquette Stitch choisie par David) : trois bandes, cartes
+   côte à côte, champs à deux ou trois par ligne, un pion par ligne. La vue joueur ne change pas. */
+.gmos-detecteur.detecteur-pupitre { max-width:1600px; padding:clamp(12px,2vw,22px); }
+.gmos-detecteur .detecteur-entete-ligne { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #344b3f; }
+.gmos-detecteur .detecteur-entete-ligne > * { margin:0; }
+.gmos-detecteur .detecteur-entete-ligne h2 { font-size:clamp(19px,2.4vw,24px); }
+.gmos-detecteur .detecteur-entete-ligne > p:last-child { margin-left:auto; }
+.gmos-detecteur .detecteur-bande-jeu { display:grid; grid-template-columns:minmax(280px,.72fr) minmax(0,1.5fr); gap:20px; align-items:start; margin-bottom:20px; }
+.gmos-detecteur .detecteur-col-instrument { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.gmos-detecteur .detecteur-col-instrument > * { margin:0; }
+.gmos-detecteur .detecteur-col-instrument .detecteur-ecran { width:100%; }
+.gmos-detecteur .detecteur-col-instrument .detecteur-son { flex-direction:row; flex-wrap:wrap; align-items:center; }
+.gmos-detecteur .detecteur-col-instrument .detecteur-actions > button { flex:1; }
+.gmos-detecteur .detecteur-col-table { min-width:0; }
+.gmos-detecteur .detecteur-carte { border:1px solid #344b3f; border-radius:10px; padding:16px; min-width:0; margin:0; }
+.gmos-detecteur .detecteur-carte > h3 { margin-bottom:10px; }
+.gmos-detecteur .detecteur-carte details > summary { padding:4px 0; font-weight:700; }
+.gmos-detecteur .detecteur-carte details[open] > summary { margin-bottom:10px; }
+.gmos-detecteur .detecteur-aide { font-size:13px; line-height:1.5; color:var(--detecteur-discret); }
+.gmos-detecteur .detecteur-bande { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:20px; align-items:start; margin-bottom:20px; }
+.gmos-detecteur .detecteur-bande-3 { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+/* Le panneau commun des préréglages rend une enveloppe : ses deux cartes entrent dans la grille, la remise à zéro en dernier. */
+.gmos-detecteur .detecteur-bande-3 > div:first-child { display:contents; }
+.gmos-detecteur .detecteur-bande-3 section[aria-label="Échanger un préréglage"] { order:1; }
+.gmos-detecteur .detecteur-bande-3 section[aria-label="Remise à zéro"] { order:2; }
+.gmos-detecteur .detecteur-bande-3 p { font-size:13px; line-height:1.5; }
+.gmos-detecteur .detecteur-bande-3 p:not([role]) { color:var(--detecteur-discret); }
+.gmos-detecteur .detecteur-bande-3 .detecteur-carte > div > button,.gmos-detecteur .detecteur-bande-3 .detecteur-carte > form > button { margin:6px 0; }
+.gmos-detecteur .detecteur-champs-2,.gmos-detecteur .detecteur-champs-3 { display:grid; gap:12px; align-items:end; }
+.gmos-detecteur .detecteur-champs-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.gmos-detecteur .detecteur-champs-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.gmos-detecteur .detecteur-champs-3 > button { grid-column:span 2; justify-self:start; }
+.gmos-detecteur .detecteur-champs-3 > .detecteur-case { min-width:0; line-height:1.3; }
+.gmos-detecteur .detecteur-formulaire { margin:12px 0; }
+.gmos-detecteur .detecteur-passages { display:grid; grid-template-columns:repeat(auto-fill,minmax(13rem,1fr)); gap:0 12px; max-height:340px; overflow-y:auto; padding-right:4px; }
+.gmos-detecteur .detecteur-passages .detecteur-case { min-height:36px; }
+/* La table : le plan, puis un pion par ligne. Le plan serré met sa légende à côté quand la place le permet. */
+.gmos-detecteur .detecteur-table { container-type:inline-size; }
+.gmos-detecteur .detecteur-table figure { margin:0; }
+.gmos-detecteur .detecteur-table .detecteur-plan { margin:8px 0; }
+.gmos-detecteur .detecteur-table .detecteur-legende { columns:2 11rem; font-size:.8em; }
+.gmos-detecteur .detecteur-tour { margin-top:14px; padding-top:12px; border-top:1px solid #344b3f; }
+.gmos-detecteur .detecteur-tour > p { margin-bottom:8px; }
+.gmos-detecteur .detecteur-pion { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; padding:8px 0; border-top:1px solid #1d2c24; }
+.gmos-detecteur .detecteur-pion > strong { flex:1 1 100%; }
+/* La destination garde au moins 12 rem : trop serrée, elle passe avec les boutons à la ligne suivante plutôt que de tronquer le nom de la salle. */
+.gmos-detecteur .detecteur-pion > label { flex:1 1 12rem; min-width:12rem; }
+.gmos-detecteur .detecteur-pion > label select { width:100%; }
+.gmos-detecteur .detecteur-pion > strong { font-weight:600; font-size:14px; line-height:1.4; }
+.gmos-detecteur .detecteur-pion button { min-height:40px; padding:8px 12px; white-space:nowrap; }
+.gmos-detecteur .detecteur-pion select { min-height:40px; font-size:14px; }
+/* « Destination » reste le nom accessible du choix (aria-label) ; le libellé visible laisse la place à la ligne. */
+.gmos-detecteur .detecteur-pion label { font-size:0; gap:0; }
+.gmos-detecteur .detecteur-actions-tour { justify-content:flex-end; margin:12px 0 8px; }
+/* Assez de place : le plan serré à gauche, sa légende à droite (une colonne, deux au-delà de 900 px). */
+@container (min-width:540px) {
+  .gmos-detecteur .detecteur-figure-serre { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 16px; align-items:start; }
+  .gmos-detecteur .detecteur-figure-serre > figcaption { grid-column:1 / -1; }
+  .gmos-detecteur .detecteur-figure-serre > .detecteur-legende { columns:1; margin-top:8px; line-height:1.45; }
+}
+@container (min-width:900px) {
+  .gmos-detecteur .detecteur-figure-serre { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); }
+  .gmos-detecteur .detecteur-figure-serre > .detecteur-legende { columns:2 11rem; }
+}
+@media (max-width:900px) {
+  .gmos-detecteur .detecteur-bande-jeu { grid-template-columns:minmax(0,1fr); }
+  .gmos-detecteur .detecteur-col-instrument .detecteur-ecran { max-width:520px; }
+}
+@media (max-width:560px) { .gmos-detecteur .detecteur-champs-3,.gmos-detecteur .detecteur-champs-2 { grid-template-columns:minmax(0,1fr); } }

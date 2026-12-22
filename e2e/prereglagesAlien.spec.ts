@@ -86,6 +86,27 @@ test('préréglages des trois modules : l’exemple du relais, la remise à zér
     await expect(detecteur.getByRole('img', { name: 'Plan privé des zones' })).toHaveCount(0);
     expect((await vueDu('alien-detecteur')).prereglages.map(p => p.id)).toEqual(['exemple-relais']);
 
+    // Échanger un préréglage (22/12/2026) : l'export passe par le téléchargement d'Electron, l'import
+    // crée un nouveau préréglage sans toucher au plan en cours. Le dialogue d'enregistrement de
+    // Windows est remplacé ici par un chemin du dossier jetable.
+    const exporte = path.join(dossierSemence, 'relais.m314.json');
+    await gmos.application.evaluate(({ session }, chemin) => {
+        session.defaultSession.once('will-download', (_e, element) => element.setSavePath(chemin));
+    }, exporte);
+    const echange = detecteur.getByRole('region', { name: 'Échanger un préréglage', exact: true });
+    await echange.getByRole('button', { name: 'Exporter ce préréglage', exact: true }).click();
+    await expect.poll(() => fs.existsSync(exporte) && fs.readFileSync(exporte, 'utf8').length > 0).toBe(true);
+    expect(JSON.parse(fs.readFileSync(exporte, 'utf8'))).toMatchObject({ format: 'gmos-alien-detecteur-prereglage', version: 1, nom: 'Exemple — relais à sept salles' });
+    await echange.getByLabel('Fichier du préréglage à importer', { exact: true }).setInputFiles(exporte);
+    await expect(echange.getByRole('group', { name: 'Confirmer l’import' })).toContainText('8 zones · 6 pions · porteur : Rye (PJ, porteur)');
+    await expect(echange.getByRole('alert')).toContainText('déjà pris');
+    await echange.getByLabel('Nom du nouveau préréglage', { exact: true }).fill('Relais importé');
+    await echange.getByRole('button', { name: 'Confirmer l’import', exact: true }).click();
+    await expect(echange.getByRole('status')).toContainText('« Relais importé » importé');
+    await expect(detecteur.getByRole('img', { name: 'Plan privé des zones' })).toHaveCount(0);
+    expect((await vueDu('alien-detecteur')).prereglages.map(p => p.nom)).toEqual(['Exemple — relais à sept salles', 'Relais importé']);
+    await capturer(gmos.fenetre, echange, 'jeu-alien-detecteur-echange');
+
     // MU/TH/UR : la préparation sous un nom, puis la remise à zéro qui la garde.
     const maman = await pupitre('MU/TH/UR 6000', '.gmos-muthur');
     await maman.getByRole('button', { name: 'Réglages', exact: true }).click();
@@ -120,7 +141,7 @@ test('préréglages des trois modules : l’exemple du relais, la remise à zér
     } });
     await attendreLHydratation(gmos);
     await expect.poll(async () => (await vueMJ()).modules.length).toBeGreaterThan(2);
-    expect((await vueDu('alien-detecteur')).prereglages.map(p => p.nom)).toEqual(['Exemple — relais à sept salles']);
+    expect((await vueDu('alien-detecteur')).prereglages.map(p => p.nom)).toEqual(['Exemple — relais à sept salles', 'Relais importé']);
     expect((await vueDu('alien-muthur')).prereglages.map(p => p.nom)).toEqual(['Cronos']);
     expect((await vueDu('alien-combat-spatial')).prereglages.map(p => p.nom)).toEqual(['Le Montero']);
 });

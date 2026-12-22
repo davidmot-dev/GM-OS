@@ -357,6 +357,61 @@ privé des modules, les sauvegardes et les exports de campagne ; aucune tablette
 Les préréglages du détecteur faits avant le 23/10 ne gardent que les réglages de mise en scène :
 leur rappel laisse le plan en place.
 
+### Échanger un préréglage du détecteur par fichier — 22/12/2026
+
+Un plan de vaisseau ne se tape plus zone par zone : il s'importe. Sous **Préréglages**, la
+section **Échanger un préréglage** lit et écrit des fichiers `.m314.json`. Un fichier garde
+**tout le préréglage** : réglages de mise en scène, effets visuels, zones et passages, pions,
+porteur, terrain, batterie, cap et ouverture.
+
+- **Importer un préréglage** : choisis le fichier. Le pupitre résume ce qu'il a lu (nom, zones,
+  pions, porteur, terrain, batterie). Si le nom est déjà pris, change-le dans **Nom du nouveau
+  préréglage**, puis touche **Confirmer l'import**. Un **nouveau préréglage** apparaît ; le plan
+  en cours, le scan et les accès ne bougent pas, même en pleine séance. Rappelle-le ensuite
+  comme les autres.
+- **Exporter ce préréglage** : choisis-le dans la liste ; Windows demande où enregistrer le
+  fichier. Il se retouche hors de GM-OS et se réimporte dans une autre campagne.
+- Un fichier abîmé, d'un autre format, de plus de 1 Mio ou dont le plan est incohérent est
+  **refusé en entier**, avec la faute nommée (« Passage à sens unique : « Sas principal » mène à
+  « Hangar », mais pas l'inverse »). Rien n'est créé.
+- Ne voyagent jamais : le Tour, le dernier scan, les pas dépensés et **le joueur qui oriente le
+  M314**, propre à une campagne. Après rappel d'un préréglage importé, choisis-le de nouveau.
+- Les préréglages importés vivent avec les autres : fichier privé des modules, sauvegardes,
+  exports de campagne. La limite de 32 vaut aussi pour eux. Aucune tablette ne les reçoit.
+
+Le fichier se prépare aussi hors de GM-OS, par exemple depuis le relevé d'un plan du livre.
+Format : `gmos-alien-detecteur-prereglage`, version 1, décrit dans la
+[spécification](../Planning/2026-12-22-alien-detecteur-import-export-des-plans.md). Module 0.6.0,
+sans réimport du pilote.
+
+![La section Échanger un préréglage après l'import d'un plan](captures/jeu-alien-detecteur-echange.jpg)
+
+**Écraser un préréglage se confirme (22/12/2026).** Quand un préréglage est choisi dans la liste,
+**Remplacer par la préparation actuelle** copie le plan *affiché* dans ce préréglage : ce n'est pas
+le rappel. Le bouton reste grisé tant que **Confirmer l'écrasement de ce préréglage** n'est pas
+cochée, comme le rappel et la suppression. Vaut pour les trois modules Alien. Pour charger un
+préréglage, c'est toujours **Rappeler ce préréglage**, plus bas.
+
+**Les plans serrés se lisent (22/12/2026).** Quand les zones sont à moins de 15 m les unes des
+autres (médiane), comme les 32 zones du Cheiron, le plan privé met un **numéro** dans chaque point
+et donne la **légende** dessous : numéro, nom, nombre de pions. Le survol d'un point rappelle son
+nom. Les plans espacés, comme l'exemple du relais, gardent leurs noms sur le dessin. Les positions
+et la portée ne changent pas.
+
+**Le pupitre réagencé (22/12/2026).** Le pupitre du détecteur se lit en trois bandes. **En jeu**,
+l'instrument est à gauche (radar, scan, faux écho, orientation, bips, lecture du Tour) et la table à
+droite : le plan privé avec sa légende à côté, puis **Déplacements — Tour N**, un pion par ligne
+(nom, zone, pas dépensés), et **Scanner ce Tour** / **Valider le Tour suivant**. **En dessous**,
+la préparation : **Mise en scène**, **Mode discret — M314** (raccord, porteur, terrain, batterie,
+joueur qui oriente), puis les zones et les pions, repliés. **Tout en bas**, trois cartes :
+**Préréglages**, **Échanger un préréglage**, **Remise à zéro**. Sans plan, la colonne de droite
+montre la mise en scène. Fenêtre de moins de 900 px : tout passe sur une colonne. Les gestes et
+les libellés ne changent pas.
+
+![Le pupitre réagencé, Cheiron rappelé : instrument à gauche, plan et déplacements à droite](captures/jeu-alien-detecteur-pupitre.jpg)
+
+![Le Cheiron rappelé : 32 zones numérotées et leur légende](captures/jeu-alien-detecteur-plan-serre.jpg)
+
 Les données privées sont stockées à part des campagnes diffusées aux tablettes. Les sauvegardes
 complètes et exports de campagne incluent les dossiers, codes et dialogues ; un export de pilote
 contient seulement les références aux modules. Les réglages du détecteur sont aussi conservés,
