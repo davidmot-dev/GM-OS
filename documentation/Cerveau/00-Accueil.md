@@ -21,7 +21,7 @@ cliquables. Ce coffre n'a rien à voir avec le Nexus Wiki, le coffre du jeu que 
 ## 🔧 Le travail en cours
 
 - [Registre des chantiers](../Planning/2026-08-23-chantiers-gares.md) : la seule liste de ce qui reste (section ⭐ et « vue d'un coup d'œil »).
-- [Note du jour](../Planning/2026-12-18-etat-et-reprise.md) : par quoi reprendre. Les plus anciennes sont dans `Planning/Archive/`.
+- [Note du jour](../Planning/2026-12-22-etat-et-reprise.md) : par quoi reprendre. Les plus anciennes sont dans `Planning/Archive/`.
 - [Guide des essais](../Planning/2026-12-16-guide-des-essais.md) : la recette automatique et les essais à l'œil.
 - [Passation Claude ↔ Codex](../Planning/2026-10-04-passation-claude-codex.md) et [AGENTS.md](../../AGENTS.md) : les règles des agents.
 - [Leçons apprises](../Lessons_Learned.md) et [la documentation, dossier par dossier](../README.md).

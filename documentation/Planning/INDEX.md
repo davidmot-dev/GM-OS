@@ -55,6 +55,7 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 
 ### Décembre 2026
 
+- [État et reprise — 22/12/2026](2026-12-22-etat-et-reprise.md)
 - [État et reprise — 18/12/2026](2026-12-18-etat-et-reprise.md)
 - [Arkeos 2.1.0 — nouvelle recette de La Boussole des marées](2026-12-18-recette-arkeos-210.md)
 - [Arkeos — La Boussole des marées, campagne complète de recette](2026-12-18-campagne-recette-arkeos.md)

@@ -76,4 +76,10 @@ Quatre étapes génériques et un lien vers les règles ne suffisent pas. Fourni
 
 *Source : demande de David d’intégrer tous les retours au plugin Karic Sites JDR 0.2.1, [note du 21/12/2026](../../Planning/2026-12-21-sous-site-star-trek.md).* 
 
+## Un bouton qui écrase un enregistrement nommé se confirme
+
+Au pupitre du détecteur Alien, « Remplacer par la préparation actuelle », posé sous un préréglage choisi, se lisait comme « charger ce préréglage ». Il a remplacé le Cheiron importé par le plan affiché, et je l'avais moi-même conseillé à David. Tout bouton qui écrit par-dessus un enregistrement nommé demande une case de confirmation, comme le rappel et la suppression. Avant de conseiller un bouton, relire ce qu'il écrit, pas son libellé.
+
+*Source : essai de David du 22/12/2026, [registre](../../Planning/2026-08-23-chantiers-gares.md) § 373.*
+
 Related: [données et persistance](Donnees-et-persistance.md) · [essais et vérification](Essais-et-verification.md) · [Windows et outillage](Windows-et-outillage.md) · [git et push](Git-et-push.md) · [les leçons](INDEX.md)
