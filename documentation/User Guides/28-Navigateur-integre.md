@@ -33,6 +33,18 @@ La page intégrée n'a **aucun accès** à GM-OS : ni à vos campagnes, ni à vo
 disque. Elle tourne dans **sa propre session** de navigation, et **seules les adresses `http` et
 `https`** y entrent. *Un site ouvert pour une règle ne doit rien pouvoir toucher d'autre.*
 
+### 🃏 Tirer une carte dans Pioche MJ
+
+*Ajouté le 2026-12-27, à la demande de David.* Pour tirer une carte d'aide au meneur sans la
+montrer aux joueurs, ajoutez un **Nouveau lien** « Pioche MJ » vers
+`https://pioche-mj.david-mot.workers.dev` : la page s'ouvre dans la fenêtre du meneur, jamais sur
+le projecteur ni sur les tablettes. **La première fois**, importez vos decks dans Pioche MJ
+(Réglages → « Importer un fichier », avec votre fichier `.piochemj`).
+
+> ⚠️ **Web-OS garde ses decks à part de ceux de Chrome**, puisque la page tourne dans sa propre
+> session. Un deck ajouté plus tard dans Chrome est à importer aussi dans Web-OS. Le bouton
+> **Ouvrir dans le navigateur** envoie au contraire Pioche MJ dans Chrome, avec les decks de Chrome.
+
 ---
 
 ## 📺 Projeter une vidéo YouTube
