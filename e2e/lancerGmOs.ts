@@ -99,6 +99,12 @@ export interface OptionsDeLancement {
      * (`e2e/clipDuCombatRuneQuest.spec.ts`, 03/11/2026). La vidéo est finie à la fermeture.
      */
     video?: { dossier: string; largeur: number; hauteur: number };
+
+    /**
+     * Rouvre l'application sur le profil d'une instance fermée par `quitter()` —
+     * un vrai redémarrage. Seul un profil jetable (`gmos-e2e-…`) est accepté.
+     */
+    profil?: string;
 }
 
 export interface GmOsLance {
@@ -110,6 +116,8 @@ export interface GmOsLance {
     /** Les ports attribués à ce worker — voir `portsDeCeWorker`. */
     ports: { sync: number; fiches: number };
     fermer: () => Promise<void>;
+    /** Ferme l'application et **garde** le profil, pour la rouvrir (`lancerGmOs({ profil })`). */
+    quitter: () => Promise<void>;
 }
 
 /**
@@ -129,7 +137,11 @@ export async function lancerGmOs(options: OptionsDeLancement = {}): Promise<GmOs
         );
     }
 
-    const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'gmos-e2e-'));
+    // Jamais un autre dossier que le nôtre : `fermer` efface le profil.
+    if (options.profil && !path.resolve(options.profil).startsWith(path.join(os.tmpdir(), 'gmos-e2e-'))) {
+        throw new Error(`[E2E] ${options.profil} n'est pas un profil jetable.`);
+    }
+    const profil = options.profil ?? fs.mkdtempSync(path.join(os.tmpdir(), 'gmos-e2e-'));
     // USERPROFILE est isolé aussi : Electron exige que ses deux AppData existent.
     const roaming = path.join(profil, 'AppData', 'Roaming');
     const local = path.join(profil, 'AppData', 'Local');
@@ -230,6 +242,7 @@ export async function lancerGmOs(options: OptionsDeLancement = {}): Promise<GmOs
         fenetre,
         profil,
         ports: { sync: ports.sync, fiches: ports.fiches },
+        quitter: async () => { await application.close(); },
         fermer: async () => {
             await application.close();
             /* Le dossier part avec le test. `force` : un fichier encore tenu par

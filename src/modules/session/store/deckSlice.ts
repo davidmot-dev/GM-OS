@@ -393,7 +393,7 @@ export const createDeckSlice: CreateurDeSlice<DeckSlice> = (set, get) => ({
             import('../../image/useImageStore').then(async mod => {
                 const cardImageUrl = DeckInterpreter.getCardImage(deck, card);
                 const metadata = DeckInterpreter.getCardMetadata(deck, card);
-                const cardName = metadata?.name || `Carte #${card + (deck.startAtZero ? 0 : 1)}`;
+                const cardName = metadata?.name || `Carte #${card}`;
                 
                 if (cardImageUrl) {
                     // Projection as Entity for better UI focus (Full card view)
@@ -412,7 +412,7 @@ export const createDeckSlice: CreateurDeSlice<DeckSlice> = (set, get) => ({
         import('../../journal/useJournalStore').then(mod => {
             const journal = mod.useJournalStore.getState();
             if (journal.isRecording) {
-                const cardName = DeckInterpreter.getCardMetadata(deck, card)?.name || `Carte #${card + (deck.startAtZero ? 0 : 1)}`;
+                const cardName = DeckInterpreter.getCardMetadata(deck, card)?.name || `Carte #${card}`;
                 journal.addEvent({
                     type: 'ORACLE',
                     title: i18next.t('modules:session.events.card_draw_title', { card: cardName }),
@@ -871,7 +871,7 @@ export const createDeckSlice: CreateurDeSlice<DeckSlice> = (set, get) => ({
                         const card = deckState.currentCardIndex;
                         const cardImageUrl = DeckInterpreter.getCardImage(deck, card);
                         const metadata = DeckInterpreter.getCardMetadata(deck, card);
-                        const cardName = metadata?.name || `Carte #${card + (deck.startAtZero ? 0 : 1)}`;
+                        const cardName = metadata?.name || `Carte #${card}`;
 
                         if (cardImageUrl) {
                             await mod.useImageStore.getState().projectEntity({

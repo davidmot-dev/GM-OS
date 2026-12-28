@@ -13,7 +13,7 @@ modules: ["Deck-OS"]
 > avec l'ancienne méthode, je voudrais que les 2 cohabite », puis « jusqu'aux joueurs, tu peux écrire
 > la spécification ».
 >
-> État : en cours, T1 à T8 faites le 28/12 — registre § 381.
+> État : en cours, T1 à T9 faites le 28/12 — registre § 381.
 
 Deux mots pour toute la suite : un paquet **manuel** est créé comme aujourd'hui, en indiquant un
 dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un PDF ou d'images.
@@ -288,8 +288,11 @@ David choisit le dessin avant tout code d'interface.
   — faite le 28/12 : `TexteDeLaCarte.tsx`, sous la carte tirée. Le texte reste dans l'état de cet écran, jamais
   dans un magasin. Essais : `TexteDeLaCarte.test.tsx`, et `importDePaquet.spec.ts` : paquet ouvert aux joueurs,
   carte projetée ; la carte arrive à une tablette, son texte dans aucun message
-- [ ] T9 · Jusqu'aux joueurs : tirer, projeter, donner, piocher depuis la tablette, redémarrer — couvre
+- [x] T9 · Jusqu'aux joueurs : tirer, projeter, donner, piocher depuis la tablette, redémarrer — couvre
   C10, C11, C13 · essai : bout en bout avec une page de tablette ; vraie tablette à essayer par David
+  — faite le 28/12 : `e2e/paquetImporteJoueurs.spec.ts`, deux tablettes, le Player Hub (fenêtre d'Electron), le
+  projecteur, puis l'application fermée et rouverte sur le même profil (`lancerGmOs({ profil })`). Aucun
+  changement du code n'a été nécessaire. **Reste à David** : une vraie tablette du réseau
 - [ ] T10 · L'archive du pilote, aller et retour — couvre C16, C17, C18 · essai :
   `NexusService.test.ts` (nouveaux cas, dont le clonage) et un aller-retour sur profil jetable · ⛔
 - [ ] T11 · Documentation : guide 37 (les deux méthodes, le partage), documentation technique, page

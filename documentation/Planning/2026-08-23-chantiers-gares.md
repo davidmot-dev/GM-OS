@@ -445,12 +445,12 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
-**28/12/2026 — Deck-OS : le numéro d'une carte sans nom est décalé d'un à la projection et au journal.**
-Trouvé en faisant T8 du § 381, lu dans le code ; **non corrigé, non reproduit à l'écran**.
-- `drawCard` et `toggleProjection` (`deckSlice.ts`) écrivent `Carte #${card + 1}` quand le paquet commence
-  à 1. Or l'index commence déjà à 1 (`DeckInterpreter.initializeIndices`) : la carte n° 3 du poste s'annonce
+**28/12/2026 — Deck-OS : le numéro d'une carte sans nom était décalé d'un à la projection et au journal — CORRIGÉ le 28/12.**
+Trouvé en faisant T8 du § 381, reproduit par un essai avant la correction (`numeroDeLaCarte.test.ts`).
+- `drawCard` et `toggleProjection` (`deckSlice.ts`) écrivaient `Carte #${card + 1}` quand le paquet commence
+  à 1. Or l'index commence déjà à 1 (`DeckInterpreter.initializeIndices`) : la carte n° 3 du poste s'annonçait
   « Carte #4 ». Paquets manuels et importés, seulement quand la carte n'a pas de nom.
-- **À faire** : écrire l'index tel quel, comme `useDeckPlayer` le fait déjà.
+- L'index s'écrit désormais tel quel, comme dans `useDeckPlayer`.
 
 **28/12/2026 — Une carte d'un paquet MANUEL projetée au Player Hub viserait une adresse introuvable.**
 Trouvé en faisant T3 du § 381 ; **non corrigé, non reproduit à l'écran**.
@@ -18106,14 +18106,18 @@ repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusq
   les paquets importés de côté et le dit.
 - **T8 faite le 28/12** : le texte de la carte tirée se lit dans Deck-OS, au poste du meneur ; aucun message
   reçu par une tablette ne le contient, carte projetée et paquet ouvert.
-- **Reste** : T9 à T11, après « GM-OS tourne-t-il ? ».
+- **T9 faite le 28/12** : le parcours des joueurs passe de bout en bout avec un paquet importé, sans rien
+  changer au code (`e2e/paquetImporteJoueurs.spec.ts`) : paquet fermé puis ouvert, pioche sur la tablette,
+  carte scellée puis révélée, don entre deux tablettes, Réserve, Player Hub, projecteur, vrai redémarrage.
+  Une vraie tablette reste à essayer par David.
+- **Reste** : T10 et T11, après « GM-OS tourne-t-il ? ».
   À confirmer par David : le texte des cartes ne part pas dans l'archive du pilote.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 à T8 faites (à essayer par David) — 28/12/2026 | T9 : jusqu'aux joueurs, de bout en bout | — |
+| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 à T9 faites (à essayer par David) — 28/12/2026 | T10 : l'archive du pilote avec les images | — |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |
 | 314 | **Sous-site Torg Eternity** | §379 ; ✅ version24 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète et 24e carte ; 332 ressources et privé conformes sur .be, douze rendus Chromium1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
 | 313 | **Sous-site Pendragon** | §378 ; ✅ version 23 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète avec six registres et sept vues ; 23e carte, 318 ressources et privé conformes sur .be, douze rendus Chromium 1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
