@@ -134,6 +134,20 @@ lui faut un filet.
 > dans le `databases/` de GM-OS. **Il n'y a volontairement pas de bouton** : il n'apporterait que le
 > risque d'écraser.
 
+### Les paquets de cartes importés ont leur copie, depuis le 2026-12-28
+
+Quand vous importez un paquet dans [Deck-OS](./37-Deck-OS-les-cartes.md), GM-OS copie aussitôt ses
+images et le texte de ses cartes.
+
+| | |
+| :--- | :--- |
+| **Où** | `%APPDATA%\gm-os-v5\backups\paquets-importes\` — **pas** dans `Security_Backup_GMOS` |
+| **Quand** | À l'import, et au démarrage si la copie manquait |
+| **Restaurer** | Rien à faire : au démarrage, GM-OS rend les images disparues d'un paquet de la bibliothèque |
+
+La copie reste même quand vous supprimez le paquet. Elle est sur le **même disque** que l'original :
+gardez aussi vos PDF.
+
 ## 5. Restaurer
 
 **Restaurer reste votre geste.** Le module ne restaure jamais tout seul, n'ouvre aucun dialogue et

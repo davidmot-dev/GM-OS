@@ -180,7 +180,7 @@ que le meneur ouvre pour une scène.
 - **Jouer** : la carte part sur la table.
 - **Donner à** : choisissez un autre personnage qui tient une tablette. Il peut **Accepter** ou
   **Refuser** ; en attendant, votre carte est grisée.
-- Touchez une carte pour la voir en grand avec son texte ; touchez à nouveau pour fermer.
+- Touchez une carte pour la voir en grand, avec son texte s'il y en a un ; touchez à nouveau pour fermer.
 - Une carte **scellée** reste anonyme, même pour vous.
 
 ![La main et la pioche](captures/tablette-des-joueurs-cartes.jpg)

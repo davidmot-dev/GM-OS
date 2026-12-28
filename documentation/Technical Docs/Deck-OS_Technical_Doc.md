@@ -11,7 +11,7 @@ Structure définissant un paquet de cartes physique.
 | :--- | :--- | :--- |
 | `id` | `string` | ID unique du deck. |
 | `name` | `string` | Nom affiché. |
-| `folderPath` | `string` | Chemin relatif vers `/public/assets/decks/`. |
+| `folderPath` | `string` | Paquet manuel : chemin relatif à `/public`. Paquet importé : `paquets-importes/<dossierId>`, voir [détails d'API](./deck-os-technical.md#-les-paquets-importés). |
 | `cardCount` | `number` | Nombre total de cartes indexées. |
 | `format` | `'poker' \| 'tarot'` | Ratio d'aspect. |
 | `filenamePattern` | `string` | Pattern de nommage (ex: `card_{n}`). |

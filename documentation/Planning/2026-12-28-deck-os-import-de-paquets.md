@@ -13,7 +13,7 @@ modules: ["Deck-OS"]
 > avec l'ancienne méthode, je voudrais que les 2 cohabite », puis « jusqu'aux joueurs, tu peux écrire
 > la spécification ».
 >
-> État : en cours, T1 à T10 faites le 28/12 — registre § 381.
+> État : livré, T1 à T11 faites le 28/12, à essayer par David — registre § 381.
 
 Deux mots pour toute la suite : un paquet **manuel** est créé comme aujourd'hui, en indiquant un
 dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un PDF ou d'images.
@@ -299,9 +299,11 @@ David choisit le dessin avant tout code d'interface.
   `nexus_bridge.ts`) par `paquetsImportes.ts`, seul écrivain. Un paquet dont une image manque ne part pas, ou
   n'entre pas, et le bilan le nomme. Essais : `electron/paquetsDansLArchive.test.ts`,
   `paquetsImportesDansLArchive.test.ts`, `e2e/paquetImporteDansLArchive.spec.ts`
-- [ ] T11 · Documentation : guide 37 (les deux méthodes, le partage), documentation technique, page
+- [x] T11 · Documentation : guide 37 (les deux méthodes, le partage), documentation technique, page
   `Cerveau/Modules/Deck-OS.md`, guide commun des joueurs si leur tablette change — accompagne la
   livraison, sans critère propre
+  — faite le 28/12 : guide 37 (§ 5 réécrit), guides 90 et 91, `deck-os-technical.md`, page du cerveau. Le guide des
+  joueurs ne change que d'un mot : le texte d'une carte n'existe pas toujours
 
 T1 à T4 peuvent se faire avant le choix de la maquette. **Une première version utilisable tient à la
 fin de T9** ; T10 peut suivre dans une autre séance. Tant que T10 n'est pas fait, l'export du pilote

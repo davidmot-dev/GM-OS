@@ -222,8 +222,11 @@ reviendrait à partager un livre de règles sans son bestiaire.*
 
 **Depuis le 2026-10-19, les paquets de cartes du jeu (Deck-OS) partent aussi avec lui**, et plus
 avec les campagnes : *Deck-OS appartient au système, pas à une campagne*. Ce sont leurs
-**définitions** qui voyagent (nom, nombre de cartes, rôle, descriptions) ; les images des cartes
-sont livrées avec GM-OS. L'**état** d'un paquet — la pioche, la défausse, les cartes en main — ne
+**définitions** qui voyagent (nom, nombre de cartes, rôle, descriptions). Les **images** partent
+aussi pour un paquet **importé d'un PDF ou d'images** (depuis le 2026-12-28), mais pas le texte de ses
+cartes, qui reste sur votre poste. Pour un paquet créé à la main, elles ne partent pas : l'autre poste
+doit avoir le même dossier. Le bilan de l'export donne le nombre de paquets importés et leur poids ;
+*si leurs cartes viennent d'un produit acheté, gardez l'archive pour vous.* L'**état** d'un paquet — la pioche, la défausse, les cartes en main — ne
 voyage pas : c'est l'état d'une table à un instant. Les paquets **universels**, qui ne relèvent
 d'aucun jeu, restent sur le poste.
 

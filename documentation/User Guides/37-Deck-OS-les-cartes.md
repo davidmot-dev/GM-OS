@@ -81,22 +81,99 @@ Si vous atteignez la fin du deck ou si vous jouez avec un système de défausse 
 
 ---
 
-## ⚙️ 5. Configuration (Rule Engine)
+## ⚙️ 5. Ajouter un paquet : deux méthodes
 
-Pour ajouter vos propres decks ou modifier les chemins d'accès :
-1.  Ouvrez le **Rule Engine Editor**.
-2.  Allez dans l'onglet **Decks**.
-3.  Modifiez le chemin du dossier (ex: `assets/decks/votre-nom-de-deck`).
-4.  Ajustez le format (**Poker** ou **Tarot**) pour une dimension d'affichage optimale.
+Les deux partent de la **bibliothèque de paquets**, et vivent côte à côte :
+
+| | **Importer un PDF ou des images** | **Nouveau Paquet** (à la main) |
+| :--- | :--- | :--- |
+| **Pour** | Un PDF de cartes, une carte par page, ou des images | Des images déjà numérotées, rangées dans le dossier de GM-OS |
+| **Les images** | GM-OS les fabrique et les range lui-même | Vous indiquez leur dossier ; GM-OS n'y touche jamais |
+| **Le texte des cartes** | Lu dans le PDF, visible à votre poste seulement | — |
+| **Un verso propre à chaque carte** | Non, un dos commun | Oui |
+
+En jeu, rien ne les distingue : tirer, projeter, donner, piocher depuis une tablette marchent pareil.
+
+### Importer un PDF ou des images
+
+> 🆕 **Depuis le 2026-12-28.**
+
+1. Dans la bibliothèque, cliquez sur **Importer un PDF ou des images**. Choisissez **un seul PDF**, ou
+   **une ou plusieurs images** (JPG, PNG, WebP). Une page ou une image donne une carte.
+2. GM-OS lit les pages et affiche l'avancement. **Annuler** arrête tout, sans rien laisser.
+3. **Triez** les pages : choisissez un outil à gauche, puis touchez les pages.
+   - **Dos** : la page qui sert de dos. Vous pouvez aussi prendre une image à part avec **Dos depuis un
+     fichier**. Sans choix, GM-OS fabrique un dos neutre.
+   - **Écarter** : les pages à ne pas garder (couverture, règles, publicité).
+   - **Début de catégorie** : touchez la première carte de la catégorie et nommez-la. Elle court
+     jusqu'au début de la suivante.
+4. Vérifiez le **nom** et le **jeu**, puis **Enregistrer**. Le pied de l'écran annonce le nombre de
+   cartes, de paquets et de pages écartées.
+
+![L'écran de tri : la page 1 sert de dos, deux catégories « Lieux » et « Objets », la page 6 écartée](captures/deck-os-import-tri.jpg)
+
+**Chaque catégorie devient un paquet**, nommé « Nom · Catégorie », avec le même dos. Les cartes placées
+avant la première catégorie forment un paquet à part, au nom de l'import.
+
+Les paquets arrivent **fermés aux joueurs** : ouvrez-les depuis la bibliothèque si vous le voulez.
+
+### Lire le texte d'une carte importée
+
+Si le PDF contient du vrai texte, il s'affiche sous la carte tirée : **« Texte de la carte, pour toi
+seul »**. Il ne part **ni aux tablettes, ni à la projection**. Mais ce qui est imprimé sur la carte se
+lit, bien sûr, sur son image.
+
+Un PDF fait de pages scannées, ou des images, ne donnent pas de texte : GM-OS ne lit pas les lettres
+dans une image.
+
+### Modifier ou supprimer un paquet importé
+
+- **Modifier** : le nom, le jeu, le format, l'orientation et la défausse. Les champs des images sont
+  masqués. Les cartes déjà en main y restent.
+- **Ajouter ou retirer des cartes** : ce n'est pas possible. Supprimez le paquet et réimportez-le.
+- **Supprimer** : GM-OS demande confirmation, puis efface aussi les images. Une copie reste dans le
+  dossier de sauvegarde (voir [La sauvegarde automatique](./91-Sauvegarde-automatique.md)).
+
+### Créer un paquet à la main
+
+1. Rangez vos images dans un dossier sous `public/` de GM-OS, par exemple
+   `assets/decks/mon-jeu/mon-paquet`, numérotées (`card_1.png`, `card_2.png`…), avec un dos nommé
+   `back`, de la même extension.
+2. Dans la bibliothèque, cliquez sur **Nouveau Paquet**.
+3. Donnez le nom, le jeu, le nombre de cartes, le **Chemin Assets** et le **Nom du Pattern**
+   (`card_{n}`, où `{n}` est le numéro).
+4. Choisissez le format (**Poker** ou **Tarot**), l'orientation et l'extension, puis **Valider**.
+
+Le **Verso propre à chaque carte** est facultatif : il montre une seconde face à votre poste
+seulement, comme les statistiques d'une Menace de Torg.
 
 ### Partager ses paquets
 
 Les paquets appartiennent **au jeu**, pas à une campagne : ils partent avec l'archive du **pilote**
 (`.gmos-driver`), comme le bestiaire, et plus avec celle d'une campagne (depuis le 2026-10-19).
-Voyagent leurs **définitions** — nom, nombre de cartes, rôle, descriptions ; les images des cartes
-sont livrées avec GM-OS. L'**état** d'un paquet (pioche, défausse, cartes en main) ne voyage pas.
-À l'import, un paquet **s'ajoute** et ne remplace jamais celui qui est déjà là. Voir
+
+| | Paquet importé | Paquet créé à la main |
+| :--- | :--- | :--- |
+| **La définition** (nom, nombre de cartes…) | part | part |
+| **Les images** | partent | **ne partent pas** : l'autre poste doit avoir le même dossier |
+| **Le texte des cartes** | **reste chez vous** | — |
+| **La pioche, la défausse, les mains** | restent chez vous | restent chez vous |
+
+Le bilan de l'export dit combien de paquets importés sont partis et leur poids. À l'import, un paquet
+**s'ajoute** et ne remplace jamais celui qui est déjà là. Un paquet **générique** n'appartient à aucun
+jeu : il ne part avec aucun pilote. Voir
 [Nexus-OS](./90-Nexus-OS-emporter-une-campagne.md), § « Partager un système de jeu ».
+
+> ⚠️ **Des cartes achetées voyagent avec l'archive.** Si vos cartes viennent d'un produit du commerce,
+> gardez cette archive pour vous.
+
+### Si quelque chose ne va pas
+
+| Message | Que faire |
+| :--- | :--- |
+| « Choisis un seul PDF, ou bien une ou plusieurs images. » | Vous avez mêlé un PDF à d'autres fichiers. Recommencez avec l'un ou l'autre. |
+| « Ce fichier ne se lit pas. Rien n'a été importé. » | Le fichier est abîmé ou protégé. Essayez de l'ouvrir ailleurs. |
+| « Images introuvables, même dans la sauvegarde » | Les images ont disparu des deux endroits. Supprimez le paquet et réimportez-le. |
 
 ---
 
@@ -106,4 +183,5 @@ sont livrées avec GM-OS. L'**état** d'un paquet (pioche, défausse, cartes en 
 - **Clean View** : N'hésitez pas à projeter vos plus belles illustrations ; le système s'occupe de supprimer tout le superflu textuel !
 
 *Relu le 2026-10-03 : l'accès passe par la colonne du cockpit. Capture de la campagne de
-démonstration.*
+démonstration. § 5 réécrit le 2026-12-28 : l'import d'un PDF ou d'images, à côté de la création à la
+main.*

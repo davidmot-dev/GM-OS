@@ -42,6 +42,8 @@ Le système identifie les cartes comme des entités de type `Oracle`. Ce type sp
 ### 3. Résolution des Médias
 Le service `mediaResolver` traduit les chemins relatifs (ex: `assets/decks/...`) en URLs physiques. Il gère la fallback automatiques vers le dos de la carte si l'image cible est manquante.
 
+Un paquet **importé** porte `paquets-importes/<dossierId>/…`, une adresse que seul le processus principal traduit en chemin : voir [Les paquets importés](../Technical%20Docs/deck-os-technical.md#-les-paquets-importés).
+
 ## 🛠️ Composants de Référence
 
 - **Logique** : `src/modules/session/store/deckSlice.ts`

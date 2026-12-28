@@ -18089,7 +18089,7 @@ David invoque Karic Sites JDR avec les médias et références, puis demande « 
 **Publié et vérifié le 28/12/2026**, après « ok c’est bon » de David en réponse à la galerie complète et à l’aperçu commun. Version **25**, 05b2853a-2b18-4e06-8eb0-ebc883f1eb4c, déploiement 7896eb01-5488-4f80-a37c-9e93bf323fe6 à 100 %, confirmé par le MCP Cloudflare. **23 présentations OneDrive ajoutées, 24 avec NOC conservé à l’identique**, sur les pages Découvrir sauf Blade Runner sur son accueil L’univers ; Rêve de Dragon avant Entrer dans le rêve. Couleurs propres à chaque jeu, aucun titre supplémentaire, commandes, plein écran et nouvel onglet. 23 pages modifiées uniquement par leurs nouveaux blocs, une feuille de style partagée ajoutée ; 315 fichiers anciens et les quatre modules privés identiques. Configuration centrale et générateur synchronisés ; seconde reconstruction identique au manifeste envoyé. Le site conserve 102 pages et un article, 24 univers de guides/26 documents ; 339 fichiers publics. Aperçu puis domaine principal : **333 ressources publiques, cinq récits et quatre images privés conformes**, et **48 essais Chromium1200/390 par origine** pour les 24 présentations : consultation anonyme, vrais pixels des diapositives, suivante/précédente, barre accessible, plein écran/sortie, lien d’ouverture et aucun débordement. Titres des fichiers et nombres de diapositives recoupés avec les liens fournis. Onze bindings, neuf secrets et cinq préfixes conservés ; aucun partage OneDrive modifié. Safari et appareil physique non essayés, diapositives non relues intégralement. Les essais ciblés bloquent les autres lecteurs et les polices Google ; ils ne constituent pas une nouvelle recette des médias précédents. Erreurs Microsoft consignées séparément, aucune erreur de la page. Sauvegarde historique/version-24-avant-presentations-multivers/, retour vers la version24 sans réinitialiser les secrets. Aucun Git d’écriture, paquet, service, pilote, src/electron, application GM-OS ou donnée personnelle modifié. [Note et preuves](2026-12-28-karic-presentations-tous-les-univers.md#publication-du-28122026), [livraison](../../output/sites/presentations-multivers-20261228/README.md).
 
 
-### 381 · Deck-OS — importer un paquet depuis un PDF ou des images (spécifié) — 28/12/2026
+### 381 · Deck-OS — importer un paquet depuis un PDF ou des images — 28/12/2026
 
 David : *« est-ce que le mécanisme d'import de deck de carte qu'on a utilisé pour Pioche-MJ peut être
 repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusqu'aux joueurs, tu peux
@@ -18124,13 +18124,16 @@ repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusq
   (David : *« enchaîne avec T10 »*, prévenu que le texte n'y serait pas). Elles voyagent dans
   `paquets-importes/<dossierId>/`, hors de `assets/`. L'import rend d'abord ce que le poste possède déjà, copie
   comprise : réimporter un pilote purgé retrouve les textes au lieu de les écraser.
-- **Reste** : T11 (documentation).
+- **T11 faite le 28/12** : guide 37 (les deux méthodes, le partage), guides 90 et 91, documentation technique,
+  page du cerveau. La tablette des joueurs n'a pas changé.
+- **Reste, à essayer par David** : un PDF réel de 200 pages, une vraie tablette, l'export d'un pilote avec un
+  paquet importé, renommer un paquet dont une carte est en main, supprimer un paquet importé.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 à T10 faites (à essayer par David) — 28/12/2026 | T11 : la documentation | — |
+| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; livré, T1 à T11 faites, à essayer par David — 28/12/2026 | David : importer un vrai PDF de 200 pages, puis piocher sur une vraie tablette | Essais de David |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |
 | 314 | **Sous-site Torg Eternity** | §379 ; ✅ version24 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète et 24e carte ; 332 ressources et privé conformes sur .be, douze rendus Chromium1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
 | 313 | **Sous-site Pendragon** | §378 ; ✅ version 23 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète avec six registres et sept vues ; 23e carte, 318 ressources et privé conformes sur .be, douze rendus Chromium 1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |

@@ -62,7 +62,7 @@ question la page répond — de quoi choisir sans ouvrir.
 | [Dice-OS](./34-Dice-OS-le-pupitre.md) | Le pupitre de dés, et les mécaniques exotiques (pools, dés échelonnés, d100). |
 | [Projection des dés](./35-Projeter-un-jet.md) | Faire voir un jet aux joueurs. |
 | [Clock-OS](./36-Clock-OS-horloges-et-jauges.md) | Le temps — réel, figé, compté — et les jauges de tension, **que vos joueurs voient**. |
-| [Deck-OS](./37-Deck-OS-les-cartes.md) | Les paquets de cartes, le tirage, et **les cartes qu'un joueur garde en main**. |
+| [Deck-OS](./37-Deck-OS-les-cartes.md) | Les paquets de cartes, le tirage, **les cartes qu'un joueur garde en main**, et l'**import d'un paquet depuis un PDF ou des images**. |
 | [Storyboard](./13-Storyboard-les-moments.md) | Enchaîner son, lumière et image en un seul geste. |
 
 ## 🎲 Tables aléatoires et butin

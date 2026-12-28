@@ -6,7 +6,7 @@ tags: [cerveau, module]
 
 # Deck-OS — les cartes
 
-Les paquets de cartes du jeu, les mains des joueurs, le don entre joueurs (Torg, Blade Runner…).
+Les paquets de cartes du jeu, créés à la main ou importés d'un PDF ou d'images, les mains des joueurs, le don entre joueurs (Torg, Blade Runner…).
 
 > [!NOTE]
 > Cette page **relie** ; elle ne dit pas ce qui reste. L'état fait foi dans le [registre](../../Planning/2026-08-23-chantiers-gares.md).
@@ -23,17 +23,22 @@ Les paquets de cartes du jeu, les mains des joueurs, le don entre joueurs (Torg,
 - `src/modules/session/components/DeckLibrary.tsx`
 - `src/modules/session/logic/mainsDuPaquet.ts`
 - `src/modules/session/logic/paquetsDuJeu.ts`
+- `src/modules/session/import/` — l'import d'un PDF ou d'images
+- `electron/paquetsImportes.ts` — seul écrivain des images importées
 - `src/types/deck.types.ts`
 - `src/components/hub/HubMainDeCartes.tsx`
 
 ## La documentation technique
 
 - [Deck-OS_Technical_Doc.md](../../Technical%20Docs/Deck-OS_Technical_Doc.md)
-- [deck-os-technical.md](../../Technical%20Docs/deck-os-technical.md)
+- [deck-os-technical.md](../../Technical%20Docs/deck-os-technical.md) — dont les paquets importés
 
 ## Les essais de bout en bout
 
 - [deckOs.spec.ts](../../../e2e/deckOs.spec.ts)
+- [importDePaquet.spec.ts](../../../e2e/importDePaquet.spec.ts)
+- [paquetImporteJoueurs.spec.ts](../../../e2e/paquetImporteJoueurs.spec.ts)
+- [paquetImporteDansLArchive.spec.ts](../../../e2e/paquetImporteDansLArchive.spec.ts)
 
 ## Dans le [registre](../../Planning/2026-08-23-chantiers-gares.md)
 
@@ -41,7 +46,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 
 - § 60 · ⛔ La tablette offrait les paquets d'un autre jeu (2026-09-14)
 - § 231 · Torg Eternity — Atouts, échanges, Lois et Sbires — 07/11/2026
-- § 381 · Deck-OS — importer un paquet depuis un PDF ou des images (spécifié) — 28/12/2026
+- § 381 · Deck-OS — importer un paquet depuis un PDF ou des images — 28/12/2026
 
 ## Les pièges
 
