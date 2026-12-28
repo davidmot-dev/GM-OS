@@ -40,6 +40,7 @@ Les paquets de cartes du jeu, créés à la main ou importés d'un PDF ou d'imag
 - [importDePaquet.spec.ts](../../../e2e/importDePaquet.spec.ts)
 - [paquetImporteJoueurs.spec.ts](../../../e2e/paquetImporteJoueurs.spec.ts)
 - [sensDeTirage.spec.ts](../../../e2e/sensDeTirage.spec.ts)
+- [paquetManuelAuHub.spec.ts](../../../e2e/paquetManuelAuHub.spec.ts)
 - [paquetImporteDansLArchive.spec.ts](../../../e2e/paquetImporteDansLArchive.spec.ts)
 
 ## Dans le [registre](../../Planning/2026-08-23-chantiers-gares.md)

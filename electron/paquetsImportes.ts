@@ -46,13 +46,25 @@ function dossierDe(parent: string, dossierId: string): string {
 const NOM_D_IMAGE = /^(back|card_[1-9]\d{0,3})\.webp$/;
 
 /**
- * Le chemin réel d'une image demandée par une fenêtre ou une tablette. Ce qui n'est
- * pas `paquets-importes/…` ressort tel quel. `null` : refusé — dossier inventé, ou
- * fichier qui n'est pas une image, `textes.json` le premier.
+ * **`assets/…` est l'adresse d'un fichier livré avec GM-OS**, comme la carte d'un paquet
+ * créé à la main. Vite le sert depuis `public/`, l'application construite depuis `dist/` ;
+ * le chercher à la racine rendait 404, et le Player Hub restait vide.
+ */
+function fichierLivre(demande: string): string {
+    const nette = path.posix.normalize(demande.replace(/\\/g, '/').replace(/^\//, ''));
+    if (!nette.startsWith('assets/')) return demande;
+    const appRoot = process.env.APP_ROOT || process.cwd();
+    return ['public', 'dist'].map(dossier => path.join(appRoot, dossier, nette)).find(f => fs.existsSync(f)) ?? demande;
+}
+
+/**
+ * Le chemin réel d'une image demandée par une fenêtre ou une tablette. `assets/…` se
+ * trouve par `fichierLivre` ; ce qui n'est pas `paquets-importes/…` ressort tel quel.
+ * `null` : refusé — dossier inventé, ou fichier qui n'est pas une image, `textes.json` le premier.
  */
 export function cheminServable(demande: string): string | null {
     const morceaux = demande.replace(/^\//, '').split('/');
-    if (morceaux[0] !== NOM) return demande;
+    if (morceaux[0] !== NOM) return fichierLivre(demande);
     if (morceaux.length !== 3 || !NOM_D_IMAGE.test(morceaux[2])) return null;
     try {
         return path.join(dossierDe(racine(), morceaux[1]), morceaux[2]);

@@ -138,7 +138,8 @@ Tous refusent un appel qui ne vient pas de la fenêtre du meneur.
 
 `adresseDUnPaquetImporte` (`src/utils/adresseDesPaquets.ts`) reconnaît l'adresse côté écran ;
 `cheminServable` (`electron/paquetsImportes.ts`) la résout pour le protocole `gmos://` et pour le
-SyncServer, et refuse tout ce qui n'est pas une image, `textes.json` compris. Un écran affiche une carte
+SyncServer, et refuse tout ce qui n'est pas une image, `textes.json` compris. Elle trouve aussi les images
+`assets/…` livrées avec GM-OS (paquets manuels), dans `public/` puis `dist/`. Un écran affiche une carte
 par `ResolvedImage`, jamais par un `<img>` qui écrit l'adresse en dur.
 
 ### Dans l'archive du pilote

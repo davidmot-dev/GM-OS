@@ -38,5 +38,6 @@ rien, une carte sans nom s'annonçait avec un numéro de trop, et un paquet venu
 Une case par paquet, « Le sens de tirage compte » : les cartes sortent à l'endroit ou inversées, jusqu'aux
 tablettes et à la projection, avec un bouton « Inverser » au poste. Registre § 382. **Reprendre** par l'essai de
 David sur un vrai tarot. Corrigé ensuite (§ 1 bis) : en mode Oracle, « Défausser » faisait disparaître la carte jusqu'au remélange ; elle retourne dans la pioche.
+Corrigé aussi : la carte d'un paquet créé à la main ne s'affichait pas au Player Hub (§ 1 bis).
 
 Related: [veille](2026-12-27-etat-et-reprise.md) · [registre](2026-08-23-chantiers-gares.md)

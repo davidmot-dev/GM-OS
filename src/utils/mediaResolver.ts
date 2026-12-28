@@ -222,6 +222,8 @@ export async function resolveToSendableUrl(src: string | undefined): Promise<str
             const normalized = src.replace(/\\/g, '/');
             return `${mediaOrigin(conn)}/media/${encodeURIComponent(normalized)}`;
         }
+        // Livrée avec GM-OS (`public/`) : un `file:///assets/…` ne mènerait nulle part.
+        if (window.appBridge && /^\/?assets\//.test(src)) return `gmos://media/${src.replace(/^\//, '')}`;
         if (window.appBridge?.utils?.formatFileUrl) {
             return window.appBridge.utils.formatFileUrl(src);
         }

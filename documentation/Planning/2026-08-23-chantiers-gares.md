@@ -468,15 +468,13 @@ Trouvé en faisant T8 du § 381, reproduit par un essai avant la correction (`nu
   « Carte #4 ». Paquets manuels et importés, seulement quand la carte n'a pas de nom.
 - L'index s'écrit désormais tel quel, comme dans `useDeckPlayer`.
 
-**28/12/2026 — Une carte d'un paquet MANUEL projetée au Player Hub viserait une adresse introuvable.**
-Trouvé en faisant T3 du § 381 ; **non corrigé, non reproduit à l'écran**.
-- Quand le poste est sur le réseau local, `resolveToSendableUrl` transforme `assets/decks/…` en
-  `http://<PC>:3001/media/assets/decks/…`. Le serveur cherche alors `assets/` à la racine de GM-OS, où il
-  n'existe pas (les images sont dans `public/assets/`) : `mediaAccess.resolveAllowed` rend `null`, vérifié
-  avec et sans barre de tête, donc 404. Avec `public/` devant, le fichier est trouvé.
-- Pas concernés : les mains sur la tablette, qui chargent l'image autrement, et les paquets importés.
-- **À faire** : projeter une carte de Torg vers le Hub pour le confirmer, puis corriger. David, le 28/12 :
-  *« garde le test pour plus tard »*.
+**28/12/2026 — Une carte d'un paquet MANUEL projetée au Player Hub ne s'affichait pas.** ✅ **Corrigé le même
+jour** (David : *« corrige la projection des paquets manuels au Player Hub »*), à essayer par David. Trouvé en
+faisant T3 du § 381, reproduit dans l'application avant la correction (`e2e/paquetManuelAuHub.spec.ts`).
+- L'adresse `assets/decks/…` désigne un fichier de `public/`, mais le serveur des tablettes et le protocole
+  `gmos://` le cherchaient à la racine de GM-OS : 404. `cheminServable` (`electron/paquetsImportes.ts`) le cherche
+  maintenant dans `public/`, puis `dist/`. Vaut pour toute image `assets/…`, pas seulement les cartes.
+- Sans réseau local, `resolveToSendableUrl` rendait un `file:///assets/…` sans issue : il passe par `gmos://`.
 
 **28/12/2026 — Deck-OS : modifier un paquet reprend les cartes des joueurs.** ✅ **Corrigé le même
 jour** (David : *« gm-os est fermé commence par corrigé les défauts »*), à essayer par David. Trouvé en

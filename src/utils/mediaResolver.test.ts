@@ -54,6 +54,12 @@ describe('mediaResolver - resolveToSendableUrl', () => {
         expect(await resolveToSendableUrl(adresse)).toBe('gmos://media/paquets-importes/abc/card_1.webp');
     });
 
+    it.each(['assets/decks/torg/1.jpg', '/assets/decks/torg/1.jpg'])('envoie %s, livrée avec GM-OS, par le protocole sans réseau', async adresse => {
+        vi.mocked(window.appBridge!.remote!.getConnectionInfo!).mockResolvedValue(null as never);
+        oublierLaConnexionRetenue();
+        expect(await resolveToSendableUrl(adresse)).toBe('gmos://media/assets/decks/torg/1.jpg');
+    });
+
     it('should NOT convert if IP is loopback', async () => {
         vi.mocked(window.appBridge!.remote!.getConnectionInfo!).mockResolvedValue({
             ip: '127.0.0.1',

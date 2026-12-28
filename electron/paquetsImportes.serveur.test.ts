@@ -10,6 +10,8 @@ import os from 'node:os';
  * L'image, oui ; le texte des cartes, jamais, par aucun chemin.
  */
 const BAC = fs.mkdtempSync(path.join(os.tmpdir(), 'gmos-paquets-serveur-'));
+/** Hors des données, comme en vrai : le serveur a le droit de lire tout le dossier des données. */
+const APPLI = fs.mkdtempSync(path.join(os.tmpdir(), 'gmos-paquets-appli-'));
 vi.mock('electron', () => ({
     app: { getPath: () => BAC }, ipcMain: { on: vi.fn(), handle: vi.fn() }, BrowserWindow: class {},
 }));
@@ -24,7 +26,11 @@ beforeAll(async () => {
     const dossier = path.join(BAC, 'paquets-importes', ID);
     fs.outputFileSync(path.join(dossier, 'card_1.webp'), 'image');
     fs.outputFileSync(path.join(dossier, 'textes.json'), '["secret"]');
-    mediaAccess.init(path.join(BAC, 'app'), path.join(BAC, 'temp'));
+    vi.stubEnv('APP_ROOT', APPLI);
+    fs.outputFileSync(path.join(APPLI, 'public/assets/decks/jeu/1.jpg'), 'carte');
+    fs.outputFileSync(path.join(APPLI, 'dist/assets/decks/jeu/2.jpg'), 'construite');
+    fs.outputFileSync(path.join(APPLI, 'secret.jpg'), 'secret');
+    mediaAccess.init(APPLI, path.join(BAC, 'temp'));
     const serveur = new SyncServer(
         { isDestroyed: () => false, webContents: { send: vi.fn() } } as unknown as import('electron').BrowserWindow,
         0, path.join(BAC, 'temp'), { lire: async () => null, ecrire: async () => {} },
@@ -33,8 +39,10 @@ beforeAll(async () => {
     await new Promise(pret => ecoute.once('listening', pret));
 });
 afterAll(async () => {
+    vi.unstubAllEnvs();
     await new Promise(fini => ecoute.close(fini));
     fs.removeSync(BAC);
+    fs.removeSync(APPLI);
 });
 
 const demander = (chemin: string) =>
@@ -58,6 +66,23 @@ describe('les images d’un paquet importé, vues d’une tablette (C10, C12)', 
         ['un dossier inventé', 'paquets-importes/nimporte/card_1.webp'],
         ['une carte absente', `paquets-importes/${ID}/card_9.webp`],
     ])('refuse %s', async (_quoi, chemin) => {
+        const reponse = await demander(chemin);
+        expect(reponse.status).toBe(404);
+        expect(await reponse.text()).not.toContain('secret');
+    });
+});
+
+/** La carte d'un paquet créé à la main, projetée au Player Hub — § 1 bis, 28/12/2026. */
+describe('les images livrées avec GM-OS', () => {
+    it.each([
+        ['assets/decks/jeu/1.jpg', 'carte'], ['/assets/decks/jeu/1.jpg', 'carte'], ['assets/decks/jeu/2.jpg', 'construite'],
+    ])('livre %s', async (chemin, contenu) => {
+        const reponse = await demander(chemin);
+        expect(reponse.status).toBe(200);
+        expect(await reponse.text()).toBe(contenu);
+    });
+
+    it.each(['assets/decks/jeu/9.jpg', 'assets/../../secret.jpg', 'assets/../secret.jpg', '/assets/../../../secret.jpg'])('refuse %s', async chemin => {
         const reponse = await demander(chemin);
         expect(reponse.status).toBe(404);
         expect(await reponse.text()).not.toContain('secret');
