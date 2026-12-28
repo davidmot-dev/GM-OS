@@ -445,6 +445,16 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**28/12/2026 — Une carte d'un paquet MANUEL projetée au Player Hub viserait une adresse introuvable.**
+Trouvé en faisant T3 du § 381 ; **non corrigé, non reproduit à l'écran**.
+- Quand le poste est sur le réseau local, `resolveToSendableUrl` transforme `assets/decks/…` en
+  `http://<PC>:3001/media/assets/decks/…`. Le serveur cherche alors `assets/` à la racine de GM-OS, où il
+  n'existe pas (les images sont dans `public/assets/`) : `mediaAccess.resolveAllowed` rend `null`, vérifié
+  avec et sans barre de tête, donc 404. Avec `public/` devant, le fichier est trouvé.
+- Pas concernés : les mains sur la tablette, qui chargent l'image autrement, et les paquets importés.
+- **À faire** : projeter une carte de Torg vers le Hub pour le confirmer, puis corriger. David, le 28/12 :
+  *« garde le test pour plus tard »*.
+
 **28/12/2026 — Deck-OS : modifier un paquet reprend les cartes des joueurs.** ✅ **Corrigé le même
 jour** (David : *« gm-os est fermé commence par corrigé les défauts »*), à essayer par David. Trouvé en
 spécifiant le § 381, reproduit par un essai avant la correction.
@@ -18076,14 +18086,19 @@ repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusq
   (`useNexusSynchronizer`, `decks`). Le texte d'une carte n'y entre donc jamais.
 - **T2 faite le 28/12** (`electron/paquetsImportes.ts`) : rangement tout ou rien, copie de sauvegarde,
   effacement, remise en place, canaux réservés au meneur.
-- **Reste** : T3 à T11, après « GM-OS tourne-t-il ? ».
+- **T3 faite le 28/12** : images servies au poste, à la projection et aux tablettes ; `textes.json` refusé
+  par le serveur, par tous les chemins essayés.
+- **T4 faite le 28/12** : lecture d'un PDF ou d'images, dos neutre, annulation, enregistrement tout ou
+  rien. `addDeck` donne un identifiant unique (deux paquets ajoutés dans la même milliseconde partageaient
+  le leur).
+- **Reste** : T5 à T11, après « GM-OS tourne-t-il ? ».
   À confirmer par David : le texte des cartes ne part pas dans l'archive du pilote.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 et T2 faites (rien à l'écran) — 28/12/2026 | T3 : servir les images au poste, à la projection et aux tablettes | Aucun blocage |
+| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 à T4 faites (pas encore d'écran d'import) — 28/12/2026 | T5 : maquettes Stitch de l'écran d'import | Choix du dessin par David |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |
 | 314 | **Sous-site Torg Eternity** | §379 ; ✅ version24 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète et 24e carte ; 332 ressources et privé conformes sur .be, douze rendus Chromium1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
 | 313 | **Sous-site Pendragon** | §378 ; ✅ version 23 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète avec six registres et sept vues ; 23e carte, 318 ressources et privé conformes sur .be, douze rendus Chromium 1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |

@@ -106,6 +106,12 @@ export interface DeckManifest {
      * séance, quand un joueur a déjà vu l'oracle du meneur.*
      */
     ouvertAuxJoueurs?: boolean;
+    /**
+     * Un paquet **importé** d'un PDF ou d'images (registre § 381) : le dossier de ses
+     * images, que GM-OS a fabriquées. Absent : un paquet manuel, dont GM-OS ne touche
+     * jamais les fichiers. ⛔ Cette fiche part aux tablettes : le texte des cartes n'y va pas.
+     */
+    importe?: { dossierId: string; le: number };
 }
 
 /**

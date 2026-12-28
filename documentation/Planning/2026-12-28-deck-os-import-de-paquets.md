@@ -13,7 +13,7 @@ modules: ["Deck-OS"]
 > avec l'ancienne méthode, je voudrais que les 2 cohabite », puis « jusqu'aux joueurs, tu peux écrire
 > la spécification ».
 >
-> État : en cours, T1 et T2 faites le 28/12 — registre § 381.
+> État : en cours, T1 à T4 faites le 28/12 — registre § 381.
 
 Deux mots pour toute la suite : un paquet **manuel** est créé comme aujourd'hui, en indiquant un
 dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un PDF ou d'images.
@@ -254,11 +254,17 @@ David choisit le dessin avant tout code d'interface.
   place — couvre C5, C14, C15 · essai : `paquetsImportes.test.ts` · ⛔
   — faite le 28/12, canaux `paquets:*` compris (meneur seulement). Reste à brancher à l'écran :
   `remettreEnPlace` au démarrage, avec les paquets **cités** par la bibliothèque, et `effacer` (T7)
-- [ ] T3 · Servir les images : protocole, serveur, `useMediaUrl`, les deux `<img>` en dur — couvre C7,
+- [x] T3 · Servir les images : protocole, serveur, `useMediaUrl`, les `<img>` en dur — couvre C7,
   C10, C12 · essai : tests du serveur (image livrée, `textes.json` et `..` refusés) et de l'adresse
   sur PC et sur tablette · ⛔
-- [ ] T4 · Lire le PDF et les images, dos neutre, annulation — couvre C1, C2, C3, C5 · essai :
+  — faite le 28/12 : `cheminServable` (Electron) et `adresseDUnPaquetImporte` (écrans), projection
+  comprise (`mediaResolver`). Quatre écrans écrivaient l'adresse en dur, et non deux : `DeckPlayer` et
+  `PanneauDuPaquetDAction` aussi. Essais : `paquetsImportes.serveur.test.ts`, `importDePaquet.spec.ts`
+- [x] T4 · Lire le PDF et les images, dos neutre, annulation — couvre C1, C2, C3, C5 · essai :
   `importDePaquet.spec.ts`, premier parcours, qui se termine à T6 · ⛔
+  — faite le 28/12 : `lireLesFichiers.ts`, `rendu.ts`, `enregistrerLImport.ts` (tout ou rien, puis les
+  fiches). Éprouvé dans le Chromium de GM-OS par une sonde retirée depuis : PDF, images, dos neutre,
+  annulation ; 200 pages simples en 17 s. L'essai durable vient avec l'écran (T6)
 - [ ] T5 · Maquettes Stitch, choix de David — couvre l'écran des parcours 2 et 3
 - [ ] T6 · L'écran d'import, relié à T1, T2 et T4 — couvre C1 à C6 · essai : test de composant et
   parcours complet ; C6 à essayer par David · ⛔

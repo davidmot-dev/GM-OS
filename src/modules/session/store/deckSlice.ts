@@ -301,7 +301,8 @@ export const createDeckSlice: CreateurDeSlice<DeckSlice> = (set, get) => ({
 
     // Actions
     addDeck: (deck) => {
-        const id = `deck-${Date.now()}`;
+        // Un import par catégories en ajoute plusieurs dans la même milliseconde.
+        const id = `deck-${crypto.randomUUID()}`;
         const newDeck: DeckManifest = { ...deck, id };
         
         set((state) => ({

@@ -50,6 +50,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - La liste « Donner à » du meneur ne filtre **pas** par connexion, exprès. Un paquet se filtre par jeu **et** par ouverture : règle unique dans `paquetsDuJeu.ts` ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 60).
 - Les fiches de **tous** les paquets partent aux tablettes, fermés compris : rien de secret dans `cardMetadata` (§ 381).
 - Le formulaire d'un paquet renvoie **tous** ses champs : comparer avant de remettre à zéro, ne pas se fier à la présence d'un champ (28/12, `updateDeck`).
+- L'image d'une carte s'affiche par `ResolvedImage`, jamais par un `<img>` qui écrit l'adresse en dur : un paquet importé n'est pas dans `public/` (§ 381).
 - Torg : rôles `action` et `destin` ; la carte d'Action se décrit une fois.
 
 ## Toutes ses notes
