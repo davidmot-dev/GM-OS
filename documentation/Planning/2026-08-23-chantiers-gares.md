@@ -18068,20 +18068,20 @@ David : *« est-ce que le mécanisme d'import de deck de carte qu'on a utilisé 
 repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusqu'aux joueurs, tu peux
 écrire la spécification »*.
 
-- **Spécifié, aucun code écrit** : [la spécification](2026-12-28-deck-os-import-de-paquets.md), 18 critères, 11 tâches.
+- **Spécifié, puis T1 faite le 28/12** (`src/modules/session/import/construireLesPaquets.ts`, 13 essais) : [la spécification](2026-12-28-deck-os-import-de-paquets.md), 18 critères, 11 tâches.
 - **Décisions de David** : la création manuelle reste ; mains, tablettes et projection dès la première
   livraison ; un paquet par catégorie ; le texte des cartes visible au poste du meneur seulement ;
   l'export du pilote emporte les images.
 - **Le point qui commande le reste** : les fiches de tous les paquets partent aux tablettes
   (`useNexusSynchronizer`, `decks`). Le texte d'une carte n'y entre donc jamais.
-- **Reste** : tout le code, à partir de T1, sur le feu vert de David et « GM-OS tourne-t-il ? ».
+- **Reste** : T2 à T11, après « GM-OS tourne-t-il ? ».
   À confirmer par David : le texte des cartes ne part pas dans l'archive du pilote.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; spécifié, pas commencé — 28/12/2026 | T1 : construire les paquets en logique pure (`construireLesPaquets.ts`) | Feu vert de David |
+| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 faite (logique pure, rien à l'écran) — 28/12/2026 | T2 : ranger les images sur le disque (`electron/paquetsImportes.ts`) | Aucun blocage |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |
 | 314 | **Sous-site Torg Eternity** | §379 ; ✅ version24 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète et 24e carte ; 332 ressources et privé conformes sur .be, douze rendus Chromium1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
 | 313 | **Sous-site Pendragon** | §378 ; ✅ version 23 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète avec six registres et sept vues ; 23e carte, 318 ressources et privé conformes sur .be, douze rendus Chromium 1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |

@@ -13,7 +13,7 @@ modules: ["Deck-OS"]
 > avec l'ancienne méthode, je voudrais que les 2 cohabite », puis « jusqu'aux joueurs, tu peux écrire
 > la spécification ».
 >
-> État : spécifié, pas commencé — registre § 381.
+> État : en cours, T1 faite le 28/12 — registre § 381.
 
 Deux mots pour toute la suite : un paquet **manuel** est créé comme aujourd'hui, en indiquant un
 dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un PDF ou d'images.
@@ -247,8 +247,9 @@ David choisit le dessin avant tout code d'interface.
 
 ⛔ = touche `src/` ou `electron/` : « GM-OS tourne-t-il ? » avant.
 
-- [ ] T1 · Construire les paquets (dos, pages écartées, catégories, textes, format), en logique pure —
+- [x] T1 · Construire les paquets (dos, pages écartées, catégories, textes, format), en logique pure —
   couvre C1, C2, C4 · essai : `construireLesPaquets.test.ts` · ⛔
+  — faite le 28/12 : 13 essais, `npx tsc -b` et eslint sans erreur
 - [ ] T2 · Ranger sur le disque : chemins, dossier provisoire, renommage, effacement, copie, remise en
   place — couvre C5, C14, C15 · essai : `paquetsImportes.test.ts` · ⛔
 - [ ] T3 · Servir les images : protocole, serveur, `useMediaUrl`, les deux `<img>` en dur — couvre C7,
