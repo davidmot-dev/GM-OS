@@ -557,6 +557,18 @@ declare global {
          * Nexus-OS : Système de packaging & portabilité (.gmos)
          * Implémenté dans le main process Electron.
          */
+        /** Deck-OS : les images des paquets importés (registre § 381), voir `electron/paquetsImportes.ts`. */
+        paquets?: {
+            ouvrir: () => Promise<string>;
+            ecrireImage: (dossierId: string, nom: string, octets: Uint8Array) => Promise<void>;
+            /** Tout ou rien. Un texte par carte ; `copie: false` : la sauvegarde des images reste à refaire. */
+            clore: (paquets: { dossierId: string; textes: string[] }[]) => Promise<{ copie: boolean }>;
+            abandonner: (dossierIds: string[]) => Promise<void>;
+            /** `false` : rien d'effacé, un autre paquet cite encore ce dossier. */
+            effacer: (dossierId: string, encoreCites: string[]) => Promise<boolean>;
+            lireLesTextes: (dossierId: string) => Promise<string[]>;
+            remettreEnPlace: (cites: string[]) => Promise<{ remis: string[]; introuvables: string[] }>;
+        };
         nexus?: {
             /**
              * Streame un seul asset Media Hub vers le cache du main process.

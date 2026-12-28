@@ -18074,14 +18074,16 @@ repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusq
   l'export du pilote emporte les images.
 - **Le point qui commande le reste** : les fiches de tous les paquets partent aux tablettes
   (`useNexusSynchronizer`, `decks`). Le texte d'une carte n'y entre donc jamais.
-- **Reste** : T2 à T11, après « GM-OS tourne-t-il ? ».
+- **T2 faite le 28/12** (`electron/paquetsImportes.ts`) : rangement tout ou rien, copie de sauvegarde,
+  effacement, remise en place, canaux réservés au meneur.
+- **Reste** : T3 à T11, après « GM-OS tourne-t-il ? ».
   À confirmer par David : le texte des cartes ne part pas dans l'archive du pilote.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 faite (logique pure, rien à l'écran) — 28/12/2026 | T2 : ranger les images sur le disque (`electron/paquetsImportes.ts`) | Aucun blocage |
+| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 et T2 faites (rien à l'écran) — 28/12/2026 | T3 : servir les images au poste, à la projection et aux tablettes | Aucun blocage |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |
 | 314 | **Sous-site Torg Eternity** | §379 ; ✅ version24 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète et 24e carte ; 332 ressources et privé conformes sur .be, douze rendus Chromium1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
 | 313 | **Sous-site Pendragon** | §378 ; ✅ version 23 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète avec six registres et sept vues ; 23e carte, 318 ressources et privé conformes sur .be, douze rendus Chromium 1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |

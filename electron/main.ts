@@ -76,6 +76,7 @@ import { SyncServer } from './SyncServer'
 import { mediaAccess } from './MediaAccess'
 import { registerPairingHandlers, pairingManager } from './PairingManager'
 import { registerVerrouHandlers } from './verrouDuMeneur'
+import { balayerLesProvisoires, enregistrerLesPaquetsImportes } from './paquetsImportes'
 import { registerPupitreHandlers } from './pupitreDuBas'
 import { garderLesVuesWeb } from './navigateurIntegre'
 import { shouldRejectUnauthorized } from './netTrust'
@@ -149,6 +150,8 @@ OllamaService.registerHandlers();
 registerPairingHandlers();
 // Le code du meneur de la tablette de la table (Fire HD 8, § 256, T14)
 registerVerrouHandlers();
+// Deck-OS : les images des paquets importés (§ 381), au poste du meneur seulement
+enregistrerLesPaquetsImportes(event => !!win && !win.isDestroyed() && event.sender === win.webContents);
 
 // Register gmos protocol as privileged
 protocol.registerSchemesAsPrivileged([
@@ -1547,6 +1550,9 @@ app.whenReady().then(async () => {
             }
         })
         .catch((err) => console.error('[Miroir] balayage impossible :', err));
+
+    // Un import de paquet coupé par une fermeture ne laisse rien derrière lui.
+    await balayerLesProvisoires().catch((err) => console.error('[Paquets importés] nettoyage impossible :', err));
 
     // Clean temp media on startup
     try {

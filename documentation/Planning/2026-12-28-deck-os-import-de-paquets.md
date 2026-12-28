@@ -13,7 +13,7 @@ modules: ["Deck-OS"]
 > avec l'ancienne méthode, je voudrais que les 2 cohabite », puis « jusqu'aux joueurs, tu peux écrire
 > la spécification ».
 >
-> État : en cours, T1 faite le 28/12 — registre § 381.
+> État : en cours, T1 et T2 faites le 28/12 — registre § 381.
 
 Deux mots pour toute la suite : un paquet **manuel** est créé comme aujourd'hui, en indiquant un
 dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un PDF ou d'images.
@@ -250,8 +250,10 @@ David choisit le dessin avant tout code d'interface.
 - [x] T1 · Construire les paquets (dos, pages écartées, catégories, textes, format), en logique pure —
   couvre C1, C2, C4 · essai : `construireLesPaquets.test.ts` · ⛔
   — faite le 28/12 : 13 essais, `npx tsc -b` et eslint sans erreur
-- [ ] T2 · Ranger sur le disque : chemins, dossier provisoire, renommage, effacement, copie, remise en
+- [x] T2 · Ranger sur le disque : chemins, dossier provisoire, renommage, effacement, copie, remise en
   place — couvre C5, C14, C15 · essai : `paquetsImportes.test.ts` · ⛔
+  — faite le 28/12, canaux `paquets:*` compris (meneur seulement). Reste à brancher à l'écran :
+  `remettreEnPlace` au démarrage, avec les paquets **cités** par la bibliothèque, et `effacer` (T7)
 - [ ] T3 · Servir les images : protocole, serveur, `useMediaUrl`, les deux `<img>` en dur — couvre C7,
   C10, C12 · essai : tests du serveur (image livrée, `textes.json` et `..` refusés) et de l'adresse
   sur PC et sur tablette · ⛔
@@ -260,8 +262,8 @@ David choisit le dessin avant tout code d'interface.
 - [ ] T5 · Maquettes Stitch, choix de David — couvre l'écran des parcours 2 et 3
 - [ ] T6 · L'écran d'import, relié à T1, T2 et T4 — couvre C1 à C6 · essai : test de composant et
   parcours complet ; C6 à essayer par David · ⛔
-- [ ] T7 · La bibliothèque : marque, champs verrouillés, confirmation, purge du pilote — couvre C7, C8,
-  C9, C15 · essai : `useDeckLibrary.test.ts` (nouveaux cas, dont une main gardée après un changement
+- [ ] T7 · La bibliothèque : marque, champs verrouillés, confirmation, purge du pilote, remise en place
+  au démarrage — couvre C7, C8, C9, C14, C15 · essai : `useDeckLibrary.test.ts` (nouveaux cas, dont une main gardée après un changement
   de nom) · ⛔
 - [ ] T8 · Le texte au poste du meneur — couvre C12 · essai : le texte s'affiche, et la charge envoyée
   aux tablettes ne le contient pas · ⛔

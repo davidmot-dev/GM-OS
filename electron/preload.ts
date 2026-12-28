@@ -645,6 +645,20 @@ contextBridge.exposeInMainWorld('appBridge', {
         lireUnMedia: (id: string): Promise<ArrayBuffer | null> =>
             ipcRenderer.invoke('miroir:lire-media', id),
     },
+    /** Deck-OS : les images des paquets importés (§ 381). Réservé à la fenêtre du meneur. */
+    paquets: {
+        ouvrir: (): Promise<string> => ipcRenderer.invoke('paquets:ouvrir'),
+        ecrireImage: (dossierId: string, nom: string, octets: Uint8Array): Promise<void> =>
+            ipcRenderer.invoke('paquets:ecrire-image', dossierId, nom, octets),
+        clore: (paquets: { dossierId: string; textes: string[] }[]): Promise<{ copie: boolean }> =>
+            ipcRenderer.invoke('paquets:clore', paquets),
+        abandonner: (dossierIds: string[]): Promise<void> => ipcRenderer.invoke('paquets:abandonner', dossierIds),
+        effacer: (dossierId: string, encoreCites: string[]): Promise<boolean> =>
+            ipcRenderer.invoke('paquets:effacer', dossierId, encoreCites),
+        lireLesTextes: (dossierId: string): Promise<string[]> => ipcRenderer.invoke('paquets:lire-textes', dossierId),
+        remettreEnPlace: (cites: string[]): Promise<{ remis: string[]; introuvables: string[] }> =>
+            ipcRenderer.invoke('paquets:remettre-en-place', cites),
+    },
     nexus: {
         selectExportPath: (bundleType?: 'campaign' | 'driver' | 'medias') => ipcRenderer.invoke('nexus:select-export-path', bundleType),
         selectImportFile: () => ipcRenderer.invoke('nexus:select-import-file'),
