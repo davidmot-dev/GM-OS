@@ -107,6 +107,11 @@ export interface DeckManifest {
      */
     ouvertAuxJoueurs?: boolean;
     /**
+     * **Le sens de tirage compte** (tarots) — David, 28/12/2026. Chaque carte sort à
+     * l'endroit ou inversée, une chance sur deux. Absent : toujours à l'endroit.
+     */
+    sensCompte?: boolean;
+    /**
      * Un paquet **importé** d'un PDF ou d'images (registre § 381) : le dossier de ses
      * images, que GM-OS a fabriquées. Absent : un paquet manuel, dont GM-OS ne touche
      * jamais les fichiers. ⛔ Cette fiche part aux tablettes : le texte des cartes n'y va pas.
@@ -215,6 +220,8 @@ export interface DeckSessionState {
      * comportent exactement comme hier. Aucune migration.
      */
     enMain?: CarteEnMain[];
+    /** Les cartes sorties de la pioche à l'envers, où qu'elles soient — voir `sensCompte`. */
+    inversees?: number[];
     /**
      * Les personnages qui ont joué leur **Moment critique** pendant l'Acte en
      * cours — une fois par Acte (Torg). Remis à zéro par « Fin d'Acte ».

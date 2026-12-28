@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { sansLeSens } from '../../utils/sensDeLImage';
 
 /**
  * **Deux images à l'écran le temps d'un fondu — l'ancienne dessous, la nouvelle
@@ -97,7 +98,7 @@ export const chargerLImage: ChargeurDImage = (url) => new Promise<void>((resolve
         image.decode().then(() => resolve(), () => resolve());
     };
     image.onerror = () => resolve();
-    image.src = url;
+    image.src = sansLeSens(url);
 });
 
 export function useFonduCroise(

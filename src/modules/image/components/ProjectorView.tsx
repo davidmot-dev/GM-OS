@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { TitreProjete } from '../../../components/TitreProjete';
 import { videoDuMarqueur, adresseDIntegration, PREFIXE_YOUTUBE } from '../../web/youtube';
 import { laVideoBoucle } from '../../../components/media/boucleDeLaVideo';
+import { sansLeSens, styleDuSens } from '../../../utils/sensDeLImage';
 import { useNiveauDuLecteurYouTube } from '../../web/pilotageDuLecteurYouTube';
 
 /**
@@ -405,14 +406,15 @@ const ProjectionDeLEcran: React.FC<{ targetId: string; isProjectorWindow: boolea
                                 */
                                 <div className="absolute inset-0 z-0 flex items-center justify-center" aria-hidden>
                                     <img
-                                        src={sortante}
+                                        src={sansLeSens(sortante)}
                                         alt=""
                                         className="absolute inset-0 w-full h-full object-cover blur-3xl opacity-30 transform scale-110"
                                     />
                                     <img
-                                        src={sortante}
+                                        src={sansLeSens(sortante)}
                                         alt=""
                                         className="relative z-10 w-full h-full object-contain shadow-2xl"
+                                        style={styleDuSens(sortante)}
                                     />
                                 </div>
                             )}
@@ -449,7 +451,7 @@ const ProjectionDeLEcran: React.FC<{ targetId: string; isProjectorWindow: boolea
                                 style={{ animation: `gmos-fondu-entrant ${FONDU_DE_LIMAGE_MS}ms ease-in-out` }}
                             >
                                 <img 
-                                    src={entrante} 
+                                    src={sansLeSens(entrante)} 
                                     alt="" 
                                     className="absolute inset-0 w-full h-full object-cover blur-3xl opacity-30 transform scale-110" 
                                 />
@@ -475,9 +477,10 @@ const ProjectionDeLEcran: React.FC<{ targetId: string; isProjectorWindow: boolea
                                   remplit — c'est à ça qu'il sert.
                                 */}
                                 <img 
-                                    src={entrante} 
+                                    src={sansLeSens(entrante)} 
                                     alt="GM-OS Projector" 
                                     className="relative z-10 w-full h-full object-contain shadow-2xl" 
+                                    style={styleDuSens(entrante)}
                                 />
                             </div>
                         </div>

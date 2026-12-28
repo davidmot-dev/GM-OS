@@ -5,6 +5,7 @@ import {
     Layers, 
     RefreshCw, 
     RotateCcw, 
+    FlipVertical2,
     Trash2, 
     ChevronLeft,
     Infinity as InfinityIcon,
@@ -16,6 +17,7 @@ import {
 import { ResolvedImage } from '../../../components/ResolvedImage';
 import { useDeckPlayer } from '../hooks/useDeckPlayer';
 import { DeckInterpreter } from '../logic/DeckInterpreter';
+import { imageDansSonSens } from '../logic/sensDesCartes';
 import { Panneau, Etiquette } from '../../../components/socle';
 import { gmToast } from '../../../stores/useToastStore';
 import FicheDeCarteDAction from './FicheDeCarteDAction';
@@ -45,12 +47,14 @@ const DeckPlayer: React.FC = () => {
         cardBackUrl,
         currentCardUrl,
         currentVersoUrl,
+        sensDeLaCarte,
         aspectRatio,
         isProjecting,
         setActiveDeckId,
         handleFlip,
         handleDraw,
         handleDiscard,
+        handleInverser,
         handleShuffle,
         toggleProjection
     } = useDeckPlayer();
@@ -74,7 +78,7 @@ const DeckPlayer: React.FC = () => {
     const restantes = activeState.remainingIndices.length;
     const derniereDefaussee = activeState.discardedIndices[activeState.discardedIndices.length - 1];
     const urlDeLaDefausse = derniereDefaussee !== undefined
-        ? DeckInterpreter.getCardImageUrl(activeDeck.folderPath, derniereDefaussee, activeDeck)
+        ? imageDansSonSens(activeDeck, activeState, derniereDefaussee)
         : null;
     const nomDeLaCarte = (idx: number) => DeckInterpreter.getCardMetadata(activeDeck, idx)?.name
         ?? t('modules:session.deck_module.player.projection.card_name_fallback', { idx });
@@ -289,6 +293,19 @@ const DeckPlayer: React.FC = () => {
                                         <p className="text-ui-10 text-app-muted">{t(currentVersoUrl ? 'modules:session.deck_module.player.verso_hint' : 'modules:session.deck_module.player.flip_card_tooltip')}</p>
                                     </div>
                                 )}
+                                {sensDeLaCarte && (
+                                    <div className="flex flex-wrap items-center justify-center gap-2">
+                                        <Etiquette ton={sensDeLaCarte === 'inversee' ? 'alerte' : 'neutre'}>{t(`modules:session.deck_module.sens.${sensDeLaCarte}`)}</Etiquette>
+                                        <button
+                                            type="button"
+                                            onClick={handleInverser}
+                                            title={t('modules:session.deck_module.sens.inverser_aide')}
+                                            className="flex items-center gap-1.5 rounded-lg border border-app-border bg-app-surface px-3 py-1.5 text-ui-10 font-black uppercase tracking-widest text-app-text transition-all hover:border-accent/50 hover:text-accent"
+                                        >
+                                            <FlipVertical2 size={13} />{t('modules:session.deck_module.sens.inverser')}
+                                        </button>
+                                    </div>
+                                )}
                                 {activeDeck.importe && activeState.currentCardIndex !== null && (
                                     <TexteDeLaCarte dossierId={activeDeck.importe.dossierId} index={activeState.currentCardIndex} />
                                 )}
@@ -400,6 +417,7 @@ const DeckPlayer: React.FC = () => {
                                             <div className="flex flex-wrap gap-1.5">
                                                 <Etiquette ton={main.porteur === null ? 'alerte' : 'succes'} className="self-start">{main.nom}</Etiquette>
                                                 {carte.enReserve && <Etiquette ton="accent">En Réserve</Etiquette>}
+                                                {carte.inversee && <Etiquette ton="alerte">{t('modules:session.deck_module.sens.inversee')}</Etiquette>}
                                             </div>
                                             <p className="truncate text-sm font-black uppercase text-app-text" title={carte.nomDeLaCarte}>{carte.nomDeLaCarte}</p>
                                             <p className={`flex items-start gap-1.5 text-ui-10 font-bold ${scellee ? 'text-etat-alerte' : 'text-gm-cyan'}`}>

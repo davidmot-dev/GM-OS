@@ -14,6 +14,7 @@ Ce guide détaille les APIs, les structures de données et les services centraux
 | `format` | `'poker' | 'tarot'` | Ration d'aspect (2:3 pour Poker, etc.). |
 | `filenamePattern` | `string` | Pattern de nommage (ex: `card_{n}`). |
 | `importe` | `{ dossierId, le }` | Présent : paquet importé. **Absent : paquet manuel**, aucune migration. |
+| `sensCompte` | `boolean` | Le sens de tirage compte (tarots). Absent : non. Fait partie de la fiche, donc de l'archive du pilote. |
 
 ## 🧠 Gestion d'État (`deckSlice.ts`)
 
@@ -22,6 +23,24 @@ Le store `deckSlice` expose les actions suivantes :
 - **`drawCard(deckId)`** : Calcule un index aléatoire parmi les `remainingIndices`, le déplace dans `discardedIndices`, et met à jour `currentCardIndex`.
 - **`discardCard(deckId)`** : Envoie la carte actuelle en défausse sans en tirer une nouvelle.
 - **`shuffleDeck(deckId)`** : Réinitialise la pioche en fusionnant `remainingIndices` et `discardedIndices`.
+
+- **`inverserLaCarte(deckId)`** : change le sens de la carte tirée ; une projection en cours suit.
+
+### Le sens de tirage
+
+`DeckSessionState.inversees` liste les cartes hors de la pioche qui sont inversées. Toute la règle est dans
+`logic/sensDesCartes.ts` : `tirerLesSens` compare la pioche avant et après un geste, tire le sens des cartes
+qui **sortent** et oublie celui des cartes qui y **reviennent**. `estInversee` exige aussi `sensCompte`.
+L'état reste chez le meneur ; `mainsPourLaTable` n'envoie que le sens des cartes révélées.
+
+⛔ **Une projection ne transporte qu'une adresse d'image** : le sens voyage donc au bout, en fragment
+`#inversee` (`src/utils/sensDeLImage.ts`). `useMediaUrl` résout l'adresse sans lui, puis le remet. Un écran
+qui charge l'image doit passer par `sansLeSens` pour l'adresse et `styleDuSens` pour la rotation : le
+protocole `gmos://` prendrait la marque pour une partie du nom du fichier, et l'image ne viendrait pas.
+`ResolvedImage`, `FondProjete`, `ProjectorView` et `EnDirect` le font.
+
+Les gestes propres à Torg (Atouts, contrepartie, paquet d'Action) n'affichent pas le sens.
+Essais : `sensDesCartes`, `sensDeTirage` et `SensDeTirage` (`.test`), `e2e/sensDeTirage.spec.ts`.
 
 ## 🔄 Flux de Projection
 
@@ -140,4 +159,4 @@ pas les textes, et les écrire vides effacerait la dernière copie. Un paquet ne
 Aucun n'utilise un PDF acheté : `e2e/fabriquerUnPdf.ts` en fabrique un.
 
 ---
-*Dernière mise à jour : 28 décembre 2026 — les paquets importés.*
+*Dernière mise à jour : 28 décembre 2026 — les paquets importés, le sens de tirage.*

@@ -333,7 +333,7 @@ const DeckLibrary: React.FC = () => {
                                 </div>
                                 </>)}
 
-                                <div className="flex items-center justify-between pt-2">
+                                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                                     <div className="flex items-center gap-3">
                                         <input
                                             type="checkbox"
@@ -343,6 +343,16 @@ const DeckLibrary: React.FC = () => {
                                             className="w-4 h-4 rounded bg-app-bg border-app-text/10 text-gm-gold focus:ring-gm-gold/30"
                                         />
                                         <label htmlFor="useDiscard" className="text-ui-9 font-black uppercase tracking-widest text-app-text/40 cursor-pointer">{t('modules:session.deck_module.editor.discard_label')}</label>
+                                    </div>
+                                    <div className="flex items-center gap-3" title={t('modules:session.deck_module.sens.option_aide')}>
+                                        <input
+                                            type="checkbox"
+                                            checked={form.sensCompte}
+                                            onChange={e => form.setSensCompte(e.target.checked)}
+                                            id="sensCompte"
+                                            className="w-4 h-4 rounded bg-app-bg border-app-text/10 text-gm-gold focus:ring-gm-gold/30"
+                                        />
+                                        <label htmlFor="sensCompte" className="text-ui-9 font-black uppercase tracking-widest text-app-text/40 cursor-pointer">{t('modules:session.deck_module.sens.option')}</label>
                                     </div>
                                     {!paquetModifie?.importe && (
                                     <div className="flex items-center gap-3">
@@ -413,6 +423,7 @@ const DeckLibrary: React.FC = () => {
                                                     {t('modules:session.deck_module.library.importe')}
                                                 </Etiquette>
                                             )}
+                                            {deck.sensCompte && <Etiquette title={t('modules:session.deck_module.sens.option_aide')}>{t('modules:session.deck_module.sens.marque')}</Etiquette>}
                                             {charge && <Etiquette ton="accent">{t('modules:session.deck_module.library.agencement.en_service')}</Etiquette>}
                                         </div>
                                         <h3 className="truncate font-display text-lg font-bold uppercase text-app-text">{deck.name}</h3>

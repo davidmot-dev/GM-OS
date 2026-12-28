@@ -30,6 +30,7 @@ export const useDeckLibrary = () => {
     const [format, setFormat] = useState<CardFormat>('poker');
     const [orientation, setOrientation] = useState<CardOrientation>('portrait');
     const [useDiscard, setUseDiscard] = useState(true);
+    const [sensCompte, setSensCompte] = useState(false);
     const [extension, setExtension] = useState('.png');
     const [filenamePattern, setFilenamePattern] = useState('card_{n}');
     const [startAtZero, setStartAtZero] = useState(false);
@@ -85,6 +86,7 @@ export const useDeckLibrary = () => {
         setFormat('poker');
         setOrientation('portrait');
         setUseDiscard(true);
+        setSensCompte(false);
         setExtension('.png');
         setFilenamePattern('card_{n}');
         setStartAtZero(false);
@@ -102,6 +104,7 @@ export const useDeckLibrary = () => {
         setFormat(deck.format);
         setOrientation(deck.orientation);
         setUseDiscard(deck.useDiscard);
+        setSensCompte(deck.sensCompte ?? false);
         setExtension(deck.extension ?? '.png');
         setFilenamePattern(deck.filenamePattern ?? 'card_{n}');
         setStartAtZero(deck.startAtZero ?? false);
@@ -124,6 +127,7 @@ export const useDeckLibrary = () => {
             format,
             orientation,
             useDiscard,
+            sensCompte: sensCompte || undefined,
             extension,
             filenamePattern,
             startAtZero,
@@ -134,7 +138,7 @@ export const useDeckLibrary = () => {
 
         if (editingDeckId && paquetModifie?.importe) {
             // Ses images et leur numérotation sont à GM-OS : rien d'autre ne se modifie (C8).
-            updateDeck(editingDeckId, { name, systemId, format, orientation, useDiscard });
+            updateDeck(editingDeckId, { name, systemId, format, orientation, useDiscard, sensCompte: sensCompte || undefined });
         } else if (editingDeckId) {
             updateDeck(editingDeckId, deckData);
         } else {
@@ -198,6 +202,7 @@ export const useDeckLibrary = () => {
             format, setFormat,
             orientation, setOrientation,
             useDiscard, setUseDiscard,
+            sensCompte, setSensCompte,
             extension, setExtension,
             filenamePattern, setFilenamePattern,
             startAtZero, setStartAtZero,

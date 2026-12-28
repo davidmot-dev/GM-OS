@@ -84,6 +84,9 @@ Et le 28/12/2026, sur l'import d'un paquet ([spécification](../../Planning/2026
 et l'import va « jusqu'aux joueurs ». Un paquet par catégorie ; le texte des cartes reste au poste du
 meneur ; l'export du pilote emporte les images.
 
+Le même jour, sur le sens de tirage des tarots (§ 382) : chez les joueurs, l'image retournée et la mention
+« Inversée » ; un bouton « Inverser » au poste du meneur, que la projection suit.
+
 ## La Forge de campagne — deux décisions structurelles (août 2026)
 
 1. **On n'extrait pas les règles d'une campagne** : le pilote appartient au jeu ; une règle propre à une aventure va en fiche sous `campaignPath`, que seul l'Oracle cite.

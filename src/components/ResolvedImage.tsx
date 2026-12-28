@@ -1,5 +1,6 @@
 import React from 'react';
 import { useMediaUrl } from '../hooks/useMediaUrl';
+import { sansLeSens, styleDuSens } from '../utils/sensDeLImage';
 
 interface ResolvedImageProps {
     src?: string;
@@ -24,7 +25,7 @@ export const ResolvedImage: React.FC<ResolvedImageProps> = ({
     style,
     onError
 }) => {
-    const resolvedUrl = useMediaUrl(src);
+    const resolvedUrl = useMediaUrl(src && sansLeSens(src));
 
     if (!resolvedUrl && fallback) {
         return <div className={className}>{fallback}</div>;
@@ -36,7 +37,7 @@ export const ResolvedImage: React.FC<ResolvedImageProps> = ({
             alt={alt} 
             className={className} 
             title={title || alt}
-            style={style}
+            style={{ ...style, ...styleDuSens(src) }}
             onError={onError}
         />
     );

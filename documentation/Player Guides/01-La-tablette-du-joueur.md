@@ -182,6 +182,8 @@ que le meneur ouvre pour une scène.
   **Refuser** ; en attendant, votre carte est grisée.
 - Touchez une carte pour la voir en grand, avec son texte s'il y en a un ; touchez à nouveau pour fermer.
 - Une carte **scellée** reste anonyme, même pour vous.
+- Dans certains paquets, un tarot par exemple, une carte peut sortir à l'envers : son image est retournée et
+  la mention **Inversée** l'accompagne. Son sens change son interprétation ; il ne bouge pas tant qu'elle est en main.
 
 ![La main et la pioche](captures/tablette-des-joueurs-cartes.jpg)
 

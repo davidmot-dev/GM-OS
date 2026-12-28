@@ -3460,6 +3460,17 @@
       "transfer_refused_missing": "Transfert impossible : le personnage ou le joueur d’arrivée est introuvable."
     },
     "deck_module": {
+      "sens": {
+        "option": "Le sens de tirage compte",
+        "option_aide": "Tarots : chaque carte sort à l'endroit ou inversée, une chance sur deux",
+        "marque": "Sens de tirage",
+        "endroit": "À l'endroit",
+        "inversee": "Inversée",
+        "inverser": "Inverser",
+        "inverser_aide": "Changer le sens de cette carte ; la projection suit",
+        "nom_endroit": "{{nom}} (à l'endroit)",
+        "nom_inversee": "{{nom}} (inversée)"
+      },
       "import": {
         "bouton": "Importer un PDF ou des images",
         "titre": "Importer un paquet",

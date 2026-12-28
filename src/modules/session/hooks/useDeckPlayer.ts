@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useSessionOSStore } from '../useSessionOSStore';
 import { DeckInterpreter } from '../logic/DeckInterpreter';
 import { useImageStore } from '../../image/useImageStore';
+import { carteAProjeter, estInversee, imageDansSonSens, inverser, nomAvecLeSens } from '../logic/sensDesCartes';
 import { mainDuPorteur, porteursDeCartes } from '../logic/mainsDuPaquet';
 
 export const useDeckPlayer = () => {
@@ -12,6 +13,7 @@ export const useDeckPlayer = () => {
         deckStates, 
         drawCard, 
         discardCard, 
+        inverserLaCarte,
         shuffleDeck,
         isProjecting,
         toggleProjection,
@@ -76,7 +78,7 @@ export const useDeckPlayer = () => {
 
     const currentCardUrl = useMemo(() => {
         if (!activeDeck || !activeState || activeState.currentCardIndex === null) return null;
-        return DeckInterpreter.getCardImageUrl(activeDeck.folderPath, activeState.currentCardIndex, activeDeck);
+        return imageDansSonSens(activeDeck, activeState, activeState.currentCardIndex);
     }, [activeDeck, activeState]);
 
     /** Le verso propre à la carte tirée, face du meneur — `null` pour un dos commun. */
@@ -95,7 +97,8 @@ export const useDeckPlayer = () => {
         if (DeckInterpreter.getVersoImage(activeDeck, activeState.currentCardIndex)) return;
 
         const idx = activeState.currentCardIndex;
-        const cardName = DeckInterpreter.getCardMetadata(activeDeck, idx)?.name || t('modules:session.deck_module.player.projection.card_name_fallback', { idx });
+        const cardName = nomAvecLeSens(activeDeck, activeState, idx,
+            DeckInterpreter.getCardMetadata(activeDeck, idx)?.name || t('modules:session.deck_module.player.projection.card_name_fallback', { idx }));
         const avatarUrl = nextFlipped
             ? `/${cardBackUrl}`
             : `/${currentCardUrl}`;
@@ -122,6 +125,20 @@ export const useDeckPlayer = () => {
         setIsFlipped(false);
         discardCard(activeDeck.id);
     }, [activeDeck, discardCard]);
+
+    /** Le sens de la carte tirée : `null` quand il ne compte pas pour ce paquet. */
+    const sensDeLaCarte = !activeDeck?.sensCompte || activeState?.currentCardIndex == null ? null
+        : estInversee(activeDeck, activeState, activeState.currentCardIndex) ? 'inversee' as const : 'endroit' as const;
+
+    const handleInverser = useCallback(() => {
+        if (!activeDeck || !activeState || activeState.currentCardIndex === null) return;
+        const index = activeState.currentCardIndex;
+        inverserLaCarte(activeDeck.id, index);
+        // La table suit — sauf si elle voit le dos : la carte lui serait dévoilée.
+        if (isProjecting && (!isFlipped || DeckInterpreter.getVersoImage(activeDeck, index))) {
+            void useImageStore.getState().projectEntity(carteAProjeter(activeDeck, inverser(activeState, index), index));
+        }
+    }, [activeDeck, activeState, inverserLaCarte, isProjecting, isFlipped]);
 
     const handleShuffle = useCallback(() => {
         if (!activeDeck) return;
@@ -170,7 +187,8 @@ export const useDeckPlayer = () => {
             nom: nomDuPorteur(porteur),
             cartes: mainDuPorteur(activeState, porteur).map(carte => ({
                 ...carte,
-                url: DeckInterpreter.getCardImageUrl(activeDeck.folderPath, carte.index, activeDeck),
+                url: imageDansSonSens(activeDeck, activeState, carte.index),
+                inversee: estInversee(activeDeck, activeState, carte.index),
                 nomDeLaCarte: DeckInterpreter.getCardMetadata(activeDeck, carte.index)?.name
                     ?? t('modules:session.deck_module.player.projection.card_name_fallback', { idx: carte.index }),
             })),
@@ -241,6 +259,7 @@ export const useDeckPlayer = () => {
         cardBackUrl,
         currentCardUrl,
         currentVersoUrl,
+        sensDeLaCarte,
         aspectRatio,
         isProjecting,
         
@@ -249,6 +268,7 @@ export const useDeckPlayer = () => {
         handleFlip,
         handleDraw,
         handleDiscard,
+        handleInverser,
         handleShuffle,
         toggleProjection
     };

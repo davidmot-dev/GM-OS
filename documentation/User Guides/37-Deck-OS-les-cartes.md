@@ -25,6 +25,28 @@ paquet dans le lecteur.
 3.  **Animation** : La nouvelle carte remplace la précédente avec une animation fluide.
 4.  **Action de Tirage** : Chaque tirage est enregistré automatiquement dans votre journal de session.
 
+### Quand le sens de tirage compte (tarots)
+
+> 🆕 **Depuis le 2026-12-28.**
+
+Dans un tarot, le Pendu n'a pas la même signification à l'endroit ou inversé. Pour un paquet de ce
+genre, cochez **Le sens de tirage compte** dans sa configuration, à la création ou ensuite par
+**Modifier la configuration**. La case est décochée par défaut ; un paquet importé se coche après l'import.
+
+- **À chaque pioche**, la carte sort à l'endroit ou inversée, une chance sur deux. C'est pareil quand un
+  joueur pioche sur sa tablette.
+- **À votre poste**, l'image d'une carte inversée est retournée, et une étiquette dit **À l'endroit** ou
+  **Inversée**. Le journal le note aussi.
+- **Les joueurs** voient l'image retournée, sur leur tablette comme à la projection. La tablette écrit en
+  plus **Inversée** ; la projection montre l'image seule.
+- **Le bouton Inverser** change le sens de la carte tirée, par exemple si vous tirez de vraies cartes à la
+  table. La projection suit.
+- **La carte garde son sens** tant qu'elle est hors de la pioche : en main, donnée à un autre joueur,
+  après un redémarrage. Remélangée, elle le perd ; le prochain tirage en décide un nouveau.
+- Le sens d'une carte **scellée** ne part pas aux tablettes : il se découvre avec elle.
+
+Une carte déjà tirée au moment où vous cochez la case reste à l'endroit.
+
 ---
 
 ## 👁️ 3. Projeter aux Joueurs (Le Seer's Eye)
@@ -128,7 +150,7 @@ dans une image.
 
 ### Modifier ou supprimer un paquet importé
 
-- **Modifier** : le nom, le jeu, le format, l'orientation et la défausse. Les champs des images sont
+- **Modifier** : le nom, le jeu, le format, l'orientation, la défausse et le sens de tirage. Les champs des images sont
   masqués. Les cartes déjà en main y restent.
 - **Ajouter ou retirer des cartes** : ce n'est pas possible. Supprimez le paquet et réimportez-le.
 - **Supprimer** : GM-OS demande confirmation, puis efface aussi les images. Une copie reste dans le

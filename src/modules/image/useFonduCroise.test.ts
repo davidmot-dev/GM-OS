@@ -361,6 +361,12 @@ describe('le chargement réel attend les pixels', () => {
         expect(fini).toHaveBeenCalledOnce();
     });
 
+    it('charge une carte inversée sans la marque de son sens : le protocole la prendrait pour le nom du fichier', () => {
+        const images = imagePilote(vi.fn<() => Promise<void>>());
+        void chargerLImage('gmos://media/card_1.webp#inversee');
+        expect(images[0].src).toBe('gmos://media/card_1.webp');
+    });
+
     it('termine malgré une erreur de téléchargement', async () => {
         const decode = vi.fn<() => Promise<void>>();
         const images = imagePilote(decode);

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { videoDuMarqueur, adresseDIntegration } from '../../modules/web/youtube';
+import { sansLeSens, styleDuSens } from '../../utils/sensDeLImage';
 import { useNiveauDuLecteurYouTube } from '../../modules/web/pilotageDuLecteurYouTube';
 
 /**
@@ -147,7 +148,7 @@ const FondProjete: React.FC<FondProjeteProps> = ({
     return (
         <div
             className={className}
-            style={{ ...style, backgroundImage: `url('${url}')` }}
+            style={{ ...style, ...styleDuSens(url), backgroundImage: `url('${sansLeSens(url)}')` }}
         />
     );
 };

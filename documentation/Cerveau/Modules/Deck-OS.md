@@ -23,6 +23,7 @@ Les paquets de cartes du jeu, créés à la main ou importés d'un PDF ou d'imag
 - `src/modules/session/components/DeckLibrary.tsx`
 - `src/modules/session/logic/mainsDuPaquet.ts`
 - `src/modules/session/logic/paquetsDuJeu.ts`
+- `src/modules/session/logic/sensDesCartes.ts` — à l'endroit ou inversée (tarots)
 - `src/modules/session/import/` — l'import d'un PDF ou d'images
 - `electron/paquetsImportes.ts` — seul écrivain des images importées
 - `src/types/deck.types.ts`
@@ -38,6 +39,7 @@ Les paquets de cartes du jeu, créés à la main ou importés d'un PDF ou d'imag
 - [deckOs.spec.ts](../../../e2e/deckOs.spec.ts)
 - [importDePaquet.spec.ts](../../../e2e/importDePaquet.spec.ts)
 - [paquetImporteJoueurs.spec.ts](../../../e2e/paquetImporteJoueurs.spec.ts)
+- [sensDeTirage.spec.ts](../../../e2e/sensDeTirage.spec.ts)
 - [paquetImporteDansLArchive.spec.ts](../../../e2e/paquetImporteDansLArchive.spec.ts)
 
 ## Dans le [registre](../../Planning/2026-08-23-chantiers-gares.md)
@@ -47,6 +49,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 60 · ⛔ La tablette offrait les paquets d'un autre jeu (2026-09-14)
 - § 231 · Torg Eternity — Atouts, échanges, Lois et Sbires — 07/11/2026
 - § 381 · Deck-OS — importer un paquet depuis un PDF ou des images — 28/12/2026
+- § 382 · Deck-OS — le sens de tirage d'une carte — 28/12/2026
 
 ## Les pièges
 
@@ -54,6 +57,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Trois couches d'autorisation : « réservé aux rôles » signalait une déclaration oubliée, pas un refus à tort.
 - La liste « Donner à » du meneur ne filtre **pas** par connexion, exprès. Un paquet se filtre par jeu **et** par ouverture : règle unique dans `paquetsDuJeu.ts` ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 60).
 - Les fiches de **tous** les paquets partent aux tablettes, fermés compris : rien de secret dans `cardMetadata` (§ 381).
+- Le sens d'une carte voyage au bout de l'adresse de l'image (`#inversee`) : la retirer avant de charger, sinon `gmos://` ne trouve pas le fichier (§ 382).
 - Le formulaire d'un paquet renvoie **tous** ses champs : comparer avant de remettre à zéro, ne pas se fier à la présence d'un champ (28/12, `updateDeck`).
 - L'image d'une carte s'affiche par `ResolvedImage`, jamais par un `<img>` qui écrit l'adresse en dur : un paquet importé n'est pas dans `public/` (§ 381).
 - Les images d'un paquet importé ne s'effacent que sur un geste du meneur (`effacerLesImages`), jamais en observant `decks` : une liste vide par accident effacerait tout (§ 381).

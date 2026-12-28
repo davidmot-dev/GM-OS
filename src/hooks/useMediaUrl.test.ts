@@ -62,6 +62,21 @@ describe('useMediaUrl — le média qui arrive après la tuile', () => {
                 .toMatch(/^http:\/\/localhost:\d+\/media\/paquets-importes%2Fabc%2Fcard_1\.webp$/));
         });
 
+    it('cherche une carte inversée sans son sens, et le remet sur l’adresse trouvée', async () => {
+        const getMediaBlob = vi.fn(async (id: string) => id === 'm-pendu' ? new Blob(['png'], { type: 'image/png' }) : undefined);
+        useMediaStore.setState({ mediaList: [], getMediaBlob });
+        const { result, rerender } = renderHook(({ source }) => useMediaUrlAvecSource(source), {
+            initialProps: { source: 'm-pendu#inversee' },
+        });
+        await waitFor(() => expect(result.current.url).toMatch(/^data:image\/png;base64,.*#inversee$/));
+        expect(result.current.source).toBe('m-pendu#inversee');
+
+        rerender({ source: 'm-pendu' });
+        await waitFor(() => expect(result.current).toEqual({
+            source: 'm-pendu', url: expect.not.stringContaining('#inversee'),
+        }));
+    });
+
     it('laisse telle quelle l’image d’un paquet manuel', async () => {
         const { result } = renderHook(() => useMediaUrl('/assets/decks/torg/card_1.png'));
         await waitFor(() => expect(result.current).toBe('/assets/decks/torg/card_1.png'));

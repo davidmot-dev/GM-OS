@@ -50,6 +50,12 @@ describe('projeter par le service avec le contrat du magasin', () => {
         expect(synchroniser).toHaveBeenCalledWith('image', marqueur); expect(resolveToSendableUrl).not.toHaveBeenCalled();
         expect(useImageStore.getState().projections.hub).toBe(marqueur);
     });
+    it('le sens d’une carte se remet après la résolution, jamais dedans', async () => {
+        vi.mocked(resolveToSendableUrl).mockResolvedValue('http://pc/media/card_12.png');
+        expect(await ImageService.projectMedia('assets/card_12.png#inversee', 'hub', 'carte')).toBe('http://pc/media/card_12.png#inversee');
+        expect(resolveToSendableUrl).toHaveBeenCalledWith('assets/card_12.png');
+    });
+
     it('envoie l’image résolue au Hub mais conserve la marque de la fiche', async () => {
         expect(await ImageService.projectMedia('m-portrait', 'hub', 'pnj-1')).toBe('https://exemple.invalid/image.png');
         expect(resolveToSendableUrl).toHaveBeenCalledWith('m-portrait'); expect(lancer).not.toHaveBeenCalled();

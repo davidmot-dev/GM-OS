@@ -3,6 +3,7 @@ import { Ban, Film } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useImageStore } from '../useImageStore';
 import { useHardwareStore } from '../../../stores/useHardwareStore';
+import { sansLeSens, styleDuSens } from '../../../utils/sensDeLImage';
 import { useMediaUrl } from '../../../hooks/useMediaUrl';
 import { estUneVideo } from '../../../stores/typesDeMedia';
 import { Bouton, Etiquette, Panneau } from '../../../components/socle';
@@ -71,7 +72,7 @@ export const EnDirect: React.FC<{ aLaTable?: boolean }> = ({ aLaTable = false })
                     /* La vignette ne joue pas : le son appartient au projecteur. */
                     <video src={url} muted playsInline preload="metadata" aria-hidden className="w-full h-full object-contain" />
                 ) : url ? (
-                    <img src={url} alt={nom} className="w-full h-full object-contain" />
+                    <img src={sansLeSens(url)} alt={nom} className="w-full h-full object-contain" style={styleDuSens(source)} />
                 ) : (
                     <span className="text-fixe-blanc/70 text-sm font-bold uppercase tracking-widest">{nom}</span>
                 )}

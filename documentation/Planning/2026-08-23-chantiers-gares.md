@@ -445,6 +445,11 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**28/12/2026 — Deck-OS, mode Oracle : « Défausser » fait disparaître la carte jusqu'au remélange.**
+Trouvé en faisant le § 382, lu dans le code ; **non corrigé, non reproduit à l'écran**.
+- Sur un paquet sans défausse, `discardCard` (`deckSlice.ts`) retire la carte tirée sans la ranger dans la
+  défausse ni la rendre à la pioche. « Remélanger » la fait revenir. À trancher avec David : la rendre à la pioche ?
+
 **28/12/2026 — Un paquet arrivé par l'archive d'un pilote ne se jouait pas.** ✅ **Corrigé le même jour**, à
 essayer par David. Trouvé par l'aller-retour de T10 (§ 381) ; touchait aussi les paquets manuels, depuis le 19/10.
 - `injectDriverState` ajoutait la fiche du paquet sans état de pioche : Deck-OS affichait « Aucun paquet
@@ -18129,10 +18134,30 @@ repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusq
 - **Reste, à essayer par David** : un PDF réel de 200 pages, une vraie tablette, l'export d'un pilote avec un
   paquet importé, renommer un paquet dont une carte est en main, supprimer un paquet importé.
 
+### 382 · Deck-OS — le sens de tirage d'une carte — 28/12/2026
+
+David : *« pour certain deck (notamment des tarots), le sens de tirage est important dans l'interprétation
+[…] Peux-tu prendre ce paramètre en compte dans la définition d'un deck »*.
+
+- **Décisions de David** : chez les joueurs, image retournée et mention « Inversée » (la projection montre
+  l'image seule) ; un bouton « Inverser » pour corriger, que la projection suit.
+- **Livré** : case « Le sens de tirage compte » par paquet, décochée par défaut ; une chance sur deux à chaque
+  pioche, joueur compris ; sens gardé en main, au don et au redémarrage, oublié au retour en pioche ; le sens
+  d'une carte scellée ne part pas aux tablettes ; écrit au journal.
+- **Défaut trouvé par le parcours et corrigé** : au projecteur, l'image inversée ne se chargeait pas, la marque
+  `#inversee` étant prise pour le nom du fichier.
+- **Vérifié** : types et lint propres, construction faite, essais des modules touchés verts, 19 parcours Electron
+  verts (`sensDeTirage`, `deckOs`, `importDePaquet`, `paquetImporteJoueurs`) : tablette simulée, poste, Player Hub,
+  projecteur, vrai redémarrage. Suite complète non relancée.
+- **Hors champ** : les panneaux de Torg n'affichent pas le sens ; l'écran d'import n'a pas la case.
+- **Reste, à essayer par David** : cocher la case sur un vrai tarot, tirer, inverser, projeter, piocher sur une
+  vraie tablette.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 317 | **Deck-OS : le sens de tirage (tarots)** | § 382 ; livré, à essayer par David — 28/12/2026 | David : cocher « Le sens de tirage compte » sur un tarot, tirer, inverser, projeter | Essai de David |
 | 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; livré, T1 à T11 faites, à essayer par David — 28/12/2026 | David : importer un vrai PDF de 200 pages, puis piocher sur une vraie tablette | Essais de David |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |
 | 314 | **Sous-site Torg Eternity** | §379 ; ✅ version24 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète et 24e carte ; 332 ressources et privé conformes sur .be, douze rendus Chromium1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { portDeSynchronisation } from '../utils/portsDuRenderer';
 import { adresseDUnPaquetImporte } from '../utils/adresseDesPaquets';
 import { useMediaStore } from '../stores/useMediaStore';
+import { dansLeSens, estALEnvers, sansLeSens } from '../utils/sensDeLImage';
 
 /**
  * A hook that takes an ID or a URL and transparently returns a usable source string.
@@ -25,7 +26,10 @@ export const reparerLAdresse = (source: string | undefined) =>
 
 /** Le projecteur doit savoir à quel média appartient une adresse encore en mémoire. */
 export const useMediaUrlAvecSource = (adresse: string | undefined) => {
-    const sourceIdOrUrl = reparerLAdresse(adresse);
+    /* Le sens d'une carte inversée n'est pas dans le nom du fichier : on résout sans
+       lui, puis il repart avec l'adresse résolue. L'écran le retire pour charger. */
+    const inversee = typeof adresse === 'string' && estALEnvers(adresse);
+    const sourceIdOrUrl = reparerLAdresse(inversee ? sansLeSens(adresse) : adresse);
     const [resolution, setResolution] = useState<{ source: string | undefined; url: string | undefined }>({
         source: undefined, url: undefined,
     });
@@ -50,7 +54,10 @@ export const useMediaUrlAvecSource = (adresse: string | undefined) => {
     useEffect(() => {
         let objectUrl: string | null = null;
         let isMounted = true;
-        const setResolvedUrl = (url: string | undefined) => setResolution({ source: sourceIdOrUrl, url });
+        const setResolvedUrl = (url: string | undefined) => setResolution({
+            source: inversee && sourceIdOrUrl ? dansLeSens(sourceIdOrUrl, true) : sourceIdOrUrl,
+            url: inversee && url ? dansLeSens(url, true) : url,
+        });
 
         const resolveSource = async () => {
             try {
@@ -206,7 +213,7 @@ export const useMediaUrlAvecSource = (adresse: string | undefined) => {
                 }, 1000);
             }
         };
-    }, [sourceIdOrUrl, estEnBase, getMediaBlob]);
+    }, [sourceIdOrUrl, inversee, estEnBase, getMediaBlob]);
 
     return resolution;
 };

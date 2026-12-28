@@ -33,4 +33,10 @@ Spécification écrite, T1 à T11 faites (import, bibliothèque, texte au poste 
 David (§ 1 bis du registre) : modifier un paquet reprenait les mains des joueurs, supprimer ne demandait
 rien, une carte sans nom s'annonçait avec un numéro de trop, et un paquet venu d'une archive de pilote ne se jouait pas. **Reprendre** par les essais de David, listés à la fin du § 381.
 
+## Suite du 28/12 — Deck-OS, le sens de tirage (Claude Code)
+
+Une case par paquet, « Le sens de tirage compte » : les cartes sortent à l'endroit ou inversées, jusqu'aux
+tablettes et à la projection, avec un bouton « Inverser » au poste. Registre § 382. **Reprendre** par l'essai de
+David sur un vrai tarot. Ouvert au § 1 bis : en mode Oracle, « Défausser » fait disparaître la carte jusqu'au remélange.
+
 Related: [veille](2026-12-27-etat-et-reprise.md) · [registre](2026-08-23-chantiers-gares.md)

@@ -1,5 +1,6 @@
 import type { ProjectionTarget } from '../types';
 import { resolveToSendableUrl } from '../../../utils/mediaResolver';
+import { dansLeSens, estALEnvers, sansLeSens } from '../../../utils/sensDeLImage';
 import { useMediaStore } from '../../../stores/useMediaStore';
 import { natureDuMedia } from './natureDuMedia';
 import { laVideoBoucle } from '../../../components/media/boucleDeLaVideo';
@@ -92,7 +93,9 @@ export class ImageService {
 
             // 📡 CAS DISTANT (Hub / Tablette)
             // La tablette ne peut pas lire IndexedDB localement, on doit lui envoyer une URL résolue.
-            const resolvedPath = await resolveToSendableUrl(mediaPath);
+            // Le sens d'une carte n'est pas dans son adresse : on le remet après l'avoir résolue.
+            const adresse = await resolveToSendableUrl(sansLeSens(mediaPath));
+            const resolvedPath = adresse && dansLeSens(adresse, estALEnvers(mediaPath));
             if (resolvedPath) {
                 /*
                   ⛔ **On ANNONCE la nature, parce que le Hub ne peut pas la

@@ -231,6 +231,8 @@ export interface MainDiffusee {
      * table les voit. Elles sont aussi dans `revelees`.
      */
     enReserve?: number[];
+    /** Les cartes révélées sorties à l'envers. Le sens d'une carte scellée ne sort pas. */
+    inversees?: number[];
     /** Le porteur a joué son Moment critique pendant cet Acte. */
     momentCritiqueJoue?: boolean;
 }
@@ -255,11 +257,13 @@ export interface MainDiffusee {
 export function mainsPourLaTable(etat: DeckSessionState): MainDiffusee[] {
     return porteursDeCartes(etat).map(porteur => {
         const tenues = mainDuPorteur(etat, porteur);
+        const inversees = tenues.filter(c => c.face === 'revelee' && etat.inversees?.includes(c.index)).map(c => c.index);
         return {
             porteur,
             ...(etat.torgEnRounds ? { torgEnRounds: true } : {}),
             revelees: tenues.filter(c => c.face === 'revelee').map(c => c.index),
             scellees: tenues.filter(c => c.face === 'scellee').length,
+            ...(inversees.length ? { inversees } : {}),
             ...(tenues.some(c => c.enReserve) ? { enReserve: tenues.filter(c => c.enReserve).map(c => c.index) } : {}),
             ...(porteur !== null && (etat.momentsCritiques ?? []).includes(porteur) ? { momentCritiqueJoue: true } : {}),
         };

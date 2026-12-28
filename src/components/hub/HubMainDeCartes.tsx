@@ -3,6 +3,7 @@ import { Layers, Check, X, Hand } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSessionOSStore } from '../../modules/session/useSessionOSStore';
 import { DeckInterpreter } from '../../modules/session/logic/DeckInterpreter';
+import { estInversee, imageDansSonSens } from '../../modules/session/logic/sensDesCartes';
 import { voisinsAQuiDonner } from '../../modules/session/logic/aQuiDonnerUneCarte';
 import { paquetsOffertsAuxJoueurs, systemeDeLaCampagne } from '../../modules/session/logic/paquetsDuJeu';
 import { ResolvedImage } from '../ResolvedImage';
@@ -57,7 +58,7 @@ const HubMainDeCartes: React.FC<{ characterId: string | null; commandes?: React.
 
     /** La carte ouverte en grand, ou `null`. Purement local à cet appareil. */
     const [carteEnGrand, setCarteEnGrand] = React.useState<
-        { url: string; nom: string; texte: string } | null
+        { url: string; nom: string; texte: string; inversee: boolean } | null
     >(null);
 
     /**
@@ -119,7 +120,7 @@ const HubMainDeCartes: React.FC<{ characterId: string | null; commandes?: React.
             if (!paquet || !mienne) return [];
             return [{
                 paquet, revelees: mienne.revelees, scellees: mienne.scellees,
-                enReserve: mienne.enReserve ?? [], momentCritiqueJoue: !!mienne.momentCritiqueJoue,
+                inversees: mienne.inversees, enReserve: mienne.enReserve ?? [], momentCritiqueJoue: !!mienne.momentCritiqueJoue,
             }];
         });
     }, [characterId, mainsDesPaquets, decks]);
@@ -141,7 +142,7 @@ const HubMainDeCartes: React.FC<{ characterId: string | null; commandes?: React.
             if (!paquet || paquet.role !== 'destin') return [];
             return mains
                 .filter(m => m.porteur !== characterId && (m.enReserve?.length ?? 0) > 0)
-                .map(m => ({ paquet, porteur: m.porteur, cartes: m.enReserve ?? [] }));
+                .map(m => ({ paquet, porteur: m.porteur, cartes: m.enReserve ?? [], inversees: m.inversees }));
         });
     }, [mainsDesPaquets, decks, characterId]);
 
@@ -196,7 +197,7 @@ const HubMainDeCartes: React.FC<{ characterId: string | null; commandes?: React.
                             <h2 className="flex items-center gap-2 text-[16px] font-bold"><Layers size={18} />{t('modules:session.deck_module.player.hands.title')}</h2>
                             {!mesCartes.length && <p className="text-[14px] text-app-muted">{t('modules:session.deck_module.player.hands.empty')}</p>}
                             <div className="space-y-4">
-                                {mesCartes.map(({ paquet, revelees, scellees, enReserve, momentCritiqueJoue }) => (
+                                {mesCartes.map(({ paquet, revelees, scellees, inversees, enReserve, momentCritiqueJoue }) => (
                                     <section key={paquet.id} className="min-w-0 space-y-3" data-main-du-paquet={paquet.id}>
                                         <h3 className="text-[14px] font-bold text-app-muted break-words">
                                             {paquet.name}
@@ -218,13 +219,14 @@ const HubMainDeCartes: React.FC<{ characterId: string | null; commandes?: React.
                                             return (
                                                 <div key={index} className="flex min-w-0 flex-col gap-3 border border-app-border p-3 sm:flex-row">
                                                     <Bouton habillage="libre" cibleTactile onClick={() => setCarteEnGrand({
-                                                        url: DeckInterpreter.getCardImageUrl(paquet.folderPath, index, paquet), nom,
-                                                        texte: DeckInterpreter.getCardMetadata(paquet, index)?.description ?? '',
+                                                        url: imageDansSonSens(paquet, { inversees }, index), nom,
+                                                        texte: DeckInterpreter.getCardMetadata(paquet, index)?.description ?? '', inversee: estInversee(paquet, { inversees }, index),
                                                     })} className="self-center rounded-lg">
-                                                        <ResolvedImage src={DeckInterpreter.getCardImageUrl(paquet.folderPath, index, paquet)} alt={nom} className={`h-[168px] w-[120px] object-contain ${enAttente ? 'opacity-50 grayscale' : ''}`} />
+                                                        <ResolvedImage src={imageDansSonSens(paquet, { inversees }, index)} alt={nom} className={`h-[168px] w-[120px] object-contain ${enAttente ? 'opacity-50 grayscale' : ''}`} />
                                                     </Bouton>
                                                     <div className="min-w-0 flex-1 space-y-3">
                                                         <h4 className="text-[16px] font-bold break-words">{nom}</h4>
+                                                        {estInversee(paquet, { inversees }, index) && <p className="text-[14px] font-bold text-etat-alerte">{t('modules:session.deck_module.sens.inversee')}</p>}
                                                         {enReserve.includes(index) && <p className="text-[14px] font-bold text-accent">En Réserve d’Action — visible de toute la table</p>}
                                                         {enAttente ? <p role="status" className="text-[14px] text-etat-alerte">{t('modules:session.deck_module.player.hands.pending')}</p> : (
                                                             <div className="flex flex-col gap-2">
@@ -260,7 +262,7 @@ const HubMainDeCartes: React.FC<{ characterId: string | null; commandes?: React.
                     {reservesDeLaTable.length > 0 && (
                         <Panneau className="min-w-0 space-y-3 p-4" data-reserves-de-la-table>
                             <h2 className="flex items-center gap-2 text-[16px] font-bold"><Layers size={18} />Les Réserves d’Action de la table</h2>
-                            {reservesDeLaTable.map(({ paquet, porteur, cartes }) => (
+                            {reservesDeLaTable.map(({ paquet, porteur, cartes, inversees }) => (
                                 <div key={`${paquet.id}-${porteur}`} className="space-y-2">
                                     <h3 className="text-[14px] font-bold text-app-muted">{nomDuPersonnage(porteur)}</h3>
                                     <div className="flex flex-wrap gap-2">
@@ -268,10 +270,10 @@ const HubMainDeCartes: React.FC<{ characterId: string | null; commandes?: React.
                                             const nom = DeckInterpreter.getCardMetadata(paquet, index)?.name ?? `Carte ${index}`;
                                             return (
                                                 <Bouton key={index} habillage="libre" cibleTactile onClick={() => setCarteEnGrand({
-                                                    url: DeckInterpreter.getCardImageUrl(paquet.folderPath, index, paquet), nom,
-                                                    texte: DeckInterpreter.getCardMetadata(paquet, index)?.description ?? '',
+                                                    url: imageDansSonSens(paquet, { inversees }, index), nom,
+                                                    texte: DeckInterpreter.getCardMetadata(paquet, index)?.description ?? '', inversee: estInversee(paquet, { inversees }, index),
                                                 })} className="rounded-lg">
-                                                    <ResolvedImage src={DeckInterpreter.getCardImageUrl(paquet.folderPath, index, paquet)} alt={nom} className="h-[112px] w-[80px] object-contain" />
+                                                    <ResolvedImage src={imageDansSonSens(paquet, { inversees }, index)} alt={nom} className="h-[112px] w-[80px] object-contain" />
                                                 </Bouton>
                                             );
                                         })}
@@ -287,6 +289,7 @@ const HubMainDeCartes: React.FC<{ characterId: string | null; commandes?: React.
                 className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-3 bg-app-bg/95 p-4">
                 <ResolvedImage src={carteEnGrand.url} alt={carteEnGrand.nom} className="max-h-[65dvh] max-w-full object-contain" />
                 <p className="text-center text-[18px] font-bold break-words">{carteEnGrand.nom}</p>
+                {carteEnGrand.inversee && <p className="text-[14px] font-bold text-etat-alerte">{t('modules:session.deck_module.sens.inversee')}</p>}
                 {carteEnGrand.texte && <p className="max-h-[15dvh] max-w-xl overflow-auto text-[14px] text-app-muted">{carteEnGrand.texte}</p>}
                 <Bouton cibleTactile onClick={() => setCarteEnGrand(null)}>{t('modules:session.deck_module.player.hands.tap_to_close')}</Bouton>
             </div>}

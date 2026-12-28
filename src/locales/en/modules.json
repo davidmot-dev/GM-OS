@@ -3460,6 +3460,17 @@
       "transfer_refused_missing": "Transfer failed: the character or the destination player could not be found."
     },
     "deck_module": {
+      "sens": {
+        "option": "Draw direction matters",
+        "option_aide": "Tarot: each card comes out upright or reversed, one chance in two",
+        "marque": "Draw direction",
+        "endroit": "Upright",
+        "inversee": "Reversed",
+        "inverser": "Reverse",
+        "inverser_aide": "Change the direction of this card; the projection follows",
+        "nom_endroit": "{{nom}} (upright)",
+        "nom_inversee": "{{nom}} (reversed)"
+      },
       "import": {
         "bouton": "Import a PDF or images",
         "titre": "Import a deck",

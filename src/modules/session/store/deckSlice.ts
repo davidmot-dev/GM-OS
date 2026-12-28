@@ -15,6 +15,7 @@ import { refusEtatTorg } from '../../dice/systemes/torgPersonnage';
 import type { Scene } from '../../../types/trame.types';
 import i18next from 'i18next';
 import { DeckInterpreter } from '../logic/DeckInterpreter';
+import { carteAProjeter, inverser, nomAvecLeSens, tirerLesSens } from '../logic/sensDesCartes';
 import type { DeckManifest, DeckSessionState } from './types';
 import type { DemandeDeCarte, FaceDeCarte } from '../../../types/deck.types';
 import { gmToast } from '../../../stores/useToastStore';
@@ -86,6 +87,8 @@ export interface DeckSliceActions {
     // Actions de session
     drawCard: (deckId: string) => void;
     discardCard: (deckId: string) => void;
+    /** Le meneur change le sens d'une carte sortie — paquets dont le sens compte. */
+    inverserLaCarte: (deckId: string, index: number) => void;
     shuffleDeck: (deckId: string) => void;
     resetDeck: (deckId: string) => void;
     selectDeck: (id: string | null) => void;
@@ -287,7 +290,9 @@ function distribuerLesCartesDeCosm(
         courants, choix, melanger: DeckInterpreter.shuffle,
     };
     const d = debutDActe ? cartesDeCosmDuDebutDActe(contexte) : cartesDeCosmAuChangement(contexte);
-    set(store => ({ deckStates: { ...store.deckStates, ...d.etats } }));
+    const etats = Object.fromEntries(Object.entries(d.etats).map(([id, etat]) =>
+        [id, tirerLesSens(magasin.decks.find(p => p.id === id), magasin.deckStates[id], etat)]));
+    set(store => ({ deckStates: { ...store.deckStates, ...etats } }));
     gmToast(`${debutDActe ? 'Début d’Acte' : 'Changement de cosm'} — Cartes de Cosm. ${direLaDistribution(magasin, d, paquets)}.${direHorsSeance(mains.horsSeance)}`, 'info');
 }
 
@@ -373,17 +378,14 @@ export const createDeckSlice: CreateurDeSlice<DeckSlice> = (set, get) => ({
             return;
         }
 
-        set((store) => ({
-            deckStates: {
-                ...store.deckStates,
-                [deckId]: {
-                    ...state,
-                    remainingIndices: newRemaining,
-                    discardedIndices: workingDiscard,
-                    currentCardIndex: card
-                }
-            }
-        }));
+        // `workingRemaining` : la carte d'avant, revenue en pioche, peut ressortir dans l'autre sens.
+        const suivant = tirerLesSens(deck, { ...state, remainingIndices: workingRemaining }, {
+            ...state,
+            remainingIndices: newRemaining,
+            discardedIndices: workingDiscard,
+            currentCardIndex: card
+        });
+        set((store) => ({ deckStates: { ...store.deckStates, [deckId]: suivant } }));
 
 
         gmToast(i18next.t('modules:session.toasts.card_drawn', { name: deck.name }), 'success');
@@ -391,28 +393,14 @@ export const createDeckSlice: CreateurDeSlice<DeckSlice> = (set, get) => ({
         // [PREMIUM] Projection & Journalisation
         if (get().isProjecting) {
             import('../../image/useImageStore').then(async mod => {
-                const cardImageUrl = DeckInterpreter.getCardImage(deck, card);
-                const metadata = DeckInterpreter.getCardMetadata(deck, card);
-                const cardName = metadata?.name || `Carte #${card}`;
-                
-                if (cardImageUrl) {
-                    // Projection as Entity for better UI focus (Full card view)
-                    await mod.useImageStore.getState().projectEntity({
-                        id: `card-${deckId}-${card}-${Date.now()}`,
-                        name: cardName,
-                        subtitle: `Oracle : ${deck.name}`,
-                        avatar: cardImageUrl,
-                        type: 'Oracle',
-                        lore: metadata?.description || ""
-                    });
-                }
+                await mod.useImageStore.getState().projectEntity(carteAProjeter(deck, suivant, card));
             });
         }
 
         import('../../journal/useJournalStore').then(mod => {
             const journal = mod.useJournalStore.getState();
             if (journal.isRecording) {
-                const cardName = DeckInterpreter.getCardMetadata(deck, card)?.name || `Carte #${card}`;
+                const cardName = nomAvecLeSens(deck, suivant, card, DeckInterpreter.getCardMetadata(deck, card)?.name || `Carte #${card}`);
                 journal.addEvent({
                     type: 'ORACLE',
                     title: i18next.t('modules:session.events.card_draw_title', { card: cardName }),
@@ -518,10 +506,16 @@ export const createDeckSlice: CreateurDeSlice<DeckSlice> = (set, get) => ({
         const etat = get().deckStates[deckId];
         if (!etat) return;
 
-        const suivant = transformer(etat);
-        if (suivant === etat) return;
+        const transforme = transformer(etat);
+        if (transforme === etat) return;
+        const suivant = tirerLesSens(get().decks.find(d => d.id === deckId), etat, transforme);
 
         set((store) => ({ deckStates: { ...store.deckStates, [deckId]: suivant } }));
+    },
+
+    inverserLaCarte: (deckId, index) => {
+        if (!get().decks.find(d => d.id === deckId)?.sensCompte) return;
+        get().appliquerAuPaquet(deckId, e => inverser(e, index));
     },
 
     garderLaCarte: (deckId, porteur, face = 'scellee') => {
@@ -868,21 +862,7 @@ export const createDeckSlice: CreateurDeSlice<DeckSlice> = (set, get) => ({
                 for (const deck of decks) {
                     const deckState = deckStates[deck.id];
                     if (deckState && deckState.currentCardIndex !== null) {
-                        const card = deckState.currentCardIndex;
-                        const cardImageUrl = DeckInterpreter.getCardImage(deck, card);
-                        const metadata = DeckInterpreter.getCardMetadata(deck, card);
-                        const cardName = metadata?.name || `Carte #${card}`;
-
-                        if (cardImageUrl) {
-                            await mod.useImageStore.getState().projectEntity({
-                                id: `card-${deck.id}-${card}-${Date.now()}`,
-                                name: cardName,
-                                subtitle: `Oracle : ${deck.name}`,
-                                avatar: cardImageUrl,
-                                type: 'Oracle',
-                                lore: metadata?.description || ''
-                            });
-                        }
+                        await mod.useImageStore.getState().projectEntity(carteAProjeter(deck, deckState, deckState.currentCardIndex));
                         break; // Projeter seulement le premier deck avec une carte active
                     }
                 }
