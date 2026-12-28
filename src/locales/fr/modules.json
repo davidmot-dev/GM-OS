@@ -3620,6 +3620,7 @@
         "verso_hint": "Retourner : verso du meneur, jamais projeté",
         "flip_card_tooltip": "Retourner la carte",
         "card_label": "Carte",
+        "texte_de_la_carte": "Texte de la carte, pour toi seul",
         "draw_pile_empty_hint": "Cliquer sur la pioche",
         "draw_btn": "Piocher",
         "discard_btn": "Défausser",

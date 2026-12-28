@@ -19,6 +19,7 @@ import { DeckInterpreter } from '../logic/DeckInterpreter';
 import { Panneau, Etiquette } from '../../../components/socle';
 import { gmToast } from '../../../stores/useToastStore';
 import FicheDeCarteDAction from './FicheDeCarteDAction';
+import { TexteDeLaCarte } from './TexteDeLaCarte';
 import GestesDuDestin from './GestesDuDestin';
 import GestesDuCosm from './GestesDuCosm';
 
@@ -287,6 +288,9 @@ const DeckPlayer: React.FC = () => {
                                         <p className="font-display text-base font-bold text-app-text">{nomDeLaCarte(activeState.currentCardIndex)}</p>
                                         <p className="text-ui-10 text-app-muted">{t(currentVersoUrl ? 'modules:session.deck_module.player.verso_hint' : 'modules:session.deck_module.player.flip_card_tooltip')}</p>
                                     </div>
+                                )}
+                                {activeDeck.importe && activeState.currentCardIndex !== null && (
+                                    <TexteDeLaCarte dossierId={activeDeck.importe.dossierId} index={activeState.currentCardIndex} />
                                 )}
                                 {/*
                                   **Décrire une carte d'Action d'avance** — Torg, 2026-10-13. Le même

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
-import { lancerGmOs, attendreLHydratation, CAMPAGNE_TEMOIN, type GmOsLance } from './lancerGmOs';
+import { lancerGmOs, attendreLHydratation, CAMPAGNE_TEMOIN, type GmOsLance, presenterLaTablette } from './lancerGmOs';
 import { fabriquerUnPdf } from './fabriquerUnPdf';
 
 /**
@@ -10,6 +10,7 @@ import { fabriquerUnPdf } from './fabriquerUnPdf';
  * T3 : ses images arrivent au poste du meneur et au serveur des tablettes ; le texte
  * des cartes, non. T6 : l'écran d'import, d'un PDF fabriqué aux paquets de la liste.
  */
+test.use({ channel: 'msedge', serviceWorkers: 'block' });
 let gmos: GmOsLance;
 let dossierId: string;
 
@@ -69,7 +70,7 @@ test('un PDF se lit, se trie et donne un paquet par catégorie', async () => {
         .useSessionOSStore.getState().setCurrentView('deck-library'));
     await page.getByTestId('fichiers-a-importer').setInputFiles({
         name: 'exploration.pdf', mimeType: 'application/pdf',
-        buffer: fabriquerUnPdf(['Dos', 'Port', 'Phare', 'Corde', 'Lampe', 'Pub']),
+        buffer: fabriquerUnPdf(['Dos', 'Port', 'Phare', 'Corde-7Q', 'Lampe-7Q', 'Pub']),
     });
 
     const vignette = (n: number) => page.getByRole('button', { name: new RegExp(`^Page ${n}(,|$)`) });
@@ -100,8 +101,41 @@ test('un PDF se lit, se trie et donne un paquet par catégorie', async () => {
     });
     expect(lus).toEqual([
         { nom: 'exploration · Lieux', cartes: 2, textes: ['Port', 'Phare'] },
-        { nom: 'exploration · Objets', cartes: 2, textes: ['Corde', 'Lampe'] },
+        { nom: 'exploration · Objets', cartes: 2, textes: ['Corde-7Q', 'Lampe-7Q'] },
     ]);
+});
+
+test('le texte d’une carte se lit au poste du meneur, et ne part ni aux tablettes ni à la projection', async ({ page: tablette }) => {
+    const trames: string[] = [];
+    tablette.on('websocket', ws => ws.on('framereceived', t => trames.push(String(t.payload))));
+    await presenterLaTablette(tablette, 'import-t8');
+    await tablette.goto(`http://127.0.0.1:${gmos.ports.sync}/?window=tablet&sync=${gmos.ports.sync}`);
+    await expect.poll(() => trames.length).toBeGreaterThan(0);
+
+    const page = gmos.fenetre;
+    const ligne = page.locator('[data-panneau]', { has: page.getByRole('heading', { name: 'exploration · Objets' }) });
+    // Ouvert aux joueurs : même alors, le texte reste au meneur.
+    await ligne.getByRole('button', { name: 'Meneur seul' }).click();
+    await ligne.getByRole('button', { name: 'Charger' }).click();
+    await page.getByRole('button', { name: /^Projeter sur/ }).first().click();
+    await page.getByRole('button', { name: /^Piocher$/ }).first().click();
+
+    const texte = page.getByRole('region', { name: 'Texte de la carte, pour toi seul' });
+    await expect(texte).toContainText(/(Corde|Lampe)-7Q/);
+    if (process.env.GMOS_CAPTURE_TEXTE) {
+        await texte.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(1_500); // la carte arrive en glissant
+        await page.screenshot({ path: process.env.GMOS_CAPTURE_TEXTE });
+    }
+
+    // Témoin : la carte projetée et la fiche du paquet sont bien arrivées à la tablette.
+    await expect.poll(() => trames.some(t => /paquets-importes(\/|%2F)[0-9a-f-]+(\/|%2F)card_/.test(t)), { timeout: 15_000 }).toBe(true);
+    await expect.poll(() => trames.some(t => t.includes('exploration · Objets'))).toBe(true);
+    expect(trames.filter(t => t.includes('-7Q'))).toEqual([]);
+    expect(await tablette.evaluate(() => document.body.innerText)).not.toContain('-7Q');
+    // Ni dans les magasins du meneur, d'où tout le reste part.
+    expect(await page.evaluate(() => JSON.stringify((window as never as { useSessionOSStore: { getState: () => object } })
+        .useSessionOSStore.getState()).includes('-7Q'))).toBe(false);
 });
 
 /** Le dossier d'images du paquet « exploration · Lieux », et sa copie de sauvegarde. */

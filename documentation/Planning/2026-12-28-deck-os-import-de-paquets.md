@@ -13,7 +13,7 @@ modules: ["Deck-OS"]
 > avec l'ancienne méthode, je voudrais que les 2 cohabite », puis « jusqu'aux joueurs, tu peux écrire
 > la spécification ».
 >
-> État : en cours, T1 à T7 faites le 28/12 — registre § 381.
+> État : en cours, T1 à T8 faites le 28/12 — registre § 381.
 
 Deux mots pour toute la suite : un paquet **manuel** est créé comme aujourd'hui, en indiquant un
 dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un PDF ou d'images.
@@ -283,8 +283,11 @@ David choisit le dessin avant tout code d'interface.
   purge du pilote. L'export d'un pilote laisse les paquets importés de côté et le dit, jusqu'à T10. Essais :
   `PaquetImporte.test.tsx`, `imagesDesPaquets.test.ts`, `detenteurs.test.ts`, `completudeDuBundle.test.ts`, et dans
   l'application : images rendues par la copie, puis effacées à la suppression
-- [ ] T8 · Le texte au poste du meneur — couvre C12 · essai : le texte s'affiche, et la charge envoyée
+- [x] T8 · Le texte au poste du meneur — couvre C12 · essai : le texte s'affiche, et la charge envoyée
   aux tablettes ne le contient pas · ⛔
+  — faite le 28/12 : `TexteDeLaCarte.tsx`, sous la carte tirée. Le texte reste dans l'état de cet écran, jamais
+  dans un magasin. Essais : `TexteDeLaCarte.test.tsx`, et `importDePaquet.spec.ts` : paquet ouvert aux joueurs,
+  carte projetée ; la carte arrive à une tablette, son texte dans aucun message
 - [ ] T9 · Jusqu'aux joueurs : tirer, projeter, donner, piocher depuis la tablette, redémarrer — couvre
   C10, C11, C13 · essai : bout en bout avec une page de tablette ; vraie tablette à essayer par David
 - [ ] T10 · L'archive du pilote, aller et retour — couvre C16, C17, C18 · essai :

@@ -445,6 +445,13 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**28/12/2026 — Deck-OS : le numéro d'une carte sans nom est décalé d'un à la projection et au journal.**
+Trouvé en faisant T8 du § 381, lu dans le code ; **non corrigé, non reproduit à l'écran**.
+- `drawCard` et `toggleProjection` (`deckSlice.ts`) écrivent `Carte #${card + 1}` quand le paquet commence
+  à 1. Or l'index commence déjà à 1 (`DeckInterpreter.initializeIndices`) : la carte n° 3 du poste s'annonce
+  « Carte #4 ». Paquets manuels et importés, seulement quand la carte n'a pas de nom.
+- **À faire** : écrire l'index tel quel, comme `useDeckPlayer` le fait déjà.
+
 **28/12/2026 — Une carte d'un paquet MANUEL projetée au Player Hub viserait une adresse introuvable.**
 Trouvé en faisant T3 du § 381 ; **non corrigé, non reproduit à l'écran**.
 - Quand le poste est sur le réseau local, `resolveToSendableUrl` transforme `assets/decks/…` en
@@ -18097,14 +18104,16 @@ repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusq
 - **T7 faite le 28/12** : marque « Importé », champs des images masqués, suppression et purge qui effacent les
   images (la copie reste), images disparues rendues au démarrage. Jusqu'à T10, l'export d'un pilote laisse
   les paquets importés de côté et le dit.
-- **Reste** : T8 à T11, après « GM-OS tourne-t-il ? ».
+- **T8 faite le 28/12** : le texte de la carte tirée se lit dans Deck-OS, au poste du meneur ; aucun message
+  reçu par une tablette ne le contient, carte projetée et paquet ouvert.
+- **Reste** : T9 à T11, après « GM-OS tourne-t-il ? ».
   À confirmer par David : le texte des cartes ne part pas dans l'archive du pilote.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 à T7 faites (l'import et la bibliothèque, à essayer par David) — 28/12/2026 | T8 : le texte de la carte au poste du meneur | — |
+| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 à T8 faites (à essayer par David) — 28/12/2026 | T9 : jusqu'aux joueurs, de bout en bout | — |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |
 | 314 | **Sous-site Torg Eternity** | §379 ; ✅ version24 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète et 24e carte ; 332 ressources et privé conformes sur .be, douze rendus Chromium1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
 | 313 | **Sous-site Pendragon** | §378 ; ✅ version 23 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète avec six registres et sept vues ; 23e carte, 318 ressources et privé conformes sur .be, douze rendus Chromium 1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |

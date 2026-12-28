@@ -3620,6 +3620,7 @@
         "verso_hint": "Flip: GM side, never projected",
         "flip_card_tooltip": "Flip card",
         "card_label": "Card",
+        "texte_de_la_carte": "Card text, for you only",
         "draw_pile_empty_hint": "Click on the draw pile",
         "draw_btn": "Draw",
         "discard_btn": "Discard",
