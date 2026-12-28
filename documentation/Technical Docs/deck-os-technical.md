@@ -21,7 +21,7 @@ Ce guide détaille les APIs, les structures de données et les services centraux
 Le store `deckSlice` expose les actions suivantes :
 
 - **`drawCard(deckId)`** : Calcule un index aléatoire parmi les `remainingIndices`, le déplace dans `discardedIndices`, et met à jour `currentCardIndex`.
-- **`discardCard(deckId)`** : Envoie la carte actuelle en défausse sans en tirer une nouvelle.
+- **`discardCard(deckId)`** : Envoie la carte actuelle en défausse sans en tirer une nouvelle. Paquet sans défausse (mode Oracle) : elle retourne dans la pioche, mélangée.
 - **`shuffleDeck(deckId)`** : Réinitialise la pioche en fusionnant `remainingIndices` et `discardedIndices`.
 
 - **`inverserLaCarte(deckId)`** : change le sens de la carte tirée ; une projection en cours suit.

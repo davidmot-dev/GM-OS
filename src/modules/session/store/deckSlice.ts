@@ -416,22 +416,15 @@ export const createDeckSlice: CreateurDeSlice<DeckSlice> = (set, get) => ({
     },
 
     discardCard: (deckId) => {
-        const state = get().deckStates[deckId];
         const deck = get().decks.find(d => d.id === deckId);
-        if (!state || state.currentCardIndex === null) return;
-
-        set((store) => ({
-            deckStates: {
-                ...store.deckStates,
-                [deckId]: {
-                    ...state,
-                    discardedIndices: deck?.useDiscard 
-                        ? [...state.discardedIndices, state.currentCardIndex as number]
-                        : state.discardedIndices,
-                    currentCardIndex: null
-                }
-            }
-        }));
+        get().appliquerAuPaquet(deckId, etat => {
+            const carte = etat.currentCardIndex;
+            if (carte === null) return etat;
+            // Sans défausse, elle retourne dans la pioche, comme au tirage suivant (`drawCard`).
+            return deck?.useDiscard
+                ? { ...etat, discardedIndices: [...etat.discardedIndices, carte], currentCardIndex: null }
+                : { ...etat, remainingIndices: DeckInterpreter.shuffle([...etat.remainingIndices, carte]), currentCardIndex: null };
+        });
     },
 
     shuffleDeck: (deckId) => {

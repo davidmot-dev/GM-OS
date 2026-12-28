@@ -101,6 +101,9 @@ Si vous atteignez la fin du deck ou si vous jouez avec un système de défausse 
 - Toutes les cartes de la défausse sont immédiatement remises dans la pioche.
 - Le compteur de cartes se réinitialise instantanément.
 
+En mode **Oracle** (à droite des boutons, à la place de **Standard**), le paquet n'a pas de défausse :
+**Défausser** remet la carte tirée dans la pioche, qui est remélangée.
+
 ---
 
 ## ⚙️ 5. Ajouter un paquet : deux méthodes

@@ -445,10 +445,11 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
-**28/12/2026 — Deck-OS, mode Oracle : « Défausser » fait disparaître la carte jusqu'au remélange.**
-Trouvé en faisant le § 382, lu dans le code ; **non corrigé, non reproduit à l'écran**.
-- Sur un paquet sans défausse, `discardCard` (`deckSlice.ts`) retire la carte tirée sans la ranger dans la
-  défausse ni la rendre à la pioche. « Remélanger » la fait revenir. À trancher avec David : la rendre à la pioche ?
+**28/12/2026 — Deck-OS, mode Oracle : « Défausser » faisait disparaître la carte jusqu'au remélange.**
+✅ **Corrigé le même jour** (David : *« corrige le défaut Oracle »*), à essayer par David. Trouvé en faisant le § 382,
+reproduit par un essai avant la correction (`defausserSansDefausse.test.ts`).
+- Sur un paquet sans défausse, `discardCard` (`deckSlice.ts`) retirait la carte tirée sans la ranger nulle part.
+  Elle retourne maintenant dans la pioche, mélangée. Une carte déjà perdue revient avec « Remélanger ».
 
 **28/12/2026 — Un paquet arrivé par l'archive d'un pilote ne se jouait pas.** ✅ **Corrigé le même jour**, à
 essayer par David. Trouvé par l'aller-retour de T10 (§ 381) ; touchait aussi les paquets manuels, depuis le 19/10.
