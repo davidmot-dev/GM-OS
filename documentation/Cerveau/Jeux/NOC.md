@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [NOC-2.6.0.gmos-driver](../../../Export%20Dirvers/corriges/NOC-2.6.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-NOC](../../User%20Guides/54-Jeu-NOC.md).
 - **Le guide des joueurs** : [10-Jeu-NOC](../../Player%20Guides/10-Jeu-NOC.md).
@@ -52,6 +54,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 314 · Consolidation NOC, Traveller et six campagnes de test — 03/12/2026
 - § 336 · Relecture du corpus de NOC contre le livre (18 sur 18) — 09/12/2026
 - § 372 · NOC en diaporama sur Les Mondes de Karic — lecteur PowerPoint OneDrive — 22/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

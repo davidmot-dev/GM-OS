@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Penombre-2.3.0.gmos-driver](../../../Export%20Dirvers/corriges/Penombre-2.3.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Penombre](../../User%20Guides/54-Jeu-Penombre.md).
 - **Le guide des joueurs** : [10-Jeu-Penombre](../../Player%20Guides/10-Jeu-Penombre.md).
@@ -19,6 +21,8 @@ tags: [cerveau, jeu]
 - **Les outils** du pilote, de la fiche et des captures : `outils/penombre`.
 
 ## Les dossiers de chantier
+
+- [Pénombre sur Les Mondes de Karic — bannière, préparation et publication](../../Planning/2026-12-26-karic-sites-penombre.md)
 
 - [2026-11-21-penombre-index-et-sommaire.md](../../Planning/2026-11-21-penombre-index-et-sommaire.md)
 - [2026-11-22-campagne-test-penombre.md](../../Planning/2026-11-22-campagne-test-penombre.md)
@@ -30,6 +34,9 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 
 - § 270 · Pénombre — pilote fini, corpus relu, fiche reliée — 22/11/2026
 - § 271 · Pénombre — le recompte de la réserve collégiale, pilote 2.1.0 — 22/11/2026
+- § 375 · Pénombre — bannière et proposition de sous-site — 26/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

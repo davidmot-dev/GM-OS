@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Delta-Green-2.3.0.gmos-driver](../../../Export%20Dirvers/corriges/Delta-Green-2.3.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Delta-Green](../../User%20Guides/54-Jeu-Delta-Green.md).
 - **Le guide des joueurs** : [10-Jeu-Delta-Green](../../Player%20Guides/10-Jeu-Delta-Green.md).
@@ -42,6 +44,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 249 · Delta Green — les cinq suites du pilote 2.1.0 — 13/11/2026
 - § 275 · Delta Green finalisé — corpus relu 18/18, catalogue refait depuis le livre — 24/11/2026
 - § 370 · Sous-site Delta Green — Cloudflare — 21/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Shadowrun-Anarchy-2.3.0.gmos-driver](../../../Export%20Dirvers/corriges/Shadowrun-Anarchy-2.3.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Shadowrun-Anarchy](../../User%20Guides/54-Jeu-Shadowrun-Anarchy.md).
 - **Le guide des joueurs** : [10-Jeu-Shadowrun-Anarchy](../../Player%20Guides/10-Jeu-Shadowrun-Anarchy.md).
@@ -43,6 +45,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 211 · Shadowrun Anarchy — SR-A1, SR-A2 et SR-A3 — 04/11/2026
 - § 212 · Shadowrun Anarchy — SR-A4, SR-A5 et SR-A6 — 04/11/2026
 - § 213 · Clip Playwright — nouveautés de Shadowrun Anarchy — 04/11/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

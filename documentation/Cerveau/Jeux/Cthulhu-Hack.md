@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Cthulhu-Hack-1.5.0.gmos-driver](../../../Export%20Dirvers/corriges/Cthulhu-Hack-1.5.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Cthulhu-Hack](../../User%20Guides/54-Jeu-Cthulhu-Hack.md).
 - **Le guide des joueurs** : [10-Jeu-Cthulhu-Hack](../../Player%20Guides/10-Jeu-Cthulhu-Hack.md).
@@ -39,6 +41,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 226 · Clip Playwright — Cthulhu Hack — 06/11/2026
 - § 335 · Relecture du corpus de Cthulhu Hack contre le livre (18 sur 18) — 09/12/2026
 - § 337 · Les écarts des pilotes portés aux pilotes ; doublon de Cthulhu Hack ; *Gangs du Karst* — 09/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

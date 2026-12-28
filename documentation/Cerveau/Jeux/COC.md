@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [COC-2.3.0.gmos-driver](../../../Export%20Dirvers/corriges/COC-2.3.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-COC](../../User%20Guides/54-Jeu-COC.md).
 - **Le guide des joueurs** : [10-Jeu-COC](../../Player%20Guides/10-Jeu-COC.md).
@@ -49,6 +51,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 224 · COC : le catalogue d'équipement depuis le livre ; la Forge et les tableaux — 06/11/2026
 - § 227 · Clip Playwright — COC et joueur tactile — 06/11/2026
 - § 324 · Relecture des corpus : Torg en entier, deux fiches de Blade Runner, une de COC — 06/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

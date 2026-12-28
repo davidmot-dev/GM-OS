@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Symbaroum-2.1.0.gmos-driver](../../../Export%20Dirvers/corriges/Symbaroum-2.1.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Symbaroum](../../User%20Guides/54-Jeu-Symbaroum.md).
 - **Le guide des joueurs** : [10-Jeu-Symbaroum](../../Player%20Guides/10-Jeu-Symbaroum.md).
@@ -44,6 +46,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 166 · Symbaroum — finir le pilote (S0, S2, S4 à S9) — 23/10/2026
 - § 172 · Corpus de Symbaroum relu en entier — 24/10/2026
 - § 222 · Clip Playwright — Symbaroum — 06/11/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

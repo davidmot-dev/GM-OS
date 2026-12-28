@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Nephilim-2.2.0.gmos-driver](../../../Export%20Dirvers/corriges/Nephilim-2.2.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Nephilim](../../User%20Guides/54-Jeu-Nephilim.md).
 - **Le guide des joueurs** : [10-Jeu-Nephilim](../../Player%20Guides/10-Jeu-Nephilim.md).
@@ -46,6 +48,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 204 · NP-C2 / NP-C3 — anciennes fiches, droits et variantes — 03/11/2026
 - § 216 · Clip Playwright — mécanismes de Nephilim — 05/11/2026
 - § 333 · Relecture du corpus de Nephilim contre le livre et l'errata (21 sur 21) — 08/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

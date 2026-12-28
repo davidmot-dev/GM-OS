@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Crimes-1.1.0.gmos-driver](../../../Export%20Dirvers/corriges/Crimes-1.1.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Crimes](../../User%20Guides/54-Jeu-Crimes.md).
 - **Le guide des joueurs** : [10-Jeu-Crimes](../../Player%20Guides/10-Jeu-Crimes.md).
@@ -43,6 +45,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 217 · Clip Playwright — mécanismes de Crimes — 06/11/2026
 - § 272 · Crimes 2 — vidéo explicative sur Les Heures rayées — 23/11/2026
 - § 281 · Crimes, Dune et Star Trek — les chiffres des fiches HTML lisibles — 27/11/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

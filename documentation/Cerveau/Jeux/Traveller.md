@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Traveller-2.4.0.gmos-driver](../../../Export%20Dirvers/corriges/Traveller-2.4.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Traveller](../../User%20Guides/54-Jeu-Traveller.md).
 - **Le guide des joueurs** : [10-Jeu-Traveller](../../Player%20Guides/10-Jeu-Traveller.md).
@@ -20,6 +22,8 @@ tags: [cerveau, jeu]
 - **La campagne de recette** : [2026-11-27-campagne-test-traveller.md](../../Planning/2026-11-27-campagne-test-traveller.md).
 
 ## Les dossiers de chantier
+
+- [Traveller sur Les Mondes de Karic — bannière et publication](../../Planning/2026-12-26-karic-sites-traveller.md)
 
 - [2026-11-27-traveller-depenses-et-durees.md](../../Planning/2026-11-27-traveller-depenses-et-durees.md)
 - [2026-11-27-traveller-fiche-initiative-psi-rads.md](../../Planning/2026-11-27-traveller-fiche-initiative-psi-rads.md)
@@ -49,6 +53,9 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 295 · Traveller — vidéo des cinq ateliers du vaisseau — 30/11–01/12/2026
 - § 314 · Consolidation NOC, Traveller et six campagnes de test — 03/12/2026
 - § 339 · Relecture du corpus *Garde Haute* de Traveller (20 sur 20) ; SRD 2d20 et YZE relus le 13/12 — 09/12/2026
+- § 374 · Traveller — sous-site des Mondes de Karic — 26/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

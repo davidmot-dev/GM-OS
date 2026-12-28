@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Argyropee-2.2.0.gmos-driver](../../../Export%20Dirvers/corriges/Argyropee-2.2.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Argyropee](../../User%20Guides/54-Jeu-Argyropee.md).
 - **Le guide des joueurs** : [10-Jeu-Argyropee](../../Player%20Guides/10-Jeu-Argyropee.md).
@@ -31,6 +33,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 239 · Argyropée — Exubérance, Faveur divine, Guigne, magie, PNJ — pilote 2.1.0 — 09/11/2026
 - § 240 · Campagne de recette Argyropée — Les Comptes de la marée — 09/11/2026
 - § 245 · Argyropée — les deux écarts de combat corrigés : santé sous zéro, d10 d'initiative — 12/11/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

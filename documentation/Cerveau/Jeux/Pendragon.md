@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Pendragon-2.5.0.gmos-driver](../../../Export%20Dirvers/corriges/Pendragon-2.5.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Pendragon](../../User%20Guides/54-Jeu-Pendragon.md).
 - **Le guide des joueurs** : [10-Jeu-Pendragon](../../Player%20Guides/10-Jeu-Pendragon.md).
@@ -21,6 +23,8 @@ tags: [cerveau, jeu]
 
 ## Les dossiers de chantier
 
+- [Pendragon — bannière et publication du sous-site](../../Planning/2026-12-27-karic-sites-pendragon.md)
+
 - [2026-12-02-ecurie-pendragon.md](../../Planning/2026-12-02-ecurie-pendragon.md)
 - [2026-12-03-elevage-pendragon.md](../../Planning/2026-12-03-elevage-pendragon.md)
 - [2026-12-03-modules-pendragon-m1-m3.md](../../Planning/2026-12-03-modules-pendragon-m1-m3.md)
@@ -30,6 +34,8 @@ tags: [cerveau, jeu]
 ## Dans le [registre](../../Planning/2026-08-23-chantiers-gares.md)
 
 Les sections qui en parlent (titre seulement ; l'état est dans la section).
+
+- § 378 · Pendragon — bannière et proposition de sous-site — 27/12/2026
 
 - § 296 · Pendragon — le tableau de bord qui tombait, puis le pilote fini — 02/12/2026
 - § 297 · Pendragon — le combat et la santé, pilote 2.1.0 — 02/12/2026
@@ -49,6 +55,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 311 · Pendragon — modules PDR-M4 à M6 — 03/12/2026
 - § 312 · Pendragon — l'élevage des chevaux — 03/12/2026
 - § 313 · Pendragon — l'armure des chevaux (table 10.7) — 03/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Dune-2.1.0.gmos-driver](../../../Export%20Dirvers/corriges/Dune-2.1.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Dune](../../User%20Guides/54-Jeu-Dune.md).
 - **Le guide des joueurs** : [10-Jeu-Dune](../../Player%20Guides/10-Jeu-Dune.md).
@@ -42,6 +44,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 182 · Campagnes de recette — Dune, Maison et cinq arènes — 26/10/2026
 - § 218 · Clip Playwright — Dune, mécanismes et module — 06/11/2026
 - § 281 · Crimes, Dune et Star Trek — les chiffres des fiches HTML lisibles — 27/11/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Barbarians-of-Lemuria-2.1.0.gmos-driver](../../../Export%20Dirvers/corriges/Barbarians-of-Lemuria-2.1.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Barbarians-of-Lemuria](../../User%20Guides/54-Jeu-Barbarians-of-Lemuria.md).
 - **Le guide des joueurs** : [10-Jeu-Barbarians-of-Lemuria](../../Player%20Guides/10-Jeu-Barbarians-of-Lemuria.md).
@@ -32,6 +34,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 
 - § 184 · Barbarians of Lemuria fini — pilote 2.0.0, moteur de fiches 19 — 27/10/2026
 - § 229 · Clip Playwright — Barbarians of Lemuria et joueur tactile — 06/11/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Reve-de-Dragon-2.2.0.gmos-driver](../../../Export%20Dirvers/corriges/Reve-de-Dragon-2.2.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Reves-de-Dragons](../../User%20Guides/54-Jeu-Reves-de-Dragons.md).
 - **Le guide des joueurs** : [10-Jeu-Reves-de-Dragons](../../Player%20Guides/10-Jeu-Reves-de-Dragons.md).
@@ -52,6 +54,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 181 · Campagnes de recette — Rêve de Dragon, TMR et Table-OS — 26/10/2026
 - § 221 · Clip Playwright — Rêve de Dragon et TMR — 06/11/2026
 - § 334 · Relecture du corpus de Rêve de Dragon contre le livre (16 sur 16) — 08/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

@@ -11,6 +11,10 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
+- **Le sous-site Karic** : [nouvelle bannière et publication](../../Planning/2026-12-27-karic-sites-torg.md).
+
 - **Le pilote**, dernier corrigé : [Torg-Eternity-2.1.0.gmos-driver](../../../Export%20Dirvers/corriges/Torg-Eternity-2.1.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Torg](../../User%20Guides/54-Jeu-Torg.md).
 - **Le guide des joueurs** : [10-Jeu-Torg](../../Player%20Guides/10-Jeu-Torg.md).
@@ -42,6 +46,10 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 274 · Degenesis prouvé, distributions de Torg, § 199 soldé — 24/11/2026
 - § 324 · Relecture des corpus : Torg en entier, deux fiches de Blade Runner, une de COC — 06/12/2026
 - § 332 · Clock-OS suit le Cosm en cours de Torg (livré) — 08/12/2026
+
+- § 379 · Torg Eternity — bannière et proposition de sous-site — 27/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

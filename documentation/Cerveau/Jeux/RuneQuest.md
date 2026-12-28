@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [RuneQuest-2.8.0.gmos-driver](../../../Export%20Dirvers/corriges/RuneQuest-2.8.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-RuneQuest](../../User%20Guides/54-Jeu-RuneQuest.md).
 - **Le guide des joueurs** : [10-Jeu-RuneQuest](../../Player%20Guides/10-Jeu-RuneQuest.md).
@@ -46,6 +48,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 319 · RuneQuest — possession et exorcisme — 05/12/2026
 - § 320 · RuneQuest — la saison, entre les aventures — 05/12/2026
 - § 325 · RuneQuest — le bestiaire des esprits (livré, essai validé par David le 20/12/2026) — 06/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Blade-Runner-2.3.0.gmos-driver](../../../Export%20Dirvers/corriges/Blade-Runner-2.3.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Blade-Runner](../../User%20Guides/54-Jeu-Blade-Runner.md).
 - **Le guide des joueurs** : [10-Jeu-Blade-Runner](../../Player%20Guides/10-Jeu-Blade-Runner.md).
@@ -37,6 +39,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 174 · Blade Runner fini — pilote 2.0.0, 24/10/2026
 - § 230 · Clip Playwright — Blade Runner et joueur tactile — 07/11/2026
 - § 324 · Relecture des corpus : Torg en entier, deux fiches de Blade Runner, une de COC — 06/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

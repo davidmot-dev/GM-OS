@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Degenesis-2.4.0.gmos-driver](../../../Export%20Dirvers/corriges/Degenesis-2.4.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Degenesis](../../User%20Guides/54-Jeu-Degenesis.md).
 - **Le guide des joueurs** : [10-Jeu-Degenesis](../../Player%20Guides/10-Jeu-Degenesis.md).
@@ -36,6 +38,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 209 · Degenesis DEG-A5 et DEG-A6 — Sporulation, Brûlure et adversaires sans fiche — 04/11/2026
 - § 225 · Clip Playwright — Degenesis — 06/11/2026
 - § 274 · Degenesis prouvé, distributions de Torg, § 199 soldé — 24/11/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

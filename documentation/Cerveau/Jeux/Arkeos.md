@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Arkeos-2.1.0.gmos-driver](../../../Export%20Dirvers/corriges/Arkeos-2.1.0.gmos-driver) (à réimporter par la Forge). Le 2.0.0 est conservé pour la première recette historique.
 - **La campagne de recette** (Codex) : [La Boussole des marées — révision 2.1.0](../../Planning/2026-12-18-recette-arkeos-210.md), [première livraison 2.0.0](../../Planning/2026-12-18-campagne-recette-arkeos.md).
 - **La vidéo explicative** : [Miser et affronter — livraison et reprise](../../Planning/2026-12-18-video-arkeos-preparation.md), MP4 17 min 41 s, six chapitres ; visionnage humain continu restant à faire.
@@ -30,6 +32,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 361 · Arkeos 2.1.0 — « Affronter » dans Combat-OS, l'Archétype qui pose les Traits, le Souvenir qui prend son point d'Intrigue, « Miser » — 18/12/2026
 - § 362 · La recette d'Arkeos refaite pour le pilote 2.1.0 — 18/12/2026
 - § 363 · Vidéo Arkeos : miser et affronter — 18/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 

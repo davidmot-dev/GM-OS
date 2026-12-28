@@ -21,6 +21,25 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 
 ## Les dossiers de chantier
 
+- [État et reprise — 28/12/2026](2026-12-28-etat-et-reprise.md).
+- [Présentations OneDrive — publication sur tous les univers](2026-12-28-karic-presentations-tous-les-univers.md).
+
+- [Torg Eternity — nouvelle bannière et publication du sous-site](2026-12-27-karic-sites-torg.md).
+
+- [Pendragon — nouvelle bannière et publication du sous-site](2026-12-27-karic-sites-pendragon.md).
+
+- [Maléfices — nouvelle bannière et publication du sous-site](2026-12-27-karic-sites-malefices.md).
+
+- [Vampire — nouvelle bannière et publication du sous-site](2026-12-27-karic-sites-vampire.md).
+
+- [État et reprise — 27/12/2026](2026-12-27-etat-et-reprise.md).
+
+- [Pénombre — nouvelle bannière et proposition de sous-site](2026-12-26-karic-sites-penombre.md).
+
+- [Traveller sur Les Mondes de Karic — bannière et publication](2026-12-26-karic-sites-traveller.md).
+
+- [État et reprise — 26/12/2026](2026-12-26-etat-et-reprise.md).
+
 - [Alien — importer et exporter les plans du détecteur M314](2026-12-22-alien-detecteur-import-export-des-plans.md).
 
 - [Pupitre du détecteur M314 — réagencement, prompt Stitch](2026-12-22-alien-pupitre-m314-prompt-stitch.md).

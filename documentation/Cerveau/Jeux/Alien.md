@@ -11,6 +11,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **La présentation sur le site Karic** : [publication commune OneDrive](../../Planning/2026-12-28-karic-presentations-tous-les-univers.md).
+
 - **Le pilote**, dernier corrigé : [Alien-1.13.0.gmos-driver](../../../Export%20Dirvers/corriges/Alien-1.13.0.gmos-driver) (à réimporter par la Forge).
 - **Le manuel du meneur** : [54-Jeu-Alien](../../User%20Guides/54-Jeu-Alien.md).
 - **Le guide des joueurs** : [10-Jeu-Alien](../../Player%20Guides/10-Jeu-Alien.md).
@@ -72,6 +74,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 277 · Le M314 en paysage sur la tablette de la table — 25/11/2026
 - § 326 · Alien — la colonie de *Building Better Worlds* (livrée, essai validé par David le 20/12/2026) — 06/12/2026
 - § 373 · Alien — importer et exporter les plans du détecteur M314 — 22/12/2026
+
+- § 380 · Présentations OneDrive — tous les sous-sites — 28/12/2026
 
 ## Les pièges propres au jeu
 
