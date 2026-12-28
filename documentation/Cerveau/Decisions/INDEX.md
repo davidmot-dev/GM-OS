@@ -79,6 +79,11 @@ Et le 25/09 ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 120) : 
 4. **Un don se demande** : le destinataire accepte ou refuse (les objets d'inventaire suivent le rail inverse, le meneur approuve).
 5. **Les paquets sont fermés aux joueurs par défaut**, ouverts un par un.
 
+Et le 28/12/2026, sur l'import d'un paquet ([spécification](../../Planning/2026-12-28-deck-os-import-de-paquets.md), registre § 381) :
+« je veux pouvoir continuer à créer des deck avec l'ancienne méthode, je voudrais que les 2 cohabite »,
+et l'import va « jusqu'aux joueurs ». Un paquet par catégorie ; le texte des cartes reste au poste du
+meneur ; l'export du pilote emporte les images.
+
 ## La Forge de campagne — deux décisions structurelles (août 2026)
 
 1. **On n'extrait pas les règles d'une campagne** : le pilote appartient au jeu ; une règle propre à une aventure va en fiche sous `campaignPath`, que seul l'Oracle cite.

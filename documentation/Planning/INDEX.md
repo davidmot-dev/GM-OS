@@ -22,6 +22,7 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 ## Les dossiers de chantier
 
 - [État et reprise — 28/12/2026](2026-12-28-etat-et-reprise.md).
+- [Deck-OS — importer un paquet depuis un PDF ou des images](2026-12-28-deck-os-import-de-paquets.md) : la spécification.
 - [Présentations OneDrive — publication sur tous les univers](2026-12-28-karic-presentations-tous-les-univers.md).
 
 - [Torg Eternity — nouvelle bannière et publication du sous-site](2026-12-27-karic-sites-torg.md).

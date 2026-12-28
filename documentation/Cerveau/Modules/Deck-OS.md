@@ -41,12 +41,15 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 
 - § 60 · ⛔ La tablette offrait les paquets d'un autre jeu (2026-09-14)
 - § 231 · Torg Eternity — Atouts, échanges, Lois et Sbires — 07/11/2026
+- § 381 · Deck-OS — importer un paquet depuis un PDF ou des images (spécifié) — 28/12/2026
 
 ## Les pièges
 
 - Cinq décisions de David (quatrième tas, le paquet détient la vérité…) : voir les [décisions](../Decisions/INDEX.md).
 - Trois couches d'autorisation : « réservé aux rôles » signalait une déclaration oubliée, pas un refus à tort.
 - La liste « Donner à » du meneur ne filtre **pas** par connexion, exprès. Un paquet se filtre par jeu **et** par ouverture : règle unique dans `paquetsDuJeu.ts` ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 60).
+- Les fiches de **tous** les paquets partent aux tablettes, fermés compris : rien de secret dans `cardMetadata` (§ 381).
+- Le formulaire d'un paquet renvoie **tous** ses champs : comparer avant de remettre à zéro, ne pas se fier à la présence d'un champ (28/12, `updateDeck`).
 - Torg : rôles `action` et `destin` ; la carte d'Action se décrit une fois.
 
 ## Toutes ses notes

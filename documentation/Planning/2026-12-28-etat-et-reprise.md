@@ -26,4 +26,12 @@ Au début de la version25, une première lecture du domaine mélangeait les anci
 
 Le compteur de diapositives peut être prêt avant le dessin : attendre une capture effectivement peinte. NOC doit rester intact, et les pages autonomes ont besoin des styles du lecteur. « Les Blade Runners » est une page de personnages, pas l’entrée L’univers. Aucun src/electron, pilote, donnée personnelle, paquet, service ou Git d’écriture touché.
 
+## Suite du 28/12 — Deck-OS, import de paquets (Claude Code)
+
+Spécification écrite, son code pas commencé : [importer un paquet depuis un PDF ou des images](2026-12-28-deck-os-import-de-paquets.md), registre
+§ 381. Deux défauts du Deck-OS actuel corrigés, à essayer par
+David (§ 1 bis du registre) : modifier un paquet reprenait les mains des joueurs, supprimer ne demandait
+rien. **Reprendre** par T1, sur le feu vert de
+David et après « GM-OS tourne-t-il ? ».
+
 Related: [veille](2026-12-27-etat-et-reprise.md) · [registre](2026-08-23-chantiers-gares.md)
