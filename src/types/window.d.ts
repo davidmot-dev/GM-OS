@@ -593,6 +593,8 @@ declare global {
              * @param filePath - Chemin du fichier .gmos à importer
              */
             importBundle: (filePath: string) => Promise<import('../modules/system/archive/nexus.types').NexusImportRaw>;
+            /** Pose les images des paquets importés de l'archive. `neufs` : dossiers nés ici ; `refuses` : illisibles. */
+            poserLesPaquets: (filePath: string, paquets: { dossierId: string; cartes: number }[]) => Promise<{ neufs: string[]; refuses: string[] }>;
             /** Ouvre un sélecteur de fichier pour choisir le chemin d'export. */
             selectExportPath: (bundleType?: 'campaign' | 'driver' | 'medias') => Promise<string | null>;
             /** Ouvre un sélecteur de fichier pour choisir un bundle .gmos à importer. */

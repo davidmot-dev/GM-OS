@@ -3792,7 +3792,7 @@
         "log_title": "nexus.log",
         "initialization": "Initialization...",
         "auto_close": "Automatic closing in 3 seconds...",
-        "bilan_title": "What came in",
+        "bilan_title": "Summary",
         "close": "Close",
         "close_in": "Close — closing automatically in {{count}} s",
         "close_paused": "Close — automatic closing paused",
@@ -3819,8 +3819,6 @@
       "messages": {
         "export_cancelled": "Export cancelled by user.",
         "export_scraping": "Extracting campaign data...",
-        "paquets_importes_laisses_one": "1 imported deck is not in the archive: its images cannot travel yet.",
-        "paquets_importes_laisses_other": "{{count}} imported decks are not in the archive: their images cannot travel yet.",
         "driver_scraping": "Extracting system data...",
         "media_transfer": "Transferring {{count}} media file(s)...",
         "media_transferred": "Media transferred: {{current}}/{{total}}",

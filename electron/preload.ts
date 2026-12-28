@@ -674,6 +674,8 @@ contextBridge.exposeInMainWorld('appBridge', {
             assetRefs: string[]
         ) => ipcRenderer.invoke('nexus:export-bundle', contextId, outputPath, stateJson, manifestJson, assetRefs),
         importBundle: (filePath: string) => ipcRenderer.invoke('nexus:import-bundle', filePath),
+        poserLesPaquets: (filePath: string, paquets: { dossierId: string; cartes: number }[]): Promise<{ neufs: string[]; refuses: string[] }> =>
+            ipcRenderer.invoke('nexus:poser-paquets', filePath, paquets),
     }
 })
 

@@ -190,6 +190,69 @@ export async function remettreEnPlace(cites: string[]): Promise<{ remis: string[
     return bilan;
 }
 
+/** Les images d'un paquet de `cartes` cartes : le dos et chaque face, jamais les textes. */
+function imagesAttendues(cartes: number): string[] {
+    if (!Number.isInteger(cartes) || cartes < 1 || cartes > 9999) throw new Error('Nombre de cartes invalide.');
+    return ['back.webp', ...Array.from({ length: cartes }, (_, i) => `card_${i + 1}.webp`)];
+}
+
+/**
+ * Copie les images d'un paquet dans un dossier d'archive, **sans `textes.json`** : le
+ * texte reste au meneur. Rend leur poids, ou `null` si une image manque partout.
+ */
+export async function copierPourLArchive(dossierId: string, cartes: number, vers: string): Promise<number | null> {
+    const dossier = dossierDe(racine(), dossierId);
+    const noms = imagesAttendues(cartes);
+    await remettreEnPlace([dossierId]);
+    for (const nom of noms) if (!await fs.pathExists(path.join(dossier, nom))) return null;
+    let octets = 0;
+    await fs.ensureDir(vers);
+    for (const nom of noms) {
+        await fs.copyFile(path.join(dossier, nom), path.join(vers, nom));
+        octets += (await fs.stat(path.join(vers, nom))).size;
+    }
+    return octets;
+}
+
+/**
+ * Pose les images d'un paquet venu d'une archive ; rend `true` si le dossier est né ici.
+ *
+ * ⛔ Ce que ce poste possède déjà passe d'abord, copie de sauvegarde comprise :
+ * l'archive n'a pas les textes. Réimporter un pilote purgé sans cela écrirait des
+ * textes vides par-dessus leur dernière copie.
+ */
+export async function poserDepuisUneArchive(
+    dossierId: string, cartes: number, lire: (nom: string) => Uint8Array | null,
+): Promise<boolean> {
+    const dossier = dossierDe(racine(), dossierId);
+    const noms = imagesAttendues(cartes);
+    const dejaLa = await fs.pathExists(dossier);
+    await remettreEnPlace([dossierId]);
+    const presents = await fs.pathExists(dossier) ? await fs.readdir(dossier) : [];
+    const manquants = noms.filter(nom => !presents.includes(nom));
+    if (manquants.length === 0) return !dejaLa;
+
+    const provisoire = dossierDe(provisoires(), dossierId);
+    try {
+        await fs.emptyDir(provisoire);
+        for (const nom of manquants) {
+            const octets = lire(nom);
+            if (!octets) throw new Error(`Image absente de l'archive : ${nom}`);
+            await ecrireUneImage(dossierId, nom, octets);
+        }
+        if (presents.length === 0) {
+            await fs.remove(dossier); // vide, il gênerait le renommage
+            await cloreUnImport([{ dossierId, textes: Array.from({ length: cartes }, () => '') }]);
+        } else {
+            await fs.copy(provisoire, dossier, { overwrite: false });
+            await remettreEnPlace([dossierId]); // complète la copie de sauvegarde
+        }
+        return !dejaLa;
+    } finally {
+        await abandonnerUnImport([dossierId]);
+    }
+}
+
 /** Les canaux, réservés à la fenêtre du meneur : le texte des cartes ne doit pas atteindre le hub. */
 export function enregistrerLesPaquetsImportes(estLeMeneur: (event: IpcMainInvokeEvent) => boolean): void {
     const exposer = <A extends unknown[], R>(canal: string, geste: (...args: A) => Promise<R>) =>

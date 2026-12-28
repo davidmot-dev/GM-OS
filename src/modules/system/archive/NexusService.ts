@@ -83,6 +83,8 @@ import type {
     Clue,
 } from '../../session/store/types';
 import type { DeckManifest } from '../../session/store/types';
+import { DeckInterpreter } from '../../session/logic/DeckInterpreter';
+import { effacerLesImages } from '../../session/import/imagesDesPaquets';
 import { useMapStore } from '../../map/useMapStore';
 import { echelleDeLaCarte, echellesAEmporter, registreApresImport } from '../../map/echelle/registreDesEchelles';
 
@@ -397,10 +399,10 @@ export class NexusService {
           définitions seulement — les images sont livrées avec l'application.
           Les paquets universels n'appartiennent à aucun jeu : ils restent.
 
-          Un paquet importé reste aussi, tant que l'archive ne sait pas emporter ses
-          images (registre § 381, T10) : il arriverait vide. L'export le dit.
+          Un paquet importé part avec ses images, que le pont copie depuis le
+          disque (registre § 381, T10). Le texte de ses cartes reste au meneur.
         */
-        const paquets = (store.decks ?? []).filter((d: DeckManifest) => d.systemId === driverId && !d.importe);
+        const paquets = (store.decks ?? []).filter((d: DeckManifest) => d.systemId === driverId);
 
         return {
             gameDriver,
@@ -1227,10 +1229,11 @@ export class NexusService {
             );
 
             if (result.success) {
-                this.emitProgress('done', 100, i18next.t('modules:system.nexus.messages.export_success'));
+                const bilan = this.bilanDesPaquetsPartis(result.paquetsImportes);
+                if (bilan) this.consignerLeBilan(bilan);
+                this.emitProgress('done', 100, i18next.t('modules:system.nexus.messages.export_success'), bilan && { bilan });
                 gmToast(`${i18next.t('modules:system.nexus.messages.export_success')} : ${state.gameDriver.name}.gmos-driver`, 'success');
-                const laisses = (useSessionOSStore.getState().decks ?? []).filter((d: DeckManifest) => d.systemId === driverId && d.importe).length;
-                if (laisses) gmToast(i18next.t('modules:system.nexus.messages.paquets_importes_laisses', { count: laisses }), 'warning');
+                return bilan ? { ...result, bilan } : result;
             } else {
                 this.emitProgress('error', 0, result.error ?? i18next.t('modules:system.nexus.messages.unknown_error'));
                 gmToast(i18next.t('modules:system.nexus.messages.export_error'), 'error');
@@ -1244,6 +1247,43 @@ export class NexusService {
             gmToast(`Export driver échoué : ${message}`, 'error');
             return { success: false, missingAssets: [], error: message };
         }
+    }
+
+    /** Ce que l'export d'un pilote dit de ses paquets importés — rien s'il n'en a pas. */
+    private bilanDesPaquetsPartis(paquets: NexusExportResult['paquetsImportes']): string[] | undefined {
+        if (!paquets) return undefined;
+        const mo = Math.max(0.1, paquets.octets / 1024 / 1024).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+        return [
+            ...(paquets.nombre ? [
+                `Paquets importés : ${paquets.nombre} dans l'archive, images comprises (${mo} Mo). Le texte de leurs cartes reste sur ce poste.`,
+                "Si ces cartes viennent d'un produit acheté, garde cette archive pour toi.",
+            ] : []),
+            ...(paquets.sansImages.length ? [
+                `⚠️ ${paquets.sansImages.length} paquet(s) importé(s) laissé(s) de côté, images introuvables : ${paquets.sansImages.join(', ')}.`,
+            ] : []),
+        ];
+    }
+
+    /**
+     * **Pose les images des paquets importés qui entrent** — registre § 381, T10.
+     * Un paquet dont les images sont illisibles n'entre pas, et `ecartes` le nomme.
+     * Une archive sans paquet importé n'appelle rien.
+     */
+    private async poserLesPaquets(filePath: string, state: NexusDriverState): Promise<{
+        state: NexusDriverState; neufs: DeckManifest[]; ecartes: string[]; entres: number;
+    }> {
+        const dejaLa = new Set((useSessionOSStore.getState().decks ?? []).map((d: DeckManifest) => d.id));
+        const entrants = (state.paquets ?? []).filter(p => p.importe && !dejaLa.has(p.id));
+        if (entrants.length === 0) return { state, neufs: [], ecartes: [], entres: 0 };
+        const { neufs, refuses } = await window.appBridge!.nexus!.poserLesPaquets(
+            filePath, entrants.map(p => ({ dossierId: p.importe!.dossierId, cartes: p.cardCount })));
+        const ecartes = entrants.filter(p => refuses.includes(p.importe!.dossierId));
+        return {
+            state: { ...state, paquets: state.paquets!.filter(p => !ecartes.includes(p)) },
+            neufs: entrants.filter(p => neufs.includes(p.importe!.dossierId)),
+            ecartes: ecartes.map(p => p.name),
+            entres: entrants.length - ecartes.length,
+        };
     }
 
     // ─────────────────────────────────────────────
@@ -1621,6 +1661,7 @@ export class NexusService {
                qui echoue a mi-chemin ne doit pas laisser la moitie d'un jeu. */
             gabarits: [...useBestiaireStore.getState().gabarits],
             decks: store.decks ? [...store.decks] : [],
+            deckStates: store.deckStates ?? {},
         };
 
         try {
@@ -1651,10 +1692,22 @@ export class NexusService {
                 const dejaLa = new Set(decks.map((d: DeckManifest) => d.id));
                 const paquetsNeufs = (state.paquets ?? []).filter(p => !dejaLa.has(p.id));
 
+                /* L'état d'un paquet ne voyage pas, mais sans pioche il ne se joue pas :
+                   le lecteur disait « Aucun paquet configuré » (28/12/2026). Un paquet du
+                   poste entré ainsi avant cette date reçoit la sienne ; les autres la gardent. */
+                const pioches = { ...s.deckStates };
+                for (const p of [...paquetsNeufs, ...decks.filter(d => d.systemId === driverId && !s.deckStates?.[d.id])]) {
+                    pioches[p.id] = {
+                        deckId: p.id, remainingIndices: DeckInterpreter.initializeIndices(p),
+                        discardedIndices: [], currentCardIndex: null, enMain: [],
+                    };
+                }
+
                 return {
                     customGameDrivers: updatedDrivers,
                     customSheetTemplates: updatedTemplates,
                     ...(paquetsNeufs.length ? { decks: [...decks, ...paquetsNeufs] } : {}),
+                    deckStates: pioches,
                 };
             });
             /*
@@ -1688,6 +1741,7 @@ export class NexusService {
                 customGameDrivers: previousState.customGameDrivers,
                 customSheetTemplates: previousState.customSheetTemplates,
                 decks: previousState.decks,
+                deckStates: previousState.deckStates,
             });
             useBestiaireStore.setState({ gabarits: previousState.gabarits });
             throw err;
@@ -2048,7 +2102,15 @@ export class NexusService {
 
                 this.emitProgress('injecting', 85, 'Injection dans la base de données système...');
                 const decksAvant = new Set((useSessionOSStore.getState().decks ?? []).map((d: DeckManifest) => d.id));
-                this.injectDriverState(finalState);
+                const poses = await this.poserLesPaquets(filePath, finalState);
+                finalState = poses.state;
+                try {
+                    this.injectDriverState(finalState);
+                } catch (err) {
+                    // Le pilote n'est pas entré : les images qu'on vient de poser non plus.
+                    await effacerLesImages(poses.neufs, useSessionOSStore.getState().decks ?? []);
+                    throw err;
+                }
 
                 // Fin Driver
                 bilan.push(resolution.strategy === 'clone'
@@ -2061,6 +2123,8 @@ export class NexusService {
                     bilan.push(`Paquets de cartes du jeu : ${neufs} ajouté(s)`
                         + (finalState.paquets.length > neufs ? `, ${finalState.paquets.length - neufs} déjà présent(s), laissé(s) tels quels.` : '.'));
                 }
+                if (poses.entres) bilan.push(`Dont ${poses.entres} paquet(s) importé(s), avec leurs images. Le texte des cartes ne voyage pas dans l'archive.`);
+                if (poses.ecartes.length) bilan.push(`⚠️ ${poses.ecartes.length} paquet(s) importé(s) écarté(s), images absentes ou illisibles : ${poses.ecartes.join(', ')}.`);
                 this.consignerLeBilan(bilan);
                 this.emitProgress('done', 100, i18next.t('modules:system.nexus.messages.import_success'), { bilan });
                 gmToast(`${i18next.t('modules:system.nexus.messages.import_success')} : ${manifest.driverName}`, 'success');

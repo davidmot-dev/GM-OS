@@ -13,7 +13,7 @@ modules: ["Deck-OS"]
 > avec l'ancienne méthode, je voudrais que les 2 cohabite », puis « jusqu'aux joueurs, tu peux écrire
 > la spécification ».
 >
-> État : en cours, T1 à T9 faites le 28/12 — registre § 381.
+> État : en cours, T1 à T10 faites le 28/12 — registre § 381.
 
 Deux mots pour toute la suite : un paquet **manuel** est créé comme aujourd'hui, en indiquant un
 dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un PDF ou d'images.
@@ -125,7 +125,7 @@ dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un
 
 Détails proposés, à confirmer par David sans bloquer le plan :
 
-- **Le texte ne part pas dans l'archive du pilote**, parce que David le garde pour lui. Le bilan le
+- **Le texte ne part pas dans l'archive du pilote** (accepté par David le 28/12), parce que David le garde pour lui. Le bilan le
   dit. Conséquence : un paquet reçu sur un autre poste n'a pas de texte.
 - **Le format** (poker ou tarot, portrait ou paysage) est déduit de la première carte, et reste
   modifiable.
@@ -293,8 +293,12 @@ David choisit le dessin avant tout code d'interface.
   — faite le 28/12 : `e2e/paquetImporteJoueurs.spec.ts`, deux tablettes, le Player Hub (fenêtre d'Electron), le
   projecteur, puis l'application fermée et rouverte sur le même profil (`lancerGmOs({ profil })`). Aucun
   changement du code n'a été nécessaire. **Reste à David** : une vraie tablette du réseau
-- [ ] T10 · L'archive du pilote, aller et retour — couvre C16, C17, C18 · essai :
+- [x] T10 · L'archive du pilote, aller et retour — couvre C16, C17, C18 · essai :
   `NexusService.test.ts` (nouveaux cas, dont le clonage) et un aller-retour sur profil jetable · ⛔
+  — faite le 28/12. Le pont copie et pose les images (`emporterLesPaquets`, `poserLesPaquets` dans
+  `nexus_bridge.ts`) par `paquetsImportes.ts`, seul écrivain. Un paquet dont une image manque ne part pas, ou
+  n'entre pas, et le bilan le nomme. Essais : `electron/paquetsDansLArchive.test.ts`,
+  `paquetsImportesDansLArchive.test.ts`, `e2e/paquetImporteDansLArchive.spec.ts`
 - [ ] T11 · Documentation : guide 37 (les deux méthodes, le partage), documentation technique, page
   `Cerveau/Modules/Deck-OS.md`, guide commun des joueurs si leur tablette change — accompagne la
   livraison, sans critère propre

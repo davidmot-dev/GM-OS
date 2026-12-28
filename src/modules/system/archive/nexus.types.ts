@@ -265,6 +265,10 @@ export interface NexusDriverState {
      * et l'état d'un paquet ne voyage pas. Les paquets universels, qui
      * n'appartiennent à aucun jeu, restent sur le poste.
      *
+     * Un paquet **importé** (`importe`) a ses images à lui : elles voyagent dans
+     * `paquets-importes/<dossierId>/`, à côté de `state.json`, sans le texte des
+     * cartes (registre § 381, T10).
+     *
      * À l'import, un paquet **s'ajoute** et ne remplace jamais un paquet du même
      * identifiant : la version du poste est la plus récente.
      */
@@ -309,6 +313,8 @@ export interface NexusExportResult {
     manifest?: NexusManifest;
     /** Assets qui n'ont pas pu être moissonnés (fichiers introuvables) */
     missingAssets: string[];
+    /** Paquets importés partis avec leurs images ; `sansImages` : les noms de ceux qui sont restés. */
+    paquetsImportes?: { nombre: number; octets: number; sansImages: string[] };
     error?: string;
     /** Ce qui est parti, et ce qui manquait (2026-10-19). L'écran reste ouvert pour qu'on le lise. */
     bilan?: string[];

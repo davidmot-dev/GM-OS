@@ -17,13 +17,14 @@
  * @module electron/nexus_bridge
  */
 
-import { ipcMain, dialog } from 'electron';
+import { ipcMain, dialog, type IpcMainInvokeEvent } from 'electron';
 import path from 'node:path';
 import fs from 'fs-extra';
 import crypto from 'node:crypto';
 import archiver from 'archiver';
 import AdmZip from 'adm-zip';
 import { createWriteStream } from 'node:fs';
+import { copierPourLArchive, poserDepuisUneArchive } from './paquetsImportes';
 
 // ─────────────────────────────────────────────
 // CONSTANTES
@@ -104,8 +105,24 @@ interface ExportResult {
     outputPath?: string;
     manifest?: NexusManifestFull;
     missingAssets: string[];
+    /** Les paquets importés de Deck-OS partis avec le pilote ; `sansImages` : restés, faute d'images. */
+    paquetsImportes?: { nombre: number; octets: number; sansImages: string[] };
     error?: string;
 }
+
+/** Une fiche de paquet de Deck-OS, réduite à ce que l'archive en lit. */
+interface FicheDePaquet {
+    name: string;
+    cardCount: number;
+    importe?: { dossierId: string };
+}
+
+/**
+ * Les images des paquets importés (registre § 381, T10) voyagent hors de `assets/` :
+ * tout ce qui s'y trouve est converti en base64 et rangé dans la médiathèque.
+ */
+const DOSSIER_DES_PAQUETS = 'paquets-importes';
+const POIDS_MAX_D_UNE_CARTE = 20 * 1024 * 1024;
 
 interface ImportRaw {
     success: boolean;
@@ -337,6 +354,8 @@ async function handleExportBundle(
 
             // ── Phase 2 : Finalisation du manifeste ─────────────────────────
             const campaignStateObj = JSON.parse(stateJson);
+            const paquetsImportes = await emporterLesPaquets(campaignStateObj, tempDir);
+            totalSizeBytes += paquetsImportes?.octets ?? 0;
             const finalManifest: NexusManifestFull = {
                 schemaVersion: SCHEMA_VERSION,
                 bundleId: partialManifest.bundleId ?? `nexus-${Date.now()}`,
@@ -363,7 +382,7 @@ async function handleExportBundle(
 
             // Écrire les fichiers JSON dans le dossier temporaire
             await fs.writeFile(path.join(tempDir, 'manifest.json'), JSON.stringify(finalManifest, null, 2), 'utf-8');
-            await fs.writeFile(path.join(tempDir, 'state.json'), stateJson, 'utf-8');
+            await fs.writeFile(path.join(tempDir, 'state.json'), paquetsImportes?.sansImages.length ? JSON.stringify(campaignStateObj) : stateJson, 'utf-8');
 
             // ── Phase 3 : Compression ZIP ────────────────────────────────────
             const extension = EXTENSION_DU_GENRE[partialManifest.bundleType ?? 'campaign'] ?? NEXUS_EXTENSION;
@@ -380,6 +399,7 @@ async function handleExportBundle(
                 outputPath: finalOutputPath,
                 manifest: finalManifest,
                 missingAssets,
+                ...(paquetsImportes ? { paquetsImportes } : {}),
             };
         } finally {
             // Nettoyage du dossier temporaire
@@ -390,6 +410,56 @@ async function handleExportBundle(
         console.error('[Nexus Bridge] Export échoué:', err);
         return { success: false, missingAssets, error: message };
     }
+}
+
+/**
+ * Copie dans l'archive les images des paquets importés du pilote. Un paquet dont une
+ * image manque **ne part pas** : il est retiré de `etat`, et nommé dans le résultat.
+ */
+async function emporterLesPaquets(
+    etat: { paquets?: FicheDePaquet[] }, tempDir: string,
+): Promise<ExportResult['paquetsImportes']> {
+    const importes = (etat.paquets ?? []).filter(p => p.importe);
+    if (importes.length === 0) return undefined;
+    const poids = new Map<string, number | null>(); // deux paquets peuvent citer le même dossier
+    for (const { importe, cardCount } of importes) {
+        const { dossierId } = importe!;
+        if (!poids.has(dossierId)) {
+            poids.set(dossierId, await copierPourLArchive(dossierId, cardCount, path.join(tempDir, DOSSIER_DES_PAQUETS, dossierId)));
+        }
+    }
+    const reste = (p: FicheDePaquet) => !!p.importe && poids.get(p.importe.dossierId) === null;
+    const sansImages = importes.filter(reste).map(p => p.name);
+    etat.paquets = etat.paquets!.filter(p => !reste(p));
+    return {
+        nombre: importes.length - sansImages.length,
+        octets: [...poids.values()].reduce<number>((somme, n) => somme + (n ?? 0), 0),
+        sansImages,
+    };
+}
+
+/**
+ * Pose les images des paquets que l'import fait entrer, **après** le choix du meneur.
+ * Un paquet illisible n'empêche pas les autres : il est rendu dans `refuses`.
+ */
+async function poserLesPaquets(
+    filePath: string, paquets: { dossierId: string; cartes: number }[],
+): Promise<{ neufs: string[]; refuses: string[] }> {
+    const zip = new AdmZip(filePath);
+    const bilan = { neufs: [] as string[], refuses: [] as string[] };
+    for (const { dossierId, cartes } of paquets) {
+        try {
+            const neuf = await poserDepuisUneArchive(dossierId, cartes, nom => {
+                const entree = zip.getEntry(`${DOSSIER_DES_PAQUETS}/${dossierId}/${nom}`);
+                return entree && entree.header.size <= POIDS_MAX_D_UNE_CARTE ? zip.readFile(entree) : null;
+            });
+            if (neuf) bilan.neufs.push(dossierId);
+        } catch (err) {
+            console.error('[Nexus Bridge] Paquet importé refusé :', err);
+            bilan.refuses.push(dossierId);
+        }
+    }
+    return bilan;
 }
 
 /**
@@ -522,7 +592,7 @@ async function handleImportBundle(filePath: string): Promise<ImportRaw> {
 // REGISTRE DES HANDLERS IPC
 // ─────────────────────────────────────────────
 
-export function registerNexusHandlers() {
+export function registerNexusHandlers(estLeMeneur: (event: IpcMainInvokeEvent) => boolean) {
     console.log('[Nexus Bridge] Registering IPC Handlers');
 
     // ── Streaming Asset Handlers (évite les limites IPC) ────────────────────────
@@ -558,6 +628,11 @@ export function registerNexusHandlers() {
     // ── Import Handler ────────────────────────────────────────────────────
     ipcMain.handle('nexus:import-bundle', async (_event, filePath: string) => {
         return handleImportBundle(filePath);
+    });
+
+    ipcMain.handle('nexus:poser-paquets', async (event, filePath: string, paquets: { dossierId: string; cartes: number }[]) => {
+        if (!estLeMeneur(event)) throw new Error('Réservé au poste du meneur.');
+        return poserLesPaquets(filePath, paquets);
     });
 
     // ── Sélecteur de chemin d'export ─────────────────────────────────────

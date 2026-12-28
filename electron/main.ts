@@ -140,8 +140,10 @@ registerSourisHandlers();
 // La purge d'un corpus — elle déplace en quarantaine, elle ne supprime pas.
 registerPurgeHandlers();
 registerLivresHandlers();
+/** L'appel vient-il de la fenêtre du meneur, et non du Hub ou d'un projecteur ? */
+const vientDuMeneur = (event: Electron.IpcMainInvokeEvent) => !!win && !win.isDestroyed() && event.sender === win.webContents;
 // Register Nexus-OS Bridge (Campaign Portability)
-registerNexusHandlers();
+registerNexusHandlers(vientDuMeneur);
 // Register native Keychain Security
 registerSecurityHandlers();
 // Register Ollama Local AI Service
@@ -151,7 +153,7 @@ registerPairingHandlers();
 // Le code du meneur de la tablette de la table (Fire HD 8, § 256, T14)
 registerVerrouHandlers();
 // Deck-OS : les images des paquets importés (§ 381), au poste du meneur seulement
-enregistrerLesPaquetsImportes(event => !!win && !win.isDestroyed() && event.sender === win.webContents);
+enregistrerLesPaquetsImportes(vientDuMeneur);
 
 // Register gmos protocol as privileged
 protocol.registerSchemesAsPrivileged([

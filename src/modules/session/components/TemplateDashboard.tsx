@@ -128,8 +128,9 @@ const TemplateDashboard: React.FC = () => {
         if (!driverId) return;
         nexusService.onProgress(setNexusProgress);
         setNexusProgress({ phase: 'scraping', progress: 0, message: t('modules:session.campaign_details.toasts.nexus_export_start') });
-        await nexusService.exportDriverBundle(driverId);
-        setTimeout(() => setNexusProgress(null), 3000);
+        const resultat = await nexusService.exportDriverBundle(driverId);
+        // Des paquets importés sont partis : le bilan se lit, comme à l'import (§ 381, T10).
+        if (!resultat.bilan?.length) setTimeout(() => setNexusProgress(null), 3000);
     };
 
     const handleImportDriver = async () => {

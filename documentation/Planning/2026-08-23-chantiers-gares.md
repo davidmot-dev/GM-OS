@@ -445,6 +445,16 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**28/12/2026 — Un paquet arrivé par l'archive d'un pilote ne se jouait pas.** ✅ **Corrigé le même jour**, à
+essayer par David. Trouvé par l'aller-retour de T10 (§ 381) ; touchait aussi les paquets manuels, depuis le 19/10.
+- `injectDriverState` ajoutait la fiche du paquet sans état de pioche : Deck-OS affichait « Aucun paquet
+  configuré ». Chaque paquet qui entre a maintenant sa pioche. Réimporter le pilote répare un paquet entré avant.
+
+**28/12/2026 — GM-OS neuf : aucun import tant qu'il n'y a que les campagnes de démonstration.**
+Reproduit avec un pilote ordinaire (Dune) sur un profil jetable ; **non corrigé**.
+- La sauvegarde préalable refuse l'état de démonstration (`fautIlSauvegarder`), et l'import s'arrête. La garde
+  protège des pertes de données : ne pas l'affaiblir sans David. Contournement : créer d'abord une campagne.
+
 **28/12/2026 — Deck-OS : le numéro d'une carte sans nom était décalé d'un à la projection et au journal — CORRIGÉ le 28/12.**
 Trouvé en faisant T8 du § 381, reproduit par un essai avant la correction (`numeroDeLaCarte.test.ts`).
 - `drawCard` et `toggleProjection` (`deckSlice.ts`) écrivaient `Carte #${card + 1}` quand le paquet commence
@@ -18110,14 +18120,17 @@ repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusq
   changer au code (`e2e/paquetImporteJoueurs.spec.ts`) : paquet fermé puis ouvert, pioche sur la tablette,
   carte scellée puis révélée, don entre deux tablettes, Réserve, Player Hub, projecteur, vrai redémarrage.
   Une vraie tablette reste à essayer par David.
-- **Reste** : T10 et T11, après « GM-OS tourne-t-il ? ».
-  À confirmer par David : le texte des cartes ne part pas dans l'archive du pilote.
+- **T10 faite le 28/12** : l'archive du pilote emporte les images des paquets importés, sans le texte des cartes
+  (David : *« enchaîne avec T10 »*, prévenu que le texte n'y serait pas). Elles voyagent dans
+  `paquets-importes/<dossierId>/`, hors de `assets/`. L'import rend d'abord ce que le poste possède déjà, copie
+  comprise : réimporter un pilote purgé retrouve les textes au lieu de les écraser.
+- **Reste** : T11 (documentation).
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 à T9 faites (à essayer par David) — 28/12/2026 | T10 : l'archive du pilote avec les images | — |
+| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 à T10 faites (à essayer par David) — 28/12/2026 | T11 : la documentation | — |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |
 | 314 | **Sous-site Torg Eternity** | §379 ; ✅ version24 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète et 24e carte ; 332 ressources et privé conformes sur .be, douze rendus Chromium1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
 | 313 | **Sous-site Pendragon** | §378 ; ✅ version 23 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète avec six registres et sept vues ; 23e carte, 318 ressources et privé conformes sur .be, douze rendus Chromium 1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |

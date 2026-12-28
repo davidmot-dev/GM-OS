@@ -28,9 +28,9 @@ Le compteur de diapositives peut être prêt avant le dessin : attendre une capt
 
 ## Suite du 28/12 — Deck-OS, import de paquets (Claude Code)
 
-Spécification écrite, T1 à T9 faites (import, bibliothèque, texte au poste du meneur, parcours des joueurs ; pas encore essayé par David) : [importer un paquet depuis un PDF ou des images](2026-12-28-deck-os-import-de-paquets.md), registre
-§ 381. Trois défauts du Deck-OS actuel corrigés, à essayer par
+Spécification écrite, T1 à T10 faites (import, bibliothèque, texte au poste du meneur, parcours des joueurs, archive du pilote ; pas encore essayé par David) : [importer un paquet depuis un PDF ou des images](2026-12-28-deck-os-import-de-paquets.md), registre
+§ 381. Quatre défauts du Deck-OS actuel corrigés, à essayer par
 David (§ 1 bis du registre) : modifier un paquet reprenait les mains des joueurs, supprimer ne demandait
-rien, et une carte sans nom s'annonçait avec un numéro de trop. **Reprendre** par T10 (l'archive du pilote avec les images), après « GM-OS tourne-t-il ? ».
+rien, une carte sans nom s'annonçait avec un numéro de trop, et un paquet venu d'une archive de pilote ne se jouait pas. **Reprendre** par T11 (la documentation), après « GM-OS tourne-t-il ? ».
 
 Related: [veille](2026-12-27-etat-et-reprise.md) · [registre](2026-08-23-chantiers-gares.md)

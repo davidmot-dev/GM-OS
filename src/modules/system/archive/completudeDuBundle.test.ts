@@ -25,7 +25,7 @@ const etat = {
     ],
     decks: [
         { id: 'd1', systemId: 'cyberpunk-perso', name: 'Complications' },
-        // Importé : il arriverait sans ses images (registre § 381, T10).
+        // Importé : ses images partent avec lui (registre § 381, T10).
         { id: 'd9', systemId: 'cyberpunk-perso', name: 'Lieux', importe: { dossierId: 'x', le: 0 } },
     ],
     deckStates: { d1: { deckId: 'd1', tirees: [] } },
@@ -152,7 +152,7 @@ describe("Deck-OS appartient au jeu, pas à la campagne (décision de David, 202
 
     it("l'archive du pilote emporte les paquets de SON jeu, sans leur état", () => {
         const pilote = nexusService.scrapeDriverData('cyberpunk-perso');
-        expect(pilote.paquets?.map(d => d.id)).toEqual(['d1']);
+        expect(pilote.paquets?.map(d => d.id)).toEqual(['d1', 'd9']);
         expect(pilote).not.toHaveProperty('deckStates');
     });
 
