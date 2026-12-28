@@ -51,6 +51,22 @@ describe('useMediaUrl — le média qui arrive après la tuile', () => {
         expect(getMediaBlob).not.toHaveBeenCalled();
     });
 
+    it.each(['paquets-importes/abc/card_1.webp', '/paquets-importes/abc/card_1.webp'])(
+        'sert %s par le protocole sur le PC, par le serveur du meneur sur une tablette', async adresse => {
+            const auPoste = renderHook(() => useMediaUrl(adresse));
+            await waitFor(() => expect(auPoste.result.current).toBe('gmos://media/paquets-importes/abc/card_1.webp'));
+
+            delete (window as unknown as { appBridge?: unknown }).appBridge;
+            const surTablette = renderHook(() => useMediaUrl(adresse));
+            await waitFor(() => expect(surTablette.result.current)
+                .toMatch(/^http:\/\/localhost:\d+\/media\/paquets-importes%2Fabc%2Fcard_1\.webp$/));
+        });
+
+    it('laisse telle quelle l’image d’un paquet manuel', async () => {
+        const { result } = renderHook(() => useMediaUrl('/assets/decks/torg/card_1.png'));
+        await waitFor(() => expect(result.current).toBe('/assets/decks/torg/card_1.png'));
+    });
+
     it('convertit une data URI une seule fois malgré les autres médias et les rendus', async () => {
         const charger = vi.fn(async () => ({ blob: async () => new Blob(['png']) }));
         vi.stubGlobal('fetch', charger);

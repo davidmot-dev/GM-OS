@@ -1,5 +1,6 @@
 import { openDB } from 'idb';
 import { withTimeout } from './promiseUtils';
+import { adresseDUnPaquetImporte } from './adresseDesPaquets';
 
 const mediaCache = new Map<string, string>();
 
@@ -207,6 +208,11 @@ export async function resolveToSendableUrl(src: string | undefined): Promise<str
             console.error(`[MediaResolver] Error resolving ${src}:`, e);
         }
         return ''; // Échec de résolution IndexedDB -> Pas d'image
+    }
+    const dUnPaquet = adresseDUnPaquetImporte(src);
+    if (dUnPaquet) {
+        const conn = await getLanConnection();
+        return conn ? `${mediaOrigin(conn)}/media/${encodeURIComponent(dUnPaquet)}` : `gmos://media/${dUnPaquet}`;
     }
     // Uniquement pour les vrais chemins de fichiers (contenant des séparateurs de dossiers)
     const isPath = src.includes('/') || src.includes('\\');

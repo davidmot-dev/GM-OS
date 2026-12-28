@@ -1,6 +1,7 @@
 import { ipcMain, BrowserWindow, app } from 'electron';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { servirVideoDuModule } from './modulesDuJeu/video';
+import { cheminServable } from './paquetsImportes';
 import { ENTETE_MEDIA_PRIVE, lireFichierMedia, projeterMedias, servirMediaPrive } from './modulesDuJeu/medias';
 import type { LecteurDeModule } from './modulesDuJeu/registre';
 import { ServiceDesModules } from './modulesDuJeu/service';
@@ -342,7 +343,8 @@ export class SyncServer {
             }
 
             const appRoot = process.env.APP_ROOT || process.cwd();
-            const filePath = mediaAccess.resolveAllowed(requestedPath, appRoot);
+            const servable = cheminServable(requestedPath);
+            const filePath = servable && mediaAccess.resolveAllowed(servable, appRoot);
 
             if (!filePath) {
                 // Un 404 plutôt qu'un 403 : inutile de confirmer au réseau

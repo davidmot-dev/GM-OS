@@ -13,6 +13,7 @@ import {
     Lock,
     MonitorUp,
 } from 'lucide-react';
+import { ResolvedImage } from '../../../components/ResolvedImage';
 import { useDeckPlayer } from '../hooks/useDeckPlayer';
 import { DeckInterpreter } from '../logic/DeckInterpreter';
 import { Panneau, Etiquette } from '../../../components/socle';
@@ -234,7 +235,7 @@ const DeckPlayer: React.FC = () => {
                                     style={{ aspectRatio }}
                                 >
                                     {restantes > 2 && <span className="absolute inset-0 translate-x-1 translate-y-1 rounded-xl border border-app-border bg-app-surface-2" />}
-                                    <img src={`/${cardBackUrl}`} alt={t('modules:session.deck_module.player.card_back')} className="relative h-full w-full rounded-xl border border-app-border object-cover shadow-xl" />
+                                    <ResolvedImage src={`/${cardBackUrl}`} alt={t('modules:session.deck_module.player.card_back')} className="relative h-full w-full rounded-xl border border-app-border object-cover shadow-xl" title={t('modules:session.deck_module.player.draw_card_tooltip')} />
                                 </button>
                                 <div className="w-full">
                                     <div className="flex items-baseline justify-between text-ui-10 font-black uppercase tracking-widest text-app-muted">
@@ -263,12 +264,12 @@ const DeckPlayer: React.FC = () => {
                                     >
                                         <div className={`card-inner h-full w-full relative ${isFlipped ? 'card-flipped' : ''}`}>
                                             <div className="card-face absolute inset-0 overflow-hidden rounded-2xl border border-app-border bg-app-bg shadow-2xl">
-                                                <img src={`/${currentCardUrl}`} alt={t('modules:session.deck_module.player.card_label')} className="h-full w-full object-cover" />
+                                                <ResolvedImage src={`/${currentCardUrl}`} alt={t('modules:session.deck_module.player.card_label')} className="h-full w-full object-cover" title={t('modules:session.deck_module.player.flip_card_tooltip')} />
                                             </div>
                                             <div className="card-face card-back absolute inset-0 overflow-hidden rounded-2xl border border-app-border bg-app-bg shadow-2xl">
                                                 {currentVersoUrl
-                                                    ? <img src={`/${currentVersoUrl}`} alt={t('modules:session.deck_module.player.verso_label')} className="h-full w-full object-cover" />
-                                                    : <img src={`/${cardBackUrl}`} alt={t('modules:session.deck_module.player.card_back')} className="h-full w-full object-cover grayscale opacity-40" />}
+                                                    ? <ResolvedImage src={`/${currentVersoUrl}`} alt={t('modules:session.deck_module.player.verso_label')} className="h-full w-full object-cover" title={t('modules:session.deck_module.player.flip_card_tooltip')} />
+                                                    : <ResolvedImage src={`/${cardBackUrl}`} alt={t('modules:session.deck_module.player.card_back')} className="h-full w-full object-cover grayscale opacity-40" title={t('modules:session.deck_module.player.flip_card_tooltip')} />}
                                             </div>
                                         </div>
                                     </button>
@@ -309,7 +310,7 @@ const DeckPlayer: React.FC = () => {
                             {titreDeTas(3, t('modules:session.deck_module.player.discard_pile'), <Etiquette ton={activeState.discardedIndices.length ? 'danger' : 'neutre'}>{activeState.discardedIndices.length}</Etiquette>)}
                             <div className="flex flex-1 flex-col items-center gap-3 px-4 pb-4">
                                 {urlDeLaDefausse ? (
-                                    <img
+                                    <ResolvedImage
                                         src={`/${urlDeLaDefausse}`}
                                         alt={nomDeLaCarte(derniereDefaussee!)}
                                         className="w-full max-w-[12rem] rounded-xl border border-app-border object-cover opacity-70 grayscale-[0.4]"
@@ -385,7 +386,7 @@ const DeckPlayer: React.FC = () => {
                                           scellé : c'est lui qui arbitre. Le voile dit
                                           seulement ce que la table, elle, ne voit pas.
                                         */}
-                                        <img
+                                        <ResolvedImage
                                             src={scellee ? `/${cardBackUrl}` : `/${carte.url}`}
                                             alt={carte.nomDeLaCarte}
                                             className={`h-28 shrink-0 rounded-md border object-cover ${scellee ? 'border-app-border opacity-60' : 'border-gm-gold/50'}`}

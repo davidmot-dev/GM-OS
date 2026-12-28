@@ -4,6 +4,7 @@ import { gmToast } from '../../../stores/useToastStore';
 import { useCombatStore } from '../useCombatStore';
 import { useOrdreDuTourStore } from '../useOrdreDuTourStore';
 import { useSessionOSStore } from '../../session/useSessionOSStore';
+import { ResolvedImage } from '../../../components/ResolvedImage';
 import { DeckInterpreter } from '../../session/logic/DeckInterpreter';
 import FicheDeCarteDAction from '../../session/components/FicheDeCarteDAction';
 import { ajusterLeChocDuCamp } from '../ficheDesCombattants';
@@ -139,7 +140,7 @@ const PanneauDuPaquetDAction: React.FC = () => {
             {carte && deckDeLaCarte && (
                 <div className="rounded-xl border border-accent/30 bg-accent/5 p-3 space-y-2" data-carte-du-round={carte.index}>
                     <div className="flex items-start gap-3">
-                        <img
+                        <ResolvedImage
                             src={DeckInterpreter.getCardImageUrl(deckDeLaCarte.folderPath, carte.index, deckDeLaCarte)}
                             alt=""
                             className="h-16 w-auto shrink-0 rounded border border-app-border/40 object-cover"

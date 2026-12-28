@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSessionOSStore } from '../useSessionOSStore';
 import { NOMS_DES_ATOUTS_TORG, possedeAtoutTorg, type AtoutDeTorg } from '../../dice/systemes/torgPersonnage';
 import { ouvrirChoixAtoutTorg, garderChoixAtoutTorg, prendreRelationTorg, poserParAtoutTorg, estUneRelationTorg, poserCarteOccultisteTorg, reprendreChoixAtoutTorg } from '../logic/gestesDesAtoutsTorg';
+import { ResolvedImage } from '../../../components/ResolvedImage';
 import { DeckInterpreter } from '../logic/DeckInterpreter';
 import type { DeckManifest } from '../../../types/deck.types';
 
@@ -27,7 +28,7 @@ export default function GestesDesAtoutsTorg({ deck, personnages, acteurImpose }:
     const choix = etat?.torgChoix?.[acteur];
     if (!regle || !etat || !personnages.length) return null;
     const nom = (i: number) => deck.cardMetadata?.[i]?.name ?? `Carte #${i}`;
-    const image = (i: number) => <img src={`/${DeckInterpreter.getCardImageUrl(deck.folderPath, i, deck)}`} alt={nom(i)} className="h-28 rounded-md border border-app-border object-contain" />;
+    const image = (i: number) => <ResolvedImage src={`/${DeckInterpreter.getCardImageUrl(deck.folderPath, i, deck)}`} alt={nom(i)} className="h-28 rounded-md border border-app-border object-contain" />;
     const cle = `${acteur}:${atout}`;
     const utilise = atout === 'occultiste' ? etat.torgUsagesCombat?.includes(cle)
         : atout === 'populaire' ? etat.torgUsagesActe?.includes(cle) : etat.torgUsagesScene?.includes(cle);

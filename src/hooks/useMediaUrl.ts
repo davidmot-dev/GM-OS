@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { portDeSynchronisation } from '../utils/portsDuRenderer';
+import { adresseDUnPaquetImporte } from '../utils/adresseDesPaquets';
 import { useMediaStore } from '../stores/useMediaStore';
 
 /**
@@ -65,6 +66,14 @@ export const useMediaUrlAvecSource = (adresse: string | undefined) => {
                 // Return directly if it's already a usable URL
                 if (sourceIdOrUrl.startsWith('http') || sourceIdOrUrl.startsWith('gmos://') || sourceIdOrUrl.startsWith('blob:')) {
                     if (isMounted) setResolvedUrl(sourceIdOrUrl);
+                    return;
+                }
+
+                const dUnPaquet = adresseDUnPaquetImporte(sourceIdOrUrl);
+                if (dUnPaquet) {
+                    if (isMounted) setResolvedUrl(window.appBridge
+                        ? `gmos://media/${dUnPaquet}`
+                        : `http://${window.location.hostname}:${portDeSynchronisation()}/media/${encodeURIComponent(dUnPaquet)}`);
                     return;
                 }
 

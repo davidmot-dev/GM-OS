@@ -43,6 +43,24 @@ function dossierDe(parent: string, dossierId: string): string {
     return path.join(parent, dossierId);
 }
 
+const NOM_D_IMAGE = /^(back|card_[1-9]\d{0,3})\.webp$/;
+
+/**
+ * Le chemin réel d'une image demandée par une fenêtre ou une tablette. Ce qui n'est
+ * pas `paquets-importes/…` ressort tel quel. `null` : refusé — dossier inventé, ou
+ * fichier qui n'est pas une image, `textes.json` le premier.
+ */
+export function cheminServable(demande: string): string | null {
+    const morceaux = demande.replace(/^\//, '').split('/');
+    if (morceaux[0] !== NOM) return demande;
+    if (morceaux.length !== 3 || !NOM_D_IMAGE.test(morceaux[2])) return null;
+    try {
+        return path.join(dossierDe(racine(), morceaux[1]), morceaux[2]);
+    } catch {
+        return null;
+    }
+}
+
 export interface PaquetAClore {
     dossierId: string;
     /** Un texte par carte, vide s'il n'y en a pas : leur nombre EST le nombre de cartes. */
@@ -57,7 +75,7 @@ export async function ouvrirUnImport(): Promise<string> {
 
 export async function ecrireUneImage(dossierId: string, nom: string, octets: Uint8Array): Promise<void> {
     const dossier = dossierDe(provisoires(), dossierId);
-    if (!/^(back|card_[1-9]\d{0,3})\.webp$/.test(nom)) throw new Error(`Nom d'image refusé : ${nom}`);
+    if (!NOM_D_IMAGE.test(nom)) throw new Error(`Nom d'image refusé : ${nom}`);
     const image = Buffer.from(octets);
     const estWebp = image.toString('latin1', 0, 4) === 'RIFF' && image.toString('latin1', 8, 12) === 'WEBP';
     if (!estWebp || image.length > TAILLE_MAX) throw new Error(`Image refusée : ${nom}`);

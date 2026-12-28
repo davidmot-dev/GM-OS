@@ -7,6 +7,8 @@ interface ResolvedImageProps {
     className?: string;
     fallback?: React.ReactNode;
     title?: string;
+    style?: React.CSSProperties;
+    onError?: React.ReactEventHandler<HTMLImageElement>;
 }
 
 /**
@@ -18,7 +20,9 @@ export const ResolvedImage: React.FC<ResolvedImageProps> = ({
     alt = "", 
     className, 
     fallback,
-    title
+    title,
+    style,
+    onError
 }) => {
     const resolvedUrl = useMediaUrl(src);
 
@@ -32,6 +36,8 @@ export const ResolvedImage: React.FC<ResolvedImageProps> = ({
             alt={alt} 
             className={className} 
             title={title || alt}
+            style={style}
+            onError={onError}
         />
     );
 };

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Panneau, Etiquette } from '../../../components/socle';
 import type { CardFormat, CardOrientation, DeckManifest } from '../store/types';
+import { ResolvedImage } from '../../../components/ResolvedImage';
 import { useDeckLibrary } from '../hooks/useDeckLibrary';
 
 const DeckLibrary: React.FC = () => {
@@ -355,7 +356,7 @@ const DeckLibrary: React.FC = () => {
                             <Panneau key={deck.id} className={charge ? 'border-accent' : ''}>
                                 <div className="flex gap-4 p-4">
                                     <div className="h-24 w-16 shrink-0 overflow-hidden rounded-md border border-app-border bg-app-surface-2">
-                                        <img src={`/${deck.folderPath}/back${deck.extension || '.png'}`} alt="" className="h-full w-full object-cover" />
+                                        <ResolvedImage src={`/${deck.folderPath}/back${deck.extension || '.png'}`} alt="" className="h-full w-full object-cover" />
                                     </div>
                                     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                                         <div className="flex flex-wrap items-center gap-2">

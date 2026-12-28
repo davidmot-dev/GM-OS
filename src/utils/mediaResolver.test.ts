@@ -46,6 +46,14 @@ describe('mediaResolver - resolveToSendableUrl', () => {
         expect(result).toBe('http://192.168.1.50:3001/media/temp%2Fnpcs%2Fcaleb.png');
     });
 
+    it('envoie l’image d’un paquet importé par le serveur, ou par le protocole sans réseau', async () => {
+        const adresse = '/paquets-importes/abc/card_1.webp';
+        expect(await resolveToSendableUrl(adresse)).toBe('http://192.168.1.50:3001/media/paquets-importes%2Fabc%2Fcard_1.webp');
+        vi.mocked(window.appBridge!.remote!.getConnectionInfo!).mockResolvedValue(null as never);
+        oublierLaConnexionRetenue();
+        expect(await resolveToSendableUrl(adresse)).toBe('gmos://media/paquets-importes/abc/card_1.webp');
+    });
+
     it('should NOT convert if IP is loopback', async () => {
         vi.mocked(window.appBridge!.remote!.getConnectionInfo!).mockResolvedValue({
             ip: '127.0.0.1',

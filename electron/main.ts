@@ -76,7 +76,7 @@ import { SyncServer } from './SyncServer'
 import { mediaAccess } from './MediaAccess'
 import { registerPairingHandlers, pairingManager } from './PairingManager'
 import { registerVerrouHandlers } from './verrouDuMeneur'
-import { balayerLesProvisoires, enregistrerLesPaquetsImportes } from './paquetsImportes'
+import { balayerLesProvisoires, cheminServable, enregistrerLesPaquetsImportes } from './paquetsImportes'
 import { registerPupitreHandlers } from './pupitreDuBas'
 import { garderLesVuesWeb } from './navigateurIntegre'
 import { shouldRejectUnauthorized } from './netTrust'
@@ -1577,7 +1577,8 @@ app.whenReady().then(async () => {
             console.log(`[Protocol:GMOS] Raw URL string: "${rawUrl}"`);
             const url = rawUrl.replace(/^gmos:\/\/media\//, '');
             console.log(`[Protocol:GMOS] Decoded path part: "${url}"`);
-            const decodedPath = decodeURIComponent(url);
+            const decodedPath = cheminServable(decodeURIComponent(url));
+            if (decodedPath === null) return new Response('Image introuvable', { status: 404 });
             // On Windows, the path might start with C:/, net.fetch handles it well if it's a file:// URL or absolute path
             const appRoot = process.env.APP_ROOT || '';
             const absolutePath = path.isAbsolute(decodedPath) ? decodedPath : path.join(appRoot, decodedPath);
