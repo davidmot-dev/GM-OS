@@ -37,6 +37,7 @@ import { useSuiviSanteVoyageur } from './modules/session/hooks/useSuiviSanteVoya
 import { useBlessuresQuiDurent } from './modules/combat/hooks/useBlessuresQuiDurent';
 import { useHistoriqueDesFiches } from './modules/session/hooks/useHistoriqueDesFiches';
 import { useSuiviOuvragesEtRepos } from './modules/session/hooks/useSuiviOuvragesEtRepos';
+import { useImagesDesPaquets } from './modules/session/hooks/useImagesDesPaquets';
 import type { SessionMessage } from './types/session.types';
 import { filDuLecteur, lecteurDuRole } from '../electron/destinatairesDesMessages';
 
@@ -144,6 +145,8 @@ function App() {
   // H1 (2026-10-22) : chaque modification de fiche s'inscrit au journal, avec son origine.
   useHistoriqueDesFiches(isMainPC && isAppReady);
   useSuiviOuvragesEtRepos(isMainPC && isAppReady);
+  // Deck-OS (28/12/2026, § 381) : les images disparues d'un paquet importé reviennent de la copie.
+  useImagesDesPaquets(isMainPC && isAppReady);
   /* De quoi peupler l'écran d'attente — voir la garde plus bas. */
   const etapeDeDemarrage = useDemarrageStore(state => state.etapeEnCours);
   const etapesRendues = useDemarrageStore(state => state.rendus);

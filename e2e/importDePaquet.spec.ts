@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { lancerGmOs, attendreLHydratation, CAMPAGNE_TEMOIN, type GmOsLance } from './lancerGmOs';
 import { fabriquerUnPdf } from './fabriquerUnPdf';
@@ -100,4 +102,41 @@ test('un PDF se lit, se trie et donne un paquet par catégorie', async () => {
         { nom: 'exploration · Lieux', cartes: 2, textes: ['Port', 'Phare'] },
         { nom: 'exploration · Objets', cartes: 2, textes: ['Corde', 'Lampe'] },
     ]);
+});
+
+/** Le dossier d'images du paquet « exploration · Lieux », et sa copie de sauvegarde. */
+async function dossiersDesLieux() {
+    const id = await gmos.fenetre.evaluate(() => (window as never as { useSessionOSStore: { getState: () => {
+        decks: { name: string; importe?: { dossierId: string } }[];
+    } } }).useSessionOSStore.getState().decks.find(d => d.name === 'exploration · Lieux')!.importe!.dossierId);
+    return {
+        ici: path.join(gmos.profil, 'paquets-importes', id),
+        copie: path.join(gmos.profil, 'backups', 'paquets-importes', id),
+    };
+}
+
+test('des images disparues reviennent au lancement suivant', async () => {
+    const { ici, copie } = await dossiersDesLieux();
+    expect(fs.existsSync(copie)).toBe(true);
+    fs.rmSync(ici, { recursive: true });
+    await gmos.fenetre.reload();
+    await attendreLHydratation(gmos);
+    await expect.poll(() => fs.existsSync(path.join(ici, 'card_1.webp')), { timeout: 20_000 }).toBe(true);
+});
+
+test('supprimer un paquet importé efface ses images et garde la copie', async () => {
+    const page = gmos.fenetre;
+    const { ici, copie } = await dossiersDesLieux();
+    await page.evaluate(() => (window as never as { useSessionOSStore: { getState: () => { setCurrentView: (v: string) => void } } })
+        .useSessionOSStore.getState().setCurrentView('deck-library'));
+    const titre = page.getByRole('heading', { name: 'exploration · Lieux' });
+    const ligne = page.locator('[data-panneau]', { has: titre });
+    await expect(ligne.getByText('Importé', { exact: true })).toBeVisible();
+    if (process.env.GMOS_CAPTURE_LISTE) await page.screenshot({ path: process.env.GMOS_CAPTURE_LISTE });
+    await ligne.getByTitle('Supprimer le paquet').click();
+    await expect(page.getByText(/ses images seront effacées/)).toBeVisible();
+    await page.getByRole('button', { name: /confirmer/i }).click();
+    await expect(titre).toHaveCount(0);
+    await expect.poll(() => fs.existsSync(ici)).toBe(false);
+    expect(fs.existsSync(path.join(copie, 'card_1.webp'))).toBe(true);
 });

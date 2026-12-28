@@ -5,6 +5,7 @@ import { useUlanziStore } from '../../modules/ulanzi/useUlanziStore';
 import { useJournalDesLacunes } from '../../modules/ai/lacunes/useJournalDesLacunes';
 import { tousLesPilotes } from '../../modules/session/store/tousLesPilotes';
 import { DEFAULT_SHEET_TEMPLATES } from '../../data/defaultSheetTemplates';
+import { effacerLesImages } from '../../modules/session/import/imagesDesPaquets';
 import type { Detenteur } from './typesDeLaPurge';
 
 /**
@@ -128,14 +129,19 @@ export const LES_DETENTEURS_DE_PILOTE: Detenteur<CiblePilote>[] = [
             const decks = useSessionOSStore.getState().decks ?? [];
             return [compte('paquets de ce jeu', decks.filter(d => d.systemId === cible.id).length)];
         },
-        purger: (cible) => useSessionOSStore.setState(etat => ({
-            decks: (etat.decks ?? []).filter(d => d.systemId !== cible.id),
-            deckStates: Object.fromEntries(
-                Object.entries(etat.deckStates ?? {})
-                    .filter(([deckId]) => (etat.decks ?? [])
-                        .some(d => d.id === deckId && d.systemId !== cible.id)),
-            ),
-        })),
+        purger: (cible) => {
+            const retires = (useSessionOSStore.getState().decks ?? []).filter(d => d.systemId === cible.id);
+            useSessionOSStore.setState(etat => ({
+                decks: (etat.decks ?? []).filter(d => d.systemId !== cible.id),
+                deckStates: Object.fromEntries(
+                    Object.entries(etat.deckStates ?? {})
+                        .filter(([deckId]) => (etat.decks ?? [])
+                            .some(d => d.id === deckId && d.systemId !== cible.id)),
+                ),
+            }));
+            // Les images des paquets importés partent aussi ; leur copie de sauvegarde reste (§ 381).
+            void effacerLesImages(retires, useSessionOSStore.getState().decks ?? []);
+        },
     },
     {
         module: 'Bestiaire',

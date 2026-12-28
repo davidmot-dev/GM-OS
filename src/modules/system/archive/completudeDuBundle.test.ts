@@ -23,7 +23,11 @@ const etat = {
         { id: 's1', campaignId: CAMPAGNE, acteId: 'a1', ordre: 1, titre: 'La ruelle' },
         { id: 's2', campaignId: 'camp-autre', acteId: 'a2', ordre: 1, titre: 'Ailleurs' },
     ],
-    decks: [{ id: 'd1', systemId: 'cyberpunk-perso', name: 'Complications' }],
+    decks: [
+        { id: 'd1', systemId: 'cyberpunk-perso', name: 'Complications' },
+        // Importé : il arriverait sans ses images (registre § 381, T10).
+        { id: 'd9', systemId: 'cyberpunk-perso', name: 'Lieux', importe: { dossierId: 'x', le: 0 } },
+    ],
     deckStates: { d1: { deckId: 'd1', tirees: [] } },
     customGameDrivers: [{ id: 'cyberpunk-perso', name: 'Cyberpunk maison' }],
     customSheetTemplates: [{ id: 'tpl-1', name: 'Fiche maison' }],
@@ -163,7 +167,7 @@ describe("Deck-OS appartient au jeu, pas à la campagne (décision de David, 202
         const maj = vi.mocked(useSessionOSStore.setState).mock.calls[0]?.[0];
         if (typeof maj !== 'function') throw new Error('Injection par fonction attendue');
         const resultat = maj(etat as never) as { decks?: { id: string; name: string }[] };
-        expect(resultat.decks?.map(d => [d.id, d.name])).toEqual([['d1', 'Complications'], ['d2', 'Rencontres']]);
+        expect(resultat.decks?.map(d => [d.id, d.name])).toEqual([['d1', 'Complications'], ['d9', 'Lieux'], ['d2', 'Rencontres']]);
     });
 
     it('cloner un pilote garde son bestiaire et rattache ses paquets à la copie', () => {

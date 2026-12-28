@@ -66,7 +66,7 @@ const session = magasin(() => ({
     players: [] as SessionOSState['players'],
     lootPool: [] as SessionOSState['lootPool'],
     lootHistory: [] as SessionOSState['lootHistory'],
-    decks: [] as Pick<SessionOSState['decks'][number], 'id' | 'systemId'>[],
+    decks: [] as Pick<SessionOSState['decks'][number], 'id' | 'systemId' | 'importe'>[],
     deckStates: {} as Record<string, unknown>,
     customGameDrivers: [] as PiloteDeTest[],
     customSheetTemplates: [] as ModeleDeTest[],
@@ -393,6 +393,22 @@ describe('les résidus d’un pilote', () => {
         d.purger(cible);
         expect(session.lire().decks.map(x => x.id)).toEqual(['d2']);
         expect(Object.keys(session.lire().deckStates)).toEqual(['d2']);
+    });
+
+    it('Deck-OS efface les images des paquets importés du jeu, sauf celles qu’un autre jeu cite', () => {
+        const effacer = vi.fn().mockResolvedValue(true);
+        vi.stubGlobal('window', Object.assign(window, { appBridge: { paquets: { effacer } } }));
+        session.setState({
+            decks: [
+                { id: 'd1', systemId: 'alien', importe: { dossierId: 'x', le: 0 } },
+                { id: 'd2', systemId: 'dune', importe: { dossierId: 'y', le: 0 } },
+            ],
+            deckStates: {},
+        });
+        detenteur(LES_DETENTEURS_DE_PILOTE, 'Deck-OS').purger(cible);
+        expect(effacer).toHaveBeenCalledWith('x', ['y']);
+        vi.unstubAllGlobals();
+        delete window.appBridge;
     });
 
     it('la Forge retire le modèle AVANT le pilote', () => {

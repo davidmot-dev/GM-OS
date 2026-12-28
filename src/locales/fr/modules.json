@@ -3507,6 +3507,7 @@
         "compte_ecartees_other": "{{count}} écartées",
         "fini_one": "Paquet importé. Il est fermé aux joueurs.",
         "fini_other": "{{count}} paquets importés. Ils sont fermés aux joueurs.",
+        "images_introuvables": "Images introuvables, même dans la sauvegarde : {{paquets}}. Réimporte ces paquets.",
         "fini_sans_copie": "Import réussi, mais la copie de sauvegarde des images a échoué.",
         "erreurs": {
           "choix": "Choisis un seul PDF, ou bien une ou plusieurs images.",
@@ -3541,6 +3542,9 @@
         "edit_tooltip": "Modifier la configuration",
         "delete_tooltip": "Supprimer le paquet",
         "delete_confirm": "Supprimer le paquet « {{name}} » ? Les cartes que les joueurs en tiennent disparaîtront aussi.",
+        "delete_confirm_importe": "Supprimer le paquet « {{name}} » ? Les cartes que les joueurs en tiennent disparaîtront, et ses images seront effacées de GM-OS. Une copie reste dans le dossier de sauvegarde.",
+        "importe": "Importé",
+        "importe_le": "Importé le {{date}}",
         "load_btn": "Charger",
         "card_count_one": "1 carte",
         "card_count_other": "{{count}} cartes",
@@ -3550,6 +3554,8 @@
         "close_to_players": "Fermer ce paquet : seul le meneur y piochera"
       },
       "editor": {
+        "importe_verrouille_one": "Paquet importé, 1 carte. Ses images et leur numérotation appartiennent à GM-OS et ne se modifient pas.",
+        "importe_verrouille_other": "Paquet importé, {{count}} cartes. Ses images et leur numérotation appartiennent à GM-OS et ne se modifient pas.",
         "title_edit": "Modification Deck",
         "title_new": "Initialisation Deck",
         "name_label": "Nom du Paquet",
@@ -3830,6 +3836,8 @@
         "injecting_campaign": "Injection dans la base de données...",
         "import_success": "Import terminé !",
         "unknown_error": "Erreur inconnue",
+        "paquets_importes_laisses_one": "1 paquet importé n'est pas dans l'archive : ses images ne savent pas encore voyager.",
+        "paquets_importes_laisses_other": "{{count}} paquets importés ne sont pas dans l'archive : leurs images ne savent pas encore voyager.",
         "driver_scraping": "Extraction des données du système…",
         "export_scraping": "Extraction des données de la campagne…",
         "manifest_validation": "Validation du manifeste…",

@@ -30,6 +30,7 @@ const DeckLibrary: React.FC = () => {
     const {
         isAdding,
         editingDeckId,
+        paquetModifie,
         filteredDecks,
         groupes,
         pilotes,
@@ -234,6 +235,11 @@ const DeckLibrary: React.FC = () => {
                                     </div>
                                 </div>
 
+                                {paquetModifie?.importe ? (
+                                    <p className="text-xs text-app-muted">
+                                        {t('modules:session.deck_module.editor.importe_verrouille', { count: paquetModifie.cardCount })}
+                                    </p>
+                                ) : (<>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="space-y-1.5">
                                         <label htmlFor="deck-extension-select" className="text-ui-9 font-black uppercase tracking-widest text-app-text/40 px-1">{t('modules:session.deck_module.editor.extension_label')}</label>
@@ -325,6 +331,7 @@ const DeckLibrary: React.FC = () => {
                                         placeholder={t('modules:session.deck_module.editor.verso_pattern_placeholder')}
                                     />
                                 </div>
+                                </>)}
 
                                 <div className="flex items-center justify-between pt-2">
                                     <div className="flex items-center gap-3">
@@ -337,6 +344,7 @@ const DeckLibrary: React.FC = () => {
                                         />
                                         <label htmlFor="useDiscard" className="text-ui-9 font-black uppercase tracking-widest text-app-text/40 cursor-pointer">{t('modules:session.deck_module.editor.discard_label')}</label>
                                     </div>
+                                    {!paquetModifie?.importe && (
                                     <div className="flex items-center gap-3">
                                         <input 
                                             type="checkbox" 
@@ -347,6 +355,7 @@ const DeckLibrary: React.FC = () => {
                                         />
                                         <label htmlFor="startAtZero" className="text-ui-9 font-black uppercase tracking-widest text-app-text/40 cursor-pointer">{t('modules:session.deck_module.editor.start_zero_label')}</label>
                                     </div>
+                                    )}
                                     <button 
                                         type="button"
                                         onClick={handleSave}
@@ -399,6 +408,11 @@ const DeckLibrary: React.FC = () => {
                                                 {deck.orientation === 'portrait' ? <Smartphone size={11} /> : <Monitor size={11} />}
                                                 {deck.format} — {deck.orientation}
                                             </span>
+                                            {deck.importe && (
+                                                <Etiquette title={t('modules:session.deck_module.library.importe_le', { date: new Date(deck.importe.le).toLocaleDateString() })}>
+                                                    {t('modules:session.deck_module.library.importe')}
+                                                </Etiquette>
+                                            )}
                                             {charge && <Etiquette ton="accent">{t('modules:session.deck_module.library.agencement.en_service')}</Etiquette>}
                                         </div>
                                         <h3 className="truncate font-display text-lg font-bold uppercase text-app-text">{deck.name}</h3>

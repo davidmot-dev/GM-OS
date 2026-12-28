@@ -13,7 +13,7 @@ modules: ["Deck-OS"]
 > avec l'ancienne méthode, je voudrais que les 2 cohabite », puis « jusqu'aux joueurs, tu peux écrire
 > la spécification ».
 >
-> État : en cours, T1 à T6 faites le 28/12 — registre § 381.
+> État : en cours, T1 à T7 faites le 28/12 — registre § 381.
 
 Deux mots pour toute la suite : un paquet **manuel** est créé comme aujourd'hui, en indiquant un
 dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un PDF ou d'images.
@@ -274,11 +274,15 @@ David choisit le dessin avant tout code d'interface.
   parcours complet ; C6 à essayer par David · ⛔
   — faite le 28/12 : `useImportDePaquet.ts`, `TrierLesPages.tsx`, `LectureEnCours.tsx`, bouton dans
   `DeckLibrary`. Essais : `ImportDePaquet.test.tsx` (9), `importDePaquet.spec.ts` (PDF fabriqué, de la lecture aux
-  deux paquets et à leurs textes). Tant que T7 et T10 manquent : supprimer un paquet importé laisse ses
-  images sur le disque, et l'export d'un pilote emporterait le paquet **sans** ses images
-- [ ] T7 · La bibliothèque : marque, champs verrouillés, confirmation, purge du pilote, remise en place
+  deux paquets et à leurs textes)
+- [x] T7 · La bibliothèque : marque, champs verrouillés, confirmation, purge du pilote, remise en place
   au démarrage — couvre C7, C8, C9, C14, C15 · essai : `useDeckLibrary.test.ts` (nouveaux cas, dont une main gardée après un changement
   de nom) · ⛔
+  — faite le 28/12 : `imagesDesPaquets.ts` (effacer sur un geste du meneur seulement, jamais en observant le
+  magasin ; remettre au démarrage), `useImagesDesPaquets.ts`, marque et champs masqués dans `DeckLibrary`,
+  purge du pilote. L'export d'un pilote laisse les paquets importés de côté et le dit, jusqu'à T10. Essais :
+  `PaquetImporte.test.tsx`, `imagesDesPaquets.test.ts`, `detenteurs.test.ts`, `completudeDuBundle.test.ts`, et dans
+  l'application : images rendues par la copie, puis effacées à la suppression
 - [ ] T8 · Le texte au poste du meneur — couvre C12 · essai : le texte s'affiche, et la charge envoyée
   aux tablettes ne le contient pas · ⛔
 - [ ] T9 · Jusqu'aux joueurs : tirer, projeter, donner, piocher depuis la tablette, redémarrer — couvre

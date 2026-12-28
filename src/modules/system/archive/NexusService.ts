@@ -396,8 +396,11 @@ export class NexusService {
           de David) : Deck-OS appartient au système, pas à la campagne. Les
           définitions seulement — les images sont livrées avec l'application.
           Les paquets universels n'appartiennent à aucun jeu : ils restent.
+
+          Un paquet importé reste aussi, tant que l'archive ne sait pas emporter ses
+          images (registre § 381, T10) : il arriverait vide. L'export le dit.
         */
-        const paquets = (store.decks ?? []).filter((d: DeckManifest) => d.systemId === driverId);
+        const paquets = (store.decks ?? []).filter((d: DeckManifest) => d.systemId === driverId && !d.importe);
 
         return {
             gameDriver,
@@ -1226,6 +1229,8 @@ export class NexusService {
             if (result.success) {
                 this.emitProgress('done', 100, i18next.t('modules:system.nexus.messages.export_success'));
                 gmToast(`${i18next.t('modules:system.nexus.messages.export_success')} : ${state.gameDriver.name}.gmos-driver`, 'success');
+                const laisses = (useSessionOSStore.getState().decks ?? []).filter((d: DeckManifest) => d.systemId === driverId && d.importe).length;
+                if (laisses) gmToast(i18next.t('modules:system.nexus.messages.paquets_importes_laisses', { count: laisses }), 'warning');
             } else {
                 this.emitProgress('error', 0, result.error ?? i18next.t('modules:system.nexus.messages.unknown_error'));
                 gmToast(i18next.t('modules:system.nexus.messages.export_error'), 'error');

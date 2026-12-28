@@ -6,6 +6,7 @@ import { DEFAULT_SHEET_TEMPLATES } from '../../../data/defaultSheetTemplates';
 import { DEFAULT_GAME_DRIVERS } from '../../../data/defaultGameDrivers';
 import type { CardFormat, CardOrientation, DeckManifest } from '../store/types';
 import { JEU_UNIVERSEL, systemeDeLaCampagne } from '../logic/paquetsDuJeu';
+import { dossiersCites, effacerLesImages } from '../import/imagesDesPaquets';
 import { grouperParPilote, paquetsDuFiltre, type FiltreDesPaquets } from '../logic/groupesDePaquets';
 
 export const useDeckLibrary = () => {
@@ -110,6 +111,8 @@ export const useDeckLibrary = () => {
         setIsAdding(false);
     };
 
+    const paquetModifie = decks.find(d => d.id === editingDeckId);
+
     const handleSave = () => {
         if (!name || !folderPath) return;
 
@@ -129,7 +132,10 @@ export const useDeckLibrary = () => {
             versoPattern: versoPattern.trim() || undefined,
         };
 
-        if (editingDeckId) {
+        if (editingDeckId && paquetModifie?.importe) {
+            // Ses images et leur numérotation sont à GM-OS : rien d'autre ne se modifie (C8).
+            updateDeck(editingDeckId, { name, systemId, format, orientation, useDiscard });
+        } else if (editingDeckId) {
             updateDeck(editingDeckId, deckData);
         } else {
             addDeck(deckData);
@@ -155,9 +161,16 @@ export const useDeckLibrary = () => {
 
     /** Supprimer emporte aussi les cartes tenues par les joueurs : on demande d'abord. */
     const handleDelete = (deck: DeckManifest) => {
+        const autres = decks.filter(d => d.id !== deck.id);
+        const seulASenServir = deck.importe && !dossiersCites(autres).includes(deck.importe.dossierId);
         gmConfirm(
-            i18next.t('modules:session.deck_module.library.delete_confirm', { name: deck.name }),
-            () => deleteDeck(deck.id),
+            seulASenServir
+                ? i18next.t('modules:session.deck_module.library.delete_confirm_importe', { name: deck.name })
+                : i18next.t('modules:session.deck_module.library.delete_confirm', { name: deck.name }),
+            () => {
+                deleteDeck(deck.id);
+                void effacerLesImages([deck], useSessionOSStore.getState().decks);
+            },
         );
     };
 
@@ -165,6 +178,7 @@ export const useDeckLibrary = () => {
         // State
         isAdding,
         editingDeckId,
+        paquetModifie,
         filteredDecks,
         groupes,
         pilotes,

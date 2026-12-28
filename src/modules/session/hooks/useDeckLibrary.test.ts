@@ -8,7 +8,7 @@ import type { DeckManifest } from '../store/types';
 
 // Mock store
 vi.mock('../useSessionOSStore', () => ({
-    useSessionOSStore: vi.fn()
+    useSessionOSStore: Object.assign(vi.fn(), { getState: () => ({ decks: [] }) })
 }));
 
 const mockDecks: DeckManifest[] = [

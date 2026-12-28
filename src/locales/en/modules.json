@@ -3507,6 +3507,7 @@
         "compte_ecartees_other": "{{count}} left out",
         "fini_one": "Deck imported. It is closed to players.",
         "fini_other": "{{count}} decks imported. They are closed to players.",
+        "images_introuvables": "Images not found, even in the backup: {{paquets}}. Import these decks again.",
         "fini_sans_copie": "Import done, but the backup copy of the images failed.",
         "erreurs": {
           "choix": "Choose a single PDF, or one or more images.",
@@ -3541,6 +3542,9 @@
         "edit_tooltip": "Edit configuration",
         "delete_tooltip": "Delete deck",
         "delete_confirm": "Delete the deck “{{name}}”? Any of its cards held by players will disappear too.",
+        "delete_confirm_importe": "Delete the deck “{{name}}”? The cards players hold from it will disappear, and its images will be erased from GM-OS. A copy stays in the backup folder.",
+        "importe": "Imported",
+        "importe_le": "Imported on {{date}}",
         "load_btn": "Load",
         "card_count_one": "1 card",
         "card_count_other": "{{count}} cards",
@@ -3550,6 +3554,8 @@
         "close_to_players": "Close this deck: only the GM draws from it"
       },
       "editor": {
+        "importe_verrouille_one": "Imported deck, 1 card. Its images and their numbering belong to GM-OS and cannot be changed.",
+        "importe_verrouille_other": "Imported deck, {{count}} cards. Its images and their numbering belong to GM-OS and cannot be changed.",
         "title_edit": "Edit Deck",
         "title_new": "Deck Initialization",
         "name_label": "Deck Name",
@@ -3812,6 +3818,8 @@
       "messages": {
         "export_cancelled": "Export cancelled by user.",
         "export_scraping": "Extracting campaign data...",
+        "paquets_importes_laisses_one": "1 imported deck is not in the archive: its images cannot travel yet.",
+        "paquets_importes_laisses_other": "{{count}} imported decks are not in the archive: their images cannot travel yet.",
         "driver_scraping": "Extracting system data...",
         "media_transfer": "Transferring {{count}} media file(s)...",
         "media_transferred": "Media transferred: {{current}}/{{total}}",
