@@ -1,4 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
+import i18next from 'i18next';
+import { gmConfirm } from '../../../stores/useModalStore';
 import { useSessionOSStore } from '../useSessionOSStore';
 import { DEFAULT_SHEET_TEMPLATES } from '../../../data/defaultSheetTemplates';
 import { DEFAULT_GAME_DRIVERS } from '../../../data/defaultGameDrivers';
@@ -151,6 +153,14 @@ export const useDeckLibrary = () => {
         updateDeck(deck.id, { ouvertAuxJoueurs: !deck.ouvertAuxJoueurs });
     };
 
+    /** Supprimer emporte aussi les cartes tenues par les joueurs : on demande d'abord. */
+    const handleDelete = (deck: DeckManifest) => {
+        gmConfirm(
+            i18next.t('modules:session.deck_module.library.delete_confirm', { name: deck.name }),
+            () => deleteDeck(deck.id),
+        );
+    };
+
     return {
         // State
         isAdding,
@@ -185,7 +195,7 @@ export const useDeckLibrary = () => {
         setIsAdding,
         handleEdit,
         handleSave,
-        handleDelete: deleteDeck,
+        handleDelete,
         handleSelect: selectDeck,
         handleToggleOuverture,
         resetForm

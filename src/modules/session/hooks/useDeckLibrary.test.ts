@@ -2,6 +2,8 @@ import { renderHook, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { useDeckLibrary } from './useDeckLibrary';
 import { useSessionOSStore } from '../useSessionOSStore';
+import '../../../i18n';
+import { useModalStore } from '../../../stores/useModalStore';
 import type { DeckManifest } from '../store/types';
 
 // Mock store
@@ -61,6 +63,17 @@ describe('useDeckLibrary', () => {
         expect(result.current.editingDeckId).toBe('deck-2');
         expect(result.current.form.name).toBe('Torg Deck');
         expect(result.current.form.systemId).toBe('torg');
+    });
+
+    it('demande confirmation avant de supprimer un paquet', () => {
+        const { result } = renderHook(() => useDeckLibrary());
+
+        act(() => result.current.handleDelete(mockDecks[1]));
+        expect(mockStore.deleteDeck).not.toHaveBeenCalled();
+        expect(useModalStore.getState().message).toContain('Torg Deck');
+
+        act(() => useModalStore.getState().onConfirm?.());
+        expect(mockStore.deleteDeck).toHaveBeenCalledWith('deck-2');
     });
 
     it('calls addDeck on handleSave for new deck', () => {

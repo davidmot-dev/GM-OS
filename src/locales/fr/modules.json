@@ -3486,6 +3486,7 @@
         "show_all_btn": "Afficher tous les paquets",
         "edit_tooltip": "Modifier la configuration",
         "delete_tooltip": "Supprimer le paquet",
+        "delete_confirm": "Supprimer le paquet « {{name}} » ? Les cartes que les joueurs en tiennent disparaîtront aussi.",
         "load_btn": "Charger",
         "card_count_one": "1 carte",
         "card_count_other": "{{count}} cartes",

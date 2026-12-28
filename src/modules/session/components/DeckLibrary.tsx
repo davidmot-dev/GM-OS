@@ -448,7 +448,7 @@ const DeckLibrary: React.FC = () => {
                                             </button>
                                             <button
                                                 type="button"
-                                                onClick={() => handleDelete(deck.id)}
+                                                onClick={() => handleDelete(deck)}
                                                 className="rounded-lg border border-app-border p-2 text-app-muted transition-all hover:border-etat-danger/50 hover:text-etat-danger"
                                                 title={t('modules:session.deck_module.library.delete_tooltip')}
                                             >

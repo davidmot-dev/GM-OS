@@ -320,11 +320,15 @@ export const createDeckSlice: CreateurDeSlice<DeckSlice> = (set, get) => ({
     },
 
     updateDeck: (id, updates) => {
+        const avant = get().decks.find(d => d.id === id);
         set((state) => ({
             decks: state.decks.map(d => d.id === id ? { ...d, ...updates } : d)
         }));
-        // Si le nombre de cartes change, on réinitialise l'état
-        if (updates.cardCount !== undefined) {
+        /* Un paquet neuf seulement si ses cartes ne sont plus les mêmes. Le formulaire
+           renvoie tous les champs : se fier à leur présence reprenait les mains des
+           joueurs pour un simple changement de nom (28/12/2026). */
+        const apres = get().decks.find(d => d.id === id);
+        if (avant && apres && (avant.cardCount !== apres.cardCount || !!avant.startAtZero !== !!apres.startAtZero)) {
             get().resetDeck(id);
         }
     },

@@ -3486,6 +3486,7 @@
         "show_all_btn": "Show all decks",
         "edit_tooltip": "Edit configuration",
         "delete_tooltip": "Delete deck",
+        "delete_confirm": "Delete the deck “{{name}}”? Any of its cards held by players will disappear too.",
         "load_btn": "Load",
         "card_count_one": "1 card",
         "card_count_other": "{{count}} cards",
