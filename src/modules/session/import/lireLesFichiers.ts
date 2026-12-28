@@ -11,7 +11,8 @@ export interface PageAffichable extends PageLue {
 }
 
 export interface SuiviDeLecture {
-    progression?: (faites: number, total: number) => void;
+    /** Appelée avant la première page, puis après chacune, avec la page lue. */
+    progression?: (faites: number, total: number, page?: PageAffichable) => void;
     /** Interrompt la lecture entre deux pages, par une `AbortError`. */
     signal?: AbortSignal;
 }
@@ -84,7 +85,7 @@ async function lireUnPdf(fichier: File, { progression, signal }: SuiviDeLecture)
             const { items } = await page.getTextContent();
             pages.push(await pageDepuis(t, n, lignesDeLaPage(items.filter((i): i is TextItem => 'str' in i))));
             page.cleanup();
-            progression?.(n, document.numPages);
+            progression?.(n, document.numPages, pages.at(-1));
         }
         return pages;
     } finally {
@@ -101,7 +102,7 @@ async function lireDesImages(fichiers: File[], { progression, signal }: SuiviDeL
         const t = reduire(image, LARGEUR_DE_CARTE);
         image.close();
         pages.push(await pageDepuis(t, i + 1, []));
-        progression?.(i + 1, fichiers.length);
+        progression?.(i + 1, fichiers.length, pages.at(-1));
     }
     return pages;
 }

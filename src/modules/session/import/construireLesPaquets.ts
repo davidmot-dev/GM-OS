@@ -31,6 +31,8 @@ export interface ChoixDImport {
 
 export interface PaquetAImporter {
     nom: string;
+    /** `null` : les cartes placées avant la première catégorie. */
+    categorie: string | null;
     dos: Blob | null;
     format: CardFormat;
     orientation: CardOrientation;
@@ -82,6 +84,7 @@ export function construireLesPaquets(pages: PageLue[], choix: ChoixDImport): Paq
         if (!paquet) {
             paquet = {
                 nom: categorie === null ? choix.nom : `${choix.nom} · ${categorie}`,
+                categorie,
                 dos: imageDuDos, ...formeDe(p), cartes: [],
             };
             paquets.set(categorie, paquet);

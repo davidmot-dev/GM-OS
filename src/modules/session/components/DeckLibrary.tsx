@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSessionOSStore } from '../useSessionOSStore';
 import { 
@@ -14,11 +14,15 @@ import {
     Users,
     Lock,
     ChevronLeft,
+    FileUp,
 } from 'lucide-react';
 import { Panneau, Etiquette } from '../../../components/socle';
 import type { CardFormat, CardOrientation, DeckManifest } from '../store/types';
 import { ResolvedImage } from '../../../components/ResolvedImage';
 import { useDeckLibrary } from '../hooks/useDeckLibrary';
+import { useImportDePaquet } from '../import/useImportDePaquet';
+import { TrierLesPages } from './TrierLesPages';
+import { LectureEnCours } from './LectureEnCours';
 
 const DeckLibrary: React.FC = () => {
     const { t } = useTranslation();
@@ -44,6 +48,8 @@ const DeckLibrary: React.FC = () => {
         handleToggleOuverture,
         resetForm
     } = useDeckLibrary();
+    const lImport = useImportDePaquet(currentSystemId);
+    const fichiersAImporter = useRef<HTMLInputElement>(null);
 
     /* Le paquet que le lecteur a chargé — « En service » dans la liste. */
     const enService = useSessionOSStore(s => s.selectedDeckId);
@@ -67,6 +73,8 @@ const DeckLibrary: React.FC = () => {
         : nomDuPilote(systemId);
     const boutonDeFiltre = (actif: boolean) => `rounded-md px-3 py-1.5 text-ui-10 font-black uppercase tracking-widest transition-all ${
         actif ? 'bg-accent text-app-on-accent' : 'text-app-muted hover:text-app-text'}`;
+
+    if (lImport.pages) return <TrierLesPages lImport={lImport} jeux={availableSystems} />;
 
     return (
         <div className="flex h-full w-full flex-col overflow-hidden bg-app-bg">
@@ -94,6 +102,28 @@ const DeckLibrary: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                    {lImport.disponible && (
+                        <>
+                            <button
+                                type="button"
+                                disabled={lImport.phase.nom === 'lecture'}
+                                onClick={() => fichiersAImporter.current?.click()}
+                                className="flex items-center gap-2 rounded-lg border border-app-border bg-app-surface-2 px-5 py-2.5 text-ui-10 font-black uppercase tracking-widest text-app-text transition-all hover:border-accent/50 disabled:opacity-50"
+                            >
+                                <FileUp size={14} />
+                                {t('modules:session.deck_module.import.bouton')}
+                            </button>
+                            <input
+                                ref={fichiersAImporter}
+                                type="file"
+                                multiple
+                                accept="application/pdf,image/jpeg,image/png,image/webp"
+                                className="hidden"
+                                data-testid="fichiers-a-importer"
+                                onChange={e => { void lImport.choisir([...e.target.files ?? []]); e.target.value = ''; }}
+                            />
+                        </>
+                    )}
                     <button
                         type="button"
                         onClick={() => { resetForm(); setIsAdding(true); }}
@@ -131,6 +161,10 @@ const DeckLibrary: React.FC = () => {
 
             <div className="flex-1 overflow-y-auto custom-scrollbar p-5">
                 <div className="mx-auto flex max-w-5xl flex-col gap-3">
+                    {lImport.phase.nom === 'lecture' && <LectureEnCours phase={lImport.phase} annuler={lImport.annuler} />}
+                    {lImport.erreur && (
+                        <p role="alert" className="rounded-xl border border-etat-danger/40 bg-etat-danger/10 px-4 py-3 text-sm text-etat-danger">{lImport.erreur}</p>
+                    )}
                     {/* Addition/Edit Form Card */}
                     {(isAdding || editingDeckId) && (
                         <div className="rounded-xl bg-app-surface-2 border border-gm-gold/40 p-6 space-y-6 animate-in zoom-in-95 duration-300">

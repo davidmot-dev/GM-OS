@@ -13,7 +13,7 @@ modules: ["Deck-OS"]
 > avec l'ancienne méthode, je voudrais que les 2 cohabite », puis « jusqu'aux joueurs, tu peux écrire
 > la spécification ».
 >
-> État : en cours, T1 à T4 faites le 28/12 — registre § 381.
+> État : en cours, T1 à T6 faites le 28/12 — registre § 381.
 
 Deux mots pour toute la suite : un paquet **manuel** est créé comme aujourd'hui, en indiquant un
 dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un PDF ou d'images.
@@ -118,6 +118,8 @@ dossier d'images ; un paquet **importé** est fabriqué par GM-OS à partir d'un
   jamais envoyé aux tablettes.
 - 28/12 — Export du pilote, David choisit **« Les exporter avec images »**, prévenu que l'archive sera
   plus lourde et que des cartes achetées partiraient avec.
+- 28/12 — Dessin, David : « je prend A aves ces deux ajouts » → outils à gauche, pages qui ne bougent pas ;
+  en plus, l'aperçu du dos et le nombre de cartes sur chaque ruban.
 - Rappel du 30/08 : les paquets sont fermés aux joueurs par défaut ; le paquet détient la vérité.
 - Le code de Pioche MJ est **copié**, pas partagé : David a voulu cette application indépendante.
 
@@ -265,9 +267,15 @@ David choisit le dessin avant tout code d'interface.
   — faite le 28/12 : `lireLesFichiers.ts`, `rendu.ts`, `enregistrerLImport.ts` (tout ou rien, puis les
   fiches). Éprouvé dans le Chromium de GM-OS par une sonde retirée depuis : PDF, images, dos neutre,
   annulation ; 200 pages simples en 17 s. L'essai durable vient avec l'écran (T6)
-- [ ] T5 · Maquettes Stitch, choix de David — couvre l'écran des parcours 2 et 3
-- [ ] T6 · L'écran d'import, relié à T1, T2 et T4 — couvre C1 à C6 · essai : test de composant et
+- [x] T5 · Maquettes Stitch, choix de David — couvre l'écran des parcours 2 et 3
+  — trois maquettes le 28/12 ([images et relecture](visuels/deck-os-import-2026-12-28/README.md)) ;
+  David a choisi A, avec deux ajouts (voir Décisions)
+- [x] T6 · L'écran d'import, relié à T1, T2 et T4 — couvre C1 à C6 · essai : test de composant et
   parcours complet ; C6 à essayer par David · ⛔
+  — faite le 28/12 : `useImportDePaquet.ts`, `TrierLesPages.tsx`, `LectureEnCours.tsx`, bouton dans
+  `DeckLibrary`. Essais : `ImportDePaquet.test.tsx` (9), `importDePaquet.spec.ts` (PDF fabriqué, de la lecture aux
+  deux paquets et à leurs textes). Tant que T7 et T10 manquent : supprimer un paquet importé laisse ses
+  images sur le disque, et l'export d'un pilote emporterait le paquet **sans** ses images
 - [ ] T7 · La bibliothèque : marque, champs verrouillés, confirmation, purge du pilote, remise en place
   au démarrage — couvre C7, C8, C9, C14, C15 · essai : `useDeckLibrary.test.ts` (nouveaux cas, dont une main gardée après un changement
   de nom) · ⛔

@@ -3460,6 +3460,60 @@
       "transfer_refused_missing": "Transfer failed: the character or the destination player could not be found."
     },
     "deck_module": {
+      "import": {
+        "bouton": "Import a PDF or images",
+        "titre": "Import a deck",
+        "retour": "Back to the library",
+        "annuler": "Cancel",
+        "enregistrer": "Save",
+        "enregistrement": "Saving…",
+        "etapes": {
+          "choisir": "Choose",
+          "lire": "Read",
+          "trier": "Sort"
+        },
+        "plusieurs_images": "{{count}} images",
+        "lecture_de": "Reading {{fichier}}",
+        "avancement": "{{faites}} / {{total}} pages",
+        "nom": "Deck name",
+        "nom_manquant": "Name the deck to save it.",
+        "jeu": "Game",
+        "outils": {
+          "titre": "Tool",
+          "dos": "Back",
+          "dos_aide": "Touch the page used as the card back.",
+          "ecarter": "Discard",
+          "ecarter_aide": "Touch the pages to leave out.",
+          "categorie": "Category start",
+          "categorie_aide": "Touch the first card, then name it."
+        },
+        "dos_fichier": "Back from a file",
+        "apercu_du_dos": "Back preview",
+        "dos_neutre": "Plain back, made by GM-OS",
+        "dos_page": "Page {{page}}",
+        "dos_image": "Chosen image",
+        "retirer_dos": "Use the plain back again",
+        "page": "Page {{page}}",
+        "marque_dos": "Back",
+        "marque_ecartee": "Left out",
+        "nom_categorie": "Category name",
+        "renommer_categorie": "Rename “{{nom}}”",
+        "retirer_categorie": "Remove “{{nom}}”",
+        "compte_cartes_one": "{{count}} card",
+        "compte_cartes_other": "{{count}} cards",
+        "compte_paquets_one": "{{count}} deck",
+        "compte_paquets_other": "{{count}} decks",
+        "compte_ecartees_one": "{{count}} left out",
+        "compte_ecartees_other": "{{count}} left out",
+        "fini_one": "Deck imported. It is closed to players.",
+        "fini_other": "{{count}} decks imported. They are closed to players.",
+        "fini_sans_copie": "Import done, but the backup copy of the images failed.",
+        "erreurs": {
+          "choix": "Choose a single PDF, or one or more images.",
+          "lecture": "This file cannot be read. Nothing was imported.",
+          "enregistrement": "Saving failed. No deck was added; you can try again."
+        }
+      },
       "library": {
         "agencement": {
           "titre": "Deck library",

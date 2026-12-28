@@ -18091,14 +18091,18 @@ repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusq
 - **T4 faite le 28/12** : lecture d'un PDF ou d'images, dos neutre, annulation, enregistrement tout ou
   rien. `addDeck` donne un identifiant unique (deux paquets ajoutés dans la même milliseconde partageaient
   le leur).
-- **Reste** : T5 à T11, après « GM-OS tourne-t-il ? ».
+- **T5 et T6 faites le 28/12** : maquette A choisie par David, avec l'aperçu du dos et le compte par
+  catégorie ; écran d'import (`TrierLesPages.tsx`, `useImportDePaquet.ts`), de la lecture à la liste. Pas encore
+  essayé par David. ⚠️ Jusqu'à T7 et T10 : ne pas exporter un pilote qui a des paquets importés (ils
+  partiraient sans images) ; supprimer un paquet importé laisse ses images sur le disque.
+- **Reste** : T7 à T11, après « GM-OS tourne-t-il ? ».
   À confirmer par David : le texte des cartes ne part pas dans l'archive du pilote.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 à T4 faites (pas encore d'écran d'import) — 28/12/2026 | T5 : maquettes Stitch de l'écran d'import | Choix du dessin par David |
+| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; en cours, T1 à T6 faites (l'import marche, à essayer par David) — 28/12/2026 | T7 : la bibliothèque (marque « Importé », champs verrouillés, images effacées) | — |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |
 | 314 | **Sous-site Torg Eternity** | §379 ; ✅ version24 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète et 24e carte ; 332 ressources et privé conformes sur .be, douze rendus Chromium1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
 | 313 | **Sous-site Pendragon** | §378 ; ✅ version 23 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète avec six registres et sept vues ; 23e carte, 318 ressources et privé conformes sur .be, douze rendus Chromium 1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |

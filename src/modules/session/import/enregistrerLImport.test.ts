@@ -7,6 +7,7 @@ vi.mock('./rendu', () => ({ dosNeutre: vi.fn(async () => new Blob(['neutre'])) }
 const { enregistrerLImport } = await import('./enregistrerLImport');
 
 const paquet = (nom: string, cartes: number, dos: Blob | null = new Blob(['dos'])): PaquetAImporter => ({
+    categorie: null,
     nom, dos, format: 'tarot', orientation: 'portrait',
     cartes: Array.from({ length: cartes }, (_, i) => ({ page: i + 2, image: new Blob([`${nom} ${i + 1}`]), texte: `Secret ${i + 1}` })),
 });

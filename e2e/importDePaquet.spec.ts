@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { lancerGmOs, attendreLHydratation, CAMPAGNE_TEMOIN, type GmOsLance } from './lancerGmOs';
+import { fabriquerUnPdf } from './fabriquerUnPdf';
 
 /**
  * **Un paquet importé dans Deck-OS, dans la vraie application** — registre § 381.
  *
  * T3 : ses images arrivent au poste du meneur et au serveur des tablettes ; le texte
- * des cartes, non. L'import passe encore par le pont ; l'écran viendra avec T6.
+ * des cartes, non. T6 : l'écran d'import, d'un PDF fabriqué aux paquets de la liste.
  */
 let gmos: GmOsLance;
 let dossierId: string;
@@ -58,4 +59,45 @@ test('le serveur des tablettes livre l’image, pas le texte', async ({ request 
     expect(image.status()).toBe(200);
     expect(image.headers()['content-type']).toBe('image/webp');
     expect((await demander('textes.json')).status()).toBe(404);
+});
+
+test('un PDF se lit, se trie et donne un paquet par catégorie', async () => {
+    const page = gmos.fenetre;
+    await page.evaluate(() => (window as never as { useSessionOSStore: { getState: () => { setCurrentView: (v: string) => void } } })
+        .useSessionOSStore.getState().setCurrentView('deck-library'));
+    await page.getByTestId('fichiers-a-importer').setInputFiles({
+        name: 'exploration.pdf', mimeType: 'application/pdf',
+        buffer: fabriquerUnPdf(['Dos', 'Port', 'Phare', 'Corde', 'Lampe', 'Pub']),
+    });
+
+    const vignette = (n: number) => page.getByRole('button', { name: new RegExp(`^Page ${n}(,|$)`) });
+    await vignette(1).click();
+    await page.getByRole('button', { name: 'Écarter', exact: true }).click();
+    await vignette(6).click();
+    await page.getByRole('button', { name: 'Début de catégorie', exact: true }).click();
+    const place = await vignette(5).boundingBox();
+    for (const [n, nom] of [[2, 'Lieux'], [4, 'Objets']] as const) {
+        await vignette(n).click();
+        await page.getByRole('textbox', { name: 'Nom de la catégorie' }).fill(nom);
+        await page.keyboard.press('Enter');
+    }
+    expect(await vignette(5).boundingBox(), 'poser une catégorie ne déplace aucune page').toEqual(place);
+    await expect(page.getByText('4 cartes · 2 paquets · 1 écartée')).toBeVisible();
+    if (process.env.GMOS_CAPTURE_IMPORT) await page.screenshot({ path: process.env.GMOS_CAPTURE_IMPORT });
+    await page.getByRole('button', { name: 'Enregistrer', exact: true }).click();
+
+    await expect(page.getByRole('heading', { name: 'exploration · Lieux' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'exploration · Objets' })).toBeVisible();
+    const lus = await page.evaluate(async () => {
+        const { decks } = (window as never as { useSessionOSStore: { getState: () => {
+            decks: { name: string; cardCount: number; folderPath: string; importe?: { dossierId: string } }[];
+        } } }).useSessionOSStore.getState();
+        return Promise.all(decks.filter(d => d.importe).map(async d => ({
+            nom: d.name, cartes: d.cardCount, textes: await window.appBridge!.paquets!.lireLesTextes(d.importe!.dossierId),
+        })));
+    });
+    expect(lus).toEqual([
+        { nom: 'exploration · Lieux', cartes: 2, textes: ['Port', 'Phare'] },
+        { nom: 'exploration · Objets', cartes: 2, textes: ['Corde', 'Lampe'] },
+    ]);
 });

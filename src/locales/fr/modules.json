@@ -3460,6 +3460,60 @@
       "transfer_refused_missing": "Transfert impossible : le personnage ou le joueur d’arrivée est introuvable."
     },
     "deck_module": {
+      "import": {
+        "bouton": "Importer un PDF ou des images",
+        "titre": "Importer un paquet",
+        "retour": "Retour à la bibliothèque",
+        "annuler": "Annuler",
+        "enregistrer": "Enregistrer",
+        "enregistrement": "Enregistrement…",
+        "etapes": {
+          "choisir": "Choisir",
+          "lire": "Lire",
+          "trier": "Trier"
+        },
+        "plusieurs_images": "{{count}} images",
+        "lecture_de": "Lecture de {{fichier}}",
+        "avancement": "{{faites}} / {{total}} pages",
+        "nom": "Nom du paquet",
+        "nom_manquant": "Donne un nom au paquet pour l'enregistrer.",
+        "jeu": "Jeu",
+        "outils": {
+          "titre": "Outil",
+          "dos": "Dos",
+          "dos_aide": "Touche la page qui sert de dos.",
+          "ecarter": "Écarter",
+          "ecarter_aide": "Touche les pages à ne pas garder.",
+          "categorie": "Début de catégorie",
+          "categorie_aide": "Touche la première carte, puis nomme-la."
+        },
+        "dos_fichier": "Dos depuis un fichier",
+        "apercu_du_dos": "Aperçu du dos",
+        "dos_neutre": "Dos neutre, fabriqué par GM-OS",
+        "dos_page": "Page {{page}}",
+        "dos_image": "Image choisie",
+        "retirer_dos": "Revenir au dos neutre",
+        "page": "Page {{page}}",
+        "marque_dos": "Dos",
+        "marque_ecartee": "Écartée",
+        "nom_categorie": "Nom de la catégorie",
+        "renommer_categorie": "Renommer « {{nom}} »",
+        "retirer_categorie": "Retirer « {{nom}} »",
+        "compte_cartes_one": "{{count}} carte",
+        "compte_cartes_other": "{{count}} cartes",
+        "compte_paquets_one": "{{count}} paquet",
+        "compte_paquets_other": "{{count}} paquets",
+        "compte_ecartees_one": "{{count}} écartée",
+        "compte_ecartees_other": "{{count}} écartées",
+        "fini_one": "Paquet importé. Il est fermé aux joueurs.",
+        "fini_other": "{{count}} paquets importés. Ils sont fermés aux joueurs.",
+        "fini_sans_copie": "Import réussi, mais la copie de sauvegarde des images a échoué.",
+        "erreurs": {
+          "choix": "Choisis un seul PDF, ou bien une ou plusieurs images.",
+          "lecture": "Ce fichier ne se lit pas. Rien n'a été importé.",
+          "enregistrement": "L'enregistrement a échoué. Aucun paquet n'a été ajouté ; tu peux réessayer."
+        }
+      },
       "library": {
         "agencement": {
           "titre": "Bibliothèque de paquets",
