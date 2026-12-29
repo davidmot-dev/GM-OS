@@ -77,15 +77,17 @@ test('aller et retour, d’un poste à un autre', async () => {
     expect(fs.existsSync(archive)).toBe(true);
     await gmos.fermer();
 
-    // L'autre poste : un profil neuf, sans ce jeu ni ces images. Il a sa campagne : devant les
-    // seules campagnes de démonstration, la sauvegarde préalable refuse tout import.
-    gmos = await lancerGmOs({ semence: CAMPAGNE_TEMOIN });
+    // L'autre poste : un GM-OS neuf, avec les seules campagnes de démonstration. L'import y
+    // était refusé jusqu'au 29/12/2026.
+    gmos = await lancerGmOs();
     await attendreLHydratation(gmos);
-    await attendreLaCampagne(gmos);
     await choisir(gmos, archive);
     await ouvrirLesPilotes(gmos);
     await boutonImporter(gmos).click();
     await expect(gmos.fenetre.getByText(/Dont 1 paquet\(s\) importé\(s\)/)).toBeVisible({ timeout: 30_000 });
+    await expect(gmos.fenetre.getByText(/Aucune sauvegarde préalable : GM-OS est neuf/)).toBeVisible();
+    // La démonstration n'entre jamais dans les sauvegardes.
+    expect(fs.existsSync(path.join(gmos.profil, 'sauvegardes')) ? fs.readdirSync(path.join(gmos.profil, 'sauvegardes')) : []).toEqual([]);
     if (process.env.GMOS_CAPTURE_RETOUR) await gmos.fenetre.screenshot({ path: process.env.GMOS_CAPTURE_RETOUR });
 
     const lu = await gmos.fenetre.evaluate(async () => {

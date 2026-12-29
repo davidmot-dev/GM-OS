@@ -2014,10 +2014,16 @@ export class NexusService {
               écrit dans une dizaine de magasins. La garde est celle de la
               purge (`instantaneAvant`) : si l'état n'est pas digne de confiance,
               ou si la sauvegarde n'a pas abouti, **rien n'entre**.
+
+              Un GM-OS neuf n'a rien à sauver : l'import y passe sans sauvegarde,
+              à condition de ne rien remplacer (29/12/2026).
             */
+            const remplaceUneFiche = !!driverState?.sheetTemplate
+                && (useSessionOSStore.getState().customSheetTemplates ?? []).some(t => t.id === driverState.sheetTemplate!.id);
+            const ajoutSeul = resolution.strategy !== 'replace' || (conflicts.length === 0 && !remplaceUneFiche);
             const nomQuiArrive = isDriver ? (manifest.driverName ?? '?') : (manifest.campaignName ?? '?');
             this.emitProgress('importing', 55, 'Sauvegarde avant import…');
-            const instantane = await instantaneAvant(`avant l'import ${isDriver ? 'du pilote' : 'de la campagne'} « ${nomQuiArrive} »`);
+            const instantane = await instantaneAvant(`avant l'import ${isDriver ? 'du pilote' : 'de la campagne'} « ${nomQuiArrive} »`, { ajoutSeul });
             const bilan: string[] = [];
             if (instantane.statut === 'refuse' || instantane.statut === 'non-abouti') {
                 const errMsg = instantane.statut === 'refuse'

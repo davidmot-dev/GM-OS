@@ -23,9 +23,12 @@ vi.mock('../../sound/useSoundStore', () => ({ useSoundStore: { getState: () => (
    `SessionBackupManager.test.ts`) ; ici, on éprouve que l'import l'écoute. */
 type Issue = Awaited<ReturnType<typeof import('../../session/logic/SessionBackupManager').instantaneAvant>>;
 let issueDeLInstantane: Issue = { statut: 'ecrit' };
+let ajoutAnnonce: boolean | undefined;
 vi.mock('../../session/logic/SessionBackupManager', async (original) => ({
     ...(await original<typeof import('../../session/logic/SessionBackupManager')>()),
-    instantaneAvant: vi.fn(async (motif: string) => { journal.push(`instantane:${motif}`); return issueDeLInstantane; }),
+    instantaneAvant: vi.fn(async (motif: string, options?: { ajoutSeul?: boolean }) => {
+        journal.push(`instantane:${motif}`); ajoutAnnonce = options?.ajoutSeul; return issueDeLInstantane;
+    }),
 }));
 
 const { nexusService } = await import('./NexusService');
@@ -141,6 +144,14 @@ describe('la sauvegarde avant d’écrire, l’aperçu et le bilan (lot E6)', ()
         const { onConflict } = choisir('rejouer');
         expect((await nexusService.importBundle(onConflict)).success).toBe(false);
         expect(useSessionOSStore.getState().campaigns).toEqual([]);
+    });
+
+    it.each([
+        ['replace', false, true], ['replace', true, false], ['clone', true, true], ['rejouer', true, true],
+    ] as const)('« %s », campagne déjà là : %s → annoncé comme un ajout : %s', async (strategie, dejaLa, attendu) => {
+        if (dejaLa) useSessionOSStore.setState({ campaigns: [ETAT.campaign] as never });
+        await nexusService.importBundle(choisir(strategie).onConflict);
+        expect(ajoutAnnonce).toBe(attendu);
     });
 
     it('rien à sauver (profil neuf) : l’import passe, et le bilan le dit', async () => {

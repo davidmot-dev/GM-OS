@@ -1,6 +1,7 @@
 import { construireLaSauvegarde } from '../../../store/SessionService';
 import { useSessionOSStore } from '../useSessionOSStore';
-import { lEcritureEstOuverte } from './PersistenceService';
+import { lEcritureEstOuverte, SESSION_STORE_KEY } from './PersistenceService';
+import { idbStateStorage } from './idbStorage';
 import { isMainWindow } from '../../../utils/windowRole';
 import { Logger } from '../../../utils/logger';
 import { refletterLesMedias } from './MiroirDesMedias';
@@ -177,12 +178,34 @@ export const sessionBackupManager = SessionBackupManager.getInstance();
 /** Ce qu'a donné l'instantané pris avant un geste qui écrit beaucoup. */
 export type IssueDeLInstantane =
     | { statut: 'ecrit' }
-    /** Rien à sauver (aucune campagne) : on avance, et on le dit. */
+    /** Rien à sauver (aucune campagne, ou GM-OS neuf vérifié sur le disque) : on avance, et on le dit. */
     | { statut: 'sans-objet'; details: string }
     /** L'état n'est pas digne de confiance (fenêtre secondaire, base pas relue, démonstration) : on ne touche à rien. */
     | { statut: 'refuse'; details: string }
     /** Le juge disait oui, et pourtant rien n'a été écrit. */
     | { statut: 'non-abouti' };
+
+/**
+ * **Le disque confirme-t-il que GM-OS est neuf ?** (29/12/2026)
+ *
+ * En mémoire, un GM-OS neuf et une base mal relue se ressemblent trait pour
+ * trait : la démonstration seule. Le disque les distingue. Une base vide, ou qui
+ * ne porte que la démonstration, ne contient rien du meneur.
+ *
+ * ⛔ **Le doute vaut non** : lecture en échec, contenu illisible, ou charge sans
+ * liste de campagnes — cette dernière est la signature de la perte du 07/08.
+ */
+async function leDisqueNePorteQueLaDemonstration(): Promise<boolean> {
+    try {
+        const brut = await idbStateStorage.getItem(SESSION_STORE_KEY);
+        if (brut === null) return true;
+        const campagnes: unknown = JSON.parse(brut)?.state?.campaigns;
+        return Array.isArray(campagnes) && rienQueLaDemonstration(campagnes);
+    } catch (err) {
+        Logger.error('[Sauvegarde] Base illisible : GM-OS ne peut pas être dit neuf', err);
+        return false;
+    }
+}
 
 /**
  * **Un instantané AVANT un geste qui écrit beaucoup** — une purge, un import.
@@ -196,15 +219,29 @@ export type IssueDeLInstantane =
  * verdict au juge **avant**, et on vérifie **après** que la date de dernière
  * sauvegarde a bougé — ce que seule une écriture réussie fait. *Un filet qu'on
  * ne vérifie pas n'est pas un filet, c'est une intention.*
+ *
+ * `ajoutSeul` : l'appelant affirme que son geste n'écrase rien. Sur un GM-OS neuf,
+ * vérifié sur le disque, il passe alors sans sauvegarde. La démonstration, elle,
+ * n'est toujours pas archivée : elle prendrait la place des vraies sauvegardes.
  */
 export async function instantaneAvant(
     motif: string,
-    options: { baisseAttendue?: boolean } = {},
+    { ajoutSeul, ...options }: { baisseAttendue?: boolean; ajoutSeul?: boolean } = {},
 ): Promise<IssueDeLInstantane> {
     const verdict = fautIlSauvegarder(useSessionOSStore.getState());
     if (!verdict.ecrire) {
         if (verdict.raison === 'aucune-campagne' || verdict.raison === 'pont-absent') {
             return { statut: 'sans-objet', details: verdict.details };
+        }
+        if (verdict.raison === 'donnees-de-demonstration' && ajoutSeul !== undefined
+            && await leDisqueNePorteQueLaDemonstration()) {
+            return ajoutSeul
+                ? { statut: 'sans-objet', details: 'GM-OS est neuf, il ne porte que les campagnes de démonstration.' }
+                : {
+                    statut: 'refuse',
+                    details: 'Cet import remplacerait ce qui est déjà là, et GM-OS n’archive pas les campagnes de démonstration. '
+                        + 'Créez d’abord une campagne, puis recommencez.',
+                };
         }
         return { statut: 'refuse', details: verdict.details };
     }

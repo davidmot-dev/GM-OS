@@ -14,6 +14,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 
 const role = vi.hoisted(() => ({ current: 'gm' as string }));
 const ecriture = vi.hoisted(() => ({ ouverte: true }));
+const memoire = vi.hoisted(() => ({ campaigns: [] as { id: string }[], lastBackupAt: null }));
 
 vi.mock('../../../utils/windowRole', () => ({
     getWindowRole: () => role.current,
@@ -22,12 +23,20 @@ vi.mock('../../../utils/windowRole', () => ({
 
 vi.mock('./PersistenceService', () => ({
     lEcritureEstOuverte: () => ecriture.ouverte,
+    SESSION_STORE_KEY: 'cle-de-session',
 }));
 
-vi.mock('../../../store/SessionService', () => ({ construireLaSauvegarde: () => ({}) }));
-vi.mock('../useSessionOSStore', () => ({ useSessionOSStore: { getState: () => ({}) } }));
+/** Ce que porte la base sur le disque ; `Error` = une lecture qui échoue. */
+const disque = vi.hoisted(() => ({ brut: null as string | null | Error }));
+vi.mock('./idbStorage', () => ({ idbStateStorage: { getItem: async () => {
+    if (disque.brut instanceof Error) throw disque.brut;
+    return disque.brut;
+} } }));
 
-const { fautIlSauvegarder } = await import('./SessionBackupManager');
+vi.mock('../../../store/SessionService', () => ({ construireLaSauvegarde: () => ({}) }));
+vi.mock('../useSessionOSStore', () => ({ useSessionOSStore: { getState: () => memoire } }));
+
+const { fautIlSauvegarder, instantaneAvant } = await import('./SessionBackupManager');
 
 const VRAIES = { campaigns: [{ id: 'c-1774865486579' }] };
 
@@ -79,5 +88,56 @@ describe('fautIlSauvegarder', () => {
     it('accepte dès qu’une campagne n’est pas de démonstration', () => {
         expect(fautIlSauvegarder({ campaigns: [{ id: 'c-1' }, { id: 'c-1774865486579' }] }))
             .toEqual({ ecrire: true });
+    });
+});
+
+/**
+ * **Importer sur un GM-OS neuf** (29/12/2026). La démonstration seule en mémoire
+ * est aussi ce que montre une base mal relue : c'est le disque qui tranche, et
+ * le doute vaut non.
+ */
+describe('instantaneAvant, devant la seule démonstration', () => {
+    const DEMO = [{ id: 'c-1' }, { id: 'c-2' }];
+    const surLeDisque = (state: unknown) => JSON.stringify({ state, version: 10 });
+    const ecrire = vi.fn();
+
+    beforeEach(() => {
+        memoire.campaigns = DEMO;
+        disque.brut = null;
+        ecrire.mockClear();
+        window.appBridge = { sauvegarde: { ecrire } } as unknown as Window['appBridge'];
+    });
+
+    it.each([
+        ['vide', null],
+        ['qui ne porte que la démonstration', surLeDisque({ campaigns: DEMO })],
+    ])('base %s : un ajout passe, sans archiver la démonstration', async (_, brut) => {
+        disque.brut = brut;
+        expect((await instantaneAvant('import', { ajoutSeul: true })).statut).toBe('sans-objet');
+        expect(ecrire).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['une vraie campagne', surLeDisque({ campaigns: [...DEMO, { id: 'c-1774865486579' }] })],
+        ['une charge sans campagnes (perte du 07/08)', surLeDisque({ activeCampaignId: 'c-1' })],
+        ['un contenu illisible', '{"state":'],
+        ['une lecture qui échoue', new Error('IndexedDB')],
+    ])('refuse un ajout quand le disque porte %s', async (_, brut) => {
+        disque.brut = brut;
+        expect((await instantaneAvant('import', { ajoutSeul: true })).statut).toBe('refuse');
+    });
+
+    it('refuse un remplacement, et dit quoi faire', async () => {
+        const issue = await instantaneAvant('import', { ajoutSeul: false });
+        expect(issue).toMatchObject({ statut: 'refuse', details: expect.stringContaining('Créez d’abord une campagne') });
+    });
+
+    it('la purge, qui ne dit rien, reste refusée comme avant', async () => {
+        expect((await instantaneAvant('purge', { baisseAttendue: true })).statut).toBe('refuse');
+    });
+
+    it('la base pas relue reste refusée, même pour un ajout', async () => {
+        ecriture.ouverte = false;
+        expect((await instantaneAvant('import', { ajoutSeul: true })).statut).toBe('refuse');
     });
 });

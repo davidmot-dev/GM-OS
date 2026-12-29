@@ -105,7 +105,7 @@ pas listé.
 Puis, une fois votre choix fait :
 
 1. **Une sauvegarde automatique est écrite avant que rien n'entre** — la même garde que la purge.
-   Si GM-OS ne peut pas l'écrire (base pas encore relue, données de démonstration), **l'import
+   Si GM-OS ne peut pas l'écrire (base pas encore relue ou illisible), **l'import
    s'arrête sans rien toucher** et dit pourquoi. Sur un poste sans aucune campagne, il n'y a rien à
    sauver : l'import passe, et le bilan le dit.
 2. Les médias entrent, puis la campagne.
@@ -117,6 +117,9 @@ Puis, une fois votre choix fait :
    le journal de l'application, pour être relu plus tard.
 
 Un **pilote** (`.gmos-driver`) passe par la même sauvegarde préalable et le même bilan.
+
+> **Sur un GM-OS neuf**, qui ne porte que les campagnes de démonstration, il n'y a rien à sauvegarder : l'import
+> passe et le bilan le dit. Seul un **remplacement** y est refusé ; créez d'abord une campagne.
 
 **Si la campagne n'est pas sur ce poste :**
 

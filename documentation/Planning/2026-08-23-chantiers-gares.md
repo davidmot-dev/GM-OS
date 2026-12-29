@@ -457,9 +457,18 @@ reproduit par un essai avant la correction (`defausserSansDefausse.test.ts`).
   configuré ». Chaque paquet qui entre a maintenant sa pioche. Réimporter le pilote répare un paquet entré avant.
 
 **28/12/2026 — GM-OS neuf : aucun import tant qu'il n'y a que les campagnes de démonstration.**
-Reproduit avec un pilote ordinaire (Dune) sur un profil jetable ; **non corrigé**.
-- La sauvegarde préalable refuse l'état de démonstration (`fautIlSauvegarder`), et l'import s'arrête. La garde
-  protège des pertes de données : ne pas l'affaiblir sans David. Contournement : créer d'abord une campagne.
+Reproduit avec un pilote ordinaire (Dune) sur un profil jetable. ✅ **Corrigé le 29/12** (David : *« corrige l'import de
+pilote sur un GM-OS neuf »*), à essayer par David.
+- La sauvegarde préalable refusait l'état de démonstration, et l'import s'arrêtait. En mémoire, un GM-OS neuf et une
+  base mal relue se ressemblent : `instantaneAvant` (`SessionBackupManager.ts`) relit maintenant la base sur le disque.
+  Vide, ou démonstration seule : l'import d'un pilote ou d'une campagne passe, et le bilan dit « GM-OS est neuf ».
+- **La garde n'est pas affaiblie** : une vraie campagne sur le disque, une lecture en échec, un contenu illisible ou
+  une charge sans `campaigns` refusent toujours. `fautIlSauvegarder` et la purge n'ont pas changé ; la démonstration
+  n'entre jamais dans les sauvegardes.
+- **Limites voulues** : sans sauvegarde, l'import ne fait qu'ajouter. Remplacer un pilote déjà là reste refusé tant
+  qu'il n'y a que la démonstration ; le message dit de créer d'abord une campagne. L'archive des médias aussi.
+- Essais : `SessionBackupManager.test.ts`, `choixDeLImport.test.ts`, `e2e/paquetImporteDansLArchive.spec.ts` (l'autre
+  poste est maintenant un GM-OS neuf).
 
 **28/12/2026 — Deck-OS : le numéro d'une carte sans nom était décalé d'un à la projection et au journal — CORRIGÉ le 28/12.**
 Trouvé en faisant T8 du § 381, reproduit par un essai avant la correction (`numeroDeLaCarte.test.ts`).

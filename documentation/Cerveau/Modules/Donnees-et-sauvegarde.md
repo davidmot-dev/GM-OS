@@ -53,6 +53,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Toutes les leçons de [données et persistance](../Lecons/Donnees-et-persistance.md) s'appliquent ici d'abord.
 - « Remplacer » dans Nexus réimporte **toute** la campagne ; ce n'est pas une remise à zéro partielle.
 - L'archive des médias prend ce que la campagne utilise ([registre](../../Planning/2026-08-23-chantiers-gares.md) § 323).
+- La démonstration seule en mémoire peut être un GM-OS neuf **ou** une base mal relue : c'est le disque qui tranche, et le doute vaut non (`instantaneAvant`, § 1 bis du registre, 29/12/2026).
 
 ## Toutes ses notes
 
