@@ -40,4 +40,11 @@ tablettes et à la projection, avec un bouton « Inverser » au poste. Registre 
 David sur un vrai tarot. Corrigé ensuite (§ 1 bis) : en mode Oracle, « Défausser » faisait disparaître la carte jusqu'au remélange ; elle retourne dans la pioche.
 Corrigé aussi : la carte d'un paquet créé à la main ne s'affichait pas au Player Hub (§ 1 bis).
 
+## Suite du 29/12 — Deck-OS, essais de David
+
+David : *« les essais sont bons »*. Vus sur sa vraie installation : projection d'un paquet manuel au Player Hub, sens de
+tirage au poste et sur une vraie tablette, « Défausser » en mode Oracle, import d'un vrai PDF. Puis *« tous les essais sont passé »* :
+paquet importé sur une vraie tablette, export d'un pilote, renommer, supprimer. § 381 et § 382 clos. Reste ouvert au § 1 bis :
+un GM-OS neuf, avec les seules campagnes de démonstration, refuse tout import (la garde protège les données : à trancher par David).
+
 Related: [veille](2026-12-27-etat-et-reprise.md) · [registre](2026-08-23-chantiers-gares.md)

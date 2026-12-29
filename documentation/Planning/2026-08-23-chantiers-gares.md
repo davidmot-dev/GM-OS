@@ -446,13 +446,13 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
 **28/12/2026 — Deck-OS, mode Oracle : « Défausser » faisait disparaître la carte jusqu'au remélange.**
-✅ **Corrigé le même jour** (David : *« corrige le défaut Oracle »*), à essayer par David. Trouvé en faisant le § 382,
+✅ **Corrigé le même jour** (David : *« corrige le défaut Oracle »*), ✅ **essayé par David le 29/12** (*« les essais sont bons »*). Trouvé en faisant le § 382,
 reproduit par un essai avant la correction (`defausserSansDefausse.test.ts`).
 - Sur un paquet sans défausse, `discardCard` (`deckSlice.ts`) retirait la carte tirée sans la ranger nulle part.
   Elle retourne maintenant dans la pioche, mélangée. Une carte déjà perdue revient avec « Remélanger ».
 
-**28/12/2026 — Un paquet arrivé par l'archive d'un pilote ne se jouait pas.** ✅ **Corrigé le même jour**, à
-essayer par David. Trouvé par l'aller-retour de T10 (§ 381) ; touchait aussi les paquets manuels, depuis le 19/10.
+**28/12/2026 — Un paquet arrivé par l'archive d'un pilote ne se jouait pas.** ✅ **Corrigé le même jour**,
+✅ **essayé par David le 29/12** (*« tous les essais sont passé »*). Trouvé par l'aller-retour de T10 (§ 381) ; touchait aussi les paquets manuels, depuis le 19/10.
 - `injectDriverState` ajoutait la fiche du paquet sans état de pioche : Deck-OS affichait « Aucun paquet
   configuré ». Chaque paquet qui entre a maintenant sa pioche. Réimporter le pilote répare un paquet entré avant.
 
@@ -469,7 +469,7 @@ Trouvé en faisant T8 du § 381, reproduit par un essai avant la correction (`nu
 - L'index s'écrit désormais tel quel, comme dans `useDeckPlayer`.
 
 **28/12/2026 — Une carte d'un paquet MANUEL projetée au Player Hub ne s'affichait pas.** ✅ **Corrigé le même
-jour** (David : *« corrige la projection des paquets manuels au Player Hub »*), à essayer par David. Trouvé en
+jour** (David : *« corrige la projection des paquets manuels au Player Hub »*), ✅ **essayé par David le 29/12** (*« les essais sont bons »*). Trouvé en
 faisant T3 du § 381, reproduit dans l'application avant la correction (`e2e/paquetManuelAuHub.spec.ts`).
 - L'adresse `assets/decks/…` désigne un fichier de `public/`, mais le serveur des tablettes et le protocole
   `gmos://` le cherchaient à la racine de GM-OS : 404. `cheminServable` (`electron/paquetsImportes.ts`) le cherche
@@ -477,7 +477,7 @@ faisant T3 du § 381, reproduit dans l'application avant la correction (`e2e/paq
 - Sans réseau local, `resolveToSendableUrl` rendait un `file:///assets/…` sans issue : il passe par `gmos://`.
 
 **28/12/2026 — Deck-OS : modifier un paquet reprend les cartes des joueurs.** ✅ **Corrigé le même
-jour** (David : *« gm-os est fermé commence par corrigé les défauts »*), à essayer par David. Trouvé en
+jour** (David : *« gm-os est fermé commence par corrigé les défauts »*), ✅ **essayé par David le 29/12** (*« tous les essais sont passé »*). Trouvé en
 spécifiant le § 381, reproduit par un essai avant la correction.
 - Enregistrer le formulaire d'un paquet, même pour changer son seul nom, le remet à zéro : mains
   reprises, défausse vidée, pioche remélangée. `useDeckLibrary.handleSave` envoie toujours
@@ -18130,8 +18130,9 @@ repris de Deck-OS ? »*, puis *« je voudrais que les 2 cohabite »* et *« jusq
   comprise : réimporter un pilote purgé retrouve les textes au lieu de les écraser.
 - **T11 faite le 28/12** : guide 37 (les deux méthodes, le partage), guides 90 et 91, documentation technique,
   page du cerveau. La tablette des joueurs n'a pas changé.
-- **Reste, à essayer par David** : un PDF réel de 200 pages, une vraie tablette, l'export d'un pilote avec un
-  paquet importé, renommer un paquet dont une carte est en main, supprimer un paquet importé.
+- ✅ **Essayé par David le 29/12** (*« les essais sont bons »*, puis *« tous les essais sont passé »*) : un vrai PDF
+  d'environ 200 pages, piocher dans un paquet importé sur une vraie tablette, l'export d'un pilote avec un paquet
+  importé, renommer un paquet dont une carte est en main, supprimer un paquet importé. Chantier clos.
 
 ### 382 · Deck-OS — le sens de tirage d'une carte — 28/12/2026
 
@@ -18147,17 +18148,17 @@ David : *« pour certain deck (notamment des tarots), le sens de tirage est impo
   `#inversee` étant prise pour le nom du fichier.
 - **Vérifié** : types et lint propres, construction faite, essais des modules touchés verts, 19 parcours Electron
   verts (`sensDeTirage`, `deckOs`, `importDePaquet`, `paquetImporteJoueurs`) : tablette simulée, poste, Player Hub,
-  projecteur, vrai redémarrage. Suite complète non relancée.
+  projecteur, vrai redémarrage. Suite complète verte au push du 28/12 (`620677bc`) : 13 454 essais, 4 ignorés.
 - **Hors champ** : les panneaux de Torg n'affichent pas le sens ; l'écran d'import n'a pas la case.
-- **Reste, à essayer par David** : cocher la case sur un vrai tarot, tirer, inverser, projeter, piocher sur une
-  vraie tablette.
+- ✅ **Essayé par David le 29/12** (*« les essais sont bons »*) : la case sur un tarot, tirer, inverser, piocher sur une
+  vraie tablette. Chantier clos.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 317 | **Deck-OS : le sens de tirage (tarots)** | § 382 ; livré, à essayer par David — 28/12/2026 | David : cocher « Le sens de tirage compte » sur un tarot, tirer, inverser, projeter | Essai de David |
-| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; livré, T1 à T11 faites, à essayer par David — 28/12/2026 | David : importer un vrai PDF de 200 pages, puis piocher sur une vraie tablette | Essais de David |
+| 317 | **Deck-OS : le sens de tirage (tarots)** | § 382 ; ✅ clos, essayé par David — 29/12/2026 | Terminé | Aucun blocage |
+| 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; ✅ clos, essayé par David — 29/12/2026 | Terminé | Aucun blocage |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |
 | 314 | **Sous-site Torg Eternity** | §379 ; ✅ version24 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète et 24e carte ; 332 ressources et privé conformes sur .be, douze rendus Chromium1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
 | 313 | **Sous-site Pendragon** | §378 ; ✅ version 23 publiée à 100 %, quatre pages, nouvelle bannière, guide, tablette complète avec six registres et sept vues ; 23e carte, 318 ressources et privé conformes sur .be, douze rendus Chromium 1200/390 — 27/12/2026 | Publication terminée ; lecture intégrale des médias et Safari/tablette physique non essayés | Aucun blocage |
