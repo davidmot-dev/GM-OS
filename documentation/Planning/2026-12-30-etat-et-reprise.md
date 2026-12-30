@@ -42,6 +42,8 @@ Le même jour : corpus reforgé par David depuis `Livre de base.pdf`, contrôlé
 
 T2 codé ensuite dans le même fichier (`opposerLesTests`). Quatre fiches d'autres jeux renommées, au nom coupé par l'ancien défaut.
 
-**Par quoi reprendre** : T3, localiser et compter les dégâts (C9 à C13), dans `src/modules/dice/systemes/degatsDeWarhammer.ts`, après « GM-OS tourne-t-il ? ».
+T3 ensuite : `src/modules/dice/systemes/degatsDeWarhammer.ts` (localisation, dégâts, Critique, Maladresse).
+
+**Par quoi reprendre** : les deux points que David doit trancher (§ 386), puis T4, le bloc `jet.warhammer`, après « GM-OS tourne-t-il ? ».
 
 **À ne pas repayer** : deux PDF du même livre, aux noms presque égaux. Comparer le `sources:` de la première fiche forgée au `chemin` de `livres.json` avant de forger la suite. Le « é » du dossier du NAS est en deux caractères (`e` + U+0301) : un chemin retapé au clavier échoue, le copier depuis `livres.json`.

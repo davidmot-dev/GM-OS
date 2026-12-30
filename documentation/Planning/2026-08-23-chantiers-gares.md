@@ -18200,13 +18200,15 @@ David : *« je vais commencer Warhammer (V4) »*, puis *« oui, écris la spéci
 - **Errata** : champ `errata` du livre de base dans `livres.json`, plus un supplément ; dossier `supplements/errata/` supprimé à la demande de David. Le livre n'en contient pas toutes les corrections : l'État Inconscient (p. 169) garde l'ancien texte.
 - **Quatre fiches renommées** (accord de David, « oui ») : forgées avant le correctif, elles gardaient un nom coupé et auraient paru non forgées. Blade Runner `le-test-d-empathie-voight-kampff-v-k.md` et `le-test-de-referentiel-post-traumatique-trpt.md`, Rêve de Dragon `la-magie-du-haut-reve-et-le-voyage-dans-les-terres-medianes-du-reve-tmr.md`, Traveller `les-voyages-spatiaux-par-saut-dans-l-espace-s.md`. Titre et `sujet` seuls changés.
 - **Opposer deux Tests (T2, fait)** : `opposerLesTests` dans `warhammer.ts`, sept essais (C7, C8). Le plus haut DR l'emporte même si les deux échouent ; à égalité, le score nu ; encore égal, aucun vainqueur, au meneur de choisir.
-- **Reste** : T3 à T9.
+- **Le coup porté (T3, fait)** : `src/modules/dice/systemes/degatsDeWarhammer.ts`, 23 essais (C9 à C13) — localisation au dé inversé, dégâts, perte, jauge arrêtée à 0, Critique et Maladresse pour les deux camps. L'Esquive ne fait pas de Critique (errata, p. 159).
+- **À trancher par David** : le sens du −20 au Tableau des Critiques (p. 172) ; ajouter une tâche pour les tables (Oups !, Incident de tir, Critiques), que le parcours 5 demande et qu'aucune tâche ne porte.
+- **Reste** : T4 à T9.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test) et T2 (opposer) faits — 30/12/2026 | T3, localisation, dégâts, Critique et Maladresse (`degatsDeWarhammer.ts`) ; à côté, David forge le pilote | T3 : « GM-OS tourne-t-il ? » |
+| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer) et T3 (le coup) faits — 30/12/2026 | T4, le bloc `jet.warhammer` du pilote, ou d'abord les tables ; à côté, David forge le pilote | T4 : « GM-OS tourne-t-il ? » |
 | 320 | **Shaan : sommaire et index du Manuel d’itinérance** | §385 ; ✅ deux Markdown plats, 216 et 98 entrées, six pages et dix-huit colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 319 | **Kult : sommaire et index de Divinité Perdue** | §384 ; ✅ deux Markdown plats, 202 et 625 entrées, huit pages et vingt colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 318 | **Warhammer : sommaire et index du livre de base** | §383 ; ✅ deux Markdown plats, 384 et 1 267 entrées, neuf pages et 33 colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |

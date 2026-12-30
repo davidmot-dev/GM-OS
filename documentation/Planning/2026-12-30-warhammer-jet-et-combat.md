@@ -11,7 +11,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
 > Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
 > spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
 >
-> État : en cours, T0 à T2 faits le 30/12 — registre § 386, qui fait foi.
+> État : en cours, T0 à T3 faits le 30/12 — registre § 386, qui fait foi.
 
 Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
 PDF = imprimée + 2.
@@ -159,6 +159,12 @@ Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, pu
 - **Le départage à DR égal** se fait sur « la Compétence ou la Caractéristique la plus élevée » (p. 154), sans un
   mot des modificateurs. GM-OS compare les scores nus. Encore égal, le livre laisse au meneur le statu quo
   ou la relance.
+- **Le −20 au Tableau des Critiques** (p. 172, errata) `[À TRANCHER]` : « si vos Points de Blessure en négatifs
+  sont inférieurs à votre Bonus d'Endurance (donc inférieur à −4 si votre BE est de 4) ». La phrase vise un petit
+  dépassement, la parenthèse un grand. Lecture conseillée : dépassement **plus petit** que le BE, donc une
+  blessure moins grave. `perdreLesPoints` rend le dépassement sans appliquer le −20.
+- **L'Esquive ne fait pas de Critique** : l'errata réserve les Critiques aux Tests de Corps à corps ou de
+  Projectiles (p. 159).
 - **Une valeur modifiée négative** compte pour 0 dans le DR.
 - **Les noms de difficulté** dérapent dans un exemple de la p. 162 (« Facile (+20) », « Difficile (-10) »).
   La table p. 153 fait foi : Accessible +20, Complexe −10.
@@ -247,8 +253,10 @@ Aucune interface codée avant le choix de David.
 - [x] T2 · Opposer deux Tests — `warhammer.ts` — couvre C7, C8 · essai : `warhammer.test.ts` · touche src/ ⛔ ·
       fait le 30/12 (`opposerLesTests`) : `npx vitest run src/modules/dice/systemes/warhammer.test.ts
       --maxWorkers=2`, 60 passés ; `npx tsc -b` et eslint à 0
-- [ ] T3 · Localiser, compter les dégâts, reconnaître Critique et Maladresse — `degatsDeWarhammer.ts` —
-      couvre C9 à C13 · essai : `degatsDeWarhammer.test.ts` · touche src/ ⛔
+- [x] T3 · Localiser, compter les dégâts, reconnaître Critique et Maladresse — `degatsDeWarhammer.ts` —
+      couvre C9 à C13 · essai : `degatsDeWarhammer.test.ts` · touche src/ ⛔ · fait le 30/12 :
+      `npx vitest run src/modules/dice/systemes/degatsDeWarhammer.test.ts --maxWorkers=2`, 23 passés ;
+      `npx tsc -b` et eslint à 0
 - [ ] T4 · Le bloc `jet.warhammer`, sa préparation et ses contrôles — couvre C1 à C6, C23 · essai :
       `DescripteurDeJet.test.ts`, contrôles du pilote · touche src/ ⛔
 - [ ] T5 · Le panneau de jet, poste et tablette, après Stitch — couvre C4, C7, C23, C24 · essai :
@@ -270,5 +278,8 @@ Aucune interface codée avant le choix de David.
   n'attendent pas le corpus.
 - 30/12 — Les tables (Oups !, Blessures critiques) restent à relever **en image** : leur texte extrait mêle
   les colonnes.
+- 30/12 — Écart trouvé à T3 : le parcours 5 (« lance la table voulue et affiche la ligne ») n'a ni critère ni
+  tâche. Restent à relever en image le Tableau des Oups ! (p. 160), l'Incident de tir (p. 160) et les Tableaux
+  des Critiques (p. 174-178, avec l'errata p. 178). Une tâche est à ajouter, avec l'accord de David.
 - 30/12 — `git status` : aucun fichier de `src/` en cours chez l'autre agent. David : *« codex a
   fini »*.
