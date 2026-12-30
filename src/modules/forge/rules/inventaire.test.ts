@@ -300,6 +300,24 @@ describe('lireInventaire — la note de relecture en italique (COC, 06/11/2026)'
     expect(lireInventaire(md).filter(e => e.horsCanevas).map(e => e.sujet)).toEqual(['La poussée', 'Le stress']);
   });
 
+  /**
+   * Warhammer, 30/12/2026 : la fiche forgée s'appelait « Statut social et entre ». Le trait d'union
+   * d'un mot composé était pris pour le séparateur, et le sujet coupé au premier.
+   */
+  it("un trait d'union dans un nom n'est pas le séparateur", () => {
+    const md = `### Hors catégories
+
+* **Statut social et entre-deux-aventures**: l'échelle des rangs.
+* Test Voight-Kampff : un interrogatoire.
+- **Le stress** - un dé de plus.
+- **La poussée** — on relance une fois.`;
+    const hors = lireInventaire(md).filter(e => e.horsCanevas);
+    expect(hors.map(e => e.sujet)).toEqual([
+      'Statut social et entre-deux-aventures', 'Test Voight-Kampff', 'Le stress', 'La poussée',
+    ]);
+    expect(hors[0].mecanique).toBe("l'échelle des rangs.");
+  });
+
   it("l'inventaire réel de COC : les quatre mécaniques, sans la note de relecture", () => {
     const hors = lireInventaire(INVENTAIRE_COC.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''))
       .filter(e => e.horsCanevas).map(e => slugFiche(e.sujet));

@@ -220,8 +220,11 @@ export function lireInventaire(markdown: string): EntreeInventaire[] {
     // livre…*`, la note en italique posée au bas des inventaires relus, devenait le sujet
     // « Relu le 2026 » (le tiret de la date pris pour le séparateur) — sept jeux, et une fiche vide
     // forgée et publiée pour COC. Relevé par David le 06/11/2026 : « il n'y a rien qui se passe ».
+    //
+    // Le trait d'union n'est un séparateur que suivi d'une espace : « Statut social et
+    // entre-deux-aventures » (Warhammer, 30/12/2026) devenait le sujet « Statut social et entre ».
     const puce = new RegExp(
-      `^\\s*(?:[-*•]\\s|\\d+[.)]|(?:${NOMBRES_ECRITS})[.)])\\s*(?:\\*\\*)?\\s*([^:*]{2,80}?)\\s*(?:\\*\\*)?\\s*[:—-]\\s*(.+)$`,
+      `^\\s*(?:[-*•]\\s|\\d+[.)]|(?:${NOMBRES_ECRITS})[.)])\\s*(?:\\*\\*)?\\s*([^:*]{2,80}?)\\s*(?:\\*\\*)?\\s*(?:[:—]|-(?=\\s))\\s*(.+)$`,
       'i',
     ).exec(ligne);
     if (puce) {
