@@ -23,6 +23,7 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 
 - [État et reprise — 30/12/2026](2026-12-30-etat-et-reprise.md) : sommaires et index de Warhammer, Kult et Shaan, livrés en Markdown plat.
 - [Warhammer — le jet, l'opposition et le coup porté](2026-12-30-warhammer-jet-et-combat.md) : spécification, 30/12/2026.
+- [Warhammer — panneau de jet, prompts Stitch](2026-12-30-warhammer-panneau-prompt-stitch.md).
 - [État et reprise — 28/12/2026](2026-12-28-etat-et-reprise.md).
 - [Deck-OS — importer un paquet depuis un PDF ou des images](2026-12-28-deck-os-import-de-paquets.md) : la spécification.
 - [Deck-OS — écran d'import de paquets, prompts Stitch](2026-12-28-deck-os-import-prompt-stitch.md).

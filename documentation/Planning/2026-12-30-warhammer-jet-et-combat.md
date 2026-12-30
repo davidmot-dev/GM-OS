@@ -194,6 +194,8 @@ Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, pu
   - **Q5 · L'Avantage sur les tablettes** : visible pour les PJ, au meneur seul pour les adversaires.
 - 30/12 — David, « oui » aux deux points restés ouverts après T3 : le −20 vaut pour un petit dépassement ; les
   tables deviennent T3 bis, avant T4.
+- 30/12 — David, sur les maquettes de T5 : *« je prends les difficultés en boutons avec l'opposition »* → A avec C.
+  *« je n'ai pas encore créer le drivers »* → T5 à T8 s'essaient sur des fiches d'essai ; le vrai pilote vient à T9.
 - 30/12 — David : *« supprime le dossier errata »* → `supplements/errata/` (un inventaire, aucun sujet
   retenu) est supprimé.
 
@@ -284,7 +286,8 @@ joueur l'écrire, le bloc devra la lire.
 
 Trois états à dessiner avant T5, depuis des captures du panneau actuel : la préparation (valeur, difficulté,
 Avantage, Soutien), le verdict avec le DR en grand, et le coup (localisation, calcul, « Porter le coup »).
-Aucune interface codée avant le choix de David.
+Aucune interface codée avant le choix de David. Faites le 30/12 :
+[prompts](2026-12-30-warhammer-panneau-prompt-stitch.md), [images et relecture](visuels/warhammer-jet-2026-12-30/README.md).
 
 ### Essais
 

@@ -48,7 +48,9 @@ T3 bis : les cinq tables du combat dans `databases/tables/Warhammer/`, et `table
 
 T4 : le bloc `jet.warhammer` (`src/modules/dice/systemes/jetDeWarhammer.ts`), ses contrôles dans la Forge, branché au panneau, à la tablette et au pupitre.
 
-**Par quoi reprendre** : T5, les maquettes Stitch du panneau (préparation, verdict, coup), puis le choix de David.
+Maquettes de T5 faites : [relecture](visuels/warhammer-jet-2026-12-30/README.md).
+
+**Par quoi reprendre** : T5, d'après les maquettes A et C choisies par David, après « GM-OS tourne-t-il ? ». Le pilote n'est pas encore créé.
 
 **À ne pas repayer** : un nouveau jeu qui nomme ses résultats doit passer par `resultatVenuDeLaTablette.ts`, qui jette tout libellé inconnu sans rien dire.
 

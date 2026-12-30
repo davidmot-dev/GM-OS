@@ -18205,13 +18205,15 @@ David : *« je vais commencer Warhammer (V4) »*, puis *« oui, écris la spéci
 - **Décision de David, 30/12** (« oui ») : le −20 au Tableau des Critiques (p. 172), où l'errata se contredit, vaut pour un **petit** dépassement, sous le Bonus d'Endurance.
 - **Le bloc `jet.warhammer` (T4, fait)** : `src/modules/dice/systemes/jetDeWarhammer.ts`. Le pilote nomme ses Caractéristiques et dit de quoi dépend chaque Compétence ; vide, une Compétence de Base se teste sur sa Caractéristique, une Avancée quitte le menu (p. 118). Poste, tablette et pupitre donnent le même DR (C23). La Forge contrôle le bloc. Modèle à copier dans la note du chantier.
 - **Trouvé en T4** : `resultatVenuDeLaTablette.ts` jetait tout libellé de degré autre que ceux de Delta Green ; le poste aurait lu « Réussite » au lieu de « Succès Impressionnant ».
-- **Reste** : T5 à T9. À l'écran, difficulté, Avantage et Soutien ne se règlent pas encore : c'est T5, après maquettes.
+- **Reste** : T5 à T9. À l'écran, difficulté, Avantage et Soutien ne se règlent pas encore : c'est T5.
+- **Maquettes de T5** : trois dessins Stitch, [prompts](2026-12-30-warhammer-panneau-prompt-stitch.md) et [relecture](visuels/warhammer-jet-2026-12-30/README.md). David, 30/12 : *« je prends les difficultés en boutons avec l'opposition »*, soit A avec C.
+- **Le pilote n'existe pas encore** (David, 30/12) : seul le corpus est forgé. T5 à T8 se codent sans lui, sur des fiches d'essai.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables) et T4 (le bloc du pilote) faits — 30/12/2026 | T5 : les maquettes Stitch du panneau ; à côté, David forge le pilote | T5 : le choix de David sur les maquettes |
+| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables) et T4 (le bloc du pilote) faits — 30/12/2026 | T5 : coder le panneau d'après les maquettes A et C ; le pilote reste à créer par David | T5 : « GM-OS tourne-t-il ? » |
 | 320 | **Shaan : sommaire et index du Manuel d’itinérance** | §385 ; ✅ deux Markdown plats, 216 et 98 entrées, six pages et dix-huit colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 319 | **Kult : sommaire et index de Divinité Perdue** | §384 ; ✅ deux Markdown plats, 202 et 625 entrées, huit pages et vingt colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 318 | **Warhammer : sommaire et index du livre de base** | §383 ; ✅ deux Markdown plats, 384 et 1 267 entrées, neuf pages et 33 colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
