@@ -46,6 +46,7 @@ David : *« les essais sont bons »*. Vus sur sa vraie installation : projection
 tirage au poste et sur une vraie tablette, « Défausser » en mode Oracle, import d'un vrai PDF. Puis *« tous les essais sont passé »* :
 paquet importé sur une vraie tablette, export d'un pilote, renommer, supprimer. § 381 et § 382 clos. Corrigé
 ensuite (§ 1 bis) : un GM-OS neuf, avec les seules campagnes de démonstration, refusait tout import. Il accepte maintenant
-un ajout, après avoir relu la base sur le disque ; essayé par David sur une instance jetable vide (*« l'essai est bon »*).
+un ajout, après avoir relu la base sur le disque ; essayé par David sur une instance jetable vide (*« l'essai est bon »*),
+puis l'import d'une campagne le 30/12, sur une autre instance vide (*« l'essai est bon »*).
 
 Related: [veille](2026-12-27-etat-et-reprise.md) · [registre](2026-08-23-chantiers-gares.md)

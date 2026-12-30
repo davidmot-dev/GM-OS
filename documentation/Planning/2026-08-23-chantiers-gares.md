@@ -459,7 +459,7 @@ reproduit par un essai avant la correction (`defausserSansDefausse.test.ts`).
 **28/12/2026 — GM-OS neuf : aucun import tant qu'il n'y a que les campagnes de démonstration.**
 Reproduit avec un pilote ordinaire (Dune) sur un profil jetable. ✅ **Corrigé le 29/12** (David : *« corrige l'import de
 pilote sur un GM-OS neuf »*), ✅ **essayé par David le 29/12** sur une instance jetable vide (*« l'essai est bon »*).
-David n'a pas précisé s'il a importé aussi une campagne : ce cas n'est couvert avec certitude que par les essais automatiques.
+L'import d'une **campagne**, sur une autre instance vide : ✅ **essayé par David le 30/12** (*« l'essai est bon »*).
 - La sauvegarde préalable refusait l'état de démonstration, et l'import s'arrêtait. En mémoire, un GM-OS neuf et une
   base mal relue se ressemblent : `instantaneAvant` (`SessionBackupManager.ts`) relit maintenant la base sur le disque.
   Vide, ou démonstration seule : l'import d'un pilote ou d'une campagne passe, et le bilan dit « GM-OS est neuf ».
