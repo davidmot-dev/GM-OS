@@ -274,3 +274,31 @@ describe('TRV-A1 — la préparation Traveller dans la demande', () => {
         expect(compositionValable(composition, SEUIL, SECTIONS, {})).not.toHaveProperty('traveller');
     });
 });
+
+/** T5, 30/12/2026 : la difficulté que David annonce part avec la demande, comme celle de Traveller. */
+describe('la préparation de Warhammer dans la demande', () => {
+    const WARHAMMER = { ...SEUIL, warhammer: { caracteristiques: ['agilite', 'mobilite'], saisie: 'total' } } as unknown as DescripteurDeJet;
+    const preparation = { difficultes: ['accessible' as const, 'complexe' as const], avantage: 2, aides: 1, exceptionnel: -10 };
+    const composition = { champs: { attribut: 'agilite', competence: 'mobilite' }, warhammer: preparation };
+
+    it('voyage entière, aller et retour', () => {
+        const demande = composerLaDemande({ id: 'd', characterId: 'molli', emiseLe: 1, descripteur: WARHAMMER, sections: SECTIONS, valeurs: {}, composition });
+        expect(demande?.composition.warhammer).toEqual(preparation);
+        expect(lireLaDemande(JSON.parse(JSON.stringify(demande)))).toEqual(demande);
+    });
+
+    it('une préparation fausse est jetée, la demande reste', () => {
+        for (const faux of [
+            { ...preparation, difficultes: ['impossible'] }, { ...preparation, difficultes: ['facile', 'facile'] }, { ...preparation, difficultes: undefined },
+            { ...preparation, avantage: -1 }, { ...preparation, aides: 1.5 }, { ...preparation, exceptionnel: 500 }, 'facile', [20],
+        ]) {
+            const lu = lireLaDemande({ genre: 'test', id: 'd', characterId: 'k', emiseLe: 1, titre: 't', composition: { champs: composition.champs, warhammer: faux } });
+            expect(lu?.genre === 'test' && lu.composition.warhammer, JSON.stringify(faux)).toBe(undefined);
+            expect(lu?.genre === 'test' && lu.composition.champs).toEqual(composition.champs);
+        }
+    });
+
+    it('un autre jeu ne la porte pas', () => {
+        expect(compositionValable(composition, SEUIL, SECTIONS, {})).not.toHaveProperty('warhammer');
+    });
+});

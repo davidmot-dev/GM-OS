@@ -3,7 +3,7 @@ import { sectionsDeLaComposante, type ComposanteDeJet, type DescripteurDeJet } f
 import type { ModificateurDeSauvegarde } from './DiceEngine';
 import { decrireLeJetDuPilote, estUneSauvegarde } from './lectureDuPilote';
 import { lireLeChoixDeTraveller, type ChoixDeTraveller } from './systemes/traveller';
-import { seProposeAuJet, type RegleDeWarhammer } from './systemes/jetDeWarhammer';
+import { lireLeChoixDeWarhammer, seProposeAuJet, type ChoixDeWarhammer, type RegleDeWarhammer } from './systemes/jetDeWarhammer';
 
 /**
  * **Le meneur demande un jet à un joueur** — repris de GM Codex, plan
@@ -42,6 +42,11 @@ export interface CompositionDemandee {
      * Préremplie, jamais verrouillée : le joueur garde la main (décision de David, 11/11).
      */
     traveller?: ChoixDeTraveller;
+    /**
+     * **La préparation d'un Test de Warhammer** (T5, 30/12/2026) : difficultés, Avantage, Soutien et
+     * modificateur du meneur. Même raison, même liberté laissée au joueur que Traveller.
+     */
+    warhammer?: ChoixDeWarhammer;
 }
 
 interface DemandeCommune {
@@ -197,6 +202,8 @@ export function compositionValable(
         // TRV-A1 : seulement pour un jet de Traveller, et seulement une préparation qui se relit.
         ...(descripteur?.traveller && lireLeChoixDeTraveller(composition.traveller)
             ? { traveller: lireLeChoixDeTraveller(composition.traveller)! } : {}),
+        ...(descripteur?.warhammer && lireLeChoixDeWarhammer(composition.warhammer)
+            ? { warhammer: lireLeChoixDeWarhammer(composition.warhammer)! } : {}),
     };
 }
 
@@ -336,6 +343,7 @@ export function lireLaDemande(v: unknown): DemandeDeJet | null {
     const ajustementDeDifficulte = entier(c.ajustementDeDifficulte);
     const modificateurDuSeuil = entier(c.modificateurDuSeuil);
     const traveller = lireLeChoixDeTraveller(c.traveller);
+    const warhammer = lireLeChoixDeWarhammer(c.warhammer);
     return {
         genre: 'test', id, characterId, emiseLe, titre,
         composition: {
@@ -344,6 +352,7 @@ export function lireLaDemande(v: unknown): DemandeDeJet | null {
             ...(ajustementDeDifficulte !== undefined ? { ajustementDeDifficulte } : {}),
             ...(modificateurDuSeuil !== undefined ? { modificateurDuSeuil } : {}),
             ...(traveller ? { traveller } : {}),
+            ...(warhammer ? { warhammer } : {}),
         },
     };
 }

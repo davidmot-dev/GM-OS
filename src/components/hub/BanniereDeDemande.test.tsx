@@ -91,6 +91,13 @@ describe('ce que le meneur a fixé, en une ligne', () => {
         expect(precisionsDeLaDemande({ ...DEMANDE, composition: { champs: {}, ajustementDeDifficulte: -3, modificateurDuSeuil: 2 } }))
             .toBe('difficulté -3 · modificateur +2');
     });
+    it('Warhammer : les mots du livre, sans la difficulté générique du panneau', () => {
+        const dire = (warhammer: object) => precisionsDeLaDemande({ ...DEMANDE, composition: { champs: {}, difficulte: 1,
+            warhammer: { difficultes: [], avantage: 0, aides: 0, exceptionnel: 0, ...warhammer } } });
+        expect(dire({})).toBe('Intermédiaire +0');
+        expect(dire({ difficultes: ['difficile', 'facile'], avantage: 1, aides: 2, exceptionnel: -10 }))
+            .toBe('Facile +40 · Difficile −20 · Avantage 1 · Soutien 2 · situation −10');
+    });
     it('rien pour une Sauvegarde : son titre dit déjà l’avantage', () => {
         expect(precisionsDeLaDemande({ genre: 'sauvegarde', id: 'x', characterId: 'p', emiseLe: 1, titre: 't', champ: 'f' })).toBe('');
     });

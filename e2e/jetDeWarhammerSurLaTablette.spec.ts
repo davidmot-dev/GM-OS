@@ -1,0 +1,161 @@
+import { test, expect, chromium, type Browser } from '@playwright/test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { lancerGmOs, attendreLHydratation, ouvrirLeModule, ongletDeLaFiche, presenterLaTablette, type GmOsLance } from './lancerGmOs';
+import { jugerLeTest } from '../src/modules/dice/systemes/warhammer';
+import type { useSessionOSStore } from '../src/modules/session/useSessionOSStore';
+import type { useDiceStore } from '../src/stores/useDiceStore';
+
+/**
+ * **Le Test de Warhammer, du poste à la tablette** — 30/12/2026, tâche T5 de
+ * `documentation/Planning/2026-12-30-warhammer-jet-et-combat.md`, critère C23.
+ *
+ * Le meneur règle « Accessible » et demande Athlétisme à Molli. Une tablette (Edge, 768 × 1024, tactile)
+ * reçoit la demande déjà réglée et lance. Le DR qu'elle affiche est celui de la règle, et celui que le
+ * poste enregistre. Puis le poste oppose Molli à un garde. Les dés sont tirés pour de vrai : l'essai
+ * recalcule le DR depuis le dé affiché.
+ *
+ * Pilote **fictif** : celui de David n'existe pas encore (T9). Il n'éprouve que le panneau.
+ *
+ *   npm run build
+ *   npx playwright test e2e/jetDeWarhammerSurLaTablette.spec.ts
+ */
+const DEMO = path.join(path.dirname(fileURLToPath(import.meta.url)), 'donnees', 'campagne-de-demo.json');
+const SORTIE = path.resolve('output/verification-warhammer-t5');
+const CAMPAGNE = 'recette-warhammer', MOLLI = 'recette-pj-molli';
+const FICHE = { id: 'tpl-warhammer-essai', name: 'Fiche fictive de Warhammer', emoji: '🐀', sections: [
+    { id: 'caracteristiques', label: 'Caractéristiques', fields: [
+        { id: 'cc', label: 'Capacité de Combat', type: 'number', defaultValue: 0 }, { id: 'ag', label: 'Agilité', type: 'number', defaultValue: 0 }] },
+    { id: 'competences', label: 'Compétences', fields: [
+        { id: 'athletisme', label: 'Athlétisme', type: 'number' }, { id: 'melee', label: 'Corps à corps', type: 'number' }] },
+] };
+const PILOTE = {
+    id: 'pilote-warhammer-essai', name: 'Pilote fictif de Warhammer', templateId: FICHE.id, version: '0.0.1',
+    dice: { defaultDice: '1d100', logic: 'threshold', engine: 'standard' },
+    jet: {
+        sens: 'sous-ou-egal', reserve: { base: 1, max: 1, faces: 100 },
+        seuil: [{ id: 'test', label: 'Test', sectionId: 'competences', sectionsSupplementaires: ['caracteristiques'] }],
+        warhammer: { caracteristiques: ['cc', 'ag'], saisie: 'augmentations', competences: { athletisme: { caracteristique: 'ag' }, melee: { caracteristique: 'cc' } } },
+    },
+};
+
+type Fenetre = { useSessionOSStore: typeof useSessionOSStore; useDiceStore: typeof useDiceStore };
+let gmos: GmOsLance;
+let navigateur: Browser;
+
+function semence(): string {
+    const s = JSON.parse(fs.readFileSync(DEMO, 'utf8'));
+    const os_ = s.modules.sessionOS;
+    os_.campaigns.push({ id: CAMPAGNE, name: 'Recette · Warhammer', system: PILOTE.id, description: 'Campagne fictive.', activeLocationIds: [] });
+    os_.customGameDrivers.push(PILOTE);
+    os_.customSheetTemplates.push(FICHE);
+    os_.players.push({ id: 'recette-joueuse', realName: 'Joueuse', avatarUrl: '', isOnline: false, characters: [{
+        id: MOLLI, name: 'Molli', portraitUrl: '', campaignId: CAMPAGNE, templateId: FICHE.id, systemId: PILOTE.id,
+        sheetData: { cc: 45, ag: 30, athletisme: 4, melee: 10 },
+    }] });
+    os_.entities.push({ id: 'recette-garde', type: 'npc', name: 'Garde', campaignId: CAMPAGNE, templateId: FICHE.id, sheetData: { cc: 35, ag: 30, melee: 5 } });
+    const chemin = path.join(os.tmpdir(), `gmos-semence-recette-warhammer-${process.pid}.json`);
+    fs.writeFileSync(chemin, JSON.stringify(s));
+    return chemin;
+}
+
+test.beforeAll(async () => {
+    test.setTimeout(120_000);
+    fs.mkdirSync(SORTIE, { recursive: true });
+    gmos = await lancerGmOs({ semence: semence() });
+    await attendreLHydratation(gmos);
+    const fenetre = await gmos.application.browserWindow(gmos.fenetre);
+    await fenetre.evaluate(w => w.webContents.setAudioMuted(true));
+    await expect(gmos.fenetre.locator('[data-ecran-d-accueil]')).toHaveCount(0, { timeout: 15_000 });
+    await gmos.fenetre.setViewportSize({ width: 1440, height: 1600 });
+    await gmos.fenetre.evaluate(({ campagne, personnage }) => {
+        const f = window as unknown as Fenetre;
+        f.useSessionOSStore.getState().setActiveCampaign(campagne);
+        f.useSessionOSStore.setState(e => ({ sessions: [{ ...e.sessions[0], id: `recette-${campagne}`, campaignId: campagne,
+            status: 'active', sessionEntityIds: [personnage], publicSummary: '' }] }));
+    }, { campagne: CAMPAGNE, personnage: MOLLI });
+    navigateur = await chromium.launch({ channel: 'msedge', args: ['--mute-audio'] });
+});
+test.afterAll(async () => { await navigateur?.close(); await gmos?.fermer(); });
+
+const dr = (n: number) => `DR ${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}`;
+
+test('le meneur règle, la tablette lance, le DR est le même des deux côtés (C23)', async () => {
+    test.setTimeout(180_000);
+    const f = gmos.fenetre;
+    const contexte = await navigateur.newContext({ viewport: { width: 768, height: 1024 }, isMobile: true, hasTouch: true,
+        locale: 'fr-FR', serviceWorkers: 'block', reducedMotion: 'reduce' });
+    try {
+        await contexte.route('**/*', route => {
+            const u = new URL(route.request().url());
+            if (['data:', 'blob:'].includes(u.protocol)) return route.continue();
+            return u.hostname === '127.0.0.1' && u.port === String(gmos.ports.sync) ? route.continue() : route.abort();
+        });
+        await presenterLaTablette(contexte, 'recette-warhammer');
+        const tablette = await contexte.newPage();
+        await tablette.goto(`http://127.0.0.1:${gmos.ports.sync}/?window=tablet&sync=${gmos.ports.sync}`);
+        await tablette.getByRole('button', { name: /Molli/ }).click();
+        await expect(tablette.getByText('Connecté', { exact: true })).toBeVisible({ timeout: 15_000 });
+
+        // ── Le poste : Athlétisme 34, Accessible, 54 à ne pas dépasser ──
+        await ouvrirLeModule(gmos, 'Tableau de Bord');
+        await f.evaluate(id => {
+            const s = (window as unknown as Fenetre).useSessionOSStore.getState();
+            s.setSelectedPlayer('recette-joueuse'); s.setSelectedCharacter(id); s.setCurrentView('players');
+        }, MOLLI);
+        await ongletDeLaFiche(f, 'Lancer un test');
+        const poste = f.locator('[data-panneau-de-jet]').first();
+        await poste.locator('select').first().selectOption('athletisme');
+        await expect(poste.locator('[data-score-warhammer]')).toHaveText('Agilité 30 + 4 Augmentations = 34');
+        await poste.getByRole('button', { name: /^Accessible/ }).click();
+        await expect(poste.locator('[data-valeur-warhammer]')).toContainText('54');
+        await poste.screenshot({ path: path.join(SORTIE, 'poste-preparer.png') });
+        await poste.getByRole('button', { name: 'Demander à Molli' }).click();
+
+        // ── La tablette : la demande arrive réglée ──
+        const banniere = tablette.getByRole('region', { name: 'Le meneur te demande un jet' });
+        await expect(banniere).toContainText('Athlétisme', { timeout: 15_000 });
+        await expect(banniere).toContainText('Accessible +20');
+        await banniere.getByRole('button', { name: 'Lancer' }).click();
+        const panneau = tablette.locator('#fiche-joueur-test [data-panneau-de-jet]').first();
+        await expect(panneau.getByRole('button', { name: /^Accessible/ })).toHaveAttribute('aria-pressed', 'true', { timeout: 10_000 });
+        await expect(panneau.locator('[data-valeur-warhammer]')).toContainText('54');
+        await expect(panneau.getByText('Test opposé à')).toHaveCount(0);
+        await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+        const vu = panneau.locator('[data-resultat-warhammer]');
+        await expect(vu).toBeVisible();
+        await expect(tablette.getByTitle('Ouvrir le nouveau message')).toHaveCount(0, { timeout: 15_000 });
+        await panneau.locator('[data-resultat-warhammer]').scrollIntoViewIfNeeded();
+        await tablette.screenshot({ path: path.join(SORTIE, 'tablette.png') });
+
+        const affiche = (await vu.locator('span').first().innerText()).trim();
+        const attendu = jugerLeTest(affiche === '00' ? 100 : Number(affiche), 54);
+        await expect(vu).toContainText(dr(attendu.dr));
+        // ── Le poste enregistre le même dé, le même DR, le même mot ──
+        await expect.poll(() => f.evaluate(() => {
+            const r = (window as unknown as Fenetre).useDiceStore.getState().history.find(h => h.title?.includes('Athlétisme'));
+            return r ? `${r.total} ${r.totalDisplay}` : '';
+        }), { timeout: 10_000 }).toContain(`${attendu.de} `);
+        expect(await f.evaluate(() => (window as unknown as Fenetre).useDiceStore.getState().history
+            .find(h => h.title?.includes('Athlétisme'))!.totalDisplay)).toContain(`${dr(attendu.dr)} — ${affiche} contre 54`);
+
+        // ── Le Test opposé, au poste ──
+        await poste.locator('select').first().selectOption('melee');
+        await poste.getByRole('button', { name: /^Intermédiaire/ }).click();
+        await poste.getByLabel('Test opposé à').selectOption({ label: 'Garde' });
+        await poste.getByLabel('Son Test').selectOption('melee');
+        await expect(poste.locator('[data-valeur-adverse]')).toContainText('Garde : 40');
+        await poste.getByRole('button', { name: 'Lancer', exact: true }).click();
+        const issue = poste.locator('[data-issue-warhammer]');
+        await expect(issue).toContainText(/l'emporte|Égalité parfaite/);
+        await poste.screenshot({ path: path.join(SORTIE, 'poste-opposition.png') });
+        const camps = await poste.locator('[data-camp-warhammer]').allInnerTexts();
+        expect(camps).toHaveLength(2);
+        expect(camps[0]).toContain('Molli — Corps à corps');
+        expect(camps[1]).toContain('contre 40');
+    } finally {
+        await contexte.close();
+    }
+});

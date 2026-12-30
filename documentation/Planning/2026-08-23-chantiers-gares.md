@@ -445,6 +445,12 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**30/12/2026 — Tablette : la bannière « Nouveau message » recouvre cinq secondes le résultat d'un jet demandé.** À traiter.
+Vu sur une capture de l'e2e de Warhammer (§ 386), mais commun à tous les jeux.
+- Le poste répond à un jet demandé par un message « ✓ Jet reçu » (`messageDeSuite`, `filDesDemandes.ts`). La tablette
+  l'annonce en bas de l'écran (`useNotificationDeMessage.ts`), là où le joueur lit son résultat, alors que « Jet envoyé
+  au meneur » est déjà affiché en haut. Piste : ne pas annoncer un message qui porte `suiteDeDemande` à l'état « lancee ».
+
 **28/12/2026 — Deck-OS, mode Oracle : « Défausser » faisait disparaître la carte jusqu'au remélange.**
 ✅ **Corrigé le même jour** (David : *« corrige le défaut Oracle »*), ✅ **essayé par David le 29/12** (*« les essais sont bons »*). Trouvé en faisant le § 382,
 reproduit par un essai avant la correction (`defausserSansDefausse.test.ts`).
@@ -18205,15 +18211,19 @@ David : *« je vais commencer Warhammer (V4) »*, puis *« oui, écris la spéci
 - **Décision de David, 30/12** (« oui ») : le −20 au Tableau des Critiques (p. 172), où l'errata se contredit, vaut pour un **petit** dépassement, sous le Bonus d'Endurance.
 - **Le bloc `jet.warhammer` (T4, fait)** : `src/modules/dice/systemes/jetDeWarhammer.ts`. Le pilote nomme ses Caractéristiques et dit de quoi dépend chaque Compétence ; vide, une Compétence de Base se teste sur sa Caractéristique, une Avancée quitte le menu (p. 118). Poste, tablette et pupitre donnent le même DR (C23). La Forge contrôle le bloc. Modèle à copier dans la note du chantier.
 - **Trouvé en T4** : `resultatVenuDeLaTablette.ts` jetait tout libellé de degré autre que ceux de Delta Green ; le poste aurait lu « Réussite » au lieu de « Succès Impressionnant ».
-- **Reste** : T5 à T9. À l'écran, difficulté, Avantage et Soutien ne se règlent pas encore : c'est T5.
 - **Maquettes de T5** : trois dessins Stitch, [prompts](2026-12-30-warhammer-panneau-prompt-stitch.md) et [relecture](visuels/warhammer-jet-2026-12-30/README.md). David, 30/12 : *« je prends les difficultés en boutons avec l'opposition »*, soit A avec C.
 - **Le pilote n'existe pas encore** (David, 30/12) : seul le corpus est forgé. T5 à T8 se codent sans lui, sur des fiches d'essai.
+- **Le panneau de jet (T5, fait)** : `src/modules/session/components/fields/WarhammerAuJet.tsx`. Sept difficultés en boutons, qui se combinent ; Avantage, Soutien et un réglage libre ; la valeur à ne pas dépasser et le DR en grand ; le tableau du livre. Demander un jet à un joueur envoie aussi les réglages.
+- **Le Test opposé (T5, fait)** : au poste seulement. L'adversaire vient du combat, de la campagne ou d'une valeur saisie (`adversairesDeWarhammer.ts`). Son dé part avec le premier ; celui d'un personnage de joueur attend David, qui le lance ou le saisit.
+- **Trouvé en T5 par l'e2e** : le journal titrait « Molli — Test », le nom de la composante, au lieu de « Molli — Athlétisme ». Corrigé pour Warhammer.
+- **Vérifié (T5)** : `src/modules/dice` (1 762), panneaux de la fiche (481), combat et tablette (1 447), `e2e/jetDeWarhammerSurLaTablette.spec.ts` sur une vraie tablette Edge et un pilote fictif, `npx tsc -b`, eslint. Suite complète non lancée.
+- **Reste** : T6 à T9 ; l'essai de David à l'écran attend le pilote, ou une fiche d'essai.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables) et T4 (le bloc du pilote) faits — 30/12/2026 | T5 : coder le panneau d'après les maquettes A et C ; le pilote reste à créer par David | T5 : « GM-OS tourne-t-il ? » |
+| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote) et T5 (le panneau et le Test opposé) faits — 30/12/2026 | T6 : porter le coup et suivre l'Avantage ; le pilote reste à créer par David | T6 : « GM-OS tourne-t-il ? » |
 | 320 | **Shaan : sommaire et index du Manuel d’itinérance** | §385 ; ✅ deux Markdown plats, 216 et 98 entrées, six pages et dix-huit colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 319 | **Kult : sommaire et index de Divinité Perdue** | §384 ; ✅ deux Markdown plats, 202 et 625 entrées, huit pages et vingt colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 318 | **Warhammer : sommaire et index du livre de base** | §383 ; ✅ deux Markdown plats, 384 et 1 267 entrées, neuf pages et 33 colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |

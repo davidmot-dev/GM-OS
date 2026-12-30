@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { useSessionOSStore } from '../session/useSessionOSStore';
 import { demandesOuvertes } from './filDesDemandes';
 import type { DemandeDeJet } from './demandeDeJet';
+import { direLeChoixDeWarhammer } from './systemes/jetDeWarhammer';
 
 /**
  * **Les demandes de jet, vues de la tablette** — plan
@@ -27,6 +28,8 @@ const signe = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 export function precisionsDeLaDemande(demande: DemandeDeJet): string {
     if (demande.genre !== 'test') return '';
     const c = demande.composition;
+    // Warhammer a ses mots, et le « difficulté 1 » générique du panneau n'y veut rien dire (30/12/2026).
+    if (c.warhammer) return direLeChoixDeWarhammer(c.warhammer);
     return [
         c.difficulte !== undefined ? `difficulté ${c.difficulte}` : null,
         c.ajustementDeDifficulte ? `difficulté ${signe(c.ajustementDeDifficulte)}` : null,

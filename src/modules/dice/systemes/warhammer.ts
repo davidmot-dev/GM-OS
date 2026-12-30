@@ -52,6 +52,18 @@ export const LIBELLES_DES_RESULTATS: Record<ResultatDeWarhammer, string> = {
     'echec-stupefiant': 'Échec Stupéfiant',
 };
 
+/** Les DR de chaque ligne du Tableau des Résultats (p. 152), tels que le panneau les affiche. */
+export const DR_DES_RESULTATS: Record<ResultatDeWarhammer, string> = {
+    'succes-stupefiant': '+6 et plus',
+    'succes-impressionnant': '+4 à +5',
+    succes: '+2 à +3',
+    'succes-minime': '0 à +1',
+    'echec-minime': '0 à −1',
+    echec: '−2 à −3',
+    'echec-impressionnant': '−4 à −5',
+    'echec-stupefiant': '−6 et moins',
+};
+
 /** Les règles optionnelles du livre, toutes éteintes au départ (décision de David du 30/12/2026, Q2). */
 export interface OptionsDeWarhammer {
     /** « Calculer rapidement un DR » : la dizaine du dé sur un succès (p. 152). */

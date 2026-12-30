@@ -260,8 +260,11 @@ une seule jauge. `blessuresPendragon` est le précédent à suivre.
 - Les noms de champs sont des exemples : le contrôle de la Forge refuse ceux que la fiche ne porte pas, et les
   champs que le menu proposerait sans que le bloc les connaisse.
 
-Reste pour T5 : choisir difficulté, Avantage et Soutien à l'écran (le calcul les accepte déjà,
-`ChoixDeWarhammer`), et les faire voyager dans la demande du meneur, comme `traveller` dans `CompositionDemandee`.
+Fait en T5 : `WarhammerAuJet.tsx` (préparation, résultat, opposition) et `adversairesDeWarhammer.ts` (qui peut
+s'opposer). La préparation voyage dans la demande du meneur (`CompositionDemandee.warhammer`, relue par
+`lireLeChoixDeWarhammer`). L'opposition reste au poste : rien n'en paraît sur la tablette.
+
+Laissé à T6 et T7 : la ligne « Avantage 1 → 2 » de la maquette C (l'Avantage n'a pas encore de champ), le coup, la Chance.
 Reste pour T9 : une ligne libre de Compétence Groupée dépend d'une Caractéristique fixe ; si la fiche laisse le
 joueur l'écrire, le bloc devra la lire.
 
@@ -317,8 +320,11 @@ Aucune interface codée avant le choix de David. Faites le 30/12 :
       tablette), `warhammerAuPupitre.test.tsx` · touche src/ ⛔ · fait le 30/12 : `npx vitest run` sur
       `src/modules/dice` (1 758 passés), `forge/rules`, `combat` et les panneaux de la fiche (tous passés) ;
       `npx tsc -b` et eslint à 0
-- [ ] T5 · Le panneau de jet, poste et tablette, après Stitch — couvre C4, C7, C23, C24 · essai :
-      `WarhammerAuJet.test.tsx`, e2e ; à essayer par David · touche src/ ⛔
+- [x] T5 · Le panneau de jet, poste et tablette, après Stitch — couvre C4, C7, C23, C24 · essai :
+      `WarhammerAuJet.test.tsx`, e2e ; à essayer par David · touche src/ ⛔ · fait le 30/12 : `npx vitest run` sur
+      `src/modules/dice`, les panneaux de la fiche, `combat` et la tablette, tous passés ;
+      `npx playwright test e2e/jetDeWarhammerSurLaTablette.spec.ts` (vraie tablette Edge, pilote fictif), 1 passé ;
+      `npx tsc -b` et eslint à 0. C24 reste à juger à l'écran par David, avec le pilote de T9
 - [ ] T6 · « Attaquer », « Porter le coup », l'Avantage et la fin du Round — couvre C10, C11, C14 à C18, C22 ·
       essai : `coupsDeWarhammer.test.ts`, carte du combattant ; à essayer par David · touche src/ ⛔
 - [ ] T7 · La Chance et les autres réserves — couvre C19 à C21 · essai : `WarhammerAuJet.test.tsx` ·

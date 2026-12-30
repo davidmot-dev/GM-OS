@@ -3,7 +3,7 @@ import {
     CHOIX_DE_WARHAMMER, calculerWarhammer, direLeDR, echelleDeWarhammer, libelleDeWarhammerPour, lireLeScore,
     nommerLeJetDeWarhammer, seProposeAuJet, type ChoixDeWarhammer, type RegleDeWarhammer,
 } from './jetDeWarhammer';
-import { jugerLeTest } from './warhammer';
+import { DR_DES_RESULTATS, jugerLeTest } from './warhammer';
 import { degreDuDe, estUneReussite } from '../degresDeReussite';
 import { preparerLeJet, type DescripteurDeJet } from '../DescripteurDeJet';
 import { champsProposes, compositionValable } from '../demandeDeJet';
@@ -183,6 +183,16 @@ describe('le moteur et la règle jugent pareil (C1, C2, C23)', () => {
         expect(nommerLeJetDeWarhammer(brut(33), echelleDeWarhammer(45), { critiquesHorsCombat: true }).libelleDuDegre).toBe('Succès Stupéfiant');
         expect(nommerLeJetDeWarhammer(brut(33), echelleDeWarhammer(45), { drRapide: true }).totalDisplay).toContain('DR +3');
     });
+});
+
+it('les bornes affichées sont celles que la règle applique (C4)', () => {
+    const lire = (t: string) => Number(t.replace('−', '-').replace('+', ''));
+    for (let valeur = 0; valeur <= 120; valeur += 1) for (let de = 1; de <= 100; de += 1) {
+        const { resultat, dr } = jugerLeTest(de, valeur);
+        const [a, b] = DR_DES_RESULTATS[resultat].split(/ à | et /);
+        const [x, y] = [lire(a), b === 'plus' ? 99 : b === 'moins' ? -99 : lire(b)];
+        if (dr < Math.min(x, y) || dr > Math.max(x, y)) throw new Error(`${de} contre ${valeur} : ${dr} hors de ${DR_DES_RESULTATS[resultat]}`);
+    }
 });
 
 it('un libellé venu d’une tablette doit dire le bon côté', () => {

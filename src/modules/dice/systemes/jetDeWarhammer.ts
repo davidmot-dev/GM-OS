@@ -2,7 +2,8 @@ import type { RollResult } from '../DiceEngine';
 import type { DegreDeReussite, EchelleDuJet } from '../degresDeReussite';
 import {
     DIFFICULTES_DE_WARHAMMER, LIBELLES_DES_RESULTATS, bonusDeCaracteristique, bonusDeSoutien, jugerLeTest,
-    valeurDeCompetence, valeurModifiee, type DifficulteDeWarhammer, type OptionsDeWarhammer,
+    opposerLesTests, valeurDeCompetence, valeurModifiee,
+    type DifficulteDeWarhammer, type OppositionDeWarhammer, type OptionsDeWarhammer,
 } from './warhammer';
 
 /**
@@ -55,6 +56,37 @@ export interface ChoixDeWarhammer {
 }
 
 export const CHOIX_DE_WARHAMMER: ChoixDeWarhammer = { difficultes: [], avantage: 0, aides: 0, exceptionnel: 0 };
+
+/** Jusqu'où montent les compteurs du panneau. Le livre n'en donne pas : ce sont des garde-fous. */
+export const BORNES_DU_CHOIX = { avantage: 20, aides: 10, exceptionnel: 100 } as const;
+
+/**
+ * Relit la préparation venue du meneur (T5) : la demande traverse le réseau, on ne croit que la forme
+ * attendue. Une préparation fausse est jetée entière ; le Test demandé reste.
+ */
+export function lireLeChoixDeWarhammer(v: unknown): ChoixDeWarhammer | undefined {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
+    const c = v as Record<string, unknown>;
+    const entier = (x: unknown, min: number, max: number): x is number =>
+        typeof x === 'number' && Number.isInteger(x) && x >= min && x <= max;
+    if (!Array.isArray(c.difficultes) || new Set(c.difficultes).size !== c.difficultes.length
+        || !c.difficultes.every(cle => DIFFICULTES_DE_WARHAMMER.some(d => d.cle === cle))) return undefined;
+    if (!entier(c.avantage, 0, BORNES_DU_CHOIX.avantage) || !entier(c.aides, 0, BORNES_DU_CHOIX.aides)
+        || !entier(c.exceptionnel, -BORNES_DU_CHOIX.exceptionnel, BORNES_DU_CHOIX.exceptionnel)) return undefined;
+    return { difficultes: [...c.difficultes] as DifficulteDeWarhammer[], avantage: c.avantage, aides: c.aides, exceptionnel: c.exceptionnel };
+}
+
+/** « Accessible +20 · Avantage 1 » : ce que le meneur a réglé, pour la bannière de la tablette. */
+export function direLeChoixDeWarhammer({ difficultes, avantage, aides, exceptionnel }: ChoixDeWarhammer): string {
+    const court = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n)}`;
+    const retenues = DIFFICULTES_DE_WARHAMMER.filter(d => difficultes.length ? difficultes.includes(d.cle) : d.cle === 'intermediaire');
+    return [
+        ...retenues.map(d => `${d.label} ${court(d.modificateur)}`),
+        ...(avantage ? [`Avantage ${avantage}`] : []),
+        ...(aides ? [`Soutien ${aides}`] : []),
+        ...(exceptionnel ? [`situation ${court(exceptionnel)}`] : []),
+    ].join(' · ');
+}
 
 /** Ce que la fiche dit d'un champ, avant toute difficulté. */
 export interface LectureDeWarhammer {
@@ -201,6 +233,36 @@ export function calculerWarhammer(
         echelle: echelleDeWarhammer(total),
         ...(ajouts.length ? { explication: [lecture.score, ...ajouts].join(' ') } : {}),
         remarques,
+    };
+}
+
+/** Un camp d'un Test opposé, son dé lancé. */
+export interface CampDeWarhammer {
+    nom: string;
+    /** « Corps à corps » ; absent quand le meneur n'a saisi qu'une valeur. */
+    test?: string;
+    /** La valeur nue : elle départage deux DR égaux. */
+    score: number;
+    /** La valeur modifiée, celle que le dé affronte. */
+    valeur: number;
+}
+
+/** Oppose les deux dés, et le dit : « Salundra l'emporte, DR final 5 (DR +3 contre DR −2) ». */
+export function opposerWarhammer(
+    premier: CampDeWarhammer & { de: number }, second: CampDeWarhammer & { de: number }, options: OptionsDeWarhammer = {},
+): OppositionDeWarhammer & { titre: string; precision: string; texte: string } {
+    const a = jugerLeTest(premier.de, premier.valeur, options);
+    const b = jugerLeTest(second.de, second.valeur, options);
+    const issue = opposerLesTests({ dr: a.dr, score: premier.score }, { dr: b.dr, score: second.score });
+    const gagnant = issue.vainqueur === null ? null : issue.vainqueur === 'premier' ? premier : second;
+    const titre = gagnant ? `${gagnant.nom} l'emporte` : 'Égalité parfaite';
+    const precision = !gagnant ? 'Mêmes DR, mêmes valeurs : rien ne change, ou les deux camps relancent.'
+        : issue.auScore ? `DR égaux : la plus haute valeur départage, ${Math.max(premier.score, second.score)} contre ${Math.min(premier.score, second.score)}.`
+        : 'Le plus haut DR gagne, même quand les deux Tests échouent.';
+    return {
+        ...issue, titre, precision,
+        texte: `${titre}${gagnant ? `, DR final ${issue.dr}` : ''} — ${premier.nom} ${direLeDR(a.dr)} contre ${second.nom} ${direLeDR(b.dr)}`
+            + (issue.auScore ? ` ; ${precision}` : ''),
     };
 }
 

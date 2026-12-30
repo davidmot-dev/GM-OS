@@ -35,6 +35,7 @@ Préparer, lancer, lire et projeter un jet selon le pilote du jeu ; jets demand�
 - [derouleDuJet.spec.ts](../../../e2e/derouleDuJet.spec.ts)
 - [jetsDemandesEtCaches.spec.ts](../../../e2e/jetsDemandesEtCaches.spec.ts)
 - [jetDeMaleficesSurLaTablette.spec.ts](../../../e2e/jetDeMaleficesSurLaTablette.spec.ts)
+- [jetDeWarhammerSurLaTablette.spec.ts](../../../e2e/jetDeWarhammerSurLaTablette.spec.ts)
 
 ## Dans le [registre](../../Planning/2026-08-23-chantiers-gares.md)
 
@@ -52,6 +53,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 
 ## Les pièges
 
+- Le titre d'un jet au journal est le nom de la **composante**. Un jeu qui n'en a qu'une (« Test », Warhammer) doit y mettre le nom du champ, sinon tous ses jets portent le même titre (§ 386).
 - « Qui d'autre lance ce jet ? » — six fois le chemin s'est arrêté avant le moteur, et un jet faux ne se voit jamais en séance.
 - Dés échelonnés de Blade Runner : A = D12 … D = D6, un 10+ vaut deux.
 - Le d100 du moteur est deux d10 : lire `total`.

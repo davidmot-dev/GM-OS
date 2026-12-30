@@ -122,7 +122,10 @@ import { CHOIX_D_ARGYROPEE, CHANCES_DE_SILENCIADA, LIBELLES_D_ARGYROPEE, bilanDe
     type ChoixDArgyropee, type JetDArgyropee, type MancheDOpposition } from '../../../dice/systemes/argyropee';
 import { PreparationRuneQuest, SuitesRuneQuest } from './RuneQuestAuJet';
 import { nommerLeJetDeDeltaGreen } from '../../../dice/systemes/deltaGreen';
-import { nommerLeJetDeWarhammer } from '../../../dice/systemes/jetDeWarhammer';
+import { CHOIX_DE_WARHAMMER, lireLeScore, nommerLeJetDeWarhammer, opposerWarhammer,
+    type CalculDeWarhammer, type CampDeWarhammer, type ChoixDeWarhammer } from '../../../dice/systemes/jetDeWarhammer';
+import { AdversaireWarhammer, OppositionWarhammer, PreparationWarhammer, ResultatWarhammer, ScoreWarhammer } from './WarhammerAuJet';
+import { SANS_ADVERSAIRE, adversairesDeWarhammer, campDeLAdversaire } from './adversairesDeWarhammer';
 import { cocherExperienceDG } from '../../../dice/systemes/deltaGreenSuites';
 import DeltaGreenAuJet, { type DernierJetDG } from './DeltaGreenAuJet';
 import { CHOIX_DE_RUNEQUEST, nommerLeJetDeRuneQuest, type CalculDeRuneQuest, type ChoixDeRuneQuest, type JetDeRuneQuest } from '../../../dice/systemes/runequest';
@@ -790,6 +793,12 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const regleDeltaGreen = descripteur.sens === 'sous-ou-egal' && !descripteur.cible ? descripteur.deltaGreen : undefined;
     // Warhammer (30/12/2026) : le d100 sous la valeur modifiée, dit en Degrés de Réussite (p. 149-152).
     const regleWarhammer = descripteur.sens === 'sous-ou-egal' && !descripteur.cible ? descripteur.warhammer : undefined;
+    const [choixWarhammer, setChoixWarhammer] = useState<ChoixDeWarhammer>(() => compositionInitiale?.warhammer ?? CHOIX_DE_WARHAMMER);
+    const [adversaireWarhammer, setAdversaireWarhammer] = useState(SANS_ADVERSAIRE);
+    /** Ce que le dernier lancer savait : le régler ensuite ne change pas un résultat déjà lu. */
+    const [warhammerDuLancer, setWarhammerDuLancer] = useState<{
+        calcul: CalculDeWarhammer; premier: CampDeWarhammer; second?: CampDeWarhammer; deDuSecond: number | null; compte: number;
+    } | null>(null);
     const [dernierDG, setDernierDG] = useState<{ personnageId?: string; jet: DernierJetDG } | null>(null);
     const [ecritsDG, setEcritsDG] = useState({ base: valeurs, personnageId, maj: {} as Record<string, unknown> });
     const refDG = useRef(ecritsDG);
@@ -1200,6 +1209,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     ...(auSolRuneQuest ? { auSol: auSolRuneQuest } : {}),
                     ...(cibleAuSolRuneQuest ? { cibleAuSol: cibleAuSolRuneQuest } : {}),
                 } } : {}),
+                ...(regleWarhammer ? { warhammer: choixWarhammer } : {}),
                 ...(regleDegenesis ? { degenesis: {
                     // DEG-A4 : les dés d'aide entrent dans la valeur d'action, sous le plafond de 12 (p. 18, 21).
                     modificateur: choixDegenesis.modificateur + maniabiliteDegenesis + desDAideDegenesis + (stimulationDuJet?.des ?? 0) + desDuPotentiel,
@@ -1260,7 +1270,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             }
             return { ...prepare, desSecondaires: stress };
         },
-        [stimulationDuJet, desDuPotentiel, desDAideDegenesis, aideVersDegenesis, maniabiliteDegenesis, etatDegenesis, bonusDegenesis, descripteur, valeurs, valeursCH, suitesAlien, valeursAlien, choix, desAchetes, difficulte, ajustementDeDifficulte, modificateurDuSeuil, valeurAdverse, avantageTactique, specialisationDeLaGarde, depassementAnnonce, modificateurDeLaGarde, seuilDeBaseImpose, actionHermetique, degresPuises, modificateur, specialisation, template.sections, regleJetAlien, reglagesAlien, equipementAlien, combatAlien, bonusDEquipement, objetsDuBonus, regleNephilim, valeursNephilim, choixNephilim, lieuN, conjonctionN, intensiteN, seuilRKN, regleRuneQuest, choixRuneQuest, auSolRuneQuest, cibleAuSolRuneQuest, valeursRuneQuest, regleDegenesis, choixDegenesis, egoDegenesis, regleVampire, choixVampire, valeursVampire, reglePenombre, choixPenombre, valeursPenombre, regleShadowrun, choixShadowrunDuJet, anarchyShadowrun, soutienDuJet, souvenirRetenu, regleDune, choixDune.opposition, choixDune.ennemi, difficulteDeRepriseDune, valeursDune, regleStarTrek, starTrekDuCombattant?.ennemi],
+        [regleWarhammer, choixWarhammer, stimulationDuJet, desDuPotentiel, desDAideDegenesis, aideVersDegenesis, maniabiliteDegenesis, etatDegenesis, bonusDegenesis, descripteur, valeurs, valeursCH, suitesAlien, valeursAlien, choix, desAchetes, difficulte, ajustementDeDifficulte, modificateurDuSeuil, valeurAdverse, avantageTactique, specialisationDeLaGarde, depassementAnnonce, modificateurDeLaGarde, seuilDeBaseImpose, actionHermetique, degresPuises, modificateur, specialisation, template.sections, regleJetAlien, reglagesAlien, equipementAlien, combatAlien, bonusDEquipement, objetsDuBonus, regleNephilim, valeursNephilim, choixNephilim, lieuN, conjonctionN, intensiteN, seuilRKN, regleRuneQuest, choixRuneQuest, auSolRuneQuest, cibleAuSolRuneQuest, valeursRuneQuest, regleDegenesis, choixDegenesis, egoDegenesis, regleVampire, choixVampire, valeursVampire, reglePenombre, choixPenombre, valeursPenombre, regleShadowrun, choixShadowrunDuJet, anarchyShadowrun, soutienDuJet, souvenirRetenu, regleDune, choixDune.opposition, choixDune.ennemi, difficulteDeRepriseDune, valeursDune, regleStarTrek, starTrekDuCombattant?.ennemi],
     );
     // Maléfices, pilote 2.1.0 : sous une Constitution de 9, les Aptitudes physiques baissent (p. 230).
     const baisseMalefices = regleMalefices
@@ -1582,6 +1592,10 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
       réserve comptent autant que celles du seuil ; Crimes y ajoute sa garde.
     */
     const composantesARetenir = useMemo(() => composantesDuJet(descripteur), [descripteur]);
+    /** Le nom du camp qui lance : sa fiche, sinon sa carte de Combat-OS. */
+    const nomDuLanceurWarhammer = nomDuPersonnage
+        ?? combattantsDuPlateau.find(c => personnageId && [c.id, c.sourcePlayerId, c.sourceEntityId].includes(personnageId))?.name
+        ?? 'Ce personnage';
 
     /*
       Le nom d'une composante sous « Seuil » : celui du champ sur la fiche, pas son identifiant
@@ -2391,6 +2405,23 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             }
             if (paye) { signalerUtilisationShadowrun(crypto.randomUUID()); setChoixShadowrun(c => ({ ...c, anarchyPourAvantage: false })); }
         }
+        /*
+          Warhammer (T5, 30/12/2026) : le dé d'un adversaire part avec celui du personnage. Celui d'un
+          autre personnage de joueur attend David, qui le lance ou le saisit (décision Q4).
+        */
+        let oppositionWarhammer = '';
+        if (regleWarhammer && jet.warhammer) {
+            const calcul = jet.warhammer;
+            const adverse = !pourLesJoueurs && adversaireWarhammer.cle
+                ? adversairesDeWarhammer(personnageId).find(a => a.cle === adversaireWarhammer.cle) : undefined;
+            const second = pourLesJoueurs ? null : campDeLAdversaire(regleWarhammer, adversaireWarhammer, adverse, template.sections);
+            const premier = { nom: nomDuLanceurWarhammer, test: jet.composantes.map(nomAuSeuil).join(' + '), score: calcul.score, valeur: calcul.valeur };
+            const deDuSecond = second && !adverse?.pj ? DiceEngine.roll(100) : null;
+            setWarhammerDuLancer(d => ({ calcul, premier, ...(second ? { second } : {}), deDuSecond, compte: (d?.compte ?? 0) + 1 }));
+            if (second && deDuSecond !== null) {
+                oppositionWarhammer = opposerWarhammer({ ...premier, de: res.total }, { ...second, de: deDuSecond }, regleWarhammer.options).texte;
+            }
+        }
         if (regleRuneQuest && jet.runequest) {
             const calcul = jet.runequest;
             setRuneQuestDuLancer(d => ({ calcul, compte: (d?.compte ?? 0) + 1 }));
@@ -2447,6 +2478,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             ? titreAuMouvementPendragon
             : titreDuJetPendragon
             ? titreDuJetPendragon
+            // Warhammer : une seule composante, « Test ». Le journal dit laquelle : « Athlétisme ».
+            : regleWarhammer && jet.composantes.length > 0
+            ? jet.composantes.map(nomAuSeuil).join(' + ')
             : jet.composantes.length > 0
             ? jet.composantes.map(c => c.label).join(' + ')
             // Shadowrun : « Armes à distance + Agilité (11 dés, 7 de risque) », la compétence par son libellé.
@@ -2529,6 +2563,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         }
         // Argyropée : la manche de l'adversaire se dit APRÈS le test du personnage.
         if (oppositionADire) redire(oppositionADire.titre, oppositionADire.res);
+        if (oppositionWarhammer) direLOppositionWarhammer(oppositionWarhammer);
 
         /**
          * « Après la résolution d'un test réussi, chaque réussite excédentaire
@@ -3082,6 +3117,28 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         redire(`${cocDuLancer.titre} · échelle du héros`, { total: 0, modifier: 0, rolls: [], totalDisplay: `Critique : +1 échelon → ${Math.min(20, herosCoc + 1)}` });
     };
 
+    /** Le Test opposé de Warhammer, au journal du meneur : l'issue, sans l'Avantage de l'adversaire (Q5). */
+    const direLOppositionWarhammer = (texte: string) =>
+        redire('Test opposé', { total: 0, modifier: 0, rolls: [], totalDisplay: texte });
+    /** Le dé de l'adversaire, lancé ou saisi après coup. */
+    const poserLeDeAdverse = (de: number) => {
+        if (!warhammerDuLancer?.second || !resultat) return;
+        setWarhammerDuLancer({ ...warhammerDuLancer, deDuSecond: de });
+        direLOppositionWarhammer(opposerWarhammer({ ...warhammerDuLancer.premier, de: resultat.total },
+            { ...warhammerDuLancer.second, de }, regleWarhammer?.options).texte);
+    };
+    /** Égalité parfaite : les deux camps relancent (p. 154), sur les valeurs du premier lancer. */
+    const relancerLesDeuxWarhammer = () => {
+        if (!warhammerDuLancer?.second) return;
+        const { calcul, premier, second } = warhammerDuLancer;
+        const nouveau = nommerLeJetDeWarhammer(DiceEngine.rollThreshold(100, 1, 0, calcul.valeur, 'under', calcul.echelle), calcul.echelle, regleWarhammer?.options);
+        const de = DiceEngine.roll(100);
+        setResultat(nouveau);
+        setWarhammerDuLancer({ ...warhammerDuLancer, deDuSecond: de, compte: warhammerDuLancer.compte + 1 });
+        redire(`${premier.test} · relance`, nouveau);
+        direLOppositionWarhammer(opposerWarhammer({ ...premier, de: nouveau.total }, { ...second, de }, regleWarhammer?.options).texte);
+    };
+
     const redire = (titre: string, res: RollResult) => {
         if (pourLesJoueurs && personnageId) {
             window.dispatchEvent(new CustomEvent('fiche:resultat', avecLaDemande({
@@ -3445,7 +3502,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
       si le jeu y a quelque chose : une difficulté, des réserves où puiser, la
       préparation d'Alien… — une étape vide numérotée mentirait sur l'ordre.
     */
-    const aPreparer = !!descripteur.cible || torg || !!destin || !!regleBarbarians || !!regleArkeos || !!reglePendragon || !!regleTraveller || !!reglePenombre || !!regleArgyropee || !!regleCoc || !!regleRuneQuest || !!regleDegenesis || !!regleVampire || !!regleShadowrun || disponiblesPerso.length > 0
+    const aPreparer = !!regleWarhammer || !!descripteur.cible || torg || !!destin || !!regleBarbarians || !!regleArkeos || !!reglePendragon || !!regleTraveller || !!reglePenombre || !!regleArgyropee || !!regleCoc || !!regleRuneQuest || !!regleDegenesis || !!regleVampire || !!regleShadowrun || disponiblesPerso.length > 0
         || (apports.length > 0 && !!ficheDeGroupe) || !!regleJetAlien
         || !!(combatAlien && equipementAlien?.proprietes?.munitions)
         || !!descripteur.specialisation || !!(descripteur.difficulte && !descripteur.cible) || !!seuilDeplacable
@@ -3526,7 +3583,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                                     const options = proposes.filter(p => p.sectionId === section.id)
                                         .map(p => (
                                             <option key={p.id} value={p.id}>
-                                                {p.label} ({String(valeurs[p.id] ?? section.fields.find(f => f.id === p.id)?.defaultValue)})
+                                                {/* Warhammer : une Compétence se choisit sur son score, pas sur ses Augmentations. */}
+                                                {p.label} ({regleWarhammer ? lireLeScore(regleWarhammer, p.id, valeurs)?.score ?? '—'
+                                                    : String(valeurs[p.id] ?? section.fields.find(f => f.id === p.id)?.defaultValue)})
                                             </option>
                                         ));
                                     return sousGroupes.length > 1
@@ -3561,7 +3620,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                             réserve pure n'en compose aucun : on ne montre pas un « Seuil 0 »
                             qui se lirait comme une mesure. */}
                         {/* Pénombre : l'harmonique et l'atout ne composent aucun seuil (« 8 + 2 » se lirait comme une somme). */}
-                        {((descripteur.seuil ?? []).length > 0 || descripteur.cible) && !reglePenombre && (
+                        {/* Warhammer : la valeur modifiée se lit à l'étape 2 ; ici, d'où vient le score nu. */}
+                        {regleWarhammer && <ScoreWarhammer calcul={jet.warhammer} />}
+                        {((descripteur.seuil ?? []).length > 0 || descripteur.cible) && !reglePenombre && !regleWarhammer && (
                             <div className="flex items-baseline gap-2 text-xs">
                                 <span className="text-app-text/40 font-bold uppercase tracking-widest text-ui-9">
                                     {/* COC : la valeur s'ajoute au d20 (« bonus après 1D20 + » de la feuille), ce n'est pas un seuil. */}
@@ -4057,6 +4118,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                             sante={etatDeSanteCoc ? `${etatDeSanteCoc.label}, −${malusDeSante(echelonsCoc, prepCoc.des, lireProfilCoc(valeursCoc))}` : undefined}
                             blues={modeleCoc === 'blues'} />
                     )}
+                    {regleWarhammer && <PreparationWarhammer choix={choixWarhammer} setChoix={setChoixWarhammer} calcul={jet.warhammer} />}
+                    {regleWarhammer && !pourLesJoueurs && (
+                        <AdversaireWarhammer regle={regleWarhammer} composantes={composantesARetenir} sections={template.sections}
+                            lanceur={personnageId} reglage={adversaireWarhammer} setReglage={setAdversaireWarhammer} />
+                    )}
                     {regleRuneQuest && (
                         <PreparationRuneQuest choix={choixRuneQuest} setChoix={setChoixRuneQuest} calcul={jet.runequest}
                             {...(auSolDuJet ? { auSol: auSolDuJet } : {})}
@@ -4287,7 +4353,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     {/* Réserve : les dés supplémentaires s'achètent, jusqu'au plafond du système.
                         Pas chez Crimes : le Potentiel dit le nombre de dés, rien ne s'y ajoute ;
                         ni chez Barbarians, dont les dés de bonus et de malus se règlent à l'étape 2. */}
-                    <div className={`flex items-center gap-2 ${destin || torg || regleJetAlien || descripteur.garde || regleBarbarians || regleArkeos || reglePendragon || regleTraveller || reglePenombre || regleArgyropee || regleCoc || regleRuneQuest || regleDegenesis || regleVampire || regleShadowrun ? 'hidden' : ''}`}>
+                    <div className={`flex items-center gap-2 ${regleWarhammer || destin || torg || regleJetAlien || descripteur.garde || regleBarbarians || regleArkeos || reglePendragon || regleTraveller || reglePenombre || regleArgyropee || regleCoc || regleRuneQuest || regleDegenesis || regleVampire || regleShadowrun ? 'hidden' : ''}`}>
                         <span className="text-ui-9 font-black uppercase tracking-widest text-app-text/40">Dés</span>
                         <button
                             onClick={() => setDesAchetes(d => Math.max(0, d - 1))}
@@ -4429,7 +4495,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                                     sections: template.sections,
                                     valeurs,
                                     composition: { champs: choix, difficulte, ajustementDeDifficulte, modificateurDuSeuil,
-                                        ...(regleTraveller ? { traveller: choixTraveller } : {}) },
+                                        ...(regleTraveller ? { traveller: choixTraveller } : {}),
+                                        ...(regleWarhammer ? { warhammer: choixWarhammer } : {}) },
                                     dice,
                                     modificateur,
                                 })}
@@ -4466,8 +4533,13 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 </div>
             </section>}
             {resultat && (
-                <Etape numero={numeros.resultat} titre="Résultat" droite={verdictDuResultat}>
-                    <div className="flex flex-wrap gap-2">
+                <Etape numero={numeros.resultat} titre="Résultat" droite={warhammerDuLancer ? null : verdictDuResultat}>
+                    {warhammerDuLancer && (warhammerDuLancer.second
+                        ? <OppositionWarhammer key={warhammerDuLancer.compte} premier={{ ...warhammerDuLancer.premier, de: resultat.total }}
+                            second={warhammerDuLancer.second} deDuSecond={warhammerDuLancer.deDuSecond} options={regleWarhammer?.options}
+                            d100={() => DiceEngine.roll(100)} poserLeDe={poserLeDeAdverse} relancerLesDeux={relancerLesDeuxWarhammer} />
+                        : <ResultatWarhammer de={resultat.total} valeur={warhammerDuLancer.calcul.valeur} options={regleWarhammer?.options} />)}
+                    <div className={`flex flex-wrap gap-2 ${warhammerDuLancer ? 'hidden' : ''}`}>
                         {resultat.rolls.map((d, i) => {
                             const val = typeof d.val === 'number' ? d.val : 0;
                             /*
@@ -4577,7 +4649,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                             réussi (vu sur les captures du manuel, 2026-10-13) : on y
                             dit plutôt ce que le moteur a calculé.
                         */}
-                        {compteDeReussites ? (
+                        {warhammerDuLancer ? null : compteDeReussites ? (
                             <span className="text-app-text/50 font-mono">
                                 {reussites} réussite{reussites > 1 ? 's' : ''}
                                 {bonusDuLancer > 0 && ` (dont +${bonusDuLancer} ${ficheDeGroupe?.libelle ?? 'groupe'})`}
@@ -4976,7 +5048,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         )}
                         {/* Torg ne lance pas sous un seuil : son calcul dit déjà le ND. Une
                             réserve sans seuil (NOC, Alien) affichait « sous 0 ». */}
-                        {!descripteur.tableDeBonus && !destin && !regleBarbarians && !regleArkeos && !regleTraveller && !regleArgyropee && !regleCoc && seuilDuLancer > 0 && (
+                        {!descripteur.tableDeBonus && !destin && !regleBarbarians && !regleArkeos && !regleTraveller && !regleArgyropee && !regleCoc && !regleWarhammer && seuilDuLancer > 0 && (
                             <span className="ml-auto text-app-text/25 font-mono text-ui-10">sous {seuilDuLancer}</span>
                         )}
                     </div>

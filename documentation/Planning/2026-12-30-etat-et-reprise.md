@@ -50,8 +50,10 @@ T4 : le bloc `jet.warhammer` (`src/modules/dice/systemes/jetDeWarhammer.ts`), se
 
 Maquettes de T5 faites : [relecture](visuels/warhammer-jet-2026-12-30/README.md).
 
-**Par quoi reprendre** : T5, d'après les maquettes A et C choisies par David, après « GM-OS tourne-t-il ? ». Le pilote n'est pas encore créé.
+T5 : le panneau (`WarhammerAuJet.tsx`) et le Test opposé, d'après les maquettes A et C ; e2e sur une vraie tablette, `e2e/jetDeWarhammerSurLaTablette.spec.ts`.
 
-**À ne pas repayer** : un nouveau jeu qui nomme ses résultats doit passer par `resultatVenuDeLaTablette.ts`, qui jette tout libellé inconnu sans rien dire.
+**Par quoi reprendre** : T6 (porter le coup, l'Avantage, la fin du Round), après « GM-OS tourne-t-il ? ». Le pilote n'est pas encore créé.
+
+**À ne pas repayer** : un nouveau jeu qui nomme ses résultats doit passer par `resultatVenuDeLaTablette.ts`, qui jette tout libellé inconnu sans rien dire. Et le titre d'un jet au journal est le nom de sa **composante** : un jeu qui n'en a qu'une, « Test », doit prendre le nom du champ (`nomAuSeuil`).
 
 Encore : deux PDF du même livre, aux noms presque égaux. Comparer le `sources:` de la première fiche forgée au `chemin` de `livres.json` avant de forger la suite. Le « é » du dossier du NAS est en deux caractères (`e` + U+0301) : un chemin retapé au clavier échoue, le copier depuis `livres.json`.
