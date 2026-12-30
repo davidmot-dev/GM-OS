@@ -11,7 +11,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
 > Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
 > spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
 >
-> État : en cours, T0 et T1 faits le 30/12 — registre § 386, qui fait foi.
+> État : en cours, T0 à T2 faits le 30/12 — registre § 386, qui fait foi.
 
 Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
 PDF = imprimée + 2.
@@ -156,6 +156,9 @@ Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, pu
 
 - **La dizaine de « 00 »** vaut 10, puisque 00 se lit 100. Le livre ne le dit pas. Sans cette lecture, un
   00 donnerait un bon DR avant le plafond de −1.
+- **Le départage à DR égal** se fait sur « la Compétence ou la Caractéristique la plus élevée » (p. 154), sans un
+  mot des modificateurs. GM-OS compare les scores nus. Encore égal, le livre laisse au meneur le statu quo
+  ou la relance.
 - **Une valeur modifiée négative** compte pour 0 dans le DR.
 - **Les noms de difficulté** dérapent dans un exemple de la p. 162 (« Facile (+20) », « Difficile (-10) »).
   La table p. 153 fait foi : Accessible +20, Complexe −10.
@@ -241,7 +244,9 @@ Aucune interface codée avant le choix de David.
 - [x] T1 · Juger un Test : seuil, automatiques, DR, difficulté, Soutien — `warhammer.ts` — couvre C1 à C6 ·
       essai : `warhammer.test.ts`, exemples du livre · touche src/ ⛔ · fait le 30/12 :
       `npx vitest run src/modules/dice --maxWorkers=3`, 1 685 passés dont 53 nouveaux ; `npx tsc -b` et eslint à 0
-- [ ] T2 · Opposer deux Tests — `warhammer.ts` — couvre C7, C8 · essai : `warhammer.test.ts` · touche src/ ⛔
+- [x] T2 · Opposer deux Tests — `warhammer.ts` — couvre C7, C8 · essai : `warhammer.test.ts` · touche src/ ⛔ ·
+      fait le 30/12 (`opposerLesTests`) : `npx vitest run src/modules/dice/systemes/warhammer.test.ts
+      --maxWorkers=2`, 60 passés ; `npx tsc -b` et eslint à 0
 - [ ] T3 · Localiser, compter les dégâts, reconnaître Critique et Maladresse — `degatsDeWarhammer.ts` —
       couvre C9 à C13 · essai : `degatsDeWarhammer.test.ts` · touche src/ ⛔
 - [ ] T4 · Le bloc `jet.warhammer`, sa préparation et ses contrôles — couvre C1 à C6, C23 · essai :

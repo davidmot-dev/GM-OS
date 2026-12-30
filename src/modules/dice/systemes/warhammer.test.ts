@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import {
     DIFFICULTES_DE_WARHAMMER, LIBELLES_DES_RESULTATS, bonusDeCaracteristique, bonusDeSoutien, cumulerLeTestEtendu,
-    estUnDouble, jugerLeTest, valeurDeCompetence, valeurModifiee, type ResultatDeWarhammer,
+    estUnDouble, jugerLeTest, opposerLesTests, valeurDeCompetence, valeurModifiee, type ResultatDeWarhammer,
 } from './warhammer';
 
 /**
  * Le Test de Warhammer (4e édition, livre de base français, pages **imprimées** ; PDF = imprimée + 2).
- * Critères C1 à C6 de `documentation/Planning/2026-12-30-warhammer-jet-et-combat.md`.
+ * Critères C1 à C8 de `documentation/Planning/2026-12-30-warhammer-jet-et-combat.md`.
  */
 
 describe('les exemples du livre', () => {
@@ -213,5 +213,43 @@ describe('le Test étendu (p. 154-155)', () => {
         expect([cumulerLeTestEtendu(3, succes), cumulerLeTestEtendu(3, echec)]).toEqual([3, 3]);
         const options = { etenduSansZero: true };
         expect([cumulerLeTestEtendu(3, succes, options), cumulerLeTestEtendu(3, echec, options)]).toEqual([4, 2]);
+    });
+});
+
+describe('C7, C8 — le Test opposé (p. 153-154)', () => {
+    /** Un camp : son dé contre sa valeur modifiée, et son score nu pour le départage. */
+    const camp = (de: number, score: number, modificateur = 0) => ({ dr: jugerLeTest(de, score + modificateur).dr, score });
+
+    it('Salundra intimide l’officier : 04 sous 47 contre 16 sous 46, DR 4 contre 3', () => {
+        expect(opposerLesTests(camp(4, 47), camp(16, 46))).toEqual({ vainqueur: 'premier', dr: 1, auScore: false });
+    });
+
+    it('les tourtes : 21 sous 45 contre 91 sous 63, DR final 5', () => {
+        expect(opposerLesTests(camp(21, 45), camp(91, 63))).toEqual({ vainqueur: 'premier', dr: 5, auScore: false });
+    });
+
+    it('la Maladresse de Molli l’emporte : −3 contre −5, DR final 2 (p. 160)', () => {
+        expect(opposerLesTests({ dr: -3, score: 40 }, { dr: -5, score: 60 })).toEqual({ vainqueur: 'premier', dr: 2, auScore: false });
+    });
+
+    it('à DR 0 des deux côtés, un échec peut battre un succès : le score parle, pas la réussite', () => {
+        // 49 sous 48 est raté, 41 sous 42 est réussi.
+        expect(opposerLesTests(camp(49, 48), camp(41, 42))).toEqual({ vainqueur: 'premier', dr: 0, auScore: true });
+    });
+
+    it('à DR égal, le score nu décide, pas la valeur modifiée', () => {
+        // 30 + 20 = 50 lance 22 : DR 3. 45 lance 11 : DR 3. La valeur modifiée la plus haute perd.
+        expect(opposerLesTests(camp(22, 30, 20), camp(11, 45))).toEqual({ vainqueur: 'second', dr: 0, auScore: true });
+    });
+
+    it('encore égal : aucun vainqueur, au meneur de choisir', () => {
+        expect(opposerLesTests({ dr: 2, score: 45 }, { dr: 2, score: 45 })).toEqual({ vainqueur: null, dr: 0, auScore: false });
+    });
+
+    it('l’ordre des camps ne change ni le vainqueur ni l’écart', () => {
+        const a = { dr: 2, score: 45 };
+        const b = { dr: -3, score: 63 };
+        expect(opposerLesTests(b, a)).toEqual({ vainqueur: 'second', dr: 5, auScore: false });
+        expect(opposerLesTests({ dr: 1, score: 30 }, { dr: 1, score: 50 }).vainqueur).toBe('second');
     });
 });

@@ -2,7 +2,7 @@
  * **Le Test de Warhammer** — 30/12/2026, à la demande de David (« je vais commencer Warhammer (V4) »).
  *
  * Livre de base de la 4e édition, version française, et son errata ; pages **imprimées**
- * (PDF = imprimée + 2). Critères C1 à C6 de
+ * (PDF = imprimée + 2). Critères C1 à C8 de
  * `documentation/Planning/2026-12-30-warhammer-jet-et-combat.md`.
  *
  * - Un d100 sous la valeur **modifiée** ; 01-05 réussit toujours, 96-00 échoue toujours (p. 149-150).
@@ -172,6 +172,41 @@ export function jugerLeTest(deLance: number, valeur: number, options: OptionsDeW
         resultat: options.critiquesHorsCombat && double ? stupefiant : lireLeTableau(reussi, dr),
         automatique: reussi === sousLaValeur ? null : reussi ? 'succes' : 'echec',
         double,
+    };
+}
+
+/** Un camp d'un Test opposé. */
+export interface CampOppose {
+    /** Son DR, celui de {@link jugerLeTest}. */
+    dr: number;
+    /** Sa Compétence ou sa Caractéristique, **sans** les modificateurs : elle ne sert qu'à départager. */
+    score: number;
+}
+
+export interface OppositionDeWarhammer {
+    /** `null` : tout est égal. Le meneur garde le statu quo ou fait relancer les deux camps (p. 154). */
+    vainqueur: 'premier' | 'second' | null;
+    /** Le DR final : l'écart entre les deux DR, jamais négatif. */
+    dr: number;
+    /** Les DR étaient égaux : c'est le score qui a départagé. */
+    auScore: boolean;
+}
+
+/**
+ * Oppose deux Tests (p. 154) : le DR le plus élevé l'emporte, **même si les deux ont échoué** (p. 259),
+ * et même sur une Maladresse (p. 160). La réussite de chacun n'entre donc pas en compte.
+ *
+ * À DR égal, le livre départage par « la Compétence ou la Caractéristique la plus élevée ». Il ne parle
+ * pas de modificateurs : on compare les scores nus, ceux que portent les fiches (critère C7).
+ */
+export function opposerLesTests(premier: CampOppose, second: CampOppose): OppositionDeWarhammer {
+    const ecart = premier.dr - second.dr;
+    const auScore = ecart === 0 && premier.score !== second.score;
+    const sens = ecart || premier.score - second.score;
+    return {
+        vainqueur: sens === 0 ? null : sens > 0 ? 'premier' : 'second',
+        dr: Math.abs(ecart),
+        auScore,
     };
 }
 
