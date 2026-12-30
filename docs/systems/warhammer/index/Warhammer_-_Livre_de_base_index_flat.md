@@ -1,0 +1,1269 @@
+# Index — Warhammer — Livre de base
+
+- À Distance — 338
+- À Enroulement — 297
+- À la table de jeu — 260
+- À répétition — 297
+- À sang-froid — 338
+- À Terre — 167
+- Abri de Rhya — 225
+- Absolution — 185
+- Acrobaties équestres — 132
+- Action — 158
+- Actions (Gratuites) — 158
+- Activités — 195
+- Activités (Classe) — 200
+- Activités (répandues) — 196
+- Aethyr — 229
+- Affable — 132
+- Affamé — 338
+- Affinité avec les animaux — 132
+- Âge — 39
+- Agilité (Ag) — 34
+- Agitateur — 53
+- Aide médicale — 181
+- Alerte — 240
+- Altdorf — 278
+- Altdorf (Plaines) — 271
+- Altdorf et les villes libres — 278
+- Ambidextre — 132
+- Ambitions — 40
+- Ambitions (à court terme) — 40
+- Ambitions (à long terme) — 41
+- Ambitions (Choisir) — 40
+- Ambitions de groupe — 41
+- Ambitions de groupe ( à court terme) — 41
+- Ambitions de groupe (à long terme) — 42
+- Ambitions de groupe (Atteindre) — 42
+- Âme pure — 132
+- Amère catharsis — 225
+- Amitié animale — 240
+- Amour (Exemple) — 191
+- Amphibie — 338
+- Anéantir les morts-vivants — 223
+- Animaux et véhicules — 306
+- Animosité (Cible) — 198, 338
+- Année après année — 195
+- Apothicaire — 85
+- Appel à la Fureur — 223
+- Appel de Vanhel (L’) — 256
+- Appliquer les Dégâts — 159
+- Apprentissage particulier — 196
+- Après la partie — 264
+- Araignées (Géantes) — 314
+- Arbalètes et Lancer — 297
+- Arboricole — 338
+- Arbre de givre (L’) — 282
+- Arc de T’Essla — 246
+- Argent à gaspiller — 195
+- Arme enchantée — 249
+- Armes — 293
+- Armes aethyriques — 242
+- Armes, Allonge — 297
+- Armes, Atouts — 297
+- Armes, Créatures Traits — 338
+- Armes, Défauts — 299
+- Armes, Dégâts — 296
+- Armes, Longueur — 297
+- Armes, Portée — 297
+- Armes, Portée, Exemples — 297
+- Armes, Taille — 299
+- Armure — 299, 338
+- Armure (Options: Rapide) — 301
+- Armure (Réparation) — 300
+- Armure aethyrique — 242
+- Art — 118
+- Artilleur — 132
+- Artisan — 54
+- Artisanat — 196
+- Artiste — 61, 132
+- Assaut féroce — 132
+- Assommante — 297
+- Assourdi — 167
+- Athlétisme — 118
+- Atouts d’Armure — 300
+- Atouts d’objets — 291
+- Attaque caudale — 338
+- Attaquer — 158
+- Attaques en chaîne — 243
+- Attaques gratuites — 338
+- Atteindre vos Ambitions — 41
+- Attendez ! Ce n’est pas juste ! — 33
+- Attirant — 132
+- Attributs — 33
+- Au-delà de la norme sociale — 50
+- Auerswald — 279
+- Augmentation de Caractéristiques — 35, 47
+- Augmentations de Compétences — 47
+- Augmentations de Talent — 48
+- Augmentations hors Carrière — 48
+- Aura ordinaire — 243
+- Avancement au sein d’une Carrière — 47
+- Avantage (Obtenir) — 164
+- Avantage (Option : Limiter) — 164
+- Avantage (Perdre) — 164
+- Avantages — 164
+- Avantages (Bénéfices) — 164
+- Avantages et Magie — 236
+- Aveuglé — 167
+- Baclé — 292
+- Bailli — 109
+- Bannissement — 248
+- Banshee — 327
+- Baratiner — 133
+- Basilic — 317
+- Bastions et forteresses — 283
+- Batelier — 93
+- Battement — 133
+- Baume pour un esprit blessé — 225
+- Bella la Noire — Brigand humain — 313
+- Belliqueux — 338
+- Bénédiction de Bataille — 221
+- Bénédiction de Chance — 221
+- Bénédiction de Charisme — 221
+- Bénédiction de Conscience — 221
+- Bénédiction de Convalescence — 221
+- Bénédiction de Courage — 221
+- Bénédiction de Droiture — 221
+- Bénédiction de Finesse — 221
+- Bénédiction de Grâce — 221
+- Bénédiction de Guérison — 221
+- Bénédiction de la Chasse — 221
+- Bénédiction de Protection — 221
+- Bénédiction de Puissance — 221
+- Bénédiction de Sagesse — 221
+- Bénédiction de Sauvagerie — 221
+- Bénédiction de Souffle — 221
+- Bénédiction de Ténacité — 221
+- Bénédiction de Vigueur — 221
+- Bénédiction de Vivacité — 221
+- Bénédictions — 220
+- Bénédictions et Miracles — 217
+- Bénédictions par culte — 220
+- Béni — 338, 133
+- Bestiaire — 310
+- Bestial — 338
+- Bête des marais — 318
+- Bêtes de somme — 293
+- Bêtes du Reikland — 314
+- Bêtes monstrueuses du Reikland — 317
+- Bienheureux (Les) — 217
+- Blessé — 188
+- Blessure purulente — 186
+- Blessures (B), Points — 172, 34
+- Blessures, Critiques — 172
+- Blessures, Déterminer — 34
+- Bögen (La) — 269
+- Bögenhafen — 280
+- Bois des Pins sanglants — 269
+- Bon marcheur — 133
+- Bond — 338
+- Bondissant comme un cerf — 227
+- Bonne volonté — 254
+- Bonnes jambes — 133
+- Bonus de Caractéristique — 34
+- Bouclier anti-flèches — 243
+- Bouclier céruléen — 249
+- Bouclier de Myrmidia — 223
+- Bouclier magique — 243
+- Bourgeois — 55
+- Bras — 180
+- Bricoleur — 133
+- Brisé — 168
+- Brouet — 133
+- Bruits — 240
+- Brutal — 338
+- Bubons — 188
+- C’est qui le chef ? — 120
+- C’est un péché ! — 217
+- Caïd — 134
+- Calculer rapidement un DR (Option) — 152
+- Calme — 119
+- Camaraderie (Exemple) — 191
+- Canal de Weissbruck, Le — 270
+- Canal Grünberg (Le) — 270
+- Canaux du Vorbergland ( Les) — 270
+- Capacité de Combat (CC) — 33
+- Capacité de Tir (CT) — 34
+- Caractéristique — 33
+- Caractéristiques (Détermination) — 33
+- Caractéristiques (Tests) — 153
+- Caractéristiques alternatives pour l’Intimidation — 124
+- Caractéristiques et Compétences — 33
+- Caresse de Laniph — 251
+- Caresse de Rhya — 225
+- Carreau — 243
+- Carrière — 32
+- Carrières — 46
+- Cas spéciaux — 162
+- Cautériser — 247
+- Cavalerie — 296
+- Cavalier — 69
+- Cavalier émérite — 134
+- Cercle de Pierres noires (Le) — 286
+- Chamane-Bray — 331
+- Champignons de luxe — 271
+- Champion — 338
+- Chance (Dépenser) — 170
+- Chanceux — 134
+- Changements alternatifs de Carrière — 49
+- Changer de Carrière — 48, 197
+- Changer pour un nouveau Niveau — 48
+- Changer pour une nouvelle Carrière — 49
+- Charge berserk — 134
+- Charger — 165
+- Charlatan — 101
+- Charme — 50, 119
+- Charme protecteur — 254
+- Chasseur — 110
+- Chasseur de primes — 77
+- Chat de gouttière — 134
+- Château Drachenfels — 287
+- Chauve-souris vampire — 327
+- Chevalier — 70
+- Chevaucher — 120
+- Chevaucher l’Obscurité — 254
+- Chevaux — 314
+- Chien — 315
+- Chirurgie — 134, 181
+- Choc — 240
+- Chronologie du Reikland — 272
+- Chuchotements — 128
+- Chute — 166, 243
+- Cible sans défense — 162
+- Citadins — 30, 53
+- Claquer le fouet — 134
+- Clarté d’esprit — 249
+- Classes — 31, 46
+- Classes et Carrières — 30
+- Cocher — 78
+- Coeur vaillant — 134
+- Coeurs ardents — 247
+- Colère des dieux — 218
+- Colère des dieux, Tableau — 218
+- Collèges de Magie et Sorts mineurs — 239
+- Collines de Skaag (Les) — 267
+- Colporteur — 79
+- Combat — 118, 156
+- Combat (Difficultés par défaut) — 158
+- Combat (Difficultés) — 161
+- Combat (Entraînement) — 200
+- Combat (Résumé) — 156
+- Combat (Round en dehors d’un) — 156
+- Combat à deux armes — 163
+- Combat à distance — 160
+- Combat à mains nues — 163
+- Combat déloyal — 134
+- Combat en espace clos — 135
+- Combat monté — 163
+- Combattant au contact — 134
+- Combien de temps se reposer ? — 169
+- Combiner les Compétences — 155
+- Combiner les Difficultés — 162
+- Comète à deux queues — 226
+- Comète de Casandora — 247
+- Commandement — 51, 120
+- Compétences — 117
+- Compétences de Base et Avancées — 117
+- Compétences et Talents — 35, 117
+- Compétences et Talents (Carrière) — 36
+- Compétences et Talents (Races) — 36
+- Compétences Groupées et Spécialisation — 118
+- Compléter une Carrière — 48
+- Complications de poursuite — 167
+- Composants — 236
+- Concocter — 135
+- Condamné — 223
+- Conduite d’attelage — 120
+- Configuration du terrain — 253
+- Conseil du Reikland — 276
+- Conseiller — 62
+- Conseils généraux — 259
+- Consentement — 257
+- Conservation — 240
+- Conserver les apparences — 51
+- Constricteur — 338
+- Consulter un Expert — 197
+- Contorsionniste — 135
+- Contrebandier — 94
+- Contrefaçon — 289
+- Contrôle de la Frénésie — 135
+- Convulsions — 188
+- Coopératif — 135
+- Coriace — 338
+- Cornes — 338
+- Corps à corps — 121
+- Corrompu — 183
+- Corruption — 182,  338
+- Corruption (Limites) — 183
+- Corruption mentale — 339
+- Costaud — 135
+- Coude-à-coude — 135
+- Couleur de cheveux — 40
+- Coup de vent — 240
+- Coup puissant — 135
+- Courante galopante — 186
+- Couronne de Flammes — 247
+- Course — 165
+- Courtisans — 30, 61
+- Cousins sylvains — 29
+- Coût de la vie — 289
+- Coûts de trajet — 262
+- Crâne hurlant — 256
+- Création de Personnage — 259
+- Créer un petit animal — 240
+- Creuset de Chamon — 249
+- Criminel — 135
+- Critiques — 159
+- Critiques & Maladresses — 153, 159
+- Crochetage — 121
+- Culte de Manann — 205
+- Culte de Morr — 206
+- Culte de Myrmidia — 207
+- Culte de Ranald — 208
+- Culte de Rhya — 209
+- Culte de Shallya — 210
+- Culte de Sigmar — 211
+- Culte de Taal — 212
+- Culte de Ulric — 213
+- Culte de Verena — 214
+- Cultes — 203
+- Cultes de l’Empire — 204
+- Cultiste — 333
+- Cultistes, les égarés et les damnés — 333
+- Dangereuse — 299
+- De blanc vêtus — 281
+- Débardeur — 95
+- Déchirure musculaire — 179
+- Défauts d’Armure — 300
+- Défauts d’objets — 292
+- Défensive — 298
+- Défensive (Option : sur la) — 158
+- Dégâts (autres) — 181
+- Dégâts d’Armure — 299
+- Dégradation — 255
+- Degrés de réussite — 152
+- Degrés de réussite en Combat — 159
+- Démangeaisons — 188
+- Demi-griffon — 318
+- Démonette de Slaanesh — 335
+- Démoniaque — 339
+- Démons, les armées baragouinantes — 335
+- Dent et griffe — 227
+- Dents — 180
+- Déplacement — 164
+- Déplacement d’objet — 243
+- Dernières nouvelles — 200
+- Dernières paroles — 251
+- Des os (Option) — 329
+- Désarmer — 135
+- Désengagement — 165
+- Destin (Dépenser) — 170
+- Destin et Chance — 170
+- Destin et Chance (Regagner) — 171
+- Destin et Chance, Résilience et Détermination — 34
+- Destin et Résilience — 170
+- Destin et Résilience  (Déterminer) — 34
+- Destinée — 136
+- Destrier d’ombre — 252
+- Destruction de Démon Mineur — 256
+- Détails physiques — 39
+- Détails supplémentaires — 37
+- Détection d’artefact — 136
+- Détection de démon — 256
+- Détermination (Dépenser) — 171
+- Détermination (Récupérer) — 172
+- Déterminé — 136
+- Déterminer la Localisation — 159
+- Déterminer les Dégâts — 159
+- Dévastatrice — 298
+- Déviation Critique — 299
+- Devoirs et responsabilités — 195
+- Dextérité (Dex) — 34
+- Diction instinctive — 136
+- Diesdorf — 280
+- Diète du Reikland (La) — 277
+- Dieux (Anciens) — 202
+- Dieux (Les) — 20, 202
+- Dieux (Provinciaux) — 202
+- Dieux (Traditionnels) — 202
+- Dieux ancêtres nains — 215
+- Dieux de l’Empire — 202
+- Dieux de l’Empire (Principaux) — 204
+- Dieux du Chaos (Les) — 203, 217
+- Dieux elfes — 215
+- Dieux halflings (Les) — 215
+- Difficulté — 153
+- Discret — 136
+- Discrétion — 121
+- Dispersion — 163
+- Dissipation — 237
+- Dissipation des sorts permanents — 237
+- Dissolution du corps et de l’esprit — 183
+- Distraire — 136
+- Divertissement — 51, 121
+- Dix questions — 42
+- Doigts — 180
+- Doigts de fée — 136
+- Domaine de Démonologie — 256
+- Domaine de la Bête (Le) — 230, 245
+- Domaine de la Lumière (Le) — 231, 248
+- Domaine de la Magie naturelle — 233, 254
+- Domaine de la Mort (Le) — 232, 250
+- Domaine de la Nécromancie — 256
+- Domaine de la Sorcellerie — 233, 255
+- Domaine de la Vie (Le) — 232, 253
+- Domaine de Nurgle — 257
+- Domaine de Tzeentch — 257
+- Domaine des Cieux (Le) — 230, 246
+- Domaine des Ombres (Le) — 232, 251
+- Domaine du Feu (Le) — 231, 247
+- Domaine du Métal (Le) — 231, 249
+- Domaine de Slaanesh — 257
+- Domaine du Reikland (Exemple) — 278
+- Domaines du Reikland (Les) — 277
+- Dôme — 243
+- Don de Vie — 253
+- Doué en calcul — 136
+- Drachenberg — 268
+- Dragon — 319
+- Drain — 240
+- Dressé — 339
+- Dressage — 121, 197
+- Drogues et poisons — 306
+- Duelliste — 63
+- Dunkelberg — 280
+- Durée — 236
+- Eau de la Terre — 253
+- Écaille d’acier — 250
+- Échec et succès automatiques — 150
+- Échelons et Standing — 49
+- Éclaireur — 111
+- Écorce — 253
+- Effectuer votre tour — 157
+- Effraction — 136
+- Effrayant — 136, 243
+- Effrayé — 339
+- Égide d’Aqshy — 248
+- Eilhart — 281
+- Elfe (Haut et sylvain) — 311
+- Elfes sylvains — 28
+- Élite — 339
+- Embrasser les Ombres (Option) — 182
+- Émissaire — 64
+- Empaleuse — 298
+- Empêtré — 168
+- Empoignade — 163
+- Empoisonné — 168
+- Emprise sur les animaux — 122
+- En catimini — 241
+- En Flammes — 168
+- Encalminé — 222
+- Enchevêtrement — 227, 244
+- Encombrement — 293
+- Encombrement et Attributs — 293
+- Encombrement et fatigue du voyage — 293
+- Endurance (E) — 34
+- Endurance de l’anachorète — 225
+- Endurant — 339
+- Endurci — 136
+- Enfants de Rhya — 225
+- Engagé — 159
+- Ennemis intérieurs (Variante) — 333
+- Enquêteur — 56
+- Entraînement — 197
+- Entraves à la vérité — 228
+- Entre deux aventures — 192
+- Entremetteur — 102
+- Envol — 244
+- Épée ardente de Rhuin (L’) — 248
+- Épée de Justice — 228
+- Épuisante — 299
+- Équipement sur mesure — 197
+- Ergoteur — 137
+- Érudit — 86
+- Escalade — 121
+- Escalade — 165
+- Escamotage — 122
+- Esclaves des Ténèbres — 331
+- Escroquer — 137
+- Espion — 65
+- Esquive — 122
+- États — 167
+- États (multiples) — 167
+- États et Détermination — 167
+- Éthéré — 339
+- Étreinte glaciale — 339
+- Évaluation — 122
+- Événements — 192
+- Exaltant — 137
+- Exemples d’Encombrement — 293
+- Explosion (Sort) — 244
+- Explosion (Atout) — 298
+- Exposition — 181
+- Exténué — 168
+- Fabrication — 291
+- Fabriqué — 339
+- Faim et soif — 181
+- Faire la manche — 137
+- Faire son marché — 290
+- Faites-moi une faveur ! — 198
+- Fantôme — 328
+- Fauche-démon — 249
+- Fausse monnaie — 289
+- Faux de Shyish (La) — 251
+- Feinte — 137
+- Femme du fleuve — 96
+- Ferveur ardente — 137
+- Feu de l’âme — 226
+- Feux follets — 241
+- Fièvre — 189
+- Fièvre du rongeur — 186
+- Filature (Options) — 121
+- Filet d’Amyntok — 249
+- Fimir — 319
+- Flagellant — 80, 137
+- Flairer les ennuis — 137
+- Flambeau de vertu — 226
+- Flamme magique — 241
+- Fléau — 296
+- Fléchette — 241
+- Flexible — 300
+- Flot de Corruption — 257
+- Flux sanglant — 187
+- Focalisation — 122
+- Focalisation (Critique) — 237
+- Focalisation (Test) — 237
+- Force (F) — 34
+- Force Mentale (FM) — 34
+- Forêt d’épines — 253
+- Forêt du Reikwald (La) — 268
+- Forge de Chamon — 250
+- Format des Carrières — 52
+- Forme bestiale — 245
+- Foulée — 339
+- Fractures — 179
+- Frappe assommante — 137
+- Frappe blessante — 138
+- Frappe mortelle — 160
+- Frappe précise — 138
+- Frappe réactive — 138
+- Frénésie — 138, 190, 339
+- Frisson du givre — 227
+- Fuite 138 — 165
+- Fureur d’Ulric — 227
+- Furtif — 339
+- Gangrène — 189
+- Géant — 320
+- Générateur de noms (elfes) — 39
+- Générosité de Manann — 222
+- Genre des noms de Carrières — 52
+- Gladiateur — 72
+- Glorieux Reikland — 266
+- Gobelin — 326
+- Gors — 332
+- Goule de crypte — 328
+- Grace de Ranald — 224
+- Graisse de la terre — 254
+- Grand — 339
+- Grand Conclave (Le) — 204
+- Grand feux d’U’Zhul — 248
+- Grand orateur — 138
+- Grands Seigneurs du Reikland — 276
+- Griffon — 320
+- Grimoires — 238
+- Grimpant — 339
+- Grimpeur — 138
+- Grissenwald (Le) — 269
+- Groupe — 41
+- Groupes d’Armes à distance — 297
+- Groupes d’Armes de Corps à corps — 296
+- Grünburg — 281
+- Guérir les Blessures Critiques — 181
+- Guérison — 123,181
+- Guérison des Blessures — 181
+- Guerrier de clan — 337
+- Guerrier du Chaos — 334
+- Guerrier né — 138
+- Guerriers — 31, 69
+- Guide de l’Équipement (Le) — 288
+- Guide fluvial — 138
+- Guildes d’artisans (Option) — 292
+- Hägercrybs (Les) — 267
+- Haine (Cible) — 190, 339
+- Haine (groupe) — 138
+- Haine sacrée — 138
+- Halfling — 26, 311
+- Halflings et ogres — 312
+- Harmonisation aethyrique — 138
+- Hauts elfes — 27
+- Helmgart — 284
+- Helspire — 287
+- Hémorragique — 169
+- Herbes et potions — 307
+- Herboriste — 112
+- Hippogriffe — 321
+- Holthusen — 281
+- Hommes de main — 309
+- Hommes-bêtes, les enfants du Chaos — 331
+- Hordes de peaux-vertes (Les) — 325
+- Horreur obsédante — 255
+- Hors-la-loi — 103
+- Animosité (elfes), (option) — 26
+- Huit Domaines (Les) — 230
+- Humain — 311
+- Humains (Reiklander) — 25
+- Hurlement du loup — 227
+- Hurlement fantomatique — 339
+- Hydre — 321
+- Identité secrète — 138
+- Ignobles hommes-rats (Les) — 336
+- Illusion — 252
+- Imitation — 139
+- Immobilisante — 298
+- Immunité — 340
+- Immunité psychologique — 340
+- Impénétrable — 300
+- Imperturbable — 139
+- Impitoyable — 139
+- Imprécise — 299
+- Incantation Critique — 234
+- Incantations imparfaites — 236
+- Incarnation de Wyssan — 245
+- Incassable — 298
+- Incident de Tir ! — 160
+- Inconscient — 169
+- Increvable — 339
+- Inébranlable — 139
+- Infecté — 340
+- Infection mineure — 187
+- Influences corruptrices — 182
+- Influences malfaisantes — 236
+- Ingénieur — 87
+- Ingénieur — 187
+- Initiative (Déterminez l’) — 156
+- Initiative (I) — 34
+- Innocence immaculée — 225
+- Inoffensive — 299
+- Insensible à la douleur — 340
+- Insignifiant — 139
+- Inspirant — 224
+- Instable — 340
+- Instincts animaux — 227
+- Insuffler la vie à votre personnage — 42
+- Intelligence (Int) — 34
+- Intelligent — 340
+- Intendant — 66
+- Interruptions — 237
+- Intimidation — 51, 123
+- Intrigant — 139
+- Introduction — 6
+- Intuition — 124
+- Invention ! — 198
+- Invitation — 224
+- Invocation — 139
+- Ironie du Destin — 247
+- Itinérants — 31, 77
+- J’ai vu le signe — 130
+- Jabberslythe — 322
+- Jambe — 180
+- Jouer en solo — 196
+- Jugement du roi de la neige (Le) — 227
+- Jumeau maléfique — 252
+- Juriste — 88
+- Justice aveugle — 228
+- Kemperbad — 281
+- L’attirail majeur à probabilités de von Meinkopt — 150
+- La monnaie — 288
+- Laid — 292
+- Lance d’Ambre — 245
+- Lance de Myrmidia — 224
+- Lancer pour Toucher — 159
+- Lanceur de sorts — 340
+- Langue — 180
+- Langue (Bataille) (Option) — 124
+- Langue bestiale — 245
+- Langue préhensile — 340
+- Larmes de Shallya — 226
+- Lecture rapide — 139
+- Léger — 292
+- Lettrés — 31, 85
+- Limicole — 340
+- Linceul d’invisibilité — 252
+- Linguistique — 140
+- Lire sur les lèvres — 140
+- Lire/Écrire — 140
+- Liste complète des Compétences — 118
+- Liste complète des États — 167
+- Liste complète des Talents — 132
+- Listes des Sorts — 238
+- Litanie de la Pestilence — 186
+- Livres et documents — 304
+- Lent — 299
+- Localisation pour les créatures — 310
+- Longues séances de jeu — 171
+- Lorlay (La) — 287
+- Loup de mer — 140
+- Loup funeste — 328
+- Loup — 315
+- Lumière — 241
+- Lumière aveuglante — 249
+- Lumière de guérison — 249
+- Mâchoires d’acier — 140
+- Mage de guerre — 140
+- Magick (Le) — 230
+- Magie — 229
+- Magie des Arcanes — 133
+- Magie des Couleurs — 245
+- Magie du Chaos — 140, 257
+- Magie elfique — 233
+- Magie mineure — 140
+- Magie noire — 233, 256
+- Magique — 340
+- Magnum Opus — 141
+- Main de Morr — 223
+- Mains — 180
+- Mains agiles — 141
+- Mains guérisseuses — 179
+- Maître artisan — 141
+- Maître de la bête — 245
+- Maître en déguisement — 141
+- Maîtrise des dés — 141
+- Maladie — 340
+- Maladies (Utiliser les) — 186
+- Maladies et infections — 186
+- Maladresse — 237
+- Maladresses — 160
+- Malaise — 189
+- Malédiction de douleur paralysante — 255
+- Malédiction de malchance — 255
+- Malepierre — 233
+- Malepierre, Utilisation — 237
+- Maniement de deux armes — 141
+- Manifestation de Démon Mineur — 256
+- Manifestation lentes (Options) — 185
+- Manifestations divines — 221
+- Manoir Steirlich — 284
+- Manticore — 322
+- Marais Grootscher — 271
+- Marais maudits et fétides (Les) — 271
+- Marais Reiker — 271
+- Marchand — 57
+- Marchandage — 126, 291
+- Marchander — 291
+- Marcher sur les eaux — 222
+- Marin — 97
+- Marteau ardent de Sigmar — 226
+- Martyr — 226
+- Masque mortuaire — 223
+- Maudit — 247
+- Mauvais oeil — 255
+- Médecin — 89
+- Membres amputés — 180
+- Membres de Guildes (Option) — 305
+- Mémoriser des sorts — 234
+- Menaçant — 141
+- Menace rampante — 256
+- Mendiant — 58
+- Mendicité et Statut (Option) — 51
+- Mendier — 119
+- Meneur — 340
+- Meneur de jeu — 258
+- Menteur — 142
+- Mercenaires — 309
+- Mercenaires (Exemples) — 309
+- Messager — 81
+- Mesure du temps — 156
+- Métal changeant — 250
+- Métier — 126
+- Miasme mystifiant — 252
+- Milicien — 59
+- Mineur — 113
+- Minotaures — 332
+- Miracles — 222
+- Miracles d’Ulric — 227
+- Miracles de Manann — 222
+- Miracles de Morr — 223
+- Miracles de Myrmidia — 223
+- Miracles de Ranald — 224
+- Miracles de Rhya — 225
+- Miracles de Shallya — 225
+- Miracles de Sigmar — 226
+- Miracles de Taal — 227
+- Miracles de Verena — 228
+- Modificateurs de Mouvement — 166
+- Monastère de la Parole sacrée — 285
+- Monnaie (Et en argot) — 289
+- Montagnes Grises (Les) — 267
+- Montagnes, les collines et le Vorbergland (Les) — 267
+- Morsure — 340
+- Morsure de l’hiver — 227
+- Mort — 173
+- Morts tourmentés — 331
+- Mort rapide — 251
+- Mort subite (Option) — 173
+- Morts sans repos (Les) — 327
+- Mort-vivant — 340
+- Motivation (Choisir) — 34
+- Mouvement — 158
+- Mouvement (M) — 35
+- Mouvement au cours d’un Combat — 165
+- Mur de feu — 248
+- Murmures — 241
+- Musicien — 126
+- Mutant — 333
+- Mutation — 340
+- Mystique — 114
+- N’écoutez point la sorcière — 226
+- Nageur endurant — 142
+- Nain — 311
+- Nains — 25
+- Nanti — 142
+- Natation — 126
+- Naufrageur — 98
+- Nausée — 189
+- Nautonier — 99
+- Népenthès — 254
+- Négociateur — 142
+- Nerveux — 340
+- Nez — 180
+- Niveau de Carrière — 47
+- Niveau de Compétence (Déterminer votre) — 117
+- Noble — 67
+- Noblesse — 142
+- Noctambule — 142
+- Nom (Clan) — 38
+- Nomade — 142
+- Noms — 37
+- Noms (elfes) — 38
+- Noms (halfling) — 39
+- Noms (humain Reiklander) — 37
+- Noms (nains) — 38
+- Noms de clans halflings — 39
+- Noms humains et leurs origines — 38
+- Nonne — 90
+- Nourriture, boisson et hébergement — 302
+- Nous sommes maudits ! — 136
+- Noyade et suffocation — 181
+- Nuée — 340
+- Numismate — 142
+- Objets surdimensionnés — 293
+- Objets, Portés — 293
+- Observer une cible — 200
+- Obstiné — 142
+- Octogramme — 256
+- Œil — 180
+- Œil de l’aigle — 224
+- Œil du chasseur — 142
+- Ogre — 312
+- Ombres étrangleuses — 252
+- Opérations bancaires — 199
+- Opposition à une Attaque au Corps à corps — 159
+- Or des Fous (L’) — 250
+- Orateur — 142
+- Orc — 325
+- Ordre d’Initiative — 156
+- Ordres (Les) — 203
+- Oreille — 180
+- Oreille absolue — 143
+- Orientation — 127
+- Orteils — 180
+- Ours — 315
+- Outils et Nécessaires — 303
+- Outils professionnels et Ateliers — 305
+- Panacée — 254
+- Pansement de fortune — 143
+- Panthéons (Autres) — 202
+- Parade — 296
+- Parasité — 340
+- Pari — 127
+- Parler en public — 119
+- Partielle — 300
+- Pas de côté — 143
+- Pas léger — 241
+- Patrouilleur fluvial — 100
+- Patrouilleur routier — 82
+- Peau de chasseur — 246
+- Peau de loup d’hiver — 228
+- Péché et Colère divine — 218
+- Péchés du passé (Les) — 286
+- Pêcheur — 143
+- Pégase — 323
+- Pénitence — 220
+- Perception — 127
+- Perception de la magie — 143
+- Percutante — 298
+- Perforante — 298
+- Persévérant — 143
+- Persistant — 189
+- Personnage — 24
+- Personnage (Créer un) — 24
+- Personnalisation des Traits Psychologiques — 190
+- Perspicace — 143
+- Perte de mémoire — 252
+- Perturbant — 244, 341
+- Peste Noire — 187
+- Petit — 143
+- Petites prières (Option) — 204
+- Petits objets — 293
+- Peu fiable — 292
+- Peuples du Reikland (Les) — 311
+- Peur (Indice) — 190, 341
+- Pharmacologie — 144
+- Phobie (Exemple) — 191
+- Pied — 180
+- Pied marin — 223
+- Piège-lame — 298
+- Piégeage — 127
+- Pierres chantantes (Les) — 287
+- Pieuvre des tourbières — 323
+- Pigeons — 316
+- Pilleur de tombes — 104
+- Pilote — 144
+- Pistage — 127
+- Pisteur — 341
+- Pistolet — 298
+- Plume de plomb — 250
+- Points de Corruption (Gagner) — 182
+- Points de Corruption (Perdre) — 183
+- Points de péché — 217
+- Points faibles — 300
+- Pol Dankels — Sorcier humain — 313
+- Politique (La) — 276
+- Pont — 244
+- Portail d’ombre — 252
+- Porte-bouclier — 144
+- Possessions — 37
+- Possessions (Diverses) — 308
+- Possessions de départ (Carrière) — 37
+- Possessions de départ (Classe) — 37
+- Poudre noire — 297
+- Poudre noire et explosifs — 297
+- Poursuite — 166
+- Poussée — 244
+- Pratique — 292
+- Prêchez, ma Soeur ! (Option) — 218
+- Précise — 298
+- Préjugé (Cible) — 190, 341
+- Premier Signe d’Amul (Le) — 247
+- Présence  imposante — 144
+- Prestige elfique — 196
+- Prêtre — 91
+- Prêtre Guerrier — 73
+- Prêtres elfes — 215
+- Prêtres halflings — 215
+- Prêtres nains — 215
+- Prévoyant — 144
+- Prière — 127, 217
+- Prince démon — 336
+- Prix du voyage — 262
+- Progression — 43
+- Projectiles — 127
+- Projectiles magiques — 236
+- Projets funestes (Option) — 41
+- Prophètes — 246
+- Protection — 244, 341
+- Protection contre la pluie — 241
+- Protection de Phâ — 249
+- Protectrice — 298
+- Prothèses — 308
+- Psychologie — 190
+- Psychologie (Option) — 43
+- Purification — 248
+- Purification de l’eau — 241
+- Putréfaction — 241
+- Que la chance persiste — 224
+- Races — 24
+- Racine du problème (La) — 286
+- Raffiné — 292
+- Rage — 341
+- Ragot — 51, 128
+- Ramer — 128
+- Rançonneur — 105
+- Rapide — 298, 341
+- Rappel des règles — 259
+- Rat d’égout — 144
+- Rat ogre — 337
+- Ratier — 60
+- Rats (Géants) — 316
+- Réanimation — 257
+- Receleur — 106
+- Rechargement long — 299
+- Rechargement rapide — 144
+- Recherche — 128
+- Recherche de savoir — 201
+- Recherche et bibliothèques — 129
+- Récolte de Rhya — 225
+- Récompense en PX — 264
+- Récupérer du Destin et de la Résilience — 264
+- Réflexes foudroyants — 144
+- Regard pétrifiant — 341
+- Régénération — 254, 341
+- Règle d’or (La) — 149
+- Règles — 148
+- Règles du jeu — 151
+- Règles magiques (Les) — 233
+- Reik (Le) — 269
+- Relever les morts — 257
+- Religions et Croyances — 202
+- Remuer le Chaudron de Nurgle — 188
+- Renversement — 144
+- Repères — 242
+- Repousser les Vents — 237
+- Représentation — 129
+- Répurgateur — 83
+- Réputation — 201
+- Résilience — 170
+- Résilience (Dépenser) — 171
+- Résilience et Détermination — 171
+- Résistance — 129, 144
+- Résistance à l’alcool — 129
+- Résistance à la Magie — 144, 341
+- Restrictions — 236
+- Résumé de Création de Personnage — 24
+- Résumé de Feuille de Personnage — 44, 45
+- Retenir vos coups — 173
+- Revenus — 199
+- Riche, pauvre, mendiant, voleur — 224
+- Richesse initiale — 37
+- Riposte — 144
+- Rites funéraires — 223
+- Riverains — 31, 93
+- Rivières, canaux et lacs (Les) — 269
+- Robuste — 145
+- Rognage — 289
+- Roi de la Nature — 227
+- Rottfurt — 285
+- Roublards — 31, 101
+- Ruraux — 31, 109
+- Rusé — 341
+- Sacs et contenants — 301
+- Sagesse de la chouette — 228
+- Sales affaires — 280
+- Saltimbanque — 84
+- Sanctifier — 251
+- Sang corrosif — 243, 341
+- Sang de la Terre — 254
+- Sanglier — 316
+- Sanguinaire de Khorne — 335
+- Sans peur — 145
+- Saut — 166
+- Saut carpé — 145
+- Saut et Chute — 166
+- Savant — 145
+- Savoir-vivre — 145
+- Schädelheim — 282
+- Se cabrer — 341
+- Se Fatiguer (Option) — 169
+- Séances d’achat (Interpréter) — 291
+- Second Signe d’Amul (Le) — 247
+- Seconde vue — 145, 233
+- Secours de Rhya — 225
+- Secousse — 242
+- Seigneur de guerre — 145
+- Seigneur de la Chasse — 227
+- Semer la dissension — 201
+- Sens aiguisé — 145
+- Sens de l’orientation — 146
+- Séparer les branches — 254
+- Serpents — 317
+- Serres d’Ambre — 246
+- Serrure ouverte — 242
+- Serviteur — 68
+- Serviteurs divins — 220
+- Seuil du Portail — 223
+- Sigmar — 202
+- Signes secrets — 129
+- Sinistres et sombres forêts (Les) — 268
+- Sites anciens et ruines terrifiantes — 286
+- Sites sacrés — 203
+- Sixième sens — 146
+- Snotlings — 326
+- Sociabilité (Soc) — 34
+- Sociable — 146
+- Soins aux animaux — 130
+- Soldat — 75
+- Soleil flamboyant — 223
+- Solide — 292
+- Sombres murmures — 183
+- Sombres pactes — 182
+- Sommeil — 242
+- Sonné — 169
+- Sorcellerie — 254
+- Sorcier — 92
+- Sorcier ! — 147
+- Sorcier de village — 115
+- Sorcière sauvage — 107
+- Sorcières — 21
+- Sorts (Les) — 234
+- Sorts d’Arcane — 242
+- Sorts de contact en Combat — 236
+- Sorts mineurs — 240
+- Souffle — 244, 341
+- Souplesse féline — 146
+- Source — 242
+- Soutien — 155
+- Soyez très prudent — 184
+- Spadassin — 75
+- Spectre de cairn — 329
+- Sprinter — 146
+- Squelette — 329
+- Squig de caverne — 323
+- Standard Nuln (Le) — 289
+- Statut — 49
+- Statut (Changement) — 50
+- Statut (Conserver) — 51
+- Statut (Détermination) — 50
+- Statut (Effet) — 50
+- Statut (Gagner de l’argent) — 51
+- Stimmigen — 282
+- Studieux — 146
+- Stupide — 341
+- Subornation — 130
+- Suborneur — 146
+- Succès automatique ? Pas à ma table ! (Option) — 150
+- Supériorité numérique — 162
+- Surchargé — 293
+- Surincantation — 238
+- Surpris — 169
+- Surprise — 156
+- Survie en extérieur — 131
+- Symptômes — 188
+- Tableau Classes et Carrières — 30, 31
+- Tableau d’Armes de Corps à corps — 294
+- Tableau d’Armure — 300
+- Tableau de Corruption (Mentale) — 185
+- Tableau de Corruption (Physique) — 184
+- Tableau de Couleur des cheveux — 40
+- Tableau de Couleur des yeux — 40
+- Tableau de Localisation — 159
+- Tableau de Ratio de troc — 291
+- Tableau de Récompense en points d’expérience — 264
+- Tableau des Armes à distance — 295
+- Tableau des Attributs — 33
+- Tableau des coûts d’Augmentation (Autres) — 43
+- Tableau des coûts en PX — 49
+- Tableau des dieux du Reikland — 203
+- Tableau des dieux elfes — 216
+- Tableau des dieux halflings — 216
+- Tableau des dieux nains — 216
+- Tableau des Difficultés — 153
+- Tableau des Événements — 193, 194
+- Tableau des Incantations Imparfaites (Majeures) — 235
+- Tableau des Incantations Imparfaites (Mineures) — 234
+- Tableau des Langues du Vieux Monde — 125
+- Tableau des Mouvements — 165
+- Tableau des munitions — 296
+- Tableau des Oups ! — 160
+- Tableau des Races aléatoires — 24
+- Tableau des Résultats — 152
+- Tableau des Talents (aléatoires) — 36
+- Tableau du coût des Augmentations — 43, 47
+- Tableaux de Critiques — 174, 178
+- Taille — 40, 162, 342
+- Talents — 132
+- Talents (Gagner des) — 132
+- Talents de Surprise ! — 157
+- Talents et Tests — 149
+- Téléportation — 244
+- Temps de voyage — 262
+- Tendre l’oreille — 242
+- Tenir les comptes (Options) — 290
+- Tentacules — 343
+- Terreur (Indice) — 191, 343
+- Territorial — 343
+- Test d’Incantation — 234
+- Test de Psychologie — 190
+- Tests — 149
+- Tests (Simple) — 149
+- Tests étendus — 154
+- Tests étendus et DR 0 — 155
+- Tests opposés — 153
+- Tests opposés et Maladresses — 160
+- Tests spectaculaires — 152
+- Tests supérieurs à 100% (Options) — 151
+- Teufel (La) — 270
+- Tir mortel — 146
+- Tir rapide — 146
+- Tir sûr — 146
+- Tirer dans le tas — 162
+- Tirer dans un combat au Corps à corps (Options) — 162
+- Tireur d’élite — 146
+- Tireur de précision — 146
+- Tireur embusqué — 146
+- Toile — 343
+- Tour des souvenirs — 146
+- Tour noire (La) — 284
+- Tourbières d’Uhland (Les) — 271
+- Toux et éternuements — 189
+- Trahison de Tzeentch — 257
+- Traits de créatures — 338
+- Traits de créatures (standard) — 310
+- Traits Psychologiques — 190
+- Transmutation de Chamon — 250
+- Trappeur — 147
+- Trauma (Exemple) — 191
+- Traumatismes — 172
+- Travailleur qualifié (Métier) — 147
+- Très fort — 147
+- Très résistant — 147
+- Tricheur — 147
+- Troc — 291
+- Trois Échelons (Les) — 49
+- Troisième Signe d’Amul (Le) — 247
+- Troll — 324
+- Trouver de la nourriture : et des herbes (Options) — 131
+- Tueur — 76
+- Tueur (Talent) — 147
+- Ubersreik — 282
+- Ungors — 332
+- Union de Rhya — 225
+- Utiliser les Tailles — 342
+- Vaincre les impies — 226
+- Vampire — 330
+- Vampirique — 343
+- Véloce — 147
+- Venin — 343
+- Vente — 291
+- Vents de magie (Les) — 229
+- Vents favorables — 222
+- Vents tourbillonnants (Options) — 238
+- Verena est mon témoin — 228
+- Vérité éclatera (La) — 228
+- Vermine de choc — 337
+- Vérole du Tanneur — 187
+- Vérole urticante — 187
+- Vêtements et accessoires — 302
+- Vieux Monde est une scène (Le) — 123
+- Vigilance — 147
+- Villageois — 116
+- Villages, Hameaux et sites sacrés — 285
+- Visage de l’homme noyé — 223
+- Vision dans l’obscurité — 244
+- Vision nocturne — 147, 343
+- Visions sacrées — 147
+- Vivacité — 147
+- Voile violet de Shyish — 251
+- Vol — 343
+- Vol de vie — 251
+- Vol du Destin — 246
+- Voleur — 108
+- Volonté de fer — 147
+- Volumineux — 292
+- Vomissement — 343
+- Vorbergland, Le — 267
+- Vortex d’âmes — 251
+- Vouivre — 325
+- Vous devez prier ! — 218
+- Vous ne m’avez pas vu, n’est-ce pas ? — 224
+- Voyage — 261
+- Voyage (Péripéties) — 262
+- Voyage par la rivière — 262
+- Voyage par la route — 262
+- Voyageur aguerri — 147
+- Weissbruck — 283
+- Wheburg — 283
+- Wörlin — 286
+- Yeux de chat — 224
+- Zahnstadt — 286
+- Zombie — 330
