@@ -5,6 +5,7 @@ import {
     opposerLesTests, valeurDeCompetence, valeurModifiee,
     type DifficulteDeWarhammer, type OppositionDeWarhammer, type OptionsDeWarhammer,
 } from './warhammer';
+import type { ReservesDeWarhammer } from './reservesDeWarhammer';
 
 /**
  * **Le bloc `jet.warhammer` d'un pilote** — 30/12/2026, tâche T4 de
@@ -47,6 +48,8 @@ export interface RegleDeWarhammer {
      * « Tests de combat ou de psychologie » (p. 164).
      */
     combat?: { corpsACorps: string[]; projectiles?: string[]; avantage?: string[] };
+    /** Où la fiche tient la Chance, le Destin, la Détermination et la Résilience (T7, p. 170-172). */
+    reserves?: ReservesDeWarhammer;
 }
 
 export type NatureDuTest = 'corps-a-corps' | 'projectiles';
@@ -272,14 +275,16 @@ export interface CampDeWarhammer {
     score: number;
     /** La valeur modifiée, celle que le dé affronte. */
     valeur: number;
+    /** Les DR achetés par la Chance, après le jet (p. 170). */
+    bonusDR?: number;
 }
 
 /** Oppose les deux dés, et le dit : « Salundra l'emporte, DR final 5 (DR +3 contre DR −2) ». */
 export function opposerWarhammer(
     premier: CampDeWarhammer & { de: number }, second: CampDeWarhammer & { de: number }, options: OptionsDeWarhammer = {},
 ): OppositionDeWarhammer & { titre: string; precision: string; texte: string } {
-    const a = jugerLeTest(premier.de, premier.valeur, options);
-    const b = jugerLeTest(second.de, second.valeur, options);
+    const a = jugerLeTest(premier.de, premier.valeur, options, premier.bonusDR);
+    const b = jugerLeTest(second.de, second.valeur, options, second.bonusDR);
     const issue = opposerLesTests({ dr: a.dr, score: premier.score }, { dr: b.dr, score: second.score });
     const gagnant = issue.vainqueur === null ? null : issue.vainqueur === 'premier' ? premier : second;
     const titre = gagnant ? `${gagnant.nom} l'emporte` : 'Égalité parfaite';
@@ -299,8 +304,8 @@ export function direLeDR(dr: number): string {
 }
 
 /** Le résultat du moteur, dit avec les mots du livre : « Succès, DR +3 — 21 contre 54 ». */
-export function nommerLeJetDeWarhammer(brut: RollResult, echelle: EchelleDuJet, options: OptionsDeWarhammer = {}): RollResult {
-    const test = jugerLeTest(brut.total, echelle.chances, options);
+export function nommerLeJetDeWarhammer(brut: RollResult, echelle: EchelleDuJet, options: OptionsDeWarhammer = {}, bonusDR = 0): RollResult {
+    const test = jugerLeTest(brut.total, echelle.chances, options, bonusDR);
     const libelle = LIBELLES_DES_RESULTATS[test.resultat];
     const de = test.de === 100 ? '00' : String(test.de).padStart(2, '0');
     const automatique = test.automatique === 'succes' ? ', succès automatique' : test.automatique === 'echec' ? ', échec automatique' : '';
@@ -309,7 +314,7 @@ export function nommerLeJetDeWarhammer(brut: RollResult, echelle: EchelleDuJet, 
         degre: test.reussi ? 'reussite-normale' : 'echec-normal',
         tagSuccess: test.reussi,
         libelleDuDegre: libelle,
-        totalDisplay: `${libelle}, ${direLeDR(test.dr)} — ${de} contre ${test.valeur < 0 ? `−${-test.valeur}` : test.valeur}${automatique}`,
+        totalDisplay: `${libelle}, ${direLeDR(test.dr)}${bonusDR ? ` (Chance +${bonusDR})` : ''} — ${de} contre ${test.valeur < 0 ? `−${-test.valeur}` : test.valeur}${automatique}`,
     };
 }
 

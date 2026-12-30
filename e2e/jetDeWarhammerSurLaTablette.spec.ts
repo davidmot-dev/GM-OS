@@ -17,7 +17,8 @@ import type { useCombatStore } from '../src/modules/combat/useCombatStore';
  * reçoit la demande déjà réglée et lance. Le DR qu'elle affiche est celui de la règle, et celui que le
  * poste enregistre. Puis le poste oppose Molli à un garde. Les dés sont tirés pour de vrai : l'essai
  * recalcule le DR depuis le dé affiché. Enfin (T6) le coup, les deux dés saisis : la zone, le compte, et
- * la fiche du garde après « Porter le coup ».
+ * la fiche du garde après « Porter le coup ». Et (T7) la Chance dépensée sur la tablette, écrite chez le
+ * meneur, que « Début de séance » rend.
  *
  * Pilote **fictif** : celui de David n'existe pas encore (T9). Il n'éprouve que le panneau.
  *
@@ -35,6 +36,7 @@ const FICHE = { id: 'tpl-warhammer-essai', name: 'Fiche fictive de Warhammer', e
     { id: 'combat', label: 'Combat', fields: [
         ...['e', 'f', 'pb', 'pb_max', 'pa_bras'].map(id => ({ id, label: id, type: 'number' })),
         { id: 'arme', label: 'Arme', type: 'text' }, { id: 'degats', label: 'Dégâts', type: 'text' }] },
+    { id: 'reserves', label: 'Destin et Résilience', fields: ['chance', 'destin', 'determination', 'resilience'].map(id => ({ id, label: id, type: 'number' })) },
 ] };
 const PILOTE = {
     id: 'pilote-warhammer-essai', name: 'Pilote fictif de Warhammer', templateId: FICHE.id, version: '0.0.1',
@@ -43,7 +45,8 @@ const PILOTE = {
         sens: 'sous-ou-egal', reserve: { base: 1, max: 1, faces: 100 },
         seuil: [{ id: 'test', label: 'Test', sectionId: 'competences', sectionsSupplementaires: ['caracteristiques'] }],
         warhammer: { caracteristiques: ['cc', 'ag'], saisie: 'augmentations', competences: { athletisme: { caracteristique: 'ag' }, melee: { caracteristique: 'cc' } },
-            combat: { corpsACorps: ['melee'] } },
+            combat: { corpsACorps: ['melee'] },
+            reserves: { chance: 'chance', destin: 'destin', determination: 'determination', resilience: 'resilience' } },
     },
     combat: {
         defaultHealthType: 'hp', statsToTrack: [{ fieldId: 'pb', label: 'Points de Blessure', isMainHP: true, max: 'pb_max' }],
@@ -63,7 +66,8 @@ function semence(): string {
     os_.customSheetTemplates.push(FICHE);
     os_.players.push({ id: 'recette-joueuse', realName: 'Joueuse', avatarUrl: '', isOnline: false, characters: [{
         id: MOLLI, name: 'Molli', portraitUrl: '', campaignId: CAMPAGNE, templateId: FICHE.id, systemId: PILOTE.id,
-        sheetData: { cc: 45, ag: 30, athletisme: 4, melee: 10, e: 30, f: 35, pb: 12, pb_max: 12, arme: 'Épée', degats: '+BF +4' },
+        sheetData: { cc: 45, ag: 30, athletisme: 4, melee: 10, e: 30, f: 35, pb: 12, pb_max: 12, arme: 'Épée', degats: '+BF +4',
+            chance: 2, destin: 2, determination: 1, resilience: 1 },
     }] });
     os_.entities.push({ id: 'recette-garde', type: 'npc', name: 'Garde', campaignId: CAMPAGNE, templateId: FICHE.id, sheetData: { cc: 35, ag: 30, melee: 5, e: 35, f: 30, pb: 11, pb_max: 11, pa_bras: 1 } });
     const chemin = path.join(os.tmpdir(), `gmos-semence-recette-warhammer-${process.pid}.json`);
@@ -150,6 +154,26 @@ test('le meneur règle, la tablette lance, le DR est le même des deux côtés (
         }), { timeout: 10_000 }).toContain(`${attendu.de} `);
         expect(await f.evaluate(() => (window as unknown as Fenetre).useDiceStore.getState().history
             .find(h => h.title?.includes('Athlétisme'))!.totalDisplay)).toContain(`${dr(attendu.dr)} — ${affiche} contre 54`);
+
+        // ── T7 : la Chance et la Détermination, dépensées sur la tablette, s'écrivent chez le meneur ──
+        const reserves = () => f.evaluate(id => {
+            const v = (window as unknown as Fenetre).useSessionOSStore.getState().players.flatMap(p => p.characters).find(c => c.id === id)!.sheetData!;
+            return [v.chance, v.destin, v.determination, v.resilience];
+        }, MOLLI);
+        await panneau.getByRole('button', { name: '+1 DR (1 Chance)' }).click();
+        await expect(vu).toContainText(dr(attendu.dr + 1));
+        await vu.screenshot({ path: path.join(SORTIE, 'tablette-chance.png') });
+        const carte = tablette.locator('[data-reserves-warhammer]').first();
+        await carte.getByRole('button', { name: 'Tenir bon' }).click();
+        await carte.getByRole('button', { name: 'Meurs un autre jour' }).click();
+        await expect(carte.getByRole('button', { name: 'Le perdre' })).toBeVisible();
+        await carte.screenshot({ path: path.join(SORTIE, 'tablette-reserves.png') });
+        await expect.poll(reserves, { timeout: 10_000 }).toEqual([1, 2, 0, 1]);
+        await expect.poll(() => f.evaluate(() => (window as unknown as Fenetre).useDiceStore.getState().history.map(h => h.title)), { timeout: 10_000 })
+            .toEqual(expect.arrayContaining(['Molli — Athlétisme · +1 DR (1 Chance)', 'Molli — Tenir bon']));
+        await f.getByRole('button', { name: /Début de séance/ }).click();
+        await expect.poll(reserves).toEqual([2, 2, 0, 1]);
+        await poste.locator('[data-carte-du-jeu="reserves-warhammer"]').screenshot({ path: path.join(SORTIE, 'poste-reserves.png') });
 
         // ── Le Test opposé, au poste ──
         await poste.locator('select').first().selectOption('melee');

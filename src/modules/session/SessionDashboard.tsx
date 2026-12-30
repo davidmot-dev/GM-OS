@@ -12,6 +12,7 @@ import { useSessionStore } from '../../store/useSessionStore';
 import { DEFAULT_SHEET_TEMPLATES } from '../../data/defaultSheetTemplates';
 import { tousLesPilotes } from './store/tousLesPilotes';
 import { ressourcesDeLaTable } from '../table/reservesDuGroupe';
+import { gestesAvecLaChance } from '../dice/systemes/reservesDeWarhammer';
 
 /**
  * SessionDashboard - Point d'entrée principal de l'OS de Session.
@@ -68,6 +69,9 @@ const SessionDashboard: React.FC = () => {
     const driverNotebookUrl = activeDriver?.defaultNotebookUrl;
     const templateNotebookUrl = activeTemplate?.defaultNotebookUrl;
 
+    // Warhammer (T7, 30/12/2026) : la Chance remonte à « Début de séance », sans que le pilote ait à le déclarer.
+    const gestes = gestesAvecLaChance(activeDriver?.gestesDesHeros, activeDriver?.jet?.warhammer?.reserves);
+
     return (
         <div className={`flex-1 ${isHeaderHidden ? 'h-screen' : 'h-[calc(100vh-64px)]'} overflow-hidden flex flex-col bg-app-bg text-app-text font-display transition-all duration-500`}>
             {/* Header modulaire (Navigation & Utilitaires) */}
@@ -89,11 +93,11 @@ const SessionDashboard: React.FC = () => {
                 gestes sur les fiches (la fin de scène de Symbaroum, 2026-10-22).
                 Un système qui n'a ni l'un ni l'autre garde son écran tel quel.
             */}
-            {activeCampaignId && ((activeDriver?.ressourcesDeTable?.length ?? 0) > 0 || !!activeDriver?.gestesDesHeros) && (
+            {activeCampaignId && ((activeDriver?.ressourcesDeTable?.length ?? 0) > 0 || !!gestes) && (
                 <PanneauDesRessources
                     campaignId={activeCampaignId}
                     ressources={ressourcesDeLaTable(activeDriver, activeCampaign)}
-                    gestes={activeDriver?.gestesDesHeros}
+                    gestes={gestes}
                     rechargeDuGroupe={activeDriver?.ficheDeGroupe?.nouveauScenario}
                 />
             )}

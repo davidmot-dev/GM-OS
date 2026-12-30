@@ -1,6 +1,6 @@
 import type { SheetSection } from '../../../../data/defaultSheetTemplates';
 import { useCombatStore } from '../../../combat/useCombatStore';
-import { valeursDuCombattant } from '../../../combat/ficheDesCombattants';
+import { ecrireLaFicheDuCombattant, valeursDuCombattant } from '../../../combat/ficheDesCombattants';
 import { champsProposes, type ChampPropose } from '../../../dice/demandeDeJet';
 import type { ComposanteDeJet } from '../../../dice/DescripteurDeJet';
 import { etatsPortes, malusDesEtats, type EtatPorte } from '../../../dice/systemes/etatsDeWarhammer';
@@ -65,6 +65,22 @@ export function adversairesDeWarhammer(lanceur?: string): AdversaireDeWarhammer[
         ...entities.filter(e => e.campaignId === activeCampaignId && e.type === 'npc' && e.id !== lanceur && !auPlateau.has(e.id))
             .map(e => ({ cle: `pnj:${e.id}`, nom: e.name, pj: false, enCombat: false, avantage: 0, etats: [], valeurs: (e.sheetData ?? {}) as Record<string, unknown> })),
     ];
+}
+
+/** Écrit sur la fiche d'un adversaire de la liste : la Chance qu'il dépense (T7). */
+export function ecrireChezLAdversaire(cle: string, maj: Record<string, number>): void {
+    const { players, updateCharacterSheetData, updateEntitySheetData } = useSessionOSStore.getState();
+    const id = cle.slice(cle.indexOf(':') + 1);
+    if (cle.startsWith('combat:')) {
+        const combattant = useCombatStore.getState().combatants.find(c => c.id === id);
+        if (combattant) ecrireLaFicheDuCombattant(combattant, maj);
+        return;
+    }
+    const joueur = players.find(p => p.characters.some(c => c.id === id));
+    for (const [champ, valeur] of Object.entries(maj)) {
+        if (!cle.startsWith('pj:')) updateEntitySheetData(id, champ, valeur);
+        else if (joueur) updateCharacterSheetData(joueur.id, id, champ, valeur);
+    }
 }
 
 const nomsDe = (sections: readonly SheetSection[]) =>

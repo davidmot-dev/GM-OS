@@ -54,13 +54,17 @@ T5 : le panneau (`WarhammerAuJet.tsx`) et le Test opposé, d'après les maquette
 
 T6 : le coup (`CoupDeWarhammer.tsx`, `porterUnCoupDeWarhammer.ts`), l'Avantage, les États et la fin du Round. En même temps, la bannière « Nouveau message » ne couvre plus le résultat d'un jet demandé, sur toutes les tablettes (`useNotificationDeMessage.ts`).
 
-**Par quoi reprendre** : T7 (Chance, Destin, Résilience, Détermination), après « GM-OS tourne-t-il ? ». Premier geste : lire `descripteur.fortune` et dire s'il convient, il offre la relance d'un échec mais pas le +1 DR. Le pilote n'est pas encore créé ; son bloc est dans la spécification.
+T7 : la Chance sous le Test et la carte des réserves (`ReservesWarhammer.tsx`, `reservesDeWarhammer.ts`) ; « Début de séance » remonte la Chance.
+
+**Par quoi reprendre** : T8 (les Atouts et Défauts d'arme, p. 298-299), après « GM-OS tourne-t-il ? ». Premier geste : lire `degatsDeWarhammer.ts` et `armesDeWarhammer` (`coupsDeWarhammer.ts`), qui ne lit que le nom et les Dégâts d'une arme, et décider où la fiche écrit ses Atouts. Le pilote n'est pas encore créé ; ses blocs sont dans la spécification.
 
 Les tablettes ne reçoivent plus les points de vie ni la fiche des adversaires, dans tous les jeux (`sansLaFicheAdverse`, registre § 1 bis).
 
 **À trancher par David** : les PNJ cachés aux joueurs partent encore vers les tablettes avec leur nom et leur description, sans être affichés (même entrée du registre).
 
 **À ne pas repayer** : un nouveau jeu qui nomme ses résultats doit passer par `resultatVenuDeLaTablette.ts`, qui jette tout libellé inconnu sans rien dire. Et le titre d'un jet au journal est le nom de sa **composante** : un jeu qui n'en a qu'une, « Test », doit prendre le nom du champ (`nomAuSeuil`).
+
+Sur la tablette, `redire` joint la demande du meneur à tout ce qu'il envoie : une dépense de réserve répondait au Test demandé et le fermait. Ce qui n'est pas un jet passe `horsDuJet`.
 
 Dans un essai, un faux `Math.random` fixe, posé avant `addCombatant`, donne le même identifiant à deux combattants : le poser après.
 

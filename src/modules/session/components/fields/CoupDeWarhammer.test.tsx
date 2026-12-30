@@ -145,6 +145,21 @@ describe('le coup de la maquette', () => {
     });
 });
 
+it('la Chance change le coup tant qu’il n’est pas porté, plus après (T7)', () => {
+    const jet = { ...PILOTE.jet!, warhammer: { ...PILOTE.jet!.warhammer!, reserves: { chance: 'ch', destin: 'de', determination: 'dt', resilience: 're' } } };
+    const ecrire = vi.fn();
+    monter('melee', { descripteur: jet, valeurs: { ...SALUNDRA, ch: 2 }, ecrireSurLaFiche: ecrire }); viserLeGarde();
+    deuxD10(23); d100(71); lancer();
+    // 71 contre 40 : DR −3 ; DR final 6, Dégâts 13, − 3 − 1.
+    expect(bloc('suite-warhammer')!.textContent).toContain('11 → 2');
+    fireEvent.click(bouton('+1 DR (1 Chance)'));
+    expect(ecrire).toHaveBeenCalledWith({ ch: 1 });
+    expect(bloc('suite-warhammer')!.textContent).toContain('11 → 1');
+    fireEvent.click(bouton('Porter le coup'));
+    expect(pbDuGarde()).toBe(1);
+    expect(bloc('chance-warhammer')).toBeNull();
+});
+
 describe('le tir', () => {
     it('est un Test simple : la cible ne se défend pas, et ne perd son Avantage qu’en étant touchée', () => {
         combat().reglerLAvantage(un('Garde').id, 1);

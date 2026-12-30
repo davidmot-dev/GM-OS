@@ -53,6 +53,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 
 ## Les pièges
 
+- Dans `PanneauDeJet.tsx`, `redire` répond au Test demandé par le meneur, et le ferme. Une dépense ou une remarque passe `horsDuJet` (§ 386).
 - Le titre d'un jet au journal est le nom de la **composante**. Un jeu qui n'en a qu'une (« Test », Warhammer) doit y mettre le nom du champ, sinon tous ses jets portent le même titre (§ 386).
 - « Qui d'autre lance ce jet ? » — six fois le chemin s'est arrêté avant le moteur, et un jet faux ne se voit jamais en séance.
 - Dés échelonnés de Blade Runner : A = D12 … D = D6, un 10+ vaut deux.

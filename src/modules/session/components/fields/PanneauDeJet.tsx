@@ -125,7 +125,10 @@ import { nommerLeJetDeDeltaGreen } from '../../../dice/systemes/deltaGreen';
 import { CHOIX_DE_WARHAMMER, lAvantageAide, lireLeScore, natureDuTest, nommerLeJetDeWarhammer, opposerWarhammer,
     type CalculDeWarhammer, type CampDeWarhammer, type ChoixDeWarhammer } from '../../../dice/systemes/jetDeWarhammer';
 import { AdversaireWarhammer, DeDejaLance, OppositionWarhammer, PreparationWarhammer, ResultatWarhammer, ScoreWarhammer } from './WarhammerAuJet';
-import { SANS_ADVERSAIRE, adversairesDeWarhammer, campDeLAdversaire, faceA } from './adversairesDeWarhammer';
+import { SANS_ADVERSAIRE, adversairesDeWarhammer, campDeLAdversaire, ecrireChezLAdversaire, faceA } from './adversairesDeWarhammer';
+import { ChanceWarhammer, ReservesWarhammer } from './ReservesWarhammer';
+import { aDesReserves, depenserUneReserve, pointsDesReserves } from '../../../dice/systemes/reservesDeWarhammer';
+import { jugerLeTest } from '../../../dice/systemes/warhammer';
 import { CoupDeWarhammer } from './CoupDeWarhammer';
 import type { EchelleDuJet } from '../../../dice/degresDeReussite';
 import { issueDuCoup, type CampDuCoup } from '../../../combat/logic/coupsDeWarhammer';
@@ -840,6 +843,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const adversaireWarhammer = adversaireSaisiWarhammer.dOffice && natureWarhammer === 'projectiles'
         ? { ...adversaireSaisiWarhammer, champ: '' } : adversaireSaisiWarhammer;
     const [deSaisiWarhammer, setDeSaisiWarhammer] = useState('');
+    /** Les DR que ce dé a déjà reçus de la Chance, payés sur la tablette du joueur (T7). */
+    const [drSaisiWarhammer, setDrSaisiWarhammer] = useState(0);
+    const bonusDRWarhammer = !pourLesJoueurs && deSaisiWarhammer.trim() !== '' ? drSaisiWarhammer : 0;
     /** Le d100 du Test : celui que le joueur a déjà lancé, sinon celui de GM-OS. */
     const lancerLeD100Warhammer = (seuil: number, echelle: EchelleDuJet): RollResult => {
         const saisi = deSaisiWarhammer.trim() === '' ? NaN : Number(deSaisiWarhammer);
@@ -850,6 +856,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     /** Ce que le dernier lancer savait : le régler ensuite ne change pas un résultat déjà lu. */
     const [warhammerDuLancer, setWarhammerDuLancer] = useState<{
         calcul: CalculDeWarhammer; premier: CampDeWarhammer; second?: CampDeWarhammer; deDuSecond: number | null; compte: number;
+        /** Qui a lancé, contre qui, et qui a déjà relancé par la Chance : une fois par Test (T7). */
+        lanceur?: string; adverse?: string; relances?: { premier?: boolean; second?: boolean };
         /** Au poste, en combat : ce qu'il faut pour porter le coup (T6). */
         coup?: { premier: Omit<CampDuCoup, 'test'>; second: Omit<CampDuCoup, 'test'>; applique: boolean };
     } | null>(null);
@@ -2152,7 +2160,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             // RuneQuest : le degré du moteur, dit avec les mots du livre (p. 142).
             : regleRuneQuest && jet.echelle ? nommerLeJetDeRuneQuest(brutDuMoteur, jet.echelle)
             : regleDeltaGreen && jet.echelle ? nommerLeJetDeDeltaGreen(brutDuMoteur, jet.echelle)
-            : regleWarhammer && jet.echelle ? nommerLeJetDeWarhammer(brutDuMoteur, jet.echelle, regleWarhammer.options)
+            : regleWarhammer && jet.echelle ? nommerLeJetDeWarhammer(brutDuMoteur, jet.echelle, regleWarhammer.options, bonusDRWarhammer)
             : desStarTrek ? resultatDeStarTrek(desStarTrek, complicationStarTrek, jet.reussitesRequises)
             : brutDuMoteur;
         /*
@@ -2469,7 +2477,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             const adverse = !pourLesJoueurs && adversaireWarhammer.cle
                 ? adversairesDeWarhammer(personnageId).find(a => a.cle === adversaireWarhammer.cle) : undefined;
             const second = pourLesJoueurs ? null : campDeLAdversaire(regleWarhammer, adversaireWarhammer, adverse, template.sections);
-            const premier = { nom: nomDuLanceurWarhammer, test: jet.composantes.map(nomAuSeuil).join(' + '), score: calcul.score, valeur: calcul.valeur };
+            const premier = { nom: nomDuLanceurWarhammer, test: jet.composantes.map(nomAuSeuil).join(' + '), score: calcul.score, valeur: calcul.valeur,
+                ...(bonusDRWarhammer ? { bonusDR: bonusDRWarhammer } : {}) };
             const deDuSecond = second && !adverse?.pj ? DiceEngine.roll(100) : null;
             // Le coup (T6) : l'un des deux Tests en porte un, et une cible est nommée.
             const natureAdverse = second && adversaireWarhammer.champ ? natureDuTest(regleWarhammer, adversaireWarhammer.champ) : null;
@@ -2480,7 +2489,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 applique: false,
             } : undefined;
             setDeSaisiWarhammer('');
-            setWarhammerDuLancer(d => ({ calcul, premier, ...(second ? { second } : {}), deDuSecond, ...(coup ? { coup } : {}), compte: (d?.compte ?? 0) + 1 }));
+            setDrSaisiWarhammer(0);
+            setWarhammerDuLancer(d => ({ calcul, premier, lanceur: personnageId, ...(adverse ? { adverse: adverse.cle } : {}), ...(second ? { second } : {}), deDuSecond, ...(coup ? { coup } : {}), compte: (d?.compte ?? 0) + 1 }));
             if (second && deDuSecond !== null) {
                 oppositionWarhammer = opposerWarhammer({ ...premier, de: res.total }, { ...second, de: deDuSecond }, regleWarhammer.options).texte;
             }
@@ -3184,42 +3194,92 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const issueDuCoupWarhammer = () => {
         const { coup, premier, second, deDuSecond } = warhammerDuLancer ?? {};
         if (!coup || !premier || !resultat || (second && typeof deDuSecond !== 'number')) return null;
-        return issueDuCoup({ ...coup.premier, test: { de: resultat.total, valeur: premier.valeur, score: premier.score } },
-            { ...coup.second, ...(second ? { test: { de: deDuSecond!, valeur: second.valeur, score: second.score } } : {}) }, regleWarhammer?.options);
+        return issueDuCoup({ ...coup.premier, test: { ...premier, de: resultat.total } },
+            { ...coup.second, ...(second ? { test: { ...second, de: deDuSecond! } } : {}) }, regleWarhammer?.options);
     };
     /** Le Test opposé de Warhammer, au journal du meneur : l'issue, sans l'Avantage de l'adversaire (Q5). */
     const direLOppositionWarhammer = (texte: string) =>
         redire('Test opposé', { total: 0, modifier: 0, rolls: [], totalDisplay: texte });
     /** Le dé de l'adversaire, lancé ou saisi après coup. */
-    const poserLeDeAdverse = (de: number) => {
+    const poserLeDeAdverse = (de: number, bonusDR?: number) => {
         if (!warhammerDuLancer?.second || !resultat) return;
-        setWarhammerDuLancer({ ...warhammerDuLancer, deDuSecond: de });
-        direLOppositionWarhammer(opposerWarhammer({ ...warhammerDuLancer.premier, de: resultat.total },
-            { ...warhammerDuLancer.second, de }, regleWarhammer?.options).texte);
+        const second = { ...warhammerDuLancer.second, ...(bonusDR === undefined ? {} : { bonusDR }) };
+        setWarhammerDuLancer({ ...warhammerDuLancer, second, deDuSecond: de });
+        direLOppositionWarhammer(opposerWarhammer({ ...warhammerDuLancer.premier, de: resultat.total }, { ...second, de }, regleWarhammer?.options).texte);
     };
     /** Égalité parfaite : les deux camps relancent (p. 154), sur les valeurs du premier lancer. */
     const relancerLesDeuxWarhammer = () => {
         if (!warhammerDuLancer?.second) return;
-        const { calcul, premier, second } = warhammerDuLancer;
+        const { calcul } = warhammerDuLancer;
+        // Deux Tests neufs : la Chance dépensée sur les précédents ne les suit pas.
+        const premier = { ...warhammerDuLancer.premier, bonusDR: 0 }, second = { ...warhammerDuLancer.second, bonusDR: 0 };
         const nouveau = nommerLeJetDeWarhammer(DiceEngine.rollThreshold(100, 1, 0, calcul.valeur, 'under', calcul.echelle), calcul.echelle, regleWarhammer?.options);
         const de = DiceEngine.roll(100);
         setResultat(nouveau);
-        setWarhammerDuLancer({ ...warhammerDuLancer, deDuSecond: de, compte: warhammerDuLancer.compte + 1 });
+        setWarhammerDuLancer({ ...warhammerDuLancer, premier, second, relances: {}, deDuSecond: de, compte: warhammerDuLancer.compte + 1 });
         redire(`${premier.test} · relance`, nouveau);
         direLOppositionWarhammer(opposerWarhammer({ ...premier, de: nouveau.total }, { ...second, de }, regleWarhammer?.options).texte);
     };
 
-    const redire = (titre: string, res: RollResult) => {
+    /** `horsDuJet` : ce qu'on dit n'est pas un jet, et ne répond donc pas à celui que le meneur a demandé. */
+    const redire = (titre: string, res: RollResult, horsDuJet = false) => {
+        // Le « Succès Minime » de Warhammer, sinon le journal dirait « Réussite ».
+        const libelle = regleWarhammer && res.libelleDuDegre ? { libelleDuDegre: res.libelleDuDegre } : {};
         if (pourLesJoueurs && personnageId) {
-            window.dispatchEvent(new CustomEvent('fiche:resultat', avecLaDemande({
+            const message = {
                 detail: {
                     characterId: personnageId, titre, total: res.total, modifier: res.modifier,
-                    totalDisplay: res.totalDisplay, rolls: res.rolls, successes: res.successes, tagSuccess: res.tagSuccess, degre: res.degre,
+                    totalDisplay: res.totalDisplay, rolls: res.rolls, successes: res.successes, tagSuccess: res.tagSuccess, degre: res.degre, ...libelle,
                 },
-            })));
+            };
+            window.dispatchEvent(new CustomEvent('fiche:resultat', horsDuJet ? message : avecLaDemande(message)));
         } else {
-            consignerIci({ titre, totalDisplay: res.totalDisplay, degre: res.degre, tagSuccess: res.tagSuccess });
+            consignerIci({ titre, totalDisplay: res.totalDisplay, degre: res.degre, tagSuccess: res.tagSuccess, ...libelle });
         }
+    };
+
+    /**
+     * **Un point de Chance sur le dernier Test** (T7, C19, p. 170) : relancer un échec, une fois, ou + 1 DR.
+     * Seul le dé de ce camp repart, sur la valeur de son premier lancer ; l'opposition se redit ensuite.
+     */
+    const chanceDuCampWarhammer = (camp: 'premier' | 'second') => {
+        const reserves = regleWarhammer?.reserves;
+        const lance = warhammerDuLancer;
+        if (!reserves || !lance || !resultat || lance.coup?.applique || lance.lanceur !== personnageId) return null;
+        const deux = camp === 'second';
+        const adverse = deux ? adversairesDeWarhammer(personnageId).find(a => a.cle === lance.adverse) : undefined;
+        const test = deux ? lance.second : lance.premier;
+        const de = deux ? lance.deDuSecond : resultat.total;
+        if (!test || de === null || (deux ? !adverse : !ecrireSurLaFiche)) return null;
+        const fiche = adverse?.valeurs ?? valeurs;
+
+        const payer = (quoi: 'relance' | '+1 DR') => {
+            const maj = depenserUneReserve(reserves, 'chance', fiche);
+            if (!maj) return;
+            if (adverse) ecrireChezLAdversaire(adverse.cle, maj); else ecrireSurLaFiche?.(maj);
+            const relance = quoi === 'relance';
+            const nouveau = { ...test, bonusDR: (test.bonusDR ?? 0) + (relance ? 0 : 1) };
+            const lancer = (): RollResult => DiceEngine.rollThreshold(100, 1, 0, lance.calcul.valeur, 'under', lance.calcul.echelle);
+            const res = deux ? resultat
+                : nommerLeJetDeWarhammer(relance ? lancer() : resultat, lance.calcul.echelle, regleWarhammer.options, nouveau.bonusDR);
+            const deDuSecond = deux && relance ? DiceEngine.roll(100) : lance.deDuSecond;
+            const premier = deux ? lance.premier : nouveau, second = deux ? nouveau : lance.second;
+            if (!deux) setResultat(res);
+            setWarhammerDuLancer({ ...lance, premier, ...(second ? { second } : {}), deDuSecond,
+                // Un nouveau dé, un nouveau coup : la zone et les tables tirées ne valent plus.
+                ...(relance ? { relances: { ...lance.relances, [camp]: true }, compte: lance.compte + 1 } : {}) });
+            const titre = `${deux ? test.nom : test.test} · ${quoi} (1 Chance)`;
+            const opposition = second && deDuSecond !== null
+                ? opposerWarhammer({ ...premier, de: res.total }, { ...second, de: deDuSecond }, regleWarhammer.options).texte : '';
+            if (deux) redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: opposition });
+            else {
+                redire(titre, res);
+                if (opposition) direLOppositionWarhammer(opposition);
+            }
+        };
+        const rate = !jugerLeTest(de, test.valeur, regleWarhammer.options).reussi;
+        return <ChanceWarhammer points={pointsDesReserves(reserves, fiche).chance} ajouterUnDR={() => payer('+1 DR')}
+            {...(rate && !lance.relances?.[camp] ? { relancer: () => payer('relance') } : {})} />;
     };
 
     /**
@@ -4195,7 +4255,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         <AdversaireWarhammer regle={regleWarhammer} composantes={composantesARetenir} sections={template.sections}
                             lanceur={personnageId} nature={natureWarhammer} reglage={adversaireWarhammer} setReglage={setAdversaireWarhammer} />
                     )}
-                    {regleWarhammer && !pourLesJoueurs && <DeDejaLance valeur={deSaisiWarhammer} changer={setDeSaisiWarhammer} />}
+                    {regleWarhammer && !pourLesJoueurs && <DeDejaLance valeur={deSaisiWarhammer} changer={setDeSaisiWarhammer}
+                        {...(regleWarhammer.reserves ? { chance: { dr: drSaisiWarhammer, changer: setDrSaisiWarhammer } } : {})} />}
                     {regleRuneQuest && (
                         <PreparationRuneQuest choix={choixRuneQuest} setChoix={setChoixRuneQuest} calcul={jet.runequest}
                             {...(auSolDuJet ? { auSol: auSolDuJet } : {})}
@@ -4611,8 +4672,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         ? <OppositionWarhammer key={warhammerDuLancer.compte} premier={{ ...warhammerDuLancer.premier, de: resultat.total }}
                             second={warhammerDuLancer.second} deDuSecond={warhammerDuLancer.deDuSecond} options={regleWarhammer?.options}
                             d100={() => DiceEngine.roll(100)} poserLeDe={poserLeDeAdverse} relancerLesDeux={relancerLesDeuxWarhammer}
+                            {...(regleWarhammer?.reserves ? { chance: { premier: chanceDuCampWarhammer('premier'), second: chanceDuCampWarhammer('second') } } : {})}
                             fige={!!warhammerDuLancer.coup?.applique} />
-                        : <ResultatWarhammer de={resultat.total} valeur={warhammerDuLancer.calcul.valeur} options={regleWarhammer?.options} />)}
+                        : <ResultatWarhammer de={resultat.total} valeur={warhammerDuLancer.calcul.valeur} bonusDR={warhammerDuLancer.premier.bonusDR} options={regleWarhammer?.options}>
+                            {chanceDuCampWarhammer('premier')}
+                        </ResultatWarhammer>)}
                     {issueWarhammer && warhammerDuLancer && (
                         <CoupDeWarhammer key={`${warhammerDuLancer.compte}-${warhammerDuLancer.deDuSecond}`} issue={issueWarhammer} d100={() => DiceEngine.roll(100)}
                             consigner={(titre, texte) => redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: texte })}
@@ -5550,6 +5614,12 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     </>
                 );
             })()}
+            {regleWarhammer?.reserves && ecrireSurLaFiche && aDesReserves(regleWarhammer.reserves, valeurs) && (
+                <CarteDuJeu id="reserves-warhammer" titre="Chance, Destin, Détermination, Résilience">
+                    <ReservesWarhammer key={personnageId} reserves={regleWarhammer.reserves} valeurs={valeurs} ecrire={ecrireSurLaFiche} joueur={pourLesJoueurs}
+                        consigner={(titre, texte) => redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: texte }, true)} />
+                </CarteDuJeu>
+            )}
             {combatAlien?.actions&&<ActionsAlien personnageId={personnageId} joueur={pourLesJoueurs}/>}
             {combatAlien?.progression&&ecrireSurLaFiche&&<ProgressionAlien regle={combatAlien} valeurs={valeursAlien} ecrire={ecrireAlien} personnageId={personnageId} campaignId={campaignId} joueur={pourLesJoueurs}/>}
             {combatAlien && ecrireSurLaFiche && (

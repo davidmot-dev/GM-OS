@@ -158,13 +158,28 @@ export const PreparationWarhammer: React.FC<{
  * Le dé que le joueur a déjà lancé, sur sa tablette ou à la table : le meneur oppose et porte le coup
  * d'ici sans le relancer. Vide, GM-OS lance.
  */
-export const DeDejaLance: React.FC<{ valeur: string; changer: (v: string) => void }> = ({ valeur, changer }) => (
-    <label className="flex flex-wrap items-center gap-3 border-t border-app-border/40 pt-3 text-xs">
-        <span className={etiquette}>Dé déjà lancé</span>
-        <input type="number" min={0} max={100} placeholder="01-00" value={valeur} className={`w-24 font-mono ${champ}`} onChange={e => changer(e.target.value)} />
-        <span className="text-app-text/50">Sur sa tablette ou à la table. Vide : GM-OS lance.</span>
-    </label>
+export const DeDejaLance: React.FC<{
+    valeur: string; changer: (v: string) => void;
+    /** Les DR qu'il a déjà payés d'un point de Chance ; absent quand le pilote n'a pas de réserves. */
+    chance?: { dr: number; changer: (dr: number) => void };
+}> = ({ valeur, changer, chance }) => (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-app-border/40 pt-3 text-xs">
+        <label className="flex flex-wrap items-center gap-3">
+            <span className={etiquette}>Dé déjà lancé</span>
+            <input type="number" min={0} max={100} placeholder="01-00" value={valeur} className={`w-24 font-mono ${champ}`} onChange={e => changer(e.target.value)} />
+            <span className="text-app-text/50">Sur sa tablette ou à la table. Vide : GM-OS lance.</span>
+        </label>
+        {chance && valeur.trim() !== '' && (
+            <Compteur libelle="DR de Chance" valeur={chance.dr} min={0} max={DR_DE_CHANCE_MAX} affiche={signe(chance.dr)}
+                aide="Déjà payés sur sa tablette" changer={chance.changer} />
+        )}
+    </div>
 );
+
+/** Un garde-fou pour la saisie : le livre ne borne pas les DR achetés d'un même Test. */
+const DR_DE_CHANCE_MAX = 9;
+const DRDeChance: React.FC<{ bonusDR?: number }> = ({ bonusDR }) =>
+    bonusDR ? <span data-dr-de-chance className="text-xs text-app-text/60">dont +{bonusDR} par la Chance</span> : null;
 
 /** L'adversaire d'un Test opposé, choisi **avant** de lancer. Au poste seulement. */
 export const AdversaireWarhammer: React.FC<{
@@ -259,8 +274,10 @@ export const AdversaireWarhammer: React.FC<{
 const couleur = (test: TestDeWarhammer) => (test.reussi ? 'text-etat-succes' : 'text-etat-danger');
 
 /** Le résultat d'un Test simple : le dé, le DR en grand, la ligne du livre (critères C4 et C24). */
-export const ResultatWarhammer: React.FC<{ de: number; valeur: number; options?: OptionsDeWarhammer }> = ({ de, valeur, options }) => {
-    const test = jugerLeTest(de, valeur, options);
+export const ResultatWarhammer: React.FC<{ de: number; valeur: number; bonusDR?: number; options?: OptionsDeWarhammer; children?: React.ReactNode }> = ({
+    de, valeur, bonusDR, options, children,
+}) => {
+    const test = jugerLeTest(de, valeur, options, bonusDR);
     return (
         <div data-resultat-warhammer className="flex flex-wrap items-center justify-around gap-x-6 gap-y-4">
             <div className="flex flex-col items-center gap-1">
@@ -270,6 +287,7 @@ export const ResultatWarhammer: React.FC<{ de: number; valeur: number; options?:
             <div className={`flex flex-col items-center text-center ${couleur(test)}`}>
                 <span className="whitespace-nowrap font-mono text-5xl font-black leading-none">{direLeDR(test.dr)}</span>
                 <span className="mt-2 text-lg font-black">{LIBELLES_DES_RESULTATS[test.resultat]}</span>
+                <DRDeChance bonusDR={bonusDR} />
                 {test.automatique && (
                     <span className="text-xs text-app-text/60">
                         {test.automatique === 'succes' ? 'De 01 à 05, un Test réussit toujours.' : 'De 96 à 00, un Test échoue toujours.'}
@@ -288,12 +306,13 @@ export const ResultatWarhammer: React.FC<{ de: number; valeur: number; options?:
                     );
                 })}
             </ul>
+            {children}
         </div>
     );
 };
 
 const Camp: React.FC<{ camp: CampDeWarhammer; de: number | null; options?: OptionsDeWarhammer; children?: React.ReactNode }> = ({ camp, de, options, children }) => {
-    const test = de === null ? null : jugerLeTest(de, camp.valeur, options);
+    const test = de === null ? null : jugerLeTest(de, camp.valeur, options, camp.bonusDR);
     return (
         <div data-camp-warhammer className={`flex flex-1 basis-56 flex-col items-center gap-2 p-4 ${cadre}`}>
             <span className="text-center text-sm font-bold">{camp.nom}{camp.test ? ` — ${camp.test}` : ''}</span>
@@ -303,6 +322,7 @@ const Camp: React.FC<{ camp: CampDeWarhammer; de: number | null; options?: Optio
             </div>
             {test && <span className={`font-mono text-3xl font-black leading-none ${couleur(test)}`}>{direLeDR(test.dr)}</span>}
             {test && <span className={`text-sm font-bold ${couleur(test)}`}>{LIBELLES_DES_RESULTATS[test.resultat]}</span>}
+            {test && <DRDeChance bonusDR={camp.bonusDR} />}
             {children}
         </div>
     );
@@ -319,13 +339,16 @@ export const OppositionWarhammer: React.FC<{
     options?: OptionsDeWarhammer;
     d100: () => number;
     /** Le dé du second change : le panneau le garde et consigne la nouvelle issue. */
-    poserLeDe: (de: number) => void;
+    poserLeDe: (de: number, bonusDR?: number) => void;
+    /** Ce que chaque camp peut encore acheter d'un point de Chance (T7). */
+    chance?: { premier: React.ReactNode; second: React.ReactNode };
     /** L'égalité parfaite : les deux camps relancent. */
     relancerLesDeux: () => void;
     /** Le coup est porté : relancer changerait l'issue d'un coup déjà écrit. */
     fige?: boolean;
-}> = ({ premier, second, deDuSecond, options, d100, poserLeDe, relancerLesDeux, fige = false }) => {
+}> = ({ premier, second, deDuSecond, options, d100, poserLeDe, chance, relancerLesDeux, fige = false }) => {
     const [saisie, setSaisie] = useState<string | null>(null);
+    const [drSaisi, setDrSaisi] = useState(0);
     const lu = Number(saisie);
     const valide = !!saisie?.trim() && Number.isInteger(lu) && lu >= 0 && lu <= 100;
     const issue = deDuSecond === null ? null : opposerWarhammer(premier, { ...second, de: deDuSecond }, options);
@@ -335,19 +358,21 @@ export const OppositionWarhammer: React.FC<{
     return (
         <div data-opposition-warhammer className="flex w-full flex-col gap-3">
             <div className="flex flex-wrap items-stretch gap-3">
-                <Camp camp={premier} de={premier.de} options={options} />
+                <Camp camp={premier} de={premier.de} options={options}>{!fige && chance?.premier}</Camp>
                 <span className="self-center text-xs italic text-app-text/60">contre</span>
                 <Camp camp={second} de={deDuSecond} options={options}>
+                    {!fige && chance?.second}
                     {!fige && <div className="mt-auto flex flex-wrap justify-center gap-2">
                         <Bouton cibleTactile onClick={() => { setSaisie(null); poserLeDe(d100()); }}>
                             {deDuSecond === null ? 'Lancer sa défense' : 'Relancer sa défense'}
                         </Bouton>
                         {saisie === null
-                            ? <Bouton cibleTactile onClick={() => setSaisie('')}>Saisir le dé</Bouton>
+                            ? <Bouton cibleTactile onClick={() => { setSaisie(''); setDrSaisi(second.bonusDR ?? 0); }}>Saisir le dé</Bouton>
                             : (
-                                <form className="flex gap-2" onSubmit={e => { e.preventDefault(); if (valide) { poserLeDe(lu === 0 ? 100 : lu); setSaisie(null); } }}>
+                                <form className="flex flex-wrap items-end justify-center gap-2" onSubmit={e => { e.preventDefault(); if (valide) { poserLeDe(lu === 0 ? 100 : lu, chance ? drSaisi : undefined); setSaisie(null); } }}>
                                     <input aria-label={`Dé de ${second.nom}`} type="number" min={0} max={100} autoFocus placeholder="01-00" value={saisie}
                                         className={`w-24 font-mono ${champ}`} onChange={e => setSaisie(e.target.value)} />
+                                    {chance && <Compteur libelle="Ses DR de Chance" valeur={drSaisi} min={0} max={DR_DE_CHANCE_MAX} affiche={signe(drSaisi)} changer={setDrSaisi} />}
                                     <Bouton type="submit" variante="accent" cibleTactile disabled={!valide}>Poser</Bouton>
                                 </form>
                             )}

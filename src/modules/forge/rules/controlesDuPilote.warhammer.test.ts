@@ -8,12 +8,13 @@ const nombres = (...ids: string[]) => ids.map(id => ({ id, label: id, type: 'num
 const fiche = { id: 't', sections: [
     { id: 'caracteristiques', label: 'Caractéristiques', fields: nombres('ag', 'int') },
     { id: 'competences', label: 'Compétences', fields: nombres('athletisme', 'guerison') },
-    { id: 'combat', label: 'Combat', fields: nombres('e', 'f', 'pb', 'pa_tete', 'epee', 'epee_degats') },
+    { id: 'combat', label: 'Combat', fields: nombres('e', 'f', 'pb', 'pa_tete', 'epee', 'epee_degats', 'ch', 'de', 'dt', 're') },
 ] } as unknown as SheetTemplate;
 const BLOC = {
     caracteristiques: ['ag', 'int'], saisie: 'augmentations',
     competences: { athletisme: { caracteristique: 'ag' }, guerison: { caracteristique: 'int', avancee: true } },
     combat: { corpsACorps: ['athletisme'] },
+    reserves: { chance: 'ch', destin: 'de', determination: 'dt', resilience: 're' },
 };
 const ARMURES = { tete: 'pa_tete', brasGauche: 'pa_tete', brasDroit: 'pa_tete', corps: 'pa_tete', jambeGauche: 'pa_tete', jambeDroite: 'pa_tete' };
 const COMBAT = {
@@ -88,4 +89,15 @@ it.each([
 it('un Test de combat inconnu, ou aucun, est dit', () => {
     expect(constats({ combat: { corpsACorps: ['melee'] } }).some(c => c.startsWith('erreur jet.warhammer.combat.corpsACorps ') && c.includes('« melee »'))).toBe(true);
     expect(constats({ combat: undefined }).some(c => c.startsWith('avertissement jet.warhammer.combat '))).toBe(true);
+});
+
+/** T7 (30/12/2026) : une réserve mal nommée se dépenserait dans le vide. */
+it('les réserves : absentes, incomplètes ou mal reliées, c’est dit', () => {
+    const dit = (reserves: unknown, tete: string, extrait: string) =>
+        expect(constats({ reserves }).some(c => c.startsWith(`${tete} jet.warhammer.reserves `) && c.includes(extrait))).toBe(true);
+    dit(undefined, 'avertissement', 'Aucune réserve');
+    dit({ ...BLOC.reserves, destin: undefined }, 'erreur', '« Destin »');
+    dit({ ...BLOC.reserves, chance: 'x' }, 'erreur', '« x »');
+    dit({ ...BLOC.reserves, chanceux: 'talent' }, 'erreur', '« talent »');
+    expect(constats({ reserves: { ...BLOC.reserves, chanceux: undefined } })).toEqual([]);
 });

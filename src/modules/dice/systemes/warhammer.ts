@@ -164,8 +164,11 @@ function lireLeTableau(reussi: boolean, dr: number): ResultatDeWarhammer {
     return dr <= -2 ? 'echec' : 'echec-minime';
 }
 
-/** Juge un d100 contre une valeur déjà modifiée ({@link valeurModifiee}). */
-export function jugerLeTest(deLance: number, valeur: number, options: OptionsDeWarhammer = {}): TestDeWarhammer {
+/**
+ * Juge un d100 contre une valeur déjà modifiée ({@link valeurModifiee}). `bonusDR` : les DR ajoutés après
+ * coup, un par point de Chance (p. 170). Ils ne changent pas un échec en réussite.
+ */
+export function jugerLeTest(deLance: number, valeur: number, options: OptionsDeWarhammer = {}, bonusDR = 0): TestDeWarhammer {
     const de = lireLeDe(deLance);
     const sousLaValeur = de <= valeur;
     const reussi = de <= 5 || (de < 96 && sousLaValeur);
@@ -173,6 +176,7 @@ export function jugerLeTest(deLance: number, valeur: number, options: OptionsDeW
     let dr = options.drRapide && reussi ? dizaine(de) : dizaine(valeur) - dizaine(de);
     if (de <= 5) dr = Math.max(1, dr);
     if (de >= 96) dr = Math.min(-1, dr);
+    dr += bonusDR;
 
     const double = estUnDouble(de);
     const stupefiant = reussi ? 'succes-stupefiant' : 'echec-stupefiant';

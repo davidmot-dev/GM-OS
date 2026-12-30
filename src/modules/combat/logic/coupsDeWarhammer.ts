@@ -109,7 +109,7 @@ export interface CampDuCoup {
     valeurs: Record<string, unknown>;
     nature: NatureDuTest | null;
     /** Son Test ; absent quand il ne se défend pas (un tir, une cible Surprise). */
-    test?: { de: number; valeur: number; score: number };
+    test?: { de: number; valeur: number; score: number; bonusDR?: number };
 }
 
 export interface IssueDuCoup {
@@ -128,7 +128,7 @@ export interface IssueDuCoup {
 export function issueDuCoup(premier: CampDuCoup, second: CampDuCoup, options: OptionsDeWarhammer = {}): IssueDuCoup | null {
     const [a, d] = premier.nature ? [premier, second] : [second, premier];
     if (!a.nature || !a.test) return null;
-    const juger = (t: NonNullable<CampDuCoup['test']>) => jugerLeTest(t.de, t.valeur, options);
+    const juger = (t: NonNullable<CampDuCoup['test']>) => jugerLeTest(t.de, t.valeur, options, t.bonusDR);
     const attaque = juger(a.test);
     if (!d.test) {
         return { attaquant: { ...a, jugement: attaque }, defenseur: d, vainqueur: attaque.reussi ? 'attaquant' : null, dr: attaque.dr };

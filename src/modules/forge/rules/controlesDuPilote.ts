@@ -15,6 +15,7 @@ import { iconeValide } from '../../../theme/iconesDesChamps';
 import { NOMS_D_ICONES } from '../../../theme/contratDuTheme';
 import { champsDUneFormule, clefDeChamp } from '../../combat/logic/SanteDuCombattant';
 import { ZONES_DE_WARHAMMER } from '../../dice/systemes/degatsDeWarhammer';
+import { CLES_DES_RESERVES, NOMS_DES_RESERVES } from '../../dice/systemes/reservesDeWarhammer';
 import { FONCTIONS_DES_FORMULES } from '../../combat/logic/CombatRules';
 import { lireUniteDuJeu } from '../../map/echelle/echelle';
 import { champsDesArmes, estUnMotifDArmes, numerosDuMotif } from '../../map/echelle/porteeDeLArme';
@@ -1439,6 +1440,17 @@ export function controlerLePilote(
         if (wh.combat && !wh.combat.corpsACorps?.length) erreur('jet.warhammer.combat.corpsACorps', 'Les Tests de combat demandent au moins une Compétence de Corps à corps (p. 159).');
         if (wh.combat && !driver.combat?.blessuresWarhammer) avertir('jet.warhammer.combat', 'Sans « combat.blessuresWarhammer », le coup se compte à la main : GM-OS ne sait pas où lire l’Endurance et l’armure.');
         if (!wh.combat) avertir('jet.warhammer.combat', 'Aucun Test de combat déclaré : ni « Porter le coup », ni l’Avantage du plateau ne paraîtront au jet.');
+        // T7 : une réserve mal nommée se dépenserait dans le vide.
+        const reserves = wh.reserves;
+        if (!reserves) avertir('jet.warhammer.reserves', 'Aucune réserve déclarée : ni la relance par la Chance, ni la carte « Réserves » ne paraîtront (p. 170-172).');
+        else {
+            for (const cle of CLES_DES_RESERVES) {
+                if (!reserves[cle]) erreur('jet.warhammer.reserves', `Il manque le champ de la réserve « ${NOMS_DES_RESERVES[cle]} » (p. 170-172).`);
+            }
+            for (const champ of Object.values(reserves)) {
+                if (champ && !tousLesChamps.has(champ)) erreur('jet.warhammer.reserves', `Les réserves lisent « ${champ} », absent de la fiche.`);
+            }
+        }
         const plafond = wh.plafondDAvantage;
         if (plafond !== undefined && !(typeof plafond === 'number' ? Number.isInteger(plafond) && plafond >= 0 : caracteristiques.has(plafond?.bonusDe))) {
             erreur('jet.warhammer.plafondDAvantage', 'Le plafond d’Avantage est un nombre entier, ou le Bonus d’une Caractéristique déclarée (p. 164).');
@@ -2818,7 +2830,7 @@ export function controlerLePilote(
                 erreur(`${ici}.max`, `« ${nom} » revient « plein » sans plafond : il ne bougerait jamais.`);
             }
             const lus = [m.champ, m.plus, m.resistance, m.plancher, m.aVideCoche,
-                typeof m.max === 'object' ? m.max.champ : undefined].filter((c): c is string => !!c);
+                ...(typeof m.max === 'object' ? [m.max.champ, m.max.plusChamp] : [])].filter((c): c is string => !!c);
             for (const champ of lus) {
                 if (!tousLesChamps.has(champ)) avertir(ici, `« ${nom} » lit ou écrit « ${champ} », absent de la fiche.`);
             }

@@ -11,7 +11,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
 > Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
 > spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
 >
-> État : en cours, T0 à T6 faits le 30/12 (T5 et T6 à essayer par David, avec un pilote) — registre § 386, qui fait foi.
+> État : en cours, T0 à T7 faits le 30/12 (T5 à T7 à essayer par David, avec un pilote) — registre § 386, qui fait foi.
 
 Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
 PDF = imprimée + 2.
@@ -226,6 +226,9 @@ Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, pu
 | `src/modules/session/components/fields/CoupDeWarhammer.tsx` (nouveau) | Le panneau du coup |
 | `src/modules/combat/components/AvantageDeWarhammer.tsx`, `FinDuRoundDeWarhammer.tsx` (nouveaux) | Le compteur de la carte ; le règlement du Round |
 | `src/modules/remote/logic/caviardageDesJoueurs.ts` | L'Avantage d'un adversaire ne part pas à la table |
+| `src/modules/dice/systemes/reservesDeWarhammer.ts` (nouveau) | Les quatre réserves : maximums, dépense, « Début de séance » |
+| `src/modules/session/components/fields/ReservesWarhammer.tsx` (nouveau) | La Chance sous le Test ; la carte des réserves |
+| `src/modules/table/gestesDesHeros.ts`, `src/types/drivers.ts` | `max.plusChamp` : un plafond fait de deux champs |
 
 **Réutilisé tel quel** : l'initiative triée et ses départages (`combat.departages`, Agilité à égalité,
 p. 156) ; le jet lancé depuis la carte (§ 267 du registre) ; les états du plateau (`statuses`).
@@ -307,7 +310,34 @@ Fait en T6, avec ce qui n'était pas dans les maquettes :
 - **À 0 Point de Blessure**, la cible est À Terre, pas morte. Seule l'étiquette « Mort » inscrit un décès au journal.
 - **Laissé au meneur** : les effets des Critiques, des Oups ! et des États en fin de Round ; GM-OS les rappelle.
 
-Laissé à T7 : la Chance.
+### Le bloc du pilote (T7)
+
+```json
+"jet": { "warhammer": {
+  "reserves": {
+    "chance": "chance", "destin": "destin", "determination": "determination", "resilience": "resilience",
+    "chanceux": "talent_chanceux", "obstine": "talent_obstine"
+  }
+} }
+```
+
+- Les quatre premiers champs portent les points **restants**. Les deux derniers, facultatifs, portent le niveau d'un
+  Talent, qui s'ajoute au maximum. La Forge refuse un champ absent de la fiche ; elle avertit si `reserves` manque.
+- Rien à déclarer pour « Début de séance » : GM-OS y ajoute la Chance dès que `reserves` existe.
+
+Fait en T7 :
+
+- **Sous un Test**, au poste et sur la tablette : « Relancer (1 Chance) » après un échec, une fois par Test ;
+  « +1 DR (1 Chance) ». Dans un Test opposé, chaque camp dépense la sienne, tant que le coup n'est pas porté.
+- **Un joueur qui a payé sur sa tablette** ne paie pas deux fois : au poste, le dé saisi accepte ses DR de Chance.
+- **La carte des réserves** : chaque dépense du livre est un bouton, écrit la fiche et se dit au journal. Destin et
+  Résilience demandent confirmation. Perdre l'un ramène la Chance, ou la Détermination, à son nouveau maximum.
+- **« Motivation suivie »** rend un point de Détermination, au meneur seulement.
+- `descripteur.fortune` n'a pas servi : il ne sait pas ajouter un DR.
+- **Laissé à la table** : les effets de Destin, de Détermination et de Résilience. « Je ne faillirai pas ! » se joue en
+  saisissant le dé choisi ; GM-OS n'impose pas la victoire à DR +1.
+- **Silence du livre** : il ne borne pas les +1 DR d'un même Test. GM-OS non plus.
+
 Reste pour T9 : une ligne libre de Compétence Groupée dépend d'une Caractéristique fixe ; si la fiche laisse le
 joueur l'écrire, le bloc devra la lire.
 
@@ -316,8 +346,8 @@ joueur l'écrire, le bloc devra la lire.
 - **Points de Blessure** : la jauge principale de la fiche. Une seule porte d'écriture, `handleApplyImpact`
   (`entitySlice.ts`) ; pour un combattant autonome, le plateau, comme `coupsLocalises.ts`.
 - **Avantage** : un champ neuf du combattant (`combat/types.ts`), un seul écrivain dans `useCombatStore`.
-- **Chance, Destin, Résilience, Détermination** : des champs de la fiche. Avant T7, vérifier si
-  `descripteur.fortune` convient : il offre la relance d'un échec, mais pas le +1 DR.
+- **Chance, Destin, Résilience, Détermination** : des champs de la fiche, en points restants. Trois écrivains : le
+  panneau de jet (poste et tablette), « Début de séance », et la main de David sur la fiche.
 
 ### Risques GM-OS
 
@@ -375,8 +405,11 @@ Aucune interface codée avant le choix de David. Faites le 30/12 :
       30/12 : `npx vitest run` sur `combat`, `remote`, `components/hub`, `forge/rules` (2 443 passés), puis sur
       `session`, `dice`, `hooks` ; `npx playwright test e2e/jetDeWarhammerSurLaTablette.spec.ts`, 1 passé ;
       `npx tsc -b` et eslint à 0
-- [ ] T7 · La Chance et les autres réserves — couvre C19 à C21 · essai : `WarhammerAuJet.test.tsx` ·
-      touche src/ ⛔
+- [x] T7 · La Chance et les autres réserves — couvre C19 à C21 · essai : `reservesDeWarhammer.test.ts`,
+      `ReservesWarhammer.test.tsx`, `CoupDeWarhammer.test.tsx` ; à essayer par David · touche src/ ⛔ · fait le 30/12 :
+      `npx vitest run` sur `dice`, `table`, `forge/rules` (2 881 passés), puis `session`, `remote`, `components/hub`
+      et `combat` (3 876) ; `npx playwright test e2e/jetDeWarhammerSurLaTablette.spec.ts`, 1 passé ; `npx tsc -b` et
+      eslint à 0
 - [ ] T8 · Les Atouts et Défauts qui changent le calcul d'un coup : Dévastatrice, Percutante, Perforante,
       Empaleuse, Inoffensive, Pointue, Précise, Imprécise, Défensive (p. 298-299) — couvre C10, C12 · essai :
       `degatsDeWarhammer.test.ts` · touche src/ ⛔

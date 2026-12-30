@@ -519,9 +519,10 @@ export interface MouvementDeFiche {
     min?: number;
     /**
      * Plafond : un nombre, ou une valeur lue sur la fiche — `fois × champ + plus`,
-     * borné par `plafond`. L'Espoir de NOC : 2 × Ferveur + 3, au plus 10.
+     * borné par `plafond`. L'Espoir de NOC : 2 × Ferveur + 3, au plus 10. `plusChamp` ajoute la valeur
+     * d'un second champ : la Chance de Warhammer monte au Destin plus le niveau de Chanceux (30/12/2026).
      */
-    max?: number | { champ: string; fois?: number; plus?: number; plafond?: number };
+    max?: number | { champ: string; fois?: number; plus?: number; plusChamp?: string; plafond?: number };
     /** Un champ qui porte un plancher qu'aucun repos ne retire : les séquelles. */
     plancher?: string;
     /** À son plancher et devant perdre encore : cette case se coche (Espoir → Fatigué). */

@@ -61,7 +61,7 @@ const nombre = (brut: unknown) => {
 export function plafondDuMouvement(m: Pick<MouvementDeFiche, 'max'>, valeurs: Record<string, unknown>): number | undefined {
     if (m.max === undefined) return undefined;
     if (typeof m.max === 'number') return m.max;
-    const brut = (m.max.fois ?? 1) * nombre(valeurs[m.max.champ]) + (m.max.plus ?? 0);
+    const brut = (m.max.fois ?? 1) * nombre(valeurs[m.max.champ]) + (m.max.plus ?? 0) + (m.max.plusChamp ? nombre(valeurs[m.max.plusChamp]) : 0);
     return m.max.plafond !== undefined ? Math.min(m.max.plafond, brut) : brut;
 }
 

@@ -18239,13 +18239,17 @@ David : *« je vais commencer Warhammer (V4) »*, puis *« oui, écris la spéci
 - **Ajouté en T6** : « Dé déjà lancé », au poste, pour un dé jeté sur la table. Ce n'était pas dans la spécification.
 - **Vérifié (T6)** : `combat`, `remote`, `components/hub`, `forge/rules` (2 443), `session`, `dice`, `hooks` et le contrôle du manuel (4 117), l'e2e de la tablette (coup : 11 → 3, fiche du garde écrite après « Porter le coup » seulement), `npx tsc -b`, eslint. Suite complète non lancée.
 - **À savoir** : à 0, la carte barre et grise le combattant, comme pour les autres jeux, alors qu'il n'est qu'À Terre.
-- **Reste** : T7 à T9 ; l'essai de David à l'écran attend le pilote, ou une fiche d'essai.
+- **La Chance (T7, fait)** : sous le résultat, au poste et sur la tablette, un point relance un échec, une fois par Test, ou ajoute +1 DR. Dans un Test opposé, chaque camp dépense la sienne jusqu'à « Porter le coup » (`ReservesWarhammer.tsx`, `reservesDeWarhammer.ts`). « Début de séance » la remonte au Destin, plus le Talent Chanceux.
+- **Destin, Détermination, Résilience (T7, fait)** : une carte du panneau de jet compte les points et nomme ce qu'ils achètent (p. 170-172) ; aucun effet ne s'applique seul. Elle n'a pas été dessinée par Stitch : elle reprend l'habillage des cartes du panneau.
+- **À savoir (T7)** : le livre ne borne pas les +1 DR d'un même Test, GM-OS non plus. « Je ne faillirai pas ! » se joue en saisissant le dé choisi.
+- **Vérifié (T7)** : `dice`, `table`, `forge/rules` (2 881), `session`, `remote`, `components/hub`, `combat` (3 876), l'e2e de la tablette (points écrits chez le meneur, rendus par « Début de séance »), `npx tsc -b`, eslint. Suite complète non lancée.
+- **Reste** : T8 et T9 ; l'essai de David à l'écran attend le pilote, ou une fiche d'essai.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé) et T6 (le coup, l'Avantage, la fin du Round) faits — 30/12/2026 | T7 : la Chance et les autres réserves ; le pilote reste à créer par David | T7 : « GM-OS tourne-t-il ? » |
+| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round) et T7 (la Chance et les autres réserves) faits — 30/12/2026 | T8 : les Atouts et Défauts d'arme ; le pilote reste à créer par David | T8 : « GM-OS tourne-t-il ? » |
 | 320 | **Shaan : sommaire et index du Manuel d’itinérance** | §385 ; ✅ deux Markdown plats, 216 et 98 entrées, six pages et dix-huit colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 319 | **Kult : sommaire et index de Divinité Perdue** | §384 ; ✅ deux Markdown plats, 202 et 625 entrées, huit pages et vingt colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 318 | **Warhammer : sommaire et index du livre de base** | §383 ; ✅ deux Markdown plats, 384 et 1 267 entrées, neuf pages et 33 colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
