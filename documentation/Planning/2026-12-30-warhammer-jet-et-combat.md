@@ -11,7 +11,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
 > Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
 > spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
 >
-> État : spécifié, les cinq questions tranchées le 30/12, rien de codé — registre § 386, qui fait foi.
+> État : en cours, T0 et T1 faits le 30/12 — registre § 386, qui fait foi.
 
 Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
 PDF = imprimée + 2.
@@ -20,7 +20,7 @@ PDF = imprimée + 2.
 chiffre des dizaines de la caractéristique. *PA* : points d'armure. *Valeur modifiée* : la compétence ou
 la caractéristique, après difficulté et bonus.
 
-## La source — à régler avant de forger la suite
+## La source — réglée le 30/12
 
 Le dossier du NAS contient deux livres de base français :
 
@@ -29,12 +29,12 @@ Le dossier du NAS contient deux livres de base français :
 | `Livre de base.pdf` (128 Mo) | Celui que David a désigné, et que cite `livres.json` : l'édition française de Khaos Project. « DR », « Tests spectaculaires », « Tableau des Oups ! ». |
 | `Warhammer 4 - Livre de base.pdf` (68 Mo) | Une autre traduction, sans aucun crédit français. « SL », « Tests dramatiques », « Oops! », nombreuses fautes. |
 
-Les 21 fiches de `docs/systems/warhammer/rules/` qui portent un en-tête `sources:` au 30/12 (18 h 48)
-citent **le second**. Conséquences vérifiées :
+La première forge de `docs/systems/warhammer/rules/` (30/12, 18 h 48) citait **le second**. David a tout
+reforgé depuis le bon livre le soir même (T0). Ce que le mauvais livre faisait dire aux fiches :
 
-- leur vocabulaire n'est pas celui du livre de la table ;
+- leur vocabulaire n'était pas celui du livre de la table ;
 - **les jambes sont interverties** : le livre dit 80-89 jambe gauche, 90-00 jambe droite (p. 159, lu en
-  image) ; la fiche des dégâts dit l'inverse.
+  image) ; la fiche des dégâts disait l'inverse.
 
 **L'errata n'est pas entièrement inclus** dans `Livre de base.pdf`. Une comparaison automatique retrouve
 presque toutes ses corrections, mais pas toutes :
@@ -236,10 +236,11 @@ Aucune interface codée avant le choix de David.
 
 ## Tâches
 
-- [ ] T0 · Réponses Q1 à Q5 reportées (fait le 30/12) ; corpus reforgé depuis le bon livre et relu sur le jet, l'opposition,
-      les dégâts et les États — préalable
-- [ ] T1 · Juger un Test : seuil, automatiques, DR, difficulté, Soutien — `warhammer.ts` — couvre C1 à C6 ·
-      essai : `warhammer.test.ts`, exemples du livre · touche src/ ⛔
+- [x] T0 · Réponses Q1 à Q5 reportées ; corpus reforgé par David depuis le bon livre, puis contrôlé contre le
+      livre et l'errata, douze fiches corrigées — préalable · fait le 30/12
+- [x] T1 · Juger un Test : seuil, automatiques, DR, difficulté, Soutien — `warhammer.ts` — couvre C1 à C6 ·
+      essai : `warhammer.test.ts`, exemples du livre · touche src/ ⛔ · fait le 30/12 :
+      `npx vitest run src/modules/dice --maxWorkers=3`, 1 685 passés dont 53 nouveaux ; `npx tsc -b` et eslint à 0
 - [ ] T2 · Opposer deux Tests — `warhammer.ts` — couvre C7, C8 · essai : `warhammer.test.ts` · touche src/ ⛔
 - [ ] T3 · Localiser, compter les dégâts, reconnaître Critique et Maladresse — `degatsDeWarhammer.ts` —
       couvre C9 à C13 · essai : `degatsDeWarhammer.test.ts` · touche src/ ⛔

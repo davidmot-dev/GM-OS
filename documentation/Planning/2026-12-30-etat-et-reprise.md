@@ -36,8 +36,10 @@ David demande les index et tables des matières depuis `docs/Reference/_Shaan` :
 
 ## Suite — Warhammer : la spécification du jet et du combat (Claude Code)
 
-David : *« oui, écris la spécification et déplace l'errata »*. [Registre § 386](2026-08-23-chantiers-gares.md#386--warhammer--le-jet-lopposition-et-le-coup-porté-spécifiés--30122026), [spécification](2026-12-30-warhammer-jet-et-combat.md), décisions prises (*« tes conseils partout »*), rien de codé. L'errata est rattaché au livre de base dans `livres.json`.
+David : *« oui, écris la spécification et déplace l'errata »*. [Registre § 386](2026-08-23-chantiers-gares.md#386--warhammer--le-jet-lopposition-et-le-coup-porté-spécifiés--30122026), [spécification](2026-12-30-warhammer-jet-et-combat.md), décisions prises (*« tes conseils partout »*). L'errata est rattaché au livre de base dans `livres.json`.
 
-**Par quoi reprendre** : reforger le corpus depuis `Livre de base.pdf` ; côté code, T1 (`src/modules/dice/systemes/warhammer.ts`), après « GM-OS tourne-t-il ? ».
+Le même jour : corpus reforgé par David depuis `Livre de base.pdf`, contrôlé, douze fiches corrigées (T0) ; T1 codé, `src/modules/dice/systemes/warhammer.ts` ; la Forge ne coupe plus un sujet à son trait d'union (`src/modules/forge/rules/inventaire.ts`).
+
+**Par quoi reprendre** : T2, opposer deux Tests (C7, C8), dans `src/modules/dice/systemes/warhammer.ts`, après « GM-OS tourne-t-il ? ».
 
 **À ne pas repayer** : deux PDF du même livre, aux noms presque égaux. Comparer le `sources:` de la première fiche forgée au `chemin` de `livres.json` avant de forger la suite. Le « é » du dossier du NAS est en deux caractères (`e` + U+0301) : un chemin retapé au clavier échoue, le copier depuis `livres.json`.

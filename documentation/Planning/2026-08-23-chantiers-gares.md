@@ -18191,17 +18191,21 @@ David demande à GM-OS Studio : *« construit les index et table de matière pou
 
 David : *« je vais commencer Warhammer (V4) »*, puis *« oui, écris la spécification et déplace l'errata, j'ai commencé à Forger Warhammer »*.
 
-- **Spécifié, rien de codé** : [note du chantier](2026-12-30-warhammer-jet-et-combat.md), 25 critères, tâches T0 à T9, exemples chiffrés du livre repris comme essais. GM-OS ne sait pas jouer ce jeu : Degrés de Réussite, opposition au plus haut DR, localisation au dé inversé et Avantage demandent une mécanique propre (`jet.warhammer`, `combat.blessuresWarhammer`).
+- **Spécifié** : [note du chantier](2026-12-30-warhammer-jet-et-combat.md), 25 critères, tâches T0 à T9, exemples chiffrés du livre repris comme essais. GM-OS ne sait pas jouer ce jeu : Degrés de Réussite, opposition au plus haut DR, localisation au dé inversé et Avantage demandent une mécanique propre (`jet.warhammer`, `combat.blessuresWarhammer`).
 - **Décisions de David, 30/12** (*« tes conseils partout »*) : jet et combat d'abord, magie et prières dans un second chantier ; règles optionnelles en réglages, éteintes ; aucun plafond d'Avantage ; la défense se lance au poste ; l'Avantage des adversaires reste au meneur.
-- ⚠️ **Le corpus vient du mauvais livre** : les 21 fiches à en-tête `sources:` (18 h 48) citent `Warhammer 4 - Livre de base.pdf`, une traduction sans crédit français, au lieu de `Livre de base.pdf`. Vocabulaire différent (« SL » pour « DR »), jambes interverties dans la table des localisations (p. 159, lue en image). À reforger.
+- **Corpus (T0, fait)** : la première forge citait `Warhammer 4 - Livre de base.pdf`, une traduction sans crédit français (« SL » pour « DR », jambes interverties p. 159), au lieu de `Livre de base.pdf`. David a tout reforgé ; contrôle contre le livre et l'errata, douze fiches corrigées.
+- **Juger un Test (T1, fait)** : `src/modules/dice/systemes/warhammer.ts` et ses 53 essais, exemples du livre repris (C1 à C6). Règles pures : aucun écran ni pilote ne les appelle encore, c'est T4.
+- **Forge, noms à trait d'union** : `src/modules/forge/rules/inventaire.ts` prenait tout trait d'union pour le séparateur entre un sujet et sa description ; « Statut social et Entre-deux-aventures » devenait « Statut social et Entre ». Il ne sépare plus que suivi d'une espace.
+- **Vérifié** : essais de `src/modules/dice` (1 685) et de `src/modules/forge/rules` (812), `npx tsc -b`, eslint.
 - **Errata** : champ `errata` du livre de base dans `livres.json`, plus un supplément ; dossier `supplements/errata/` supprimé à la demande de David. Le livre n'en contient pas toutes les corrections : l'État Inconscient (p. 169) garde l'ancien texte.
-- **Reste** : T0, reforger puis relire le corpus ; T1 à T9.
+- **Quatre fiches renommées** (accord de David, « oui ») : forgées avant le correctif, elles gardaient un nom coupé et auraient paru non forgées. Blade Runner `le-test-d-empathie-voight-kampff-v-k.md` et `le-test-de-referentiel-post-traumatique-trpt.md`, Rêve de Dragon `la-magie-du-haut-reve-et-le-voyage-dans-les-terres-medianes-du-reve-tmr.md`, Traveller `les-voyages-spatiaux-par-saut-dans-l-espace-s.md`. Titre et `sujet` seuls changés.
+- **Reste** : T2 à T9.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; spécifié, décisions prises, rien de codé — 30/12/2026 | T1, juger un Test (`warhammer.ts`) ; à côté, reforger le corpus depuis `Livre de base.pdf` | T1 : « GM-OS tourne-t-il ? » |
+| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus) et T1 (juger un Test) faits — 30/12/2026 | T2, opposer deux Tests (`warhammer.ts`) ; à côté, David forge le pilote | T2 : « GM-OS tourne-t-il ? » |
 | 320 | **Shaan : sommaire et index du Manuel d’itinérance** | §385 ; ✅ deux Markdown plats, 216 et 98 entrées, six pages et dix-huit colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 319 | **Kult : sommaire et index de Divinité Perdue** | §384 ; ✅ deux Markdown plats, 202 et 625 entrées, huit pages et vingt colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 318 | **Warhammer : sommaire et index du livre de base** | §383 ; ✅ deux Markdown plats, 384 et 1 267 entrées, neuf pages et 33 colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
