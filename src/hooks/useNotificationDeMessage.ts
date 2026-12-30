@@ -23,11 +23,17 @@ export function useNotificationDeMessage({ messages, characterId, lastReadMessag
     const dernier = messages[messages.length - 1];
     const dernierId = dernier?.id ?? null;
     const destinataire = dernier?.toId === 'all' || !dernier?.toId ? 'all' : dernier.fromId;
+    /*
+      « ✓ Jet reçu » ne s'annonce pas (30/12/2026, accord de David) : la bannière couvrait cinq secondes le
+      résultat que le joueur venait de lancer, et « Jet envoyé au meneur » le dit déjà. Elle emporte aussi
+      l'annonce de la demande, encore à l'écran quand le joueur lance aussitôt.
+    */
+    const demandeRecue = dernier?.suiteDeDemande?.etat === 'lancee' ? dernier.suiteDeDemande.id : null;
     const estLaConversationOuverte = isMessengerOpen && selectedRecipientId === destinataire;
     const nouveauSignal: NotificationDeMessage | null = characterId && dernier &&
         dernier.timestamp > lastReadMessageTime && dernier.fromId !== characterId &&
         (dernier.toId === characterId || dernier.toId === 'all' || !dernier.toId) &&
-        !estLaConversationOuverte
+        !estLaConversationOuverte && demandeRecue === null
         ? { id: dernier.id, timestamp: dernier.timestamp, fromName: dernier.fromName,
             channel: destinataire === 'all' ? 'Canal Général' : dernier.fromId === 'GM' ? 'Maître du Jeu' : 'Canal Privé',
             recipientId: destinataire }
@@ -37,10 +43,12 @@ export function useNotificationDeMessage({ messages, characterId, lastReadMessag
     // Reconnaître chaque message une fois empêche une recopie du magasin de
     // rallumer un signal expiré. Un message étranger garde le signal en cours.
     if (suivi.characterId !== characterId || suivi.dernierId !== dernierId) {
+        const demandeAnnoncee = demandeRecue !== null
+            && messages.some(m => m.id === suivi.notification?.id && m.demandeDeJet?.id === demandeRecue);
         setSuivi({ characterId, dernierId,
             notification: suivi.characterId !== characterId || !dernier
                 ? nouveauSignal
-                : nouveauSignal ?? suivi.notification });
+                : nouveauSignal ?? (demandeAnnoncee ? null : suivi.notification) });
     }
 
     const idDuSignal = suivi.notification?.id ?? null;

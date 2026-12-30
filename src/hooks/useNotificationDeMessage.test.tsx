@@ -67,6 +67,27 @@ describe('la notification du message reçu', () => {
         expect(result.current.activeToast).toBeNull();
     });
 
+    describe('un jet demandé (30/12/2026) : rien ne couvre le résultat du joueur', () => {
+        const demande = message({ demandeDeJet: { genre: 'sauvegarde', id: 'd1', characterId: 'joueur', emiseLe: 1, titre: 'Athlétisme', champ: 'x' } });
+        const suite = (etat: 'lancee' | 'annulee', id = 'd1') => message({ id: `suite-${id}`, timestamp: 1002, suiteDeDemande: { id, etat } });
+        const apres = (...messages: SessionMessage[]) => {
+            const { result, rerender } = renderHook(useNotificationDeMessage, { initialProps: { ...contexte, messages: messages.slice(0, 1) } });
+            expect(result.current.activeToast).not.toBeNull();
+            rerender({ ...contexte, messages });
+            return result.current.activeToast;
+        };
+
+        it('« Jet reçu » ne s’annonce pas, et retire l’annonce de sa demande', () => {
+            expect(apres(demande, suite('lancee'))).toBeNull();
+        });
+        it('il laisse en place l’annonce d’un autre message', () => {
+            expect(apres(message(), suite('lancee'))).toMatchObject({ id: 'message-1' });
+        });
+        it('une demande annulée s’annonce toujours', () => {
+            expect(apres(demande, suite('annulee'))).toMatchObject({ id: 'suite-d1' });
+        });
+    });
+
     it('expire à cinq secondes sans recommencer lors d’une recopie des messages', () => {
         const props = { ...contexte, messages: [message()] };
         const { result, rerender } = renderHook(useNotificationDeMessage, { initialProps: props });
