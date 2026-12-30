@@ -18163,10 +18163,48 @@ David : *« pour certain deck (notamment des tarots), le sens de tirage est impo
 - ✅ **Essayé par David le 29/12** (*« les essais sont bons »*) : la case sur un tarot, tirer, inverser, piocher sur une
   vraie tablette. Chantier clos.
 
+### 383 · Warhammer — sommaire et index du livre de base — 30/12/2026
+
+David demande à GM-OS Studio : *« construit les index et table de matière pour Warhammer à partir des fichier de référence »*, dossier `docs/Reference/_Warhammer`.
+
+- **Livré** : [deux Markdown plats et rapport de vérification](../../output/sommaires/warhammer/README.md) : 384 entrées de sommaire (372 paginées et 12 titres de chapitres sans page) et 1 267 entrées d'index. Sources séparées `Livre de base_TOC.pdf` et `Livre de base_Index.pdf`.
+- **Vérifié** : neuf pages vues, 33 colonnes avec bornes relevées ; toutes les lignes sources comptabilisées ; titres coupés réunis, doublons de noms et différences imprimées préservés, aucune page inventée ; UTF-8 et listes plates ; quatre empreintes PDF inchangées.
+- **Portée** : extraction terminée, sans création ni intégration d'un pilote, sans modification de l'application ou du corpus. Fichiers dans `output/`, exclus de Git. Aucun paquet, service ou Git d'écriture. [Note du jour](2026-12-30-etat-et-reprise.md).
+
+### 384 · Kult — sommaire et index de Divinité Perdue — 30/12/2026
+
+David demande à GM-OS Studio : *« construit les index et table de matière pour Kult à partir des fichier de référence »*, dossier `docs/Reference/_Kult`.
+
+- **Livré** : [deux Markdown plats et rapport de vérification](../../output/sommaires/kult/README.md) : 202 entrées de sommaire (199 paginées et trois titres de livres sans page) et 625 entrées d'index. Sources séparées `Kult_TOC.pdf` et `Kult_Index.pdf`.
+- **Vérifié** : huit pages vues, vingt colonnes avec bornes relevées ; toutes les lignes sources comptabilisées ; numéros et intitulés réassociés selon les images, titres et listes de pages coupés réunis, graphies imprimées préservées, parasites de parsing corrigés sur les images ; UTF-8 et listes plates ; cinq empreintes PDF inchangées.
+- **Portée** : extraction terminée, sans création ni intégration d'un pilote, sans modification de l'application ou du corpus. Fichiers dans `output/`, exclus de Git. Aucun paquet, service ou Git d'écriture. [Note du jour](2026-12-30-etat-et-reprise.md#suite--kult--divinité-perdue).
+
+### 385 · Shaan — sommaire et index du Manuel d’itinérance — 30/12/2026
+
+David demande à GM-OS Studio : *« construit les index et table de matière pour Shaan à partir des fichier de référence »*, dossier `docs/Reference/_Shaan`.
+
+- **Livré** : [deux Markdown plats et rapport de vérification](../../output/sommaires/shaan/README.md) : 216 entrées de sommaire et 98 entrées d’index. Le fichier `Shaan_Renaissance-TOC.pdf` contient le sommaire et un glossaire : l’index reprend ses termes et renvois imprimés, sans définitions ni ajout d’un autre index.
+- **Vérifié** : six pages vues, dix-huit colonnes avec bornes relevées ; toutes les lignes reconstituées comptabilisées ; seize bandeaux de chapitres et leurs pages transcrits depuis les images, page 242 du bandeau Les Acquis rétablie, parasites OCR corrigés visuellement ; listes de pages et différences imprimées préservées ; UTF-8 et listes plates ; cinq empreintes PDF inchangées.
+- **Portée** : extraction terminée, sans création ni intégration d’un pilote, sans modification de l’application ou du corpus. Fichiers dans `output/`, exclus de Git. Aucun paquet, service ou Git d’écriture. [Note du jour](2026-12-30-etat-et-reprise.md#suite--shaan-renaissance--manuel-ditinérance).
+
+### 386 · Warhammer — le jet, l'opposition et le coup porté, spécifiés — 30/12/2026
+
+David : *« je vais commencer Warhammer (V4) »*, puis *« oui, écris la spécification et déplace l'errata, j'ai commencé à Forger Warhammer »*.
+
+- **Spécifié, rien de codé** : [note du chantier](2026-12-30-warhammer-jet-et-combat.md), 25 critères, tâches T0 à T9, exemples chiffrés du livre repris comme essais. GM-OS ne sait pas jouer ce jeu : Degrés de Réussite, opposition au plus haut DR, localisation au dé inversé et Avantage demandent une mécanique propre (`jet.warhammer`, `combat.blessuresWarhammer`).
+- **Décisions de David, 30/12** (*« tes conseils partout »*) : jet et combat d'abord, magie et prières dans un second chantier ; règles optionnelles en réglages, éteintes ; aucun plafond d'Avantage ; la défense se lance au poste ; l'Avantage des adversaires reste au meneur.
+- ⚠️ **Le corpus vient du mauvais livre** : les 21 fiches à en-tête `sources:` (18 h 48) citent `Warhammer 4 - Livre de base.pdf`, une traduction sans crédit français, au lieu de `Livre de base.pdf`. Vocabulaire différent (« SL » pour « DR »), jambes interverties dans la table des localisations (p. 159, lue en image). À reforger.
+- **Errata** : champ `errata` du livre de base dans `livres.json`, plus un supplément ; dossier `supplements/errata/` supprimé à la demande de David. Le livre n'en contient pas toutes les corrections : l'État Inconscient (p. 169) garde l'ancien texte.
+- **Reste** : T0, reforger puis relire le corpus ; T1 à T9.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; spécifié, décisions prises, rien de codé — 30/12/2026 | T1, juger un Test (`warhammer.ts`) ; à côté, reforger le corpus depuis `Livre de base.pdf` | T1 : « GM-OS tourne-t-il ? » |
+| 320 | **Shaan : sommaire et index du Manuel d’itinérance** | §385 ; ✅ deux Markdown plats, 216 et 98 entrées, six pages et dix-huit colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
+| 319 | **Kult : sommaire et index de Divinité Perdue** | §384 ; ✅ deux Markdown plats, 202 et 625 entrées, huit pages et vingt colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
+| 318 | **Warhammer : sommaire et index du livre de base** | §383 ; ✅ deux Markdown plats, 384 et 1 267 entrées, neuf pages et 33 colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 317 | **Deck-OS : le sens de tirage (tarots)** | § 382 ; ✅ clos, essayé par David — 29/12/2026 | Terminé | Aucun blocage |
 | 316 | **Deck-OS : importer un paquet (PDF ou images)** | § 381 ; ✅ clos, essayé par David — 29/12/2026 | Terminé | Aucun blocage |
 | 315 | **Présentations OneDrive — tous les univers** | §380 ; ✅ version25 publiée à 100 %, 23 nouveaux lecteurs et 24 au total, NOC intact ; 333 ressources et privé conformes sur .be, 48 essais Chromium1200/390 par origine — 28/12/2026 | Publication terminée ; Safari/appareil physique et relecture intégrale des diapositives non essayés | Aucun blocage |

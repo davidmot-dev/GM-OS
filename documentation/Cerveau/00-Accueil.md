@@ -21,7 +21,7 @@ cliquables. Ce coffre n'a rien à voir avec le Nexus Wiki, le coffre du jeu que 
 ## 🔧 Le travail en cours
 
 - [Registre des chantiers](../Planning/2026-08-23-chantiers-gares.md) : la seule liste de ce qui reste (section ⭐ et « vue d'un coup d'œil »).
-- [Note du jour](../Planning/2026-12-28-etat-et-reprise.md) : par quoi reprendre. Les plus anciennes sont dans `Planning/Archive/`.
+- [Note du jour](../Planning/2026-12-30-etat-et-reprise.md) : par quoi reprendre. Les plus anciennes sont dans `Planning/Archive/`.
 - [Guide des essais](../Planning/2026-12-16-guide-des-essais.md) : la recette automatique et les essais à l'œil.
 - [Passation Claude ↔ Codex](../Planning/2026-10-04-passation-claude-codex.md) et [AGENTS.md](../../AGENTS.md) : les règles des agents.
 - [Leçons apprises](../Lessons_Learned.md) et [la documentation, dossier par dossier](../README.md).
@@ -71,6 +71,9 @@ Une page par module : guides, code, essais, sections du registre et pièges. [L'
 | Torg | [page du jeu](Jeux/Torg.md) | [manuel](../User%20Guides/54-Jeu-Torg.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Torg.md) |
 | Traveller | [page du jeu](Jeux/Traveller.md) | [manuel](../User%20Guides/54-Jeu-Traveller.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Traveller.md) |
 | Vampire | [page du jeu](Jeux/Vampire.md) | [manuel](../User%20Guides/54-Jeu-Vampire.md) | [guide des joueurs](../Player%20Guides/10-Jeu-Vampire.md) |
+| Warhammer | [page du jeu](Jeux/Warhammer.md) | [références et extractions](Jeux/Warhammer.md#les-documents-du-jeu) | — |
+| Kult | [page du jeu](Jeux/Kult.md) | [références et extractions](Jeux/Kult.md#les-documents-du-jeu) | — |
+| Shaan | [page du jeu](Jeux/Shaan.md) | [références et extractions](Jeux/Shaan.md#les-documents-du-jeu) | — |
 
 ## 📚 Tous les documents
 

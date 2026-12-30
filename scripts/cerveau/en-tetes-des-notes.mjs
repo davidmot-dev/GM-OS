@@ -58,6 +58,9 @@ const JEUX = [
   ['Torg Eternity', /\btorg\b|\bcosm\b/],
   ['Traveller', /traveller|\btrv [am]\d|garde haute/],
   ['Vampire La Mascarade V5', /vampire/],
+  ['Warhammer', /warhammer/],
+  ['Kult', /\bkult\b/],
+  ['Shaan', /\bshaan\b/],
 ];
 
 // Les valeurs de « modules » sont les noms des pages documentation/Cerveau/Modules/.

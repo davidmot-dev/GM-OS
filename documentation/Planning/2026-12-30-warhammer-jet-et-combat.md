@@ -1,0 +1,268 @@
+---
+title: "Warhammer — le jet, l'opposition et le coup porté"
+date: 2026-12-30
+type: chantier
+jeux: ["Warhammer"]
+modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
+---
+
+# Warhammer — le jet, l'opposition et le coup porté — spécification, 30/12/2026
+
+> Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
+> spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
+>
+> État : spécifié, les cinq questions tranchées le 30/12, rien de codé — registre § 386, qui fait foi.
+
+Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
+PDF = imprimée + 2.
+
+**Mots employés.** *DR* : Degrés de Réussite. *BE*, *BF* : Bonus d'Endurance, Bonus de Force, soit le
+chiffre des dizaines de la caractéristique. *PA* : points d'armure. *Valeur modifiée* : la compétence ou
+la caractéristique, après difficulté et bonus.
+
+## La source — à régler avant de forger la suite
+
+Le dossier du NAS contient deux livres de base français :
+
+| Fichier | Ce que c'est |
+| --- | --- |
+| `Livre de base.pdf` (128 Mo) | Celui que David a désigné, et que cite `livres.json` : l'édition française de Khaos Project. « DR », « Tests spectaculaires », « Tableau des Oups ! ». |
+| `Warhammer 4 - Livre de base.pdf` (68 Mo) | Une autre traduction, sans aucun crédit français. « SL », « Tests dramatiques », « Oops! », nombreuses fautes. |
+
+Les 21 fiches de `docs/systems/warhammer/rules/` qui portent un en-tête `sources:` au 30/12 (18 h 48)
+citent **le second**. Conséquences vérifiées :
+
+- leur vocabulaire n'est pas celui du livre de la table ;
+- **les jambes sont interverties** : le livre dit 80-89 jambe gauche, 90-00 jambe droite (p. 159, lu en
+  image) ; la fiche des dégâts dit l'inverse.
+
+**L'errata n'est pas entièrement inclus** dans `Livre de base.pdf`. Une comparaison automatique retrouve
+presque toutes ses corrections, mais pas toutes :
+
+- p. 169, État Inconscient : le livre garde l'ancien texte. L'errata fait foi : l'attaque au corps à corps
+  touche automatiquement, à la localisation choisie, avec le maximum de DR, et inflige une Blessure critique.
+- p. 178, ligne 81-85 : à vérifier en image. L'errata y écrit « Assommé », un État absent de la liste de
+  la p. 167 ; « Sonné » est probable.
+
+## Le quoi
+
+### Parcours
+
+1. **Un joueur fait un Test.** Sur sa tablette, Molli choisit Athlétisme, valeur 34. David a annoncé
+   « Accessible ». Le panneau montre « 34 + 20 = 54 ». Elle lance 21 et lit « Succès, DR +3 ».
+2. **Un Test opposé.** David ouvre le jet de Salundra contre un garde. Le panneau montre les deux DR, dit
+   qui l'emporte et de combien, même quand les deux ont échoué.
+3. **Une attaque au corps à corps.** Depuis la carte de Combat-OS, l'attaquant frappe sa cible. GM-OS lance
+   les deux Tests, désigne le vainqueur, lit la localisation sur le dé inversé, calcule les dégâts et
+   propose « Porter le coup ». David confirme : la cible perd ses Points de Blessure, l'Avantage bouge.
+4. **Un tir.** Pas d'opposition, sauf les exceptions du livre. David choisit la portée ; le reste est
+   identique.
+5. **Un double.** GM-OS annonce le Critique ou la Maladresse, lance la table voulue et affiche la ligne.
+6. **La Chance.** Après un échec, le joueur dépense 1 point pour relancer, ou ajoute +1 DR au jet
+   qu'il vient de faire. Le point part de sa fiche.
+7. **La fin du Round.** GM-OS rappelle ce qui s'applique : l'Avantage perdu, l'hémorragie, le poison.
+
+### Critères d'acceptation
+
+**Le Test** (p. 149-155)
+
+- C1 · Un Test réussit si le d100 est inférieur ou égal à la valeur modifiée. 01-05 réussit toujours,
+  96-00 échoue toujours. — essai
+- C2 · DR = dizaine de la valeur modifiée − dizaine du dé, négatif compris. Réussite automatique : +1 au
+  moins. Échec automatique : −1 au plus. — essai, sur les exemples du livre (tableau plus bas)
+- C3 · Les sept difficultés de la p. 153, de +60 à −30, se choisissent par leur nom. Combinées, elles
+  restent entre −30 et +60 (p. 162). L'Avantage et le Soutien s'ajoutent hors de cette borne. — essai
+- C4 · Un Test spectaculaire dit la ligne du Tableau des Résultats (p. 152) ; un DR 0 distingue le succès
+  minime de l'échec minime. — essai
+- C5 · Le Soutien ajoute +10 par personnage, dans la limite du bonus de la caractéristique (p. 155). — essai
+- C6 · Une compétence de base sans augmentation se teste sur sa caractéristique ; une compétence avancée
+  sans augmentation n'est pas proposée. — essai
+
+**L'opposition** (p. 153-154)
+
+- C7 · Le plus haut DR l'emporte, même si les deux Tests échouent. À égalité, la plus haute compétence ou
+  caractéristique, **sans** les modificateurs. Encore égal : GM-OS le dit et propose de relancer. — essai
+- C8 · Le DR final est l'écart entre les deux DR. — essai
+
+**Le coup** (p. 159-160, 172)
+
+- C9 · La localisation se lit sur le dé d'attaque inversé, contre la table p. 159 : 23 donne 32, bras droit ;
+  05 donne 50, corps ; 00 reste 00, jambe droite. — essai
+- C10 · Dégâts = dégâts de l'arme + DR. Perte = dégâts − BE − PA de la zone, 1 au minimum. — essai
+- C11 · Perte supérieure aux Points de Blessure restants : la jauge s'arrête à 0, la cible est À Terre et
+  subit une Blessure critique. — essai
+- C12 · Un double réussi, au Corps à corps ou aux Projectiles, fait un Critique, **pour l'attaquant comme
+  pour le défenseur**. Un double raté fait une Maladresse, qui n'empêche pas de gagner l'opposition. — essai
+- C13 · La localisation d'un Coup Critique se tire sur un **nouveau** d100, non inversé (p. 174). — essai
+- C14 · Rien ne s'écrit sur la cible sans « Porter le coup ». — essai
+
+**L'Avantage** (p. 164)
+
+- C15 · Chaque point ajoute +10 aux Tests de combat et de psychologie. — essai
+- C16 · Gagner l'opposition donne +1. La perdre, perdre un Point de Blessure ou subir un État le ramène
+  à 0. La fin du combat aussi. — essai
+- C17 · En fin de Round, qui n'a rien gagné, ou finit en infériorité numérique, perd 1. GM-OS le propose,
+  David tranche pour l'infériorité. — essai
+- C18 · David peut corriger l'Avantage à la main à tout moment. — essai
+
+**Les réserves** (p. 170-172)
+
+- C19 · Un point de Chance relance un Test **raté**, une seule fois, ou ajoute +1 DR après le jet. — essai
+- C20 · La Chance remonte au niveau du Destin en début de séance, sur un geste de David. — essai
+- C21 · Destin, Résilience et Détermination se dépensent depuis la fiche. Aucun effet de Destin n'est
+  automatique. — essai
+
+**Les États** (p. 167-169)
+
+- C22 · Le même État cumulé additionne ses malus ; des États différents ne gardent que le pire. — essai
+
+**À la table**
+
+- C23 · La tablette du joueur et le poste de David donnent le même DR pour le même dé. — essai
+- C24 · Le jet se lit d'un coup d'œil : valeur, difficulté, dé, DR, verdict. — à l'écran par David
+- C25 · Aucun autre jeu ne change. — essai : la suite complète
+
+### Hors champ de cette étape
+
+- La magie (p. 234-237), les prières (p. 217-221), la Corruption (p. 182).
+- Les effets **appliqués seuls** des Blessures critiques : GM-OS affiche la ligne, David applique.
+- Les Atouts et Défauts d'arme, sauf ceux de T8.
+- Les carrières, l'expérience, l'entre-deux-aventures.
+- Le combat monté, l'Empoignade, les tables de localisation des créatures non humaines.
+
+### Ce que David garde
+
+Points de Blessure, Chance, Destin, Résilience, Détermination vivent sur la fiche : sauvegardés et
+exportés comme le reste. L'Avantage et les États d'un combattant vivent sur le plateau de Combat-OS et
+disparaissent avec le combat.
+
+## Exemples du livre, repris comme essais
+
+| Page | Valeur modifiée | Dé | Attendu |
+| --- | --- | --- | --- |
+| 152 | 49 | 21 | succès, DR +2 |
+| 152 | 39 | 82 | échec, DR −5 |
+| 153 | 41 − 30 = 11 | 35 | échec, DR −2 (le livre ne dit que « échec ») |
+| 154 | 47 contre 46 | 04 contre 16 | DR +4 contre +3 : le premier l'emporte |
+| 154 | 45 contre 63 | 21 contre 91 | DR +2 contre −3 : DR final 5 |
+| 154-155 | 58, trois fois | 63, 11, 42 | DR −1, +4, +1 |
+| 158 | 34 + 20 = 54 | 21 | succès, DR +3 |
+| 160 | — | DR −3 contre −5 | la Maladresse l'emporte, DR final +2 |
+| 172 | 10 dégâts, BE 3, PA 1 | — | perte de 6 |
+
+Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, puis 4, puis 5.
+
+### Là où le livre se tait ou se contredit
+
+- **La dizaine de « 00 »** vaut 10, puisque 00 se lit 100. Le livre ne le dit pas. Sans cette lecture, un
+  00 donnerait un bon DR avant le plafond de −1.
+- **Une valeur modifiée négative** compte pour 0 dans le DR.
+- **Les noms de difficulté** dérapent dans un exemple de la p. 162 (« Facile (+20) », « Difficile (-10) »).
+  La table p. 153 fait foi : Accessible +20, Complexe −10.
+
+## Décisions
+
+- 30/12 — David : l'errata n'est pas un supplément. Il est maintenant le champ `errata` du livre de base
+  dans `livres.json`, et `supplements.json` est vide.
+- 30/12 — David, sur les cinq questions : *« tes conseils partout »*. Donc :
+  - **Q1 · L'ordre** : le jet, l'opposition et le combat d'abord ; la magie et les prières dans un second
+    chantier.
+  - **Q2 · Les règles optionnelles** : des réglages du pilote, tous éteints au départ — DR rapide (p. 152),
+    Critiques hors combat (p. 153), Tests étendus à DR 0 (p. 155), Mort subite (p. 173). Le bonus au-delà de
+    100 % (p. 151) attend : le livre n'explique pas comment il se combine au calcul du DR.
+  - **Q3 · Le plafond d'Avantage** (p. 164) : aucun, comme la règle de base, avec le réglage prêt.
+  - **Q4 · La défense** : GM-OS la lance au poste de David pour les adversaires ; pour un PJ attaqué, David
+    la lance ou la saisit. Aucune demande ne part sur la tablette.
+  - **Q5 · L'Avantage sur les tablettes** : visible pour les PJ, au meneur seul pour les adversaires.
+- 30/12 — David : *« supprime le dossier errata »* → `supplements/errata/` (un inventaire, aucun sujet
+  retenu) est supprimé.
+
+## Le comment
+
+### Fichiers et réutilisation
+
+| Fichier | Ce qui change |
+| --- | --- |
+| `src/modules/dice/systemes/warhammer.ts` (nouveau) | Règles pures : juger un Test, opposer, localiser, choisir le Critique |
+| `src/modules/dice/systemes/degatsDeWarhammer.ts` (nouveau) | Dégâts, perte, Atouts et Défauts retenus |
+| `src/modules/dice/DescripteurDeJet.ts` | Le bloc `jet.warhammer` ; le calcul dans `preparerLeJet`, à côté de `runequest` |
+| `src/modules/dice/lectureDuPilote.ts` | Rien de prévu : à relire, il traite à part les jeux qui jugent leur dé |
+| `src/modules/session/components/fields/WarhammerAuJet.tsx` (nouveau) | Préparation et suites du jet, sur le modèle de `RuneQuestAuJet.tsx` |
+| `src/modules/session/components/fields/PanneauDeJet.tsx` | Le branchement seul : le fichier fait déjà 5 429 lignes |
+| `src/modules/combat/logic/coupsDeWarhammer.ts` (nouveau) | La perte de Points de Blessure par zone |
+| `src/modules/combat/logic/jetDuCombattant.ts` | Une ligne dans `JEUX_DU_COMBAT`, dégâts « porte-du-jeu » |
+| `src/modules/combat/components/CombatCard.tsx`, `JetDuCombattant.tsx` | L'Avantage et « Attaquer » |
+| `src/modules/forge/rules/controlesDuPilote.ts` | Les contrôles du bloc `jet.warhammer` et de ses champs |
+| `src/types/drivers.ts` | Les types de `combat.blessuresWarhammer` |
+
+**Réutilisé tel quel** : l'initiative triée et ses départages (`combat.departages`, Agilité à égalité,
+p. 156) ; le jet lancé depuis la carte (§ 267 du registre) ; les états du plateau (`statuses`).
+
+**Pourquoi une mécanique propre, et pas l'échelle `doubles`** (`degresDeReussite.ts`). Elle compte un 96 sous
+100 comme une réussite, ignore 02-05, et sa marge est la dizaine du dé : c'est l'option « DR rapide », pas
+la règle.
+
+**Pourquoi `combat.blessuresWarhammer`, et pas `combat.coupsLocalises`.** Ce champ-là est lu par toute la
+chaîne des coups de RuneQuest, avec ses sept zones et ses points de vie par zone. Warhammer a six zones et
+une seule jauge. `blessuresPendragon` est le précédent à suivre.
+
+### Données : qui lit, qui écrit
+
+- **Points de Blessure** : la jauge principale de la fiche. Une seule porte d'écriture, `handleApplyImpact`
+  (`entitySlice.ts`) ; pour un combattant autonome, le plateau, comme `coupsLocalises.ts`.
+- **Avantage** : un champ neuf du combattant (`combat/types.ts`), un seul écrivain dans `useCombatStore`.
+- **Chance, Destin, Résilience, Détermination** : des champs de la fiche. Avant T7, vérifier si
+  `descripteur.fortune` convient : il offre la relance d'un échec, mais pas le +1 DR.
+
+### Risques GM-OS
+
+- [ ] Fenêtres : hub et projecteur n'écrivent pas l'Avantage (`ecritureReserveeAuMJ`).
+- [ ] Tablettes : contexte non sûr, pas de `crypto.randomUUID` ; une tablette rechargée perd son état.
+- [ ] Caviardage : l'Avantage et les Points de Blessure d'un adversaire ne partent pas aux joueurs.
+- [ ] Sélecteur zustand : ne jamais y fabriquer un tableau.
+- [ ] Textes : clés i18n présentes ; tailles dans les deux régimes.
+- [ ] Chemin de données, ports, Échap : non concernés à ce stade.
+
+### Écran : prompt Stitch
+
+Trois états à dessiner avant T5, depuis des captures du panneau actuel : la préparation (valeur, difficulté,
+Avantage, Soutien), le verdict avec le DR en grand, et le coup (localisation, calcul, « Porter le coup »).
+Aucune interface codée avant le choix de David.
+
+### Essais
+
+`npx vitest run --maxWorkers=4 <fichiers>`, `npx tsc -b`, eslint ; un e2e tablette → poste pour C23 ;
+`npm run build` avant l'e2e.
+
+## Tâches
+
+- [ ] T0 · Réponses Q1 à Q5 reportées (fait le 30/12) ; corpus reforgé depuis le bon livre et relu sur le jet, l'opposition,
+      les dégâts et les États — préalable
+- [ ] T1 · Juger un Test : seuil, automatiques, DR, difficulté, Soutien — `warhammer.ts` — couvre C1 à C6 ·
+      essai : `warhammer.test.ts`, exemples du livre · touche src/ ⛔
+- [ ] T2 · Opposer deux Tests — `warhammer.ts` — couvre C7, C8 · essai : `warhammer.test.ts` · touche src/ ⛔
+- [ ] T3 · Localiser, compter les dégâts, reconnaître Critique et Maladresse — `degatsDeWarhammer.ts` —
+      couvre C9 à C13 · essai : `degatsDeWarhammer.test.ts` · touche src/ ⛔
+- [ ] T4 · Le bloc `jet.warhammer`, sa préparation et ses contrôles — couvre C1 à C6, C23 · essai :
+      `DescripteurDeJet.test.ts`, contrôles du pilote · touche src/ ⛔
+- [ ] T5 · Le panneau de jet, poste et tablette, après Stitch — couvre C4, C7, C23, C24 · essai :
+      `WarhammerAuJet.test.tsx`, e2e ; à essayer par David · touche src/ ⛔
+- [ ] T6 · « Attaquer », « Porter le coup », l'Avantage et la fin du Round — couvre C10, C11, C14 à C18, C22 ·
+      essai : `coupsDeWarhammer.test.ts`, carte du combattant ; à essayer par David · touche src/ ⛔
+- [ ] T7 · La Chance et les autres réserves — couvre C19 à C21 · essai : `WarhammerAuJet.test.tsx` ·
+      touche src/ ⛔
+- [ ] T8 · Les Atouts et Défauts qui changent le calcul d'un coup : Dévastatrice, Percutante, Perforante,
+      Empaleuse, Inoffensive, Pointue, Précise, Imprécise, Défensive (p. 298-299) — couvre C10, C12 · essai :
+      `degatsDeWarhammer.test.ts` · touche src/ ⛔
+- [ ] T9 · Le pilote 2.0.0, la fiche HTML, le manuel, le guide des joueurs et le cerveau — skill
+      `finir-un-pilote` — couvre C6, C25 · essai : `controlerLePilote` à zéro constat, suite complète
+
+## Analyse
+
+- 30/12 — Chaque critère a une tâche et un essai ; C24 se juge à l'écran.
+- 30/12 — Aucune question de périmètre ouverte. Les règles de T1 à T3 se lisent dans le livre : elles
+  n'attendent pas le corpus.
+- 30/12 — Les tables (Oups !, Blessures critiques) restent à relever **en image** : leur texte extrait mêle
+  les colonnes.
+- 30/12 — `git status` : aucun fichier de `src/` en cours chez l'autre agent. David : *« codex a
+  fini »*.

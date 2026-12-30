@@ -16,6 +16,12 @@ Chaque leçon a été payée une fois. Elles viennent de la mémoire de Claude (
 
 *Source : décision de David du 06/11, [registre](../../Planning/2026-08-23-chantiers-gares.md) § 220.*
 
+## Deux PDF du même livre dans un dossier
+
+Warhammer : `Livre de base.pdf` et `Warhammer 4 - Livre de base.pdf` sont deux traductions. Vingt et une fiches ont été forgées sur la mauvaise, jambes interverties comprises. Dès la **première** fiche, comparer son en-tête `sources:` au `chemin` de `livres.json`.
+
+*Source : [registre](../../Planning/2026-08-23-chantiers-gares.md) § 386, 30/12/2026.*
+
 ## Le texte extrait ment
 
 Des livres ont deux couches de texte (Blade Runner : dédoublonner) ; pypdf perd des colonnes et des encadrés (RuneQuest) ; le texte des tables mêle les colonnes (Rêve de Dragon). Une table se lit **en image** (rendre la page) avant d'être citée.

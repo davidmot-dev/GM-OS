@@ -13,7 +13,7 @@ Les pièges payés, rangés par thème. Ils vivaient dans la mémoire privée de
 - [Windows et outillage](Windows-et-outillage.md) : 8 leçons.
 - [Git et push](Git-et-push.md) : 6 leçons.
 - [Tablettes et réseau](Tablettes-et-reseau.md) : 6 leçons.
-- [Lire un livre de jeu](Lire-un-livre-de-jeu.md) : 6 leçons.
+- [Lire un livre de jeu](Lire-un-livre-de-jeu.md) : 7 leçons.
 - [Interface et stitch](Interface-et-Stitch.md) : 12 leçons.
 - [Ia, oracle et forge](IA-et-Oracle.md) : 6 leçons.
 - [Pilotes et jets](Pilotes-et-jets.md) : 9 leçons.

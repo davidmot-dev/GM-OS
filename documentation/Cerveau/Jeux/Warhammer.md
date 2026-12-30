@@ -1,0 +1,27 @@
+---
+title: Warhammer
+date: 2026-12-30
+tags: [cerveau, jeu]
+---
+
+# Warhammer
+
+> Cette page relie les références et les extractions. L'état fait foi dans le [registre](../../Planning/2026-08-23-chantiers-gares.md).
+
+## Les documents du jeu
+
+- [Références locales](../../../docs/Reference/_Warhammer/) : livre de base, PDF de sommaire, PDF d'index, fiche PJ et images.
+- [Sommaire et index en Markdown plat](../../../output/sommaires/warhammer/README.md).
+- [Spécification du jet et du combat](../../Planning/2026-12-30-warhammer-jet-et-combat.md) : critères, décisions, tâches.
+- [Note du 30/12/2026](../../Planning/2026-12-30-etat-et-reprise.md).
+
+## Dans le registre
+
+- [§ 386 · Warhammer — le jet, l'opposition et le coup porté, spécifiés — 30/12/2026](../../Planning/2026-08-23-chantiers-gares.md#386--warhammer--le-jet-lopposition-et-le-coup-porté-spécifiés--30122026).
+- [§ 383 · Warhammer — sommaire et index du livre de base — 30/12/2026](../../Planning/2026-08-23-chantiers-gares.md#383--warhammer--sommaire-et-index-du-livre-de-base--30122026).
+
+## Lecture des sources
+
+Les numéros du sommaire et de l'index sont transcrits séparément ; leurs différences imprimées ne se corrigent pas par déduction. L'extraction n'a pas établi de décalage ; le registre `docs/systems/warhammer/livres.json` le donne : page PDF = page imprimée + 2, vérifié le 30/12/2026.
+
+**Deux livres de base français sont dans le même dossier du NAS.** Celui de la table est `Livre de base.pdf` (« DR », « Tests spectaculaires »). `Warhammer 4 - Livre de base.pdf` est une autre traduction (« SL », « Oops! »), qui intervertit les jambes dans la table des localisations : ne pas forger dessus.

@@ -272,3 +272,36 @@ views:
       - type
       - jeux
       - modules
+  - type: table
+    name: Warhammer
+    filters:
+      and:
+        - jeux.contains("Warhammer")
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: Kult
+    filters:
+      and:
+        - jeux.contains("Kult")
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules
+  - type: table
+    name: Shaan
+    filters:
+      and:
+        - jeux.contains("Shaan")
+    order:
+      - file.name
+      - date
+      - type
+      - jeux
+      - modules

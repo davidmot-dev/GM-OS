@@ -1,0 +1,43 @@
+---
+title: "État et reprise — 30/12/2026"
+date: 2026-12-30
+type: note-du-jour
+jeux: ["Warhammer", "Kult", "Shaan"]
+modules: []
+---
+
+# État et reprise — 30/12/2026
+
+## Production de la session
+
+David demande à GM-OS Studio de construire les index et tables des matières depuis `docs/Reference/_Warhammer`.
+Le [registre §383](2026-08-23-chantiers-gares.md#383--warhammer--sommaire-et-index-du-livre-de-base--30122026) consigne la livraison : **384 entrées de sommaire**, dont 12 titres de chapitres sans page, et **1 267 entrées d'index**.
+
+[Livraison et méthode](../../output/sommaires/warhammer/README.md), deux Markdown UTF-8 plats et rapport JSON.
+Sources : les trois pages du PDF TOC et les six pages du PDF Index, inspectées visuellement dans l'ordre des colonnes ; 33 colonnes contrôlées, titres coupés réunis, numéros et différences des sources conservés. Chaque ligne source est comptabilisée. Les empreintes des quatre PDF restent identiques.
+
+## Reprendre
+
+La demande d'extraction est traitée. Les fichiers de sortie restent dans `output/`, exclu de Git ; ils ne sont pas intégrés à un pilote ou à l'Oracle. La préparation d'un pilote Warhammer n'a pas été demandée. Aucun changement dans `src/`, `electron/`, les références, les exports ou les données personnelles ; aucun paquet, service ou Git d'écriture.
+
+La [note précédente](2026-12-28-etat-et-reprise.md) et le registre conservent les autres chantiers. La modification préexistante de `2026-12-05-clock-os-instruments-par-pilote.md` n'appartient pas à cette session.
+
+## Points à conserver
+
+Le sommaire et l'index comportent des différences imprimées : ne pas les harmoniser. Les numéros sont ceux du livre, sans calcul de décalage PDF. Python est disponible via `C:/Users/david/AppData/Local/Python/pythoncore-3.14-64/python.exe` ; l'alias WindowsApps échoue dans le bac à sable. `pypdf` et le rendu Node `pdf-parse` étaient déjà installés.
+
+## Suite — Kult : Divinité Perdue
+
+Même demande de David pour `docs/Reference/_Kult`, atelier sommaire de GM-OS Studio : [registre §384](2026-08-23-chantiers-gares.md#384--kult--sommaire-et-index-de-divinité-perdue--30122026), [livraison](../../output/sommaires/kult/README.md). **202 entrées de sommaire** (199 paginées, trois titres de livres sans page) et **625 entrées d'index**, deux Markdown UTF-8 plats. Huit pages vues, vingt colonnes contrôlées, premières et dernières entrées relevées ; toutes les lignes sources comptabilisées. Numéros éloignés de leurs titres réassociés visuellement, listes de pages coupées réunies, espaces parasites et titre GAÏA rétablis d'après les images. Graphie imprimée « mis influents » conservée. Empreintes des cinq PDF inchangées. Préparation et rendus dans `output/gmos-studio/kult/sommaires-index/`, fichiers dans `output/sommaires/kult/`, hors Git. Pages du cerveau créées pour relier ces préparations ; aucune intégration d'un pilote ou de son corpus demandée ou effectuée.
+
+## Suite — Shaan Renaissance : Manuel d’itinérance
+
+David demande les index et tables des matières depuis `docs/Reference/_Shaan` : [registre §385](2026-08-23-chantiers-gares.md#385--shaan--sommaire-et-index-du-manuel-ditinérance--30122026), [livraison](../../output/sommaires/shaan/README.md). **216 entrées de sommaire** et **98 entrées d’index**, en Markdown UTF-8 plat. Le PDF nommé TOC contient deux pages de sommaire et quatre pages de glossaire : l’index reprend les termes et renvois de ce glossaire, sans ses définitions. Six pages vues, dix-huit colonnes contrôlées ; couche OCR réordonnée par coordonnées, seize bandeaux de chapitres et leurs pages repris sur l’image, page 242 du bandeau Les Acquis rétablie, erreurs OCR corrigées selon les images. Différences entre sommaire et glossaire conservées. Empreintes des cinq PDF inchangées. Fichiers dans `output/sommaires/shaan/`, préparation et rendus dans `output/gmos-studio/shaan/sommaires-index/`, hors Git. Aucune intégration d’un pilote ou du corpus ; aucun paquet, service ou Git d’écriture.
+
+## Suite — Warhammer : la spécification du jet et du combat (Claude Code)
+
+David : *« oui, écris la spécification et déplace l'errata »*. [Registre § 386](2026-08-23-chantiers-gares.md#386--warhammer--le-jet-lopposition-et-le-coup-porté-spécifiés--30122026), [spécification](2026-12-30-warhammer-jet-et-combat.md), décisions prises (*« tes conseils partout »*), rien de codé. L'errata est rattaché au livre de base dans `livres.json`.
+
+**Par quoi reprendre** : reforger le corpus depuis `Livre de base.pdf` ; côté code, T1 (`src/modules/dice/systemes/warhammer.ts`), après « GM-OS tourne-t-il ? ».
+
+**À ne pas repayer** : deux PDF du même livre, aux noms presque égaux. Comparer le `sources:` de la première fiche forgée au `chemin` de `livres.json` avant de forger la suite. Le « é » du dossier du NAS est en deux caractères (`e` + U+0301) : un chemin retapé au clavier échoue, le copier depuis `livres.json`.
