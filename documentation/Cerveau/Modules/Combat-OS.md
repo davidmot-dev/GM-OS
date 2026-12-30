@@ -64,6 +64,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - La densité de l'interface n'est calibrée que sur le combat (axe N.3).
 - Arkeos : le Meneur ne lance jamais. Le geste `affrontement` (`AffrontementDArkeos.tsx`) fait miser le héros visé contre le Danger, qui est la jauge de l'adversaire ; un héros lié se lit sur sa fiche, pas sur ses `hp`.
 - Warhammer : l'Avantage vit sur le combattant (`warhammer`), pas sur la fiche ; il disparaît avec le combat. Perdre un Point de Blessure ou recevoir un État le ramène à 0 : ne pas l'écrire ailleurs que dans `useCombatStore`.
+- `auSol` n'est posé qu'à l'envoi vers les joueurs (`annoncerQuiEstAuSol`), pas dans `useCombatStore` : au poste, lire `raisonDEtreAuSol`.
 - À 0, un jeu peut ne pas tuer (Warhammer : À Terre). `DecesAuJournal.ts` le sait ; la carte, elle, barre encore le combattant.
 
 ## Toutes ses notes

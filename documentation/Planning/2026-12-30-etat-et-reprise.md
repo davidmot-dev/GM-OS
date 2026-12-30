@@ -56,7 +56,9 @@ T6 : le coup (`CoupDeWarhammer.tsx`, `porterUnCoupDeWarhammer.ts`), l'Avantage, 
 
 **Par quoi reprendre** : T7 (Chance, Destin, Résilience, Détermination), après « GM-OS tourne-t-il ? ». Premier geste : lire `descripteur.fortune` et dire s'il convient, il offre la relance d'un échec mais pas le +1 DR. Le pilote n'est pas encore créé ; son bloc est dans la spécification.
 
-**À trancher par David** : les tablettes reçoivent les points de vie et la fiche des adversaires du combat, dans tous les jeux (registre § 1 bis).
+Les tablettes ne reçoivent plus les points de vie ni la fiche des adversaires, dans tous les jeux (`sansLaFicheAdverse`, registre § 1 bis).
+
+**À trancher par David** : les PNJ cachés aux joueurs partent encore vers les tablettes avec leur nom et leur description, sans être affichés (même entrée du registre).
 
 **À ne pas repayer** : un nouveau jeu qui nomme ses résultats doit passer par `resultatVenuDeLaTablette.ts`, qui jette tout libellé inconnu sans rien dire. Et le titre d'un jet au journal est le nom de sa **composante** : un jeu qui n'en a qu'une, « Test », doit prendre le nom du champ (`nomAuSeuil`).
 

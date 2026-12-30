@@ -445,8 +445,16 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
-**30/12/2026 — Tablettes : les adversaires du combat y arrivent entiers.** À trancher par David. Ancien, commun à tous les jeux.
-- À chaque changement du combat, la voie rapide (`syncFast('combat')`, `useNexusSynchronizer.ts`) envoie les combattants
+**30/12/2026 — Tablettes : les adversaires du combat y arrivaient entiers.** ✅ Corrigé le 30/12/2026 (accord de David,
+« oui, commite tout »). Ancien, commun à tous les jeux.
+- **Ce qui a changé** : `sansLaFicheAdverse` (`caviardageDesJoueurs.ts`) retire d'un combattant qui n'est pas un PJ ses points
+  de vie, sa fiche, ses résistances et sa dernière attaque, par les deux voies. Les horloges, les cases et les blessures
+  restent : l'écran d'initiative les montre. La liste des PNJ de la campagne partait elle aussi avec les fiches ; elle les perd.
+- RuneQuest lisait la fiche adverse sur la tablette pour ses +40 % contre une cible au sol : le poste l'annonce désormais
+  par `auSol` (`annoncerQuiEstAuSol`, `ficheDesCombattants.ts`).
+- **Reste, à trancher par David** : les PNJ non visibles des joueurs (`isVisibleByPlayers` faux) partent encore avec leur
+  nom, leur description et leurs relations. Aucun écran ne les affiche.
+- *Constat d'origine :* à chaque changement du combat, la voie rapide (`syncFast('combat')`, `useNexusSynchronizer.ts`) envoie les combattants
   tels quels. `caviarderPourLesJoueurs` retire les cachés, les notes du meneur et l'Avantage de Warhammer, mais laisse les
   points de vie et la fiche (`sheetData`) des adversaires. La synchronisation complète envoie les points de vie, pas la fiche.
 - Le suivi du combat de la tablette (`HubCombatTracker.tsx`) n'en affiche rien : il faut fouiller les données reçues.

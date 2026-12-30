@@ -69,6 +69,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 ## Les pièges
 
 - Un champ du combattant réservé au meneur se retire dans `caviarderPourLesJoueurs` : la voie rapide du combat envoie sinon le combattant entier (§ 1 bis du registre, 30/12/2026).
+- La fiche d'un adversaire n'arrive plus sur la tablette. Une règle qui en a besoin reçoit sa **réponse** du poste, comme `auSol` pour RuneQuest, jamais la fiche ; sinon elle se tait sans erreur.
 - « ✓ Jet reçu » ne s'annonce pas : la bannière couvrait le résultat du joueur (`useNotificationDeMessage.ts`, § 1 bis, 30/12/2026).
 - Les deux ports, le contexte non sûr et le rechargement par Vite : [tablettes et réseau](../Lecons/Tablettes-et-reseau.md).
 - Les tablettes suivent le thème du PC ; le matériel est hétéroclite (de 360 à 1 180 px) (décision du 04/10, [registre](../../Planning/2026-08-23-chantiers-gares.md) § 123).

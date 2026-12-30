@@ -12,6 +12,8 @@ vi.mock('../../../voice/useVoiceStore', () => ({
 
 import PanneauDeJet from './PanneauDeJet';
 import { useCombatStore } from '../../../combat/useCombatStore';
+import { annoncerQuiEstAuSol } from '../../../combat/ficheDesCombattants';
+import { caviarderPourLesJoueurs } from '../../../remote/logic/caviardageDesJoueurs';
 import { useSessionOSStore } from '../../useSessionOSStore';
 import type { Combatant } from '../../../combat/types';
 import type { DescripteurDeJet } from '../../../dice/DescripteurDeJet';
@@ -97,6 +99,17 @@ describe('au sol, depuis la fiche du personnage (§ 317, p. 147)', () => {
         const jet = preparer(SAINE);
         expect(jet.auSol()).toBeNull();
         expect(jet.cibleAuSol()!.textContent).toBe('Cible au solBroo est au sol : +40 % pour qui l’attaque (p. 147).');
+        expect(jet.composition()).toContain('Épée large 65 % + 40 cible au sol');
+    });
+
+    it('sur la tablette, la fiche de la cible n’arrive pas : le poste dit qu’elle est au sol (30/12/2026)', () => {
+        const regle = PILOTE.combat.coupsLocalises as never;
+        const annonces = annoncerQuiEstAuSol([vasana, broo(5)], regle);
+        expect(annonces.map(c => c.auSol)).toEqual([undefined, true]);
+        expect(annoncerQuiEstAuSol([broo(0)], regle)[0].auSol).toBeUndefined();
+        useCombatStore.setState({ combatants: caviarderPourLesJoueurs({ combat: { combatants: annonces, currentTurnIdx: 0 } }).combat.combatants });
+        const jet = preparer(SAINE);
+        expect(useCombatStore.getState().combatants[1]).not.toHaveProperty('sheetData');
         expect(jet.composition()).toContain('Épée large 65 % + 40 cible au sol');
     });
 

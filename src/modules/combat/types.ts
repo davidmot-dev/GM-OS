@@ -137,4 +137,9 @@ export interface Combatant {
      * représente plusieurs, au Choc commun. Voir `logic/sbiresEtHordes.ts`.
      */
     horde?: import('./logic/sbiresEtHordes').Horde;
+    /**
+     * **Au sol**, dit à la table à la place de la fiche de l'adversaire, qui n'y part plus (30/12/2026) :
+     * RuneQuest donne +40 % contre lui (p. 147). Posé à l'émission par `annoncerQuiEstAuSol`, jamais gardé.
+     */
+    auSol?: true;
 }

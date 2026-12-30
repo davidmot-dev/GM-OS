@@ -146,10 +146,24 @@ interface CombattantLu { isPlayer?: boolean; statuses?: { name?: unknown }[] }
 export const estCacheAuxJoueurs = (c: CombattantLu): boolean =>
     !c?.isPlayer && !!c?.statuses?.some(s => typeof s?.name === 'string' && STATUTS_QUI_CACHENT.includes(s.name.toLowerCase()));
 
-/** L'Avantage d'un adversaire de Warhammer reste au meneur (décision de David, 30/12/2026) ; celui d'un PJ se voit. */
-function sansLAvantageAdverse(c: unknown): unknown {
-    if (!c || typeof c !== 'object' || (c as CombattantLu).isPlayer || !('warhammer' in c)) return c;
-    const { warhammer: _reserve, ...reste } = c as Record<string, unknown>;
+/**
+ * **La fiche d'un adversaire reste au meneur** — 30/12/2026, accord de David, tous jeux. Aucun écran de la
+ * table n'affichait ses points de vie ni sa fiche, mais ils y étaient déposés : par la voie rapide du
+ * combat, et par la liste des PNJ de la synchronisation complète. L'Avantage de Warhammer en est
+ * (décision Q5) : celui d'un PJ se voit, celui d'un adversaire non.
+ */
+const FICHE_DU_COMBATTANT = new Set(['hp', 'hpMax', 'sheetData', 'extraStats', 'resistances', 'vulnerabilities', 'immunities',
+    'derniereAttaque', 'origineFabriquee', 'origineDuLivre', 'warhammer']);
+const FICHE_DU_PNJ = new Set(['hp', 'maxHp', 'ac', 'speed', 'initiative', 'sheetData', 'healthSystem', 'reserveDeTransformation']);
+
+const sansCesClefs = (objet: object, clefs: ReadonlySet<string>): Record<string, unknown> =>
+    Object.fromEntries(Object.entries(objet).filter(([cle]) => !clefs.has(cle)));
+
+function sansLaFicheAdverse(c: unknown): unknown {
+    if (!c || typeof c !== 'object' || (c as CombattantLu).isPlayer) return c;
+    const reste = sansCesClefs(c, FICHE_DU_COMBATTANT);
+    // Horloge, cases, blessures : l'écran d'initiative les montre. Des points de vie, il ne dit rien (`abregerLaSante`).
+    if ((reste.healthSystem as { type?: unknown } | undefined)?.type === 'hp') delete reste.healthSystem;
     return reste;
 }
 
@@ -166,7 +180,7 @@ function combatPourLesJoueurs(combat: unknown): unknown {
     const { combatants, currentTurnIdx } = combat as { combatants?: unknown; currentTurnIdx?: unknown };
     if (!Array.isArray(combatants)) return combat;
     const visibles = combatants.filter(c => !estCacheAuxJoueurs(c as CombattantLu));
-    const suite: Record<string, unknown> = { ...combat, combatants: visibles.map(sansLAvantageAdverse) };
+    const suite: Record<string, unknown> = { ...combat, combatants: visibles.map(sansLaFicheAdverse) };
     if (typeof currentTurnIdx === 'number') {
         const actif = combatants[currentTurnIdx];
         suite.currentTurnIdx = actif === undefined ? currentTurnIdx : visibles.indexOf(actif);
@@ -201,7 +215,7 @@ export function caviarderPourLesJoueurs<T>(charge: T, lecteur?: string | null, c
 
     if ('combat' in racine) racine.combat = combatPourLesJoueurs(racine.combat);
 
-    const session = racine.session as { sessions?: unknown; clues?: unknown } | undefined;
+    const session = racine.session as { sessions?: unknown; clues?: unknown; entities?: unknown } | undefined;
     if (session && typeof session === 'object') {
         const suivante: Record<string, unknown> = { ...session };
         // Les avis de séance laissés par les joueurs ne repartent pas vers les autres.
@@ -219,6 +233,9 @@ export function caviarderPourLesJoueurs<T>(charge: T, lecteur?: string | null, c
         */
         if (Array.isArray(session.clues)) {
             suivante.clues = indicesPourLeLecteur(session.clues as { isRevealed?: unknown; connuDe?: unknown }[], lecteur);
+        }
+        if (Array.isArray(session.entities)) {
+            suivante.entities = session.entities.map(e => (e && typeof e === 'object' ? sansCesClefs(e, FICHE_DU_PNJ) : e));
         }
         racine.session = suivante;
     }

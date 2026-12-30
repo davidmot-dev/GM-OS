@@ -7,6 +7,8 @@ import { champDeSantePrincipale, maximumDeLaJauge, santeDeLaFicheDuCombattant, v
 import { ajouterLeChoc } from './logic/dommagesDeTorg';
 import { campDe, type Camp } from './logic/OrdreDuTour';
 import { alignerLaFicheDeTraveller } from './logic/physiqueDeTraveller';
+import { raisonDEtreAuSol } from './blessuresQuiDurent';
+import type { RegleDesCoupsLocalises } from './logic/coupsDeRuneQuest';
 
 /**
  * **Lire et écrire la fiche d'un combattant, par le chemin de son porteur** —
@@ -101,4 +103,9 @@ export function ajusterLeChocDuCamp(camp: Camp, delta: number, reveiller = false
         dits.push(`${c.name} : Choc ${actuel} → ${choc.valeur}${choc.ko ? ' — KO' : ''}`);
     }
     return dits;
+}
+
+/** Dit à la table quels adversaires sont au sol : leur fiche n'y part plus (`caviardageDesJoueurs.ts`). */
+export function annoncerQuiEstAuSol(combattants: readonly Combatant[], regle: RegleDesCoupsLocalises | undefined): Combatant[] {
+    return combattants.map(c => (regle && !c.isPlayer && raisonDEtreAuSol(regle, valeursDuCombattant(c)) ? { ...c, auSol: true as const } : c));
 }

@@ -324,7 +324,7 @@ joueur l'écrire, le bloc devra la lire.
 - [x] Fenêtres : hub et projecteur n'écrivent pas l'Avantage ; il vit dans `useCombatStore`, déjà réservé au meneur.
 - [x] Tablettes : aucun code de T6 n'y écrit ; contexte non sûr, pas de `crypto.randomUUID` ; une tablette rechargée perd son état.
 - [x] Caviardage : l'Avantage d'un adversaire ne part pas aux joueurs, ni par la voie rapide ni par la complète. Ses
-      Points de Blessure partent, comme pour tous les jeux : constat au § 1 bis du registre, à trancher par David.
+      Points de Blessure et sa fiche non plus, depuis le 30/12 et pour tous les jeux (registre § 1 bis).
 - [x] Sélecteur zustand : ne jamais y fabriquer un tableau.
 - [x] Textes : clés i18n présentes ; tailles dans les deux régimes.
 - [ ] Chemin de données, ports, Échap : non concernés à ce stade.

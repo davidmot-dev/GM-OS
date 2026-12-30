@@ -1247,7 +1247,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         ? combattantsDuPlateau.find(c => c.id === combattantRQ.targetId) : undefined;
     const auSolDuJet = runequestDuCombattant?.auSol ?? (combattantRQ && raisonDuSolRQ ? { nom: combattantRQ.name, raison: raisonDuSolRQ } : undefined);
     const cibleAuSolDuJet = runequestDuCombattant?.cibleAuSol
-        ?? (porteurDeLaCibleRQ && raisonDEtreAuSol(coupsLocalisesRQ, valeursDuCombattant(porteurDeLaCibleRQ)) ? porteurDeLaCibleRQ.name : undefined);
+        ?? (porteurDeLaCibleRQ && (porteurDeLaCibleRQ.auSol || raisonDEtreAuSol(coupsLocalisesRQ, valeursDuCombattant(porteurDeLaCibleRQ))) ? porteurDeLaCibleRQ.name : undefined);
     const auSolRuneQuest = auSolDuJet?.raison;
     const cibleAuSolRuneQuest = cibleAuSolDuJet;
     const jet = useMemo(

@@ -33,6 +33,7 @@ import { useOrdreDuTourStore } from '../../combat/useOrdreDuTourStore';
 import { effetsDuRound } from '../../combat/logic/paquetDAction';
 import { filDuLecteur } from '../../../../electron/destinatairesDesMessages';
 import { caviarderPourLesJoueurs, champsDuMeneur } from '../logic/caviardageDesJoueurs';
+import { annoncerQuiEstAuSol } from '../../combat/ficheDesCombattants';
 
 /**
  * Les champs des sections réservées au meneur, lus dans le magasin (PRV-02, 09/12) : la charge
@@ -100,7 +101,7 @@ export const useNexusSynchronizer = (isMainPC: boolean) => {
                 // pour l'horloge : sans lui, un destinataire qui ne recevrait que ce
                 // segment garderait indéfiniment son ancien état de projection.
                 payload.combat = {
-                    combatants: s.combatants,
+                    combatants: annoncerQuiEstAuSol(s.combatants, useSessionOSStore.getState().getActiveDriver()?.combat?.coupsLocalises),
                     currentTurnIdx: s.currentTurnIdx,
                     round: s.round,
                     isCombatProjected: s.isCombatProjected,
@@ -340,11 +341,15 @@ export const useNexusSynchronizer = (isMainPC: boolean) => {
               l'indice du tour — le filtre d'ici le laissait sur la liste complète (essai T15 sur
               la Fire, 25/11/2026).
             */
-            const resolvedCombatants = await Promise.all(combatStore.combatants.map(async (c) => ({
+            const resolvedCombatants = await Promise.all(annoncerQuiEstAuSol(combatStore.combatants, freshSessionOS.getActiveDriver?.()?.combat?.coupsLocalises).map(async (c) => ({
                 id: c.id, name: c.name, hp: c.hp, hpMax: c.hpMax, init: c.init, isPlayer: c.isPlayer, faction: c.faction,
                 healthSystem: c.healthSystem, avatar: await resolveToSendableUrl(c.avatar || ''), statuses: c.statuses,
-                // Warhammer (30/12/2026) : l'Avantage d'un PJ, et de quel personnage — sa tablette le compte dans son Test.
-                ...(c.isPlayer && c.warhammer ? { warhammer: c.warhammer, sourcePlayerId: c.sourcePlayerId } : {}),
+                /*
+                  De quel personnage et qui il vise : sa tablette y lit l'Avantage de Warhammer et la cible au sol
+                  de RuneQuest (30/12/2026). La voie rapide les portait, cette copie-ci les effaçait.
+                */
+                ...(c.isPlayer ? { sourcePlayerId: c.sourcePlayerId, targetId: c.targetId, ...(c.warhammer ? { warhammer: c.warhammer } : {}) } : {}),
+                ...(c.auSol ? { auSol: c.auSol } : {}),
             })));
 
             // 4. SESSION & NOTES

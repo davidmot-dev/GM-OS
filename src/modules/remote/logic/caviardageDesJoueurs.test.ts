@@ -125,11 +125,12 @@ describe('les contacts de Crimes', () => {
     const fiche = { contacts_0_name: 'Goron', contacts_0_rating: 3, contacts_0_appels: 1, contacts_0_influence: 2,
         contacts_7_rating: 1, physique: 5 };
     const charge = { session: { players: [{ id: 'p-1', characters: [{ id: 'jet', sheetData: fiche }] }], entities: [{ id: 'pnj', sheetData: fiche }] } };
+    const fiches = (c: typeof charge) => [c.session.players[0].characters[0].sheetData];
     it('la loyauté et les appels ne partent pas ; le nom, l’influence et le reste de la fiche, si', () => {
         const avant = structuredClone(charge);
         for (const lecteur of [undefined, 'jet', null]) {
             const c = caviarderPourLesJoueurs(charge, lecteur);
-            for (const sheet of [c.session.players[0].characters[0].sheetData, c.session.entities[0].sheetData]) {
+            for (const sheet of fiches(c)) {
                 expect(sheet).not.toHaveProperty('contacts_0_rating');
                 expect(sheet).not.toHaveProperty('contacts_0_appels');
                 expect(sheet).not.toHaveProperty('contacts_7_rating');
@@ -170,6 +171,23 @@ describe('le combat de la table', () => {
         expect(table.combatants[1]).not.toHaveProperty('warhammer');
         expect(table.currentTurnIdx).toBe(1);
         expect(plateau[1]).toHaveProperty('warhammer.avantage', 1);
+    });
+
+    it('la fiche et les points de vie d’un adversaire restent au meneur, ceux d’un PJ partent (30/12/2026)', () => {
+        const hp = { type: 'hp', data: { current: 3, max: 11 }, state: 'healthy' };
+        const horloge = { type: 'clocks', data: { filled: 1, segments: 4 }, state: 'healthy' };
+        const plateau = [
+            { id: 'pj', isPlayer: true, statuses: [], hp: 9, hpMax: 12, healthSystem: hp, sheetData: { cc: 45 }, targetId: 'garde' },
+            { id: 'garde', name: 'Garde', isPlayer: false, statuses: [], hp: 3, hpMax: 11, healthSystem: hp, sheetData: { cc: 35 }, extraStats: {}, auSol: true, desincarne: true },
+            { id: 'boss', isPlayer: false, statuses: [], healthSystem: horloge },
+        ];
+        const charge = { combat: { combatants: plateau, currentTurnIdx: 0 }, session: { entities: [{ id: 'e', name: 'Garde', description: 'Un garde', hp: 3, maxHp: 11, healthSystem: hp, sheetData: { cc: 35 } }] } };
+        const table = caviarderPourLesJoueurs(charge);
+        expect(table.combat.combatants[0]).toEqual(plateau[0]);
+        expect(table.combat.combatants[1]).toEqual({ id: 'garde', name: 'Garde', isPlayer: false, statuses: [], auSol: true, desincarne: true });
+        expect(table.combat.combatants[2]).toEqual(plateau[2]);
+        expect(table.session.entities).toEqual([{ id: 'e', name: 'Garde', description: 'Un garde' }]);
+        expect(plateau[1]).toHaveProperty('sheetData.cc', 35);
     });
 
     it('la voie rapide, sans indice ni liste, passe sans se briser ; la copie du meneur reste entière', () => {
