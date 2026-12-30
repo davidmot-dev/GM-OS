@@ -46,6 +46,10 @@ T3 ensuite : `src/modules/dice/systemes/degatsDeWarhammer.ts` (localisation, dé
 
 T3 bis : les cinq tables du combat dans `databases/tables/Warhammer/`, et `tablesDeWarhammer.ts`.
 
-**Par quoi reprendre** : T4, le bloc `jet.warhammer`, après « GM-OS tourne-t-il ? ».
+T4 : le bloc `jet.warhammer` (`src/modules/dice/systemes/jetDeWarhammer.ts`), ses contrôles dans la Forge, branché au panneau, à la tablette et au pupitre.
 
-**À ne pas repayer** : deux PDF du même livre, aux noms presque égaux. Comparer le `sources:` de la première fiche forgée au `chemin` de `livres.json` avant de forger la suite. Le « é » du dossier du NAS est en deux caractères (`e` + U+0301) : un chemin retapé au clavier échoue, le copier depuis `livres.json`.
+**Par quoi reprendre** : T5, les maquettes Stitch du panneau (préparation, verdict, coup), puis le choix de David.
+
+**À ne pas repayer** : un nouveau jeu qui nomme ses résultats doit passer par `resultatVenuDeLaTablette.ts`, qui jette tout libellé inconnu sans rien dire.
+
+Encore : deux PDF du même livre, aux noms presque égaux. Comparer le `sources:` de la première fiche forgée au `chemin` de `livres.json` avant de forger la suite. Le « é » du dossier du NAS est en deux caractères (`e` + U+0301) : un chemin retapé au clavier échoue, le copier depuis `livres.json`.

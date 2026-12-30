@@ -26,6 +26,11 @@ describe('un résultat venu de la tablette', () => {
         expect(lireLeResultatDeLaTablette({ ...BON, degre: 'echec-total', libelleDuDegre: 'Réussite critique' })!.resultat.libelleDuDegre).toBeUndefined();
     });
 
+    it('conserve les mots de Warhammer, du bon côté seulement (C23, 30/12/2026)', () => {
+        expect(lireLeResultatDeLaTablette({ ...BON, degre: 'reussite-normale', libelleDuDegre: 'Succès Impressionnant' })!.resultat.libelleDuDegre).toBe('Succès Impressionnant');
+        expect(lireLeResultatDeLaTablette({ ...BON, degre: 'echec-normal', libelleDuDegre: 'Succès Impressionnant' })!.resultat.libelleDuDegre).toBeUndefined();
+    });
+
     it('jette ce qu’il n’attend pas', () => {
         const lu = lireLeResultatDeLaTablette({
             ...BON, degre: 'triomphe-absolu', total: 'beaucoup', pirate: true,

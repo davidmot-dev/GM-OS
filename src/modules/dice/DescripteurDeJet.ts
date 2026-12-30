@@ -39,6 +39,7 @@ import { effetsRiggingShadowrun } from './systemes/riggingDeShadowrun';
 import { MECANIQUES_DE_CIBLE, type NomDeMecanique } from './systemes';
 import type { EchelleDuJet } from './degresDeReussite';
 import { bornerLesChances, echelleDeDeltaGreen, MULTIPLICATEUR_DE_CARACTERISTIQUE } from './systemes/deltaGreen';
+import { CHOIX_DE_WARHAMMER, calculerWarhammer, lireLeScore, type CalculDeWarhammer, type ChoixDeWarhammer } from './systemes/jetDeWarhammer';
 import {
     facesDuNiveau, composerLaPoignee,
     type NomDEchelle, type DeEchelonne, type ModificateurDeDes,
@@ -584,6 +585,13 @@ export interface DescripteurDeJet {
      */
     deltaGreen?: import('./systemes/deltaGreen').RegleDeDeltaGreen;
     /**
+     * **Warhammer, 4e édition** — 30/12/2026 (`systemes/jetDeWarhammer.ts`) : le d100 sous la
+     * Compétence ou la Caractéristique, après difficulté, Avantage et Soutien ; 01-05 réussit
+     * toujours, 96-00 échoue toujours ; le résultat se dit en Degrés de Réussite (p. 149-155). Une
+     * Compétence de Base vide se teste sur sa Caractéristique, une Avancée vide ne se tente pas (p. 118).
+     */
+    warhammer?: import('./systemes/jetDeWarhammer').RegleDeWarhammer;
+    /**
      * **RuneQuest** — 2026-10-30 (`systemes/runequest.ts`) : le d100 sous l'aptitude
      * gradue en cinq niveaux lus sur les chances MODIFIÉES (critique au vingtième,
      * spéciale au cinquième, échec critique dans les 5 % des chances d'échec),
@@ -688,6 +696,8 @@ export interface ChoixDuJoueur {
     nephilim?: ChoixDeNephilim;
     /** Ce que le panneau règle pour RuneQuest (`DescripteurDeJet.runequest`) ; absent : un jet sans modificateur. */
     runequest?: Partial<ChoixDeRuneQuest>;
+    /** Ce que le panneau règle pour Warhammer (`DescripteurDeJet.warhammer`) ; absent : Intermédiaire, sans aide. */
+    warhammer?: Partial<ChoixDeWarhammer>;
     /** Ce que le panneau règle pour Degenesis (`DescripteurDeJet.degenesis`) : modificateurs en dés, Égo dépensé. */
     degenesis?: Partial<ChoixDeDegenesis>;
     /** Ce que le panneau règle pour Vampire (`DescripteurDeJet.vampire`) : spécialité, dés du conteur, jet de jauge. */
@@ -804,6 +814,8 @@ export interface JetPrepare {
     echelle?: EchelleDuJet;
     /** RuneQuest : le mode du test, les chances modifiées et l'aptitude adverse réduite. */
     runequest?: CalculDeRuneQuest;
+    /** Warhammer : le score nu — celui qui départage une opposition — et ce qui l'a modifié. */
+    warhammer?: CalculDeWarhammer;
     /** Degenesis : la valeur d'action modifiée, les dés lancés et les succès d'office. */
     degenesis?: ReserveDeDegenesis;
     /** Le groupement de Vampire et ses dés de Soif (`DescripteurDeJet.vampire`). */
@@ -1133,6 +1145,21 @@ export function preparerLeJet(
     const avertissements: string[] = [];
     const remarques: string[] = [];
 
+    /*
+      **Warhammer** (30/12/2026) : le champ d'une Compétence porte ses Augmentations, et une case vide
+      n'est pas une absence — la Compétence de Base se teste alors sur sa Caractéristique, l'Avancée ne
+      se tente pas (p. 118). L'addition générique aurait lancé sous 4 au lieu de 34, ou refusé la case
+      vide ; elle lit donc ce score-là à la place du champ.
+    */
+    const regleWarhammer = descripteur.sens === 'sous-ou-egal' && !descripteur.cible && !descripteur.desEchelonnes
+        ? descripteur.warhammer : undefined;
+    const champWarhammer = regleWarhammer && choix.champs[descripteur.seuil?.[0]?.id ?? ''];
+    const scoreWarhammer = regleWarhammer && champWarhammer
+        ? lireLeScore(regleWarhammer, champWarhammer, valeursDeLaFiche,
+            Object.fromEntries((sections ?? []).flatMap(s => s.fields).map(f => [f.id, f.libelleSur && String(valeursDeLaFiche[f.libelleSur] ?? '').trim() || f.label])))
+        : null;
+    if (scoreWarhammer?.refus) avertissements.push(scoreWarhammer.refus);
+
     /**
      * Additionne une liste de composantes lues sur la fiche.
      *
@@ -1205,7 +1232,8 @@ export function preparerLeJet(
                 if (!composante.facultative && !auto) avertissements.push(`${composante.label} : aucun champ retenu.`);
                 continue;
             }
-            const lu = lireLeChamp(valeursDeLaFiche, champ);
+            const lu = scoreWarhammer?.champ === champ
+                ? { valeur: scoreWarhammer.score ?? 0 } : lireLeChamp(valeursDeLaFiche, champ);
             if (lu.valeur === null) {
                 if (lu.cause === 'absent') {
                     // Le cas exact que le contrôle de cohérence attrape sur le
@@ -1388,6 +1416,22 @@ export function preparerLeJet(
     }
 
     /*
+      **Warhammer** (30/12/2026) : la difficulté, l'Avantage et le Soutien s'ajoutent au score, puis
+      l'échelle porte les deux bornes automatiques. Posée ICI, comme RuneQuest, pour que le poste et
+      la tablette jugent le même dé de la même façon.
+    */
+    let warhammer: CalculDeWarhammer | undefined;
+    if (regleWarhammer && composantes.length > 0 && !scoreWarhammer?.refus) {
+        const score = scoreWarhammer?.score ?? composantes[0].valeur;
+        warhammer = calculerWarhammer(regleWarhammer, { ...(scoreWarhammer ?? { champ: composantes[0].champ }), score },
+            { ...CHOIX_DE_WARHAMMER, ...choix.warhammer }, valeursDeLaFiche);
+        seuil = warhammer.valeur;
+        echelle = warhammer.echelle;
+        explicationDuSeuil = warhammer.explication;
+        remarques.push(...warhammer.remarques);
+    }
+
+    /*
       **Le seuil que le meneur déplace** (Symbaroum, 2026-10-22). Seulement sur
       un seuil additionné qu'on jette dessous : une cible a sa colonne, Torg et
       NOC leur difficulté, et sur un jeu qui compte « au-dessus » ajouter au
@@ -1421,7 +1465,7 @@ export function preparerLeJet(
     const regle = descripteur.modificateurDuSeuil;
     let modificationDuSeuil: JetPrepare['modificationDuSeuil'];
     if (regle && descripteur.sens === 'sous-ou-egal' && composantes.length > 0
-        && !descripteur.cible && !descripteur.desEchelonnes && !descripteur.tableDeBonus && !descripteur.destin && !runequest) {
+        && !descripteur.cible && !descripteur.desEchelonnes && !descripteur.tableDeBonus && !descripteur.destin && !runequest && !regleWarhammer) {
         const demande = choix.modificateurDuSeuil ?? regle.defaut;
         const situation = Math.min(regle.max, Math.max(regle.min, demande));
         if (situation !== demande) remarques.push(`Modificateur ramené entre ${regle.min} et ${regle.max}.`);
@@ -1761,6 +1805,7 @@ export function preparerLeJet(
         ...(garde ? { garde } : {}),
         ...(nephilim ? { nephilim } : {}),
         ...(runequest ? { runequest } : {}),
+        ...(warhammer ? { warhammer } : {}),
         ...(degenesis ? { degenesis } : {}),
         ...(vampire ? { vampire } : {}),
         ...(shadowrun ? { shadowrun } : {}),
@@ -1815,8 +1860,8 @@ export function preparerLeJet(
         // Argyropée lit une somme sur des paliers fixes (p. 44) : de même.
         // Pénombre : la difficulté est un nombre de succès, éléments avantageux et effet magique compris (p. 30).
         // Traveller compare une somme au nombre cible (p. 61) : une réussite ou aucune.
-        // Pendragon juge un seul d20 contre l'Attribut (p. 28) : de même.
-        reussitesRequises: penombre ? penombre.difficulte : oppositionSR ? succesAdversesShadowrun(oppositionSR) : matriceSR?.seuil ?? (descripteur.cible || descripteur.tableDeBonus || descripteur.destin || descripteur.barbarians || descripteur.arkeos || descripteur.pendragon || descripteur.malefices || descripteur.traveller || descripteur.argyropee || descripteur.coc ? 1 : bornes ? difficulte : 1),
+        // Pendragon juge un seul d20 contre l'Attribut (p. 28) : de même. Warhammer, un seul d100 (p. 149).
+        reussitesRequises: penombre ? penombre.difficulte : oppositionSR ? succesAdversesShadowrun(oppositionSR) : matriceSR?.seuil ?? (descripteur.cible || descripteur.tableDeBonus || descripteur.destin || descripteur.barbarians || descripteur.arkeos || descripteur.pendragon || descripteur.malefices || descripteur.traveller || descripteur.argyropee || descripteur.coc || regleWarhammer ? 1 : bornes ? difficulte : 1),
         /*
           Une poignée échelonnée n'a pas UNE taille. On rend celle du plus gros
           dé, pour que les écrans qui écrivent « 2d10 » disent quelque chose de

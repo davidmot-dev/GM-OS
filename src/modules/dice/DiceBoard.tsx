@@ -30,6 +30,7 @@ import { gmToast } from '../../stores/useToastStore';
 import { placerLaFortune, suitesProposees, tirerLaSuiteDuDeclin } from './suitesDuJetDeFiche';
 import { resoudreLeJetDeFiche } from './jetDepuisLaFiche';
 import { bornerLesChances, echelleDeDeltaGreen, nommerLeJetDeDeltaGreen } from './systemes/deltaGreen';
+import { echelleDeWarhammer, nommerLeJetDeWarhammer } from './systemes/jetDeWarhammer';
 import { garderLeJetCache, useJetsCachesStore } from './jetsCaches';
 import { InterrupteurJetCache } from '../session/components/fields/CommandesDuMeneur';
 
@@ -285,6 +286,11 @@ const DiceBoard: React.FC = () => {
                 setMode('threshold');
                 setTargetRule('under');
                 setTarget(50);
+            } else if (activeDriver.jet?.warhammer) {
+                // Warhammer (30/12/2026) : même raison ; 30, la moyenne humaine d'une Caractéristique.
+                setMode('threshold');
+                setTargetRule('under');
+                setTarget(30);
             } else if (activeDriver.jet?.argyropee) {
                 setMode('argyropee-pnj');
             } else if (activeDriver.jet?.garde) {
@@ -410,7 +416,13 @@ const DiceBoard: React.FC = () => {
             */
             const deltaGreen = !echelonne && activeDriver.jet?.deltaGreen
                 ? echelleDeDeltaGreen(bornerLesChances(finalTarget).chances) : null;
-            if (deltaGreen) result = nommerLeJetDeDeltaGreen(DiceEngine.rollThreshold(100, 1, 0, deltaGreen.chances, 'under', deltaGreen), deltaGreen);
+            /*
+              **Warhammer** (30/12/2026) : le modificateur du pupitre s'ajoute à la valeur — la difficulté,
+              l'Avantage —, jamais au dé : +20 sur le d100 aurait rendu le Test plus dur (p. 153).
+            */
+            const warhammer = !echelonne && activeDriver.jet?.warhammer ? echelleDeWarhammer(finalTarget + modVal) : null;
+            if (warhammer) result = nommerLeJetDeWarhammer(DiceEngine.rollThreshold(100, 1, 0, warhammer.chances, 'under', warhammer), warhammer, activeDriver.jet?.warhammer?.options);
+            else if (deltaGreen) result = nommerLeJetDeDeltaGreen(DiceEngine.rollThreshold(100, 1, 0, deltaGreen.chances, 'under', deltaGreen), deltaGreen);
             else result = DiceEngine.rollFromConfig(
                 {
                     ...activeDriver.dice,

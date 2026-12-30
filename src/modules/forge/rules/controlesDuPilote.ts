@@ -8,6 +8,7 @@ import type { HealthSystemType } from '../../../types/entity.types';
 import type { SheetTemplate, SheetSection, SheetFieldType } from '../../../data/defaultSheetTemplates';
 import { sectionDeLaComposante, type SensDuJet } from '../../dice/DescripteurDeJet';
 import { MECANIQUES_DE_CIBLE } from '../../dice/systemes';
+import { champsProposes } from '../../dice/demandeDeJet';
 import { LOCALISATIONS } from '../../dice/systemes/runequest';
 import { GROUPES } from './GroupesDeChamps';
 import { iconeValide } from '../../../theme/iconesDesChamps';
@@ -1373,6 +1374,51 @@ export function controlerLePilote(
         for (const [competence, caseId] of Object.entries(dg.experience ?? {})) {
             if (!tousLesChamps.has(competence) || !tousLesChamps.has(caseId)) erreur('jet.deltaGreen.experience', `Amélioration : « ${competence} » / « ${caseId} » absent de la fiche.`);
             if (competence === dg.inconcevable || dg.caracteristiques?.includes(competence) || competence === dg.san) erreur('jet.deltaGreen.experience', 'Seules les compétences hors Inconcevable ont une case d’amélioration (p. 29).');
+        }
+    }
+    /*
+      Warhammer (30/12/2026) : un d100 sous une Compétence ou une Caractéristique. Le pilote dit de
+      quoi chaque Compétence dépend : une oubliée se lancerait sous ses seules Augmentations, « 4 »
+      au lieu de « 34 », et rien ne le montrerait à la table.
+    */
+    const wh = driver.jet?.warhammer;
+    if (wh) {
+        if (driver.jet?.sens !== 'sous-ou-egal' || driver.jet?.cible || driver.jet?.desEchelonnes || facesLancees(driver) !== 100) {
+            erreur('jet.warhammer', 'Le bloc Warhammer suppose un d100 sous la valeur (p. 149) : déclarer un d100 et « sens: sous-ou-egal », sans « cible » ni « desEchelonnes ».');
+        }
+        const composantesWH = driver.jet?.seuil ?? [];
+        if (composantesWH.length !== 1) {
+            erreur('jet.seuil', 'Warhammer teste une Compétence ou une Caractéristique à la fois (p. 149) : le seuil doit avoir une seule composante, la Caractéristique s’ajoute d’elle-même.');
+        }
+        if (driver.jet?.difficulte) avertir('jet.difficulte', 'Warhammer ne compte pas de réussites (p. 153) : sa difficulté s’ajoute à la valeur, elle se règle au jet. Retirer « jet.difficulte ».');
+        if (driver.jet?.critique || driver.jet?.complication) avertir('jet.critique', 'Warhammer lit ses Critiques et ses Maladresses sur les doubles, en combat (p. 159-160) : retirer « critique » et « complication ».');
+        if (driver.jet?.modificateurDuSeuil) avertir('jet.modificateurDuSeuil', 'Warhammer règle la difficulté, l’Avantage et le Soutien au jet : ce modificateur est ignoré.');
+
+        const caracteristiques = new Set(wh.caracteristiques ?? []);
+        if (caracteristiques.size === 0) erreur('jet.warhammer.caracteristiques', 'Warhammer a besoin des champs des Caractéristiques : aucun n’est nommé.');
+        for (const champ of caracteristiques) {
+            if (!tousLesChamps.has(champ)) erreur('jet.warhammer.caracteristiques', `Warhammer lit la Caractéristique « ${champ} », absente de la fiche.`);
+        }
+        const competences = Object.entries(wh.competences ?? {});
+        if (competences.length > 0 && wh.saisie !== 'augmentations' && wh.saisie !== 'total') {
+            erreur('jet.warhammer.saisie', 'Dire ce que porte le champ d’une Compétence : « augmentations » ou « total ». Sans cela, la Caractéristique compterait deux fois, ou pas du tout.');
+        }
+        for (const [champ, competence] of competences) {
+            if (!tousLesChamps.has(champ)) erreur('jet.warhammer.competences', `Warhammer lit la Compétence « ${champ} », absente de la fiche.`);
+            if (!caracteristiques.has(competence?.caracteristique)) {
+                erreur('jet.warhammer.competences', `« ${champ} » dépend de « ${competence?.caracteristique ?? '—'} », qui n’est pas une des Caractéristiques déclarées.`);
+            }
+        }
+        const plafond = wh.plafondDAvantage;
+        if (plafond !== undefined && !(typeof plafond === 'number' ? Number.isInteger(plafond) && plafond >= 0 : caracteristiques.has(plafond?.bonusDe))) {
+            erreur('jet.warhammer.plafondDAvantage', 'Le plafond d’Avantage est un nombre entier, ou le Bonus d’une Caractéristique déclarée (p. 164).');
+        }
+        // Ce que le menu proposerait sans que le bloc sache le lire ; les lignes libres comptent comme nommées.
+        const nommees = Object.fromEntries(sections.flatMap(s => s.fields ?? []).flatMap(f => (f.libelleSur ? [[f.libelleSur, 'x']] : [])));
+        const muets = composantesWH.flatMap(c => champsProposes(c, sections, nommees))
+            .map(c => c.id).filter(id => !caracteristiques.has(id) && !wh.competences?.[id]);
+        if (muets.length > 0) {
+            erreur('jet.warhammer.competences', `Le menu du jet propose ${muets.slice(0, 6).map(id => `« ${id} »`).join(', ')}${muets.length > 6 ? ` et ${muets.length - 6} autres` : ''}, ni Caractéristique ni Compétence déclarée : le jet se ferait sous ce seul nombre. Les déclarer, ou les écarter avec « motif ».`);
         }
     }
     /*

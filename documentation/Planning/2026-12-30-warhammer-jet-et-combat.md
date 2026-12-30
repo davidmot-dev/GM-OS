@@ -11,7 +11,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
 > Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
 > spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
 >
-> État : en cours, T0 à T3 bis faits le 30/12 — registre § 386, qui fait foi.
+> État : en cours, T0 à T4 faits le 30/12 — registre § 386, qui fait foi.
 
 Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
 PDF = imprimée + 2.
@@ -208,7 +208,10 @@ Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, pu
 | `src/modules/dice/systemes/tablesDeWarhammer.ts` (nouveau) | Quelle table tirer, comment lire le dé |
 | `databases/tables/Warhammer/` (nouveau) | Les cinq tables, dans Table-OS, comme Alien et Blade Runner |
 | `src/modules/dice/DescripteurDeJet.ts` | Le bloc `jet.warhammer` ; le calcul dans `preparerLeJet`, à côté de `runequest` |
-| `src/modules/dice/lectureDuPilote.ts` | Rien de prévu : à relire, il traite à part les jeux qui jugent leur dé |
+| `src/modules/dice/systemes/jetDeWarhammer.ts` (nouveau) | Le bloc du pilote : lire la fiche, régler la valeur, dire le résultat |
+| `src/modules/dice/degresDeReussite.ts` | `automatiques` : les bornes 01-05 et 96-00, facultatives |
+| `src/modules/dice/resultatVenuDeLaTablette.ts` | Le poste garde les mots du livre venus de la tablette |
+| `src/modules/dice/lectureDuPilote.ts` | Relu à T4 : rien à changer, il ne traite que les d20 |
 | `src/modules/session/components/fields/WarhammerAuJet.tsx` (nouveau) | Préparation et suites du jet, sur le modèle de `RuneQuestAuJet.tsx` |
 | `src/modules/session/components/fields/PanneauDeJet.tsx` | Le branchement seul : le fichier fait déjà 5 429 lignes |
 | `src/modules/combat/logic/coupsDeWarhammer.ts` (nouveau) | La perte de Points de Blessure par zone |
@@ -227,6 +230,38 @@ la règle.
 **Pourquoi `combat.blessuresWarhammer`, et pas `combat.coupsLocalises`.** Ce champ-là est lu par toute la
 chaîne des coups de RuneQuest, avec ses sept zones et ses points de vie par zone. Warhammer a six zones et
 une seule jauge. `blessuresPendragon` est le précédent à suivre.
+
+### Le bloc du pilote (T4)
+
+```json
+"jet": {
+  "sens": "sous-ou-egal",
+  "reserve": { "base": 1, "max": 1, "faces": 100 },
+  "seuil": [{ "id": "test", "label": "Test", "sectionId": "competences",
+              "sectionsSupplementaires": ["caracteristiques"] }],
+  "warhammer": {
+    "caracteristiques": ["cc", "ct", "f", "e", "i", "ag", "dex", "int", "fm", "soc"],
+    "saisie": "augmentations",
+    "competences": {
+      "athletisme": { "caracteristique": "ag" },
+      "guerison": { "caracteristique": "int", "avancee": true }
+    }
+  }
+}
+```
+
+- **Une seule composante** au seuil : la Caractéristique s'ajoute d'elle-même.
+- `saisie` dit ce que porte le champ d'une Compétence, `augmentations` ou `total`. Obligatoire : une erreur compte
+  la Caractéristique deux fois.
+- Facultatifs : `options` (`drRapide`, `critiquesHorsCombat`, `etenduSansZero`), `plafondDAvantage` (un nombre, ou
+  `{ "bonusDe": "i" }`).
+- Les noms de champs sont des exemples : le contrôle de la Forge refuse ceux que la fiche ne porte pas, et les
+  champs que le menu proposerait sans que le bloc les connaisse.
+
+Reste pour T5 : choisir difficulté, Avantage et Soutien à l'écran (le calcul les accepte déjà,
+`ChoixDeWarhammer`), et les faire voyager dans la demande du meneur, comme `traveller` dans `CompositionDemandee`.
+Reste pour T9 : une ligne libre de Compétence Groupée dépend d'une Caractéristique fixe ; si la fiche laisse le
+joueur l'écrire, le bloc devra la lire.
 
 ### Données : qui lit, qui écrit
 
@@ -274,8 +309,11 @@ Aucune interface codée avant le choix de David.
       `tablesDeWarhammer.ts` — couvre C26 à C28 · essai : `tablesDeWarhammer.test.ts` · touche src/ ⛔ · fait le
       30/12 : `npx vitest run src/modules/dice/systemes/tablesDeWarhammer.test.ts --maxWorkers=2` ; lignes relevées
       en image, puis comparées par script au texte du livre (États, difficultés, traumatismes : aucun écart)
-- [ ] T4 · Le bloc `jet.warhammer`, sa préparation et ses contrôles — couvre C1 à C6, C23 · essai :
-      `DescripteurDeJet.test.ts`, contrôles du pilote · touche src/ ⛔
+- [x] T4 · Le bloc `jet.warhammer`, sa préparation et ses contrôles — couvre C1 à C6, C23 · essai :
+      `jetDeWarhammer.test.ts`, `controlesDuPilote.warhammer.test.ts`, `PanneauDeJet.warhammer.test.tsx` (poste et
+      tablette), `warhammerAuPupitre.test.tsx` · touche src/ ⛔ · fait le 30/12 : `npx vitest run` sur
+      `src/modules/dice` (1 758 passés), `forge/rules`, `combat` et les panneaux de la fiche (tous passés) ;
+      `npx tsc -b` et eslint à 0
 - [ ] T5 · Le panneau de jet, poste et tablette, après Stitch — couvre C4, C7, C23, C24 · essai :
       `WarhammerAuJet.test.tsx`, e2e ; à essayer par David · touche src/ ⛔
 - [ ] T6 · « Attaquer », « Porter le coup », l'Avantage et la fin du Round — couvre C10, C11, C14 à C18, C22 ·

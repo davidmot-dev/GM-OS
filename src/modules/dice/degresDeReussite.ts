@@ -109,6 +109,13 @@ export interface EchelleDuJet {
      * réussite dit sa marge (`margeDuJet`).
      */
     bonusDeMarge?: number;
+    /**
+     * **Le dé qui décide seul** — Warhammer, 30/12/2026 (livre de base, p. 149) : jusqu'à
+     * `reussite` il réussit toujours, à partir de `echec` il échoue toujours, quelle que
+     * soit la valeur. Présentes, ces bornes ne laissent que deux degrés : les bandes et les
+     * doubles sont ignorés.
+     */
+    automatiques?: { reussite: number; echec: number };
 }
 
 /** 11, 22… 99 : les deux chiffres du d100 sont égaux. Le « 00 » se lit à part. */
@@ -146,6 +153,11 @@ export function degreDuDe(de: number, echelle: EchelleDuJet, facesDuDe = 100): D
       disent la même chose en toutes lettres.
     */
     const cestUnDoubleZero = de >= facesDuDe;
+
+    if (echelle.automatiques) {
+        const { reussite, echec } = echelle.automatiques;
+        return de <= reussite || (de < echec && de <= chances) ? 'reussite-normale' : 'echec-normal';
+    }
 
     if (echelle.doubles) {
         if (cestUnDoubleZero) return 'echec-total';

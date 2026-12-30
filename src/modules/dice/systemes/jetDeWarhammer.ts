@@ -1,0 +1,231 @@
+import type { RollResult } from '../DiceEngine';
+import type { DegreDeReussite, EchelleDuJet } from '../degresDeReussite';
+import {
+    DIFFICULTES_DE_WARHAMMER, LIBELLES_DES_RESULTATS, bonusDeCaracteristique, bonusDeSoutien, jugerLeTest,
+    valeurDeCompetence, valeurModifiee, type DifficulteDeWarhammer, type OptionsDeWarhammer,
+} from './warhammer';
+
+/**
+ * **Le bloc `jet.warhammer` d'un pilote** — 30/12/2026, tâche T4 de
+ * `documentation/Planning/2026-12-30-warhammer-jet-et-combat.md`.
+ *
+ * `warhammer.ts` porte la règle ; ici, ce qui la relie à une fiche et au moteur de dés : lire la valeur
+ * d'une Compétence, y ajouter ce que le meneur règle, et dire le résultat. Le panneau du poste, la
+ * tablette et le pupitre passent tous par ces fonctions : le même dé y donne le même DR (critère C23).
+ *
+ * Pages **imprimées** (PDF = imprimée + 2).
+ */
+export interface CompetenceDeWarhammer {
+    /** Le champ de la Caractéristique associée. */
+    caracteristique: string;
+    /** Avancée : sans Augmentation, elle ne se tente pas (p. 118). Absent : de Base. */
+    avancee?: boolean;
+}
+
+export interface RegleDeWarhammer {
+    /** Les champs des dix Caractéristiques, en valeurs **courantes**. */
+    caracteristiques: string[];
+    /** Champ de la Compétence → sa Caractéristique, et si elle est Avancée. */
+    competences?: Record<string, CompetenceDeWarhammer>;
+    /**
+     * Ce que porte le champ d'une Compétence : ses seules `augmentations`, ou leur `total` avec la
+     * Caractéristique. La feuille du livre a les deux colonnes ; se tromper compte la Caractéristique
+     * deux fois, ou pas du tout. Le contrôle du pilote exige donc que ce soit dit.
+     */
+    saisie?: 'augmentations' | 'total';
+    /** Les règles optionnelles du livre, éteintes sans cette clé. */
+    options?: OptionsDeWarhammer;
+    /**
+     * Le plafond de l'Avantage (p. 164) : un nombre, ou le Bonus d'une Caractéristique (`{ bonusDe }`,
+     * l'Initiative dans le livre). Absent : aucun, la règle de base.
+     */
+    plafondDAvantage?: number | { bonusDe: string };
+}
+
+/** Ce que le meneur ou le joueur règle avant de lancer. */
+export interface ChoixDeWarhammer {
+    /** Vide : Intermédiaire (+0). Plusieurs se combinent, entre −30 et +60 (p. 162). */
+    difficultes: DifficulteDeWarhammer[];
+    /** Les points d'Avantage du personnage. */
+    avantage: number;
+    /** Combien de personnages l'aident. */
+    aides: number;
+    /** Au-delà du tableau, « dans des situations exceptionnelles » (p. 153). */
+    exceptionnel: number;
+}
+
+export const CHOIX_DE_WARHAMMER: ChoixDeWarhammer = { difficultes: [], avantage: 0, aides: 0, exceptionnel: 0 };
+
+/** Ce que la fiche dit d'un champ, avant toute difficulté. */
+export interface LectureDeWarhammer {
+    champ: string;
+    /** Le score nu, ou `null` quand le Test n'est pas permis ou ne peut pas se lire. */
+    score: number | null;
+    /** La Caractéristique qui se teste, ou celle de la Compétence. */
+    caracteristique?: { champ: string; label: string; valeur: number };
+    /** Les Augmentations d'une Compétence ; absent pour une Caractéristique. */
+    augmentations?: number;
+    /** Pourquoi le Test ne part pas. */
+    refus?: string;
+    /** Ce que la lecture a supposé, sans empêcher de lancer. */
+    remarque?: string;
+}
+
+export interface CalculDeWarhammer extends LectureDeWarhammer {
+    score: number;
+    /** La somme des difficultés, déjà ramenée entre −30 et +60. */
+    difficulte: number;
+    /** L'Avantage qui compte, sous le plafond du pilote. */
+    avantage: number;
+    /** Le bonus de Soutien, en points. */
+    soutien: number;
+    exceptionnel: number;
+    /** La valeur à ne pas dépasser. */
+    valeur: number;
+    echelle: EchelleDuJet;
+    /** « 34 + 20 (Accessible) » ; absent quand rien ne s'ajoute au score. */
+    explication?: string;
+    remarques: string[];
+}
+
+/** Un nombre de la fiche ; `null` pour une case vide ou un texte. */
+function nombre(brut: unknown): number | null {
+    if (brut === undefined || brut === null || String(brut).trim() === '') return null;
+    const n = Number(brut);
+    return Number.isFinite(n) ? n : null;
+}
+
+/** Les Augmentations inscrites ; une case vide n'en a aucune, un total n'en dit que l'écart. */
+function augmentationsDe(regle: RegleDeWarhammer, champ: string, caracteristique: number, valeurs: Record<string, unknown>): number {
+    const inscrit = nombre(valeurs[champ]) ?? 0;
+    return Math.max(0, regle.saisie === 'total' ? inscrit - caracteristique : inscrit);
+}
+
+/**
+ * Le score nu d'un champ retenu sur la fiche.
+ *
+ * Rend `null` quand le pilote ne range ce champ ni dans les Caractéristiques ni dans les Compétences :
+ * l'appelant le lit alors comme n'importe quel seuil, et le contrôle du pilote le signale.
+ */
+export function lireLeScore(
+    regle: RegleDeWarhammer, champ: string, valeurs: Record<string, unknown>, noms: Record<string, string> = {},
+): LectureDeWarhammer | null {
+    const nom = (id: string) => noms[id]?.trim() || id;
+
+    if (regle.caracteristiques?.includes(champ)) {
+        const valeur = nombre(valeurs[champ]);
+        return valeur === null
+            ? { champ, score: null, refus: `${nom(champ)} n'a pas de valeur sur la fiche.` }
+            : { champ, score: valeur, caracteristique: { champ, label: nom(champ), valeur } };
+    }
+
+    const competence = regle.competences?.[champ];
+    if (!competence) return null;
+
+    const valeur = nombre(valeurs[competence.caracteristique]);
+    if (valeur === null) {
+        return { champ, score: null, refus: `${nom(champ)} se teste sur ${nom(competence.caracteristique)}, sans valeur sur la fiche.` };
+    }
+    const caracteristique = { champ: competence.caracteristique, label: nom(competence.caracteristique), valeur };
+    const augmentations = augmentationsDe(regle, champ, valeur, valeurs);
+    const score = valeurDeCompetence({ caracteristique: valeur, augmentations, avancee: !!competence.avancee });
+    if (score === null) {
+        return { champ, score, caracteristique, augmentations, refus: `${nom(champ)} est une Compétence Avancée : elle ne se tente pas sans Augmentation (p. 118).` };
+    }
+
+    const total = regle.saisie === 'total' ? nombre(valeurs[champ]) : null;
+    const remarque = total !== null && total > 0 && total < valeur
+        ? `${nom(champ)} : le total inscrit (${total}) est sous ${caracteristique.label} (${valeur}), qui compte à sa place.`
+        : augmentations === 0 ? `${nom(champ)}, sans Augmentation, se teste sur ${caracteristique.label} (p. 118).` : undefined;
+    return { champ, score, caracteristique, augmentations, ...(remarque ? { remarque } : {}) };
+}
+
+/**
+ * Le menu propose-t-il ce champ ? Tout, sauf une Compétence Avancée sans Augmentation (critère C6). Une
+ * Caractéristique illisible ne cache rien : c'est au lancer de dire ce qui manque.
+ */
+export function seProposeAuJet(regle: RegleDeWarhammer, champ: string, valeurs: Record<string, unknown>): boolean {
+    const competence = regle.competences?.[champ];
+    if (!competence?.avancee) return true;
+    return augmentationsDe(regle, champ, nombre(valeurs[competence.caracteristique]) ?? 0, valeurs) >= 1;
+}
+
+/**
+ * L'échelle que lit le moteur : 01-05 réussit toujours, 96-00 échoue toujours (p. 149). Elle n'a que deux
+ * degrés ; les huit lignes du Tableau des Résultats se disent par {@link nommerLeJetDeWarhammer}.
+ */
+export function echelleDeWarhammer(valeur: number): EchelleDuJet {
+    return {
+        chances: valeur, particuliere: null, significative: null, echecParticulier: null, echecTotal: null,
+        automatiques: { reussite: 5, echec: 96 },
+    };
+}
+
+const signe = (n: number) => (n < 0 ? `− ${-n}` : `+ ${n}`);
+
+/** Ajoute au score nu ce qui se règle au jet. */
+export function calculerWarhammer(
+    regle: RegleDeWarhammer, lecture: LectureDeWarhammer & { score: number }, choix: ChoixDeWarhammer, valeurs: Record<string, unknown>,
+): CalculDeWarhammer {
+    const remarques = lecture.remarque ? [lecture.remarque] : [];
+    const difficultes = choix.difficultes.flatMap(cle => DIFFICULTES_DE_WARHAMMER.filter(d => d.cle === cle));
+
+    const plafond = regle.plafondDAvantage === undefined ? Infinity
+        : typeof regle.plafondDAvantage === 'number' ? regle.plafondDAvantage
+        : bonusDeCaracteristique(nombre(valeurs[regle.plafondDAvantage.bonusDe]) ?? 0);
+    const demande = Math.max(0, choix.avantage);
+    const avantage = Math.min(demande, plafond);
+    if (avantage < demande) remarques.push(`Avantage ramené de ${demande} à ${avantage}, le plafond du pilote (p. 164).`);
+
+    const soutien = lecture.caracteristique ? bonusDeSoutien(choix.aides, lecture.caracteristique.valeur) : 0;
+    if (soutien < 10 * choix.aides) {
+        remarques.push(lecture.caracteristique
+            ? `Soutien plafonné à + ${soutien} par le Bonus de la Caractéristique (${lecture.caracteristique.label}, p. 155).`
+            : 'Soutien ignoré : le pilote ne dit pas quelle Caractéristique le plafonne (p. 155).');
+    }
+
+    const { total, difficulte } = valeurModifiee({
+        valeur: lecture.score, difficultes: difficultes.map(d => d.modificateur), avantage, soutien, exceptionnel: choix.exceptionnel,
+    });
+    const somme = difficultes.reduce((a, d) => a + d.modificateur, 0);
+    if (somme !== difficulte) remarques.push(`Difficultés combinées ramenées de ${signe(somme)} à ${signe(difficulte)} (p. 162).`);
+
+    const ajouts = [
+        ...(difficulte ? [`${signe(difficulte)} (${difficultes.map(d => d.label).join(', ')})`] : []),
+        ...(avantage ? [`${signe(10 * avantage)} (Avantage ${avantage})`] : []),
+        ...(soutien ? [`${signe(soutien)} (Soutien)`] : []),
+        ...(choix.exceptionnel ? [`${signe(choix.exceptionnel)} (situation)`] : []),
+    ];
+    return {
+        ...lecture, difficulte, avantage, soutien, exceptionnel: choix.exceptionnel, valeur: total,
+        echelle: echelleDeWarhammer(total),
+        ...(ajouts.length ? { explication: [lecture.score, ...ajouts].join(' ') } : {}),
+        remarques,
+    };
+}
+
+/** « DR +3 », « DR −5 », « DR 0 ». */
+export function direLeDR(dr: number): string {
+    return `DR ${dr > 0 ? '+' : dr < 0 ? '−' : ''}${Math.abs(dr)}`;
+}
+
+/** Le résultat du moteur, dit avec les mots du livre : « Succès, DR +3 — 21 contre 54 ». */
+export function nommerLeJetDeWarhammer(brut: RollResult, echelle: EchelleDuJet, options: OptionsDeWarhammer = {}): RollResult {
+    const test = jugerLeTest(brut.total, echelle.chances, options);
+    const libelle = LIBELLES_DES_RESULTATS[test.resultat];
+    const de = test.de === 100 ? '00' : String(test.de).padStart(2, '0');
+    const automatique = test.automatique === 'succes' ? ', succès automatique' : test.automatique === 'echec' ? ', échec automatique' : '';
+    return {
+        ...brut,
+        degre: test.reussi ? 'reussite-normale' : 'echec-normal',
+        tagSuccess: test.reussi,
+        libelleDuDegre: libelle,
+        totalDisplay: `${libelle}, ${direLeDR(test.dr)} — ${de} contre ${test.valeur < 0 ? `−${-test.valeur}` : test.valeur}${automatique}`,
+    };
+}
+
+/** Un libellé venu d'une tablette dit-il bien ce degré ? On ne croit que les mots du livre, du bon côté. */
+export function libelleDeWarhammerPour(degre: DegreDeReussite, libelle: unknown): libelle is string {
+    const cote = degre === 'reussite-normale' ? 'succes' : degre === 'echec-normal' ? 'echec' : null;
+    return !!cote && Object.entries(LIBELLES_DES_RESULTATS).some(([cle, texte]) => cle.startsWith(cote) && texte === libelle);
+}

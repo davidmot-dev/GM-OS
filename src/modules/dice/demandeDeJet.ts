@@ -3,6 +3,7 @@ import { sectionsDeLaComposante, type ComposanteDeJet, type DescripteurDeJet } f
 import type { ModificateurDeSauvegarde } from './DiceEngine';
 import { decrireLeJetDuPilote, estUneSauvegarde } from './lectureDuPilote';
 import { lireLeChoixDeTraveller, type ChoixDeTraveller } from './systemes/traveller';
+import { seProposeAuJet, type RegleDeWarhammer } from './systemes/jetDeWarhammer';
 
 /**
  * **Le meneur demande un jet à un joueur** — repris de GM Codex, plan
@@ -130,11 +131,15 @@ export function libelleDuChampPropose(
  *   formule, pas son aire) ;
  * - une ligne nommée par un champ vide n'a rien à proposer (un Vécu vide) —
  *   sauf si le nom n'est qu'une précision (`libelleEnPrecision`, Delta Green).
+ *
+ * Warhammer (30/12/2026) en ajoute une, avec sa règle : une Compétence Avancée sans
+ * Augmentation ne se tente pas (p. 118), donc ne se propose pas.
  */
 export function champsProposes(
     composante: ComposanteDeJet,
     sections: readonly SheetSection[] | undefined,
     valeurs: Record<string, unknown>,
+    warhammer?: RegleDeWarhammer,
 ): ChampPropose[] {
     let motif: RegExp | null = null;
     try { motif = composante.motif ? new RegExp(composante.motif) : null; } catch { motif = null; }
@@ -144,6 +149,7 @@ export function champsProposes(
         return section.fields
             .filter(f => !noms.has(f.id))
             .filter(f => !motif || motif.test(f.id))
+            .filter(f => !warhammer || seProposeAuJet(warhammer, f.id, valeurs))
             .filter(f => !f.libelleSur || f.libelleEnPrecision || String(valeurs[f.libelleSur] ?? '').trim() !== '')
             .map(f => ({
                 id: f.id,
@@ -172,7 +178,7 @@ export function compositionValable(
     const champs: Record<string, string> = {};
     for (const composante of composantes) {
         const voulu = composition.champs[composante.id];
-        if (voulu && champsProposes(composante, sections, valeurs).some(c => c.id === voulu)) {
+        if (voulu && champsProposes(composante, sections, valeurs, descripteur?.warhammer).some(c => c.id === voulu)) {
             champs[composante.id] = voulu;
         } else if (!composante.facultative) {
             return null;

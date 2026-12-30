@@ -77,7 +77,7 @@ export const JetDuCombattant: React.FC<{
         ...Object.entries(champs),
         ...composantesARetenir(driver.jet).flatMap(c => {
             if (champs[c.id] || c.facultative) return [];
-            const possibles = champsProposes(c, gabarit.sections, valeurs);
+            const possibles = champsProposes(c, gabarit.sections, valeurs, driver.jet?.warhammer);
             return possibles.length === 1 ? [[c.id, possibles[0].id]] : [];
         }),
     ]);

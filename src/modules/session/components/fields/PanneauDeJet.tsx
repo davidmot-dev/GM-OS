@@ -122,6 +122,7 @@ import { CHOIX_D_ARGYROPEE, CHANCES_DE_SILENCIADA, LIBELLES_D_ARGYROPEE, bilanDe
     type ChoixDArgyropee, type JetDArgyropee, type MancheDOpposition } from '../../../dice/systemes/argyropee';
 import { PreparationRuneQuest, SuitesRuneQuest } from './RuneQuestAuJet';
 import { nommerLeJetDeDeltaGreen } from '../../../dice/systemes/deltaGreen';
+import { nommerLeJetDeWarhammer } from '../../../dice/systemes/jetDeWarhammer';
 import { cocherExperienceDG } from '../../../dice/systemes/deltaGreenSuites';
 import DeltaGreenAuJet, { type DernierJetDG } from './DeltaGreenAuJet';
 import { CHOIX_DE_RUNEQUEST, nommerLeJetDeRuneQuest, type CalculDeRuneQuest, type ChoixDeRuneQuest, type JetDeRuneQuest } from '../../../dice/systemes/runequest';
@@ -787,6 +788,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const regleRuneQuest = descripteur.sens === 'sous-ou-egal' && !descripteur.cible ? descripteur.runequest : undefined;
     // Delta Green (12/11/2026) : réussite et échec critiques, dits avec les mots du livre (p. 44).
     const regleDeltaGreen = descripteur.sens === 'sous-ou-egal' && !descripteur.cible ? descripteur.deltaGreen : undefined;
+    // Warhammer (30/12/2026) : le d100 sous la valeur modifiée, dit en Degrés de Réussite (p. 149-152).
+    const regleWarhammer = descripteur.sens === 'sous-ou-egal' && !descripteur.cible ? descripteur.warhammer : undefined;
     const [dernierDG, setDernierDG] = useState<{ personnageId?: string; jet: DernierJetDG } | null>(null);
     const [ecritsDG, setEcritsDG] = useState({ base: valeurs, personnageId, maj: {} as Record<string, unknown> });
     const refDG = useRef(ecritsDG);
@@ -1550,10 +1553,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
      * La liste des moteurs qui résolvent eux-mêmes vit dans `DiceEngine`, et
      * nulle part ailleurs : recopiée ici, elle dériverait.
      */
-    const avantagePossible = descripteur.tableDeBonus || regleRuneQuest || regleCoc || regleMalefices
+    const avantagePossible = descripteur.tableDeBonus || regleRuneQuest || regleCoc || regleMalefices || regleWarhammer
         // Torg n'a pas d'avantage : son dé se relance quand il explose, il ne se double pas.
         // RuneQuest non plus : ses chances se règlent en pourcentage (p. 142, 144).
         // COC règle son dé bonus et son dé malus à l'étape « Préparer » (p. 59).
+        // L'Avantage de Warhammer s'ajoute à la valeur, + 10 par point (p. 164) : aucun dé ne se double.
         // Maléfices non plus (16/12) : biographie et circonstances, de −3 à +3 (p. 222-224).
         ? false
         : descripteur.desEchelonnes
@@ -2021,6 +2025,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             // Vampire : chaque 6 réussit, une paire de 10 en vaut quatre ; les dés de Soif à part (p. 120, 205).
             : regleVampire && jet.vampire
             ? lancerVampire(jet.vampire, jet.reussitesRequises, () => DiceEngine.roll(10))
+            // Warhammer : un seul d100, quoi que dise le bloc `dice` du pilote ; une valeur de 0 ou moins se lance (01-05 réussit).
+            : regleWarhammer && jet.echelle
+            ? DiceEngine.rollThreshold(100, 1, 0, jet.seuil, 'under', jet.echelle)
             : descripteur.cthulhuHack
             ? DiceEngine.rollSauvegarde(jet.seuil, modificateurCH)
             : jet.garde
@@ -2077,6 +2084,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             // RuneQuest : le degré du moteur, dit avec les mots du livre (p. 142).
             : regleRuneQuest && jet.echelle ? nommerLeJetDeRuneQuest(brutDuMoteur, jet.echelle)
             : regleDeltaGreen && jet.echelle ? nommerLeJetDeDeltaGreen(brutDuMoteur, jet.echelle)
+            : regleWarhammer && jet.echelle ? nommerLeJetDeWarhammer(brutDuMoteur, jet.echelle, regleWarhammer.options)
             : desStarTrek ? resultatDeStarTrek(desStarTrek, complicationStarTrek, jet.reussitesRequises)
             : brutDuMoteur;
         /*
@@ -3485,7 +3493,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                     {composantesARetenir.map(composante => {
                       const sousGroupes = sousGroupesDe(composante);
-                      const proposes = champsProposes(composante, template.sections, valeurs);
+                      const proposes = champsProposes(composante, template.sections, valeurs, regleWarhammer);
                       return (
                         <label key={composante.id} className="flex flex-col gap-1">
                             <span className="text-ui-9 font-black uppercase tracking-widest text-app-text/40">

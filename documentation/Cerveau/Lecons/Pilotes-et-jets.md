@@ -46,6 +46,12 @@ Sinon la Forge refuse le pilote.
 
 *Source : COC, [registre](../../Planning/2026-08-23-chantiers-gares.md) § 193.*
 
+## Les mots d'un jeu se perdent entre la tablette et le poste
+
+`resultatVenuDeLaTablette.ts` jette sans rien dire tout libellé de degré qu'il ne connaît pas : le poste lit « Réussite » quand la tablette dit « Succès Impressionnant ». Un jeu qui nomme ses résultats s'y déclare.
+
+*Source : Warhammer, [registre](../../Planning/2026-08-23-chantiers-gares.md) § 386.*
+
 ## Corriger un pilote installé
 
 Export frais → scripts → Forge → réimport, livré dans `Export Dirvers/corriges/`. Le pilote appartient au jeu, jamais à la campagne.
