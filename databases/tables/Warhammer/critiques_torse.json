@@ -1,0 +1,146 @@
+{
+    "name": "Blessures critiques au torse",
+    "dice": "1d100",
+    "entries": [
+        {
+            "min": 1,
+            "max": 10,
+            "title": "Rien qu'une égratignure !",
+            "description": "Une éraflure sur le torse.",
+            "effect": "Perte : 1 Point de Blessure. 1 État Hémorragique."
+        },
+        {
+            "min": 11,
+            "max": 20,
+            "title": "Coup au ventre",
+            "description": "Le souffle se coupe, la nausée monte.",
+            "effect": "Perte : 1 Point de Blessure. 1 État Sonné. Test de Résistance Facile (+40), sinon vomissement et État À Terre."
+        },
+        {
+            "min": 21,
+            "max": 25,
+            "title": "Coup bas",
+            "description": "Un coup sous la ceinture.",
+            "effect": "Perte : 1 Point de Blessure. Test de Résistance Difficile (−20), sinon 3 États Sonné."
+        },
+        {
+            "min": 26,
+            "max": 30,
+            "title": "Torsion du dos",
+            "description": "Le dos se vrille.",
+            "effect": "Perte : 1 Point de Blessure. Déchirure musculaire (Mineur)."
+        },
+        {
+            "min": 31,
+            "max": 35,
+            "title": "Souffle coupé",
+            "description": "L'air manque.",
+            "effect": "Perte : 2 Points de Blessure. 1 État Sonné. Test de Résistance Accessible (+20), sinon État À Terre. Mouvement réduit de moitié pendant 1d10 Rounds."
+        },
+        {
+            "min": 36,
+            "max": 40,
+            "title": "Bleus aux côtes",
+            "description": "Les côtes sont meurtries.",
+            "effect": "Perte : 2 Points de Blessure. −10 à tous les Tests basés sur l'Agilité pendant 1d10 jours."
+        },
+        {
+            "min": 41,
+            "max": 45,
+            "title": "Clavicule tordue",
+            "description": "Un des deux bras ne répond plus.",
+            "effect": "Perte : 2 Points de Blessure. Tirez un bras au hasard : lâchez ce que tenait sa main ; il est inutilisable pendant 1d10 Rounds (Membres amputés)."
+        },
+        {
+            "min": 46,
+            "max": 50,
+            "title": "Chairs déchirées",
+            "description": "La chair est lacérée.",
+            "effect": "Perte : 2 Points de Blessure. 2 États Hémorragique."
+        },
+        {
+            "min": 51,
+            "max": 55,
+            "title": "Côtes fracturées",
+            "description": "Une ou plusieurs côtes cèdent.",
+            "effect": "Perte : 3 Points de Blessure. 1 État Sonné. Fracture (Mineure)."
+        },
+        {
+            "min": 56,
+            "max": 60,
+            "title": "Blessure béante",
+            "description": "Une large plaie ouverte.",
+            "effect": "Perte : 3 Points de Blessure. 3 États Hémorragique. Jusqu'à une Chirurgie, chaque nouvelle Blessure à cette Localisation donne 1 État Hémorragique."
+        },
+        {
+            "min": 61,
+            "max": 65,
+            "title": "Entaille douloureuse",
+            "description": "La douleur est foudroyante.",
+            "effect": "Perte : 3 Points de Blessure. 2 États Hémorragique et 1 État Sonné. Test de Résistance Difficile (−20), sinon État Inconscient. À moins de DR 4, vous hurlez de douleur."
+        },
+        {
+            "min": 66,
+            "max": 70,
+            "title": "Dégâts artériels",
+            "description": "Une artère est touchée.",
+            "effect": "Perte : 3 Points de Blessure. 4 États Hémorragique. Jusqu'à une Chirurgie, chaque nouvelle Blessure à cette Localisation donne 2 États Hémorragique."
+        },
+        {
+            "min": 71,
+            "max": 75,
+            "title": "Dos froissé",
+            "description": "La douleur irradie au moindre effort.",
+            "effect": "Perte : 4 Points de Blessure. Déchirure musculaire (Majeur)."
+        },
+        {
+            "min": 76,
+            "max": 80,
+            "title": "Hanche fracturée",
+            "description": "La hanche cède.",
+            "effect": "Perte : 4 Points de Blessure. 1 État Sonné. Test de Résistance Intermédiaire (+0), sinon État À Terre. Fracture (Mineure)."
+        },
+        {
+            "min": 81,
+            "max": 85,
+            "title": "Blessure majeure au torse",
+            "description": "La peau est arrachée aux muscles et aux tendons.",
+            "effect": "Perte : 4 Points de Blessure. 4 États Hémorragique. Jusqu'à une Chirurgie, chaque nouvelle Blessure à cette Localisation donne 2 États Hémorragique de plus."
+        },
+        {
+            "min": 86,
+            "max": 90,
+            "title": "Blessure au ventre",
+            "description": "La plaie s'infecte.",
+            "effect": "Perte : 4 Points de Blessure. 2 États Hémorragique. Vous contractez une Blessure Purulente (Maladie et Infection)."
+        },
+        {
+            "min": 91,
+            "max": 93,
+            "title": "Cage thoracique perforée",
+            "description": "La cage thoracique est enfoncée.",
+            "effect": "Perte : 5 Points de Blessure. 1 État Sonné, que seule l'Aide Médicale peut retirer. Fracture (Majeure)."
+        },
+        {
+            "min": 94,
+            "max": 96,
+            "title": "Clavicule cassée",
+            "description": "La clavicule se brise.",
+            "effect": "Perte : 5 Points de Blessure. État Inconscient jusqu'à l'Aide Médicale. Fracture (Majeure)."
+        },
+        {
+            "min": 97,
+            "max": 99,
+            "title": "Hémorragie interne",
+            "description": "Le sang se répand dans le corps.",
+            "effect": "Perte : 5 Points de Blessure. 1 État Hémorragique, que seule la Chirurgie peut retirer. Vous contractez une Infection Sanguine (Maladie et Infection)."
+        },
+        {
+            "min": 100,
+            "max": 100,
+            "title": "Éventré",
+            "description": "Le corps est coupé en deux.",
+            "effect": "Mort. Les deux parties tombent au hasard ; tout Personnage à moins de 2 mètres est couvert de sang."
+        }
+    ]
+}

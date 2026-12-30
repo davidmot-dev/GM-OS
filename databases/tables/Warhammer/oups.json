@@ -1,0 +1,55 @@
+{
+    "name": "Tableau des Oups !",
+    "dice": "1d100",
+    "entries": [
+        {
+            "min": 1,
+            "max": 20,
+            "title": "Vous vous blessez tout seul",
+            "description": "L'attaque se retourne contre vous, de façon plutôt comique.",
+            "effect": "Perte : 1 Point de Blessure, sans Bonus d'Endurance ni PA."
+        },
+        {
+            "min": 21,
+            "max": 40,
+            "title": "Arme abîmée",
+            "description": "L'arme s'ébrèche, ou l'arme à distance menace de se briser.",
+            "effect": "L'arme subit 1 Dégât. Au prochain Round, vous agissez en dernier, quels que soient l'Initiative, les Talents ou les règles spéciales."
+        },
+        {
+            "min": 41,
+            "max": 60,
+            "title": "Mauvaise posture",
+            "description": "La manœuvre est mal négociée, ou la prise de l'arme à distance se perd.",
+            "effect": "−10 à votre Action du prochain Round."
+        },
+        {
+            "min": 61,
+            "max": 70,
+            "title": "Vous trébuchez",
+            "description": "Vous peinez à vous redresser.",
+            "effect": "Vous perdez votre prochain Mouvement."
+        },
+        {
+            "min": 71,
+            "max": 80,
+            "title": "Mauvaise prise",
+            "description": "L'arme est mal tenue, ou les munitions tombent.",
+            "effect": "Vous perdez votre prochaine Action."
+        },
+        {
+            "min": 81,
+            "max": 90,
+            "title": "Cheville tordue",
+            "description": "Un mouvement trop ample, et la cheville se tord.",
+            "effect": "Déchirure musculaire (Mineur) ; elle compte comme une Blessure critique."
+        },
+        {
+            "min": 91,
+            "max": 100,
+            "title": "Tir ou coup dans le camp ami",
+            "description": "L'attaque manque tout à fait sa cible.",
+            "effect": "Vous touchez un allié au hasard à portée ; le chiffre des unités de votre dé donne le DR. Personne à portée : vous vous frappez vous-même, 1 État Sonné."
+        }
+    ]
+}

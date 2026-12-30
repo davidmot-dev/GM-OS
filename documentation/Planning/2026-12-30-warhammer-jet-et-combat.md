@@ -11,7 +11,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
 > Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
 > spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
 >
-> État : en cours, T0 à T3 faits le 30/12 — registre § 386, qui fait foi.
+> État : en cours, T0 à T3 bis faits le 30/12 — registre § 386, qui fait foi.
 
 Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
 PDF = imprimée + 2.
@@ -41,8 +41,8 @@ presque toutes ses corrections, mais pas toutes :
 
 - p. 169, État Inconscient : le livre garde l'ancien texte. L'errata fait foi : l'attaque au corps à corps
   touche automatiquement, à la localisation choisie, avec le maximum de DR, et inflige une Blessure critique.
-- p. 178, ligne 81-85 : à vérifier en image. L'errata y écrit « Assommé », un État absent de la liste de
-  la p. 167 ; « Sonné » est probable.
+- p. 178, ligne 81-85 : vérifié en image. L'errata y écrit « Assommé », un État absent de la liste de la
+  p. 167 ; le livre imprime déjà « 1 État Sonné et 1 État À Terre ». Rien à reprendre.
 
 ## Le quoi
 
@@ -95,6 +95,15 @@ presque toutes ses corrections, mais pas toutes :
   pour le défenseur**. Un double raté fait une Maladresse, qui n'empêche pas de gagner l'opposition. — essai
 - C13 · La localisation d'un Coup Critique se tire sur un **nouveau** d100, non inversé (p. 174). — essai
 - C14 · Rien ne s'écrit sur la cible sans « Porter le coup ». — essai
+
+**Les tables** (p. 160, 172-178)
+
+- C26 · Une Maladresse tire sur le Tableau des Oups !, une Blessure critique sur le tableau de sa zone. Les
+  lignes sont celles du livre, dans Table-OS. — essai
+- C27 · Une cible passée sous 0 de moins que son Bonus d'Endurance retire 20 à ce tirage, 01 au minimum. Un
+  Coup Critique n'en bénéficie pas. — essai
+- C28 · Une Maladresse paire avec une arme à Poudre noire, mécanique ou explosive fait un Incident de tir :
+  le chiffre des unités donne le DR. — essai
 
 **L'Avantage** (p. 164)
 
@@ -159,10 +168,10 @@ Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, pu
 - **Le départage à DR égal** se fait sur « la Compétence ou la Caractéristique la plus élevée » (p. 154), sans un
   mot des modificateurs. GM-OS compare les scores nus. Encore égal, le livre laisse au meneur le statu quo
   ou la relance.
-- **Le −20 au Tableau des Critiques** (p. 172, errata) `[À TRANCHER]` : « si vos Points de Blessure en négatifs
+- **Le −20 au Tableau des Critiques** (p. 172, errata) : « si vos Points de Blessure en négatifs
   sont inférieurs à votre Bonus d'Endurance (donc inférieur à −4 si votre BE est de 4) ». La phrase vise un petit
-  dépassement, la parenthèse un grand. Lecture conseillée : dépassement **plus petit** que le BE, donc une
-  blessure moins grave. `perdreLesPoints` rend le dépassement sans appliquer le −20.
+  dépassement, la parenthèse un grand. David a tranché le 30/12 : dépassement **plus petit** que le
+  BE, donc une blessure moins grave (`lireLeCritique`).
 - **L'Esquive ne fait pas de Critique** : l'errata réserve les Critiques aux Tests de Corps à corps ou de
   Projectiles (p. 159).
 - **Une valeur modifiée négative** compte pour 0 dans le DR.
@@ -183,6 +192,8 @@ Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, pu
   - **Q4 · La défense** : GM-OS la lance au poste de David pour les adversaires ; pour un PJ attaqué, David
     la lance ou la saisit. Aucune demande ne part sur la tablette.
   - **Q5 · L'Avantage sur les tablettes** : visible pour les PJ, au meneur seul pour les adversaires.
+- 30/12 — David, « oui » aux deux points restés ouverts après T3 : le −20 vaut pour un petit dépassement ; les
+  tables deviennent T3 bis, avant T4.
 - 30/12 — David : *« supprime le dossier errata »* → `supplements/errata/` (un inventaire, aucun sujet
   retenu) est supprimé.
 
@@ -194,6 +205,8 @@ Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, pu
 | --- | --- |
 | `src/modules/dice/systemes/warhammer.ts` (nouveau) | Règles pures : juger un Test, opposer, localiser, choisir le Critique |
 | `src/modules/dice/systemes/degatsDeWarhammer.ts` (nouveau) | Dégâts, perte, Atouts et Défauts retenus |
+| `src/modules/dice/systemes/tablesDeWarhammer.ts` (nouveau) | Quelle table tirer, comment lire le dé |
+| `databases/tables/Warhammer/` (nouveau) | Les cinq tables, dans Table-OS, comme Alien et Blade Runner |
 | `src/modules/dice/DescripteurDeJet.ts` | Le bloc `jet.warhammer` ; le calcul dans `preparerLeJet`, à côté de `runequest` |
 | `src/modules/dice/lectureDuPilote.ts` | Rien de prévu : à relire, il traite à part les jeux qui jugent leur dé |
 | `src/modules/session/components/fields/WarhammerAuJet.tsx` (nouveau) | Préparation et suites du jet, sur le modèle de `RuneQuestAuJet.tsx` |
@@ -257,6 +270,10 @@ Aucune interface codée avant le choix de David.
       couvre C9 à C13 · essai : `degatsDeWarhammer.test.ts` · touche src/ ⛔ · fait le 30/12 :
       `npx vitest run src/modules/dice/systemes/degatsDeWarhammer.test.ts --maxWorkers=2`, 23 passés ;
       `npx tsc -b` et eslint à 0
+- [x] T3 bis · Les tables : Oups !, Incident de tir, quatre Tableaux des Critiques — `databases/tables/Warhammer/`,
+      `tablesDeWarhammer.ts` — couvre C26 à C28 · essai : `tablesDeWarhammer.test.ts` · touche src/ ⛔ · fait le
+      30/12 : `npx vitest run src/modules/dice/systemes/tablesDeWarhammer.test.ts --maxWorkers=2` ; lignes relevées
+      en image, puis comparées par script au texte du livre (États, difficultés, traumatismes : aucun écart)
 - [ ] T4 · Le bloc `jet.warhammer`, sa préparation et ses contrôles — couvre C1 à C6, C23 · essai :
       `DescripteurDeJet.test.ts`, contrôles du pilote · touche src/ ⛔
 - [ ] T5 · Le panneau de jet, poste et tablette, après Stitch — couvre C4, C7, C23, C24 · essai :
@@ -276,10 +293,8 @@ Aucune interface codée avant le choix de David.
 - 30/12 — Chaque critère a une tâche et un essai ; C24 se juge à l'écran.
 - 30/12 — Aucune question de périmètre ouverte. Les règles de T1 à T3 se lisent dans le livre : elles
   n'attendent pas le corpus.
-- 30/12 — Les tables (Oups !, Blessures critiques) restent à relever **en image** : leur texte extrait mêle
-  les colonnes.
+- 30/12 — Les tables (Oups !, Blessures critiques) sont relevées **en image** (T3 bis).
 - 30/12 — Écart trouvé à T3 : le parcours 5 (« lance la table voulue et affiche la ligne ») n'a ni critère ni
-  tâche. Restent à relever en image le Tableau des Oups ! (p. 160), l'Incident de tir (p. 160) et les Tableaux
-  des Critiques (p. 174-178, avec l'errata p. 178). Une tâche est à ajouter, avec l'accord de David.
+  tâche. Réglé le même jour : C26 à C28 et T3 bis, avec l'accord de David.
 - 30/12 — `git status` : aucun fichier de `src/` en cours chez l'autre agent. David : *« codex a
   fini »*.

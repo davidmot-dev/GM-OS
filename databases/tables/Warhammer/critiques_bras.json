@@ -1,0 +1,146 @@
+{
+    "name": "Blessures critiques au bras",
+    "dice": "1d100",
+    "entries": [
+        {
+            "min": 1,
+            "max": 10,
+            "title": "Choc au bras",
+            "description": "Le bras encaisse le choc.",
+            "effect": "Perte : 1 Point de Blessure. Lâchez ce que vous teniez."
+        },
+        {
+            "min": 11,
+            "max": 20,
+            "title": "Coupure mineure",
+            "description": "L'avant-bras saigne abondamment.",
+            "effect": "Perte : 1 Point de Blessure. 1 État Hémorragique."
+        },
+        {
+            "min": 21,
+            "max": 25,
+            "title": "Torsion",
+            "description": "Le bras se tord.",
+            "effect": "Perte : 1 Point de Blessure. Déchirure musculaire (Mineur)."
+        },
+        {
+            "min": 26,
+            "max": 30,
+            "title": "Choc violent au bras",
+            "description": "Un coup particulièrement violent.",
+            "effect": "Perte : 2 Points de Blessure. Lâchez ce que vous teniez. Main inutilisable pendant 1d10 − Bonus d'Endurance Rounds (1 au moins) : considérez-la comme perdue (Membres amputés)."
+        },
+        {
+            "min": 31,
+            "max": 35,
+            "title": "Déchirure musculaire",
+            "description": "L'avant-bras est écrasé.",
+            "effect": "Perte : 2 Points de Blessure. 1 État Hémorragique. Déchirure musculaire (Mineur)."
+        },
+        {
+            "min": 36,
+            "max": 40,
+            "title": "Main ensanglantée",
+            "description": "La main est coupée, la prise devient glissante.",
+            "effect": "Perte : 2 Points de Blessure. 1 État Hémorragique. Tant qu'il dure, Test de Dextérité Accessible (+20) avant toute action qui demande de tenir un objet de cette main ; échec : il tombe."
+        },
+        {
+            "min": 41,
+            "max": 45,
+            "title": "Clef de bras",
+            "description": "Le bras est presque arraché de son logement.",
+            "effect": "Perte : 2 Points de Blessure. Lâchez ce que tenait cette main. Bras inutilisable pendant 1d10 Rounds (Membres amputés)."
+        },
+        {
+            "min": 46,
+            "max": 50,
+            "title": "Blessure béante",
+            "description": "Une profonde plaie ouverte.",
+            "effect": "Perte : 3 Points de Blessure. 2 États Hémorragique. Jusqu'à une Chirurgie, tout nouveau Dégât à ce bras donne 1 État Hémorragique."
+        },
+        {
+            "min": 51,
+            "max": 55,
+            "title": "Cassure nette",
+            "description": "Un craquement se fait entendre.",
+            "effect": "Perte : 3 Points de Blessure. Lâchez ce que tenait cette main. Fracture (Mineure). Test de Résistance Complexe (−10), sinon 1 État Sonné."
+        },
+        {
+            "min": 56,
+            "max": 60,
+            "title": "Ligament rompu",
+            "description": "Un ligament cède.",
+            "effect": "Perte : 3 Points de Blessure. Lâchez ce que tenait cette main. Déchirure musculaire (Majeur)."
+        },
+        {
+            "min": 61,
+            "max": 65,
+            "title": "Coupure profonde",
+            "description": "Le bras est gravement mutilé.",
+            "effect": "Perte : 3 Points de Blessure. 2 États Hémorragique et 1 État Sonné. Déchirure musculaire (Mineur). Test de Résistance Difficile (−20), sinon État Inconscient."
+        },
+        {
+            "min": 66,
+            "max": 70,
+            "title": "Artère endommagée",
+            "description": "Le sang jaillit.",
+            "effect": "Perte : 4 Points de Blessure. 4 États Hémorragique. Jusqu'à une Chirurgie, tout nouveau Dégât à cette Localisation donne 2 États Hémorragique."
+        },
+        {
+            "min": 71,
+            "max": 75,
+            "title": "Coude fracassé",
+            "description": "L'os et le cartilage volent en éclats.",
+            "effect": "Perte : 4 Points de Blessure. Lâchez ce que tenait cette main. Fracture (Majeure)."
+        },
+        {
+            "min": 76,
+            "max": 80,
+            "title": "Épaule luxée",
+            "description": "Le bras sort de son logement.",
+            "effect": "Perte : 4 Points de Blessure. Test de Résistance Difficile (−20), sinon États Sonné et À Terre. Lâchez ce que vous teniez : bras inutilisable, considéré comme perdu (Membres amputés). 1 État Sonné jusqu'à l'Aide Médicale ; ensuite, Test étendu de Guérison Accessible (+20), DR 6, pour retrouver l'usage du bras, puis −10 aux Tests de ce bras pendant 1d10 jours."
+        },
+        {
+            "min": 81,
+            "max": 85,
+            "title": "Doigt sectionné",
+            "description": "Un doigt s'envole.",
+            "effect": "Perte : 4 Points de Blessure. Amputation (Accessible). 1 État Hémorragique."
+        },
+        {
+            "min": 86,
+            "max": 90,
+            "title": "Main ouverte",
+            "description": "La main s'ouvre sous le coup.",
+            "effect": "Perte : 5 Points de Blessure. Perte d'un doigt, Amputation (Complexe). 2 États Hémorragique et 1 État Sonné. Un doigt de plus à chaque Round sans Aide Médicale ; tous perdus : perte de la main, Amputation (Complexe)."
+        },
+        {
+            "min": 91,
+            "max": 93,
+            "title": "Biceps déchiqueté",
+            "description": "Le biceps et le tendon se séparent presque de l'os.",
+            "effect": "Perte : 5 Points de Blessure. Lâchez ce que tenait cette main. Déchirure musculaire (Majeur). 2 États Hémorragique et 1 État Sonné."
+        },
+        {
+            "min": 94,
+            "max": 96,
+            "title": "Main mutilée",
+            "description": "La main n'est plus qu'un tas de chair.",
+            "effect": "Perte : 5 Points de Blessure. Perte de la main, Amputation (Difficile). 2 États Hémorragique. Test de Résistance Difficile (−20), sinon États Sonné et À Terre."
+        },
+        {
+            "min": 97,
+            "max": 99,
+            "title": "Tendons coupés",
+            "description": "Les tendons sont tranchés.",
+            "effect": "Perte : 5 Points de Blessure. Bras inutilisable, Amputation (Très Difficile). 3 États Hémorragique, 1 État À Terre et 1 État Sonné. Test de Résistance Difficile (−20), sinon État Inconscient."
+        },
+        {
+            "min": 100,
+            "max": 100,
+            "title": "Démembrement brutal",
+            "description": "Le bras est coupé, et le coup finit dans la poitrine.",
+            "effect": "Mort. Le sang gicle à 1d3 mètres, dans une direction au hasard (Dispersion)."
+        }
+    ]
+}

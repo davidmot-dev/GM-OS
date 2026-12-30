@@ -48,6 +48,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 203 · Le catalogue d'équipement du pilote — plan — 02/11/2026
 - § 210 · Le bestiaire du pilote — plan le 04/11, étapes A à E le 05/11/2026
 - § 264 · Loot-OS et le catalogue d'équipement du pilote — 19/11/2026
+- § 386 · Warhammer — le jet, l'opposition et le coup porté — 30/12/2026 (cinq tables du combat)
 
 ## Les pièges
 

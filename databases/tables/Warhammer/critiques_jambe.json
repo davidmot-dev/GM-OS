@@ -1,0 +1,146 @@
+{
+    "name": "Blessures critiques à la jambe",
+    "dice": "1d100",
+    "entries": [
+        {
+            "min": 1,
+            "max": 10,
+            "title": "Orteil contusionné",
+            "description": "Vous vous cognez l'orteil.",
+            "effect": "Perte : 1 Point de Blessure. Test de Résistance Accessible (+20), sinon −10 à tous vos Tests d'Agilité jusqu'à la fin du prochain tour."
+        },
+        {
+            "min": 11,
+            "max": 20,
+            "title": "Cheville tordue",
+            "description": "La cheville se tord.",
+            "effect": "Perte : 1 Point de Blessure. −10 à tous vos Tests d'Agilité pendant 1d10 Rounds."
+        },
+        {
+            "min": 21,
+            "max": 25,
+            "title": "Coupure mineure",
+            "description": "Une entaille à la jambe.",
+            "effect": "Perte : 1 Point de Blessure. 1 État Hémorragique."
+        },
+        {
+            "min": 26,
+            "max": 30,
+            "title": "Perte d'équilibre",
+            "description": "Le pied se dérobe.",
+            "effect": "Perte : 1 Point de Blessure. Test de Résistance Intermédiaire (+0), sinon État À Terre."
+        },
+        {
+            "min": 31,
+            "max": 35,
+            "title": "Coup à la cuisse",
+            "description": "Un coup violent en haut de la cuisse.",
+            "effect": "Perte : 2 Points de Blessure. 1 État Hémorragique. Test de Résistance Accessible (+20), sinon État À Terre."
+        },
+        {
+            "min": 36,
+            "max": 40,
+            "title": "Cheville foulée",
+            "description": "La cheville se foule.",
+            "effect": "Perte : 2 Points de Blessure. Déchirure musculaire (Mineur)."
+        },
+        {
+            "min": 41,
+            "max": 45,
+            "title": "Genou tordu",
+            "description": "Le genou pivote un peu trop loin.",
+            "effect": "Perte : 2 Points de Blessure. −20 à vos Tests d'Agilité pendant 1d10 Rounds."
+        },
+        {
+            "min": 46,
+            "max": 50,
+            "title": "Coupure à l'orteil",
+            "description": "L'orteil est entaillé.",
+            "effect": "Perte : 2 Points de Blessure. 1 État Hémorragique. Après la rencontre, Test de Résistance Intermédiaire (+0), sinon perte d'un orteil, Amputation (Accessible)."
+        },
+        {
+            "min": 51,
+            "max": 55,
+            "title": "Mauvaise coupure",
+            "description": "Le tibia est profondément entaillé.",
+            "effect": "Perte : 3 Points de Blessure. 2 États Hémorragique. Test de Résistance Intermédiaire (+0), sinon État À Terre."
+        },
+        {
+            "min": 56,
+            "max": 60,
+            "title": "Genou méchamment tordu",
+            "description": "Le genou lâche en évitant l'adversaire.",
+            "effect": "Perte : 3 Points de Blessure. Déchirure musculaire (Majeur)."
+        },
+        {
+            "min": 61,
+            "max": 65,
+            "title": "Jambe charcutée",
+            "description": "Une blessure profonde à la hanche.",
+            "effect": "Perte : 3 Points de Blessure. 2 États Hémorragique et 1 État À Terre. Fracture (Mineure). Test de Résistance Difficile (−20), sinon 1 État Sonné."
+        },
+        {
+            "min": 66,
+            "max": 70,
+            "title": "Cuisse lacérée",
+            "description": "L'arme ouvre la cuisse.",
+            "effect": "Perte : 3 Points de Blessure. 3 États Hémorragique. Test de Résistance Intermédiaire (+0), sinon État À Terre. Jusqu'à une Chirurgie, tout nouveau Dégât à cette jambe donne 1 État Hémorragique."
+        },
+        {
+            "min": 71,
+            "max": 75,
+            "title": "Tendon rompu",
+            "description": "Le tendon cède.",
+            "effect": "Perte : 4 Points de Blessure. États À Terre et Sonné. Test de Résistance Difficile (−20), sinon État Inconscient. Jambe inutilisable (Membres amputés). Déchirure musculaire (Majeur)."
+        },
+        {
+            "min": 76,
+            "max": 80,
+            "title": "Entaille au tibia",
+            "description": "L'arme traverse la jambe au genou, tendon et os touchés.",
+            "effect": "Perte : 4 Points de Blessure. États Sonné et À Terre. Déchirure musculaire (Majeur) et Fracture (Majeure)."
+        },
+        {
+            "min": 81,
+            "max": 85,
+            "title": "Genou cassé",
+            "description": "La rotule se brise en morceaux.",
+            "effect": "Perte : 4 Points de Blessure. 1 État Sonné et 1 État À Terre. Fracture (Majeure)."
+        },
+        {
+            "min": 86,
+            "max": 90,
+            "title": "Genou démis",
+            "description": "Le genou se déboîte.",
+            "effect": "Perte : 4 Points de Blessure. État À Terre. Test de Résistance Difficile (−20), sinon 1 État Sonné, que seule l'Aide Médicale peut retirer. Ensuite, Test étendu de Guérison Accessible (+20), DR 6, pour retrouver l'usage de la jambe. Mouvement réduit de moitié et −10 aux Tests de cette jambe pendant 1d10 jours."
+        },
+        {
+            "min": 91,
+            "max": 93,
+            "title": "Pied écrasé",
+            "description": "Le pied éclate sous le coup.",
+            "effect": "Perte : 5 Points de Blessure. Test de Résistance Accessible (+20), sinon État À Terre et perte d'un orteil, plus un par DR sous 0, Amputation (Accessible). 2 États Hémorragique. Sans Chirurgie dans les 1d10 jours, perte du pied."
+        },
+        {
+            "min": 94,
+            "max": 96,
+            "title": "Pied sectionné",
+            "description": "Le pied est tranché à la cheville.",
+            "effect": "Perte : 5 Points de Blessure. Amputation (Difficile) ; il retombe à 1d3 mètres, dans une direction au hasard (Dispersion). 3 États Hémorragique, 2 États Sonné et 1 État À Terre."
+        },
+        {
+            "min": 97,
+            "max": 99,
+            "title": "Tendon coupé",
+            "description": "La jambe s'effondre sous le poids du corps.",
+            "effect": "Perte : 5 Points de Blessure. 2 États Hémorragique, 2 États Sonné et 1 État À Terre. Perte de l'usage de la jambe, Amputation (Très Difficile)."
+        },
+        {
+            "min": 100,
+            "max": 100,
+            "title": "Bassin fracassé",
+            "description": "Le bassin éclate, une jambe est coupée et la seconde atteinte.",
+            "effect": "Mort. Le choc tue sur le coup."
+        }
+    ]
+}

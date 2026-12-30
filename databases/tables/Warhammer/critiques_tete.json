@@ -1,0 +1,146 @@
+{
+    "name": "Blessures critiques à la tête",
+    "dice": "1d100",
+    "entries": [
+        {
+            "min": 1,
+            "max": 10,
+            "title": "Blessure spectaculaire",
+            "description": "Une fine entaille court du front à la joue.",
+            "effect": "Perte : 1 Point de Blessure. 1 État Hémorragique. Une fois guérie, la cicatrice donne DR +1 à certains Tests sociaux."
+        },
+        {
+            "min": 11,
+            "max": 20,
+            "title": "Coupure mineure",
+            "description": "La joue est entaillée, le sang coule partout.",
+            "effect": "Perte : 1 Point de Blessure. 1 État Hémorragique."
+        },
+        {
+            "min": 21,
+            "max": 25,
+            "title": "Coup à l'œil",
+            "description": "Le coup frappe l'orbite.",
+            "effect": "Perte : 1 Point de Blessure. 1 État Aveuglé."
+        },
+        {
+            "min": 26,
+            "max": 30,
+            "title": "Frappe à l'oreille",
+            "description": "L'oreille bourdonne sans s'arrêter.",
+            "effect": "Perte : 1 Point de Blessure. 1 État Assourdi."
+        },
+        {
+            "min": 31,
+            "max": 35,
+            "title": "Coup percutant",
+            "description": "Le sang brouille la vue, des points blancs dansent.",
+            "effect": "Perte : 2 Points de Blessure. 1 État Sonné."
+        },
+        {
+            "min": 36,
+            "max": 40,
+            "title": "Œil au beurre noir",
+            "description": "Un coup massif aux yeux, très douloureux.",
+            "effect": "Perte : 2 Points de Blessure. 2 États Aveuglé."
+        },
+        {
+            "min": 41,
+            "max": 45,
+            "title": "Oreille tranchée",
+            "description": "Un coup violent entaille profondément l'oreille.",
+            "effect": "Perte : 2 Points de Blessure. 2 États Assourdi et 1 État Hémorragique."
+        },
+        {
+            "min": 46,
+            "max": 50,
+            "title": "En plein front",
+            "description": "Le coup atteint le milieu du front.",
+            "effect": "Perte : 2 Points de Blessure. 2 États Hémorragique et 1 État Aveuglé, qui reste tant que tous les États Hémorragique ne sont pas retirés."
+        },
+        {
+            "min": 51,
+            "max": 55,
+            "title": "Mâchoire fracturée",
+            "description": "La mâchoire se fêle avec un bruit écœurant.",
+            "effect": "Perte : 3 Points de Blessure. 2 États Sonné. Fracture (Mineure)."
+        },
+        {
+            "min": 56,
+            "max": 60,
+            "title": "Blessure majeure à l'œil",
+            "description": "L'orbite se fend.",
+            "effect": "Perte : 3 Points de Blessure. 1 État Hémorragique et 1 État Aveuglé, que seule l'Aide Médicale peut soigner."
+        },
+        {
+            "min": 61,
+            "max": 65,
+            "title": "Blessure majeure à l'oreille",
+            "description": "L'oreille perd l'ouïe pour toujours.",
+            "effect": "Perte : 3 Points de Blessure. −20 aux Tests liés à l'audition. Une seconde fois : surdité totale. Seule la magie guérit cette blessure."
+        },
+        {
+            "min": 66,
+            "max": 70,
+            "title": "Nez cassé",
+            "description": "Le sang jaillit au centre du visage.",
+            "effect": "Perte : 3 Points de Blessure. 2 États Hémorragique. Test de Résistance Intermédiaire (+0), sinon 1 État Sonné. Une fois guérie : DR +1 ou −1 aux Tests sociaux selon le contexte, jusqu'à une Chirurgie du nez."
+        },
+        {
+            "min": 71,
+            "max": 75,
+            "title": "Mâchoire cassée",
+            "description": "La mâchoire se brise dans un bruit affreux.",
+            "effect": "Perte : 4 Points de Blessure. 3 États Sonné. Test de Résistance Intermédiaire (+0), sinon État Inconscient. Fracture (Majeure)."
+        },
+        {
+            "min": 76,
+            "max": 80,
+            "title": "Commotion cérébrale",
+            "description": "Le cerveau heurte le crâne, le sang coule du nez et des oreilles.",
+            "effect": "Perte : 4 Points de Blessure. 1 État Assourdi, 2 États Hémorragique, 1d10 États Sonné, et 1 État Exténué pendant 1d10 jours. Une autre Blessure critique à la tête pendant ce temps : Test de Résistance Accessible (+20), sinon État Inconscient."
+        },
+        {
+            "min": 81,
+            "max": 85,
+            "title": "Bouche explosée",
+            "description": "La bouche se remplit de sang et de dents cassées.",
+            "effect": "Perte : 4 Points de Blessure. 2 États Hémorragique. Perte de 1d10 dents, Amputation (Facile)."
+        },
+        {
+            "min": 86,
+            "max": 90,
+            "title": "Oreille mutilée",
+            "description": "L'oreille est déchiquetée.",
+            "effect": "Perte : 4 Points de Blessure. 3 États Assourdi et 2 États Hémorragique. Perte de l'oreille, Amputation (Accessible)."
+        },
+        {
+            "min": 91,
+            "max": 93,
+            "title": "Œil crevé",
+            "description": "L'œil éclate, la douleur est presque insoutenable.",
+            "effect": "Perte : 5 Points de Blessure. 3 États Aveuglé, 2 États Hémorragique et 1 État Sonné. Perte de l'œil, Amputation (Complexe)."
+        },
+        {
+            "min": 94,
+            "max": 96,
+            "title": "Coup défigurant",
+            "description": "Le visage est écrasé : un œil crevé, le nez brisé.",
+            "effect": "Perte : 5 Points de Blessure. 3 États Hémorragique, 3 États Aveuglé et 2 États Sonné. Perte de l'œil et du nez, Amputation (Difficile)."
+        },
+        {
+            "min": 97,
+            "max": 99,
+            "title": "Mâchoire mutilée",
+            "description": "La mâchoire est presque arrachée, la langue détruite, les dents volent.",
+            "effect": "Perte : 5 Points de Blessure. 4 États Hémorragique et 3 États Sonné. Test de Résistance Très Difficile (−30), sinon État Inconscient. Fracture (Majeure). Perte de la langue et de 1d10 dents, Amputation (Difficile)."
+        },
+        {
+            "min": 100,
+            "max": 100,
+            "title": "Décapitation",
+            "description": "La tête est tranchée net.",
+            "effect": "Mort. Elle retombe à 1d3 mètres, dans une direction au hasard (Dispersion)."
+        }
+    ]
+}

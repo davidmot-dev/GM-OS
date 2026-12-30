@@ -14,7 +14,7 @@
 
 | Contrôle | À quoi il sert |
 | :--- | :--- |
-| **1. Univers / Jeu** | Le dossier de tables : Alien, Blade Runner, Cthulhu Hack, MedFan, cyberpunk, générique |
+| **1. Univers / Jeu** | Le dossier de tables : Alien, Blade Runner, Cthulhu Hack, Dune, MedFan, NOC, Rêve de Dragon, Warhammer, cyberpunk, générique |
 | **2. Table aléatoire** | Les tables de cet univers |
 | **Modificateur de jet** | Par pas : −5, −1, 0, +1, +5. Ajouté au **résultat brut**, pas au dé |
 | **Jet manuel** + **Valider** | ⚭ **Vous avez lancé un vrai dé ?** Tapez le chiffre et validez : la table donne l'entrée correspondante sans rien retirer |
@@ -61,8 +61,9 @@ Bien que Table-OS soit un module unique, il se décline en plusieurs "sous-modul
 - **Météo** : Gestion des conditions climatiques et de leurs impacts.
 - **PNJ & Lieux** : Listes de noms, métiers et secrets (en lien avec NPC-OS).
 
-> 🔎 **Six univers sont livrés** : *Alien* (attaques, panique, avaries, blessures critiques),
-> *Blade Runner*, *Cthulhu Hack*, *MedFan*, *cyberpunk* et *générique*. Les plus fournis sont Alien
+> 🔎 **Dix univers sont livrés** : *Alien* (attaques, panique, avaries, blessures critiques),
+> *Blade Runner*, *Cthulhu Hack*, *Dune*, *MedFan*, *NOC*, *Rêve de Dragon*, *Warhammer* (Oups ! et
+> blessures critiques), *cyberpunk* et *générique*. Les plus fournis sont Alien
 > et MedFan.
 
 ---
