@@ -1,5 +1,5 @@
 ---
-sujet: Le Test de Référentiel Post
+sujet: "Le Test de Référentiel Post-Traumatique (TRPT)"
 systeme: blade-runner
 couverture: complète
 hors_canevas: true
@@ -10,7 +10,7 @@ gabarit: v3
 relu: true
 ---
 
-# Le Test de Référentiel Post
+# Le Test de Référentiel Post-Traumatique (TRPT)
 
 ## Règle
 Le test de référentiel post-traumatique (TRPT) évalue la stabilité mentale des Blade Runners réplicants Nexus-9 (section « TEST DE RÉFÉRENTIEL »). Contrairement au test Voight-Kampff, il mesure un large spectre de données biométriques pour détecter le moindre signe de fragilité émotionnelle ou psychologique chez le sujet (section « TEST DE RÉFÉRENTIEL »).

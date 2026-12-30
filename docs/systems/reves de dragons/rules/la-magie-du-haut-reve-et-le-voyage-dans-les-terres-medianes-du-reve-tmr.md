@@ -1,5 +1,5 @@
 ---
-sujet: La Magie du Haut
+sujet: "La Magie du Haut-Rêve et le voyage dans les Terres Médianes du Rêve (TMR)"
 systeme: reves de dragons
 couverture: complète
 hors_canevas: true
@@ -10,7 +10,7 @@ gabarit: v3
 relu: true
 ---
 
-# La Magie du Haut
+# La Magie du Haut-Rêve et le voyage dans les Terres Médianes du Rêve (TMR)
 
 ## Règle
 Le Haut-Rêve est un voyage en demi-rêve sur les Terres Médianes (section « Les Terres Médianes du Rêve ») avec déplacement d'une case par round, payant en rêve et fatigue (section « Lancer un sort »). Le sort s'effectue via un jet de RÊVE plus Draconic, moins la difficulté (section « Lancer un sort »).

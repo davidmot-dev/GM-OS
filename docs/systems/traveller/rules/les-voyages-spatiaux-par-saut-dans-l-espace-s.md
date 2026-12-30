@@ -1,5 +1,5 @@
 ---
-sujet: "Les voyages spatiaux par saut dans l'Espace"
+sujet: "Les voyages spatiaux par saut dans l'Espace-S"
 systeme: traveller
 couverture: complète
 hors_canevas: true
@@ -11,7 +11,7 @@ relu: true
 empreinte: 39e37583
 ---
 
-# Les voyages spatiaux par saut dans l'Espace
+# Les voyages spatiaux par saut dans l'Espace-S
 
 ## Règle
 Le saut est l'unique moyen de voyager plus vite que la lumière: le Propulseur-S injecte de l'hydrogène dans une singularité artificielle pour envelopper le vaisseau dans une bulle d'Espace-S, qui s'effondre ensuite dans l'espace normal à destination (section « VOYAGE PAR SAUT »). Pendant le transit, le vaisseau est totalement isolé, sans communication ni psionique possible, et un saut sûr exige de se trouver hors de la limite des cent diamètres de tout corps plus grand, sous peine d'effondrement prématuré par gravité (sections « VOYAGE PAR SAUT » et « VOYAGER PAR SAUT »). Sauter suit une chaîne de tâches: l'Astrogateur planifie la trajectoire par un test d'Astrogation, puis l'Ingénieur active le Propulseur-S via un test d'Ingénieur (Propulseur-S) après avoir fourni l'Énergie nécessaire, parfois par « obscuration-S » des systèmes non essentiels (section « PRÉPARATION AU SAUT »). Tout échec au test d'Ingénieur provoque un saut dysfonctionnel (section « SAUT DYSFONCTIONNEL »). L'autonomie en saut repose sur des vaisseaux d'au moins cent tonnes, le logiciel Contrôle Saut et le ravitaillement en carburant raffiné ou non (sections « CARBURANT », « LOGICIELS DE VAISSEAUX » et « ESPACE RECONNU: ROUTES ET SAUTS »). La mécanique générale des chaînes de tâches et le combat spatial relèvent de leurs fiches dédiées.

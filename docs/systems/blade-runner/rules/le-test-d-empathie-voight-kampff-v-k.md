@@ -1,5 +1,5 @@
 ---
-sujet: "Le Test d'Empathie Voight"
+sujet: "Le Test d'Empathie Voight-Kampff (V-K)"
 systeme: blade-runner
 couverture: complète
 hors_canevas: true
@@ -10,7 +10,7 @@ gabarit: v3
 relu: true
 ---
 
-# Le Test d'Empathie Voight
+# Le Test d'Empathie Voight-Kampff (V-K)
 
 ## Règle
 Le test Voight-Kampff (ou test V-K) utilise un appareil portatif de la taille d'une mallette, la Machine, doté d'un scanner rétinien et d'un filtre à air à soufflet (section « MACHINE VOIGHT-KAMPFF »). Il détermine si un suspect est humain ou réplicant en évaluant ses réactions physiologiques innées face à des questions conçues pour provoquer des réponses émotionnelles (section « MACHINE VOIGHT-KAMPFF »). Le test cherche à déceler la présence d'empathie, soit la préoccupation envers le bien-être d'autres êtres vivants (section « MACHINE VOIGHT-KAMPFF »). 

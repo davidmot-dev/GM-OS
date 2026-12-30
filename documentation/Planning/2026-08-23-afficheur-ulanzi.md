@@ -209,7 +209,7 @@ inventer :
   **est le référentiel**, littéralement. Le corpus le décrit comme une mesure que le réplicant doit
   reproduire « avec une précision millimétrée », dont la dégradation ne lui est pas montrée, et qui se
   déclenche notamment quand il est **Brisé par le stress** ou tombe à zéro de Promotion
-  (`le-test-de-referentiel-post.md`). S'il ment, **c'est le but.**
+  (`le-test-de-referentiel-post-traumatique-trpt.md`). S'il ment, **c'est le but.**
 
 C'est plus qu'une coïncidence heureuse : **Blade Runner est le jeu où l'exemple fondateur du § 4 est
 natif.** Il valait mieux qu'Alien pour ce test, et on ne l'avait pas vu.

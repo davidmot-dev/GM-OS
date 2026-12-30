@@ -63,7 +63,7 @@ F('quarts','Quarts, pauses et poursuites','manuel ; jauges éditables et initiat
  ['QRT-03','Blessure critique en guérison et personnage en Pause.','Changer de scène puis vérifier la blessure.','Une Pause ne guérit pas la critique avant son échéance ; pas de remise à zéro collective pour cet essai.'],
  ['QRT-04','Poursuite de recette ; terrain, distance et manœuvres annoncés.','Résoudre le jet ordinaire de Conduite/Mobilité et l’obstacle approprié du livre.','Manœuvres et distance suivies manuellement. Tables d’obstacles à vérifier dans Table-OS, aucun faux module de poursuite annoncé.'],
 ]);
-F('tests','Référentiel et Voight-Kampff','manuel ; jets ordinaires et champs natifs',livre('37, 176–177')+' ; fiches le-test-de-referentiel-post.md et le-test-d-empathie-voight.md relues',[
+F('tests','Référentiel et Voight-Kampff','manuel ; jets ordinaires et champs natifs',livre('37, 176–177')+' ; fiches le-test-de-referentiel-post-traumatique-trpt.md et le-test-d-empathie-voight-kampff-v-k.md relues',[
  ['TST-01','REPLICANT Promotion0ouBrisé par stress.','Préparer le test au prochain Quart selon la procédure ; noter l’agenda.','Référentiel au siègeUDR, unQuart, pas une Pause. Déclenchement et compteur d’échecs manuels.'],
  ['TST-02','Réplicant Sang-froid au maximum puis sous sa moitié sur une reprise distincte.','Préparer Empathie+Psychologie.','Avantage au maximum, désavantage sous la moitié ; sinon neutre.'],
  ['TST-03','Référentiel : première réussite ou échec selon l’essai.','Reporter ressources et compteur.','Réussite+1Promotion et échecs remis à0 ; premier échec+1Humanité/−1Promotion et avertissement. Pas de conséquence automatique de machine.'],
