@@ -8,7 +8,7 @@ const nombres = (...ids: string[]) => ids.map(id => ({ id, label: id, type: 'num
 const fiche = { id: 't', sections: [
     { id: 'caracteristiques', label: 'Caractéristiques', fields: nombres('ag', 'int') },
     { id: 'competences', label: 'Compétences', fields: nombres('athletisme', 'guerison') },
-    { id: 'combat', label: 'Combat', fields: nombres('e', 'f', 'pb', 'pa_tete', 'epee', 'epee_degats', 'ch', 'de', 'dt', 're') },
+    { id: 'combat', label: 'Combat', fields: nombres('e', 'f', 'pb', 'pa_tete', 'epee', 'epee_degats', 'epee_atouts', 'ch', 'de', 'dt', 're') },
 ] } as unknown as SheetTemplate;
 const BLOC = {
     caracteristiques: ['ag', 'int'], saisie: 'augmentations',
@@ -19,7 +19,7 @@ const BLOC = {
 const ARMURES = { tete: 'pa_tete', brasGauche: 'pa_tete', brasDroit: 'pa_tete', corps: 'pa_tete', jambeGauche: 'pa_tete', jambeDroite: 'pa_tete' };
 const COMBAT = {
     statsToTrack: [{ fieldId: 'pb', label: 'Points de Blessure', isMainHP: true }],
-    blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', armures: ARMURES, armes: [{ nom: 'epee', degats: 'epee_degats' }] },
+    blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', armures: ARMURES, armes: [{ nom: 'epee', degats: 'epee_degats', atouts: 'epee_atouts' }] },
 };
 const SEUIL = [{ id: 'test', label: 'Test', sectionId: 'competences', sectionsSupplementaires: ['caracteristiques'] }];
 const constats = (warhammer: Record<string, unknown> = {}, jet: Record<string, unknown> = {}, modele = fiche) => controlerLePilote({
@@ -78,6 +78,8 @@ it('des blessures bien reliées ne disent rien', () => {
 it.each([
     ['une Endurance absente', { endurance: 'x' }, {}, 'erreur combat.blessuresWarhammer.endurance', '« x »'],
     ['une arme absente', { armes: [{ nom: 'epee', degats: 'x' }] }, {}, 'erreur combat.blessuresWarhammer.armes', 'les Dégâts'],
+    ['des Atouts absents de la fiche', { armes: [{ nom: 'epee', degats: 'epee_degats', atouts: 'x' }] }, {}, 'erreur combat.blessuresWarhammer.armes', 'les Atouts'],
+    ['des armes sans Atouts', { armes: [{ nom: 'epee', degats: 'epee_degats' }] }, {}, 'avertissement combat.blessuresWarhammer.armes', '« atouts »'],
     ['une zone inventée', { armures: { ...ARMURES, queue: 'pa_tete' } }, {}, 'erreur combat.blessuresWarhammer.armures', '« queue »'],
     ['une zone oubliée', { armures: { ...ARMURES, corps: undefined } }, {}, 'avertissement combat.blessuresWarhammer.armures', 'corps'],
     ['une autre mécanique', { mecanique: 'wh40k' }, {}, 'erreur combat.blessuresWarhammer.mecanique', 'wh40k'],

@@ -1274,11 +1274,13 @@ export function controlerLePilote(
         const lus: [string, string | undefined, string][] = [
             ['endurance', bw.endurance, 'l’Endurance'], ['force', bw.force, 'la Force'],
             ...ZONES_DE_WARHAMMER.flatMap(({ cle, label }): [string, string, string][] => (bw.armures?.[cle] ? [['armures', bw.armures[cle], `l’armure (${label})`]] : [])),
-            ...(bw.armes ?? []).flatMap((a): [string, string | undefined, string][] => [['armes', a.nom, 'le nom d’une arme'], ['armes', a.degats, 'les Dégâts d’une arme']]),
+            ...(bw.armes ?? []).flatMap((a): [string, string | undefined, string][] => [['armes', a.nom, 'le nom d’une arme'], ['armes', a.degats, 'les Dégâts d’une arme'],
+                ...(a.atouts === undefined ? [] : [['armes', a.atouts, 'les Atouts d’une arme'] as [string, string, string]])]),
         ];
         for (const [cle, champ, quoi] of lus) {
             if (!champ || !tousLesChamps.has(champ)) erreur(`combat.blessuresWarhammer.${cle}`, `Le coup lit ${quoi} dans « ${champ ?? '—'} », absent de la fiche.`);
         }
+        if (bw.armes?.length && !bw.armes.some(a => a.atouts)) avertir('combat.blessuresWarhammer.armes', 'Aucune arme ne dit où lire ses Atouts et Défauts (« atouts ») : Percutante, Empaleuse ou Défensive ne compteront pas (p. 297-299).');
         const connues = new Set<string>(ZONES_DE_WARHAMMER.map(z => z.cle));
         const inconnues = Object.keys(bw.armures ?? {}).filter(z => !connues.has(z));
         if (inconnues.length) erreur('combat.blessuresWarhammer.armures', `Zone inconnue : ${inconnues.map(z => `« ${z} »`).join(', ')}. Les six admises : ${[...connues].join(', ')}.`);

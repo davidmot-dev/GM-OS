@@ -11,7 +11,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
 > Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
 > spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
 >
-> État : en cours, T0 à T7 faits le 30/12 (T5 à T7 à essayer par David, avec un pilote) — registre § 386, qui fait foi.
+> État : en cours, T0 à T7 faits le 30/12, T8 le 31/12 (T5 à T8 à essayer par David, avec un pilote) — registre § 386, qui fait foi.
 
 Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
 PDF = imprimée + 2.
@@ -228,6 +228,7 @@ Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, pu
 | `src/modules/remote/logic/caviardageDesJoueurs.ts` | L'Avantage d'un adversaire ne part pas à la table |
 | `src/modules/dice/systemes/reservesDeWarhammer.ts` (nouveau) | Les quatre réserves : maximums, dépense, « Début de séance » |
 | `src/modules/session/components/fields/ReservesWarhammer.tsx` (nouveau) | La Chance sous le Test ; la carte des réserves |
+| `src/modules/dice/systemes/atoutsDeWarhammer.ts` (nouveau) | Les dix Atouts et Défauts comptés : lire la case de la fiche, dire ce qui joue |
 | `src/modules/table/gestesDesHeros.ts`, `src/types/drivers.ts` | `max.plusChamp` : un plafond fait de deux champs |
 
 **Réutilisé tel quel** : l'initiative triée et ses départages (`combat.departages`, Agilité à égalité,
@@ -338,6 +339,35 @@ Fait en T7 :
   saisissant le dé choisi ; GM-OS n'impose pas la victoire à DR +1.
 - **Silence du livre** : il ne borne pas les +1 DR d'un même Test. GM-OS non plus.
 
+### Le bloc du pilote (T8)
+
+```json
+"combat": { "blessuresWarhammer": {
+  "armes": [{ "nom": "arme1", "degats": "arme1_degats", "atouts": "arme1_atouts" }]
+} }
+```
+
+- `atouts` est une case de **texte libre**, écrite comme dans le livre : « Dévastatrice, Percutante, Taille ».
+  Accents, majuscules et ordre ne comptent pas. La Forge refuse un champ absent de la fiche ; elle avertit si aucune
+  arme n'a d'`atouts`.
+- GM-OS en **compte dix** : Défensive, Dévastatrice, Percutante, Perforante, Empaleuse, Pointue, Précise, Inoffensive,
+  Imprécise, Épuisante. Les autres sont rappelés sous le calcul (« À appliquer à la main : Taille »).
+- Les Atouts d'une **munition** s'écrivent sur la ligne de l'arme : « Arc : Empaleuse » (p. 296).
+
+Fait en T8 :
+
+- **L'arme se choisit avant de lancer**, au poste et sur la tablette : Précise, Pointue, Imprécise et Défensive changent
+  le Test. La liste ne paraît que si la fiche porte des Atouts. L'arme voyage avec la demande du meneur.
+- **L'arme de l'adversaire** (« Son arme ») se choisit au poste seulement. Défensive y compte quand il se défend.
+- **Corriger l'arme sous le résultat** rejuge le Test sur le même dé, tant que le coup n'est pas porté.
+- **Sans Augmentation dans le Groupe de l'arme** (p. 296) : une case retire les Atouts et garde les Défauts. Elle est
+  cochée d'office quand la Compétence testée n'a aucune Augmentation.
+- **Épuisante** : Percutante et Dévastatrice attendent la case « a Chargé ce Tour ».
+- **Perforante** : la fiche ne dit pas si une armure est en cuir ou en métal. GM-OS suppose le métal et ignore 1 PA ;
+  un compteur « PA sans métal » dit ceux qu'il faut ignorer en entier.
+- **Les mains nues** sont Inoffensives d'office : armure doublée, et le coup peut ne rien retirer.
+- **Silence du livre** : il ne dit pas si un 0 des unités vaut 0 ou 10. GM-OS compte 0, comme pour l'Incident de tir.
+
 Reste pour T9 : une ligne libre de Compétence Groupée dépend d'une Caractéristique fixe ; si la fiche laisse le
 joueur l'écrire, le bloc devra la lire.
 
@@ -410,9 +440,13 @@ Aucune interface codée avant le choix de David. Faites le 30/12 :
       `npx vitest run` sur `dice`, `table`, `forge/rules` (2 881 passés), puis `session`, `remote`, `components/hub`
       et `combat` (3 876) ; `npx playwright test e2e/jetDeWarhammerSurLaTablette.spec.ts`, 1 passé ; `npx tsc -b` et
       eslint à 0
-- [ ] T8 · Les Atouts et Défauts qui changent le calcul d'un coup : Dévastatrice, Percutante, Perforante,
+- [x] T8 · Les Atouts et Défauts qui changent le calcul d'un coup : Dévastatrice, Percutante, Perforante,
       Empaleuse, Inoffensive, Pointue, Précise, Imprécise, Défensive (p. 298-299) — couvre C10, C12 · essai :
-      `degatsDeWarhammer.test.ts` · touche src/ ⛔
+      `degatsDeWarhammer.test.ts`, `atoutsDeWarhammer.test.ts`, `coupsDeWarhammer.test.ts`,
+      `CoupDeWarhammer.test.tsx` ; à essayer par David · touche src/ ⛔ · fait le 31/12 :
+      `npx vitest run` sur `dice`, `forge/rules` et `combat` (3 854 passés), puis `session`, `components/hub` et
+      `remote` (2 692) ; `npx playwright test e2e/jetDeWarhammerSurLaTablette.spec.ts`, 1 passé ; `npx tsc -b` et
+      eslint à 0
 - [ ] T9 · Le pilote 2.0.0, la fiche HTML, le manuel, le guide des joueurs et le cerveau — skill
       `finir-un-pilote` — couvre C6, C25 · essai : `controlerLePilote` à zéro constat, suite complète
 

@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import {
-    ZONES_DE_WARHAMMER, critiqueOuMaladresse, degatsDuCoup, inverserLeDe, localiser, localiserLeCoup,
+    ZONES_DE_WARHAMMER, armureContreLArme, critiqueOuMaladresse, degatsDuCoup, effetsSurLesDegats, inverserLeDe, localiser, localiserLeCoup,
     localiserLeCoupCritique, perdreLesPoints, perteDeBlessures,
 } from './degatsDeWarhammer';
+import type { AtoutDArme } from './atoutsDeWarhammer';
 import { jugerLeTest, opposerLesTests } from './warhammer';
 
 /**
@@ -56,6 +57,40 @@ describe('C10 — les dégâts et la perte (p. 159, 172)', () => {
     });
 });
 
+describe('C10 — les Atouts et Défauts qui changent le compte (T8, p. 298-299)', () => {
+    const avec = (...cles: AtoutDArme[]) => new Set(cles);
+
+    it('Dévastatrice : 34 contre 52, le DR 2 ou l’unité 4, le plus haut', () => {
+        expect(jugerLeTest(34, 52).dr).toBe(2);
+        expect(effetsSurLesDegats(avec('devastatrice'), { de: 34, dr: 2 })).toEqual({ dr: 4, percutante: 0 });
+        expect(effetsSurLesDegats(avec('devastatrice'), { de: 32, dr: 5 })).toEqual({ dr: 5, percutante: 0 });
+    });
+
+    it('Percutante ajoute l’unité au DR ; un 0 n’ajoute rien', () => {
+        expect(effetsSurLesDegats(avec('percutante'), { de: 34, dr: 2 })).toEqual({ dr: 2, percutante: 4 });
+        expect(effetsSurLesDegats(avec('percutante'), { de: 40, dr: 2 })).toEqual({ dr: 2, percutante: 0 });
+        expect(effetsSurLesDegats(avec('percutante', 'devastatrice'), { de: 34, dr: 2 })).toEqual({ dr: 4, percutante: 4 });
+    });
+
+    it('Épuisante ne les donne que le Tour d’une Charge', () => {
+        const atouts = avec('percutante', 'devastatrice', 'epuisante');
+        expect(effetsSurLesDegats(atouts, { de: 34, dr: 2 })).toEqual({ dr: 2, percutante: 0 });
+        expect(effetsSurLesDegats(atouts, { de: 34, dr: 2, charge: true })).toEqual({ dr: 4, percutante: 4 });
+    });
+
+    it.each([
+        ['maille, 3 PA', 3, 0, 2], ['cuir seul', 1, 1, 0], ['cuir sous maille', 3, 1, 1], ['sans armure', 0, 0, 0], ['plus de cuir que de PA', 1, 4, 0],
+    ])('Perforante : %s', (_nom, armure, sansMetal, reste) => {
+        expect(armureContreLArme(armure, avec('perforante'), sansMetal)).toBe(reste);
+    });
+
+    it('Inoffensive double les PA, et peut ne rien retirer', () => {
+        expect(armureContreLArme(2, avec('inoffensive'))).toBe(4);
+        expect(perteDeBlessures({ degats: 5, bonusDEndurance: 3, armure: 4, inoffensive: true })).toBe(0);
+        expect(armureContreLArme(2, avec())).toBe(2);
+    });
+});
+
 describe('C11 — la jauge s’arrête à 0 (p. 159, 172)', () => {
     it('5 de perte pour 2 restants : 0, À Terre et Blessure critique', () => {
         expect(perdreLesPoints(2, 5)).toEqual({ restants: 0, aTerre: true, blessureCritique: true, depassement: 3 });
@@ -84,6 +119,16 @@ describe('C12 — Critique et Maladresse (p. 159-160)', () => {
     it('00 est toujours une Maladresse, 99 aussi, même à 120', () => {
         expect(critiqueOuMaladresse(jugerLeTest(100, 120))).toBe('maladresse');
         expect(critiqueOuMaladresse(jugerLeTest(99, 120))).toBe('maladresse');
+    });
+
+    it('Empaleuse : un multiple de 10 réussi aussi ; raté, ce n’est pas une Maladresse (p. 298)', () => {
+        const empaleuse = { empaleuse: true };
+        expect(critiqueOuMaladresse(jugerLeTest(30, 50))).toBeNull();
+        expect(critiqueOuMaladresse(jugerLeTest(30, 50), empaleuse)).toBe('critique');
+        expect(critiqueOuMaladresse(jugerLeTest(60, 50), empaleuse)).toBeNull();
+        expect(critiqueOuMaladresse(jugerLeTest(33, 50), empaleuse)).toBe('critique');
+        expect(critiqueOuMaladresse(jugerLeTest(100, 120), empaleuse)).toBe('maladresse');
+        expect(critiqueOuMaladresse(jugerLeTest(30, 50), { ...empaleuse, sansCritique: true })).toBeNull();
     });
 
     it('sans Critique possible, la Maladresse reste', () => {

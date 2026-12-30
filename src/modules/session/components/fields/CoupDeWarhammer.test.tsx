@@ -21,7 +21,7 @@ const nombre = (id: string, label: string) => ({ id, label, type: 'number' });
 const FICHE = { id: 'tpl-wh', name: 'Warhammer', emoji: '🐀', sections: [
     { id: 'caracteristiques', label: 'Caractéristiques', fields: [nombre('ag', 'Agilité'), nombre('cc', 'Capacité de Combat'), nombre('ct', 'Capacité de Tir')] },
     { id: 'competences', label: 'Compétences', fields: [nombre('esquive', 'Esquive'), nombre('melee', 'Corps à corps'), nombre('arc', 'Projectiles')] },
-    { id: 'combat', label: 'Combat', fields: [nombre('e', 'Endurance'), nombre('f', 'Force'), nombre('pb', 'Points de Blessure'), nombre('pa_bras', 'PA'), nombre('arme', 'Arme'), nombre('degats', 'Dégâts')] },
+    { id: 'combat', label: 'Combat', fields: [nombre('e', 'Endurance'), nombre('f', 'Force'), nombre('pb', 'Points de Blessure'), nombre('pa_bras', 'PA'), nombre('arme', 'Arme'), nombre('degats', 'Dégâts'), nombre('atouts', 'Atouts'), nombre('arme2', 'Arme 2'), nombre('degats2', 'Dégâts 2'), nombre('atouts2', 'Atouts 2')] },
 ] } as unknown as SheetTemplate;
 const PILOTE = {
     id: 'wh', name: 'Warhammer', templateId: 'tpl-wh', version: '1', dice: { defaultDice: '1d100', logic: 'count-success', engine: 'standard' },
@@ -36,7 +36,7 @@ const PILOTE = {
     },
     combat: {
         defaultHealthType: 'hp', statsToTrack: [{ fieldId: 'pb', label: 'Points de Blessure', isMainHP: true, max: 'pb_max' }],
-        blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', armures: { brasDroit: 'pa_bras' }, armes: [{ nom: 'arme', degats: 'degats' }] },
+        blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', armures: { brasDroit: 'pa_bras' }, armes: [{ nom: 'arme', degats: 'degats', atouts: 'atouts' }, { nom: 'arme2', degats: 'degats2', atouts: 'atouts2' }] },
     },
 } as unknown as GameDriver;
 const SALUNDRA = { ag: 30, cc: 45, ct: 40, melee: 10, arc: 10, e: 32, f: 35, pb: 12, pb_max: 12, arme: 'Épée', degats: '+BF +4' };
@@ -277,6 +277,102 @@ it('« Attaquer » depuis la carte : la meilleure mêlée, la cible en défense,
     fireEvent.click(bouton('Porter le coup'));
     expect(un('Salundra').hp).toBe(3);
     expect(avantage('Garde')).toBe(1);
+});
+
+describe('les Atouts et Défauts d’arme (T8)', () => {
+    const avec = (atouts: string, plus: Record<string, unknown> = {}) => ({ valeurs: { ...SALUNDRA, atouts, ...plus } });
+    const armer = (atouts: string) => useSessionOSStore.getState().updateEntitySheetData('pnj', 'atouts', atouts);
+
+    it('sans Atout sur la fiche, le panneau ne demande rien', () => {
+        monter(); viserLeGarde();
+        expect(bloc('arme-warhammer')).toBeNull();
+    });
+
+    it('Précise compte avant le jet ; une autre arme choisie, elle s’en va', () => {
+        monter('melee', avec('Précise', { arme2: 'Dague', degats2: '+BF +2' }));
+        expect(bloc('valeur-warhammer')!.textContent).toContain('55 + 10 (Épée, Précise) =65');
+        fireEvent.change(screen.getByLabelText('Arme du Test'), { target: { value: 'Dague' } });
+        expect(bloc('valeur-warhammer')!.textContent).toContain('55à ne pas dépasser');
+    });
+
+    it('Défensive pare mieux : le garde gagne 1 DR', () => {
+        armer('Défensive');
+        monter(); viserLeGarde();
+        expect(screen.getByLabelText('Son arme')).toBeTruthy();
+        // 23 : DR 3 ; 71 contre 40 : DR −3, + 1 par l'arme ; DR final 5.
+        deuxD10(23); d100(71); lancer();
+        expect(bloc('dr-de-l-arme')!.textContent).toBe('dont +1 par l’arme, Hallebarde');
+        expect(bloc('issue-warhammer')!.textContent).toContain('DR final 5');
+    });
+
+    it('Dévastatrice, Percutante et Perforante se lisent ligne à ligne, et le compte s’écrit', () => {
+        monter('melee', avec('Dévastatrice, Percutante, Perforante, Taille')); viserLeGarde();
+        // 28 : DR 3 ; 41 contre 40 : DR 0 ; DR final 3, l'unité 8 le remplace, et s'ajoute.
+        deuxD10(28); d100(41); lancer();
+        const calcul = bloc('calcul-warhammer')!.textContent!;
+        expect(calcul).toContain('Dévastatrice : l’unité du dé, plus haute que le DR 3+ 8');
+        expect(calcul).toContain('Percutante : l’unité du dé+ 8Dégâts23');
+        expect(calcul).toContain('À appliquer à la main : Taille');
+        // 28 se lit 82 : jambe gauche, sans armure.
+        fireEvent.change(screen.getByLabelText('Changer la zone'), { target: { value: 'brasDroit' } });
+        expect(bloc('calcul-warhammer')!.textContent).toContain('Armure, bras droit (1 PA, Perforante)0Points');
+        fireEvent.click(bouton('Porter le coup'));
+        expect(pbDuGarde()).toBe(0);
+    });
+
+    it('Épuisante attend la Charge', () => {
+        monter('melee', avec('Percutante, Épuisante')); viserLeGarde();
+        deuxD10(23); d100(71); lancer();
+        expect(bloc('calcul-warhammer')!.textContent).not.toContain('Percutante');
+        fireEvent.click(screen.getByLabelText(/a Chargé ce Tour/));
+        expect(bloc('calcul-warhammer')!.textContent).toContain('Percutante : l’unité du dé+ 3');
+    });
+
+    it('Empaleuse choisie après coup fait naître le Critique, sur un nouveau dé de zone', () => {
+        monter('melee', avec('', { arme2: 'Lance', degats2: '+BF +4', atouts2: 'Empaleuse' })); viserLeGarde();
+        deuxD10(30); d100(71); lancer();
+        expect(bloc('tirage-warhammer')).toBeNull();
+        d100(85); fireEvent.change(screen.getByLabelText('Arme'), { target: { value: '1' } });
+        expect(bloc('zone-warhammer')!.textContent).toBe('Jambe gauche');
+        expect(bloc('tirage-warhammer')!.textContent).toContain('Coup Critique');
+    });
+
+    it('l’arme corrigée peut faire perdre l’attaque, et se corrige encore', () => {
+        monter('melee', avec('', { arme2: 'Fléau', degats2: '+BF +5', atouts2: 'Imprécise' })); viserLeGarde();
+        // 23 : DR 3 ; 12 contre 40 : DR 3 ; à égalité, 55 bat 40. Imprécise : 2 contre 3.
+        deuxD10(23); d100(12); lancer();
+        fireEvent.change(screen.getByLabelText('Arme'), { target: { value: '1' } });
+        expect(bloc('issue-warhammer')!.textContent).toContain('Garde l\'emporte');
+        expect(consigner.mock.calls.at(-1)![0]).toMatchObject({ titre: 'Test opposé' });
+        fireEvent.change(screen.getByLabelText('Arme'), { target: { value: '0' } });
+        expect(bloc('issue-warhammer')!.textContent).toContain('Salundra l\'emporte');
+    });
+
+    it('à mains nues, l’armure double et le coup peut ne rien retirer', () => {
+        useSessionOSStore.getState().updateEntitySheetData('pnj', 'pa_bras', 4);
+        monter(); viserLeGarde();
+        deuxD10(23); d100(71); lancer();
+        fireEvent.change(screen.getByLabelText('Arme'), { target: { value: '1' } });
+        // Dégâts 3 + 6 = 9, − 3 − 8.
+        expect(bloc('calcul-warhammer')!.textContent).toContain('Armure, bras droit (4 PA, Inoffensive)− 8Points de Blessure perdus0');
+        fireEvent.click(bouton('Porter le coup'));
+        expect([pbDuGarde(), avantage('Salundra')]).toEqual([11, 1]);
+        expect(screen.getByText('Le coup ne blesse pas.')).toBeTruthy();
+    });
+
+    it('sans Augmentation, les Atouts sont perdus, et la case le dit', () => {
+        monter('melee', avec('Précise', { melee: 0 }));
+        expect((screen.getByLabelText(/Aucune Augmentation/) as HTMLInputElement).checked).toBe(true);
+        expect(bloc('valeur-warhammer')!.textContent).toContain('45à ne pas dépasser');
+        fireEvent.click(screen.getByLabelText(/Aucune Augmentation/));
+        expect(bloc('valeur-warhammer')!.textContent).toContain('45 + 10 (Épée, Précise) =55');
+    });
+
+    it('la tablette choisit l’arme du personnage, et rien de l’adversaire', () => {
+        monter('melee', { ...avec('Précise'), pourLesJoueurs: true });
+        expect(bloc('valeur-warhammer')!.textContent).toContain('=65');
+        expect(screen.queryByLabelText('Son arme')).toBeNull();
+    });
 });
 
 it('la tablette ne porte aucun coup', () => {

@@ -18243,13 +18243,16 @@ David : *« je vais commencer Warhammer (V4) »*, puis *« oui, écris la spéci
 - **Destin, Détermination, Résilience (T7, fait)** : une carte du panneau de jet compte les points et nomme ce qu'ils achètent (p. 170-172) ; aucun effet ne s'applique seul. Elle n'a pas été dessinée par Stitch : elle reprend l'habillage des cartes du panneau.
 - **À savoir (T7)** : le livre ne borne pas les +1 DR d'un même Test, GM-OS non plus. « Je ne faillirai pas ! » se joue en saisissant le dé choisi.
 - **Vérifié (T7)** : `dice`, `table`, `forge/rules` (2 881), `session`, `remote`, `components/hub`, `combat` (3 876), l'e2e de la tablette (points écrits chez le meneur, rendus par « Début de séance »), `npx tsc -b`, eslint. Suite complète non lancée.
-- **Reste** : T8 et T9 ; l'essai de David à l'écran attend le pilote, ou une fiche d'essai.
+- **Les Atouts et Défauts d'arme (T8, fait le 31/12)** : `src/modules/dice/systemes/atoutsDeWarhammer.ts`. Une case de texte par arme (`blessuresWarhammer.armes[].atouts`) ; GM-OS en compte dix, les autres se rappellent sous le calcul. L'arme se choisit **avant** le jet, parce que Précise, Pointue, Imprécise et Défensive changent le Test ; corrigée après, elle le rejuge sur le même dé.
+- **À savoir (T8)** : la fiche ne dit pas si une armure est en métal. Perforante suppose que oui et ignore 1 PA ; un compteur « PA sans métal » corrige. Le livre ne dit pas si un 0 des unités vaut 10 : GM-OS compte 0.
+- **Vérifié (T8)** : `dice`, `forge/rules`, `combat` (3 854), `session`, `components/hub`, `remote` (2 692), l'e2e de la tablette (l'arme part avec la demande, les Atouts se lisent sous le coup), `npx tsc -b`, eslint. Suite complète non lancée.
+- **Reste** : T9 ; l'essai de David à l'écran attend le pilote, ou une fiche d'essai.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round) et T7 (la Chance et les autres réserves) faits — 30/12/2026 | T8 : les Atouts et Défauts d'arme ; le pilote reste à créer par David | T8 : « GM-OS tourne-t-il ? » |
+| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves) et T8 (les Atouts et Défauts d'arme) faits — 31/12/2026 | T9 : le pilote 2.0.0, sa fiche HTML et le manuel | Le pilote, à créer par David dans la Forge |
 | 320 | **Shaan : sommaire et index du Manuel d’itinérance** | §385 ; ✅ deux Markdown plats, 216 et 98 entrées, six pages et dix-huit colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 319 | **Kult : sommaire et index de Divinité Perdue** | §384 ; ✅ deux Markdown plats, 202 et 625 entrées, huit pages et vingt colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 318 | **Warhammer : sommaire et index du livre de base** | §383 ; ✅ deux Markdown plats, 384 et 1 267 entrées, neuf pages et 33 colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |

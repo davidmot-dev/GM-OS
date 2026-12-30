@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import type { ArmeDuTest } from '../../dice/systemes/atoutsDeWarhammer';
 import {
-    armesDeWarhammer, avantageApresLOpposition, avantagesPerdus, compterLeCoup, finDuRoundDeWarhammer, issueDuCoup, lireLesDegatsDArme,
+    armeDuTest, armesDeWarhammer, armesDuTest, avantageApresLOpposition, avantagesPerdus, compterLeCoup, finDuRoundDeWarhammer, issueDuCoup, lireLesDegatsDArme,
     type CampDuCoup, type RegleDesBlessuresDeWarhammer,
 } from './coupsDeWarhammer';
 
 /** Le coup de Warhammer (T6, 30/12/2026) : critères C10, C11, C16 et C17. Pages imprimées. */
 const REGLE: RegleDesBlessuresDeWarhammer = {
     mecanique: 'warhammer', endurance: 'e', force: 'f', armures: { brasDroit: 'pa_bras' },
-    armes: [{ nom: 'a1', degats: 'd1' }, { nom: 'a2', degats: 'd2' }],
+    armes: [{ nom: 'a1', degats: 'd1', atouts: 't1' }, { nom: 'a2', degats: 'd2' }],
 };
 
 describe('les Dégâts d’une arme (p. 294-295)', () => {
@@ -21,13 +22,34 @@ describe('les Dégâts d’une arme (p. 294-295)', () => {
         expect(lireLesDegatsDArme(texte, 38)).toBeNull();
     });
     it('les lignes nommées, puis les mains nues ; une arme illisible reste au menu', () => {
-        expect(armesDeWarhammer(REGLE, { f: 38, a1: 'Épée', d1: '+BF +4', a2: 'Filet', d2: '' })).toEqual([
-            { nom: 'Épée', degats: { total: 7, detail: 'Bonus de Force 3 + 4' } },
-            { nom: 'Filet', degats: null },
-            { nom: 'Mains nues', degats: { total: 3, detail: 'Bonus de Force 3' } },
+        expect(armesDeWarhammer(REGLE, { f: 38, a1: 'Épée', d1: '+BF +4', t1: 'Percutante, Taille', a2: 'Filet', d2: '' })).toEqual([
+            { nom: 'Épée', degats: { total: 7, detail: 'Bonus de Force 3 + 4' }, atouts: ['percutante'], autres: ['Taille'] },
+            { nom: 'Filet', degats: null, atouts: [], autres: [] },
+            { nom: 'Mains nues', degats: { total: 3, detail: 'Bonus de Force 3' }, atouts: ['inoffensive'], autres: [] },
         ]);
         expect(armesDeWarhammer(REGLE, {}).map(a => a.nom)).toEqual(['Mains nues']);
         expect(armesDeWarhammer(undefined, {})).toEqual([]);
+    });
+});
+
+describe('l’arme du Test (T8)', () => {
+    const fiche = { f: 38, a1: 'Arc', d1: '+BF +3', a2: 'Arbalète', d2: '+9', t1: 'Empaleuse' };
+    const melee = armesDuTest(REGLE, fiche, 'corps-a-corps'), tir = armesDuTest(REGLE, fiche, 'projectiles');
+    it('au contact, la première qui ajoute la Force ; au tir, la première à valeur fixe, jamais les mains nues', () => {
+        expect(tir.map(a => a.nom)).toEqual(['Arc', 'Arbalète']);
+        expect(armeDuTest(melee, 'corps-a-corps', {})?.nom).toBe('Arc');
+        expect(armeDuTest(tir, 'projectiles', {})?.nom).toBe('Arbalète');
+        expect(armesDuTest(REGLE, fiche, null)).toEqual([]);
+    });
+    it('un choix tient, « aucune » aussi ; une arme disparue de la fiche rend la main à la proposition', () => {
+        expect(armeDuTest(tir, 'projectiles', { nom: 'Arc' })).toEqual({ nom: 'Arc', atouts: ['empaleuse'] });
+        expect(armeDuTest(tir, 'projectiles', { nom: '' })).toBeUndefined();
+        expect(armeDuTest(tir, 'projectiles', { nom: 'Fronde' })?.nom).toBe('Arbalète');
+    });
+    it('sans Augmentation, les Atouts sont perdus d’office ; David peut les rendre', () => {
+        const sans = { sansAugmentation: true, enDefense: true };
+        expect(armeDuTest(melee, 'corps-a-corps', {}, sans)).toMatchObject({ sansMaitrise: true, enDefense: true });
+        expect(armeDuTest(melee, 'corps-a-corps', { nom: 'Arc', sansMaitrise: false }, sans)).not.toHaveProperty('sansMaitrise');
     });
 });
 
@@ -44,6 +66,14 @@ describe('le compte du coup (C10, C11)', () => {
     });
     it('au-delà de ce qui reste : 0, À Terre, Blessure critique', () => {
         expect(coup({ pointsDeBlessure: 5 }).suite).toEqual({ restants: 0, aTerre: true, blessureCritique: true, depassement: 3 });
+    });
+    it('les Atouts et Défauts entrent dans le compte, et disent ce qu’ils ont changé (T8)', () => {
+        const arme = (...atouts: ArmeDuTest['atouts']) => ({ nom: 'x', atouts });
+        // 34 : DR 2 ; dévastatrice 4, percutante + 4 ; perforante : le seul PA tombe.
+        expect(coup({ dr: 2, de: 34, arme: arme('devastatrice', 'percutante', 'perforante') }))
+            .toMatchObject({ degats: 15, uniteALaPlaceDuDR: 4, percutante: 4, armure: 0, armureDeLaFiche: 1, perte: 12 });
+        expect(coup({ degatsDArme: 3, dr: 1, arme: arme('inoffensive') })).toMatchObject({ armure: 2, armureDeLaFiche: 1, perte: 0, suite: { restants: 11 } });
+        expect(coup({ de: 34, arme: arme('defensive') })).toEqual(coup());
     });
     it('sans Points de Blessure connus, le compte se fait, la jauge se tait', () => {
         expect(coup({ pointsDeBlessure: undefined })).not.toHaveProperty('suite');

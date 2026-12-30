@@ -1,7 +1,8 @@
-import { ZONES_DE_WARHAMMER, degatsDuCoup, perdreLesPoints, perteDeBlessures, type SuiteDeLaPerte, type ZoneDeWarhammer } from '../../dice/systemes/degatsDeWarhammer';
+import { atoutsEnVigueur, lireLesAtouts, type ArmeDuTest, type TraitsDArme } from '../../dice/systemes/atoutsDeWarhammer';
+import { ZONES_DE_WARHAMMER, armureContreLArme, degatsDuCoup, effetsSurLesDegats, perdreLesPoints, perteDeBlessures, type SuiteDeLaPerte, type ZoneDeWarhammer } from '../../dice/systemes/degatsDeWarhammer';
 import { etatsPortes, nommerLEtat } from '../../dice/systemes/etatsDeWarhammer';
-import type { NatureDuTest } from '../../dice/systemes/jetDeWarhammer';
-import { bonusDeCaracteristique, jugerLeTest, opposerLesTests, type OptionsDeWarhammer, type TestDeWarhammer } from '../../dice/systemes/warhammer';
+import { jugerLeCamp, type CampDeWarhammer, type NatureDuTest } from '../../dice/systemes/jetDeWarhammer';
+import { bonusDeCaracteristique, opposerLesTests, type OptionsDeWarhammer, type TestDeWarhammer } from '../../dice/systemes/warhammer';
 import type { Combatant } from '../types';
 
 /**
@@ -20,8 +21,8 @@ export interface RegleDesBlessuresDeWarhammer {
     force: string;
     /** Les Points d'Armure de chaque zone ; une zone sans champ n'en a pas. */
     armures?: Partial<Record<ZoneDeWarhammer, string>>;
-    /** Les lignes d'armes de la fiche : leur nom, et leurs Dégâts tels que le livre les écrit. */
-    armes?: { nom: string; degats: string }[];
+    /** Les lignes d'armes de la fiche : leur nom, leurs Dégâts tels que le livre les écrit, leurs Atouts et Défauts (T8). */
+    armes?: { nom: string; degats: string; atouts?: string }[];
 }
 
 type Valeurs = Record<string, unknown>;
@@ -55,36 +56,77 @@ export function lireLesDegatsDArme(texte: unknown, force: number): DegatsDArme |
     return { total: bf + fixe, detail: `Bonus de Force ${bf}${fixe ? ` ${fixe < 0 ? '−' : '+'} ${Math.abs(fixe)}` : ''}` };
 }
 
-export interface ArmeDeWarhammer {
+export interface ArmeDeWarhammer extends TraitsDArme {
     nom: string;
     /** `null` : la fiche nomme l'arme sans Dégâts lisibles. */
     degats: DegatsDArme | null;
 }
 
-/** Les armes nommées sur la fiche, puis les mains nues, « +BF +0 » (p. 294). */
+const MAINS_NUES = 'Mains nues';
+
+/** Les armes nommées sur la fiche, puis les mains nues, « +BF +0 », Inoffensives (p. 294). */
 export function armesDeWarhammer(regle: RegleDesBlessuresDeWarhammer | undefined, valeurs: Valeurs): ArmeDeWarhammer[] {
     if (!regle) return [];
     const force = nombre(valeurs[regle.force]);
     return [
         ...(regle.armes ?? []).flatMap(a => {
             const nom = String(valeurs[a.nom] ?? '').trim();
-            return nom ? [{ nom, degats: lireLesDegatsDArme(valeurs[a.degats], force) }] : [];
+            return nom ? [{ nom, degats: lireLesDegatsDArme(valeurs[a.degats], force), ...lireLesAtouts(a.atouts && valeurs[a.atouts]) }] : [];
         }),
-        { nom: 'Mains nues', degats: lireLesDegatsDArme('BF', force) },
+        { nom: MAINS_NUES, degats: lireLesDegatsDArme('BF', force), atouts: ['inoffensive'], autres: [] },
     ];
+}
+
+/** Celles qui servent à ce Test : on ne tire pas à mains nues. */
+export const armesDuTest = (regle: RegleDesBlessuresDeWarhammer | undefined, valeurs: Valeurs, nature: NatureDuTest | null): ArmeDeWarhammer[] =>
+    nature ? armesDeWarhammer(regle, valeurs).filter(a => nature !== 'projectiles' || a.nom !== MAINS_NUES) : [];
+
+/**
+ * L'arme proposée. Au contact, la première qui ajoute le Bonus de Force. Pour un tir, un arc l'ajoute
+ * aussi : sans arme à valeur fixe et avec plusieurs lignes, mieux vaut demander que prendre l'épée.
+ */
+export function armeProposee(armes: readonly ArmeDeWarhammer[], nature: NatureDuTest | null): ArmeDeWarhammer | undefined {
+    if (nature !== 'projectiles') return armes.find(a => a.degats?.detail);
+    return armes.length === 1 ? armes[0] : armes.find(a => a.degats && !a.degats.detail);
+}
+
+/** Ce qui a été réglé pour l'arme d'un Test ; vide, GM-OS propose. */
+export interface ReglageDeLArme {
+    /** `''` : aucune des armes de la fiche. */
+    nom?: string;
+    sansMaitrise?: boolean;
+}
+
+/**
+ * L'arme avec laquelle le Test se lance. `sansAugmentation` : la Compétence testée n'en a aucune, donc
+ * les Atouts sont perdus d'office (p. 296) ; David peut dire le contraire.
+ */
+export function armeDuTest(armes: readonly ArmeDeWarhammer[], nature: NatureDuTest | null, reglage: ReglageDeLArme, {
+    sansAugmentation = false, enDefense = false,
+} = {}): ArmeDuTest | undefined {
+    const arme = reglage.nom === '' ? undefined : armes.find(a => a.nom === reglage.nom) ?? armeProposee(armes, nature);
+    return arme && { nom: arme.nom, atouts: arme.atouts,
+        ...(reglage.sansMaitrise ?? sansAugmentation ? { sansMaitrise: true } : {}), ...(enDefense ? { enDefense: true } : {}) };
 }
 
 /** Le coup, ligne à ligne, comme le panneau l'affiche. */
 export interface CoupDeWarhammer {
     degats: number;
     bonusDEndurance: number;
+    /** Les PA qui comptent contre cette arme. */
     armure: number;
+    /** Ceux de la fiche, quand l'arme en change le compte. */
+    armureDeLaFiche?: number;
+    /** Dévastatrice : le dé des unités a remplacé un DR plus bas. */
+    uniteALaPlaceDuDR?: number;
+    /** Percutante : ce que le dé des unités ajoute. */
+    percutante?: number;
     perte: number;
     /** Ce que deviennent les Points de Blessure ; absent quand on ne les connaît pas. */
     suite?: SuiteDeLaPerte;
 }
 
-export function compterLeCoup({ regle, degatsDArme, dr, zone, valeursDeLaCible, pointsDeBlessure }: {
+export function compterLeCoup({ regle, degatsDArme, dr, zone, valeursDeLaCible, pointsDeBlessure, arme, de = 0, charge, sansMetal }: {
     regle: RegleDesBlessuresDeWarhammer;
     degatsDArme: number;
     /** Le DR final d'un Test opposé, ou celui du tir. */
@@ -92,13 +134,24 @@ export function compterLeCoup({ regle, degatsDArme, dr, zone, valeursDeLaCible, 
     zone: ZoneDeWarhammer;
     valeursDeLaCible: Valeurs;
     pointsDeBlessure?: number;
+    arme?: ArmeDuTest;
+    /** Le dé d'attaque : son chiffre des unités sert à Dévastatrice et à Percutante. */
+    de?: number;
+    /** L'attaquant a Chargé ce Tour (Épuisante, p. 299). */
+    charge?: boolean;
+    /** Les PA de la zone qui ne viennent pas du métal (Perforante, p. 298). */
+    sansMetal?: number;
 }): CoupDeWarhammer {
     const champ = regle.armures?.[zone];
     const bonusDEndurance = bonusDeCaracteristique(nombre(valeursDeLaCible[regle.endurance]));
-    const armure = champ ? Math.max(0, nombre(valeursDeLaCible[champ])) : 0;
-    const degats = degatsDuCoup(degatsDArme, dr);
-    const perte = perteDeBlessures({ degats, bonusDEndurance, armure });
-    return { degats, bonusDEndurance, armure, perte, ...(pointsDeBlessure === undefined ? {} : { suite: perdreLesPoints(pointsDeBlessure, perte) }) };
+    const armureDeLaFiche = champ ? Math.max(0, nombre(valeursDeLaCible[champ])) : 0;
+    const atouts = atoutsEnVigueur(arme);
+    const armure = armureContreLArme(armureDeLaFiche, atouts, sansMetal);
+    const effets = effetsSurLesDegats(atouts, { de, dr, charge });
+    const degats = degatsDuCoup(degatsDArme, effets.dr) + effets.percutante;
+    const perte = perteDeBlessures({ degats, bonusDEndurance, armure, inoffensive: atouts.has('inoffensive') });
+    return { degats, bonusDEndurance, armure, perte, ...(armure === armureDeLaFiche ? {} : { armureDeLaFiche }),
+        ...(effets.dr === dr ? {} : { uniteALaPlaceDuDR: effets.dr }), ...(effets.percutante ? { percutante: effets.percutante } : {}), ...(pointsDeBlessure === undefined ? {} : { suite: perdreLesPoints(pointsDeBlessure, perte) }) };
 }
 
 /** Un camp du dernier lancer : celui qui lance, ou celui qu'il affronte. */
@@ -109,7 +162,7 @@ export interface CampDuCoup {
     valeurs: Record<string, unknown>;
     nature: NatureDuTest | null;
     /** Son Test ; absent quand il ne se défend pas (un tir, une cible Surprise). */
-    test?: { de: number; valeur: number; score: number; bonusDR?: number };
+    test?: Pick<CampDeWarhammer, 'valeur' | 'score' | 'bonusDR' | 'arme'> & { de: number };
 }
 
 export interface IssueDuCoup {
@@ -128,12 +181,11 @@ export interface IssueDuCoup {
 export function issueDuCoup(premier: CampDuCoup, second: CampDuCoup, options: OptionsDeWarhammer = {}): IssueDuCoup | null {
     const [a, d] = premier.nature ? [premier, second] : [second, premier];
     if (!a.nature || !a.test) return null;
-    const juger = (t: NonNullable<CampDuCoup['test']>) => jugerLeTest(t.de, t.valeur, options, t.bonusDR);
-    const attaque = juger(a.test);
+    const attaque = jugerLeCamp(a.test, options);
     if (!d.test) {
         return { attaquant: { ...a, jugement: attaque }, defenseur: d, vainqueur: attaque.reussi ? 'attaquant' : null, dr: attaque.dr };
     }
-    const defense = juger(d.test);
+    const defense = jugerLeCamp(d.test, options);
     const issue = opposerLesTests({ dr: attaque.dr, score: a.test.score }, { dr: defense.dr, score: d.test.score });
     return {
         attaquant: { ...a, jugement: attaque }, defenseur: { ...d, jugement: defense },

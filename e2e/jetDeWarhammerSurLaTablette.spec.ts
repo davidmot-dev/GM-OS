@@ -18,7 +18,8 @@ import type { useCombatStore } from '../src/modules/combat/useCombatStore';
  * poste enregistre. Puis le poste oppose Molli à un garde. Les dés sont tirés pour de vrai : l'essai
  * recalcule le DR depuis le dé affiché. Enfin (T6) le coup, les deux dés saisis : la zone, le compte, et
  * la fiche du garde après « Porter le coup ». Et (T7) la Chance dépensée sur la tablette, écrite chez le
- * meneur, que « Début de séance » rend.
+ * meneur, que « Début de séance » rend. Et (T8) l'arme : Précise voyage avec la demande, et les Atouts se
+ * lisent ligne à ligne sous le coup.
  *
  * Pilote **fictif** : celui de David n'existe pas encore (T9). Il n'éprouve que le panneau.
  *
@@ -35,7 +36,7 @@ const FICHE = { id: 'tpl-warhammer-essai', name: 'Fiche fictive de Warhammer', e
         { id: 'athletisme', label: 'Athlétisme', type: 'number' }, { id: 'melee', label: 'Corps à corps', type: 'number' }] },
     { id: 'combat', label: 'Combat', fields: [
         ...['e', 'f', 'pb', 'pb_max', 'pa_bras'].map(id => ({ id, label: id, type: 'number' })),
-        { id: 'arme', label: 'Arme', type: 'text' }, { id: 'degats', label: 'Dégâts', type: 'text' }] },
+        ...['', '2', '3'].flatMap(n => [`arme${n}`, `degats${n}`, `atouts${n}`]).map(id => ({ id, label: id, type: 'text' }))] },
     { id: 'reserves', label: 'Destin et Résilience', fields: ['chance', 'destin', 'determination', 'resilience'].map(id => ({ id, label: id, type: 'number' })) },
 ] };
 const PILOTE = {
@@ -50,7 +51,7 @@ const PILOTE = {
     },
     combat: {
         defaultHealthType: 'hp', statsToTrack: [{ fieldId: 'pb', label: 'Points de Blessure', isMainHP: true, max: 'pb_max' }],
-        blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', armures: { brasDroit: 'pa_bras' }, armes: [{ nom: 'arme', degats: 'degats' }] },
+        blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', armures: { brasDroit: 'pa_bras' }, armes: ['', '2', '3'].map(n => ({ nom: `arme${n}`, degats: `degats${n}`, atouts: `atouts${n}` })) },
     },
 };
 
@@ -67,9 +68,11 @@ function semence(): string {
     os_.players.push({ id: 'recette-joueuse', realName: 'Joueuse', avatarUrl: '', isOnline: false, characters: [{
         id: MOLLI, name: 'Molli', portraitUrl: '', campaignId: CAMPAGNE, templateId: FICHE.id, systemId: PILOTE.id,
         sheetData: { cc: 45, ag: 30, athletisme: 4, melee: 10, e: 30, f: 35, pb: 12, pb_max: 12, arme: 'Épée', degats: '+BF +4',
+            arme2: 'Rapière', degats2: '+BF +4', atouts2: 'Rapide, Empaleuse, Précise', arme3: 'Bec de corbin', degats3: '+BF +4', atouts3: 'Dévastatrice, Percutante, Perforante, Taille',
             chance: 2, destin: 2, determination: 1, resilience: 1 },
     }] });
-    os_.entities.push({ id: 'recette-garde', type: 'npc', name: 'Garde', campaignId: CAMPAGNE, templateId: FICHE.id, sheetData: { cc: 35, ag: 30, melee: 5, e: 35, f: 30, pb: 11, pb_max: 11, pa_bras: 1 } });
+    os_.entities.push({ id: 'recette-garde', type: 'npc', name: 'Garde', campaignId: CAMPAGNE, templateId: FICHE.id, sheetData: { cc: 35, ag: 30, melee: 5, e: 35, f: 30, pb: 11, pb_max: 11, pa_bras: 1,
+        arme: 'Hallebarde', degats: '+BF +4', arme2: 'Main gauche', degats2: '+BF +2', atouts2: 'Défensive' } });
     const chemin = path.join(os.tmpdir(), `gmos-semence-recette-warhammer-${process.pid}.json`);
     fs.writeFileSync(chemin, JSON.stringify(s));
     return chemin;
@@ -216,6 +219,32 @@ test('le meneur règle, la tablette lance, le DR est le même des deux côtés (
         await poste.getByRole('button', { name: 'Porter le coup' }).click();
         await expect(poste.getByText('Le coup est porté.')).toBeVisible();
         expect(await garde()).toEqual([3, 1, 0]);
+
+        // ── T8 : l'arme voyage avec la demande, et ses Atouts se comptent ──
+        await poste.getByLabel('Arme du Test').selectOption('Rapière');
+        await expect(poste.locator('[data-valeur-warhammer]')).toContainText('55 + 10 (Avantage 1) + 10 (Rapière, Précise)');
+        await poste.getByRole('button', { name: 'Demander à Molli' }).click();
+        await expect(banniere).toContainText('Rapière', { timeout: 15_000 });
+        await banniere.getByRole('button', { name: 'Lancer' }).click();
+        await expect(panneau.getByLabel('Arme du Test')).toHaveValue('Rapière', { timeout: 10_000 });
+        await expect(panneau.locator('[data-valeur-warhammer]')).toContainText('75');
+        await panneau.locator('[data-preparation-warhammer]').screenshot({ path: path.join(SORTIE, 'tablette-arme.png') });
+
+        await poste.getByLabel('Arme du Test').selectOption('Bec de corbin');
+        await poste.getByLabel('Son arme').selectOption('Main gauche');
+        await poste.locator('[data-preparation-warhammer]').screenshot({ path: path.join(SORTIE, 'poste-arme.png') });
+        await poste.getByLabel(/Dé déjà lancé/).fill('28');
+        await poste.getByRole('button', { name: 'Lancer', exact: true }).click();
+        await poste.getByRole('button', { name: 'Saisir le dé' }).click();
+        await poste.getByLabel('Dé de Garde').fill('41');
+        await poste.getByRole('button', { name: 'Poser' }).click();
+        await expect(poste.locator('[data-dr-de-l-arme]')).toHaveText('dont +1 par l’arme, Main gauche');
+        await poste.getByLabel('Changer la zone').selectOption('brasDroit');
+        const compte = poste.locator('[data-calcul-warhammer]');
+        await expect(compte).toContainText('Dévastatrice');
+        await expect(compte).toContainText('Armure, bras droit (1 PA, Perforante)');
+        await expect(compte).toContainText('À appliquer à la main : Taille');
+        await poste.locator('[data-coup-warhammer]').screenshot({ path: path.join(SORTIE, 'poste-coup-atouts.png') });
 
         // ── La carte et la fin du Round ──
         await f.evaluate(() => {

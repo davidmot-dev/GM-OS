@@ -7,6 +7,10 @@ import { etatsPortes, malusDesEtats, type EtatPorte } from '../../../dice/system
 import {
     CHOIX_DE_WARHAMMER, calculerWarhammer, lAvantageAide, lireLeScore, natureDuTest, type CampDeWarhammer, type ChoixDeWarhammer, type NatureDuTest, type RegleDeWarhammer,
 } from '../../../dice/systemes/jetDeWarhammer';
+import type { ArmeDuTest } from '../../../dice/systemes/atoutsDeWarhammer';
+import {
+    armeDuTest, armesDuTest, type ArmeDeWarhammer, type RegleDesBlessuresDeWarhammer, type ReglageDeLArme,
+} from '../../../combat/logic/coupsDeWarhammer';
 import { useSessionOSStore } from '../../useSessionOSStore';
 
 /**
@@ -41,6 +45,8 @@ export interface ReglageDeLAdversaire extends Pick<ChoixDeWarhammer, 'difficulte
     dOffice?: boolean;
     /** L'Avantage saisi, et celui du plateau à cet instant : quand le plateau bouge, il fait foi à nouveau. */
     avantage?: { valeur: number; plateau: number };
+    /** L'arme de son Test de combat ; absent, GM-OS propose. */
+    arme?: ReglageDeLArme;
     /** La valeur nue, quand elle ne se lit sur aucune fiche. */
     saisie: string;
 }
@@ -124,9 +130,24 @@ export function faceA(
     return { ...SANS_ADVERSAIRE, cle: adversaire.cle, ...(melee ? { champ: melee.id, dOffice: true } : {}) };
 }
 
+/** Ses armes pour ce Test, et celle qu'il tient. Il se défend dès que le lanceur attaque (`natureDuLanceur`). */
+export function armeDeLAdversaire(
+    regle: RegleDeWarhammer, reglage: ReglageDeLAdversaire, adversaire: AdversaireDeWarhammer | undefined,
+    regleDuCoup: RegleDesBlessuresDeWarhammer | undefined, natureDuLanceur: NatureDuTest | null,
+): { armes: ArmeDeWarhammer[]; arme?: ArmeDuTest } {
+    const nature = reglage.champ ? natureDuTest(regle, reglage.champ) : null;
+    if (!adversaire || !nature) return { armes: [] };
+    const armes = armesDuTest(regleDuCoup, adversaire.valeurs, nature);
+    const arme = armeDuTest(armes, nature, reglage.arme ?? {}, {
+        sansAugmentation: lireLeScore(regle, reglage.champ, adversaire.valeurs)?.augmentations === 0, enDefense: natureDuLanceur !== null,
+    });
+    return { armes, ...(arme ? { arme } : {}) };
+}
+
 /** Le camp de l'adversaire, prêt à lancer ; `null` tant que sa valeur manque. */
 export function campDeLAdversaire(
     regle: RegleDeWarhammer, reglage: ReglageDeLAdversaire, adversaire: AdversaireDeWarhammer | undefined, sections: SheetSection[],
+    arme?: ArmeDuTest,
 ): CampDeWarhammer | null {
     if (!reglage.cle) return null;
     const valeurs = adversaire?.valeurs ?? {};
@@ -138,6 +159,6 @@ export function campDeLAdversaire(
     // Sans fiche, le Bonus qui plafonne l'Avantage est inconnu : à David d'en juger, plutôt que de l'annuler.
     const { valeur } = calculerWarhammer(lue ? regle : { ...regle, plafondDAvantage: undefined }, { ...(lue ?? { champ: '' }), score },
         { ...CHOIX_DE_WARHAMMER, difficultes: reglage.difficultes, avantage: avantageDeLAdversaire(regle, reglage, adversaire),
-            exceptionnel: reglage.exceptionnel, etats: malusDesEtats(adversaire?.etats ?? []).points }, valeurs);
-    return { nom: adversaire?.nom ?? 'Adversaire', ...(lue ? { test: noms[reglage.champ] ?? reglage.champ } : {}), score, valeur };
+            exceptionnel: reglage.exceptionnel, etats: malusDesEtats(adversaire?.etats ?? []).points, ...(arme ? { arme } : {}) }, valeurs);
+    return { nom: adversaire?.nom ?? 'Adversaire', ...(lue ? { test: noms[reglage.champ] ?? reglage.champ } : {}), score, valeur, ...(arme ? { arme } : {}) };
 }

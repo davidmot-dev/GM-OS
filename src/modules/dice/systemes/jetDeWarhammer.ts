@@ -3,8 +3,9 @@ import type { DegreDeReussite, EchelleDuJet } from '../degresDeReussite';
 import {
     DIFFICULTES_DE_WARHAMMER, LIBELLES_DES_RESULTATS, bonusDeCaracteristique, bonusDeSoutien, jugerLeTest,
     opposerLesTests, valeurDeCompetence, valeurModifiee,
-    type DifficulteDeWarhammer, type OppositionDeWarhammer, type OptionsDeWarhammer,
+    type DifficulteDeWarhammer, type OppositionDeWarhammer, type OptionsDeWarhammer, type TestDeWarhammer,
 } from './warhammer';
+import { bonusDePrecision, drDeLArme, lireLArmeDuTest, type ArmeDuTest } from './atoutsDeWarhammer';
 import type { ReservesDeWarhammer } from './reservesDeWarhammer';
 
 /**
@@ -78,6 +79,8 @@ export interface ChoixDeWarhammer {
     exceptionnel: number;
     /** Le malus des États, déjà ramené au pire (`etatsDeWarhammer.ts`) : 0 ou négatif. */
     etats?: number;
+    /** L'arme d'un Test de combat (T8) : ses Atouts et Défauts peuvent changer la valeur ou le DR. */
+    arme?: ArmeDuTest;
 }
 
 export const CHOIX_DE_WARHAMMER: ChoixDeWarhammer = { difficultes: [], avantage: 0, aides: 0, exceptionnel: 0 };
@@ -99,12 +102,14 @@ export function lireLeChoixDeWarhammer(v: unknown): ChoixDeWarhammer | undefined
     if (!entier(c.avantage, 0, BORNES_DU_CHOIX.avantage) || !entier(c.aides, 0, BORNES_DU_CHOIX.aides)
         || !entier(c.exceptionnel, -BORNES_DU_CHOIX.exceptionnel, BORNES_DU_CHOIX.exceptionnel)
         || (c.etats !== undefined && !entier(c.etats, -BORNES_DU_CHOIX.etats, 0))) return undefined;
+    const arme = lireLArmeDuTest(c.arme);
+    if (c.arme !== undefined && !arme) return undefined;
     return { difficultes: [...c.difficultes] as DifficulteDeWarhammer[], avantage: c.avantage, aides: c.aides, exceptionnel: c.exceptionnel,
-        ...(c.etats ? { etats: c.etats as number } : {}) };
+        ...(c.etats ? { etats: c.etats as number } : {}), ...(arme ? { arme } : {}) };
 }
 
 /** « Accessible +20 · Avantage 1 » : ce que le meneur a réglé, pour la bannière de la tablette. */
-export function direLeChoixDeWarhammer({ difficultes, avantage, aides, exceptionnel, etats }: ChoixDeWarhammer): string {
+export function direLeChoixDeWarhammer({ difficultes, avantage, aides, exceptionnel, etats, arme }: ChoixDeWarhammer): string {
     const court = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n)}`;
     const retenues = DIFFICULTES_DE_WARHAMMER.filter(d => difficultes.length ? difficultes.includes(d.cle) : d.cle === 'intermediaire');
     return [
@@ -113,6 +118,7 @@ export function direLeChoixDeWarhammer({ difficultes, avantage, aides, exception
         ...(aides ? [`Soutien ${aides}`] : []),
         ...(exceptionnel ? [`situation ${court(exceptionnel)}`] : []),
         ...(etats ? [`États ${court(etats)}`] : []),
+        ...(arme ? [arme.nom] : []),
     ].join(' · ');
 }
 
@@ -245,8 +251,9 @@ export function calculerWarhammer(
     }
 
     const etats = Math.min(0, choix.etats ?? 0);
+    const precision = bonusDePrecision(choix.arme);
     const { total, difficulte } = valeurModifiee({
-        valeur: lecture.score, difficultes: difficultes.map(d => d.modificateur), avantage, soutien, exceptionnel: choix.exceptionnel + etats,
+        valeur: lecture.score, difficultes: difficultes.map(d => d.modificateur), avantage, soutien, exceptionnel: choix.exceptionnel + etats + precision,
     });
     const somme = difficultes.reduce((a, d) => a + d.modificateur, 0);
     if (somme !== difficulte) remarques.push(`Difficultés combinées ramenées de ${signe(somme)} à ${signe(difficulte)} (p. 162).`);
@@ -257,6 +264,7 @@ export function calculerWarhammer(
         ...(soutien ? [`${signe(soutien)} (Soutien)`] : []),
         ...(choix.exceptionnel ? [`${signe(choix.exceptionnel)} (situation)`] : []),
         ...(etats ? [`${signe(etats)} (États)`] : []),
+        ...(precision ? [`${signe(precision)} (${choix.arme!.nom}, Précise)`] : []),
     ];
     return {
         ...lecture, difficulte, avantage, soutien, exceptionnel: choix.exceptionnel, valeur: total,
@@ -277,14 +285,29 @@ export interface CampDeWarhammer {
     valeur: number;
     /** Les DR achetés par la Chance, après le jet (p. 170). */
     bonusDR?: number;
+    /** Son arme ; le + 10 d'une arme Précise est **déjà** dans `valeur`. */
+    arme?: ArmeDuTest;
+}
+
+/** Le dé d'un camp, jugé avec les DR de son arme et ceux de sa Chance. */
+export function jugerLeCamp(
+    { de, valeur, bonusDR = 0, arme }: Pick<CampDeWarhammer, 'valeur' | 'bonusDR' | 'arme'> & { de: number }, options: OptionsDeWarhammer = {},
+): TestDeWarhammer {
+    const { reussi } = jugerLeTest(de, valeur, options);
+    return jugerLeTest(de, valeur, options, bonusDR + drDeLArme(arme, reussi));
+}
+
+/** Le même camp avec une autre arme : le + 10 de la précédente s'en va avec elle. */
+export function changerLArmeDuCamp<C extends Pick<CampDeWarhammer, 'valeur' | 'arme'>>(camp: C, arme: ArmeDuTest | undefined): C {
+    return { ...camp, arme, valeur: camp.valeur - bonusDePrecision(camp.arme) + bonusDePrecision(arme) };
 }
 
 /** Oppose les deux dés, et le dit : « Salundra l'emporte, DR final 5 (DR +3 contre DR −2) ». */
 export function opposerWarhammer(
     premier: CampDeWarhammer & { de: number }, second: CampDeWarhammer & { de: number }, options: OptionsDeWarhammer = {},
 ): OppositionDeWarhammer & { titre: string; precision: string; texte: string } {
-    const a = jugerLeTest(premier.de, premier.valeur, options, premier.bonusDR);
-    const b = jugerLeTest(second.de, second.valeur, options, second.bonusDR);
+    const a = jugerLeCamp(premier, options);
+    const b = jugerLeCamp(second, options);
     const issue = opposerLesTests({ dr: a.dr, score: premier.score }, { dr: b.dr, score: second.score });
     const gagnant = issue.vainqueur === null ? null : issue.vainqueur === 'premier' ? premier : second;
     const titre = gagnant ? `${gagnant.nom} l'emporte` : 'Égalité parfaite';
@@ -304,8 +327,12 @@ export function direLeDR(dr: number): string {
 }
 
 /** Le résultat du moteur, dit avec les mots du livre : « Succès, DR +3 — 21 contre 54 ». */
-export function nommerLeJetDeWarhammer(brut: RollResult, echelle: EchelleDuJet, options: OptionsDeWarhammer = {}, bonusDR = 0): RollResult {
-    const test = jugerLeTest(brut.total, echelle.chances, options, bonusDR);
+export function nommerLeJetDeWarhammer(
+    brut: RollResult, echelle: EchelleDuJet, options: OptionsDeWarhammer = {}, bonusDR = 0, arme?: ArmeDuTest,
+): RollResult {
+    const test = jugerLeCamp({ de: brut.total, valeur: echelle.chances, bonusDR, arme }, options);
+    const parLArme = drDeLArme(arme, test.reussi);
+    const ajouts = [...(bonusDR ? [`Chance +${bonusDR}`] : []), ...(parLArme ? [`${arme!.nom} ${parLArme < 0 ? '−' : '+'}${Math.abs(parLArme)}`] : [])];
     const libelle = LIBELLES_DES_RESULTATS[test.resultat];
     const de = test.de === 100 ? '00' : String(test.de).padStart(2, '0');
     const automatique = test.automatique === 'succes' ? ', succès automatique' : test.automatique === 'echec' ? ', échec automatique' : '';
@@ -314,7 +341,7 @@ export function nommerLeJetDeWarhammer(brut: RollResult, echelle: EchelleDuJet, 
         degre: test.reussi ? 'reussite-normale' : 'echec-normal',
         tagSuccess: test.reussi,
         libelleDuDegre: libelle,
-        totalDisplay: `${libelle}, ${direLeDR(test.dr)}${bonusDR ? ` (Chance +${bonusDR})` : ''} — ${de} contre ${test.valeur < 0 ? `−${-test.valeur}` : test.valeur}${automatique}`,
+        totalDisplay: `${libelle}, ${direLeDR(test.dr)}${ajouts.length ? ` (${ajouts.join(', ')})` : ''} — ${de} contre ${test.valeur < 0 ? `−${-test.valeur}` : test.valeur}${automatique}`,
     };
 }
 

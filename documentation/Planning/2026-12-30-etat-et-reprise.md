@@ -56,7 +56,9 @@ T6 : le coup (`CoupDeWarhammer.tsx`, `porterUnCoupDeWarhammer.ts`), l'Avantage, 
 
 T7 : la Chance sous le Test et la carte des réserves (`ReservesWarhammer.tsx`, `reservesDeWarhammer.ts`) ; « Début de séance » remonte la Chance.
 
-**Par quoi reprendre** : T8 (les Atouts et Défauts d'arme, p. 298-299), après « GM-OS tourne-t-il ? ». Premier geste : lire `degatsDeWarhammer.ts` et `armesDeWarhammer` (`coupsDeWarhammer.ts`), qui ne lit que le nom et les Dégâts d'une arme, et décider où la fiche écrit ses Atouts. Le pilote n'est pas encore créé ; ses blocs sont dans la spécification.
+T8, fait le 31/12 : les Atouts et Défauts d'arme (`atoutsDeWarhammer.ts`, `CoupDeWarhammer.tsx`). L'arme se choisit avant le jet, et se corrige sous le résultat.
+
+**Par quoi reprendre** : T9, quand David aura forgé le pilote. Premier geste : passer son export à `controlerLePilote` et comparer ses champs aux blocs de la spécification (T4, T6, T7, T8). La fiche doit porter une case d'Atouts par arme.
 
 Les tablettes ne reçoivent plus les points de vie ni la fiche des adversaires, dans tous les jeux (`sansLaFicheAdverse`, registre § 1 bis).
 
