@@ -4,6 +4,13 @@ import type { Combatant } from '../../modules/combat/useCombatStore';
 import { abregerLaSante } from '../../modules/combat/logic/SanteDuCombattant';
 import { fileDesInitiativesAlien } from '../../modules/dice/systemes/actionsAlien';
 
+/**
+ * L'Avantage de Warhammer (T6, 30/12/2026), pour les personnages de joueurs seulement : celui d'un
+ * adversaire reste au meneur (décision de David, Q5).
+ */
+const Avantage: React.FC<{ combattant: Combatant }> = ({ combattant }) => (combattant.isPlayer && combattant.warhammer?.avantage
+    ? <span data-avantage-au-hub className="self-start rounded-full border border-accent/40 bg-accent/15 px-2 py-0.5 text-ui-10 font-black text-accent">Avantage {combattant.warhammer.avantage}</span> : null);
+
 interface HubCombatTrackerProps {
     combatants: Combatant[];
     currentTurnIdx: number;
@@ -75,6 +82,7 @@ export const HubCombatTracker: React.FC<HubCombatTrackerProps> = ({
                             par défaut, plutôt que dans la mémoire de celui qui
                             écrira le prochain écran.
                         */}
+                        <Avantage combattant={activeCombatant} />
                         {abregerLaSante(activeCombatant) && (
                             <div className="flex flex-wrap gap-2 pt-2 border-t border-etat-danger/20">
                                 <div className="px-2 py-0.5 rounded-full bg-etat-info/20 border border-etat-info/40">
@@ -101,6 +109,7 @@ export const HubCombatTracker: React.FC<HubCombatTrackerProps> = ({
                                 même chose qu'un nombre, en moins précis. */}
                         </div>
                         
+                        <Avantage combattant={combatant} />
                         {/* La même lecture que pour le tour actif, en plus petit. */}
                         {abregerLaSante(combatant) && (
                             <div className="flex flex-wrap gap-1 mt-1">

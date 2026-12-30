@@ -10,6 +10,8 @@ import {
 } from './logic/RecitDuCombat';
 import { raconterLImpact } from './logic/RecitDeLImpact';
 import { observerLesChutes, raconterLeDeces } from './logic/DecesAuJournal';
+import { avantagesPerdus } from './logic/coupsDeWarhammer';
+import { BORNES_DU_CHOIX } from '../dice/systemes/jetDeWarhammer';
 import { isMainWindow } from '../../utils/windowRole';
 import { stockageLocalDuMJ } from '../../utils/ecritureReserveeAuMJ';
 import { exposerMagasinDuHub } from '../../utils/magasinsDuHub';
@@ -101,9 +103,10 @@ function piloteActif(): { combat?: { santeDeDepart?: string; initiativeSort?: 'a
     initiativeEnReserve?: GameDriver['combat']['initiativeEnReserve']; pistesDeSante?: GameDriver['combat']['pistesDeSante'];
     physiqueTraveller?: GameDriver['combat']['physiqueTraveller'];
     blessuresPendragon?: GameDriver['combat']['blessuresPendragon'];
+    blessuresWarhammer?: GameDriver['combat']['blessuresWarhammer'];
     statsToTrack?: GameDriver['combat']['statsToTrack'];
     encaissement?: GameDriver['combat']['encaissement']; moniteurDEtat?: GameDriver['combat']['moniteurDEtat'] }; jet?: { coc?: { des?: 'd20' | '3d6'; heroisme?: boolean }; argyropee?: { sante?: string }; deltaGreen?: { sante?: string };
-        vampire?: import('../dice/systemes/vampire').RegleDeVampire; traveller?: unknown } } | undefined {
+        vampire?: import('../dice/systemes/vampire').RegleDeVampire; traveller?: unknown; warhammer?: unknown } } | undefined {
     try {
         return (window as unknown as {
             useSessionOSStore?: { getState: () => { getActiveDriver?: () => ReturnType<typeof piloteActif> } };
@@ -679,6 +682,13 @@ interface CombatState {
      */
     retenirLAttaque: (combatantId: string, attaque: NonNullable<Combatant['derniereAttaque']>) => void;
     /**
+     * **L'Avantage de Warhammer** (T6, 30/12/2026, p. 164), de 0 à 20. Une hausse retient le Round : qui
+     * n'en a gagné aucun en perd 1 à la fin. Rien ne part vers la fiche.
+     */
+    reglerLAvantage: (combatantId: string, points: number) => void;
+    /** Le Round `round` est réglé : ceux que David a cochés perdent 1 point d'Avantage (C17). */
+    cloreLeRoundDeWarhammer: (round: number, perdants: readonly string[]) => void;
+    /**
      * Le personnage de ce combattant vient de devenir PJ, ou PNJ (§ 268) : son genre, son lien et
      * son camp suivent (`logic/genreDuCombattant.ts`). N'appelle pas `syncCombatantToSession` : la
      * santé n'a pas changé, rien ne repart vers la fiche.
@@ -1083,6 +1093,11 @@ export const useCombatStore = create<CombatState>()(
             },
 
             consignerLeCombat: () => {
+                // Warhammer (T6) : l'Avantage finit avec le combat (p. 164), même quand son récit est déjà écrit.
+                if (get().combatants.some(c => c.warhammer)) {
+                    set(s => ({ combatants: s.combatants.map(c => ({ ...c, warhammer: undefined })) }));
+                    get().broadcastSync();
+                }
                 const { combatants, round, sceneId, dejaConsigne, faitsDArmes } = get();
                 if (combatants.length === 0 || dejaConsigne) return;
 
@@ -1476,7 +1491,7 @@ export const useCombatStore = create<CombatState>()(
                 set((state) => ({
                     currentTurnIdx: 0,
                     round: 1,
-                    combatants: state.combatants.map(c => ({ ...c, init: 0, alien:undefined, departage: undefined }))
+                    combatants: state.combatants.map(c => ({ ...c, init: 0, alien:undefined, departage: undefined, warhammer: undefined }))
                 }));
                 get().broadcastSync();
             },
@@ -1690,6 +1705,12 @@ export const useCombatStore = create<CombatState>()(
                 }
 
                 /*
+                  Warhammer (T6) : aucun État ne se pose seul. Le « Soin » automatique retirait
+                  « Empoisonné », et le livre demande un Test de Résistance ou de Guérison (p. 168).
+                */
+                const sansEtatAuto = !!piloteActif()?.jet?.warhammer;
+
+                /*
                   **Un combattant lié à une fiche passe par la porte de la fiche** (T21, registre
                   § 263, 19/11/2026 ; accord de David : « Oui, fais T21 »).
 
@@ -1722,7 +1743,7 @@ export const useCombatStore = create<CombatState>()(
                         session.handleApplyImpact(source.id, c.isPlayer ? 'pc' : 'npc', {
                             value: Math.abs(finalAmount), isRecovery: soin, ...(soin || listesOntAgi || !type ? {} : { type }),
                         });
-                        if (statusToAdd) etats.push([c.id, statusToAdd]);
+                        if (statusToAdd && !sansEtatAuto) etats.push([c.id, statusToAdd]);
                         parLaFiche.add(c.id);
                     }
                     if (etats.length > 0) set(s => ({
@@ -1846,7 +1867,7 @@ export const useCombatStore = create<CombatState>()(
                         const { finalAmount, newHp, statusToAdd } = calculateDamageImpact({ amount: synthetique && montant > 0 && immuniteSynthetique(type) ? 0 : montant, type, target: c });
 
                         let newStatuses = [...c.statuses];
-                        if (statusToAdd) {
+                        if (statusToAdd && !sansEtatAuto) {
                             const filtered = filterConflictingStatuses(newStatuses, statusToAdd.name);
                             newStatuses = [...filtered, { ...statusToAdd, id: generateEffectId() }];
                         }
@@ -1946,6 +1967,28 @@ export const useCombatStore = create<CombatState>()(
                 combatants: state.combatants.map(c => c.id === combatantId
                     ? { ...c, derniereAttaque: { champs: { ...attaque.champs }, libelle: attaque.libelle } } : c),
             })),
+
+            reglerLAvantage: (combatantId, points) => {
+                const vise = Math.min(BORNES_DU_CHOIX.avantage, Math.max(0, Math.trunc(points) || 0));
+                const avant = get().combatants.find(c => c.id === combatantId);
+                if (!avant || (avant.warhammer?.avantage ?? 0) === vise) return;
+                set(s => ({
+                    combatants: s.combatants.map(c => c.id === combatantId ? { ...c, warhammer: {
+                        ...c.warhammer, avantage: vise, ...(vise > (c.warhammer?.avantage ?? 0) ? { gagneAuRound: s.round } : {}),
+                    } } : c),
+                }));
+                get().broadcastSync();
+            },
+
+            cloreLeRoundDeWarhammer: (round, perdants) => {
+                set(s => ({
+                    combatants: s.combatants.map(c => ({ ...c, warhammer: {
+                        ...c.warhammer, regleAuRound: round,
+                        avantage: Math.max(0, (c.warhammer?.avantage ?? 0) - (perdants.includes(c.id) ? 1 : 0)),
+                    } })),
+                }));
+                get().broadcastSync();
+            },
 
             changerLeGenreDuCombattant: (personnageId, versPersonnage, role) => {
                 const avant = get().combatants;
@@ -2086,4 +2129,15 @@ observerLesChutes(
         });
     },
     isMainWindow,
+    () => !!piloteActif()?.jet?.warhammer,
 );
+
+/*
+  **Warhammer : l'Avantage tombe à 0** dès qu'un Point de Blessure est perdu ou qu'un État est subi
+  (T6, 30/12/2026, p. 164, 167). Observé sur le plateau, comme les décès : la console, « Calculer »,
+  « Porter le coup » et le menu des États passent par des portes différentes, et aucune ne peut l'oublier.
+*/
+useCombatStore.subscribe((etat, precedent) => {
+    if (etat.combatants === precedent.combatants || !isMainWindow() || !piloteActif()?.jet?.warhammer) return;
+    for (const id of avantagesPerdus(precedent.combatants, etat.combatants)) etat.reglerLAvantage(id, 0);
+});

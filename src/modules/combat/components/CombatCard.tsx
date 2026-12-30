@@ -9,6 +9,8 @@ import { HealthManager } from '../../session/components/health/HealthManager';
 import { DoseDeRadiations } from './DoseDeRadiations';
 import { RessourcesDeTraveller } from './RessourcesDeTraveller';
 import { SanteDePendragon } from './SanteDePendragon';
+import { AvantageDeWarhammer } from './AvantageDeWarhammer';
+import { ETATS_DE_WARHAMMER, etatsPortes } from '../../dice/systemes/etatsDeWarhammer';
 import { DestrierDePendragon } from './DestrierDePendragon';
 import { estHorsDeCombat, santeAffichee, maximumDeLaJauge, champDeSantePrincipale, santeDesAtteintes } from '../logic/SanteDuCombattant';
 import type { HealthSystem } from '../../session/useSessionOSStore';
@@ -74,6 +76,15 @@ const PRESET_STATUSES = [
     { name: 'dead', icon: '💀', duration: 0 },
 ];
 
+/**
+ * À Warhammer, les douze États du livre (T6, 30/12/2026), sans durée : ils partent par un Test, pas au
+ * bout de N tours. « Caché » et « Mort » restent : l'un cache aux joueurs, l'autre marque un décès.
+ */
+const STATUTS_DE_WARHAMMER = [
+    ...ETATS_DE_WARHAMMER.map(e => ({ name: e.nom, icon: e.icone, duration: 0 })),
+    ...PRESET_STATUSES.filter(s => s.name === 'hidden' || s.name === 'dead'),
+];
+
 interface CombatCardProps {
     combatant: Combatant;
     isActive: boolean;
@@ -122,7 +133,11 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
     const activeDriver = useSessionOSStore.getState().getActiveDriver();
     
     const [showStatusMenu, setShowStatusMenu] = useState(false);
-    const [customDuration, setCustomDuration] = useState<number>(3);
+    const warhammer = !!activeDriver?.jet?.warhammer;
+    const [customDuration, setCustomDuration] = useState<number>(warhammer ? 0 : 3);
+    // Un État unique déjà porté ne se prend pas deux fois (p. 167-169).
+    const uniques = warhammer ? new Set(etatsPortes(combatant.statuses).filter(e => e.unique).map(e => e.nom)) : null;
+    const statutsProposes = uniques ? STATUTS_DE_WARHAMMER.filter(s => !uniques.has(s.name)) : PRESET_STATUSES;
 
     // AI Suggestions (Cortex)
     const [suggestedAction, setSuggestedAction] = useState<string | null>(null);
@@ -643,6 +658,8 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                 <RessourcesDeTraveller combattant={combatant} regle={activeDriver.combat.physiqueTraveller} valeurs={ficheLue.valeurs}
                     {...(activeDriver.catalogue ? { catalogue: activeDriver.catalogue } : {})} />
             )}
+            {/* T6 (30/12/2026) : Warhammer — l'Avantage, et ce que valent les États (p. 164, 167). */}
+            {warhammer && <AvantageDeWarhammer combattant={combatant} />}
             {/* C3 (02/12/2026) : Pendragon — Premiers soins, aggravation, la semaine (p. 192-199). */}
             {activeDriver?.combat?.blessuresPendragon && (
                 <SanteDePendragon combattant={combatant} regle={activeDriver.combat.blessuresPendragon} valeurs={ficheLue.valeurs} />
@@ -941,7 +958,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                             <span className="text-xs text-app-text/50 italic ml-2">({t('combat.status.infinite')})</span>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                            {PRESET_STATUSES.map((status, idx) => (
+                            {statutsProposes.map((status, idx) => (
                                 <button
                                     key={idx}
                                     className="flex items-center gap-1.5 bg-app-bg hover:bg-gm-crimson/20 border border-app-border hover:border-gm-crimson/50 px-2 py-1.5 rounded transition-colors text-sm"
@@ -951,7 +968,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                                     }}
                                 >
                                     <span>{status.icon}</span>
-                                    <span className="text-app-text/80">{t(`combat.status.presets.${status.name}`)}</span>
+                                    <span className="text-app-text/80">{warhammer && ETATS_DE_WARHAMMER.some(e => e.nom === status.name) ? status.name : t(`combat.status.presets.${status.name}`)}</span>
                                 </button>
                             ))}
                         </div>

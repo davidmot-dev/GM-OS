@@ -41,9 +41,11 @@ export function porterUnCoupLocalise(c: Combatant, zone: string, points: number,
  * **Retirer des points au total, sans zone** — la perte de 1 PV par round d'une zone vitale au double
  * (RuneQuest, p. 148 ; registre § 317, T3, 05/12/2026). Par la même porte que les coups : la fiche
  * d'un PJ ou d'un PNJ de la Galerie, ou le plateau pour le combattant autonome.
+ *
+ * `precisions` ne change rien au compte : la zone et le calcul que le journal doit dire (Warhammer, T6).
  */
-export function perdreAuTotal(c: Combatant, points: number): void {
-    const impact = { value: Math.max(0, Math.trunc(points)) };
+export function perdreAuTotal(c: Combatant, points: number, precisions: Pick<DamageImpact, 'location' | 'calcul'> = {}): void {
+    const impact = { value: Math.max(0, Math.trunc(points)), ...precisions };
     if (impact.value === 0) return;
     const session = useSessionOSStore.getState();
     if (c.isPlayer && c.sourcePlayerId) return session.handleApplyImpact(c.sourcePlayerId, 'pc', impact);

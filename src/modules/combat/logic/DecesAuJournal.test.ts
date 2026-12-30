@@ -43,6 +43,12 @@ describe('les chutes entre deux plateaux', () => {
         expect(chutes.map(c => c.id)).toEqual(['d']);
     });
 
+    it('à Warhammer, zéro ne tue pas : seule l\'étiquette « Mort » est un décès (30/12/2026)', () => {
+        const avant = [combattant({ id: 'a', hp: 4 })];
+        expect(chutesEntre(avant, [combattant({ id: 'a', hp: 0 })], true)).toHaveLength(0);
+        expect(chutesEntre(avant, [combattant({ id: 'a', hp: 0, statuses: [mort] })], true).map(c => c.id)).toEqual(['a']);
+    });
+
     it('ne retue pas un mort à chaque changement du plateau', () => {
         // Une chute est une transition, pas un état : sans cela, chaque coup
         // porté à son voisin réécrirait le décès du voisin d'à côté.

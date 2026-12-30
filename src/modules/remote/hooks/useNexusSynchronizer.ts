@@ -342,7 +342,9 @@ export const useNexusSynchronizer = (isMainPC: boolean) => {
             */
             const resolvedCombatants = await Promise.all(combatStore.combatants.map(async (c) => ({
                 id: c.id, name: c.name, hp: c.hp, hpMax: c.hpMax, init: c.init, isPlayer: c.isPlayer, faction: c.faction,
-                healthSystem: c.healthSystem, avatar: await resolveToSendableUrl(c.avatar || ''), statuses: c.statuses
+                healthSystem: c.healthSystem, avatar: await resolveToSendableUrl(c.avatar || ''), statuses: c.statuses,
+                // Warhammer (30/12/2026) : l'Avantage d'un PJ, et de quel personnage — sa tablette le compte dans son Test.
+                ...(c.isPlayer && c.warhammer ? { warhammer: c.warhammer, sourcePlayerId: c.sourcePlayerId } : {}),
             })));
 
             // 4. SESSION & NOTES

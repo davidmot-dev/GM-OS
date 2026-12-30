@@ -122,10 +122,14 @@ import { CHOIX_D_ARGYROPEE, CHANCES_DE_SILENCIADA, LIBELLES_D_ARGYROPEE, bilanDe
     type ChoixDArgyropee, type JetDArgyropee, type MancheDOpposition } from '../../../dice/systemes/argyropee';
 import { PreparationRuneQuest, SuitesRuneQuest } from './RuneQuestAuJet';
 import { nommerLeJetDeDeltaGreen } from '../../../dice/systemes/deltaGreen';
-import { CHOIX_DE_WARHAMMER, lireLeScore, nommerLeJetDeWarhammer, opposerWarhammer,
+import { CHOIX_DE_WARHAMMER, lAvantageAide, lireLeScore, natureDuTest, nommerLeJetDeWarhammer, opposerWarhammer,
     type CalculDeWarhammer, type CampDeWarhammer, type ChoixDeWarhammer } from '../../../dice/systemes/jetDeWarhammer';
-import { AdversaireWarhammer, OppositionWarhammer, PreparationWarhammer, ResultatWarhammer, ScoreWarhammer } from './WarhammerAuJet';
-import { SANS_ADVERSAIRE, adversairesDeWarhammer, campDeLAdversaire } from './adversairesDeWarhammer';
+import { AdversaireWarhammer, DeDejaLance, OppositionWarhammer, PreparationWarhammer, ResultatWarhammer, ScoreWarhammer } from './WarhammerAuJet';
+import { SANS_ADVERSAIRE, adversairesDeWarhammer, campDeLAdversaire, faceA } from './adversairesDeWarhammer';
+import { CoupDeWarhammer } from './CoupDeWarhammer';
+import type { EchelleDuJet } from '../../../dice/degresDeReussite';
+import { issueDuCoup, type CampDuCoup } from '../../../combat/logic/coupsDeWarhammer';
+import { etatsPortes, malusDesEtats } from '../../../dice/systemes/etatsDeWarhammer';
 import { cocherExperienceDG } from '../../../dice/systemes/deltaGreenSuites';
 import DeltaGreenAuJet, { type DernierJetDG } from './DeltaGreenAuJet';
 import { CHOIX_DE_RUNEQUEST, nommerLeJetDeRuneQuest, type CalculDeRuneQuest, type ChoixDeRuneQuest, type JetDeRuneQuest } from '../../../dice/systemes/runequest';
@@ -328,13 +332,18 @@ interface PanneauDeJetProps {
      * d'emblée l'opposition « un adversaire » (p. 132). Lu au montage.
      */
     pendragonDuCombattant?: { combattant: string; adversaire?: string; valeurAdverse?: number };
+    /**
+     * **L'attaque d'un adversaire de Warhammer** (T6, 30/12/2026), ouverte par « Attaquer » : la cible de la
+     * carte s'oppose d'emblée, avec sa meilleure défense de mêlée. Lu au montage.
+     */
+    warhammerDuCombattant?: { cible: string };
 }
 
 const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     descripteur, dice, template, valeurs, campaignId, ressourcesDeTable, pourLesJoueurs = false, personnageId,
     ecrireSurLaFiche, objetsPortes, compositionInitiale, demandeId, nomDuPersonnage, surLeLancer, surLeResultat, equipementAlienInitial,
     duneDuCombattant, cocDuCombattant, starTrekDuCombattant, degenesisDuCombattant, runequestDuCombattant, shadowrunDuCombattant, crimesDuCombattant, nocDuCombattant,
-    pendragonDuCombattant,
+    pendragonDuCombattant, warhammerDuCombattant,
 }) => {
     const avecLaDemande = joindreLaDemande(demandeId);
     /**
@@ -793,11 +802,56 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const regleDeltaGreen = descripteur.sens === 'sous-ou-egal' && !descripteur.cible ? descripteur.deltaGreen : undefined;
     // Warhammer (30/12/2026) : le d100 sous la valeur modifiée, dit en Degrés de Réussite (p. 149-152).
     const regleWarhammer = descripteur.sens === 'sous-ou-egal' && !descripteur.cible ? descripteur.warhammer : undefined;
-    const [choixWarhammer, setChoixWarhammer] = useState<ChoixDeWarhammer>(() => compositionInitiale?.warhammer ?? CHOIX_DE_WARHAMMER);
-    const [adversaireWarhammer, setAdversaireWarhammer] = useState(SANS_ADVERSAIRE);
+    /*
+      T6 : l'Avantage et les États du personnage vivent sur le plateau. Le panneau les suit ; une valeur
+      saisie tient tant que le plateau ne bouge pas (C18). La préparation du meneur, elle, est reprise
+      telle quelle sur la tablette, États compris.
+    */
+    const champWarhammer = choix[descripteur.seuil?.[0]?.id ?? ''];
+    const natureWarhammer = regleWarhammer ? natureDuTest(regleWarhammer, champWarhammer) : null;
+    const combattantWarhammer = useCombatStore(s => (regleWarhammer && personnageId
+        ? s.combatants.find(c => [c.id, c.sourcePlayerId, c.sourceEntityId].includes(personnageId)) : undefined));
+    const avantageDuPlateau = regleWarhammer && lAvantageAide(regleWarhammer, champWarhammer) ? combattantWarhammer?.warhammer?.avantage ?? 0 : 0;
+    const [choixSaisiWarhammer, setChoixSaisiWarhammer] = useState<ChoixDeWarhammer>(() => compositionInitiale?.warhammer ?? CHOIX_DE_WARHAMMER);
+    const [avantageSaisi, setAvantageSaisi] = useState<{ valeur: number; plateau: number } | null>(() =>
+        (compositionInitiale?.warhammer ? { valeur: compositionInitiale.warhammer.avantage, plateau: avantageDuPlateau } : null));
+    // Le plateau a bougé depuis la saisie : il fait foi, et la saisie s'oublie.
+    if (avantageSaisi && avantageSaisi.plateau !== avantageDuPlateau) setAvantageSaisi(null);
+    const etatsWarhammer = useMemo(() => (compositionInitiale?.warhammer ? [] : etatsPortes(combattantWarhammer?.statuses)),
+        [compositionInitiale?.warhammer, combattantWarhammer?.statuses]);
+    const [reglagesDesEtats, setReglagesDesEtats] = useState<Record<string, boolean>>({});
+    const choixWarhammer = useMemo((): ChoixDeWarhammer => {
+        const { etats: imposes, ...saisi } = choixSaisiWarhammer;
+        const etats = compositionInitiale?.warhammer ? imposes : malusDesEtats(etatsWarhammer, reglagesDesEtats).points;
+        return { ...saisi, avantage: avantageSaisi?.valeur ?? avantageDuPlateau, ...(etats ? { etats } : {}) };
+    }, [choixSaisiWarhammer, avantageSaisi, avantageDuPlateau, compositionInitiale?.warhammer, etatsWarhammer, reglagesDesEtats]);
+    const setChoixWarhammer = (maj: (c: ChoixDeWarhammer) => ChoixDeWarhammer) => {
+        const apres = maj(choixWarhammer);
+        if (apres.avantage !== choixWarhammer.avantage) setAvantageSaisi({ valeur: apres.avantage, plateau: avantageDuPlateau });
+        // Les États se relisent sur le plateau : seuls ceux que le meneur a imposés restent dans la saisie.
+        setChoixSaisiWarhammer({ ...apres, etats: choixSaisiWarhammer.etats });
+    };
+    const [adversaireSaisiWarhammer, setAdversaireWarhammer] = useState(() => {
+        const cible = regleWarhammer && warhammerDuCombattant && !pourLesJoueurs
+            ? adversairesDeWarhammer(personnageId).find(a => a.combattant === warhammerDuCombattant.cible) : undefined;
+        return cible && regleWarhammer ? faceA(regleWarhammer, composantesDuJet(descripteur), template.sections, cible) : SANS_ADVERSAIRE;
+    });
+    // Contre un tir, la cible ne se défend pas (p. 159) : la défense de mêlée proposée d'office s'efface.
+    const adversaireWarhammer = adversaireSaisiWarhammer.dOffice && natureWarhammer === 'projectiles'
+        ? { ...adversaireSaisiWarhammer, champ: '' } : adversaireSaisiWarhammer;
+    const [deSaisiWarhammer, setDeSaisiWarhammer] = useState('');
+    /** Le d100 du Test : celui que le joueur a déjà lancé, sinon celui de GM-OS. */
+    const lancerLeD100Warhammer = (seuil: number, echelle: EchelleDuJet): RollResult => {
+        const saisi = deSaisiWarhammer.trim() === '' ? NaN : Number(deSaisiWarhammer);
+        if (pourLesJoueurs || !Number.isInteger(saisi) || saisi < 0 || saisi > 100) return DiceEngine.rollThreshold(100, 1, 0, seuil, 'under', echelle);
+        const de = saisi || 100;
+        return { total: de, modifier: 0, totalDisplay: String(de), rolls: [{ val: de, sides: 100 }] };
+    };
     /** Ce que le dernier lancer savait : le régler ensuite ne change pas un résultat déjà lu. */
     const [warhammerDuLancer, setWarhammerDuLancer] = useState<{
         calcul: CalculDeWarhammer; premier: CampDeWarhammer; second?: CampDeWarhammer; deDuSecond: number | null; compte: number;
+        /** Au poste, en combat : ce qu'il faut pour porter le coup (T6). */
+        coup?: { premier: Omit<CampDuCoup, 'test'>; second: Omit<CampDuCoup, 'test'>; applique: boolean };
     } | null>(null);
     const [dernierDG, setDernierDG] = useState<{ personnageId?: string; jet: DernierJetDG } | null>(null);
     const [ecritsDG, setEcritsDG] = useState({ base: valeurs, personnageId, maj: {} as Record<string, unknown> });
@@ -2041,7 +2095,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             ? lancerVampire(jet.vampire, jet.reussitesRequises, () => DiceEngine.roll(10))
             // Warhammer : un seul d100, quoi que dise le bloc `dice` du pilote ; une valeur de 0 ou moins se lance (01-05 réussit).
             : regleWarhammer && jet.echelle
-            ? DiceEngine.rollThreshold(100, 1, 0, jet.seuil, 'under', jet.echelle)
+            ? lancerLeD100Warhammer(jet.seuil, jet.echelle)
             : descripteur.cthulhuHack
             ? DiceEngine.rollSauvegarde(jet.seuil, modificateurCH)
             : jet.garde
@@ -2417,7 +2471,16 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             const second = pourLesJoueurs ? null : campDeLAdversaire(regleWarhammer, adversaireWarhammer, adverse, template.sections);
             const premier = { nom: nomDuLanceurWarhammer, test: jet.composantes.map(nomAuSeuil).join(' + '), score: calcul.score, valeur: calcul.valeur };
             const deDuSecond = second && !adverse?.pj ? DiceEngine.roll(100) : null;
-            setWarhammerDuLancer(d => ({ calcul, premier, ...(second ? { second } : {}), deDuSecond, compte: (d?.compte ?? 0) + 1 }));
+            // Le coup (T6) : l'un des deux Tests en porte un, et une cible est nommée.
+            const natureAdverse = second && adversaireWarhammer.champ ? natureDuTest(regleWarhammer, adversaireWarhammer.champ) : null;
+            const nature = natureDuTest(regleWarhammer, calcul.champ);
+            const coup = !pourLesJoueurs && adversaireWarhammer.cle && (nature || natureAdverse) ? {
+                premier: { nom: premier.nom, valeurs, nature, ...(combattantWarhammer ? { combattant: combattantWarhammer.id } : {}) },
+                second: { nom: adverse?.nom ?? 'Adversaire', valeurs: adverse?.valeurs ?? {}, nature: natureAdverse, ...(adverse?.combattant ? { combattant: adverse.combattant } : {}) },
+                applique: false,
+            } : undefined;
+            setDeSaisiWarhammer('');
+            setWarhammerDuLancer(d => ({ calcul, premier, ...(second ? { second } : {}), deDuSecond, ...(coup ? { coup } : {}), compte: (d?.compte ?? 0) + 1 }));
             if (second && deDuSecond !== null) {
                 oppositionWarhammer = opposerWarhammer({ ...premier, de: res.total }, { ...second, de: deDuSecond }, regleWarhammer.options).texte;
             }
@@ -3117,6 +3180,13 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         redire(`${cocDuLancer.titre} · échelle du héros`, { total: 0, modifier: 0, rolls: [], totalDisplay: `Critique : +1 échelon → ${Math.min(20, herosCoc + 1)}` });
     };
 
+    /** L'attaque du dernier lancer, ou rien : hors du combat, ou tant que le dé de l'adversaire manque. */
+    const issueDuCoupWarhammer = () => {
+        const { coup, premier, second, deDuSecond } = warhammerDuLancer ?? {};
+        if (!coup || !premier || !resultat || (second && typeof deDuSecond !== 'number')) return null;
+        return issueDuCoup({ ...coup.premier, test: { de: resultat.total, valeur: premier.valeur, score: premier.score } },
+            { ...coup.second, ...(second ? { test: { de: deDuSecond!, valeur: second.valeur, score: second.score } } : {}) }, regleWarhammer?.options);
+    };
     /** Le Test opposé de Warhammer, au journal du meneur : l'issue, sans l'Avantage de l'adversaire (Q5). */
     const direLOppositionWarhammer = (texte: string) =>
         redire('Test opposé', { total: 0, modifier: 0, rolls: [], totalDisplay: texte });
@@ -3508,6 +3578,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         || !!descripteur.specialisation || !!(descripteur.difficulte && !descripteur.cible) || !!seuilDeplacable
         || !!descripteur.garde?.specialisations || !!descripteur.garde?.depassement || !!descripteur.garde?.armes
         || !!descripteur.garde?.circonstances || !!descripteur.garde?.hermetiques?.length;
+    const issueWarhammer = issueDuCoupWarhammer();
     const numeros = { composer: 1, preparer: 2, lancer: aPreparer ? 3 : 2, resultat: aPreparer ? 4 : 3 };
     /*
       **Le septième lecteur, et il écrivait lui aussi son propre mot.** Le degré
@@ -4118,11 +4189,13 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                             sante={etatDeSanteCoc ? `${etatDeSanteCoc.label}, −${malusDeSante(echelonsCoc, prepCoc.des, lireProfilCoc(valeursCoc))}` : undefined}
                             blues={modeleCoc === 'blues'} />
                     )}
-                    {regleWarhammer && <PreparationWarhammer choix={choixWarhammer} setChoix={setChoixWarhammer} calcul={jet.warhammer} />}
+                    {regleWarhammer && <PreparationWarhammer choix={choixWarhammer} setChoix={setChoixWarhammer} calcul={jet.warhammer}
+                        avantageDuPlateau={avantageDuPlateau} etats={{ portes: etatsWarhammer, reglages: reglagesDesEtats, regler: setReglagesDesEtats }} />}
                     {regleWarhammer && !pourLesJoueurs && (
                         <AdversaireWarhammer regle={regleWarhammer} composantes={composantesARetenir} sections={template.sections}
-                            lanceur={personnageId} reglage={adversaireWarhammer} setReglage={setAdversaireWarhammer} />
+                            lanceur={personnageId} nature={natureWarhammer} reglage={adversaireWarhammer} setReglage={setAdversaireWarhammer} />
                     )}
+                    {regleWarhammer && !pourLesJoueurs && <DeDejaLance valeur={deSaisiWarhammer} changer={setDeSaisiWarhammer} />}
                     {regleRuneQuest && (
                         <PreparationRuneQuest choix={choixRuneQuest} setChoix={setChoixRuneQuest} calcul={jet.runequest}
                             {...(auSolDuJet ? { auSol: auSolDuJet } : {})}
@@ -4537,8 +4610,18 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     {warhammerDuLancer && (warhammerDuLancer.second
                         ? <OppositionWarhammer key={warhammerDuLancer.compte} premier={{ ...warhammerDuLancer.premier, de: resultat.total }}
                             second={warhammerDuLancer.second} deDuSecond={warhammerDuLancer.deDuSecond} options={regleWarhammer?.options}
-                            d100={() => DiceEngine.roll(100)} poserLeDe={poserLeDeAdverse} relancerLesDeux={relancerLesDeuxWarhammer} />
+                            d100={() => DiceEngine.roll(100)} poserLeDe={poserLeDeAdverse} relancerLesDeux={relancerLesDeuxWarhammer}
+                            fige={!!warhammerDuLancer.coup?.applique} />
                         : <ResultatWarhammer de={resultat.total} valeur={warhammerDuLancer.calcul.valeur} options={regleWarhammer?.options} />)}
+                    {issueWarhammer && warhammerDuLancer && (
+                        <CoupDeWarhammer key={`${warhammerDuLancer.compte}-${warhammerDuLancer.deDuSecond}`} issue={issueWarhammer} d100={() => DiceEngine.roll(100)}
+                            consigner={(titre, texte) => redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: texte })}
+                            surApplication={() => {
+                                setWarhammerDuLancer(d => d && { ...d, ...(d.coup ? { coup: { ...d.coup, applique: true } } : {}) });
+                                // Le coup a déplacé l'Avantage : celui saisi pour l'adversaire ne vaut plus.
+                                setAdversaireWarhammer(r => ({ ...r, avantage: undefined }));
+                            }} />
+                    )}
                     <div className={`flex flex-wrap gap-2 ${warhammerDuLancer ? 'hidden' : ''}`}>
                         {resultat.rolls.map((d, i) => {
                             const val = typeof d.val === 'number' ? d.val : 0;

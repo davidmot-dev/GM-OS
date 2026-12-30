@@ -45,9 +45,15 @@ export type ChuteObservable = Pick<
 export function chutesEntre(
     avant: ChuteObservable[],
     apres: ChuteObservable[],
+    /**
+     * Warhammer (T6, 30/12/2026) : à 0 Point de Blessure, on est À Terre, puis Inconscient, pas mort
+     * (p. 172). Seule l'étiquette « Mort », posée par le meneur, est alors un décès.
+     */
+    zeroNeTuePas = false,
 ): ChuteObservable[] {
     // RdD distingue une chute non mortelle (coma, inconscience) d'un décès.
     const mort = (c: ChuteObservable) => {
+        if (zeroNeTuePas) return porteLEtiquetteDeMort(c);
         if (c.healthSystem?.data?.inconscienceA === 2) return c.healthSystem.state === 'dead' || porteLEtiquetteDeMort(c);
         const rdd = c.healthSystem?.data?.rdd as {mort?: boolean} | undefined;
         return typeof rdd?.mort === 'boolean' ? rdd.mort || porteLEtiquetteDeMort(c) : estTombe(c);
@@ -90,11 +96,12 @@ export function observerLesChutes(
     magasin: MagasinObservable,
     ecrire: (chute: ChuteObservable) => void,
     fenetrePrincipale: () => boolean,
+    zeroNeTuePas: () => boolean = () => false,
 ): () => void {
     return magasin.subscribe((etat, precedent) => {
         if (!fenetrePrincipale()) return;
         if (etat.combatants === precedent.combatants) return;
-        for (const chute of chutesEntre(precedent.combatants, etat.combatants)) {
+        for (const chute of chutesEntre(precedent.combatants, etat.combatants, zeroNeTuePas())) {
             ecrire(chute);
         }
     });

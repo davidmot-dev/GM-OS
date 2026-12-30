@@ -445,11 +445,20 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
-**30/12/2026 — Tablette : la bannière « Nouveau message » recouvre cinq secondes le résultat d'un jet demandé.** À traiter.
-Vu sur une capture de l'e2e de Warhammer (§ 386), mais commun à tous les jeux.
-- Le poste répond à un jet demandé par un message « ✓ Jet reçu » (`messageDeSuite`, `filDesDemandes.ts`). La tablette
-  l'annonce en bas de l'écran (`useNotificationDeMessage.ts`), là où le joueur lit son résultat, alors que « Jet envoyé
-  au meneur » est déjà affiché en haut. Piste : ne pas annoncer un message qui porte `suiteDeDemande` à l'état « lancee ».
+**30/12/2026 — Tablettes : les adversaires du combat y arrivent entiers.** À trancher par David. Ancien, commun à tous les jeux.
+- À chaque changement du combat, la voie rapide (`syncFast('combat')`, `useNexusSynchronizer.ts`) envoie les combattants
+  tels quels. `caviarderPourLesJoueurs` retire les cachés, les notes du meneur et l'Avantage de Warhammer, mais laisse les
+  points de vie et la fiche (`sheetData`) des adversaires. La synchronisation complète envoie les points de vie, pas la fiche.
+- Le suivi du combat de la tablette (`HubCombatTracker.tsx`) n'en affiche rien : il faut fouiller les données reçues.
+  Piste : ne garder, pour un adversaire, que les champs de la synchronisation complète.
+
+**30/12/2026 — Tablette : la bannière « Nouveau message » recouvrait cinq secondes le résultat d'un jet demandé.**
+✅ Corrigé le 30/12/2026 (accord de David, « oui »), commun à tous les jeux.
+- Le poste répond à un jet demandé par « ✓ Jet reçu » (`messageDeSuite`, `filDesDemandes.ts`), que la tablette annonçait
+  là où le joueur lit son résultat. `useNotificationDeMessage.ts` n'annonce plus ce message, et retire l'annonce de la
+  demande si elle est encore affichée. Les autres messages s'annoncent comme avant.
+- Vérifié : `useNotificationDeMessage.test.tsx` ; `e2e/jetDeWarhammerSurLaTablette.spec.ts` sur une vraie tablette Edge,
+  bannière disparue en moins de 2,5 s.
 
 **28/12/2026 — Deck-OS, mode Oracle : « Défausser » faisait disparaître la carte jusqu'au remélange.**
 ✅ **Corrigé le même jour** (David : *« corrige le défaut Oracle »*), ✅ **essayé par David le 29/12** (*« les essais sont bons »*). Trouvé en faisant le § 382,
@@ -18217,13 +18226,18 @@ David : *« je vais commencer Warhammer (V4) »*, puis *« oui, écris la spéci
 - **Le Test opposé (T5, fait)** : au poste seulement. L'adversaire vient du combat, de la campagne ou d'une valeur saisie (`adversairesDeWarhammer.ts`). Son dé part avec le premier ; celui d'un personnage de joueur attend David, qui le lance ou le saisit.
 - **Trouvé en T5 par l'e2e** : le journal titrait « Molli — Test », le nom de la composante, au lieu de « Molli — Athlétisme ». Corrigé pour Warhammer.
 - **Vérifié (T5)** : `src/modules/dice` (1 762), panneaux de la fiche (481), combat et tablette (1 447), `e2e/jetDeWarhammerSurLaTablette.spec.ts` sur une vraie tablette Edge et un pilote fictif, `npx tsc -b`, eslint. Suite complète non lancée.
-- **Reste** : T6 à T9 ; l'essai de David à l'écran attend le pilote, ou une fiche d'essai.
+- **Porter le coup (T6, fait)** : `CoupDeWarhammer.tsx` montre la zone, l'arme et le compte ligne à ligne ; rien ne s'écrit avant « Porter le coup » (`porterUnCoupDeWarhammer.ts`, la seule porte). Il tire Coup Critique, Blessure critique et Oups !, dont David applique les effets. À 0, la cible est À Terre, pas morte.
+- **L'Avantage et les États (T6, fait)** : compteur − / + sur la carte, compté d'office dans les Tests de combat ; les 12 États du livre au menu, seul le pire malus compte. Sous « Tour suivant », « Fin du Round » propose qui perd un point ; David coche l'infériorité numérique. Les joueurs voient l'Avantage des PJ, jamais celui d'un adversaire.
+- **Ajouté en T6** : « Dé déjà lancé », au poste, pour un dé jeté sur la table. Ce n'était pas dans la spécification.
+- **Vérifié (T6)** : `combat`, `remote`, `components/hub`, `forge/rules` (2 443), `session`, `dice`, `hooks` et le contrôle du manuel (4 117), l'e2e de la tablette (coup : 11 → 3, fiche du garde écrite après « Porter le coup » seulement), `npx tsc -b`, eslint. Suite complète non lancée.
+- **À savoir** : à 0, la carte barre et grise le combattant, comme pour les autres jeux, alors qu'il n'est qu'À Terre.
+- **Reste** : T7 à T9 ; l'essai de David à l'écran attend le pilote, ou une fiche d'essai.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote) et T5 (le panneau et le Test opposé) faits — 30/12/2026 | T6 : porter le coup et suivre l'Avantage ; le pilote reste à créer par David | T6 : « GM-OS tourne-t-il ? » |
+| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé) et T6 (le coup, l'Avantage, la fin du Round) faits — 30/12/2026 | T7 : la Chance et les autres réserves ; le pilote reste à créer par David | T7 : « GM-OS tourne-t-il ? » |
 | 320 | **Shaan : sommaire et index du Manuel d’itinérance** | §385 ; ✅ deux Markdown plats, 216 et 98 entrées, six pages et dix-huit colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 319 | **Kult : sommaire et index de Divinité Perdue** | §384 ; ✅ deux Markdown plats, 202 et 625 entrées, huit pages et vingt colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 318 | **Warhammer : sommaire et index du livre de base** | §383 ; ✅ deux Markdown plats, 384 et 1 267 entrées, neuf pages et 33 colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |

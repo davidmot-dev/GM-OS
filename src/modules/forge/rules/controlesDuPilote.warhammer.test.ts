@@ -8,15 +8,23 @@ const nombres = (...ids: string[]) => ids.map(id => ({ id, label: id, type: 'num
 const fiche = { id: 't', sections: [
     { id: 'caracteristiques', label: 'Caractéristiques', fields: nombres('ag', 'int') },
     { id: 'competences', label: 'Compétences', fields: nombres('athletisme', 'guerison') },
+    { id: 'combat', label: 'Combat', fields: nombres('e', 'f', 'pb', 'pa_tete', 'epee', 'epee_degats') },
 ] } as unknown as SheetTemplate;
 const BLOC = {
     caracteristiques: ['ag', 'int'], saisie: 'augmentations',
     competences: { athletisme: { caracteristique: 'ag' }, guerison: { caracteristique: 'int', avancee: true } },
+    combat: { corpsACorps: ['athletisme'] },
+};
+const ARMURES = { tete: 'pa_tete', brasGauche: 'pa_tete', brasDroit: 'pa_tete', corps: 'pa_tete', jambeGauche: 'pa_tete', jambeDroite: 'pa_tete' };
+const COMBAT = {
+    statsToTrack: [{ fieldId: 'pb', label: 'Points de Blessure', isMainHP: true }],
+    blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', armures: ARMURES, armes: [{ nom: 'epee', degats: 'epee_degats' }] },
 };
 const SEUIL = [{ id: 'test', label: 'Test', sectionId: 'competences', sectionsSupplementaires: ['caracteristiques'] }];
 const constats = (warhammer: Record<string, unknown> = {}, jet: Record<string, unknown> = {}, modele = fiche) => controlerLePilote({
     dice: { engine: 'standard', defaultDice: '1d100', logic: 'd100-low' },
     jet: { sens: 'sous-ou-egal', seuil: SEUIL, reserve: { base: 1, max: 1, faces: 100 }, warhammer: { ...BLOC, ...warhammer }, ...jet },
+    combat: COMBAT,
 } as unknown as GameDriver, modele).filter(c => c.ou.startsWith('jet')).map(c => `${c.gravite} ${c.ou} ${c.message}`);
 
 it('un bloc bien écrit ne dit rien', () => {
@@ -53,4 +61,31 @@ it('une ligne libre, nommée par le joueur, se déclare aussi', () => {
     const seuil = [{ ...SEUIL[0], sectionsSupplementaires: ['caracteristiques', 'groupees'] }];
     expect(constats({}, { seuil }, libre).some(c => c.includes('« g1 »'))).toBe(true);
     expect(constats({ competences: { ...BLOC.competences, g1: { caracteristique: 'int', avancee: true } } }, { seuil }, libre)).toEqual([]);
+});
+
+/** T6 (30/12/2026) : ce qu'il faut pour porter un coup. */
+const constatsDuCoup = (blessures: Record<string, unknown>, combat: Record<string, unknown> = {}) => controlerLePilote({
+    dice: { engine: 'standard', defaultDice: '1d100', logic: 'd100-low' },
+    jet: { sens: 'sous-ou-egal', seuil: SEUIL, reserve: { base: 1, max: 1, faces: 100 }, warhammer: BLOC },
+    combat: { ...COMBAT, blessuresWarhammer: { ...COMBAT.blessuresWarhammer, ...blessures }, ...combat },
+} as unknown as GameDriver, fiche).filter(c => c.ou.startsWith('combat.')).map(c => `${c.gravite} ${c.ou} ${c.message}`);
+
+it('des blessures bien reliées ne disent rien', () => {
+    expect(constatsDuCoup({}).filter(c => /blessuresWarhammer|jauge principale/i.test(c))).toEqual([]);
+});
+
+it.each([
+    ['une Endurance absente', { endurance: 'x' }, {}, 'erreur combat.blessuresWarhammer.endurance', '« x »'],
+    ['une arme absente', { armes: [{ nom: 'epee', degats: 'x' }] }, {}, 'erreur combat.blessuresWarhammer.armes', 'les Dégâts'],
+    ['une zone inventée', { armures: { ...ARMURES, queue: 'pa_tete' } }, {}, 'erreur combat.blessuresWarhammer.armures', '« queue »'],
+    ['une zone oubliée', { armures: { ...ARMURES, corps: undefined } }, {}, 'avertissement combat.blessuresWarhammer.armures', 'corps'],
+    ['une autre mécanique', { mecanique: 'wh40k' }, {}, 'erreur combat.blessuresWarhammer.mecanique', 'wh40k'],
+    ['aucune jauge principale', {}, { statsToTrack: [] }, 'erreur combat.statsToTrack', 'Points de Blessure'],
+])('le coup : signale %s', (_nom, blessures, combat, tete, extrait) => {
+    expect(constatsDuCoup(blessures, combat).some(c => c.startsWith(`${tete} `) && c.includes(extrait))).toBe(true);
+});
+
+it('un Test de combat inconnu, ou aucun, est dit', () => {
+    expect(constats({ combat: { corpsACorps: ['melee'] } }).some(c => c.startsWith('erreur jet.warhammer.combat.corpsACorps ') && c.includes('« melee »'))).toBe(true);
+    expect(constats({ combat: undefined }).some(c => c.startsWith('avertissement jet.warhammer.combat '))).toBe(true);
 });

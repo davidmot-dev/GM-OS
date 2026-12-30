@@ -11,7 +11,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
 > Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
 > spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
 >
-> État : en cours, T0 à T4 faits le 30/12 — registre § 386, qui fait foi.
+> État : en cours, T0 à T6 faits le 30/12 (T5 et T6 à essayer par David, avec un pilote) — registre § 386, qui fait foi.
 
 Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
 PDF = imprimée + 2.
@@ -221,6 +221,11 @@ Le Test étendu de la p. 154 repart de zéro après un total négatif : −1, pu
 | `src/modules/combat/components/CombatCard.tsx`, `JetDuCombattant.tsx` | L'Avantage et « Attaquer » |
 | `src/modules/forge/rules/controlesDuPilote.ts` | Les contrôles du bloc `jet.warhammer` et de ses champs |
 | `src/types/drivers.ts` | Les types de `combat.blessuresWarhammer` |
+| `src/modules/dice/systemes/etatsDeWarhammer.ts` (nouveau) | Les 12 États : malus, cumul, ce qu'ils donnent à l'adversaire, rappels de fin de Round |
+| `src/modules/combat/porterUnCoupDeWarhammer.ts` (nouveau) | La seule porte qui écrit un coup : Points de Blessure, Avantage, États, journal |
+| `src/modules/session/components/fields/CoupDeWarhammer.tsx` (nouveau) | Le panneau du coup |
+| `src/modules/combat/components/AvantageDeWarhammer.tsx`, `FinDuRoundDeWarhammer.tsx` (nouveaux) | Le compteur de la carte ; le règlement du Round |
+| `src/modules/remote/logic/caviardageDesJoueurs.ts` | L'Avantage d'un adversaire ne part pas à la table |
 
 **Réutilisé tel quel** : l'initiative triée et ses départages (`combat.departages`, Agilité à égalité,
 p. 156) ; le jet lancé depuis la carte (§ 267 du registre) ; les états du plateau (`statuses`).
@@ -264,7 +269,45 @@ Fait en T5 : `WarhammerAuJet.tsx` (préparation, résultat, opposition) et `adve
 s'opposer). La préparation voyage dans la demande du meneur (`CompositionDemandee.warhammer`, relue par
 `lireLeChoixDeWarhammer`). L'opposition reste au poste : rien n'en paraît sur la tablette.
 
-Laissé à T6 et T7 : la ligne « Avantage 1 → 2 » de la maquette C (l'Avantage n'a pas encore de champ), le coup, la Chance.
+### Le bloc du pilote (T6)
+
+```json
+"jet": { "warhammer": {
+  "combat": {
+    "corpsACorps": ["cac_base", "cac_escrime"],
+    "projectiles": ["proj_arc"],
+    "avantage": ["esquive", "calme", "intimidation"]
+  }
+} },
+"combat": {
+  "statsToTrack": [{ "fieldId": "pb", "label": "Points de Blessure", "isMainHP": true, "max": "pb_max" }],
+  "blessuresWarhammer": {
+    "mecanique": "warhammer",
+    "endurance": "e", "force": "f",
+    "armures": { "tete": "pa_tete", "brasGauche": "pa_bg", "brasDroit": "pa_bd",
+                 "corps": "pa_corps", "jambeGauche": "pa_jg", "jambeDroite": "pa_jd" },
+    "armes": [{ "nom": "arme1", "degats": "arme1_degats" }]
+  }
+}
+```
+
+- La jauge principale (`isMainHP`) est obligatoire : c'est elle qui perd les Points de Blessure.
+- `endurance` et `force` nomment les Caractéristiques ; GM-OS en prend le Bonus.
+- Les Dégâts d'une arme s'écrivent « +BF +4 » ou « +9 ».
+- `avantage` nomme les Tests de combat ou de psychologie qui ne portent pas de coup (p. 164).
+- La Forge refuse un champ absent de la fiche ; elle avertit si `combat` ou une zone d'armure manque.
+
+Fait en T6, avec ce qui n'était pas dans les maquettes :
+
+- **Qui porte le coup** : celui qui lance, si son Test en porte un ; sinon son adversaire (une Esquive contre un
+  Corps à corps). Un tir a une cible, qui ne se défend pas.
+- **« Dé déjà lancé »**, au poste seulement : un dé jeté sur la table se saisit avant « Lancer ».
+- **Le coup d'un PJ se porte au poste**, depuis sa fiche. La tablette ne montre que son Test.
+- **Une cible hors du plateau** : le panneau le dit et n'écrit rien.
+- **À 0 Point de Blessure**, la cible est À Terre, pas morte. Seule l'étiquette « Mort » inscrit un décès au journal.
+- **Laissé au meneur** : les effets des Critiques, des Oups ! et des États en fin de Round ; GM-OS les rappelle.
+
+Laissé à T7 : la Chance.
 Reste pour T9 : une ligne libre de Compétence Groupée dépend d'une Caractéristique fixe ; si la fiche laisse le
 joueur l'écrire, le bloc devra la lire.
 
@@ -278,11 +321,12 @@ joueur l'écrire, le bloc devra la lire.
 
 ### Risques GM-OS
 
-- [ ] Fenêtres : hub et projecteur n'écrivent pas l'Avantage (`ecritureReserveeAuMJ`).
-- [ ] Tablettes : contexte non sûr, pas de `crypto.randomUUID` ; une tablette rechargée perd son état.
-- [ ] Caviardage : l'Avantage et les Points de Blessure d'un adversaire ne partent pas aux joueurs.
-- [ ] Sélecteur zustand : ne jamais y fabriquer un tableau.
-- [ ] Textes : clés i18n présentes ; tailles dans les deux régimes.
+- [x] Fenêtres : hub et projecteur n'écrivent pas l'Avantage ; il vit dans `useCombatStore`, déjà réservé au meneur.
+- [x] Tablettes : aucun code de T6 n'y écrit ; contexte non sûr, pas de `crypto.randomUUID` ; une tablette rechargée perd son état.
+- [x] Caviardage : l'Avantage d'un adversaire ne part pas aux joueurs, ni par la voie rapide ni par la complète. Ses
+      Points de Blessure partent, comme pour tous les jeux : constat au § 1 bis du registre, à trancher par David.
+- [x] Sélecteur zustand : ne jamais y fabriquer un tableau.
+- [x] Textes : clés i18n présentes ; tailles dans les deux régimes.
 - [ ] Chemin de données, ports, Échap : non concernés à ce stade.
 
 ### Écran : prompt Stitch
@@ -325,8 +369,12 @@ Aucune interface codée avant le choix de David. Faites le 30/12 :
       `src/modules/dice`, les panneaux de la fiche, `combat` et la tablette, tous passés ;
       `npx playwright test e2e/jetDeWarhammerSurLaTablette.spec.ts` (vraie tablette Edge, pilote fictif), 1 passé ;
       `npx tsc -b` et eslint à 0. C24 reste à juger à l'écran par David, avec le pilote de T9
-- [ ] T6 · « Attaquer », « Porter le coup », l'Avantage et la fin du Round — couvre C10, C11, C14 à C18, C22 ·
-      essai : `coupsDeWarhammer.test.ts`, carte du combattant ; à essayer par David · touche src/ ⛔
+- [x] T6 · « Attaquer », « Porter le coup », l'Avantage et la fin du Round — couvre C10, C11, C14 à C18, C22 ·
+      essai : `etatsDeWarhammer.test.ts`, `coupsDeWarhammer.test.ts`, `porterUnCoupDeWarhammer.test.ts`,
+      `CoupDeWarhammer.test.tsx`, `avantageDeWarhammer.test.tsx` ; à essayer par David · touche src/ ⛔ · fait le
+      30/12 : `npx vitest run` sur `combat`, `remote`, `components/hub`, `forge/rules` (2 443 passés), puis sur
+      `session`, `dice`, `hooks` ; `npx playwright test e2e/jetDeWarhammerSurLaTablette.spec.ts`, 1 passé ;
+      `npx tsc -b` et eslint à 0
 - [ ] T7 · La Chance et les autres réserves — couvre C19 à C21 · essai : `WarhammerAuJet.test.tsx` ·
       touche src/ ⛔
 - [ ] T8 · Les Atouts et Défauts qui changent le calcul d'un coup : Dévastatrice, Percutante, Perforante,

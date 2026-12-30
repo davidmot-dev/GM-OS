@@ -4,9 +4,10 @@ import { Bouton } from '../../../../components/socle';
 import type { SheetSection } from '../../../../data/defaultSheetTemplates';
 import { useCombatStore } from '../../../combat/useCombatStore';
 import type { ComposanteDeJet } from '../../../dice/DescripteurDeJet';
+import { malusDeLEtat, malusDesEtats, nommerLEtat, type EtatPorte } from '../../../dice/systemes/etatsDeWarhammer';
 import {
     BORNES_DU_CHOIX, direLeDR, opposerWarhammer,
-    type CalculDeWarhammer, type CampDeWarhammer, type ChoixDeWarhammer, type RegleDeWarhammer,
+    type CalculDeWarhammer, type CampDeWarhammer, type ChoixDeWarhammer, type NatureDuTest, type RegleDeWarhammer,
 } from '../../../dice/systemes/jetDeWarhammer';
 import {
     DIFFICULTES_DE_WARHAMMER, DR_DES_RESULTATS, LIBELLES_DES_RESULTATS, jugerLeTest,
@@ -14,7 +15,8 @@ import {
 } from '../../../dice/systemes/warhammer';
 import { useSessionOSStore } from '../../useSessionOSStore';
 import {
-    ADVERSAIRE_SAISI, SANS_ADVERSAIRE, adversairesDeWarhammer, campDeLAdversaire, testsDeLAdversaire, type ReglageDeLAdversaire,
+    ADVERSAIRE_SAISI, SANS_ADVERSAIRE, adversairesDeWarhammer, avantageAuPlateau, avantageDeLAdversaire, campDeLAdversaire, faceA,
+    testsDeLAdversaire, type ReglageDeLAdversaire,
 } from './adversairesDeWarhammer';
 
 /**
@@ -68,12 +70,44 @@ export const ScoreWarhammer: React.FC<{ calcul?: CalculDeWarhammer }> = ({ calcu
     );
 };
 
+/**
+ * Les États du personnage (C22). Un malus qui vaut pour tous les Tests est coché ; un malus limité (vue,
+ * ouïe, déplacement) attend qu'on dise que ce Test en est un. Seul le pire compte.
+ */
+const EtatsWarhammer: React.FC<{
+    etats: readonly EtatPorte[]; reglages: Readonly<Record<string, boolean>>; regler: (r: Record<string, boolean>) => void;
+}> = ({ etats, reglages, regler }) => {
+    const avecMalus = etats.filter(e => e.malus);
+    if (!avecMalus.length) return null;
+    const { points, etat } = malusDesEtats(etats, reglages);
+    return (
+        <fieldset data-etats-warhammer className="flex flex-col gap-1">
+            <legend className={etiquette}>États</legend>
+            <div className="flex flex-wrap gap-x-4">
+                {avecMalus.map(e => (
+                    <label key={e.nom} className="flex min-h-[44px] cursor-pointer items-center gap-2 text-xs font-bold">
+                        <input type="checkbox" className="h-5 w-5 accent-accent" checked={reglages[e.nom] ?? !e.malus!.quand}
+                            onChange={x => regler({ ...reglages, [e.nom]: x.target.checked })} />
+                        <span>{e.icone} {nommerLEtat(e)} <span className="font-mono">{signe(malusDeLEtat(e))}</span>{e.malus!.quand ? ` (${e.malus!.quand})` : ''}</span>
+                    </label>
+                ))}
+            </div>
+            {avecMalus.length > 1 && (
+                <span className="text-ui-10 text-app-text/50">{etat ? `Seul le pire compte : ${etat}, ${signe(points)} (p. 167).` : 'Aucun ne pèse sur ce Test.'}</span>
+            )}
+        </fieldset>
+    );
+};
+
 export const PreparationWarhammer: React.FC<{
     choix: ChoixDeWarhammer;
     setChoix: (maj: (c: ChoixDeWarhammer) => ChoixDeWarhammer) => void;
     /** Absent tant qu'aucun Test n'est choisi, ou qu'il ne peut pas se lancer. */
     calcul?: CalculDeWarhammer;
-}> = ({ choix, setChoix, calcul }) => {
+    /** L'Avantage que le plateau lui donne pour ce Test ; 0 hors du combat. */
+    avantageDuPlateau?: number;
+    etats?: { portes: readonly EtatPorte[]; reglages: Readonly<Record<string, boolean>>; regler: (r: Record<string, boolean>) => void };
+}> = ({ choix, setChoix, calcul, avantageDuPlateau = 0, etats }) => {
     const basculer = (cle: DifficulteDeWarhammer) => setChoix(c => ({
         ...c,
         // Intermédiaire n'ajoute rien : c'est l'absence de difficulté, et le bouton qui efface les autres.
@@ -99,7 +133,8 @@ export const PreparationWarhammer: React.FC<{
                 <span className="text-ui-10 text-app-text/50">Deux difficultés choisies se combinent, entre −30 et +60 (p. 162).</span>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <Compteur libelle="Avantage" valeur={choix.avantage} min={0} max={BORNES_DU_CHOIX.avantage} aide="+10 par point"
+                <Compteur libelle="Avantage" valeur={choix.avantage} min={0} max={BORNES_DU_CHOIX.avantage}
+                    aide={avantageDuPlateau ? `+10 par point · ${avantageDuPlateau} au combat` : '+10 par point'}
                     changer={avantage => setChoix(c => ({ ...c, avantage }))} />
                 <Compteur libelle="Soutien" valeur={choix.aides} min={0} max={BORNES_DU_CHOIX.aides} aide="+10 par personnage qui aide"
                     changer={aides => setChoix(c => ({ ...c, aides }))} />
@@ -107,6 +142,7 @@ export const PreparationWarhammer: React.FC<{
                     affiche={choix.exceptionnel ? signe(choix.exceptionnel) : '0'} aide="Situation exceptionnelle, au meneur"
                     changer={exceptionnel => setChoix(c => ({ ...c, exceptionnel }))} />
             </div>
+            {etats && <EtatsWarhammer etats={etats.portes} reglages={etats.reglages} regler={etats.regler} />}
             {calcul && (
                 <div data-valeur-warhammer className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg border-2 border-accent/60 px-4 py-2">
                     {calcul.explication && <span className="font-mono text-sm text-app-text/70">{calcul.explication} =</span>}
@@ -118,15 +154,29 @@ export const PreparationWarhammer: React.FC<{
     );
 };
 
+/**
+ * Le dé que le joueur a déjà lancé, sur sa tablette ou à la table : le meneur oppose et porte le coup
+ * d'ici sans le relancer. Vide, GM-OS lance.
+ */
+export const DeDejaLance: React.FC<{ valeur: string; changer: (v: string) => void }> = ({ valeur, changer }) => (
+    <label className="flex flex-wrap items-center gap-3 border-t border-app-border/40 pt-3 text-xs">
+        <span className={etiquette}>Dé déjà lancé</span>
+        <input type="number" min={0} max={100} placeholder="01-00" value={valeur} className={`w-24 font-mono ${champ}`} onChange={e => changer(e.target.value)} />
+        <span className="text-app-text/50">Sur sa tablette ou à la table. Vide : GM-OS lance.</span>
+    </label>
+);
+
 /** L'adversaire d'un Test opposé, choisi **avant** de lancer. Au poste seulement. */
 export const AdversaireWarhammer: React.FC<{
     regle: RegleDeWarhammer;
     composantes: readonly ComposanteDeJet[];
     sections: SheetSection[];
     lanceur?: string;
+    /** Ce que porte le Test du lanceur : au contact, l'adversaire choisi se défend d'office. */
+    nature: NatureDuTest | null;
     reglage: ReglageDeLAdversaire;
     setReglage: (r: ReglageDeLAdversaire) => void;
-}> = ({ regle, composantes, sections, lanceur, reglage, setReglage }) => {
+}> = ({ regle, composantes, sections, lanceur, nature, reglage, setReglage }) => {
     const players = useSessionOSStore(s => s.players);
     const entities = useSessionOSStore(s => s.entities);
     const campagne = useSessionOSStore(s => s.activeCampaignId);
@@ -137,15 +187,22 @@ export const AdversaireWarhammer: React.FC<{
     const adversaire = tous.find(a => a.cle === reglage.cle);
     const tests = adversaire ? testsDeLAdversaire(regle, composantes, sections, adversaire.valeurs) : [];
     const camp = campDeLAdversaire(regle, reglage, adversaire, sections);
+    const avantage = avantageDeLAdversaire(regle, reglage, adversaire);
+    const etats = adversaire?.etats ?? [];
+    const malus = malusDesEtats(etats);
+    const choisir = (cle: string) => {
+        // Un autre adversaire repart de zéro : garder la difficulté du précédent fausserait son Test.
+        const nouveau = tous.find(a => a.cle === cle);
+        setReglage(nouveau && nature === 'corps-a-corps' ? faceA(regle, composantes, sections, nouveau) : { ...SANS_ADVERSAIRE, cle });
+    };
     const options = (liste: typeof tous) => liste.map(a => <option key={a.cle} value={a.cle}>{a.nom}</option>);
     const enCombat = tous.filter(a => a.enCombat), autres = tous.filter(a => !a.enCombat);
     return (
         <div data-adversaire-warhammer className="flex w-full flex-col gap-2 border-t border-app-border/40 pt-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <label className="flex flex-col gap-1"><span className={etiquette}>Test opposé à</span>
+                <label className="flex flex-col gap-1"><span className={etiquette}>{nature === 'projectiles' ? 'Cible du tir' : 'Test opposé à'}</span>
                     <select value={reglage.cle} className={champ}
-                        // Un autre adversaire repart de zéro : garder la difficulté du précédent fausserait son Test.
-                        onChange={e => setReglage({ ...SANS_ADVERSAIRE, cle: e.target.value })}>
+                        onChange={e => choisir(e.target.value)}>
                         <option value="">— personne —</option>
                         {enCombat.length > 0 && <optgroup label="En combat">{options(enCombat)}</optgroup>}
                         {autres.length > 0 && <optgroup label="De la campagne">{options(autres)}</optgroup>}
@@ -154,8 +211,8 @@ export const AdversaireWarhammer: React.FC<{
                 </label>
                 {reglage.cle && tests.length > 0 && (
                     <label className="flex flex-col gap-1"><span className={etiquette}>Son Test</span>
-                        <select value={reglage.champ} onChange={e => setReglage({ ...reglage, champ: e.target.value })} className={champ}>
-                            <option value="">— choisir —</option>
+                        <select value={reglage.champ} onChange={e => setReglage({ ...reglage, champ: e.target.value, dOffice: false })} className={champ}>
+                            <option value="">{nature ? '— ne se défend pas —' : '— choisir —'}</option>
                             {tests.map(t => <option key={t.id} value={t.id}>{t.label} ({t.score})</option>)}
                         </select>
                     </label>
@@ -175,15 +232,23 @@ export const AdversaireWarhammer: React.FC<{
                             {DIFFICULTES_DE_WARHAMMER.map(d => <option key={d.cle} value={d.cle}>{d.label} ({signe(d.modificateur)})</option>)}
                         </select>
                     </label>
-                    <Compteur libelle="Son Avantage" valeur={reglage.avantage} min={0} max={BORNES_DU_CHOIX.avantage}
-                        changer={avantage => setReglage({ ...reglage, avantage })} />
+                    <Compteur libelle="Son Avantage" valeur={avantage} min={0} max={BORNES_DU_CHOIX.avantage}
+                        changer={valeur => setReglage({ ...reglage, avantage: { valeur, plateau: avantageAuPlateau(regle, reglage, adversaire) } })} />
                     <Compteur libelle="Autre, pour lui" valeur={reglage.exceptionnel} min={-BORNES_DU_CHOIX.exceptionnel} max={BORNES_DU_CHOIX.exceptionnel} pas={10}
                         affiche={reglage.exceptionnel ? signe(reglage.exceptionnel) : '0'} changer={exceptionnel => setReglage({ ...reglage, exceptionnel })} />
                 </div>
             )}
+            {etats.length > 0 && (
+                <ul data-etats-adverses className="text-xs text-app-text/70">
+                    {malus.etat && <li>{malus.etat} : {signe(malus.points)}, compté dans sa valeur.</li>}
+                    {etats.filter(e => e.contreLui).map(e => <li key={e.nom}>{e.icone} {nommerLEtat(e)} — contre lui : {e.contreLui}.</li>)}
+                </ul>
+            )}
             {reglage.cle && (
                 <span data-valeur-adverse className="text-xs text-app-text/60">
                     {camp ? <>{camp.nom} : <span className="font-mono font-black text-app-text">{nombre(camp.valeur)}</span> à ne pas dépasser.</>
+                        : nature === 'projectiles' ? 'Un tir est un Test simple : la cible ne se défend pas, sauf si tu lui choisis un Test.'
+                        : nature ? 'Sans Test, elle ne se défend pas : l’attaque se juge seule.'
                         : 'Choisir son Test ou saisir sa valeur : sans elle, le jet part sans opposition.'}
                 </span>
             )}
@@ -257,7 +322,9 @@ export const OppositionWarhammer: React.FC<{
     poserLeDe: (de: number) => void;
     /** L'égalité parfaite : les deux camps relancent. */
     relancerLesDeux: () => void;
-}> = ({ premier, second, deDuSecond, options, d100, poserLeDe, relancerLesDeux }) => {
+    /** Le coup est porté : relancer changerait l'issue d'un coup déjà écrit. */
+    fige?: boolean;
+}> = ({ premier, second, deDuSecond, options, d100, poserLeDe, relancerLesDeux, fige = false }) => {
     const [saisie, setSaisie] = useState<string | null>(null);
     const lu = Number(saisie);
     const valide = !!saisie?.trim() && Number.isInteger(lu) && lu >= 0 && lu <= 100;
@@ -271,7 +338,7 @@ export const OppositionWarhammer: React.FC<{
                 <Camp camp={premier} de={premier.de} options={options} />
                 <span className="self-center text-xs italic text-app-text/60">contre</span>
                 <Camp camp={second} de={deDuSecond} options={options}>
-                    <div className="mt-auto flex flex-wrap justify-center gap-2">
+                    {!fige && <div className="mt-auto flex flex-wrap justify-center gap-2">
                         <Bouton cibleTactile onClick={() => { setSaisie(null); poserLeDe(d100()); }}>
                             {deDuSecond === null ? 'Lancer sa défense' : 'Relancer sa défense'}
                         </Bouton>
@@ -284,7 +351,7 @@ export const OppositionWarhammer: React.FC<{
                                     <Bouton type="submit" variante="accent" cibleTactile disabled={!valide}>Poser</Bouton>
                                 </form>
                             )}
-                    </div>
+                    </div>}
                 </Camp>
             </div>
             <div data-issue-warhammer role="status" className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-lg border-2 px-4 py-3 ${ton}`}>
@@ -293,7 +360,7 @@ export const OppositionWarhammer: React.FC<{
                     {issue && <div className="text-xs text-app-text/60">{issue.precision}</div>}
                 </div>
                 {issue?.vainqueur && <span className="whitespace-nowrap font-mono text-3xl font-black leading-none">DR final {issue.dr}</span>}
-                {issue && !issue.vainqueur && <Bouton cibleTactile onClick={relancerLesDeux}>Relancer les deux</Bouton>}
+                {issue && !issue.vainqueur && !fige && <Bouton cibleTactile onClick={relancerLesDeux}>Relancer les deux</Bouton>}
             </div>
         </div>
     );

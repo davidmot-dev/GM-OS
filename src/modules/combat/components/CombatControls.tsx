@@ -20,6 +20,7 @@ import PanneauDesRangsDAction from './PanneauDesRangsDAction';
 import PanneauDuCombatSpirituel from './PanneauDuCombatSpirituel';
 import PanneauDuRoundDeDegenesis from './PanneauDuRoundDeDegenesis';
 import LoisDuCosm from '../../session/components/LoisDuCosm';
+import { FinDuRoundDeWarhammer } from './FinDuRoundDeWarhammer';
 import { PreparationDInitiativeTraveller } from './PreparationDInitiativeTraveller';
 import { useCosmsCourants } from '../../session/hooks/useCosmsCourants';
 import { decrireLaSante } from '../logic/SanteDuCombattant';
@@ -353,6 +354,9 @@ const CombatControls: React.FC = () => {
                     <Play fill="currentColor" size={20} className="group-hover:translate-x-1 transition-transform" />
                 </button>
             </div>
+
+            {/* T6 (30/12/2026) : Warhammer — le Round écoulé, ses Avantages à perdre et ses États à jouer (p. 164, 167). */}
+            {activeDriver?.jet?.warhammer && <FinDuRoundDeWarhammer />}
 
             {/* Intelligent Initiative Section */}
             <div className="flex flex-col gap-4 p-4 bg-app-surface/40 rounded-xl border border-app-border/50 backdrop-blur-md mb-6 shadow-lg">

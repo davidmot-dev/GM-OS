@@ -149,6 +149,12 @@ export const JEUX_DU_COMBAT: readonly JeuDuCombat[] = [
     */
     { jeu: 'Pendragon', reconnaitre: d => !!d.jet?.pendragon, geste: 'attaquer', degats: 'porte-du-jeu' },
     /*
+      T6 (30/12/2026) : Warhammer — le Corps à corps s'oppose à la défense de la cible, un tir est un Test
+      simple (p. 159) ; `CoupDeWarhammer` localise, compte les Dégâts et suit l'Avantage. Le coup d'un
+      personnage de joueur se porte depuis sa fiche, au poste.
+    */
+    { jeu: 'Warhammer', reconnaitre: d => !!d.jet?.warhammer, geste: 'attaquer', degats: 'porte-du-jeu' },
+    /*
       18/12/2026 (David : « on continuera la suite (combat os, … ) », puis « fais la suite ») : Arkeos — le
       Meneur ne lance rien, l'adversaire est un niveau de Danger (p. 37). « Affronter » ouvre
       `AffrontementDArkeos` : le héros visé mise contre lui ; vainqueur, ses Touches ôtent au Danger,

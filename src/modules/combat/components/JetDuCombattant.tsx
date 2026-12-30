@@ -7,6 +7,7 @@ import { DommagesDuVoyageur } from './DommagesDuVoyageur';
 import { DegatsDeTraveller } from './DegatsDeTraveller';
 import { armesDeTraveller, attaqueDeTraveller, mdDeForceDe } from '../logic/attaqueDeTraveller';
 import { attaqueDuVoyageur } from '../logic/dommagesDuVoyageur';
+import { attaqueDeWarhammer } from '../../session/components/fields/adversairesDeWarhammer';
 import { competenceDAttaque, valeurDArmeDe } from '../logic/tourDePendragon';
 import type { RollResult } from '../../dice/DiceEngine';
 import { armesDeBarbarians, armesDArgyropee, armesDeNoc, armesDeShadowrun, attaqueDeCrimes, attaqueDeNoc, attaqueDeDegenesis, attaqueDeDeltaGreen, attaqueDeShadowrun, attaqueDeStarTrek, attaqueDeTorg, ndDeTorg, type ArmeProposee } from '../logic/attaqueDeLAdversaire';
@@ -90,7 +91,10 @@ export const JetDuCombattant: React.FC<{
     const competencePendragon = pendragon && auPremierPlan ? competenceDAttaque(valeurs) : null;
     const porteurPendragon = pendragon && auPremierPlan && cible ? useCombatStore.getState().combatants.find(c => c.id === cible.id) : undefined;
     const armeDeLaCiblePendragon = porteurPendragon ? valeurDArmeDe(valeursDuCombattant(porteurPendragon)) : null;
-    const attaqueDeDepart = attaqueProposee ?? (competencePendragon ? { attribut: competencePendragon } : null) ?? (reveDeDragon && auPremierPlan ? attaqueDuVoyageur(valeurs, gabarit)
+    // T6 (30/12/2026) : Warhammer — sa meilleure Compétence de Corps à corps ; un tireur sans mêlée, son tir.
+    const warhammer = driver.jet?.warhammer;
+    const testWarhammer = warhammer && auPremierPlan ? attaqueDeWarhammer(warhammer, composantesARetenir(driver.jet), gabarit.sections, valeurs) : null;
+    const attaqueDeDepart = attaqueProposee ?? (testWarhammer && driver.jet?.seuil?.[0] ? { [driver.jet.seuil[0].id]: testWarhammer } : null) ?? (competencePendragon ? { attribut: competencePendragon } : null) ?? (reveDeDragon && auPremierPlan ? attaqueDuVoyageur(valeurs, gabarit)
         : driver.jet?.traveller && auPremierPlan ? attaqueDeTraveller(valeurs, armesTraveller[0]) : null);
     const parDefaut = auPremierPlan && !retenue && attaqueDeDepart
         ? compositionValable({ champs: completer(attaqueDeDepart) }, driver.jet, gabarit.sections, valeurs) : null;
@@ -214,6 +218,8 @@ export const JetDuCombattant: React.FC<{
                     {...(pendragon && auPremierPlan && cible ? { pendragonDuCombattant: {
                         combattant: combattant.id, adversaire: cible.id, valeurAdverse: armeDeLaCiblePendragon?.valeur ?? 10,
                     } } : {})}
+                    // T6 (30/12/2026) : Warhammer — la cible de la carte se défend, puis « Porter le coup » la vise.
+                    {...(warhammer && auPremierPlan && cible ? { warhammerDuCombattant: { cible: cible.id } } : {})}
                     {...(attaqueNoc && driver.ressourcesDeTable?.length ? { ressourcesDeTable: driver.ressourcesDeTable } : {})}
                     // La réserve de table, pour Star Trek : ailleurs, le surplus d'un adversaire irait à l'Impulsion des joueurs.
                     {...(attaqueST && cible && driver.ressourcesDeTable?.length ? { ressourcesDeTable: driver.ressourcesDeTable } : {})}

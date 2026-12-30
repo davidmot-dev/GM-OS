@@ -7,6 +7,7 @@ import { lancerGmOs, attendreLHydratation, ouvrirLeModule, ongletDeLaFiche, pres
 import { jugerLeTest } from '../src/modules/dice/systemes/warhammer';
 import type { useSessionOSStore } from '../src/modules/session/useSessionOSStore';
 import type { useDiceStore } from '../src/stores/useDiceStore';
+import type { useCombatStore } from '../src/modules/combat/useCombatStore';
 
 /**
  * **Le Test de Warhammer, du poste à la tablette** — 30/12/2026, tâche T5 de
@@ -15,7 +16,8 @@ import type { useDiceStore } from '../src/stores/useDiceStore';
  * Le meneur règle « Accessible » et demande Athlétisme à Molli. Une tablette (Edge, 768 × 1024, tactile)
  * reçoit la demande déjà réglée et lance. Le DR qu'elle affiche est celui de la règle, et celui que le
  * poste enregistre. Puis le poste oppose Molli à un garde. Les dés sont tirés pour de vrai : l'essai
- * recalcule le DR depuis le dé affiché.
+ * recalcule le DR depuis le dé affiché. Enfin (T6) le coup, les deux dés saisis : la zone, le compte, et
+ * la fiche du garde après « Porter le coup ».
  *
  * Pilote **fictif** : celui de David n'existe pas encore (T9). Il n'éprouve que le panneau.
  *
@@ -30,6 +32,9 @@ const FICHE = { id: 'tpl-warhammer-essai', name: 'Fiche fictive de Warhammer', e
         { id: 'cc', label: 'Capacité de Combat', type: 'number', defaultValue: 0 }, { id: 'ag', label: 'Agilité', type: 'number', defaultValue: 0 }] },
     { id: 'competences', label: 'Compétences', fields: [
         { id: 'athletisme', label: 'Athlétisme', type: 'number' }, { id: 'melee', label: 'Corps à corps', type: 'number' }] },
+    { id: 'combat', label: 'Combat', fields: [
+        ...['e', 'f', 'pb', 'pb_max', 'pa_bras'].map(id => ({ id, label: id, type: 'number' })),
+        { id: 'arme', label: 'Arme', type: 'text' }, { id: 'degats', label: 'Dégâts', type: 'text' }] },
 ] };
 const PILOTE = {
     id: 'pilote-warhammer-essai', name: 'Pilote fictif de Warhammer', templateId: FICHE.id, version: '0.0.1',
@@ -37,11 +42,16 @@ const PILOTE = {
     jet: {
         sens: 'sous-ou-egal', reserve: { base: 1, max: 1, faces: 100 },
         seuil: [{ id: 'test', label: 'Test', sectionId: 'competences', sectionsSupplementaires: ['caracteristiques'] }],
-        warhammer: { caracteristiques: ['cc', 'ag'], saisie: 'augmentations', competences: { athletisme: { caracteristique: 'ag' }, melee: { caracteristique: 'cc' } } },
+        warhammer: { caracteristiques: ['cc', 'ag'], saisie: 'augmentations', competences: { athletisme: { caracteristique: 'ag' }, melee: { caracteristique: 'cc' } },
+            combat: { corpsACorps: ['melee'] } },
+    },
+    combat: {
+        defaultHealthType: 'hp', statsToTrack: [{ fieldId: 'pb', label: 'Points de Blessure', isMainHP: true, max: 'pb_max' }],
+        blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', armures: { brasDroit: 'pa_bras' }, armes: [{ nom: 'arme', degats: 'degats' }] },
     },
 };
 
-type Fenetre = { useSessionOSStore: typeof useSessionOSStore; useDiceStore: typeof useDiceStore };
+type Fenetre = { useSessionOSStore: typeof useSessionOSStore; useDiceStore: typeof useDiceStore; useCombatStore: typeof useCombatStore };
 let gmos: GmOsLance;
 let navigateur: Browser;
 
@@ -53,9 +63,9 @@ function semence(): string {
     os_.customSheetTemplates.push(FICHE);
     os_.players.push({ id: 'recette-joueuse', realName: 'Joueuse', avatarUrl: '', isOnline: false, characters: [{
         id: MOLLI, name: 'Molli', portraitUrl: '', campaignId: CAMPAGNE, templateId: FICHE.id, systemId: PILOTE.id,
-        sheetData: { cc: 45, ag: 30, athletisme: 4, melee: 10 },
+        sheetData: { cc: 45, ag: 30, athletisme: 4, melee: 10, e: 30, f: 35, pb: 12, pb_max: 12, arme: 'Épée', degats: '+BF +4' },
     }] });
-    os_.entities.push({ id: 'recette-garde', type: 'npc', name: 'Garde', campaignId: CAMPAGNE, templateId: FICHE.id, sheetData: { cc: 35, ag: 30, melee: 5 } });
+    os_.entities.push({ id: 'recette-garde', type: 'npc', name: 'Garde', campaignId: CAMPAGNE, templateId: FICHE.id, sheetData: { cc: 35, ag: 30, melee: 5, e: 35, f: 30, pb: 11, pb_max: 11, pa_bras: 1 } });
     const chemin = path.join(os.tmpdir(), `gmos-semence-recette-warhammer-${process.pid}.json`);
     fs.writeFileSync(chemin, JSON.stringify(s));
     return chemin;
@@ -126,7 +136,7 @@ test('le meneur règle, la tablette lance, le DR est le même des deux côtés (
         await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
         const vu = panneau.locator('[data-resultat-warhammer]');
         await expect(vu).toBeVisible();
-        await expect(tablette.getByTitle('Ouvrir le nouveau message')).toHaveCount(0, { timeout: 15_000 });
+        await expect(tablette.getByTitle('Ouvrir le nouveau message')).toHaveCount(0, { timeout: 2_500 });
         await panneau.locator('[data-resultat-warhammer]').scrollIntoViewIfNeeded();
         await tablette.screenshot({ path: path.join(SORTIE, 'tablette.png') });
 
@@ -155,6 +165,44 @@ test('le meneur règle, la tablette lance, le DR est le même des deux côtés (
         expect(camps).toHaveLength(2);
         expect(camps[0]).toContain('Molli — Corps à corps');
         expect(camps[1]).toContain('contre 40');
+
+        // ── T6 : le coup, sur le plateau ──
+        await f.evaluate(({ molli }) => {
+            const combat = (window as unknown as Fenetre).useCombatStore.getState();
+            combat.addCombatant({ name: 'Molli', init: 2, statuses: [], faction: 'player', isPlayer: true, sourcePlayerId: molli, hp: 12, hpMax: 12 } as never);
+            combat.addCombatant({ name: 'Garde', init: 1, statuses: [], faction: 'enemy', isPlayer: false, sourceEntityId: 'recette-garde', hp: 11, hpMax: 11 } as never);
+        }, { molli: MOLLI });
+        const garde = () => f.evaluate(() => {
+            const w = window as unknown as Fenetre;
+            const c = w.useCombatStore.getState().combatants;
+            const avantage = (nom: string) => c.find(x => x.name === nom)?.warhammer?.avantage ?? 0;
+            return [w.useSessionOSStore.getState().entities.find(e => e.id === 'recette-garde')!.sheetData!.pb, avantage('Molli'), avantage('Garde')];
+        });
+        await poste.getByLabel('Test opposé à').selectOption({ label: 'Garde' });
+        await expect(poste.getByLabel('Son Test')).toHaveValue('melee');
+        await poste.getByLabel(/Dé déjà lancé/).fill('23');
+        await poste.getByRole('button', { name: 'Lancer', exact: true }).click();
+        await poste.getByRole('button', { name: 'Saisir le dé' }).click();
+        await poste.getByLabel('Dé de Garde').fill('61');
+        await poste.getByRole('button', { name: 'Poser' }).click();
+        await expect(poste.locator('[data-zone-warhammer]')).toHaveText('Bras droit');
+        await expect(poste.locator('[data-suite-warhammer]')).toContainText('11 → 3');
+        await poste.locator('[data-coup-warhammer]').screenshot({ path: path.join(SORTIE, 'poste-coup.png') });
+        expect(await garde()).toEqual([11, 0, 0]);
+        await poste.getByRole('button', { name: 'Porter le coup' }).click();
+        await expect(poste.getByText('Le coup est porté.')).toBeVisible();
+        expect(await garde()).toEqual([3, 1, 0]);
+
+        // ── La carte et la fin du Round ──
+        await f.evaluate(() => {
+            const combat = (window as unknown as Fenetre).useCombatStore;
+            combat.getState().addStatus(combat.getState().combatants.find(c => c.name === 'Garde')!.id, { name: 'Empoisonné', icon: '🤢', duration: 0 });
+            combat.setState({ round: 2 });
+        });
+        await ouvrirLeModule(gmos, 'Combat-OS');
+        await expect(f.getByRole('group', { name: 'Avantage de Molli' })).toBeVisible();
+        await expect(f.getByRole('region', { name: 'Fin du Round 1' })).toContainText('Garde, Empoisonné');
+        await f.screenshot({ path: path.join(SORTIE, 'combat.png') });
     } finally {
         await contexte.close();
     }

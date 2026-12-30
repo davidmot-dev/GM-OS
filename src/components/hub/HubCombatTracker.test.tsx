@@ -49,6 +49,15 @@ describe('HubCombatTracker — les points de vie ne sortent pas', () => {
         expect(texte).not.toContain('42');
     });
 
+    it('montre l’Avantage de Warhammer d’un PJ, jamais celui d’un adversaire', () => {
+        const texte = texteRendu([
+            combattant({ warhammer: { avantage: 4 } }),
+            combattant({ id: 'c2', name: 'Salundra', isPlayer: true, warhammer: { avantage: 2 } }),
+        ]);
+        expect(texte).toContain('Avantage 2');
+        expect(texte).not.toContain('Avantage 4');
+    });
+
     it('ne montre pas les PV des combattants à venir', () => {
         const texte = texteRendu(
             [combattant(), combattant({ id: 'c2', name: 'Molosse', hp: 13, hpMax: 20 })],

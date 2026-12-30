@@ -41,6 +41,26 @@ export interface RegleDeWarhammer {
      * l'Initiative dans le livre). Absent : aucun, la règle de base.
      */
     plafondDAvantage?: number | { bonusDe: string };
+    /**
+     * **Les Tests de combat** (T6). Corps à corps et Projectiles portent un coup et font un Critique
+     * (p. 159) ; `avantage` nomme les autres Tests que l'Avantage aide, Esquive, Calme, Intimidation :
+     * « Tests de combat ou de psychologie » (p. 164).
+     */
+    combat?: { corpsACorps: string[]; projectiles?: string[]; avantage?: string[] };
+}
+
+export type NatureDuTest = 'corps-a-corps' | 'projectiles';
+
+/** Ce Test porte-t-il un coup, et comment ? `null` pour tous les autres. */
+export function natureDuTest(regle: RegleDeWarhammer, champ: string | undefined): NatureDuTest | null {
+    if (!champ) return null;
+    return regle.combat?.corpsACorps?.includes(champ) ? 'corps-a-corps'
+        : regle.combat?.projectiles?.includes(champ) ? 'projectiles' : null;
+}
+
+/** L'Avantage du plateau s'ajoute-t-il à ce Test (p. 164) ? */
+export function lAvantageAide(regle: RegleDeWarhammer, champ: string | undefined): boolean {
+    return !!champ && (natureDuTest(regle, champ) !== null || !!regle.combat?.avantage?.includes(champ));
 }
 
 /** Ce que le meneur ou le joueur règle avant de lancer. */
@@ -53,12 +73,14 @@ export interface ChoixDeWarhammer {
     aides: number;
     /** Au-delà du tableau, « dans des situations exceptionnelles » (p. 153). */
     exceptionnel: number;
+    /** Le malus des États, déjà ramené au pire (`etatsDeWarhammer.ts`) : 0 ou négatif. */
+    etats?: number;
 }
 
 export const CHOIX_DE_WARHAMMER: ChoixDeWarhammer = { difficultes: [], avantage: 0, aides: 0, exceptionnel: 0 };
 
 /** Jusqu'où montent les compteurs du panneau. Le livre n'en donne pas : ce sont des garde-fous. */
-export const BORNES_DU_CHOIX = { avantage: 20, aides: 10, exceptionnel: 100 } as const;
+export const BORNES_DU_CHOIX = { avantage: 20, aides: 10, exceptionnel: 100, etats: 100 } as const;
 
 /**
  * Relit la préparation venue du meneur (T5) : la demande traverse le réseau, on ne croit que la forme
@@ -72,12 +94,14 @@ export function lireLeChoixDeWarhammer(v: unknown): ChoixDeWarhammer | undefined
     if (!Array.isArray(c.difficultes) || new Set(c.difficultes).size !== c.difficultes.length
         || !c.difficultes.every(cle => DIFFICULTES_DE_WARHAMMER.some(d => d.cle === cle))) return undefined;
     if (!entier(c.avantage, 0, BORNES_DU_CHOIX.avantage) || !entier(c.aides, 0, BORNES_DU_CHOIX.aides)
-        || !entier(c.exceptionnel, -BORNES_DU_CHOIX.exceptionnel, BORNES_DU_CHOIX.exceptionnel)) return undefined;
-    return { difficultes: [...c.difficultes] as DifficulteDeWarhammer[], avantage: c.avantage, aides: c.aides, exceptionnel: c.exceptionnel };
+        || !entier(c.exceptionnel, -BORNES_DU_CHOIX.exceptionnel, BORNES_DU_CHOIX.exceptionnel)
+        || (c.etats !== undefined && !entier(c.etats, -BORNES_DU_CHOIX.etats, 0))) return undefined;
+    return { difficultes: [...c.difficultes] as DifficulteDeWarhammer[], avantage: c.avantage, aides: c.aides, exceptionnel: c.exceptionnel,
+        ...(c.etats ? { etats: c.etats as number } : {}) };
 }
 
 /** « Accessible +20 · Avantage 1 » : ce que le meneur a réglé, pour la bannière de la tablette. */
-export function direLeChoixDeWarhammer({ difficultes, avantage, aides, exceptionnel }: ChoixDeWarhammer): string {
+export function direLeChoixDeWarhammer({ difficultes, avantage, aides, exceptionnel, etats }: ChoixDeWarhammer): string {
     const court = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n)}`;
     const retenues = DIFFICULTES_DE_WARHAMMER.filter(d => difficultes.length ? difficultes.includes(d.cle) : d.cle === 'intermediaire');
     return [
@@ -85,6 +109,7 @@ export function direLeChoixDeWarhammer({ difficultes, avantage, aides, exception
         ...(avantage ? [`Avantage ${avantage}`] : []),
         ...(aides ? [`Soutien ${aides}`] : []),
         ...(exceptionnel ? [`situation ${court(exceptionnel)}`] : []),
+        ...(etats ? [`États ${court(etats)}`] : []),
     ].join(' · ');
 }
 
@@ -216,8 +241,9 @@ export function calculerWarhammer(
             : 'Soutien ignoré : le pilote ne dit pas quelle Caractéristique le plafonne (p. 155).');
     }
 
+    const etats = Math.min(0, choix.etats ?? 0);
     const { total, difficulte } = valeurModifiee({
-        valeur: lecture.score, difficultes: difficultes.map(d => d.modificateur), avantage, soutien, exceptionnel: choix.exceptionnel,
+        valeur: lecture.score, difficultes: difficultes.map(d => d.modificateur), avantage, soutien, exceptionnel: choix.exceptionnel + etats,
     });
     const somme = difficultes.reduce((a, d) => a + d.modificateur, 0);
     if (somme !== difficulte) remarques.push(`Difficultés combinées ramenées de ${signe(somme)} à ${signe(difficulte)} (p. 162).`);
@@ -227,6 +253,7 @@ export function calculerWarhammer(
         ...(avantage ? [`${signe(10 * avantage)} (Avantage ${avantage})`] : []),
         ...(soutien ? [`${signe(soutien)} (Soutien)`] : []),
         ...(choix.exceptionnel ? [`${signe(choix.exceptionnel)} (situation)`] : []),
+        ...(etats ? [`${signe(etats)} (États)`] : []),
     ];
     return {
         ...lecture, difficulte, avantage, soutien, exceptionnel: choix.exceptionnel, valeur: total,

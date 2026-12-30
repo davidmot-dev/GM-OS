@@ -52,8 +52,14 @@ Maquettes de T5 faites : [relecture](visuels/warhammer-jet-2026-12-30/README.md)
 
 T5 : le panneau (`WarhammerAuJet.tsx`) et le Test opposé, d'après les maquettes A et C ; e2e sur une vraie tablette, `e2e/jetDeWarhammerSurLaTablette.spec.ts`.
 
-**Par quoi reprendre** : T6 (porter le coup, l'Avantage, la fin du Round), après « GM-OS tourne-t-il ? ». Le pilote n'est pas encore créé.
+T6 : le coup (`CoupDeWarhammer.tsx`, `porterUnCoupDeWarhammer.ts`), l'Avantage, les États et la fin du Round. En même temps, la bannière « Nouveau message » ne couvre plus le résultat d'un jet demandé, sur toutes les tablettes (`useNotificationDeMessage.ts`).
+
+**Par quoi reprendre** : T7 (Chance, Destin, Résilience, Détermination), après « GM-OS tourne-t-il ? ». Premier geste : lire `descripteur.fortune` et dire s'il convient, il offre la relance d'un échec mais pas le +1 DR. Le pilote n'est pas encore créé ; son bloc est dans la spécification.
+
+**À trancher par David** : les tablettes reçoivent les points de vie et la fiche des adversaires du combat, dans tous les jeux (registre § 1 bis).
 
 **À ne pas repayer** : un nouveau jeu qui nomme ses résultats doit passer par `resultatVenuDeLaTablette.ts`, qui jette tout libellé inconnu sans rien dire. Et le titre d'un jet au journal est le nom de sa **composante** : un jeu qui n'en a qu'une, « Test », doit prendre le nom du champ (`nomAuSeuil`).
+
+Dans un essai, un faux `Math.random` fixe, posé avant `addCombatant`, donne le même identifiant à deux combattants : le poser après.
 
 Encore : deux PDF du même livre, aux noms presque égaux. Comparer le `sources:` de la première fiche forgée au `chemin` de `livres.json` avant de forger la suite. Le « é » du dossier du NAS est en deux caractères (`e` + U+0301) : un chemin retapé au clavier échoue, le copier depuis `livres.json`.

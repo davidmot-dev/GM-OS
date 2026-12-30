@@ -110,6 +110,12 @@ export interface Combatant {
      */
     derniereAttaque?: { champs: Record<string, string>; libelle: string };
     /**
+     * **L'Avantage de Warhammer** (T6, 30/12/2026, p. 164) : ses points, le dernier Round où il en a
+     * gagné, et le dernier Round dont la fin est réglée. Écrit par `reglerLAvantage` et
+     * `cloreLeRoundDeWarhammer` seulement ; il vit sur le plateau et finit avec le combat.
+     */
+    warhammer?: { avantage: number; gagneAuRound?: number; regleAuRound?: number };
+    /**
      * **Un être désincarné** — l'esprit de RuneQuest (registre § 315, 04/12/2026,
      * `logic/espritDeRuneQuest.ts`) : un POU, un CHA, des PM, **ni points de vie ni
      * localisations** (p. 365). Le plateau ne lui invente pas de santé, sa carte n'affiche ni

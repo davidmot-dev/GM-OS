@@ -14,7 +14,7 @@ tags: [cerveau, jeu]
 - [Sommaire et index en Markdown plat](../../../output/sommaires/warhammer/README.md).
 - [Spécification du jet et du combat](../../Planning/2026-12-30-warhammer-jet-et-combat.md) : critères, décisions, tâches.
 - [Note du 30/12/2026](../../Planning/2026-12-30-etat-et-reprise.md).
-- Tables du combat dans Table-OS : `databases/tables/Warhammer/`. Règles : `src/modules/dice/systemes/warhammer.ts`, `degatsDeWarhammer.ts`, `tablesDeWarhammer.ts`. Le bloc du pilote : `jetDeWarhammer.ts`, modèle dans la spécification. À l'écran : `WarhammerAuJet.tsx` et `adversairesDeWarhammer.ts` ([maquettes](../../Planning/visuels/warhammer-jet-2026-12-30/README.md)).
+- Tables du combat dans Table-OS : `databases/tables/Warhammer/`. Règles : `src/modules/dice/systemes/warhammer.ts`, `degatsDeWarhammer.ts`, `tablesDeWarhammer.ts`. Le bloc du pilote : `jetDeWarhammer.ts`, modèle dans la spécification. États : `etatsDeWarhammer.ts`. Le coup : `src/modules/combat/porterUnCoupDeWarhammer.ts` (seule porte qui écrit), `logic/coupsDeWarhammer.ts`, `CoupDeWarhammer.tsx`. À l'écran : `WarhammerAuJet.tsx` et `adversairesDeWarhammer.ts` ([maquettes](../../Planning/visuels/warhammer-jet-2026-12-30/README.md)).
 
 ## Dans le registre
 

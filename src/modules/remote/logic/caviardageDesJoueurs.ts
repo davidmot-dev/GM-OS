@@ -146,6 +146,13 @@ interface CombattantLu { isPlayer?: boolean; statuses?: { name?: unknown }[] }
 export const estCacheAuxJoueurs = (c: CombattantLu): boolean =>
     !c?.isPlayer && !!c?.statuses?.some(s => typeof s?.name === 'string' && STATUTS_QUI_CACHENT.includes(s.name.toLowerCase()));
 
+/** L'Avantage d'un adversaire de Warhammer reste au meneur (décision de David, 30/12/2026) ; celui d'un PJ se voit. */
+function sansLAvantageAdverse(c: unknown): unknown {
+    if (!c || typeof c !== 'object' || (c as CombattantLu).isPlayer || !('warhammer' in c)) return c;
+    const { warhammer: _reserve, ...reste } = c as Record<string, unknown>;
+    return reste;
+}
+
 /**
  * **Le combat vu par la table : sans les cachés, et avec le bon combattant actif** — essai T15 sur la
  * Fire, 25/11/2026 (registre § 1 bis). Le filtre vivait dans la synchronisation complète, qui retirait
@@ -159,7 +166,7 @@ function combatPourLesJoueurs(combat: unknown): unknown {
     const { combatants, currentTurnIdx } = combat as { combatants?: unknown; currentTurnIdx?: unknown };
     if (!Array.isArray(combatants)) return combat;
     const visibles = combatants.filter(c => !estCacheAuxJoueurs(c as CombattantLu));
-    const suite: Record<string, unknown> = { ...combat, combatants: visibles };
+    const suite: Record<string, unknown> = { ...combat, combatants: visibles.map(sansLAvantageAdverse) };
     if (typeof currentTurnIdx === 'number') {
         const actif = combatants[currentTurnIdx];
         suite.currentTurnIdx = actif === undefined ? currentTurnIdx : visibles.indexOf(actif);

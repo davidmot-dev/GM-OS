@@ -25,6 +25,8 @@ export interface DamageImpact {
     value: number;
     type?: string;
     location?: string;
+    /** Warhammer (T6) : le compte du coup, dit au journal — « Épée 7 + DR 5 = 12 ; Endurance − 3 ». */
+    calcul?: string;
     /** RuneQuest : une attaque critique ignore l'armure de la zone (p. 200), RQ-A3. */
     sansArmure?: boolean;
     isRecovery?: boolean;

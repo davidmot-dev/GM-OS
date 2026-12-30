@@ -160,6 +160,18 @@ describe('le combat de la table', () => {
         expect(vu(1).currentTurnIdx).toBe(-1);
     });
 
+    it('l’Avantage de Warhammer : celui d’un PJ se voit, celui d’un adversaire reste au meneur (30/12/2026)', () => {
+        const plateau = [
+            { id: 'salundra', isPlayer: true, statuses: [], warhammer: { avantage: 2 } },
+            { id: 'garde', isPlayer: false, statuses: [], warhammer: { avantage: 1 } },
+        ];
+        const table = caviarderPourLesJoueurs({ combat: { combatants: plateau, currentTurnIdx: 1 } }).combat;
+        expect(table.combatants[0]).toHaveProperty('warhammer.avantage', 2);
+        expect(table.combatants[1]).not.toHaveProperty('warhammer');
+        expect(table.currentTurnIdx).toBe(1);
+        expect(plateau[1]).toHaveProperty('warhammer.avantage', 1);
+    });
+
     it('la voie rapide, sans indice ni liste, passe sans se briser ; la copie du meneur reste entière', () => {
         expect(caviarderPourLesJoueurs({ combat: { round: 2 } }).combat).toEqual({ round: 2 });
         expect(caviarderPourLesJoueurs({ combat: { combatants: [], currentTurnIdx: 0 } }).combat).toEqual({ combatants: [], currentTurnIdx: 0 });

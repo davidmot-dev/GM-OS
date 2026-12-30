@@ -14,6 +14,7 @@ import { GROUPES } from './GroupesDeChamps';
 import { iconeValide } from '../../../theme/iconesDesChamps';
 import { NOMS_D_ICONES } from '../../../theme/contratDuTheme';
 import { champsDUneFormule, clefDeChamp } from '../../combat/logic/SanteDuCombattant';
+import { ZONES_DE_WARHAMMER } from '../../dice/systemes/degatsDeWarhammer';
 import { FONCTIONS_DES_FORMULES } from '../../combat/logic/CombatRules';
 import { lireUniteDuJeu } from '../../map/echelle/echelle';
 import { champsDesArmes, estUnMotifDArmes, numerosDuMotif } from '../../map/echelle/porteeDeLArme';
@@ -1265,6 +1266,25 @@ export function controlerLePilote(
         const principale = driver.combat?.statsToTrack?.find(s => s.isMainHP)?.fieldId;
         if (principale && principale !== bp.pointsDeVie) avertir('combat.blessuresPendragon.pointsDeVie', `La jauge principale est « ${principale} », les blessures lisent « ${bp.pointsDeVie} » : les deux doivent être le même champ.`);
     }
+    // Warhammer (30/12/2026, T6) : sans l'Endurance, chaque coup retirerait trois ou quatre points de trop.
+    const bw = driver.combat?.blessuresWarhammer;
+    if (bw) {
+        if (bw.mecanique !== 'warhammer') erreur('combat.blessuresWarhammer.mecanique', `« ${String(bw.mecanique)} » n'est pas une règle connue. La seule admise est : warhammer.`);
+        const lus: [string, string | undefined, string][] = [
+            ['endurance', bw.endurance, 'l’Endurance'], ['force', bw.force, 'la Force'],
+            ...ZONES_DE_WARHAMMER.flatMap(({ cle, label }): [string, string, string][] => (bw.armures?.[cle] ? [['armures', bw.armures[cle], `l’armure (${label})`]] : [])),
+            ...(bw.armes ?? []).flatMap((a): [string, string | undefined, string][] => [['armes', a.nom, 'le nom d’une arme'], ['armes', a.degats, 'les Dégâts d’une arme']]),
+        ];
+        for (const [cle, champ, quoi] of lus) {
+            if (!champ || !tousLesChamps.has(champ)) erreur(`combat.blessuresWarhammer.${cle}`, `Le coup lit ${quoi} dans « ${champ ?? '—'} », absent de la fiche.`);
+        }
+        const connues = new Set<string>(ZONES_DE_WARHAMMER.map(z => z.cle));
+        const inconnues = Object.keys(bw.armures ?? {}).filter(z => !connues.has(z));
+        if (inconnues.length) erreur('combat.blessuresWarhammer.armures', `Zone inconnue : ${inconnues.map(z => `« ${z} »`).join(', ')}. Les six admises : ${[...connues].join(', ')}.`);
+        const oubliees = ZONES_DE_WARHAMMER.filter(z => !bw.armures?.[z.cle]);
+        if (oubliees.length) avertir('combat.blessuresWarhammer.armures', `Sans champ d’armure pour ${oubliees.map(z => z.label.toLowerCase()).join(', ')}, un coup y compte 0 PA (p. 159).`);
+        if (!driver.combat?.statsToTrack?.some(s => s.isMainHP)) erreur('combat.statsToTrack', 'Aucune jauge principale : le coup de Warhammer ne saurait pas où retirer les Points de Blessure.');
+    }
     /*
       Traveller (26/11/2026) : 2D + MD de la caractéristique + niveau de compétence contre le nombre
       cible (p. 59-61). Le pilote forgé exigeait huit réussites de deux dés : tout échouait.
@@ -1409,6 +1429,16 @@ export function controlerLePilote(
                 erreur('jet.warhammer.competences', `« ${champ} » dépend de « ${competence?.caracteristique ?? '—'} », qui n’est pas une des Caractéristiques déclarées.`);
             }
         }
+        // T6 : un champ mal nommé ne porterait jamais de coup, sans que rien ne le dise.
+        const declares = new Set([...caracteristiques, ...Object.keys(wh.competences ?? {})]);
+        for (const cle of ['corpsACorps', 'projectiles', 'avantage'] as const) {
+            for (const champ of wh.combat?.[cle] ?? []) {
+                if (!declares.has(champ)) erreur(`jet.warhammer.combat.${cle}`, `« ${champ} » n’est ni une Compétence ni une Caractéristique déclarée.`);
+            }
+        }
+        if (wh.combat && !wh.combat.corpsACorps?.length) erreur('jet.warhammer.combat.corpsACorps', 'Les Tests de combat demandent au moins une Compétence de Corps à corps (p. 159).');
+        if (wh.combat && !driver.combat?.blessuresWarhammer) avertir('jet.warhammer.combat', 'Sans « combat.blessuresWarhammer », le coup se compte à la main : GM-OS ne sait pas où lire l’Endurance et l’armure.');
+        if (!wh.combat) avertir('jet.warhammer.combat', 'Aucun Test de combat déclaré : ni « Porter le coup », ni l’Avantage du plateau ne paraîtront au jet.');
         const plafond = wh.plafondDAvantage;
         if (plafond !== undefined && !(typeof plafond === 'number' ? Number.isInteger(plafond) && plafond >= 0 : caracteristiques.has(plafond?.bonusDe))) {
             erreur('jet.warhammer.plafondDAvantage', 'Le plafond d’Avantage est un nombre entier, ou le Bonus d’une Caractéristique déclarée (p. 164).');

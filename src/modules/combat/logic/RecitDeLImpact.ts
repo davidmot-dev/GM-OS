@@ -60,5 +60,5 @@ export function raconterLImpact(impact: DamageImpact, porteur: PorteurDeSante): 
     // `null` veut dire « ce jeu ne compte pas comme ça » : on se tait plutôt que
     // d'inventer une jauge.
     const sante = decrireLaSante(porteur);
-    return sante ? `${coup} — ${sante}` : coup;
+    return `${coup}${sante ? ` — ${sante}` : ''}${impact.calcul ? ` — ${impact.calcul}` : ''}`;
 }

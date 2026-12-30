@@ -54,6 +54,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 317 · RuneQuest — les blessures qui durent — 05/12/2026
 - § 319 · RuneQuest — possession et exorcisme — 05/12/2026
 - § 361 · Arkeos 2.1.0 — « Affronter » dans Combat-OS, l'Archétype, le Souvenir, « Miser » — 18/12/2026
+- § 386 · Warhammer — le coup porté, l'Avantage et la fin du Round — 30/12/2026
 
 ## Les pièges
 
@@ -62,6 +63,8 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - Coups localisés de RuneQuest : membre au double par coup, zones vitales en cumulé.
 - La densité de l'interface n'est calibrée que sur le combat (axe N.3).
 - Arkeos : le Meneur ne lance jamais. Le geste `affrontement` (`AffrontementDArkeos.tsx`) fait miser le héros visé contre le Danger, qui est la jauge de l'adversaire ; un héros lié se lit sur sa fiche, pas sur ses `hp`.
+- Warhammer : l'Avantage vit sur le combattant (`warhammer`), pas sur la fiche ; il disparaît avec le combat. Perdre un Point de Blessure ou recevoir un État le ramène à 0 : ne pas l'écrire ailleurs que dans `useCombatStore`.
+- À 0, un jeu peut ne pas tuer (Warhammer : À Terre). `DecesAuJournal.ts` le sait ; la carte, elle, barre encore le combattant.
 
 ## Toutes ses notes
 

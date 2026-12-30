@@ -3,8 +3,9 @@ import { useCombatStore } from '../../../combat/useCombatStore';
 import { valeursDuCombattant } from '../../../combat/ficheDesCombattants';
 import { champsProposes, type ChampPropose } from '../../../dice/demandeDeJet';
 import type { ComposanteDeJet } from '../../../dice/DescripteurDeJet';
+import { etatsPortes, malusDesEtats, type EtatPorte } from '../../../dice/systemes/etatsDeWarhammer';
 import {
-    CHOIX_DE_WARHAMMER, calculerWarhammer, lireLeScore, type CampDeWarhammer, type ChoixDeWarhammer, type RegleDeWarhammer,
+    CHOIX_DE_WARHAMMER, calculerWarhammer, lAvantageAide, lireLeScore, natureDuTest, type CampDeWarhammer, type ChoixDeWarhammer, type NatureDuTest, type RegleDeWarhammer,
 } from '../../../dice/systemes/jetDeWarhammer';
 import { useSessionOSStore } from '../../useSessionOSStore';
 
@@ -23,19 +24,28 @@ export interface AdversaireDeWarhammer {
     /** Un personnage de joueur : son dé ne se lance pas d'office, David le lance ou le saisit (Q4). */
     pj: boolean;
     enCombat: boolean;
+    /** Son identifiant sur le plateau : c'est lui qui reçoit le coup (T6). */
+    combattant?: string;
+    /** Son Avantage et ses États, lus sur le plateau. */
+    avantage: number;
+    etats: EtatPorte[];
     valeurs: Record<string, unknown>;
 }
 
 /** Ce que David règle pour l'adversaire. Le Soutien n'y est pas : il se dit dans « Autre ». */
-export interface ReglageDeLAdversaire extends Pick<ChoixDeWarhammer, 'difficultes' | 'avantage' | 'exceptionnel'> {
+export interface ReglageDeLAdversaire extends Pick<ChoixDeWarhammer, 'difficultes' | 'exceptionnel'> {
     /** Vide : le Test n'est pas opposé. */
     cle: string;
     champ: string;
+    /** Son Test a été proposé d'office : contre un tir, il ne se défend pas (p. 159). */
+    dOffice?: boolean;
+    /** L'Avantage saisi, et celui du plateau à cet instant : quand le plateau bouge, il fait foi à nouveau. */
+    avantage?: { valeur: number; plateau: number };
     /** La valeur nue, quand elle ne se lit sur aucune fiche. */
     saisie: string;
 }
 
-export const SANS_ADVERSAIRE: ReglageDeLAdversaire = { cle: '', champ: '', saisie: '', difficultes: [], avantage: 0, exceptionnel: 0 };
+export const SANS_ADVERSAIRE: ReglageDeLAdversaire = { cle: '', champ: '', saisie: '', difficultes: [], exceptionnel: 0 };
 
 /**
  * Ceux du plateau d'abord, puis les personnages de la campagne qui n'y sont pas. Lit les magasins à
@@ -47,12 +57,13 @@ export function adversairesDeWarhammer(lanceur?: string): AdversaireDeWarhammer[
     const auPlateau = new Set(plateau.flatMap(c => [c.sourcePlayerId, c.sourceEntityId]).filter(Boolean));
     return [
         ...plateau.filter(c => !lanceur || ![c.id, c.sourcePlayerId, c.sourceEntityId].includes(lanceur))
-            .map(c => ({ cle: `combat:${c.id}`, nom: c.name, pj: !!c.isPlayer, enCombat: true, valeurs: valeursDuCombattant(c) })),
+            .map(c => ({ cle: `combat:${c.id}`, nom: c.name, pj: !!c.isPlayer, enCombat: true, combattant: c.id,
+                avantage: c.warhammer?.avantage ?? 0, etats: etatsPortes(c.statuses), valeurs: valeursDuCombattant(c) })),
         ...players.flatMap(p => p.characters)
             .filter(c => c.campaignId === activeCampaignId && c.id !== lanceur && !auPlateau.has(c.id))
-            .map(c => ({ cle: `pj:${c.id}`, nom: c.name, pj: true, enCombat: false, valeurs: c.sheetData ?? {} })),
+            .map(c => ({ cle: `pj:${c.id}`, nom: c.name, pj: true, enCombat: false, avantage: 0, etats: [], valeurs: c.sheetData ?? {} })),
         ...entities.filter(e => e.campaignId === activeCampaignId && e.type === 'npc' && e.id !== lanceur && !auPlateau.has(e.id))
-            .map(e => ({ cle: `pnj:${e.id}`, nom: e.name, pj: false, enCombat: false, valeurs: (e.sheetData ?? {}) as Record<string, unknown> })),
+            .map(e => ({ cle: `pnj:${e.id}`, nom: e.name, pj: false, enCombat: false, avantage: 0, etats: [], valeurs: (e.sheetData ?? {}) as Record<string, unknown> })),
     ];
 }
 
@@ -69,6 +80,34 @@ export function testsDeLAdversaire(
     });
 }
 
+/** L'Avantage du plateau qui compte pour son Test : une Compétence que l'Avantage n'aide pas n'en a pas. */
+export const avantageAuPlateau = (regle: RegleDeWarhammer, reglage: ReglageDeLAdversaire, adversaire?: AdversaireDeWarhammer): number =>
+    adversaire && (!reglage.champ || lAvantageAide(regle, reglage.champ)) ? adversaire.avantage : 0;
+
+/** Son Avantage : celui du plateau, sauf ce que David a saisi depuis (C18). */
+export function avantageDeLAdversaire(regle: RegleDeWarhammer, reglage: ReglageDeLAdversaire, adversaire?: AdversaireDeWarhammer): number {
+    const plateau = avantageAuPlateau(regle, reglage, adversaire);
+    return reglage.avantage?.plateau === plateau ? reglage.avantage.valeur : plateau;
+}
+
+/** L'attaque proposée à un adversaire du plateau : sa meilleure mêlée, à défaut son meilleur tir. */
+export function attaqueDeWarhammer(
+    regle: RegleDeWarhammer, composantes: readonly ComposanteDeJet[], sections: SheetSection[], valeurs: Record<string, unknown>,
+): string | null {
+    const tests = testsDeLAdversaire(regle, composantes, sections, valeurs).sort((a, b) => b.score - a.score);
+    const de = (nature: NatureDuTest) => tests.find(t => natureDuTest(regle, t.id) === nature)?.id;
+    return de('corps-a-corps') ?? de('projectiles') ?? null;
+}
+
+/** L'adversaire d'une attaque au corps à corps, avec sa meilleure défense de mêlée ; David en choisit une autre. */
+export function faceA(
+    regle: RegleDeWarhammer, composantes: readonly ComposanteDeJet[], sections: SheetSection[], adversaire: AdversaireDeWarhammer,
+): ReglageDeLAdversaire {
+    const melee = testsDeLAdversaire(regle, composantes, sections, adversaire.valeurs)
+        .filter(t => natureDuTest(regle, t.id) === 'corps-a-corps').sort((a, b) => b.score - a.score)[0];
+    return { ...SANS_ADVERSAIRE, cle: adversaire.cle, ...(melee ? { champ: melee.id, dOffice: true } : {}) };
+}
+
 /** Le camp de l'adversaire, prêt à lancer ; `null` tant que sa valeur manque. */
 export function campDeLAdversaire(
     regle: RegleDeWarhammer, reglage: ReglageDeLAdversaire, adversaire: AdversaireDeWarhammer | undefined, sections: SheetSection[],
@@ -82,6 +121,7 @@ export function campDeLAdversaire(
     if (score === null) return null;
     // Sans fiche, le Bonus qui plafonne l'Avantage est inconnu : à David d'en juger, plutôt que de l'annuler.
     const { valeur } = calculerWarhammer(lue ? regle : { ...regle, plafondDAvantage: undefined }, { ...(lue ?? { champ: '' }), score },
-        { ...CHOIX_DE_WARHAMMER, difficultes: reglage.difficultes, avantage: reglage.avantage, exceptionnel: reglage.exceptionnel }, valeurs);
+        { ...CHOIX_DE_WARHAMMER, difficultes: reglage.difficultes, avantage: avantageDeLAdversaire(regle, reglage, adversaire),
+            exceptionnel: reglage.exceptionnel, etats: malusDesEtats(adversaire?.etats ?? []).points }, valeurs);
     return { nom: adversaire?.nom ?? 'Adversaire', ...(lue ? { test: noms[reglage.champ] ?? reglage.champ } : {}), score, valeur };
 }

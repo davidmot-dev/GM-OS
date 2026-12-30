@@ -990,6 +990,13 @@ export interface GameDriver {
             guerison?: string;
         };
         /**
+         * **Le coup porté de Warhammer** — 30/12/2026, tâche T6 (`combat/logic/coupsDeWarhammer.ts`) : la
+         * Force et l'Endurance, dont GM-OS prend le Bonus, l'armure de chaque zone et les lignes d'armes
+         * (p. 159, 294-300). Les Points de Blessure restent ceux de la jauge principale
+         * (`statsToTrack[].isMainHP`).
+         */
+        blessuresWarhammer?: import('../modules/combat/logic/coupsDeWarhammer').RegleDesBlessuresDeWarhammer;
+        /**
          * **Les radiations de Traveller** (TRV-A5, 27/11/2026) : `champ` porte la dose cumulée de rads,
          * sans maximum ; la carte de combat l'affiche en dose, avec la conséquence cumulée et le
          * prochain seuil, et offre « Exposition » (table p. 78). Un seuil franchi retire l'END
