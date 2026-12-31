@@ -35,10 +35,10 @@ const CHARGE = {
             { id: 'i2', title: 'Le registre', content: 'SECRET-INDICE-NON-REVELE', isRevealed: false },
         ],
         campaigns: [{ id: 'camp', name: 'La campagne', notes: 'Notes de campagne', gmNotes: 'SECRET-CAMPAGNE' }],
-        atlasMaps: [{ id: 'lieu', name: 'Le port', narrativeDescription: 'Un port gris', gmNotes: 'SECRET-LIEU' }],
+        atlasMaps: [{ id: 'lieu', isVisited: true, name: 'Le port', narrativeDescription: 'Un port gris', gmNotes: 'SECRET-LIEU' }],
         players: [{ id: 'j', characters: [{ id: 'pj', name: 'Ilya', playerNotes: 'Mes notes', gmNotes: 'SECRET-PERSONNAGE',
             sheetData: { [CLE_PROGRESSION_ALIEN]: { objectifs: { a1: 'SECRET-OBJECTIF-ALIEN' }, remis: {}, meritesActes: {} } } }] }],
-        entities: [{ id: 'e', name: 'Le Préfet', description: 'Un homme pâle', gmSecretInfo: 'SECRET-ENTITE', roleplayingNotes: 'SECRET-JEU-ENTITE' }],
+        entities: [{ id: 'e', isVisibleByPlayers: true, name: 'Le Préfet', description: 'Un homme pâle', gmSecretInfo: 'SECRET-ENTITE', roleplayingNotes: 'SECRET-JEU-ENTITE' }],
     },
     combat: { combatants: [{ id: 'k', name: 'Garde', gmSecretInfo: 'SECRET-COMBATTANT', roleplayingNotes: '' }], round: 2 },
 };
@@ -181,12 +181,12 @@ describe('le combat de la table', () => {
             { id: 'garde', name: 'Garde', isPlayer: false, statuses: [], hp: 3, hpMax: 11, healthSystem: hp, sheetData: { cc: 35 }, extraStats: {}, auSol: true, desincarne: true },
             { id: 'boss', isPlayer: false, statuses: [], healthSystem: horloge },
         ];
-        const charge = { combat: { combatants: plateau, currentTurnIdx: 0 }, session: { entities: [{ id: 'e', name: 'Garde', description: 'Un garde', hp: 3, maxHp: 11, healthSystem: hp, sheetData: { cc: 35 } }] } };
+        const charge = { combat: { combatants: plateau, currentTurnIdx: 0 }, session: { entities: [{ id: 'e', isVisibleByPlayers: true, name: 'Garde', description: 'Un garde', hp: 3, maxHp: 11, healthSystem: hp, sheetData: { cc: 35 } }] } };
         const table = caviarderPourLesJoueurs(charge);
         expect(table.combat.combatants[0]).toEqual(plateau[0]);
         expect(table.combat.combatants[1]).toEqual({ id: 'garde', name: 'Garde', isPlayer: false, statuses: [], auSol: true, desincarne: true });
         expect(table.combat.combatants[2]).toEqual(plateau[2]);
-        expect(table.session.entities).toEqual([{ id: 'e', name: 'Garde', description: 'Un garde' }]);
+        expect(table.session.entities).toEqual([{ id: 'e', isVisibleByPlayers: true, name: 'Garde', description: 'Un garde' }]);
         expect(plateau[1]).toHaveProperty('sheetData.cc', 35);
     });
 
@@ -195,6 +195,74 @@ describe('le combat de la table', () => {
         expect(caviarderPourLesJoueurs({ combat: { combatants: [], currentTurnIdx: 0 } }).combat).toEqual({ combatants: [], currentTurnIdx: 0 });
         vu(1);
         expect(combattants).toHaveLength(3);
+    });
+});
+
+/** **Les PNJ cachés aux joueurs** — 31/12/2026, demande de David. */
+describe('un PNJ caché aux joueurs', () => {
+    const charge = { session: {
+        entities: [
+            { id: 'vu', name: 'Greta', description: 'L’aubergiste', isVisibleByPlayers: true, relations: [{ targetId: 'traitre', description: 'SECRET : sa sœur' }] },
+            { id: 'traitre', name: 'SECRET : le Baron', description: 'SECRET : le traître', isVisibleByPlayers: false },
+            { id: 'neuf', name: 'SECRET : jamais montré' },
+            { id: 'ancien', name: 'SECRET : Ilya', description: 'SECRET : possédé', isVisibleByPlayers: false, reserveDeTransformation: { pj: { playerNotes: 'SECRET' } } },
+        ],
+        players: [{ id: 'j', characters: [{ id: 'pj', name: 'Molli', relations: [{ targetId: 'traitre', description: 'SECRET : la surveille' }], sheetData: { relations: 'Ma tante' } }] }],
+    } };
+
+    it('ne part ni avec son nom, ni par les liens des autres ; ceux qu’on a montrés restent', () => {
+        const avant = structuredClone(charge);
+        const recu = caviarderPourLesJoueurs(charge);
+        expect(JSON.stringify(recu)).not.toContain('SECRET');
+        expect(recu.session.entities[0]).toEqual({ id: 'vu', name: 'Greta', description: 'L’aubergiste', isVisibleByPlayers: true });
+        // La case « relations » d'une fiche est au joueur, pas au graphe social.
+        expect(recu.session.players[0].characters[0]).toEqual({ id: 'pj', name: 'Molli', sheetData: { relations: 'Ma tante' } });
+        expect(charge).toEqual(avant);
+    });
+
+    it('ne part pas non plus dans l’instantané d’une séance', () => {
+        const seance = { session: { sessions: [{ id: 's', publicSummary: 'La foire', moduleSnapshot: { combat: { combatants: [{ id: 'x', name: 'SECRET', isVisible: false }] } } }] } };
+        expect(caviarderPourLesJoueurs(seance).session.sessions).toEqual([{ id: 's', publicSummary: 'La foire' }]);
+        expect(seance.session.sessions[0].moduleSnapshot.combat.combatants).toHaveLength(1);
+    });
+
+    it('un ancien personnage de joueur garde son seul identifiant, même après le filtre du serveur', () => {
+        const unique = caviarderPourLesJoueurs(charge), deuxFois = caviarderPourLesJoueurs(unique, 'pj');
+        for (const recu of [unique, deuxFois]) {
+            expect(recu.session.entities.map(e => e.id)).toEqual(['vu', 'ancien']);
+            expect(recu.session.entities[1]).toEqual({ id: 'ancien', name: MASQUE, ancienPersonnage: true });
+        }
+    });
+});
+
+/** **Ce que la tablette n'affichait pas, et recevait** — 31/12/2026, David : « oui, retire-les aussi ». */
+describe('la préparation du meneur', () => {
+    const favorites = [
+        { id: 'pnj', type: 'npc', name: 'SECRET' }, { id: 'objet', type: 'item', name: 'SECRET' },
+        { id: 'partage', type: 'npc', name: 'Greta', lore: 'L’aubergiste', isSyncedToPlayerHub: true, secretNotes: 'SECRET', dialoguePrep: ['SECRET'] },
+        { id: 'dague', type: 'item', name: 'Une dague', ownerId: 'pj', secretNotes: 'SECRET' },
+    ];
+    const recus = (lecteur?: string | null) => caviarderPourLesJoueurs({ session: { favorites } }, lecteur).session.favorites;
+
+    it('un favori ne part que partagé, ou vers le personnage à qui il est confié ; jamais ses notes', () => {
+        expect(recus().map(f => f.id)).toEqual(['partage', 'dague']);
+        expect(recus('pj').map(f => f.id)).toEqual(['partage', 'dague']);
+        expect(recus('un-autre').map(f => f.id)).toEqual(['partage']);
+        expect(recus(null).map(f => f.id)).toEqual(['partage']);
+        expect(JSON.stringify(recus())).not.toContain('SECRET');
+        expect(recus()[0]).toMatchObject({ name: 'Greta', lore: 'L’aubergiste' });
+        expect(favorites[2].secretNotes).toBe('SECRET');
+    });
+
+    it('les lieux non visités, la checklist et les notes de séance restent au meneur', () => {
+        const charge = { session: {
+            atlasMaps: [{ id: 'port', name: 'Le port', isVisited: true }, { id: 'crypte', name: 'SECRET', isVisited: false }, { id: 'neuf', name: 'SECRET' }],
+            sessions: [{ id: 's', status: 'active', publicSummary: 'La foire', checklist: [{ id: 'c', text: 'SECRET' }], sessionNotes: 'SECRET' }],
+        } };
+        const recu = caviarderPourLesJoueurs(caviarderPourLesJoueurs(charge), 'pj');
+        expect(recu.session.atlasMaps).toEqual([{ id: 'port', name: 'Le port', isVisited: true }]);
+        expect(recu.session.sessions).toEqual([{ id: 's', status: 'active', publicSummary: 'La foire' }]);
+        expect(charge.session.atlasMaps).toHaveLength(3);
     });
 });
 

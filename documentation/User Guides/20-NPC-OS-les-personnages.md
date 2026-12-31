@@ -109,7 +109,8 @@ du MJ marqués « Non projeté »**, les notes, les indices et les cartes.
 **Montré aux joueurs / Caché aux joueurs** (avec un œil) rend le PNJ visible sur les tablettes. *Il
 se lisait « En ligne / Hors ligne » jusqu'au 2026-10-12 — comme l'état d'une connexion, ce qu'il
 n'est pas.* La première fois qu'un PNJ est montré, GM-OS retient **qu'il a été rencontré**, avec la
-date et la scène ; le cacher ensuite n'efface pas la rencontre. **Projeter** son portrait (depuis la
+date et la scène ; le cacher ensuite n'efface pas la rencontre. **Un PNJ caché n'est pas envoyé aux
+tablettes** : ni son nom, ni sa description, ni ses relations *(depuis le 2026-12-31)*. **Projeter** son portrait (depuis la
 galerie ou la fiche) le marque aussi rencontré, sans le montrer aux tablettes *(depuis le
 2026-10-13)*.
 

@@ -445,6 +445,13 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**31/12/2026 — Tablettes : trois autres données du meneur y arrivaient sans être affichées.** ✅ Corrigé le 31/12/2026
+(David : « oui, retire-les aussi »), dans `caviardageDesJoueurs.ts`. Relevé en retirant les PNJ cachés.
+- **Les lieux non visités** ne partent plus ; marquer un lieu « visité » le fait partir.
+- **La checklist et les notes de séance** (`checklist`, `sessionNotes`) restent au meneur.
+- **Un favori ne part que partagé**, ou confié à un personnage, et alors vers la seule tablette de ce personnage. Ses
+  `secretNotes` et ses répliques préparées (`dialoguePrep`) ne partent jamais.
+
 **30/12/2026 — Tablettes : les adversaires du combat y arrivaient entiers.** ✅ Corrigé le 30/12/2026 (accord de David,
 « oui, commite tout »). Ancien, commun à tous les jeux.
 - **Ce qui a changé** : `sansLaFicheAdverse` (`caviardageDesJoueurs.ts`) retire d'un combattant qui n'est pas un PJ ses points
@@ -452,8 +459,10 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
   restent : l'écran d'initiative les montre. La liste des PNJ de la campagne partait elle aussi avec les fiches ; elle les perd.
 - RuneQuest lisait la fiche adverse sur la tablette pour ses +40 % contre une cible au sol : le poste l'annonce désormais
   par `auSol` (`annoncerQuiEstAuSol`, `ficheDesCombattants.ts`).
-- **Reste, à trancher par David** : les PNJ non visibles des joueurs (`isVisibleByPlayers` faux) partent encore avec leur
-  nom, leur description et leurs relations. Aucun écran ne les affiche.
+- ✅ **Les PNJ cachés aux joueurs ne partent plus** — 31/12/2026 (David : « retire les PNJ cachés des tablettes »). Ils
+  partaient par quatre portes, toutes fermées dans `caviardageDesJoueurs.ts` : la liste des PNJ ; les **relations** des PNJ et
+  des personnages ; l'**instantané des modules** d'une séance, qui garde le combat entier ; les **PNJ en favori** non
+  partagés. Un ancien personnage de joueur caché part réduit à son identifiant, pour que sa tablette dise encore « devenu un PNJ ».
 - *Constat d'origine :* à chaque changement du combat, la voie rapide (`syncFast('combat')`, `useNexusSynchronizer.ts`) envoie les combattants
   tels quels. `caviarderPourLesJoueurs` retire les cachés, les notes du meneur et l'Avantage de Warhammer, mais laisse les
   points de vie et la fiche (`sheetData`) des adversaires. La synchronisation complète envoie les points de vie, pas la fiche.

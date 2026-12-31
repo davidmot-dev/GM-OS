@@ -156,6 +156,9 @@ const FICHE_DU_COMBATTANT = new Set(['hp', 'hpMax', 'sheetData', 'extraStats', '
     'derniereAttaque', 'origineFabriquee', 'origineDuLivre', 'warhammer']);
 const FICHE_DU_PNJ = new Set(['hp', 'maxHp', 'ac', 'speed', 'initiative', 'sheetData', 'healthSystem', 'reserveDeTransformation']);
 
+/** Les liens du graphe social : ils nomment et décrivent des PNJ que la table ne connaît pas. Aucun écran de joueur ne les lit. */
+const LIENS = new Set(['relations']);
+
 const sansCesClefs = (objet: object, clefs: ReadonlySet<string>): Record<string, unknown> =>
     Object.fromEntries(Object.entries(objet).filter(([cle]) => !clefs.has(cle)));
 
@@ -165,6 +168,43 @@ function sansLaFicheAdverse(c: unknown): unknown {
     // Horloge, cases, blessures : l'écran d'initiative les montre. Des points de vie, il ne dit rien (`abregerLaSante`).
     if ((reste.healthSystem as { type?: unknown } | undefined)?.type === 'hp') delete reste.healthSystem;
     return reste;
+}
+
+/**
+ * **Un PNJ caché aux joueurs ne part pas** — 31/12/2026 (David : « retire les PNJ cachés des tablettes »).
+ * Le trombinoscope ne le montrait pas, mais son nom et sa description étaient sur chaque appareil. Le
+ * montrer une fois le fait partir ; le recacher le retire à la synchronisation suivante.
+ *
+ * Seule exception, un ancien personnage de joueur : la tablette qui le tenait encore doit pouvoir dire
+ * « ton personnage est devenu un PNJ » (§ 268). Il part réduit à son identifiant. La marque
+ * `ancienPersonnage` lui fait passer le second filtre, celui du serveur, sans sa réserve.
+ */
+function pnjPourLesJoueurs(e: unknown): unknown[] {
+    if (!e || typeof e !== 'object') return [];
+    const lu = e as { id?: unknown; isVisibleByPlayers?: unknown; ancienPersonnage?: unknown; reserveDeTransformation?: { pj?: unknown } };
+    if (lu.isVisibleByPlayers === true) return [sansCesClefs(sansCesClefs(e, FICHE_DU_PNJ), LIENS)];
+    return lu.ancienPersonnage || lu.reserveDeTransformation?.pj ? [{ id: lu.id, name: MASQUE, ancienPersonnage: true }] : [];
+}
+
+/** La préparation d'un favori : ses notes secrètes et ses répliques écrites d'avance. */
+const PREPARATION_DU_FAVORI = new Set(['secretNotes', 'dialoguePrep']);
+
+/**
+ * **Un favori ne part que partagé avec la table, ou confié à un personnage** — 31/12/2026 (David : « retire-les
+ * aussi »). Ce sont les deux seuls que la tablette montre (`useHubSync`). Un objet confié ne va qu'à la tablette
+ * de son personnage : `undefined` est la première passe, celle du meneur, qui ne connaît pas encore le lecteur.
+ */
+function favoriPourLesJoueurs(f: unknown, lecteur?: string | null): unknown[] {
+    if (!f || typeof f !== 'object') return [];
+    const { isSyncedToPlayerHub, ownerId } = f as { isSyncedToPlayerHub?: unknown; ownerId?: unknown };
+    const confie = !!ownerId && (lecteur === undefined || ownerId === lecteur);
+    return isSyncedToPlayerHub || confie ? [sansCesClefs(f, PREPARATION_DU_FAVORI)] : [];
+}
+
+function joueurSansLiens(p: unknown): unknown {
+    const { characters } = (p ?? {}) as { characters?: unknown };
+    return Array.isArray(characters)
+        ? { ...(p as object), characters: characters.map(c => (c && typeof c === 'object' ? sansCesClefs(c, LIENS) : c)) } : p;
 }
 
 /**
@@ -215,14 +255,16 @@ export function caviarderPourLesJoueurs<T>(charge: T, lecteur?: string | null, c
 
     if ('combat' in racine) racine.combat = combatPourLesJoueurs(racine.combat);
 
-    const session = racine.session as { sessions?: unknown; clues?: unknown; entities?: unknown } | undefined;
+    const session = racine.session as { sessions?: unknown; clues?: unknown; entities?: unknown; players?: unknown; favorites?: unknown; atlasMaps?: unknown } | undefined;
     if (session && typeof session === 'object') {
         const suivante: Record<string, unknown> = { ...session };
         // Les avis de séance laissés par les joueurs ne repartent pas vers les autres.
         if (Array.isArray(session.sessions)) {
             suivante.sessions = session.sessions.map(s => {
                 if (!s || typeof s !== 'object') return s;
-                const { feedbacks: _avis, ...reste } = s as Record<string, unknown>;
+                // L'instantané des modules garde le combat entier, cachés et fiches adverses compris (31/12/2026).
+                // La checklist et les notes de séance sont la préparation du meneur.
+                const { feedbacks: _avis, moduleSnapshot: _instantane, checklist: _liste, sessionNotes: _notes, ...reste } = s as Record<string, unknown>;
                 return reste;
             });
         }
@@ -235,8 +277,14 @@ export function caviarderPourLesJoueurs<T>(charge: T, lecteur?: string | null, c
             suivante.clues = indicesPourLeLecteur(session.clues as { isRevealed?: unknown; connuDe?: unknown }[], lecteur);
         }
         if (Array.isArray(session.entities)) {
-            suivante.entities = session.entities.map(e => (e && typeof e === 'object' ? sansCesClefs(e, FICHE_DU_PNJ) : e));
+            suivante.entities = session.entities.flatMap(pnjPourLesJoueurs);
         }
+        if (Array.isArray(session.favorites)) suivante.favorites = session.favorites.flatMap(f => favoriPourLesJoueurs(f, lecteur));
+        // Un lieu que la table n'a pas visité ne part pas : la tablette ne triait qu'à l'affichage (31/12/2026).
+        if (Array.isArray(session.atlasMaps)) {
+            suivante.atlasMaps = session.atlasMaps.filter(m => !!(m as { isVisited?: unknown } | null)?.isVisited);
+        }
+        if (Array.isArray(session.players)) suivante.players = session.players.map(joueurSansLiens);
         racine.session = suivante;
     }
 
