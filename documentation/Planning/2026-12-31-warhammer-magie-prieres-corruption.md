@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T4 livrés sur 16 (lot A, à essayer par David) — registre § 389, qui fait foi.
+> État : en cours, T1 à T5 livrés sur 16 (lot A à essayer par David ; lot B commencé) — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -284,7 +284,12 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
 
 **Lot B · Les prières**
 
-- [ ] T5 · Les règles et la table de la Colère — couvre C10 à C12 · essai : `prieresDeWarhammer.test.ts` · touche `src/` ⛔
+- [x] T5 · Les règles et la table de la Colère — couvre C10 à C12 · essai : `prieresDeWarhammer.test.ts` · touche `src/` ⛔
+      Livré le 31/12 : `prieresDeWarhammer.ts` et la table `colere_des_dieux` (trente et une lignes, p. 218-219, relues en
+      image). Une portée ou une durée écrite en formule (« (Bonus de Sociabilité) Rounds ») se dit « × 2 », sans être
+      calculée. Rien ne paraît encore dans le panneau de jet ; la table est déjà dans Table-OS.
+      `npx vitest run src/modules/dice/systemes src/modules/tables --maxWorkers=4` : 1 432 essais passés ;
+      `npx tsc -b` et ESLint sans erreur.
 - [ ] T6 · Maquettes du bloc « Sort ou prière », pour B et C — choix de David
 - [ ] T7 · Le bloc de la prière — couvre C10 à C13, C35, C36 · essai : `PriereWarhammer.test.tsx` · touche `src/` ⛔ ·
       à essayer par David

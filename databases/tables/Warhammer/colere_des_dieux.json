@@ -1,0 +1,223 @@
+{
+    "name": "Tableau de la Colère des dieux",
+    "dice": "1d100",
+    "entries": [
+        {
+            "min": 1,
+            "max": 5,
+            "title": "Visions sacrées",
+            "description": "Des images venues du dieu submergent les sens.",
+            "effect": "Test de Résistance Accessible (+20) ; échec : 1 État Sonné. Le meneur dit ce que montrent les visions."
+        },
+        {
+            "min": 6,
+            "max": 10,
+            "title": "Pensez à vos actes",
+            "description": "Le dieu écoute encore, mais du bout de l'oreille.",
+            "effect": "Pendant une semaine, un Test de Prière réussi ne dépasse pas 0 DR."
+        },
+        {
+            "min": 11,
+            "max": 15,
+            "title": "Tenez compte de mes enseignements",
+            "description": "Les mots sacrés viennent mal.",
+            "effect": "−10 en Prière pendant 1d10 + Points de Péché Rounds."
+        },
+        {
+            "min": 16,
+            "max": 20,
+            "title": "Prouvez votre dévotion",
+            "description": "Une force invisible met le fidèle à genoux.",
+            "effect": "1 État À Terre, qui ne se retire que par un Test de Prière Accessible (+20) réussi."
+        },
+        {
+            "min": 21,
+            "max": 25,
+            "title": "Vous abusez de ma patience",
+            "description": "Le ciel se tait.",
+            "effect": "Aucun Test de Prière pendant 1d10 Rounds."
+        },
+        {
+            "min": 26,
+            "max": 30,
+            "title": "Vous ne comprenez pas ma volonté",
+            "description": "Les dons du culte s'émoussent.",
+            "effect": "−10 à toutes les Compétences associées à la divinité (au choix du meneur) pendant 1d10 + Points de Péché heures."
+        },
+        {
+            "min": 31,
+            "max": 35,
+            "title": "Je trouve inquiétant votre manque de foi",
+            "description": "La prière reste sans écho.",
+            "effect": "Aucun Test de Prière pendant 1d10 + Points de Péché Rounds."
+        },
+        {
+            "min": 36,
+            "max": 40,
+            "title": "Partagez ma douleur",
+            "description": "La peine du dieu traverse le corps du fidèle.",
+            "effect": "Perte : 1 + Points de Péché Points de Blessure, sans Bonus d'Endurance ni PA. Test de Résistance Accessible (+20) ; échec : 1 État Sonné."
+        },
+        {
+            "min": 41,
+            "max": 45,
+            "title": "Votre cause est indigne",
+            "description": "Le châtiment tombe sur ceux qu'on voulait aider.",
+            "effect": "Chaque cible gagne 1 État À Terre. Les Bénédictions et Miracles de cette divinité échouent d'office sur elles pendant 1d10 + Points de Péché jours."
+        },
+        {
+            "min": 46,
+            "max": 50,
+            "title": "Cessez vos babillages",
+            "description": "Le dieu ne veut plus rien entendre.",
+            "effect": "Aucun Test de Prière pendant 2d10 + Points de Péché Rounds."
+        },
+        {
+            "min": 51,
+            "max": 55,
+            "title": "Ressentez ma colère",
+            "description": "Un coup venu de nulle part.",
+            "effect": "Perte : 1d10 + Points de Péché Points de Blessure. Test de Résistance Intermédiaire (+0) ; échec : 1 État Sonné."
+        },
+        {
+            "min": 56,
+            "max": 60,
+            "title": "Je ne vous aiderai pas",
+            "description": "Un talent cher au culte se dérobe.",
+            "effect": "−10 à une Compétence associée à la divinité (au choix du meneur) pendant 1d10 + Points de Péché jours."
+        },
+        {
+            "min": 61,
+            "max": 65,
+            "title": "Blessures divines",
+            "description": "Des plaies s'ouvrent sans qu'une lame ait touché.",
+            "effect": "1 + Points de Péché États Hémorragique."
+        },
+        {
+            "min": 66,
+            "max": 70,
+            "title": "Frappé de cécité",
+            "description": "La lumière s'éteint d'un coup.",
+            "effect": "1 État À Terre et 1 + Points de Péché États Aveuglé. Seul un Test de Prière Intermédiaire (+0) réussi retire les États Aveuglé : 1 + DR à la fois."
+        },
+        {
+            "min": 71,
+            "max": 75,
+            "title": "Qu'allez-vous sacrifier ?",
+            "description": "Le dieu se paie lui-même, en chair.",
+            "effect": "Perte : 1d10 + Points de Péché Points de Blessure, sans Bonus d'Endurance ni PA. Test de Résistance Complexe (−10) ; échec : 1 État Sonné."
+        },
+        {
+            "min": 76,
+            "max": 80,
+            "title": "Vous avez péché contre moi",
+            "description": "Il faut demander pardon, tout de suite et à voix haute.",
+            "effect": "L'Action de chaque Round est un Test de Prière, pendant 1d10 + Points de Péché Rounds."
+        },
+        {
+            "min": 81,
+            "max": 87,
+            "title": "Purifier la chair",
+            "description": "Un feu intérieur brûle la faute.",
+            "effect": "Perte : 2d10 + Points de Péché Points de Blessure, sans Bonus d'Endurance ni PA. Test de Résistance Difficile (−20) ; échec : 1 État Sonné ; à −4 DR ou moins, 1 État Inconscient, pour 1d10 Rounds au moins."
+        },
+        {
+            "min": 88,
+            "max": 88,
+            "title": "Interférences démoniaques",
+            "description": "Ce n'est pas le dieu appelé qui a répondu.",
+            "effect": "1d10 démons inférieurs apparaissent à 2d10 mètres et attaquent les cibles les plus proches."
+        },
+        {
+            "min": 89,
+            "max": 95,
+            "title": "Redoutez ma colère",
+            "description": "Une terreur sacrée balaie tout courage.",
+            "effect": "1 + Points de Péché États Brisé."
+        },
+        {
+            "min": 96,
+            "max": 100,
+            "title": "Faites pénitence",
+            "description": "Les excuses ne suffisent plus.",
+            "effect": "Une Pénitence est à accomplir (p. 220)."
+        },
+        {
+            "min": 101,
+            "max": 105,
+            "title": "Châtiment",
+            "description": "Le corps cède sous la main du dieu.",
+            "effect": "Points de Blessure à 0, puis 1 État Inconscient, qui reste tant que le personnage n'a pas récupéré au moins 1 Point de Blessure."
+        },
+        {
+            "min": 106,
+            "max": 110,
+            "title": "Ne prononcez pas mon nom en vain",
+            "description": "La grâce est retirée pour un temps.",
+            "effect": "Talents Béni et Invocation perdus pendant 1d10 + Points de Péché jours."
+        },
+        {
+            "min": 111,
+            "max": 115,
+            "title": "Ne vous attachez pas aux futilités",
+            "description": "Il ne reste rien, pas même une chemise.",
+            "effect": "Toutes les Possessions disparaissent. Chaque Pénitence achevée rend un Objet magique, s'il y en avait."
+        },
+        {
+            "min": 116,
+            "max": 120,
+            "title": "Vous abusez de ma miséricorde",
+            "description": "La grâce est retirée, et pour longtemps.",
+            "effect": "Talents Béni et Invocation perdus pendant 2d10 + Points de Péché jours."
+        },
+        {
+            "min": 121,
+            "max": 125,
+            "title": "Contemplez votre cruauté",
+            "description": "Un instant suffit à revoir toutes ses fautes.",
+            "effect": "Un Trait Psychologique personnalisé, à fixer entre le joueur et le meneur (p. 190)."
+        },
+        {
+            "min": 126,
+            "max": 130,
+            "title": "Tonnerre et foudre",
+            "description": "La foudre tombe, et elle a visé juste.",
+            "effect": "Points de Blessure à 0 et 1 État Enflammé."
+        },
+        {
+            "min": 131,
+            "max": 135,
+            "title": "Souffrez comme je souffre",
+            "description": "Les plaies se rouvrent à chaque aube.",
+            "effect": "1 + Points de Péché États Hémorragique chaque matin, jusqu'à une Pénitence accomplie."
+        },
+        {
+            "min": 136,
+            "max": 140,
+            "title": "Excommunication",
+            "description": "Tout le culte sait, sans qu'on le lui ait dit.",
+            "effect": "Talents Béni et Invocation perdus jusqu'à deux Pénitences : la première rend Béni, la seconde Invocation. Les Tests pour traiter avec les fidèles du dieu sont Très Difficiles (−30), sans aucun bonus possible."
+        },
+        {
+            "min": 141,
+            "max": 145,
+            "title": "Prouvez votre valeur",
+            "description": "Un envoyé du dieu vient juger sur place.",
+            "effect": "Un Serviteur divin apparaît à 1d100 mètres : il attaque, intervient ou réprimande, selon le dieu offensé."
+        },
+        {
+            "min": 146,
+            "max": 150,
+            "title": "Je te chasse",
+            "description": "Le dieu se détourne pour toujours.",
+            "effect": "Talents Béni et Invocation et toutes les Améliorations de Prière perdus pour de bon. Les Tests pour traiter avec les fidèles du dieu sont Très Difficiles (−30), sans aucun bonus possible."
+        },
+        {
+            "min": 151,
+            "max": 999,
+            "title": "Appelé à rendre des comptes",
+            "description": "Le fidèle comparaît devant son dieu.",
+            "effect": "Sans Point de Destin, le personnage ne revient jamais. S'il en dépense un, il revient au moment choisi par le meneur et subit aussi « Je te chasse » (146-150)."
+        }
+    ]
+}

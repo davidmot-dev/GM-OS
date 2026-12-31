@@ -81,7 +81,8 @@ maquettes. Lot A du [second chantier](2026-12-31-warhammer-magie-prieres-corrupt
 tables, pilote 2.1.0, carte au poste et sur la tablette, Sombre Pacte.
 
 **Premier geste** : l'essai de David. Réimporter `Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver` avec « Remplacer », exposer un
-personnage, tirer une mutation, accepter un Sombre Pacte sur une tablette. Ensuite T5, les règles des prières.
+personnage, tirer une mutation, accepter un Sombre Pacte sur une tablette. T5, les règles des prières et la table de la Colère des dieux, est livré
+aussi ; ensuite T6, les maquettes du bloc « Sort ou prière ».
 
 À ne pas repayer :
 

@@ -1957,7 +1957,7 @@ identifiant, à réimporter avec **Remplacer**.
 | 🟢 P1 | Chance, Destin, Détermination, Résilience | **Livré** : au poste et sur la tablette (p. 170-172). Essayé par David le 31/12 |
 | 🟢 P1 | La fiche HTML reliée, les lignes libres, les portées | **Livré le 31/12** : 325 clés sur 393, le reste étant des totaux ; portées de l'arme (p. 297). Essayé par David le 31/12 |
 | 🟢 P1 | Soigner ou blesser un PNJ depuis sa carte de Combat-OS | **Trouvé et corrigé le 31/12** (registre § 1 bis) : la carte changeait, sa fiche non, et le coup suivant repartait de l'ancienne valeur. Essayé par David le 31/12 |
-| 🔴 P1 | La magie et les prières | **Spécifié le 31/12** (registre § 389), pas commencé : lots B et C (p. 217-238) |
+| 🔴 P1 | La magie et les prières | **Commencé le 31/12** (registre § 389) : règles des prières et table de la Colère des dieux (T5), rien encore dans le panneau de jet. Restent le bloc de la prière (T6, T7) et la magie, lot C (p. 217-238) |
 | 🟠 P2 | La Corruption et les mutations | **Livré le 31/12** (§ 389, T1 à T4), pilote 2.1.0 : exposition, Test au-dessus du seuil, mutation tirée puis inscrite, « Je te renie ! », Sombre Pacte au poste et sur la tablette (p. 182-185). Les effets d'une mutation s'appliquent à la main. **Essai de David attendu** |
 | 🔴 P2 | Les adversaires fabriqués naissent « Petits » | **Constaté le 31/12** (registre § 1 bis) : l'Atelier met 1 dans chaque nombre à 0, pour tous les jeux |
 | 🔴 P3 | Combat monté, Empoignade, localisation des créatures non humaines | **Spécifié le 31/12** (§ 389), lot D (p. 163, 310) |

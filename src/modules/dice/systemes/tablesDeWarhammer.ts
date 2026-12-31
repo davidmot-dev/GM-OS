@@ -47,6 +47,9 @@ export const TABLES_DE_CORRUPTION: Record<NatureDeMutation, RefDeTable> = {
     esprit: { univers: UNIVERS, table: 'corruption_mentale' },
 };
 
+/** Le Tableau de la Colère des dieux (p. 218-219), lu à `lireLaColere` — 31/12/2026, second chantier, T5. */
+export const TABLE_DE_LA_COLERE: RefDeTable = { univers: UNIVERS, table: 'colere_des_dieux' };
+
 /**
  * Le nombre à lire sur le Tableau des Critiques.
  *

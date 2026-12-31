@@ -49,7 +49,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 210 · Le bestiaire du pilote — plan le 04/11, étapes A à E le 05/11/2026
 - § 264 · Loot-OS et le catalogue d'équipement du pilote — 19/11/2026
 - § 386 · Warhammer — le jet, l'opposition et le coup porté — 30/12/2026 (cinq tables du combat)
-- § 389 · Warhammer — tables `corruption_physique` et `corruption_mentale`, tirées au poste — 31/12/2026
+- § 389 · Warhammer — tables `corruption_physique`, `corruption_mentale` et `colere_des_dieux`, tirées au poste — 31/12/2026
 
 ## Les pièges
 

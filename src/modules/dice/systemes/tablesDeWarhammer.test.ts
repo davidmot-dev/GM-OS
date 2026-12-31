@@ -3,7 +3,8 @@ import type { TableData } from '../../tables/types';
 import { TableEngine } from '../../tables/TableEngine';
 import { jugerLeTest } from './warhammer';
 import { ZONES_DE_WARHAMMER, perdreLesPoints } from './degatsDeWarhammer';
-import { TABLES_DE_CORRUPTION, TABLE_DES_OUPS, incidentDeTir, lireLeCritique, tableDesCritiques } from './tablesDeWarhammer';
+import { lireLaColere } from './prieresDeWarhammer';
+import { TABLES_DE_CORRUPTION, TABLE_DE_LA_COLERE, TABLE_DES_OUPS, incidentDeTir, lireLeCritique, tableDesCritiques } from './tablesDeWarhammer';
 
 /**
  * Les tables du combat de Warhammer (4e édition, livre de base français ; pages **imprimées**, PDF =
@@ -56,7 +57,7 @@ describe('C26 — chaque zone a sa table (p. 174-178)', () => {
     it('ne nomme que des États du livre (p. 167-169)', () => {
         const etats = new Set(Object.values(fichiers).flatMap(t => t.entries)
             .flatMap(e => [...(e.effect ?? '').matchAll(/États? (À Terre|[A-ZÉ]\p{L}+)/gu)].map(m => m[1])));
-        expect([...etats].sort()).toEqual(['Assourdi', 'Aveuglé', 'Brisé', 'Exténué', 'Hémorragique', 'Inconscient', 'Sonné', 'À Terre'].sort());
+        expect([...etats].sort()).toEqual(['Assourdi', 'Aveuglé', 'Brisé', 'Enflammé', 'Exténué', 'Hémorragique', 'Inconscient', 'Sonné', 'À Terre'].sort());
     });
 });
 
@@ -77,6 +78,34 @@ describe('les Tableaux de Corruption (p. 184-185, relevés en image ; second cha
             [-20], [2, -10], [-10], null, [-1], [1], [1], null, [10], null]);
         expect(chiffres('esprit')).toEqual([[-5, -5], [10, -5, -5], null, [-5, -5], [-5, -5], [-10], null, [10, -10], [-10], [-10],
             [-10], [-10, 10], null, [-5, -5], [10, -10], [-10], [-20, 10], [-10, 10], [10], [5, -5]]);
+    });
+});
+
+describe('le Tableau de la Colère des dieux (p. 218-219, relevé en image ; second chantier, C12)', () => {
+    const colere = table(TABLE_DE_LA_COLERE);
+    const ligne = (de: number, peche: number) => TableEngine.resolveEntry(colere, lireLaColere(de, peche));
+
+    it('trente et une lignes, de 01 à 151 et plus, sans trou', () => {
+        expect(colere.dice).toBe('1d100');
+        expect(colere.entries.map(e => e.min)).toEqual([
+            1, 6, 11, 16, 21, 26, 31, 36, 41, 46, 51, 56, 61, 66, 71, 76, 81, 88, 89, 96,
+            101, 106, 111, 116, 121, 126, 131, 136, 141, 146, 151,
+        ]);
+        colere.entries.slice(1).forEach((e, i) => expect(e.min).toBe(colere.entries[i].max + 1));
+    });
+
+    it('le Péché pousse vers le bas du tableau', () => {
+        expect(ligne(35, 0).title).toBe('Je trouve inquiétant votre manque de foi');
+        expect(ligne(35, 2).title).toBe('Ressentez ma colère');
+        expect(ligne(88, 0).title).toBe('Interférences démoniaques');
+        expect(ligne(100, 5).title).toBe('Je te chasse');
+        expect(ligne(100, 6).title).toBe('Appelé à rendre des comptes');
+        expect(ligne(100, 200).title).toBe('Appelé à rendre des comptes');
+    });
+
+    it('les effets que les Points de Péché aggravent (sans compter un nombre fixe)', () => {
+        const aggraves = colere.entries.filter(e => e.effect?.includes('+ Points de Péché')).map(e => e.min);
+        expect(aggraves).toEqual([11, 26, 31, 36, 41, 46, 51, 56, 61, 66, 71, 76, 81, 89, 106, 116, 131]);
     });
 });
 
