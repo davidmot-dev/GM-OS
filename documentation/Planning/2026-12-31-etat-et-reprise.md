@@ -1,0 +1,62 @@
+---
+title: "État et reprise — 31/12/2026"
+date: 2026-12-31
+type: note-du-jour
+jeux: ["Warhammer"]
+modules: []
+---
+
+# État et reprise — 31/12/2026
+
+## Production de GM-OS Studio
+
+David demande le thème, la bannière, la référence visuelle et les fiches PJ depuis `docs/Reference/_Warhammer`.
+[Registre §387](2026-08-23-chantiers-gares.md#387--warhammer--thème-bannière-identité-et-fiche-pj--31122026) · [livraison, galerie et ZIP](../../output/gmos-studio/warhammer/creation-20261231/README.md).
+
+Thème parchemin, encre et métal patiné dans `docs/systems/warhammer/theme/` : trois ornements, une matière, quinze icônes SVG originales ; **validateur accepté, zéro erreur et zéro avertissement**. La bannière originale est dans `docs/systems/warhammer/Warhammer Band.webp` : **2 400 × 600 px et 118 542 octets**, recadrage et agrandissement de 10,5 % explicitement accepté par David. STYLE / AVOID de 41/12 mots, en anglais, livré séparément.
+
+Fiche HTML autonome dans `docs/fiches/Warhammer/warhammer-v4-fiche-pj-interactive.html` : modèle neuf **`warhammer-v4-fr`**, **deux pages, 393 zones et 393 clés**, fonds WebP fidèles au PDF, sans recoloration. **Validateur accepté, zéro erreur**, deux avertissements attendus de modèle neuf et correspondance absente. Recette Edge hors ligne : aucune erreur JS ou requête réseau, toutes les clés passent l’import/export, sauvegarde et rechargement, refus d’import sans perte, réinitialisation annulée/confirmée, zoom et raccourcis, tablette tactile simulée, impression A4 sur deux pages. Zones examinées face au PDF. Pas de calcul ajouté ; les totaux se saisissent à la main. Pas de portrait ni piste de cases absents du document d’origine.
+
+## Les PNJ cachés ne partent plus vers les tablettes (Claude Code)
+
+David : « retire les PNJ cachés des tablettes », puis « retire-les aussi » pour les lieux non visités, la checklist et les notes de
+séance, les favoris non partagés et leurs notes secrètes. Fait dans `src/modules/remote/logic/caviardageDesJoueurs.ts`, avec ses
+essais ; détail au [registre § 1 bis](2026-08-23-chantiers-gares.md). Piège : un tri à
+l'affichage cache une donnée à l'écran, pas sur l'appareil ; chercher **toutes** les portes d'une même donnée (ici quatre).
+
+Autre piège : la question « GM-OS tourne-t-il ? » se repose après une reprise de contexte, et un script lancé par `node` qui
+écrit dans `src/` ne déclenche pas la garde. Elle a été oubliée ce jour-là, sans dommage : l'application était fermée.
+
+**Warhammer, T9** : thème accepté (0/0) et fiche acceptée (0 erreur, deux avertissements de modèle neuf), revérifiés. Le pilote
+de David est exporté (`Warhammer_driver_gmos_1798675884019`, 1.0.0, forgé) : contrôlé, pas corrigé. Cinq erreurs de la Forge ;
+aucun jet possible, les Compétences étant quatre blocs de texte ; formule des Points de Blessure rangée sous
+`combat.combat`, où GM-OS ne la lit pas, et écrite sur les valeurs et non les Bonus (elle rendrait 120 au lieu de 12).
+
+## Le pilote Warhammer 2.0.0 (Claude Code)
+
+David : « oui, construis le pilote 2.0.0 et relie la fiche, gm-os est fermé ». Livré et commité :
+`Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver`, fiche HTML intégrée au moteur (version 36) et reliée, manuel, guide des
+joueurs, synthèse ([registre § 386](2026-08-23-chantiers-gares.md#386--warhammer--le-jet-lopposition-et-le-coup-porté-spécifiés--30122026)).
+
+**Premier geste** : David réimporte le pilote avec « Remplacer », puis essaie un Test, un coup et la fiche du jeu. Ensuite, le
+second chantier : magie, prières, Corruption.
+
+À ne pas repayer :
+
+- `outils/warhammer/finir_warhammer.mjs` se relance sans risque ; `integrer_au_moteur.mjs` a déjà tourné et monte la version du
+  moteur : ne pas le relancer.
+- Deux e2e qui ouvrent une tablette ne se lancent pas en même temps : la tablette de l'un a rejoint l'instance de l'autre, et
+  l'essai a attendu quatre minutes sur « Aucun PJ détecté ».
+- Une capture se relit avec sa légende : deux sur huit ne montraient pas ce qu'elles annonçaient.
+
+## Reprendre
+
+Les quatre livrables sont prêts à examiner dans la galerie. La bannière a été regardée entière et en en-têtes de 54 px aux largeurs 1 171 et 680 px ; le thème est montré dans une maquette locale, pas une capture de GM-OS. Georgia et Times New Roman sont des approximations système. L’essai par David dans l’application et sur sa tablette physique n’a pas été effectué.
+
+*(Fait depuis par Claude Code : voir « Le pilote Warhammer 2.0.0 ».)* L’intégration de la fiche au moteur (`builtinTemplates`, version intégrée), la correspondance avec le pilote et le choix de la bannière et du STYLE / AVOID dans son éditeur ne sont pas faits par le constructeur. Le pilote reste celui du chantier [§386](2026-08-23-chantiers-gares.md#386--warhammer--le-jet-lopposition-et-le-coup-porté-spécifiés--30122026) ; son T9 n’est pas déclaré terminé par cette livraison. Conserver les clés du modèle lors de cette liaison, notamment les Atouts/Défauts de chaque arme.
+
+Aucun changement dans `src/`, `electron/`, le moteur de fiches, les exports ou les données personnelles. Aucun paquet, service ou Git d’écriture. La modification préexistante de la note Clock-OS n’appartient pas à ce travail. La [note précédente](2026-12-30-etat-et-reprise.md) porte les développements du jet et du combat réalisés par l’autre agent, ainsi que les extractions Warhammer, Kult et Shaan.
+
+## Points à conserver
+
+La génération native a livré 2 172 × 724 px malgré le format demandé. Le fichier 4:1 n’a été agrandi qu’après l’accord explicite de David ; cette opération n’ajoute pas de détail. Les fonds de la fiche sont à 1 785 px et restent sous trois fois la largeur native ; ils pèsent 126 470 et 75 222 octets. L’alias PowerShell `npm` est bloqué par la politique des scripts ; `npm.cmd` et l’appel direct `node scripts/…` fonctionnent sans modifier cette politique.

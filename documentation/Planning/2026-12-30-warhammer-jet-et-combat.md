@@ -11,7 +11,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
 > Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
 > spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
 >
-> État : en cours, T0 à T7 faits le 30/12, T8 le 31/12 (T5 à T8 à essayer par David, avec un pilote) — registre § 386, qui fait foi.
+> État : en cours, T0 à T7 faits le 30/12, T8 et T9 le 31/12 (T5 à T9 à essayer par David, avec le pilote 2.0.0) — registre § 386, qui fait foi.
 
 Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
 PDF = imprimée + 2.
@@ -368,8 +368,19 @@ Fait en T8 :
 - **Les mains nues** sont Inoffensives d'office : armure doublée, et le coup peut ne rien retirer.
 - **Silence du livre** : il ne dit pas si un 0 des unités vaut 0 ou 10. GM-OS compte 0, comme pour l'Incident de tir.
 
-Reste pour T9 : une ligne libre de Compétence Groupée dépend d'une Caractéristique fixe ; si la fiche laisse le
-joueur l'écrire, le bloc devra la lire.
+### Le bloc du pilote (T9)
+
+Une ligne libre de Compétence dit elle-même sa Caractéristique :
+
+```json
+"codes": { "CC": "capacite_combat", "Ag": "agilite" },
+"lignes": { "competence_libre_1": { "nom": "competence_libre_1_nom", "caracteristique": "competence_libre_1_caracteristique" } }
+```
+
+- Le **nom** se cherche parmi les 45 Compétences du livre (`competencesDeWarhammer.ts`) ; ce qui suit la
+  parenthèse est la Spécialisation. La colonne ne sert qu'à un nom inconnu, et le jet se refuse sans elle.
+- Points de Blessure : `force // 10 * (1 - petit) + 2 * (endurance // 10) + force_mentale // 10 + dur_a_cuire`.
+  `//` est la division entière ; `/` garderait les décimales.
 
 ### Données : qui lit, qui écrit
 
@@ -447,8 +458,9 @@ Aucune interface codée avant le choix de David. Faites le 30/12 :
       `npx vitest run` sur `dice`, `forge/rules` et `combat` (3 854 passés), puis `session`, `components/hub` et
       `remote` (2 692) ; `npx playwright test e2e/jetDeWarhammerSurLaTablette.spec.ts`, 1 passé ; `npx tsc -b` et
       eslint à 0
-- [ ] T9 · Le pilote 2.0.0, la fiche HTML, le manuel, le guide des joueurs et le cerveau — skill
-      `finir-un-pilote` — couvre C6, C25 · essai : `controlerLePilote` à zéro constat, suite complète
+- [x] T9 · Le pilote 2.0.0, la fiche HTML, le manuel, le guide des joueurs et le cerveau — skill
+      `finir-un-pilote` — couvre C6, C25 · essai : `controlerLePilote` à zéro constat, suite complète · touche src/ ⛔ ·
+      fait le 31/12 : `node outils/warhammer/verifier_pilote.mjs`, 0 constat ; suite complète le 31/12, 13 861 passés et 4 sautés ; à essayer par David
 
 ## Analyse
 

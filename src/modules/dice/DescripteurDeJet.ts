@@ -1156,7 +1156,7 @@ export function preparerLeJet(
     const champWarhammer = regleWarhammer && choix.champs[descripteur.seuil?.[0]?.id ?? ''];
     const scoreWarhammer = regleWarhammer && champWarhammer
         ? lireLeScore(regleWarhammer, champWarhammer, valeursDeLaFiche,
-            Object.fromEntries((sections ?? []).flatMap(s => s.fields).map(f => [f.id, f.libelleSur && String(valeursDeLaFiche[f.libelleSur] ?? '').trim() || f.label])))
+            Object.fromEntries((sections ?? []).flatMap(s => s.fields).map(f => [f.id, f.libelleSur && !f.libelleEnPrecision && String(valeursDeLaFiche[f.libelleSur] ?? '').trim() || f.label])))
         : null;
     if (scoreWarhammer?.refus) avertissements.push(scoreWarhammer.refus);
 

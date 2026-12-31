@@ -64,6 +64,20 @@ it('une ligne libre, nommée par le joueur, se déclare aussi', () => {
     expect(constats({ competences: { ...BLOC.competences, g1: { caracteristique: 'int', avancee: true } } }, { seuil }, libre)).toEqual([]);
 });
 
+/** T9 (31/12/2026) : les lignes que le joueur nomme sur la feuille du livre. */
+it('une ligne libre lue sur son nom demande où est chaque Caractéristique', () => {
+    const TOUTES = ['cc', 'ct', 'f2', 'e2', 'i', 'ag', 'dex', 'int', 'fm', 'soc'];
+    const modele = { ...fiche, sections: [{ id: 'caracteristiques', label: 'C', fields: nombres(...TOUTES) }, ...fiche.sections.slice(1), { id: 'libres', label: 'Libres', fields: [
+        { id: 'l1_nom', label: 'Nom', type: 'text' }, { id: 'l1', label: 'Ligne 1', type: 'number', libelleSur: 'l1_nom' },
+    ] }] } as unknown as SheetTemplate;
+    const jet = { seuil: [{ ...SEUIL[0], sectionsSupplementaires: ['caracteristiques', 'libres'] }] };
+    const codes = { CC: 'cc', CT: 'ct', F: 'f2', E: 'e2', I: 'i', Ag: 'ag', Dex: 'dex', Int: 'int', FM: 'fm', Soc: 'soc' };
+    const dits = (lignes: unknown, autres: object = { codes }) => constats({ caracteristiques: TOUTES, lignes, ...autres }, jet, modele);
+    expect(dits({ l1: { nom: 'l1_nom' } })).toEqual([]);
+    expect(dits({ l1: { nom: 'absent' } }).join()).toContain('« absent »');
+    expect(dits({ l1: { nom: 'l1_nom' } }, { codes: { ...codes, CT: undefined } }).join()).toContain('où lire CT');
+});
+
 /** T6 (30/12/2026) : ce qu'il faut pour porter un coup. */
 const constatsDuCoup = (blessures: Record<string, unknown>, combat: Record<string, unknown> = {}) => controlerLePilote({
     dice: { engine: 'standard', defaultDice: '1d100', logic: 'd100-low' },

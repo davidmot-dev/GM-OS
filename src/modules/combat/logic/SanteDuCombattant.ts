@@ -328,7 +328,8 @@ export function santeDeDepart(
  * écrit ce qu'il veut. On n'exécute pas ce qu'il produit : on le calcule.
  */
 function evaluerArithmetique(expression: string): number | null {
-    const jetons = expression.match(/\d+\.?\d*|[+\-*/()]/g);
+    // `//` : la division entière (31/12/2026). Le Bonus de Warhammer est le chiffre des dizaines, `force // 10`.
+    const jetons = expression.match(/\d+\.?\d*|\/\/|[+\-*/()]/g);
     if (!jetons) return null;
 
     let i = 0;
@@ -354,11 +355,11 @@ function evaluerArithmetique(expression: string): number | null {
 
     const produit = (): number | null => {
         let v = facteur();
-        while (v !== null && (suivant() === '*' || suivant() === '/')) {
+        while (v !== null && (suivant() === '*' || suivant() === '/' || suivant() === '//')) {
             const op = avaler();
             const d = facteur();
             if (d === null) return null;
-            v = op === '*' ? v * d : (d === 0 ? null : v / d);
+            v = op === '*' ? v * d : d === 0 ? null : op === '//' ? Math.floor(v / d) : v / d;
         }
         return v;
     };

@@ -1,0 +1,1581 @@
+{
+  "version": 1,
+  "gabaritDeLaFiche": "warhammer-v4-fr",
+  "commentaire": "Correspondance entre la fiche GM-OS de Warhammer (pilote 2.0.0, outils/warhammer/finir_warhammer.mjs) et le gabarit warhammer-v4-fr livré le 2026-12-31. Le champ d'une Compétence porte ses Augmentations ; GM-OS y ajoute la Caractéristique au moment du Test. Les totaux de la feuille se remplissent à la main.",
+  "champs": [
+    {
+      "gmos": "nom",
+      "fiche": "identity.name"
+    },
+    {
+      "gmos": "race",
+      "fiche": "identity.race"
+    },
+    {
+      "gmos": "classe",
+      "fiche": "identity.class"
+    },
+    {
+      "gmos": "carriere",
+      "fiche": "identity.career"
+    },
+    {
+      "gmos": "niveau",
+      "fiche": "identity.career_level"
+    },
+    {
+      "gmos": "schema_carriere",
+      "fiche": "identity.career_path"
+    },
+    {
+      "gmos": "statut",
+      "fiche": "identity.status"
+    },
+    {
+      "gmos": "age",
+      "fiche": "identity.age"
+    },
+    {
+      "gmos": "taille",
+      "fiche": "identity.height"
+    },
+    {
+      "gmos": "cheveux",
+      "fiche": "identity.hair"
+    },
+    {
+      "gmos": "yeux",
+      "fiche": "identity.eyes"
+    },
+    {
+      "gmos": "capacite_combat",
+      "fiche": "attributes.weapon_skill.current"
+    },
+    {
+      "gmos": "capacite_tir",
+      "fiche": "attributes.ballistic_skill.current"
+    },
+    {
+      "gmos": "force",
+      "fiche": "attributes.strength.current"
+    },
+    {
+      "gmos": "endurance",
+      "fiche": "attributes.toughness.current"
+    },
+    {
+      "gmos": "initiative",
+      "fiche": "attributes.initiative.current"
+    },
+    {
+      "gmos": "agilite",
+      "fiche": "attributes.agility.current"
+    },
+    {
+      "gmos": "dexterite",
+      "fiche": "attributes.dexterity.current"
+    },
+    {
+      "gmos": "intelligence",
+      "fiche": "attributes.intelligence.current"
+    },
+    {
+      "gmos": "force_mentale",
+      "fiche": "attributes.willpower.current"
+    },
+    {
+      "gmos": "sociabilite",
+      "fiche": "attributes.fellowship.current"
+    },
+    {
+      "gmos": "points_blessure",
+      "fiche": "wounds.current"
+    },
+    {
+      "gmos": "dur_a_cuire",
+      "fiche": "wounds.hardy"
+    },
+    {
+      "gmos": "notes_blessures",
+      "fiche": "wounds.notes"
+    },
+    {
+      "gmos": "destin",
+      "fiche": "tracks.fate"
+    },
+    {
+      "gmos": "chance",
+      "fiche": "tracks.fortune"
+    },
+    {
+      "gmos": "resilience",
+      "fiche": "tracks.resilience"
+    },
+    {
+      "gmos": "determination",
+      "fiche": "tracks.resolve"
+    },
+    {
+      "gmos": "motivation",
+      "fiche": "profile.motivation"
+    },
+    {
+      "gmos": "peche",
+      "fiche": "tracks.sin"
+    },
+    {
+      "gmos": "art",
+      "fiche": "skills.art.advances"
+    },
+    {
+      "gmos": "art_specialite",
+      "fiche": "skills.art.speciality"
+    },
+    {
+      "gmos": "athletisme",
+      "fiche": "skills.athletics.advances"
+    },
+    {
+      "gmos": "calme",
+      "fiche": "skills.cool.advances"
+    },
+    {
+      "gmos": "charme",
+      "fiche": "skills.charm.advances"
+    },
+    {
+      "gmos": "chevaucher",
+      "fiche": "skills.ride.advances"
+    },
+    {
+      "gmos": "commandement",
+      "fiche": "skills.leadership.advances"
+    },
+    {
+      "gmos": "conduite_attelage",
+      "fiche": "skills.drive.advances"
+    },
+    {
+      "gmos": "corps_a_corps_base",
+      "fiche": "skills.melee_basic.advances"
+    },
+    {
+      "gmos": "corps_a_corps",
+      "fiche": "skills.melee.advances"
+    },
+    {
+      "gmos": "corps_a_corps_specialite",
+      "fiche": "skills.melee.speciality"
+    },
+    {
+      "gmos": "discretion",
+      "fiche": "skills.stealth.advances"
+    },
+    {
+      "gmos": "divertissement",
+      "fiche": "skills.entertain.advances"
+    },
+    {
+      "gmos": "emprise_animaux",
+      "fiche": "skills.animal_training.advances"
+    },
+    {
+      "gmos": "escalade",
+      "fiche": "skills.climb.advances"
+    },
+    {
+      "gmos": "esquive",
+      "fiche": "skills.dodge.advances"
+    },
+    {
+      "gmos": "intimidation",
+      "fiche": "skills.intimidate.advances"
+    },
+    {
+      "gmos": "intuition",
+      "fiche": "skills.intuition.advances"
+    },
+    {
+      "gmos": "marchandage",
+      "fiche": "skills.haggle.advances"
+    },
+    {
+      "gmos": "orientation",
+      "fiche": "skills.outdoor_orientation.advances"
+    },
+    {
+      "gmos": "pari",
+      "fiche": "skills.gamble.advances"
+    },
+    {
+      "gmos": "perception",
+      "fiche": "skills.perception.advances"
+    },
+    {
+      "gmos": "ragot",
+      "fiche": "skills.gossip.advances"
+    },
+    {
+      "gmos": "ramer",
+      "fiche": "skills.row.advances"
+    },
+    {
+      "gmos": "resistance",
+      "fiche": "skills.endurance.advances"
+    },
+    {
+      "gmos": "resistance_alcool",
+      "fiche": "skills.consume_alcohol.advances"
+    },
+    {
+      "gmos": "subornation",
+      "fiche": "skills.bribery.advances"
+    },
+    {
+      "gmos": "survie",
+      "fiche": "skills.outdoor_survival.advances"
+    },
+    {
+      "gmos": "competence_libre_1_nom",
+      "fiche": "skills.advanced.0.name"
+    },
+    {
+      "gmos": "competence_libre_1_caracteristique",
+      "fiche": "skills.advanced.0.attribute"
+    },
+    {
+      "gmos": "competence_libre_1",
+      "fiche": "skills.advanced.0.advances"
+    },
+    {
+      "gmos": "competence_libre_2_nom",
+      "fiche": "skills.advanced.1.name"
+    },
+    {
+      "gmos": "competence_libre_2_caracteristique",
+      "fiche": "skills.advanced.1.attribute"
+    },
+    {
+      "gmos": "competence_libre_2",
+      "fiche": "skills.advanced.1.advances"
+    },
+    {
+      "gmos": "competence_libre_3_nom",
+      "fiche": "skills.advanced.2.name"
+    },
+    {
+      "gmos": "competence_libre_3_caracteristique",
+      "fiche": "skills.advanced.2.attribute"
+    },
+    {
+      "gmos": "competence_libre_3",
+      "fiche": "skills.advanced.2.advances"
+    },
+    {
+      "gmos": "competence_libre_4_nom",
+      "fiche": "skills.advanced.3.name"
+    },
+    {
+      "gmos": "competence_libre_4_caracteristique",
+      "fiche": "skills.advanced.3.attribute"
+    },
+    {
+      "gmos": "competence_libre_4",
+      "fiche": "skills.advanced.3.advances"
+    },
+    {
+      "gmos": "competence_libre_5_nom",
+      "fiche": "skills.advanced.4.name"
+    },
+    {
+      "gmos": "competence_libre_5_caracteristique",
+      "fiche": "skills.advanced.4.attribute"
+    },
+    {
+      "gmos": "competence_libre_5",
+      "fiche": "skills.advanced.4.advances"
+    },
+    {
+      "gmos": "competence_libre_6_nom",
+      "fiche": "skills.advanced.5.name"
+    },
+    {
+      "gmos": "competence_libre_6_caracteristique",
+      "fiche": "skills.advanced.5.attribute"
+    },
+    {
+      "gmos": "competence_libre_6",
+      "fiche": "skills.advanced.5.advances"
+    },
+    {
+      "gmos": "competence_libre_7_nom",
+      "fiche": "skills.advanced.6.name"
+    },
+    {
+      "gmos": "competence_libre_7_caracteristique",
+      "fiche": "skills.advanced.6.attribute"
+    },
+    {
+      "gmos": "competence_libre_7",
+      "fiche": "skills.advanced.6.advances"
+    },
+    {
+      "gmos": "competence_libre_8_nom",
+      "fiche": "skills.advanced.7.name"
+    },
+    {
+      "gmos": "competence_libre_8_caracteristique",
+      "fiche": "skills.advanced.7.attribute"
+    },
+    {
+      "gmos": "competence_libre_8",
+      "fiche": "skills.advanced.7.advances"
+    },
+    {
+      "gmos": "competence_libre_9_nom",
+      "fiche": "skills.advanced.8.name"
+    },
+    {
+      "gmos": "competence_libre_9_caracteristique",
+      "fiche": "skills.advanced.8.attribute"
+    },
+    {
+      "gmos": "competence_libre_9",
+      "fiche": "skills.advanced.8.advances"
+    },
+    {
+      "gmos": "competence_libre_10_nom",
+      "fiche": "skills.advanced.9.name"
+    },
+    {
+      "gmos": "competence_libre_10_caracteristique",
+      "fiche": "skills.advanced.9.attribute"
+    },
+    {
+      "gmos": "competence_libre_10",
+      "fiche": "skills.advanced.9.advances"
+    },
+    {
+      "gmos": "competence_libre_11_nom",
+      "fiche": "skills.advanced.10.name"
+    },
+    {
+      "gmos": "competence_libre_11_caracteristique",
+      "fiche": "skills.advanced.10.attribute"
+    },
+    {
+      "gmos": "competence_libre_11",
+      "fiche": "skills.advanced.10.advances"
+    },
+    {
+      "gmos": "competence_libre_12_nom",
+      "fiche": "skills.advanced.11.name"
+    },
+    {
+      "gmos": "competence_libre_12_caracteristique",
+      "fiche": "skills.advanced.11.attribute"
+    },
+    {
+      "gmos": "competence_libre_12",
+      "fiche": "skills.advanced.11.advances"
+    },
+    {
+      "gmos": "competence_libre_13_nom",
+      "fiche": "skills.advanced.12.name"
+    },
+    {
+      "gmos": "competence_libre_13_caracteristique",
+      "fiche": "skills.advanced.12.attribute"
+    },
+    {
+      "gmos": "competence_libre_13",
+      "fiche": "skills.advanced.12.advances"
+    },
+    {
+      "gmos": "talent_1",
+      "fiche": "talents.0.name"
+    },
+    {
+      "gmos": "talent_1_niveau",
+      "fiche": "talents.0.taken"
+    },
+    {
+      "gmos": "talent_1_description",
+      "fiche": "talents.0.description"
+    },
+    {
+      "gmos": "talent_2",
+      "fiche": "talents.1.name"
+    },
+    {
+      "gmos": "talent_2_niveau",
+      "fiche": "talents.1.taken"
+    },
+    {
+      "gmos": "talent_2_description",
+      "fiche": "talents.1.description"
+    },
+    {
+      "gmos": "talent_3",
+      "fiche": "talents.2.name"
+    },
+    {
+      "gmos": "talent_3_niveau",
+      "fiche": "talents.2.taken"
+    },
+    {
+      "gmos": "talent_3_description",
+      "fiche": "talents.2.description"
+    },
+    {
+      "gmos": "talent_4",
+      "fiche": "talents.3.name"
+    },
+    {
+      "gmos": "talent_4_niveau",
+      "fiche": "talents.3.taken"
+    },
+    {
+      "gmos": "talent_4_description",
+      "fiche": "talents.3.description"
+    },
+    {
+      "gmos": "talent_5",
+      "fiche": "talents.4.name"
+    },
+    {
+      "gmos": "talent_5_niveau",
+      "fiche": "talents.4.taken"
+    },
+    {
+      "gmos": "talent_5_description",
+      "fiche": "talents.4.description"
+    },
+    {
+      "gmos": "talent_6",
+      "fiche": "talents.5.name"
+    },
+    {
+      "gmos": "talent_6_niveau",
+      "fiche": "talents.5.taken"
+    },
+    {
+      "gmos": "talent_6_description",
+      "fiche": "talents.5.description"
+    },
+    {
+      "gmos": "talent_7",
+      "fiche": "talents.6.name"
+    },
+    {
+      "gmos": "talent_7_niveau",
+      "fiche": "talents.6.taken"
+    },
+    {
+      "gmos": "talent_7_description",
+      "fiche": "talents.6.description"
+    },
+    {
+      "gmos": "talent_8",
+      "fiche": "talents.7.name"
+    },
+    {
+      "gmos": "talent_8_niveau",
+      "fiche": "talents.7.taken"
+    },
+    {
+      "gmos": "talent_8_description",
+      "fiche": "talents.7.description"
+    },
+    {
+      "gmos": "talent_9",
+      "fiche": "talents.8.name"
+    },
+    {
+      "gmos": "talent_9_niveau",
+      "fiche": "talents.8.taken"
+    },
+    {
+      "gmos": "talent_9_description",
+      "fiche": "talents.8.description"
+    },
+    {
+      "gmos": "talent_10",
+      "fiche": "talents.9.name"
+    },
+    {
+      "gmos": "talent_10_niveau",
+      "fiche": "talents.9.taken"
+    },
+    {
+      "gmos": "talent_10_description",
+      "fiche": "talents.9.description"
+    },
+    {
+      "gmos": "talent_11",
+      "fiche": "talents.10.name"
+    },
+    {
+      "gmos": "talent_11_niveau",
+      "fiche": "talents.10.taken"
+    },
+    {
+      "gmos": "talent_11_description",
+      "fiche": "talents.10.description"
+    },
+    {
+      "gmos": "talent_12",
+      "fiche": "talents.11.name"
+    },
+    {
+      "gmos": "talent_12_niveau",
+      "fiche": "talents.11.taken"
+    },
+    {
+      "gmos": "talent_12_description",
+      "fiche": "talents.11.description"
+    },
+    {
+      "gmos": "arme_1",
+      "fiche": "weapons.0.name"
+    },
+    {
+      "gmos": "arme_1_groupe",
+      "fiche": "weapons.0.group"
+    },
+    {
+      "gmos": "arme_1_portee",
+      "fiche": "weapons.0.range"
+    },
+    {
+      "gmos": "arme_1_degats",
+      "fiche": "weapons.0.damage"
+    },
+    {
+      "gmos": "arme_1_atouts",
+      "fiche": "weapons.0.qualities"
+    },
+    {
+      "gmos": "arme_1_encombrement",
+      "fiche": "weapons.0.encumbrance"
+    },
+    {
+      "gmos": "arme_2",
+      "fiche": "weapons.1.name"
+    },
+    {
+      "gmos": "arme_2_groupe",
+      "fiche": "weapons.1.group"
+    },
+    {
+      "gmos": "arme_2_portee",
+      "fiche": "weapons.1.range"
+    },
+    {
+      "gmos": "arme_2_degats",
+      "fiche": "weapons.1.damage"
+    },
+    {
+      "gmos": "arme_2_atouts",
+      "fiche": "weapons.1.qualities"
+    },
+    {
+      "gmos": "arme_2_encombrement",
+      "fiche": "weapons.1.encumbrance"
+    },
+    {
+      "gmos": "arme_3",
+      "fiche": "weapons.2.name"
+    },
+    {
+      "gmos": "arme_3_groupe",
+      "fiche": "weapons.2.group"
+    },
+    {
+      "gmos": "arme_3_portee",
+      "fiche": "weapons.2.range"
+    },
+    {
+      "gmos": "arme_3_degats",
+      "fiche": "weapons.2.damage"
+    },
+    {
+      "gmos": "arme_3_atouts",
+      "fiche": "weapons.2.qualities"
+    },
+    {
+      "gmos": "arme_3_encombrement",
+      "fiche": "weapons.2.encumbrance"
+    },
+    {
+      "gmos": "arme_4",
+      "fiche": "weapons.3.name"
+    },
+    {
+      "gmos": "arme_4_groupe",
+      "fiche": "weapons.3.group"
+    },
+    {
+      "gmos": "arme_4_portee",
+      "fiche": "weapons.3.range"
+    },
+    {
+      "gmos": "arme_4_degats",
+      "fiche": "weapons.3.damage"
+    },
+    {
+      "gmos": "arme_4_atouts",
+      "fiche": "weapons.3.qualities"
+    },
+    {
+      "gmos": "arme_4_encombrement",
+      "fiche": "weapons.3.encumbrance"
+    },
+    {
+      "gmos": "arme_5",
+      "fiche": "weapons.4.name"
+    },
+    {
+      "gmos": "arme_5_groupe",
+      "fiche": "weapons.4.group"
+    },
+    {
+      "gmos": "arme_5_portee",
+      "fiche": "weapons.4.range"
+    },
+    {
+      "gmos": "arme_5_degats",
+      "fiche": "weapons.4.damage"
+    },
+    {
+      "gmos": "arme_5_atouts",
+      "fiche": "weapons.4.qualities"
+    },
+    {
+      "gmos": "arme_5_encombrement",
+      "fiche": "weapons.4.encumbrance"
+    },
+    {
+      "gmos": "arme_6",
+      "fiche": "weapons.5.name"
+    },
+    {
+      "gmos": "arme_6_groupe",
+      "fiche": "weapons.5.group"
+    },
+    {
+      "gmos": "arme_6_portee",
+      "fiche": "weapons.5.range"
+    },
+    {
+      "gmos": "arme_6_degats",
+      "fiche": "weapons.5.damage"
+    },
+    {
+      "gmos": "arme_6_atouts",
+      "fiche": "weapons.5.qualities"
+    },
+    {
+      "gmos": "arme_6_encombrement",
+      "fiche": "weapons.5.encumbrance"
+    },
+    {
+      "gmos": "arme_7",
+      "fiche": "weapons.6.name"
+    },
+    {
+      "gmos": "arme_7_groupe",
+      "fiche": "weapons.6.group"
+    },
+    {
+      "gmos": "arme_7_portee",
+      "fiche": "weapons.6.range"
+    },
+    {
+      "gmos": "arme_7_degats",
+      "fiche": "weapons.6.damage"
+    },
+    {
+      "gmos": "arme_7_atouts",
+      "fiche": "weapons.6.qualities"
+    },
+    {
+      "gmos": "arme_7_encombrement",
+      "fiche": "weapons.6.encumbrance"
+    },
+    {
+      "gmos": "tete",
+      "fiche": "protection.head"
+    },
+    {
+      "gmos": "bras_gauche",
+      "fiche": "protection.left_arm"
+    },
+    {
+      "gmos": "bras_droit",
+      "fiche": "protection.right_arm"
+    },
+    {
+      "gmos": "corps",
+      "fiche": "protection.body"
+    },
+    {
+      "gmos": "jambe_gauche",
+      "fiche": "protection.left_leg"
+    },
+    {
+      "gmos": "jambe_droite",
+      "fiche": "protection.right_leg"
+    },
+    {
+      "gmos": "bouclier",
+      "fiche": "protection.shield"
+    },
+    {
+      "gmos": "armure_1",
+      "fiche": "armour.0.name"
+    },
+    {
+      "gmos": "armure_1_localisation",
+      "fiche": "armour.0.location"
+    },
+    {
+      "gmos": "armure_1_pa",
+      "fiche": "armour.0.ap"
+    },
+    {
+      "gmos": "armure_1_atouts",
+      "fiche": "armour.0.qualities"
+    },
+    {
+      "gmos": "armure_1_encombrement",
+      "fiche": "armour.0.encumbrance"
+    },
+    {
+      "gmos": "armure_2",
+      "fiche": "armour.1.name"
+    },
+    {
+      "gmos": "armure_2_localisation",
+      "fiche": "armour.1.location"
+    },
+    {
+      "gmos": "armure_2_pa",
+      "fiche": "armour.1.ap"
+    },
+    {
+      "gmos": "armure_2_atouts",
+      "fiche": "armour.1.qualities"
+    },
+    {
+      "gmos": "armure_2_encombrement",
+      "fiche": "armour.1.encumbrance"
+    },
+    {
+      "gmos": "armure_3",
+      "fiche": "armour.2.name"
+    },
+    {
+      "gmos": "armure_3_localisation",
+      "fiche": "armour.2.location"
+    },
+    {
+      "gmos": "armure_3_pa",
+      "fiche": "armour.2.ap"
+    },
+    {
+      "gmos": "armure_3_atouts",
+      "fiche": "armour.2.qualities"
+    },
+    {
+      "gmos": "armure_3_encombrement",
+      "fiche": "armour.2.encumbrance"
+    },
+    {
+      "gmos": "armure_4",
+      "fiche": "armour.3.name"
+    },
+    {
+      "gmos": "armure_4_localisation",
+      "fiche": "armour.3.location"
+    },
+    {
+      "gmos": "armure_4_pa",
+      "fiche": "armour.3.ap"
+    },
+    {
+      "gmos": "armure_4_atouts",
+      "fiche": "armour.3.qualities"
+    },
+    {
+      "gmos": "armure_4_encombrement",
+      "fiche": "armour.3.encumbrance"
+    },
+    {
+      "gmos": "armure_5",
+      "fiche": "armour.4.name"
+    },
+    {
+      "gmos": "armure_5_localisation",
+      "fiche": "armour.4.location"
+    },
+    {
+      "gmos": "armure_5_pa",
+      "fiche": "armour.4.ap"
+    },
+    {
+      "gmos": "armure_5_atouts",
+      "fiche": "armour.4.qualities"
+    },
+    {
+      "gmos": "armure_5_encombrement",
+      "fiche": "armour.4.encumbrance"
+    },
+    {
+      "gmos": "mouvement",
+      "fiche": "movement.movement"
+    },
+    {
+      "gmos": "marche",
+      "fiche": "movement.walk"
+    },
+    {
+      "gmos": "course",
+      "fiche": "movement.run"
+    },
+    {
+      "gmos": "sort_1",
+      "fiche": "spells.0.name"
+    },
+    {
+      "gmos": "sort_1_ni",
+      "fiche": "spells.0.cn"
+    },
+    {
+      "gmos": "sort_1_portee",
+      "fiche": "spells.0.range"
+    },
+    {
+      "gmos": "sort_1_cible",
+      "fiche": "spells.0.target"
+    },
+    {
+      "gmos": "sort_1_duree",
+      "fiche": "spells.0.duration"
+    },
+    {
+      "gmos": "sort_1_effets",
+      "fiche": "spells.0.effects"
+    },
+    {
+      "gmos": "sort_2",
+      "fiche": "spells.1.name"
+    },
+    {
+      "gmos": "sort_2_ni",
+      "fiche": "spells.1.cn"
+    },
+    {
+      "gmos": "sort_2_portee",
+      "fiche": "spells.1.range"
+    },
+    {
+      "gmos": "sort_2_cible",
+      "fiche": "spells.1.target"
+    },
+    {
+      "gmos": "sort_2_duree",
+      "fiche": "spells.1.duration"
+    },
+    {
+      "gmos": "sort_2_effets",
+      "fiche": "spells.1.effects"
+    },
+    {
+      "gmos": "sort_3",
+      "fiche": "spells.2.name"
+    },
+    {
+      "gmos": "sort_3_ni",
+      "fiche": "spells.2.cn"
+    },
+    {
+      "gmos": "sort_3_portee",
+      "fiche": "spells.2.range"
+    },
+    {
+      "gmos": "sort_3_cible",
+      "fiche": "spells.2.target"
+    },
+    {
+      "gmos": "sort_3_duree",
+      "fiche": "spells.2.duration"
+    },
+    {
+      "gmos": "sort_3_effets",
+      "fiche": "spells.2.effects"
+    },
+    {
+      "gmos": "sort_4",
+      "fiche": "spells.3.name"
+    },
+    {
+      "gmos": "sort_4_ni",
+      "fiche": "spells.3.cn"
+    },
+    {
+      "gmos": "sort_4_portee",
+      "fiche": "spells.3.range"
+    },
+    {
+      "gmos": "sort_4_cible",
+      "fiche": "spells.3.target"
+    },
+    {
+      "gmos": "sort_4_duree",
+      "fiche": "spells.3.duration"
+    },
+    {
+      "gmos": "sort_4_effets",
+      "fiche": "spells.3.effects"
+    },
+    {
+      "gmos": "sort_5",
+      "fiche": "spells.4.name"
+    },
+    {
+      "gmos": "sort_5_ni",
+      "fiche": "spells.4.cn"
+    },
+    {
+      "gmos": "sort_5_portee",
+      "fiche": "spells.4.range"
+    },
+    {
+      "gmos": "sort_5_cible",
+      "fiche": "spells.4.target"
+    },
+    {
+      "gmos": "sort_5_duree",
+      "fiche": "spells.4.duration"
+    },
+    {
+      "gmos": "sort_5_effets",
+      "fiche": "spells.4.effects"
+    },
+    {
+      "gmos": "sort_6",
+      "fiche": "spells.5.name"
+    },
+    {
+      "gmos": "sort_6_ni",
+      "fiche": "spells.5.cn"
+    },
+    {
+      "gmos": "sort_6_portee",
+      "fiche": "spells.5.range"
+    },
+    {
+      "gmos": "sort_6_cible",
+      "fiche": "spells.5.target"
+    },
+    {
+      "gmos": "sort_6_duree",
+      "fiche": "spells.5.duration"
+    },
+    {
+      "gmos": "sort_6_effets",
+      "fiche": "spells.5.effects"
+    },
+    {
+      "gmos": "sort_7",
+      "fiche": "spells.6.name"
+    },
+    {
+      "gmos": "sort_7_ni",
+      "fiche": "spells.6.cn"
+    },
+    {
+      "gmos": "sort_7_portee",
+      "fiche": "spells.6.range"
+    },
+    {
+      "gmos": "sort_7_cible",
+      "fiche": "spells.6.target"
+    },
+    {
+      "gmos": "sort_7_duree",
+      "fiche": "spells.6.duration"
+    },
+    {
+      "gmos": "sort_7_effets",
+      "fiche": "spells.6.effects"
+    },
+    {
+      "gmos": "sort_8",
+      "fiche": "spells.7.name"
+    },
+    {
+      "gmos": "sort_8_ni",
+      "fiche": "spells.7.cn"
+    },
+    {
+      "gmos": "sort_8_portee",
+      "fiche": "spells.7.range"
+    },
+    {
+      "gmos": "sort_8_cible",
+      "fiche": "spells.7.target"
+    },
+    {
+      "gmos": "sort_8_duree",
+      "fiche": "spells.7.duration"
+    },
+    {
+      "gmos": "sort_8_effets",
+      "fiche": "spells.7.effects"
+    },
+    {
+      "gmos": "psychologie",
+      "fiche": "profile.psychology"
+    },
+    {
+      "gmos": "mutation",
+      "fiche": "profile.corruption_mutation"
+    },
+    {
+      "gmos": "actuelle",
+      "fiche": "experience.current"
+    },
+    {
+      "gmos": "depensee",
+      "fiche": "experience.spent"
+    },
+    {
+      "gmos": "totale",
+      "fiche": "experience.total"
+    },
+    {
+      "gmos": "capacite_combat_initiale",
+      "fiche": "attributes.weapon_skill.initial"
+    },
+    {
+      "gmos": "capacite_combat_augmentations",
+      "fiche": "attributes.weapon_skill.advances"
+    },
+    {
+      "gmos": "capacite_tir_initiale",
+      "fiche": "attributes.ballistic_skill.initial"
+    },
+    {
+      "gmos": "capacite_tir_augmentations",
+      "fiche": "attributes.ballistic_skill.advances"
+    },
+    {
+      "gmos": "force_initiale",
+      "fiche": "attributes.strength.initial"
+    },
+    {
+      "gmos": "force_augmentations",
+      "fiche": "attributes.strength.advances"
+    },
+    {
+      "gmos": "endurance_initiale",
+      "fiche": "attributes.toughness.initial"
+    },
+    {
+      "gmos": "endurance_augmentations",
+      "fiche": "attributes.toughness.advances"
+    },
+    {
+      "gmos": "initiative_initiale",
+      "fiche": "attributes.initiative.initial"
+    },
+    {
+      "gmos": "initiative_augmentations",
+      "fiche": "attributes.initiative.advances"
+    },
+    {
+      "gmos": "agilite_initiale",
+      "fiche": "attributes.agility.initial"
+    },
+    {
+      "gmos": "agilite_augmentations",
+      "fiche": "attributes.agility.advances"
+    },
+    {
+      "gmos": "dexterite_initiale",
+      "fiche": "attributes.dexterity.initial"
+    },
+    {
+      "gmos": "dexterite_augmentations",
+      "fiche": "attributes.dexterity.advances"
+    },
+    {
+      "gmos": "intelligence_initiale",
+      "fiche": "attributes.intelligence.initial"
+    },
+    {
+      "gmos": "intelligence_augmentations",
+      "fiche": "attributes.intelligence.advances"
+    },
+    {
+      "gmos": "force_mentale_initiale",
+      "fiche": "attributes.willpower.initial"
+    },
+    {
+      "gmos": "force_mentale_augmentations",
+      "fiche": "attributes.willpower.advances"
+    },
+    {
+      "gmos": "sociabilite_initiale",
+      "fiche": "attributes.fellowship.initial"
+    },
+    {
+      "gmos": "sociabilite_augmentations",
+      "fiche": "attributes.fellowship.advances"
+    },
+    {
+      "gmos": "ambitions",
+      "fiche": "ambitions.short_term"
+    },
+    {
+      "gmos": "ambition_longue",
+      "fiche": "ambitions.long_term"
+    },
+    {
+      "gmos": "groupe",
+      "fiche": "group.name"
+    },
+    {
+      "gmos": "groupe_court",
+      "fiche": "group.short_term"
+    },
+    {
+      "gmos": "groupe_long",
+      "fiche": "group.long_term"
+    },
+    {
+      "gmos": "groupe_membres",
+      "fiche": "group.members"
+    },
+    {
+      "gmos": "richesse_or",
+      "fiche": "wealth.gold"
+    },
+    {
+      "gmos": "richesse_argent",
+      "fiche": "wealth.silver"
+    },
+    {
+      "gmos": "richesse_cuivre",
+      "fiche": "wealth.brass"
+    },
+    {
+      "gmos": "encombrement",
+      "fiche": "encumbrance.total"
+    },
+    {
+      "gmos": "encombrement_maximum",
+      "fiche": "encumbrance.maximum"
+    },
+    {
+      "gmos": "encombrement_armes",
+      "fiche": "encumbrance.weapons"
+    },
+    {
+      "gmos": "encombrement_armure",
+      "fiche": "encumbrance.armour"
+    },
+    {
+      "gmos": "encombrement_possessions",
+      "fiche": "encumbrance.possessions"
+    },
+    {
+      "gmos": "possession_1",
+      "fiche": "possessions.0.name"
+    },
+    {
+      "gmos": "possession_1_encombrement",
+      "fiche": "possessions.0.encumbrance"
+    },
+    {
+      "gmos": "possession_2",
+      "fiche": "possessions.1.name"
+    },
+    {
+      "gmos": "possession_2_encombrement",
+      "fiche": "possessions.1.encumbrance"
+    },
+    {
+      "gmos": "possession_3",
+      "fiche": "possessions.2.name"
+    },
+    {
+      "gmos": "possession_3_encombrement",
+      "fiche": "possessions.2.encumbrance"
+    },
+    {
+      "gmos": "possession_4",
+      "fiche": "possessions.3.name"
+    },
+    {
+      "gmos": "possession_4_encombrement",
+      "fiche": "possessions.3.encumbrance"
+    },
+    {
+      "gmos": "possession_5",
+      "fiche": "possessions.4.name"
+    },
+    {
+      "gmos": "possession_5_encombrement",
+      "fiche": "possessions.4.encumbrance"
+    },
+    {
+      "gmos": "possession_6",
+      "fiche": "possessions.5.name"
+    },
+    {
+      "gmos": "possession_6_encombrement",
+      "fiche": "possessions.5.encumbrance"
+    },
+    {
+      "gmos": "possession_7",
+      "fiche": "possessions.6.name"
+    },
+    {
+      "gmos": "possession_7_encombrement",
+      "fiche": "possessions.6.encumbrance"
+    },
+    {
+      "gmos": "possession_8",
+      "fiche": "possessions.7.name"
+    },
+    {
+      "gmos": "possession_8_encombrement",
+      "fiche": "possessions.7.encumbrance"
+    },
+    {
+      "gmos": "possession_9",
+      "fiche": "possessions.8.name"
+    },
+    {
+      "gmos": "possession_9_encombrement",
+      "fiche": "possessions.8.encumbrance"
+    },
+    {
+      "gmos": "possession_10",
+      "fiche": "possessions.9.name"
+    },
+    {
+      "gmos": "possession_10_encombrement",
+      "fiche": "possessions.9.encumbrance"
+    },
+    {
+      "gmos": "possession_11",
+      "fiche": "possessions.10.name"
+    },
+    {
+      "gmos": "possession_11_encombrement",
+      "fiche": "possessions.10.encumbrance"
+    },
+    {
+      "gmos": "possession_12",
+      "fiche": "possessions.11.name"
+    },
+    {
+      "gmos": "possession_12_encombrement",
+      "fiche": "possessions.11.encumbrance"
+    },
+    {
+      "gmos": "possession_13",
+      "fiche": "possessions.12.name"
+    },
+    {
+      "gmos": "possession_13_encombrement",
+      "fiche": "possessions.12.encumbrance"
+    },
+    {
+      "gmos": "possession_14",
+      "fiche": "possessions.13.name"
+    },
+    {
+      "gmos": "possession_14_encombrement",
+      "fiche": "possessions.13.encumbrance"
+    }
+  ],
+  "absents": [
+    {
+      "fiche": "skills.art.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.art.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.athletics.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.athletics.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.cool.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.cool.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.charm.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.charm.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.ride.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.ride.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.leadership.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.leadership.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.drive.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.drive.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.melee_basic.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.melee_basic.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.melee.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.melee.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.stealth.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.stealth.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.entertain.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.entertain.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.animal_training.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.animal_training.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.climb.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.climb.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.dodge.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.dodge.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.intimidate.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.intimidate.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.intuition.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.intuition.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.haggle.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.haggle.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.outdoor_orientation.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.outdoor_orientation.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.gamble.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.gamble.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.perception.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.perception.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.gossip.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.gossip.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.row.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.row.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.endurance.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.endurance.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.consume_alcohol.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.consume_alcohol.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.bribery.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.bribery.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.outdoor_survival.attribute",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.outdoor_survival.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.0.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.1.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.2.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.3.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.4.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.5.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.6.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.7.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.8.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.9.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.10.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.11.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "skills.advanced.12.total",
+      "pourquoi": "Calculé par GM-OS au moment du Test : Caractéristique + Augmentations (p. 117). La case reste à remplir à la main sur la feuille."
+    },
+    {
+      "fiche": "wounds.strength_bonus",
+      "pourquoi": "Un terme des Points de Blessure, que GM-OS calcule depuis les Caractéristiques (p. 33). La case reste à remplir à la main."
+    },
+    {
+      "fiche": "wounds.double_toughness_bonus",
+      "pourquoi": "Un terme des Points de Blessure, que GM-OS calcule depuis les Caractéristiques (p. 33). La case reste à remplir à la main."
+    },
+    {
+      "fiche": "wounds.willpower_bonus",
+      "pourquoi": "Un terme des Points de Blessure, que GM-OS calcule depuis les Caractéristiques (p. 33). La case reste à remplir à la main."
+    }
+  ]
+}

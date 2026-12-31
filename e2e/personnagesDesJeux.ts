@@ -377,4 +377,27 @@ export const PERSONNAGES_DES_JEUX: PersonnageDeDemonstration[] = [
         reserves: { jauge_intrigue_heros: 3, jauge_intrigue_meneur: 2, carte_cliffhanger: 1 },
         composantes: ['trait_action'],
     },
+    {
+        /*
+          Warhammer 4 (2026-12-31, pilote 2.0.0) : une garde de rivière fictive. Les Compétences portent
+          leurs Augmentations ; 14 Points de Blessure = BF 3 + 2 × BE 4 + BFM 3 (p. 33).
+        */
+        corpusId: 'warhammer', slug: 'warhammer', personnage: 'Greta Holz',
+        sheetData: {
+            nom: 'Greta Holz', race: 'Humaine', classe: 'Riverains', carriere: 'Patrouilleur fluvial', niveau: '1', age: '27',
+            capacite_combat: 41, capacite_tir: 36, force: 35, endurance: 42, initiative: 38, agilite: 33, dexterite: 30,
+            intelligence: 31, force_mentale: 34, sociabilite: 29,
+            points_blessure: 14, destin: 2, chance: 2, resilience: 1, determination: 1, motivation: 'Le fleuve d’abord',
+            athletisme: 5, corps_a_corps_base: 10, esquive: 5, perception: 8, ramer: 10, resistance: 5, calme: 3,
+            competence_libre_1_nom: 'Projectiles (Arc)', competence_libre_1: 7,
+            competence_libre_2_nom: 'Natation', competence_libre_2: 5,
+            competence_libre_3_nom: 'Savoir (Reikland)', competence_libre_3: 3,
+            talent_1: 'Poigne solide', talent_1_niveau: 1,
+            arme_1: 'Épée', arme_1_groupe: 'Base', arme_1_portee: 'Moyenne', arme_1_degats: '+BF +4', arme_1_encombrement: 1,
+            arme_2: 'Arc', arme_2_groupe: 'Arc', arme_2_portee: '50', arme_2_degats: '+BF +3', arme_2_encombrement: 2,
+            corps: 1, bras_droit: 1, bras_gauche: 1, armure_1: 'Gilet de cuir', armure_1_localisation: 'Bras, corps', armure_1_pa: 1,
+            mouvement: 4, marche: 8, course: 16, ambitions: 'Retrouver la barge volée de son oncle',
+        },
+        composantes: ['ramer'],
+    },
 ];

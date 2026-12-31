@@ -15,6 +15,7 @@ import { iconeValide } from '../../../theme/iconesDesChamps';
 import { NOMS_D_ICONES } from '../../../theme/contratDuTheme';
 import { champsDUneFormule, clefDeChamp } from '../../combat/logic/SanteDuCombattant';
 import { ZONES_DE_WARHAMMER } from '../../dice/systemes/degatsDeWarhammer';
+import { CODES_DES_CARACTERISTIQUES } from '../../dice/systemes/competencesDeWarhammer';
 import { CLES_DES_RESERVES, NOMS_DES_RESERVES } from '../../dice/systemes/reservesDeWarhammer';
 import { FONCTIONS_DES_FORMULES } from '../../combat/logic/CombatRules';
 import { lireUniteDuJeu } from '../../map/echelle/echelle';
@@ -1432,6 +1433,17 @@ export function controlerLePilote(
                 erreur('jet.warhammer.competences', `« ${champ} » dépend de « ${competence?.caracteristique ?? '—'} », qui n’est pas une des Caractéristiques déclarées.`);
             }
         }
+        // T9 : une ligne libre se lit sur le nom que le joueur y écrit ; il faut savoir où, et vers quel champ aller.
+        const lignes = Object.entries(wh.lignes ?? {});
+        for (const [champ, ligne] of lignes) {
+            for (const lu of [champ, ligne?.nom, ...(ligne?.caracteristique ? [ligne.caracteristique] : [])]) {
+                if (!lu || !tousLesChamps.has(lu)) erreur('jet.warhammer.lignes', `La ligne libre « ${champ} » lit « ${lu ?? '—'} », absent de la fiche.`);
+            }
+        }
+        if (lignes.length > 0) {
+            const perdus = CODES_DES_CARACTERISTIQUES.filter(code => !caracteristiques.has(wh.codes?.[code] ?? ''));
+            if (perdus.length) erreur('jet.warhammer.codes', `Les lignes libres ne savent pas où lire ${perdus.join(', ')} : « codes » relie chaque Caractéristique du livre à son champ.`);
+        }
         // T6 : un champ mal nommé ne porterait jamais de coup, sans que rien ne le dise.
         const declares = new Set([...caracteristiques, ...Object.keys(wh.competences ?? {})]);
         for (const cle of ['corpsACorps', 'projectiles', 'avantage'] as const) {
@@ -1460,7 +1472,7 @@ export function controlerLePilote(
         // Ce que le menu proposerait sans que le bloc sache le lire ; les lignes libres comptent comme nommées.
         const nommees = Object.fromEntries(sections.flatMap(s => s.fields ?? []).flatMap(f => (f.libelleSur ? [[f.libelleSur, 'x']] : [])));
         const muets = composantesWH.flatMap(c => champsProposes(c, sections, nommees))
-            .map(c => c.id).filter(id => !caracteristiques.has(id) && !wh.competences?.[id]);
+            .map(c => c.id).filter(id => !caracteristiques.has(id) && !wh.competences?.[id] && !wh.lignes?.[id]);
         if (muets.length > 0) {
             erreur('jet.warhammer.competences', `Le menu du jet propose ${muets.slice(0, 6).map(id => `« ${id} »`).join(', ')}${muets.length > 6 ? ` et ${muets.length - 6} autres` : ''}, ni Caractéristique ni Compétence déclarée : le jet se ferait sous ce seul nombre. Les déclarer, ou les écarter avec « motif ».`);
         }

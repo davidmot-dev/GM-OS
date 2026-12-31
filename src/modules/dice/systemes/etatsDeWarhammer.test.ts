@@ -46,8 +46,8 @@ describe('au Test', () => {
     });
 
     it('l’Avantage aide les Tests de combat et de psychologie, pas les autres (C15)', () => {
-        expect(['melee', 'arc', 'esquive', 'calme', 'athletisme', undefined].map(c => lAvantageAide(regle, c))).toEqual([true, true, true, true, false, false]);
-        expect([natureDuTest(regle, 'melee'), natureDuTest(regle, 'arc'), natureDuTest(regle, 'esquive')]).toEqual(['corps-a-corps', 'projectiles', null]);
-        expect(lAvantageAide({ caracteristiques: [] }, 'melee')).toBe(false);
+        expect(['melee', 'arc', 'esquive', 'calme', 'athletisme', undefined].map(c => lAvantageAide(regle, c, {}))).toEqual([true, true, true, true, false, false]);
+        expect([natureDuTest(regle, 'melee', {}), natureDuTest(regle, 'arc', {}), natureDuTest(regle, 'esquive', {})]).toEqual(['corps-a-corps', 'projectiles', null]);
+        expect(lAvantageAide({ caracteristiques: [] }, 'melee', {})).toBe(false);
     });
 });

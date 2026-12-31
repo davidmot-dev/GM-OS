@@ -1,0 +1,17 @@
+{
+  "combat": "icones/combat.svg",
+  "des": "icones/des.svg",
+  "forge": "icones/forge.svg",
+  "pj": "icones/pj.svg",
+  "pnj": "icones/pnj.svg",
+  "sante": "icones/sante.svg",
+  "initiative": "icones/initiative.svg",
+  "journal": "icones/journal.svg",
+  "nexus": "icones/nexus.svg",
+  "carte": "icones/carte.svg",
+  "lieu": "icones/lieu.svg",
+  "butin": "icones/butin.svg",
+  "indice": "icones/indice.svg",
+  "oracle": "icones/oracle.svg",
+  "horloge": "icones/horloge.svg"
+}

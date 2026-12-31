@@ -37,7 +37,7 @@ Une page par jeu : son pilote, son manuel, son guide des joueurs, son corpus, sa
 | [Torg Eternity](Torg.md) | `Torg-Eternity-2.1.0` |
 | [Traveller](Traveller.md) | `Traveller-2.4.0` |
 | [Vampire La Mascarade V5](Vampire.md) | `Vampire-2.3.0` |
-| [Warhammer](Warhammer.md) | Références et extractions du livre de base |
+| [Warhammer](Warhammer.md) | `Warhammer-2.0.0` |
 | [Kult](Kult.md) | Références et extractions de Divinité Perdue |
 | [Shaan](Shaan.md) | Références et extractions du Manuel d’itinérance |
 

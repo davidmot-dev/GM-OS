@@ -104,6 +104,7 @@ const SCENES_DES_JEUX: Record<string, (c: ContexteDeScene) => Promise<void>> = {
     'crime': c => scenesDeCrimes(c),
     'reves de dragons': c => sceneArchetypeRdd(c),
     'torg': c => scenesDeTorg(c),
+    'warhammer': c => scenesDeWarhammer(c),
 };
 
 const MISES_EN_SCENE: MiseEnScene[] = PERSONNAGES_DES_JEUX.map(p => ({ ...p, scenes: SCENES_DES_JEUX[p.corpusId] }));
@@ -282,6 +283,8 @@ for (const { mise, pilote } of JEUX) {
         if (mise.corpusId === 'vampire') test.setTimeout(240_000);
         // Traveller joue la santé, l'initiative, les radiations, les dégâts et les munitions (TRV-A6, 27/11).
         if (mise.corpusId === 'traveller') test.setTimeout(120_000);
+        // Warhammer (31/12) : un coup, puis la fiche HTML dans les deux sens.
+        if (mise.corpusId === 'warhammer') test.setTimeout(120_000);
         // Pendragon (03/12) : le tour de combat, le tir, la fiche HTML (un moteur de 53 Mo) et l'écurie.
         if (mise.corpusId === 'pendragon') test.setTimeout(240_000);
         // RuneQuest joue aussi la magie, l'inspiration et les cartes de la fiche depuis RQ-A6 (03/11).
@@ -386,7 +389,7 @@ for (const { mise, pilote } of JEUX) {
         const fenetre = await gmos.application.browserWindow(f);
         await fenetre.evaluate(w => w.setContentSize(1440, 1800));
         // Les cartes de Symbaroum et de Star Trek (2026-10-23) ont leurs propres prises : le jet se photographie seul.
-        const sansCartes = ['symbaroum', 'star-trek', 'dune'].includes(mise.corpusId)
+        const sansCartes = ['symbaroum', 'star-trek', 'dune', 'warhammer'].includes(mise.corpusId)
             ? await panneau.evaluateHandle(p => { const st = document.createElement('style'); st.textContent = '[data-panneau-de-jet] > [data-carte-du-jeu] { display: none !important; }'; p.ownerDocument.head.appendChild(st); return st; })
             : null;
         await photographier(panneau, `jeu-${mise.slug}-jet`);
@@ -1304,6 +1307,79 @@ async function scenesDArkeos(c: ContexteDeScene): Promise<void> {
     await expect(affrontement.locator('[data-touches-infligees]')).toContainText('Danger de Homme de main : 7');
     await photographierLePanneau(affrontement, 'jeu-arkeos-affrontement');
     await f.keyboard.press('Escape');
+}
+
+/**
+ * **Warhammer 4** (2026-12-31, « construis le pilote 2.0.0 et relie la fiche ») : le vrai pilote. Une
+ * ligne libre qui dit sa Caractéristique, un Test opposé et son coup, dés saisis (23 : bras droit), les
+ * réserves, puis la fiche HTML reliée — et une saisie qui en revient.
+ */
+async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
+    const f = gmos.fenetre;
+    const fenetre = await gmos.application.browserWindow(f);
+    const fiche = () => f.evaluate(id => (window as unknown as Fenetre).useSessionOSStore.getState()
+        .players.flatMap(p => p.characters).find(x => x.id === id)!.sheetData!, c.personnage);
+    await fenetre.evaluate(w => w.setContentSize(1440, 2200));
+    await f.evaluate(({ campagne, templateId, personnage }) => {
+        (window as unknown as Fenetre).useSessionOSStore.setState(s => ({ entities: [...s.entities, { id: 'demo-warhammer-pillard', type: 'npc',
+            name: 'Pillard', campaignId: campagne, templateId, sheetData: { capacite_combat: 35, agilite: 30, force: 30, endurance: 35, force_mentale: 30,
+                corps_a_corps_base: 5, points_blessure: 12, bras_droit: 1, arme_1: 'Hache', arme_1_degats: '+BF +4' } } as never] }));
+        const combat = (window as unknown as Fenetre).useCombatStore.getState();
+        combat.clearCombatants();
+        combat.addCombatant({ name: 'Greta Holz', init: 38, statuses: [], faction: 'player', isPlayer: true, sourcePlayerId: personnage, hp: 14, hpMax: 14 } as never);
+        combat.addCombatant({ name: 'Pillard', init: 30, statuses: [], faction: 'enemy', isPlayer: false, sourceEntityId: 'demo-warhammer-pillard', hp: 12, hpMax: 12 } as never);
+    }, { campagne: c.campagne, templateId: c.pilote.gameDriver.templateId, personnage: c.personnage });
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
+    const panneau = f.locator('[data-panneau-de-jet]').first();
+    await expect(panneau).toBeVisible({ timeout: 15_000 });
+    const etape = (nom: string) => panneau.locator(`section[aria-label="${nom}"]`);
+    const test_ = panneau.locator('select').first();
+
+    // « Projectiles (Arc) » : le nom de la ligne dit la Capacité de Tir ; aucune colonne à remplir.
+    await test_.selectOption('competence_libre_1');
+    await expect(panneau.locator('[data-score-warhammer]')).toHaveText('Capacité de Tir 36 + 7 Augmentations = 43');
+    await photographier(etape('Composer'), 'jeu-warhammer-ligne-libre');
+
+    // Le Test opposé, au Corps à corps, et le coup : 23 contre 51, le bras droit.
+    await test_.selectOption('corps_a_corps_base');
+    await panneau.getByRole('button', { name: /^Intermédiaire/ }).click();
+    await panneau.getByLabel('Test opposé à').selectOption({ label: 'Pillard' });
+    await panneau.getByLabel('Son Test').selectOption('corps_a_corps_base');
+    await panneau.getByLabel(/Dé déjà lancé/).fill('23');
+    await photographier(etape('Préparer'), 'jeu-warhammer-preparation');
+    await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+    await panneau.getByRole('button', { name: 'Saisir le dé' }).click();
+    await panneau.getByLabel('Dé de Pillard').fill('61');
+    await panneau.getByRole('button', { name: 'Poser' }).click();
+    await expect(panneau.locator('[data-zone-warhammer]')).toHaveText('Bras droit');
+    await photographier(etape('Résultat'), 'jeu-warhammer-coup');
+    await panneau.getByRole('button', { name: 'Porter le coup' }).click();
+    await expect(panneau.getByText('Le coup est porté.')).toBeVisible();
+
+    const reserves = panneau.locator('[data-carte-du-jeu="reserves-warhammer"]');
+    await photographier(reserves, 'jeu-warhammer-reserves');
+    await fenetre.evaluate(w => w.setContentSize(1440, 900));
+
+    // La fiche HTML, reliée ; puis une saisie qui revient dans GM-OS.
+    await ongletDeLaFiche(f, 'Fiche du jeu');
+    const creer = f.getByRole('button', { name: /Créer une fiche pour/ });
+    await expect(creer).toBeEnabled({ timeout: 15_000 });
+    await creer.click();
+    const html = f.frameLocator('iframe').first();
+    const cle = (k: string) => html.locator(`[data-key="${k}"]`).first();
+    await expect(cle('identity.name')).toHaveValue('Greta Holz', { timeout: 30_000 });
+    await expect(cle('attributes.weapon_skill.current')).toHaveValue('41');
+    await expect(cle('skills.melee_basic.advances')).toHaveValue('10');
+    await expect(cle('skills.advanced.0.name')).toHaveValue('Projectiles (Arc)');
+    await f.waitForTimeout(1_000);
+    await photographier(f.locator('body'), 'jeu-warhammer-fiche');
+    await cle('skills.athletics.advances').fill('12');
+    await cle('skills.athletics.advances').blur();
+    await expect.poll(async () => Number((await fiche()).athletisme), { timeout: 15_000 }).toBe(12);
+    await html.getByRole('combobox').first().selectOption({ index: 1 });
+    await expect(cle('weapons.0.name')).toHaveValue('Épée');
+    await f.waitForTimeout(1_000);
+    await photographier(f.locator('body'), 'jeu-warhammer-fiche-2');
 }
 
 /**

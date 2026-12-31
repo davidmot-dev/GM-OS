@@ -812,10 +812,10 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
       telle quelle sur la tablette, États compris.
     */
     const champWarhammer = choix[descripteur.seuil?.[0]?.id ?? ''];
-    const natureWarhammer = regleWarhammer ? natureDuTest(regleWarhammer, champWarhammer) : null;
+    const natureWarhammer = regleWarhammer ? natureDuTest(regleWarhammer, champWarhammer, valeurs) : null;
     const combattantWarhammer = useCombatStore(s => (regleWarhammer && personnageId
         ? s.combatants.find(c => [c.id, c.sourcePlayerId, c.sourceEntityId].includes(personnageId)) : undefined));
-    const avantageDuPlateau = regleWarhammer && lAvantageAide(regleWarhammer, champWarhammer) ? combattantWarhammer?.warhammer?.avantage ?? 0 : 0;
+    const avantageDuPlateau = regleWarhammer && lAvantageAide(regleWarhammer, champWarhammer, valeurs) ? combattantWarhammer?.warhammer?.avantage ?? 0 : 0;
     const [choixSaisiWarhammer, setChoixSaisiWarhammer] = useState<ChoixDeWarhammer>(() => compositionInitiale?.warhammer ?? CHOIX_DE_WARHAMMER);
     const [avantageSaisi, setAvantageSaisi] = useState<{ valeur: number; plateau: number } | null>(() =>
         (compositionInitiale?.warhammer ? { valeur: compositionInitiale.warhammer.avantage, plateau: avantageDuPlateau } : null));
@@ -2496,8 +2496,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 ...(bonusDRWarhammer ? { bonusDR: bonusDRWarhammer } : {}), ...(armeWarhammer ? { arme: armeWarhammer } : {}) };
             const deDuSecond = second && !adverse?.pj ? DiceEngine.roll(100) : null;
             // Le coup (T6) : l'un des deux Tests en porte un, et une cible est nommée.
-            const natureAdverse = second && adversaireWarhammer.champ ? natureDuTest(regleWarhammer, adversaireWarhammer.champ) : null;
-            const nature = natureDuTest(regleWarhammer, calcul.champ);
+            const natureAdverse = second && adversaireWarhammer.champ ? natureDuTest(regleWarhammer, adversaireWarhammer.champ, adverse?.valeurs ?? {}) : null;
+            const nature = natureDuTest(regleWarhammer, calcul.champ, valeurs);
             const coup = !pourLesJoueurs && adversaireWarhammer.cle && (nature || natureAdverse) ? {
                 premier: { nom: premier.nom, valeurs, nature, ...(combattantWarhammer ? { combattant: combattantWarhammer.id } : {}) },
                 second: { nom: adverse?.nom ?? 'Adversaire', valeurs: adverse?.valeurs ?? {}, nature: natureAdverse, ...(adverse?.combattant ? { combattant: adverse.combattant } : {}) },

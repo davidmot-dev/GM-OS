@@ -115,6 +115,11 @@ describe('la santé de départ, lue sur la fiche', () => {
 
     it('arrondit au supérieur : un demi point de vie n\'existe nulle part', () => {
         expect(santeDeDepart('force / 2', fiche({ force: 5 }))).toBe(3);
+        // Warhammer, p. 33 : BF + (2 × BE) + BFM, le Bonus étant le chiffre des dizaines (31/12/2026).
+        const blessures = 'force // 10 * (1 - petit) + 2 * (endurance // 10) + force_mentale // 10 + dur_a_cuire';
+        expect(santeDeDepart(blessures, fiche({ force: 39, endurance: 38, force_mentale: 31, petit: 0, dur_a_cuire: 3 }))).toBe(15);
+        expect(santeDeDepart(blessures, fiche({ force: 39, endurance: 38, force_mentale: 31, petit: 1, dur_a_cuire: 0 }))).toBe(9);
+        expect(santeDeDepart('force // 0', fiche({ force: 5 }))).toBeNull();
     });
 
     it('jamais en dessous de un — un personnage ne naît pas hors de combat', () => {

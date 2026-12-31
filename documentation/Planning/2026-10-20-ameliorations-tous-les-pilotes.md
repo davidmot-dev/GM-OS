@@ -183,6 +183,7 @@ Avant toute modification du code applicatif, vérifier avec David que GM-OS est 
 | [Symbaroum](#symbaroum) | 🟢 12 · 🟠 0 · 🔴 0 | **12/12 (§ 349) : portées du pilote 2.1.0 livrées et réimportées le 12/12, essai validé par David le 20/12/2026.** **Testé et confirmé par David le 04/12/2026 :** lots livrés et correctifs de novembre, y compris Combat-OS. **24/11 (§ 273), essai confirmé le 04/12/2026 :** le cockpit suit l'Endurance écrite sur la fiche (`hpQuiSuitLaFiche`). Audit du livre et de l'export corrigé ; jet corrigé et page du manuel livrés (registre § 145) ; **S1 à S4 livrés le 22/10** (§ 149, 150, 155), essai de David validé ; **S0, S2 et S5 à S9 livrés le 23/10** (§ 166), pilote 2.0.0 ; [clip des mécanismes (2 min 44)](../../output/clips/symbaroum-mecanismes-et-outils.mp4) livré le 06/11 (§222)| Aucun essai fonctionnel restant pour ces lots (confirmation de David le 04/12/2026). Recettes exhaustives, corpus et arbitrages manuels : suivis distincts. |
 | [Torg Eternity](#torg-eternity) | 🟢 7 · 🟠 0 · 🔴 0 | **12/12 (§ 349) : portées du pilote 2.1.0 livrées et réimportées le 12/12, essai validé par David le 20/12/2026.** **Testé et confirmé par David le 04/12/2026 :** lots livrés et correctifs de novembre, y compris Combat-OS. **24/11 (§ 274), essai confirmé le 04/12/2026 :** pendant une séance, Fin de scène, Fin d'Acte et Cartes de Cosm ne servent que les héros ajoutés à la séance ; les autres sont nommés, leur main intacte. TORG-A0 à A4 et fiche validés ; clip vérifié ; campagne de recette complète livrée le 08/11, douze séances et 63 cas humains NON TESTÉS ; dix faces Destin disponibles après l’ajout de David| Aucun essai fonctionnel restant pour ces lots (confirmation de David le 04/12/2026). Recettes exhaustives, corpus et arbitrages manuels : suivis distincts. |
 | [Arkeos Adventures](#arkeos-adventures) | 🟢 10 · 🟠 1 · 🔴 0 | **17/12 : pilote 2.0.0 fini** (registre § 360) : `jet.arkeos`, la mise d'Audace contre le Danger sans dé, la Fortune au-delà de la moitié, Touches et Baraka écrites sur la fiche ; fiche HTML intégrée au moteur (35) et reliée sur ses 45 clés ; deux gardes neuves dans `controlerLePilote`. Corpus relu 20/20 (§ 359). **18/12 : pilote 2.1.0** (§ 361) : « Affronter » dans Combat-OS (l'adversaire est un Danger), l'Archétype pose les Traits, le Souvenir retire son point d'Intrigue, l'étape s'appelle « Miser », une mise au-delà de l'Audace disponible est refusée (LIM-01 de la recette de Codex). **Recette 2.1.0 refaite le 18/12 (§ 362)** : 142/142 contrôles passent, 71 cas humains NON TESTÉ et dix ateliers. **Vidéo livrée le 18/12 (§ 363)** : 17 min 41 s, six chapitres, combat complet et reprise locale filmés. | ✅ **2.1.0 réimporté et essayé par David le 18/12** : Archétype, Souvenir utile, « Affronter » (« c'est bon, les trois gestes marchent »). **Mise risquée (Fortune) et fiche HTML : essai validé par David le 20/12/2026.** Reste la recette de Codex (§ 362), 71 cas humains NON TESTÉ. Captures refaites le 18/12. Vidéo : 48 cartes et dix témoins finaux examinés ; visionnage humain continu et confort non évalués. |
+| [Warhammer](#warhammer) | 🟢 0 · 🟠 6 · 🔴 3 | **31/12 : pilote 2.0.0 livré** (registre § 386) : le d100 et ses Degrés de Réussite, le Test opposé, le coup par zone avec Atouts d'arme, l'Avantage et les États au plateau, Chance, Destin, Détermination et Résilience ; fiche HTML reliée (moteur 36) ; corpus relu contre le livre et l'errata | **Essai de David**, puis le second chantier : magie, prières, Corruption |
 | [Within](#within) | ⏸️ en suspens | Pilote retiré par David (24/10) ; rien à faire tant qu'il ne revient pas | Si le jeu revient : livre, corpus, configuration mécanique vérifiable |
 
 ## Arkeos Adventures
@@ -1930,6 +1931,32 @@ la recette automatique (`outils/campagnes-de-recette/vampire*.mjs`, `vampire.tes
 Les différences des sources sont conservées : « Puissance » p. 268 au sommaire, p. 269 à l'index ;
 « Travail d’équipe » p. 222 et « Excunt » p. 296 dans l'index, sans correction conjecturale.
 *17/11 : le pilote a été examiné et fini, le corpus relu en entier (24/24, `inventaire-des-mecaniques.md` compris) — voir le bloc « Pilote 2.0.0 » ci-dessus.*
+
+## Warhammer
+
+🟠 **31/12/2026 — pilote 2.0.0 (registre § 386) : livré, essai de David attendu.** David : « oui, construis le
+pilote 2.0.0 et relie la fiche ». `Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver`, construit par
+`outils/warhammer/finir_warhammer.mjs` depuis l'export `Warhammer_driver_gmos_1798675884019`, même
+identifiant, à réimporter avec **Remplacer**.
+
+**Référence :** [manuel](../User%20Guides/54-Jeu-Warhammer.md), [guide des joueurs](../Player%20Guides/10-Jeu-Warhammer.md),
+[spécification](2026-12-30-warhammer-jet-et-combat.md) ; registre § 386 et § 387. *Livre de base*, PDF = imprimée + 2.
+
+| État | Amélioration | Détail |
+| --- | --- | --- |
+| 🟠 P0 | Le Test et ses Degrés de Réussite | **Livré le 31/12** : `jet.warhammer` ; la Caractéristique s'ajoute aux Augmentations, sept difficultés, Avantage, Soutien (p. 118, 149-155). Le pilote forgé ne lançait rien. Essai de David attendu |
+| 🟠 P1 | Le Test opposé et le coup | **Livré** : zone au dé inversé, Dégâts, armure de la zone, Blessure critique et Oups !, « Porter le coup » (p. 159-174). Essai de David attendu |
+| 🟠 P1 | Les Atouts et Défauts d'arme | **Livré** : dix comptés, les autres rappelés (p. 296-299). Essai de David attendu |
+| 🟠 P1 | L'Avantage, les États, la fin du Round | **Livré** : sur la carte de Combat-OS (p. 164-169). Essai de David attendu |
+| 🟠 P1 | Chance, Destin, Détermination, Résilience | **Livré** : au poste et sur la tablette (p. 170-172). Essai de David attendu |
+| 🟠 P1 | La fiche HTML reliée, les lignes libres, les portées | **Livré le 31/12** : 325 clés sur 393, le reste étant des totaux ; portées de l'arme (p. 297). Essai de David attendu |
+| 🔴 P1 | La magie et les prières | Hors de la première étape, décision de David du 30/12 : second chantier (p. 217-237) |
+| 🔴 P2 | La Corruption et les mutations | Les points se notent, rien ne se teste seul (p. 182) |
+| 🔴 P3 | Combat monté, Empoignade, localisation des créatures non humaines | Hors champ de la première étape |
+
+**Cas témoin :** dé 23 contre 51, dé adverse 61 contre 40 : DR 5, bras droit, épée 7 + 5 − 3 − 1 = 8 Points de Blessure.
+
+**À auditer :** aucun bestiaire ni catalogue d'équipement n'est relié à ce pilote.
 
 ## Within
 

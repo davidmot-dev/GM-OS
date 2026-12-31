@@ -1,0 +1,90 @@
+# 🐀 Warhammer — la tablette du joueur
+
+> **Pilote :** Warhammer 2.0.0. Les gestes communs à tous les jeux sont dans
+> [La tablette du joueur](./01-La-tablette-du-joueur.md). Le détail des règles, côté meneur :
+> [guide Warhammer](../User%20Guides/54-Jeu-Warhammer.md).
+
+## En bref
+
+| Sur votre tablette | Pour Warhammer |
+| :--- | :--- |
+| **Fiche** | Vue synthétique, **Lancer un test**, **Ma fiche** (la feuille de personnage du jeu) |
+| **Le jet** | Un **d100** : faites la valeur affichée, ou moins |
+| **Après le jet** | Les **DR** (Degrés de Réussite), et votre **Chance** pour relancer ou gagner un DR |
+| **Vos réserves** | Chance, Destin, Détermination, Résilience, sous le jet |
+| **Modules du jeu** | Aucun |
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![La vue synthétique de Greta Holz sur la tablette](captures/jeu-warhammer-tablette-synthese.jpg) | ![Ma fiche : la feuille de personnage de Greta Holz sur la tablette](captures/jeu-warhammer-tablette-ma-fiche.jpg) |
+| *Vue synthétique* | *Ma fiche* |
+
+---
+
+## Lancer un test
+
+Fiche › **Lancer un test**. Si le Meneur vous demande un jet, une bannière l'ouvre déjà réglé.
+
+1. **Composer** : la Compétence ou la Caractéristique. La tablette additionne elle-même la Caractéristique
+   et vos Augmentations. Une Compétence Avancée où vous n'avez aucune Augmentation n'est pas proposée.
+2. **Préparer** : la difficulté annoncée par le Meneur et le **Soutien** de vos compagnons (un point par
+   personnage qui aide). Avec une arme à Atouts, choisissez-la ici. Pendant un combat, votre **Avantage** et
+   vos États comptent d'office : n'ajoutez de l'Avantage que si le Meneur le dit, et cochez un État qui ne
+   vaut que dans certains cas.
+3. **Lancer**. Le grand nombre est la valeur à ne pas dépasser.
+
+De 01 à 05, vous réussissez toujours. De 96 à 00, vous échouez toujours.
+
+**Lire le résultat.** Plus le DR est haut, mieux c'est. Un DR 0 peut être un succès de justesse ou un échec
+de justesse : le mot en dessous le dit. Contre un adversaire, c'est le plus haut DR qui l'emporte.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le panneau de jet : Ramer, valeur 45](captures/jeu-warhammer-tablette-test.jpg) | ![Un 46 contre 45 : Échec Minime, et la Chance pour relancer](captures/jeu-warhammer-tablette-resultat.jpg) |
+| *Le Test préparé* | *Le résultat, et la Chance* |
+
+### La Chance, tout de suite après
+
+Sous le résultat, un point de Chance permet de :
+
+- **Relancer** un Test raté, une seule fois par Test ;
+- ajouter **+1 DR**, réussi ou raté.
+
+---
+
+## Vos quatre réserves
+
+- **Chance** : elle remonte au niveau de votre Destin en début de séance.
+- **Destin** : « Meurs un autre jour » vous garde en vie, hors de la rencontre ; « Comment ça a pu
+  rater ? » évite complètement les Dégâts. **Un point dépensé est perdu pour de bon.**
+- **Détermination** : tenir bon contre la Psychologie, ignorer vos blessures, retirer un État. Le Meneur
+  vous en rend un point quand vous suivez votre Motivation.
+- **Résilience** : refuser une mutation, ou choisir le résultat du dé. **Perdu pour de bon** aussi.
+
+Votre tablette compte les points et prévient le Meneur. L'effet, lui, se joue à la table.
+
+---
+
+## Remplir « Ma fiche »
+
+- Dans une Compétence, écrivez seulement la colonne **Aug**. La colonne **Comp**, le total, reste à votre
+  main : la tablette refait le calcul au moment du jet.
+- Dans les Compétences Groupées et Avancées, écrivez le nom complet : « Projectiles (Arc) », « Savoir
+  (Reikland) ». La tablette en déduit la Caractéristique.
+
+---
+
+## Ce que le Meneur garde
+
+- Le jet de l'adversaire et le verdict d'un **Test opposé**.
+- Le **coup** : la zone touchée, les Dégâts, l'armure, puis les Points de Blessure écrits sur les fiches.
+- L'**Avantage** des adversaires. Le vôtre s'affiche.
+- Les **jets cachés**.
+
+---
+
+*Page écrite le 2026-12-31 d'après le pilote 2.0.0 et les gardes `pourLesJoueurs` de `PanneauDeJet.tsx` ;
+captures du même jour par `e2e/capturesDesGuidesDesJoueurs.spec.ts` (tablette émulée 768 × 1024). Non
+essayée sur tablette réelle.*

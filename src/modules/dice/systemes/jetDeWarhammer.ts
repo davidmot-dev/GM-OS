@@ -6,6 +6,7 @@ import {
     type DifficulteDeWarhammer, type OppositionDeWarhammer, type OptionsDeWarhammer, type TestDeWarhammer,
 } from './warhammer';
 import { bonusDePrecision, drDeLArme, lireLArmeDuTest, type ArmeDuTest } from './atoutsDeWarhammer';
+import { competenceDuLivre, lireLeCodeDeCaracteristique, type CodeDeCaracteristique } from './competencesDeWarhammer';
 import type { ReservesDeWarhammer } from './reservesDeWarhammer';
 
 /**
@@ -49,22 +50,48 @@ export interface RegleDeWarhammer {
      * « Tests de combat ou de psychologie » (p. 164).
      */
     combat?: { corpsACorps: string[]; projectiles?: string[]; avantage?: string[] };
+    /**
+     * **Les lignes libres de la feuille** (T9, 31/12/2026) : le champ des Augmentations, et ceux où le joueur
+     * écrit le nom et la Caractéristique. Le livre donne la Caractéristique d'après le nom ; écrite sur la
+     * ligne, elle passe avant. « Corps à corps (…) » et « Projectiles (…) » y portent un coup.
+     */
+    lignes?: Record<string, { nom: string; caracteristique?: string }>;
+    /** Quel champ porte chaque Caractéristique du livre ; nécessaire aux `lignes`. */
+    codes?: Partial<Record<CodeDeCaracteristique, string>>;
     /** Où la fiche tient la Chance, le Destin, la Détermination et la Résilience (T7, p. 170-172). */
     reserves?: ReservesDeWarhammer;
 }
 
 export type NatureDuTest = 'corps-a-corps' | 'projectiles';
 
+const texteDe = (brut: unknown): string => String(brut ?? '').trim();
+
+/** La Compétence d'une ligne libre ; `null` : ni son nom ni sa colonne ne disent la Caractéristique. */
+function competenceDeLaLigne(regle: RegleDeWarhammer, champ: string, valeurs: Record<string, unknown>): CompetenceDeWarhammer | null {
+    const ligne = regle.lignes?.[champ];
+    if (!ligne) return null;
+    const duLivre = competenceDuLivre(valeurs[ligne.nom]);
+    const code = (ligne.caracteristique && lireLeCodeDeCaracteristique(valeurs[ligne.caracteristique])) || duLivre?.caracteristique;
+    const caracteristique = code && regle.codes?.[code];
+    // Un nom hors du livre se tient pour Avancé : sans Augmentation, il ne se tente pas.
+    return caracteristique ? { caracteristique, avancee: duLivre?.avancee ?? true } : null;
+}
+
 /** Ce Test porte-t-il un coup, et comment ? `null` pour tous les autres. */
-export function natureDuTest(regle: RegleDeWarhammer, champ: string | undefined): NatureDuTest | null {
+export function natureDuTest(regle: RegleDeWarhammer, champ: string | undefined, valeurs: Record<string, unknown>): NatureDuTest | null {
     if (!champ) return null;
+    const ligne = regle.combat && regle.lignes?.[champ];
+    if (ligne) {
+        const nom = competenceDuLivre(valeurs[ligne.nom])?.nom;
+        return nom === 'Corps à corps' ? 'corps-a-corps' : nom === 'Projectiles' ? 'projectiles' : null;
+    }
     return regle.combat?.corpsACorps?.includes(champ) ? 'corps-a-corps'
         : regle.combat?.projectiles?.includes(champ) ? 'projectiles' : null;
 }
 
 /** L'Avantage du plateau s'ajoute-t-il à ce Test (p. 164) ? */
-export function lAvantageAide(regle: RegleDeWarhammer, champ: string | undefined): boolean {
-    return !!champ && (natureDuTest(regle, champ) !== null || !!regle.combat?.avantage?.includes(champ));
+export function lAvantageAide(regle: RegleDeWarhammer, champ: string | undefined, valeurs: Record<string, unknown>): boolean {
+    return !!champ && (natureDuTest(regle, champ, valeurs) !== null || !!regle.combat?.avantage?.includes(champ));
 }
 
 /** Ce que le meneur ou le joueur règle avant de lancer. */
@@ -176,7 +203,8 @@ function augmentationsDe(regle: RegleDeWarhammer, champ: string, caracteristique
 export function lireLeScore(
     regle: RegleDeWarhammer, champ: string, valeurs: Record<string, unknown>, noms: Record<string, string> = {},
 ): LectureDeWarhammer | null {
-    const nom = (id: string) => noms[id]?.trim() || id;
+    const ligne = regle.lignes?.[champ];
+    const nom = (id: string) => (ligne && id === champ && texteDe(valeurs[ligne.nom])) || noms[id]?.trim() || id;
 
     if (regle.caracteristiques?.includes(champ)) {
         const valeur = nombre(valeurs[champ]);
@@ -185,7 +213,10 @@ export function lireLeScore(
             : { champ, score: valeur, caracteristique: { champ, label: nom(champ), valeur } };
     }
 
-    const competence = regle.competences?.[champ];
+    const competence = ligne ? competenceDeLaLigne(regle, champ, valeurs) : regle.competences?.[champ];
+    if (ligne && !competence) {
+        return { champ, score: null, refus: `${nom(champ)} : écrire sa Caractéristique sur la ligne (CC, CT, F, E, I, Ag, Dex, Int, FM ou Soc).` };
+    }
     if (!competence) return null;
 
     const valeur = nombre(valeurs[competence.caracteristique]);
@@ -211,7 +242,7 @@ export function lireLeScore(
  * Caractéristique illisible ne cache rien : c'est au lancer de dire ce qui manque.
  */
 export function seProposeAuJet(regle: RegleDeWarhammer, champ: string, valeurs: Record<string, unknown>): boolean {
-    const competence = regle.competences?.[champ];
+    const competence = regle.lignes?.[champ] ? competenceDeLaLigne(regle, champ, valeurs) : regle.competences?.[champ];
     if (!competence?.avancee) return true;
     return augmentationsDe(regle, champ, nombre(valeurs[competence.caracteristique]) ?? 0, valeurs) >= 1;
 }

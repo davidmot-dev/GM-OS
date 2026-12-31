@@ -1,0 +1,5 @@
+.sheet[data-template="warhammer-v4-fr"] .wh-field{position:absolute;box-sizing:border-box;margin:0;min-width:0;min-height:0;border:0;border-radius:0;background:transparent;color:#151515;font:9px/1.2 Georgia,"Times New Roman",serif;padding:0 1px;resize:none;outline:0}
+.sheet[data-template="warhammer-v4-fr"] .wh-number{text-align:center;font:10px/1.1 Georgia,"Times New Roman",serif;padding:0;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.sheet[data-template="warhammer-v4-fr"] .wh-number::-webkit-inner-spin-button,.sheet[data-template="warhammer-v4-fr"] .wh-number::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sheet[data-template="warhammer-v4-fr"] .wh-textarea{padding:0 1px;line-height:14px;overflow:auto}
+.sheet[data-template="warhammer-v4-fr"] .wh-field:focus{outline:.6px solid #536571;background:rgba(222,235,242,.5)}

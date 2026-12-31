@@ -1,0 +1,111 @@
+# 🐀 Jeu — Warhammer (4e édition)
+
+> **Pilote décrit :** « Warhammer », forgé par David, exporté le 2026-12-31, version **2.0.0 du
+> 2026-12-31** (`Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver`, construit par
+> `outils/warhammer/finir_warhammer.mjs`). Thème `warhammer`, bannière et fiche HTML livrés par GM-OS
+> Studio le 31/12. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
+
+Un **d100 sous la valeur**. Le résultat se lit en **DR** (Degrés de Réussite) : la dizaine de la valeur
+moins la dizaine du dé. En combat, les deux camps lancent, le plus haut DR l'emporte, et le coup se
+compte d'après la zone touchée.
+
+> Règles relues contre le *Livre de base* français et son errata. Pages citées : **imprimées** (page du
+> PDF = imprimée + 2).
+
+**Réimporter le pilote avec « Remplacer ».** Le pilote forgé ne pouvait lancer aucun Test : ses
+Compétences étaient quatre blocs de texte. La version 2.0.0 garde son identifiant, mais **sa fiche
+change**. Sur un personnage créé avec l'ancienne, les Compétences, les armes et les Talents sont à
+ressaisir.
+
+---
+
+## Remplir la fiche
+
+- **Caractéristiques** : la valeur **courante**. Un personnage neuf part de 30 partout, la moyenne
+  humaine (p. 33). Les valeurs initiales et les Augmentations ont leur section, pour mémoire.
+- **Compétences de Base** : écrire seulement les **Augmentations**. GM-OS ajoute la Caractéristique.
+- **Compétences Groupées et Avancées** : treize lignes libres. Le **nom suffit** : « Projectiles (Arc) »,
+  « Natation », « Savoir (Reikland) ». GM-OS y lit la Caractéristique et sait si la Compétence est
+  Avancée. La colonne « Caractéristique » (Ag, Int, CC…) ne sert que pour un nom absent du livre ; sans
+  elle, GM-OS demande de la remplir au lieu de lancer.
+- **Armes** : Dégâts comme au livre, « +BF +4 » ; Atouts et Défauts séparés par des virgules ; Portée en
+  mètres pour une arme à distance.
+- **Points d'Armure** : par zone. Ce sont eux qui comptent dans un coup, pas la liste des pièces d'armure.
+- **Points de Blessure** : le maximum se calcule, Bonus de Force + 2 × Bonus d'Endurance + Bonus de Force
+  Mentale (p. 33). Mettre **Petit** à 1 pour un halfling, qui ne compte pas sa Force, et dans **Dur à
+  cuire** les points que donne ce Talent.
+- **Talents Chanceux et Obstiné** : leur niveau relève le maximum de Chance et de Détermination.
+
+![Une ligne libre : « Projectiles (Arc) » se teste sur la Capacité de Tir, sans rien préciser](captures/jeu-warhammer-ligne-libre.jpg)
+
+## Le Test
+
+![Ramer, 45 : le dé, les Degrés de Réussite et la ligne du tableau](captures/jeu-warhammer-jet-lance.jpg)
+
+1. **Composer** : une Compétence ou une Caractéristique. Une Compétence de Base vide se teste sur sa
+   Caractéristique ; une Avancée sans Augmentation ne se propose pas (p. 118).
+2. **Préparer** : la difficulté en sept boutons, de Très Facile +60 à Très Difficile −30. Deux
+   difficultés se combinent, sans sortir de ces bornes (p. 162). S'y ajoutent l'Avantage, le Soutien et
+   un réglage libre. Le grand nombre est la valeur **à ne pas dépasser**.
+3. **Lancer** : 01-05 réussit toujours, 96-00 échoue toujours. Le tableau montre la ligne du livre
+   (p. 152).
+
+**Demander à…** envoie le Test à la tablette du joueur, déjà réglé. **Dé déjà lancé** prend un dé jeté sur
+la table.
+
+### Contre un adversaire
+
+![Le Test opposé : Greta au Corps à corps contre un Pillard](captures/jeu-warhammer-preparation.jpg)
+
+**Test opposé à** choisit l'adversaire dans le combat ou la campagne, ou prend une valeur saisie. Son dé
+part avec le premier. Celui d'un personnage de joueur attend : **Lancer sa défense** ou **Saisir le dé**.
+Le plus haut DR l'emporte, même si les deux échouent.
+
+## Le coup
+
+![Un 23 touche le bras droit : épée 7 + DR 5, moins Endurance 3 et armure 1, soit 8 Points de Blessure](captures/jeu-warhammer-coup.jpg)
+
+Le dé d'attaque se lit à l'envers : 23 devient 32, le bras droit (p. 159). GM-OS montre le compte ligne à
+ligne. **Rien ne s'écrit avant « Porter le coup ».** La zone et l'arme se changent jusque-là.
+
+- **À 0**, la cible est À Terre, pas morte. GM-OS tire la Blessure critique et affiche sa ligne ; son
+  effet s'applique à la main.
+- **L'Avantage** se tient sur la carte de Combat-OS : +1 à qui l'emporte, 0 à qui perd, est blessé ou
+  subit un État. Il compte d'office dans les Tests de combat et de psychologie. « Fin du Round » propose
+  qui en perd un.
+- **Les Atouts d'arme** : Précise, Pointue, Imprécise et Défensive changent le Test, donc l'arme se
+  choisit **avant** de lancer. Les autres comptent dans le coup, ou se rappellent sous le calcul (Taille,
+  Assommante…).
+- **Les portées** se comptent sur celle de l'arme (p. 297) : jusqu'au dixième +40, à la moitié +20, à la
+  portée +0, au double −10, au triple −30.
+
+## Chance, Destin, Détermination, Résilience
+
+![La carte des quatre réserves, sous le jet](captures/jeu-warhammer-reserves.jpg)
+
+- **Chance** : sous un résultat, relancer un échec (une fois par Test) ou ajouter +1 DR. « Début de
+  séance » la remonte au Destin.
+- **Détermination** : « Motivation suivie » en rend un point, chez le meneur seulement.
+- **Destin et Résilience** : un point dépensé est perdu pour de bon ; GM-OS demande confirmation.
+
+Les effets de cette carte se jouent à la table : GM-OS compte les points et dit ce qu'ils achètent
+(p. 170-172).
+
+## La fiche du jeu
+
+![La fiche HTML, première page](captures/jeu-warhammer-fiche.jpg)
+![La fiche HTML, seconde page : armure, armes, sorts](captures/jeu-warhammer-fiche-2.jpg)
+
+L'onglet **Fiche du jeu** ouvre les deux pages de la feuille officielle, reliées dans les deux sens : une
+Augmentation écrite sur la feuille compte au Test suivant. Ce que tu saisis dans le **Formulaire** n'y
+passe qu'après **Sauvegarder**.
+
+Les **totaux des Compétences** et les cases BF, BE × 2 et BFM se remplissent à la main : GM-OS les calcule
+de son côté. Un nom long dans les lignes libres est coupé à l'affichage, pas dans la fiche.
+
+## Ce qui n'est pas automatique
+
+- La magie, les prières et la Corruption : les sorts se notent, ils ne se lancent pas encore.
+- Les effets des Blessures critiques et des Maladresses.
+- Le métal d'une armure : contre une arme Perforante, « PA sans métal » dit la part de cuir.
+- Les Augmentations par carrière et l'expérience.

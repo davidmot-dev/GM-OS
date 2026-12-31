@@ -21,6 +21,7 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 
 ## Les dossiers de chantier
 
+- [État et reprise — 31/12/2026](2026-12-31-etat-et-reprise.md) : thème, bannière, identité et fiche PJ de Warhammer, livrés par GM-OS Studio.
 - [État et reprise — 30/12/2026](2026-12-30-etat-et-reprise.md) : sommaires et index de Warhammer, Kult et Shaan, livrés en Markdown plat.
 - [Warhammer — le jet, l'opposition et le coup porté](2026-12-30-warhammer-jet-et-combat.md) : spécification, 30/12/2026.
 - [Warhammer — panneau de jet, prompts Stitch](2026-12-30-warhammer-panneau-prompt-stitch.md).

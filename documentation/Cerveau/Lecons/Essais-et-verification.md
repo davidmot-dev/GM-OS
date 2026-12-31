@@ -82,4 +82,10 @@ Le 18/12, l'essai du relais de la carte a échoué seulement pendant la validati
 
 *Source : [registre](../../Planning/2026-08-23-chantiers-gares.md) § 1 bis (18/12), [note du 18/12](../../Planning/2026-12-18-etat-et-reprise.md).*
 
+## Deux e2e qui ouvrent une tablette se lancent l'un après l'autre
+
+Le 31/12, deux essais Playwright lancés ensemble ouvraient chacun un GM-OS et une tablette. La tablette de l'un a rejoint le GM-OS de l'autre et a attendu quatre minutes sur « Aucun PJ détecté ». Le nom de la campagne, en haut de la tablette, l'a trahi. Les essais Vitest se découpent et se lancent ensemble ; pas ceux-là.
+
+*Source : [note du 31/12](../../Planning/2026-12-31-etat-et-reprise.md).*
+
 Related: [données et persistance](Donnees-et-persistance.md) · [Windows et outillage](Windows-et-outillage.md) · [git et push](Git-et-push.md) · [tablettes et réseau](Tablettes-et-reseau.md) · [les leçons](INDEX.md)

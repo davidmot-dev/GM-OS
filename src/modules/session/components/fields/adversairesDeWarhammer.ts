@@ -1,7 +1,7 @@
 import type { SheetSection } from '../../../../data/defaultSheetTemplates';
 import { useCombatStore } from '../../../combat/useCombatStore';
 import { ecrireLaFicheDuCombattant, valeursDuCombattant } from '../../../combat/ficheDesCombattants';
-import { champsProposes, type ChampPropose } from '../../../dice/demandeDeJet';
+import { champsProposes, libelleDuChampPropose, type ChampPropose } from '../../../dice/demandeDeJet';
 import type { ComposanteDeJet } from '../../../dice/DescripteurDeJet';
 import { etatsPortes, malusDesEtats, type EtatPorte } from '../../../dice/systemes/etatsDeWarhammer';
 import {
@@ -89,8 +89,9 @@ export function ecrireChezLAdversaire(cle: string, maj: Record<string, number>):
     }
 }
 
-const nomsDe = (sections: readonly SheetSection[]) =>
-    Object.fromEntries(sections.flatMap(s => s.fields).map(f => [f.id, String(f.label ?? f.id).trim()]));
+/** Le nom de chaque champ, comme le menu l'écrit : une ligne libre porte celui que la fiche lui donne. */
+const nomsDe = (sections: readonly SheetSection[], valeurs: Record<string, unknown>) =>
+    Object.fromEntries(sections.flatMap(s => s.fields).map(f => [f.id, libelleDuChampPropose(f, valeurs).trim()]));
 
 /** Les Tests que sa fiche permet ; aucun quand elle vient d'un autre gabarit ou reste vide. */
 export function testsDeLAdversaire(
@@ -104,7 +105,7 @@ export function testsDeLAdversaire(
 
 /** L'Avantage du plateau qui compte pour son Test : une Compétence que l'Avantage n'aide pas n'en a pas. */
 export const avantageAuPlateau = (regle: RegleDeWarhammer, reglage: ReglageDeLAdversaire, adversaire?: AdversaireDeWarhammer): number =>
-    adversaire && (!reglage.champ || lAvantageAide(regle, reglage.champ)) ? adversaire.avantage : 0;
+    adversaire && (!reglage.champ || lAvantageAide(regle, reglage.champ, adversaire.valeurs)) ? adversaire.avantage : 0;
 
 /** Son Avantage : celui du plateau, sauf ce que David a saisi depuis (C18). */
 export function avantageDeLAdversaire(regle: RegleDeWarhammer, reglage: ReglageDeLAdversaire, adversaire?: AdversaireDeWarhammer): number {
@@ -117,7 +118,7 @@ export function attaqueDeWarhammer(
     regle: RegleDeWarhammer, composantes: readonly ComposanteDeJet[], sections: SheetSection[], valeurs: Record<string, unknown>,
 ): string | null {
     const tests = testsDeLAdversaire(regle, composantes, sections, valeurs).sort((a, b) => b.score - a.score);
-    const de = (nature: NatureDuTest) => tests.find(t => natureDuTest(regle, t.id) === nature)?.id;
+    const de = (nature: NatureDuTest) => tests.find(t => natureDuTest(regle, t.id, valeurs) === nature)?.id;
     return de('corps-a-corps') ?? de('projectiles') ?? null;
 }
 
@@ -126,7 +127,7 @@ export function faceA(
     regle: RegleDeWarhammer, composantes: readonly ComposanteDeJet[], sections: SheetSection[], adversaire: AdversaireDeWarhammer,
 ): ReglageDeLAdversaire {
     const melee = testsDeLAdversaire(regle, composantes, sections, adversaire.valeurs)
-        .filter(t => natureDuTest(regle, t.id) === 'corps-a-corps').sort((a, b) => b.score - a.score)[0];
+        .filter(t => natureDuTest(regle, t.id, adversaire.valeurs) === 'corps-a-corps').sort((a, b) => b.score - a.score)[0];
     return { ...SANS_ADVERSAIRE, cle: adversaire.cle, ...(melee ? { champ: melee.id, dOffice: true } : {}) };
 }
 
@@ -135,7 +136,7 @@ export function armeDeLAdversaire(
     regle: RegleDeWarhammer, reglage: ReglageDeLAdversaire, adversaire: AdversaireDeWarhammer | undefined,
     regleDuCoup: RegleDesBlessuresDeWarhammer | undefined, natureDuLanceur: NatureDuTest | null,
 ): { armes: ArmeDeWarhammer[]; arme?: ArmeDuTest } {
-    const nature = reglage.champ ? natureDuTest(regle, reglage.champ) : null;
+    const nature = reglage.champ && adversaire ? natureDuTest(regle, reglage.champ, adversaire.valeurs) : null;
     if (!adversaire || !nature) return { armes: [] };
     const armes = armesDuTest(regleDuCoup, adversaire.valeurs, nature);
     const arme = armeDuTest(armes, nature, reglage.arme ?? {}, {
@@ -151,7 +152,7 @@ export function campDeLAdversaire(
 ): CampDeWarhammer | null {
     if (!reglage.cle) return null;
     const valeurs = adversaire?.valeurs ?? {};
-    const noms = nomsDe(sections);
+    const noms = nomsDe(sections, valeurs);
     const lue = adversaire && reglage.champ ? lireLeScore(regle, reglage.champ, valeurs, noms) : null;
     const saisie = reglage.saisie.trim() === '' ? NaN : Number(reglage.saisie);
     const score = lue ? lue.score : Number.isInteger(saisie) && saisie >= 0 && saisie <= 200 ? saisie : null;

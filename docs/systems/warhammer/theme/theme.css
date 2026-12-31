@@ -1,0 +1,42 @@
+/* Warhammer Fantasy — parchemin, encre, acier et laiton mat. Contrat GM-OS v1.8. */
+:root[data-theme="warhammer"] {
+  color-scheme: light;
+  --rpg-bg: #e4dcc7;
+  --rpg-surface: #f5efdf;
+  --rpg-surface-2: #ede4cf;
+  --rpg-text: #29271f;
+  --rpg-muted: #645e50;
+  --rpg-accent: #384f59;
+  --rpg-accent-contrast: #ffffff;
+  --rpg-border: #8a7a5d;
+  --rpg-border-soft: rgba(91, 77, 52, 0.28);
+  --rpg-success: #237b36;
+  --rpg-danger: #9c2926;
+  --rpg-warning: #976700;
+  --rpg-info: #285fa4;
+  --rpg-font-display: Georgia, "Times New Roman", serif;
+  --rpg-font-body: Georgia, "Times New Roman", serif;
+  --rpg-font-mono: "Courier New", monospace;
+  --rpg-title-tracking: 0.035em;
+  --rpg-kicker-tracking: 0.09em;
+  --rpg-title-transform: uppercase;
+  --rpg-radius-sm: 1px;
+  --rpg-radius-md: 2px;
+  --rpg-radius-lg: 3px;
+  --rpg-border-width: 1px;
+  --rpg-border-style: solid;
+  --rpg-elevation-1: 0 1px 2px rgba(41, 31, 16, 0.14);
+  --rpg-elevation-2: 0 5px 16px rgba(41, 31, 16, 0.22);
+  --rpg-elevation-3: 0 14px 36px rgba(41, 31, 16, 0.3);
+  --rpg-glow: none;
+  --rpg-glow-strength: 0;
+  --rpg-glass-bg: rgba(245, 239, 223, 0.95);
+  --rpg-glass-border: rgba(91, 77, 52, 0.4);
+  --rpg-glass-blur: 0px;
+  --rpg-frame-bg: #292d2a;
+  --rpg-frame-text: #eee5cf;
+  --rpg-frame-accent: #ddbd7b;
+  --rpg-texture-bg: url('matieres/parchemin.svg');
+  --rpg-texture-panel: url('matieres/parchemin.svg');
+  --rpg-texture-opacity: 0.035;
+}

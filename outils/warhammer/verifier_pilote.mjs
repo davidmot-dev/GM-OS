@@ -1,0 +1,76 @@
+// Contrôle du pilote Warhammer (skill finir-un-pilote) — 31/12/2026.
+// Lit state.json, passe controlerLePilote (zéro constat exigé), puis fait jouer au pilote LIVRÉ les
+// exemples du livre avec les vrais moteurs : le Test, les lignes libres, les Points de Blessure, le coup,
+// les portées. Pages imprimées (PDF = imprimée + 2).
+// Usage : node outils/warhammer/verifier_pilote.mjs [chemin.gmos-driver]
+//   sans argument : Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver
+import '../campagnes-de-recette/charger-typescript.mjs';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import AdmZip from 'adm-zip';
+import { registerHooks } from 'node:module';
+registerHooks({ load(url, contexte, suivant) {
+    return url.endsWith('.json') ? { format: 'module', source: `export default ${fs.readFileSync(new URL(url), 'utf8')};`, shortCircuit: true } : suivant(url, contexte);
+} });
+const { controlerLePilote } = await import('../../src/modules/forge/rules/controlesDuPilote.ts');
+const { preparerLeJet } = await import('../../src/modules/dice/DescripteurDeJet.ts');
+const { champsProposes } = await import('../../src/modules/dice/demandeDeJet.ts');
+const { natureDuTest, nommerLeJetDeWarhammer } = await import('../../src/modules/dice/systemes/jetDeWarhammer.ts');
+const { santeDeDepart, valeurDuChamp } = await import('../../src/modules/combat/logic/SanteDuCombattant.ts');
+const { armesDuTest, armeProposee, compterLeCoup } = await import('../../src/modules/combat/logic/coupsDeWarhammer.ts');
+const { armesDeLaFiche } = await import('../../src/modules/map/echelle/porteeDeLArme.ts');
+
+const fichier = process.argv[2] ?? 'Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver';
+const { gameDriver: pilote, sheetTemplate: fiche } = JSON.parse(new AdmZip(fichier).readAsText('state.json'));
+const constats = controlerLePilote(pilote, fiche);
+console.log(JSON.stringify({ fichier, version: pilote.version, constats }, null, 2));
+assert.deepEqual(constats, [], 'le pilote doit passer sans constat');
+
+const base = Object.fromEntries(fiche.sections.flatMap(s => s.fields).map(f => [f.id, f.defaultValue]));
+const de = valeurs => ({ ...base, ...valeurs });
+const preparer = (valeurs, test, warhammer) => preparerLeJet(pilote.jet, de(valeurs), { champs: { test }, ...(warhammer ? { warhammer } : {}) }, fiche.sections);
+const menu = valeurs => new Map(champsProposes(pilote.jet.seuil[0], fiche.sections, de(valeurs), pilote.jet.warhammer).map(c => [c.id, c.label]));
+
+// p. 117 : Sigrid, Sociabilité 41 et 5 Augmentations en Charme → 46 ; sans Augmentation en Athlétisme, l'Agilité.
+const sigrid = { sociabilite: 41, charme: 5, agilite: 33 };
+assert.equal(preparer(sigrid, 'charme').seuil, 46);
+assert.equal(preparer(sigrid, 'athletisme').seuil, 33);
+// p. 118 : Adhémar, Intelligence 36 : Pari à 36 ; Guérison, Avancée, ne se propose qu'avec une Augmentation.
+const adhemar = { intelligence: 36, competence_libre_1_nom: 'Guérison' };
+assert.equal(preparer(adhemar, 'pari').seuil, 36);
+assert.ok(!menu(adhemar).has('competence_libre_1'));
+assert.equal(preparer({ ...adhemar, competence_libre_1: 1 }, 'competence_libre_1').seuil, 37);
+// p. 118 : Divertissement (Chant) à 8 Augmentations → 49 ; (Interprétation), de Base, se teste à 41.
+const chant = { ...sigrid, competence_libre_1_nom: 'Divertissement (Chant)', competence_libre_1: 8 };
+assert.equal(preparer(chant, 'competence_libre_1').seuil, 49);
+assert.equal(preparer(chant, 'divertissement').seuil, 41);
+// Le résultat, avec les mots du livre (p. 152).
+const accessible = preparer({ agilite: 30, athletisme: 4 }, 'athletisme', { difficultes: ['accessible'] });
+assert.equal(accessible.nombreDeDes, 1);
+assert.equal(accessible.facesDuDe ?? pilote.jet.reserve.faces, 100);
+assert.equal(nommerLeJetDeWarhammer({ total: 21, rolls: [], modifier: 0, totalDisplay: '21' }, accessible.echelle).totalDisplay, 'Succès, DR +3 — 21 contre 54');
+
+// Le menu : 26 lignes de Base, 10 Caractéristiques ; ni ligne vide, ni colonne, ni spécialisation.
+assert.equal(menu({}).size, 36);
+assert.equal(menu({ corps_a_corps_specialite: 'Escrime' }).get('corps_a_corps'), 'Corps à corps — Escrime');
+assert.equal(menu({ competence_libre_3_nom: 'Projectiles (Arc)', competence_libre_3: 5 }).get('competence_libre_3'), 'Projectiles (Arc)');
+
+// p. 33 : BF + (2 × BE) + BFM ; un halfling n'a pas le BF.
+const blessures = valeurs => santeDeDepart(pilote.combat.santeDeDepart, champ => valeurDuChamp(de(valeurs), champ));
+assert.equal(blessures({}), 12);
+assert.equal(blessures({ force: 39, endurance: 38, force_mentale: 31 }), 12);
+assert.equal(blessures({ force: 28, endurance: 35, force_mentale: 42, petit: 1 }), 10);
+
+// Un coup d'épée sur le vrai champ d'armure : BF 3 + 4, DR 2, contre BE 3 et 1 PA → 9 − 4 = 5.
+const armes = { force: 35, arme_1: 'Épée', arme_1_degats: '+BF +4', arme_1_portee: 'Moyenne', arme_2: 'Arc', arme_2_degats: '+BF +3', arme_2_portee: '50', arme_2_atouts: 'Empaleuse', competence_libre_1_nom: 'Projectiles (Arc)', competence_libre_1: 5 };
+const regle = pilote.combat.blessuresWarhammer;
+assert.equal(natureDuTest(pilote.jet.warhammer, 'corps_a_corps_base', de(armes)), 'corps-a-corps');
+assert.equal(natureDuTest(pilote.jet.warhammer, 'competence_libre_1', de(armes)), 'projectiles');
+const epee = armeProposee(armesDuTest(regle, de(armes), 'corps-a-corps'), 'corps-a-corps');
+assert.deepEqual([epee.nom, epee.degats.total], ['Épée', 7]);
+const coup = compterLeCoup({ regle, degatsDArme: 7, dr: 2, zone: 'brasDroit', valeursDeLaCible: de({ endurance: 34, bras_droit: 1 }), pointsDeBlessure: 12 });
+assert.deepEqual([coup.degats, coup.bonusDEndurance, coup.armure, coup.perte], [9, 3, 1, 5]);
+
+// p. 297 : la portée se lit sur la ligne de l'arme.
+assert.deepEqual(armesDeLaFiche(de(armes), pilote.tactical.armes).map(a => [a.nom, a.portee]), [['Épée', 'Moyenne'], ['Arc', '50']]);
+console.log('exemples du livre : conformes');

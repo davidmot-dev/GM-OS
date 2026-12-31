@@ -10,6 +10,11 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- **Le pilote**, dernier corrigé : [Warhammer-2.0.0.gmos-driver](../../../Export%20Dirvers/corriges/Warhammer-2.0.0.gmos-driver) (à réimporter par la Forge). Construit par `outils/warhammer/finir_warhammer.mjs`, contrôlé par `verifier_pilote.mjs`.
+- **Le manuel du meneur** : [54-Jeu-Warhammer](../../User%20Guides/54-Jeu-Warhammer.md). **Le guide des joueurs** : [10-Jeu-Warhammer](../../Player%20Guides/10-Jeu-Warhammer.md).
+- **La fiche HTML** : `docs/fiches/Warhammer/`, et sa [correspondance](../../../docs/systems/warhammer/fiche/correspondance.json). La **synthèse** : [améliorations de tous les pilotes](../../Planning/2026-10-20-ameliorations-tous-les-pilotes.md).
+- Pièges de la fiche : le champ d'une Compétence porte ses **Augmentations**, pas son total. Une ligne libre dit sa Caractéristique par son nom (`competencesDeWarhammer.ts`). Dans une formule de santé, écrire `//` pour un Bonus : `/` garde les décimales.
+- [Création GM-OS Studio — thème, bannière, identité visuelle et fiche PJ](../../../output/gmos-studio/warhammer/creation-20261231/README.md) : fichiers et aperçus ; [note du 31/12/2026](../../Planning/2026-12-31-etat-et-reprise.md).
 - [Références locales](../../../docs/Reference/_Warhammer/) : livre de base, PDF de sommaire, PDF d'index, fiche PJ et images.
 - [Sommaire et index en Markdown plat](../../../output/sommaires/warhammer/README.md).
 - [Spécification du jet et du combat](../../Planning/2026-12-30-warhammer-jet-et-combat.md) : critères, décisions, tâches.
@@ -18,6 +23,7 @@ tags: [cerveau, jeu]
 
 ## Dans le registre
 
+- [§ 387 · Warhammer — thème, bannière, identité et fiche PJ — 31/12/2026](../../Planning/2026-08-23-chantiers-gares.md#387--warhammer--thème-bannière-identité-et-fiche-pj--31122026).
 - [§ 386 · Warhammer — le jet, l'opposition et le coup porté, spécifiés — 30/12/2026](../../Planning/2026-08-23-chantiers-gares.md#386--warhammer--le-jet-lopposition-et-le-coup-porté-spécifiés--30122026).
 - [§ 383 · Warhammer — sommaire et index du livre de base — 30/12/2026](../../Planning/2026-08-23-chantiers-gares.md#383--warhammer--sommaire-et-index-du-livre-de-base--30122026).
 

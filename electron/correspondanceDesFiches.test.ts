@@ -147,9 +147,10 @@ describe('les gabarits intégrés du moteur', () => {
             // 30 : Traveller, les chiffres lisibles (2026-11-27) ; 31 : Crimes, Dune et Star Trek, les flèches masquées ;
             // 32 : la fiche de Pendragon (2026-12-02) ; 33 : les fonds de page allégés (2026-12-07) ;
             // 34 : les fiches de Maléfices, celle du joueur et le suivi du meneur (2026-12-09) ;
-            // 35 : la fiche de héros d'Arkeos Adventures, chiffres lisibles compris (2026-12-17).
-            version: 35,
-            ids: ['alien-v2-normalise', 'argyropee-fr', 'arkeos-adventures-fr', 'barbarian-of-lemuria-fr', 'blade-runner-fr', 'coc2-fr', 'crimes-fr', 'cthulhu-hack', 'degenesis-fr', 'delta-green-agent-fr', 'dune-maison-fr', 'dune-pj-fr', 'malefices-fr', 'malefices-meneur-fr', 'nephilim-legende-fr', 'noc-cabale', 'noc-reference', 'pendragon-fr', 'penombre-standard-fr', 'reve-de-dragon-voyageur-fr', 'runequest-fr', 'shadowrun-anarchy2-fr', 'star-trek-adventures-2e-dossier-personnel-fr', 'symbaroum-fr', 'torg-eternity-fr', 'traveller-fr', 'vampire-v5-fr'],
+            // 35 : la fiche de héros d'Arkeos Adventures, chiffres lisibles compris (2026-12-17) ;
+            // 36 : la fiche de personnage de Warhammer, 4e édition (2026-12-31).
+            version: 36,
+            ids: ['alien-v2-normalise', 'argyropee-fr', 'arkeos-adventures-fr', 'barbarian-of-lemuria-fr', 'blade-runner-fr', 'coc2-fr', 'crimes-fr', 'cthulhu-hack', 'degenesis-fr', 'delta-green-agent-fr', 'dune-maison-fr', 'dune-pj-fr', 'malefices-fr', 'malefices-meneur-fr', 'nephilim-legende-fr', 'noc-cabale', 'noc-reference', 'pendragon-fr', 'penombre-standard-fr', 'reve-de-dragon-voyageur-fr', 'runequest-fr', 'shadowrun-anarchy2-fr', 'star-trek-adventures-2e-dossier-personnel-fr', 'symbaroum-fr', 'torg-eternity-fr', 'traveller-fr', 'vampire-v5-fr', 'warhammer-v4-fr'],
         });
     });
 });
@@ -175,6 +176,8 @@ it.each([
     'docs/fiches/Traveller/traveller-fiche-personnage-interactive.html',
     // Arkeos Adventures (17/12) : la fiche copiée porte la règle des chiffres, comme le moteur.
     'docs/fiches/Arkeos/arkeos_fiche_heros_interactive.html',
+    // Warhammer, 4e édition (31/12).
+    'docs/fiches/Warhammer/warhammer-v4-fiche-pj-interactive.html',
 ])('%s : le gabarit intégré reprend la fiche livrée, CSS et largeurs comprises', (chemin) => {
     const fiche = fs.readFileSync(path.join(RACINE, chemin), 'utf8');
     const manifeste = JSON.parse(fiche.match(/<script\b[^>]*\bid="character-sheet-template"[^>]*>([\s\S]*?)<\/script>/)![1]);

@@ -46,6 +46,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 348 · Le portrait d'un personnage prend le style de son jeu — 11/12/2026
 - § 360 · Arkeos Adventures fini — fiche HTML au moteur 35, correspondance 45/45 — 17/12/2026
 - § 361 · Arkeos 2.1.0 — un menu qui remplit d'autres champs (`remplit` : l'Archétype pose les Traits) — 18/12/2026
+- § 386 · Warhammer — fiche HTML au moteur 36, correspondance 325 clés sur 393 ; une ligne libre dit sa Caractéristique par son nom — 31/12/2026
 
 ## Les pièges
 

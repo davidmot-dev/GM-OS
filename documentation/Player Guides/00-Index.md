@@ -41,6 +41,7 @@ guides dans [User Guides](../User%20Guides/00-Index-des-guides.md).
 | [⚡️ Torg Eternity](./10-Jeu-Torg.md) | 2.1.0 | **Cartes du Destin**, Réserve, Moment critique, carte de Cosm |
 | [🚀 Traveller](./10-Jeu-Traveller.md) | 2.4.0 | Chaîne de tâches, psionique ; module **Vaisseau** en consultation |
 | [🧛 Vampire : la Mascarade](./10-Jeu-Vampire.md) | 2.3.0 | Dés de Soif, Volonté, Exaltation |
+| [🐀 Warhammer](./10-Jeu-Warhammer.md) | 2.0.0 | Le d100 et les Degrés de Réussite ; la Chance sous le résultat ; Destin, Détermination, Résilience |
 
 *Within* n'a pas de page : son pilote a été retiré par David le 24/10/2026.
 
