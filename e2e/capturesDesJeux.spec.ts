@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lancerGmOs, attendreLHydratation, ouvrirLeModule, ongletDeLaFiche, type GmOsLance } from './lancerGmOs';
-import { PERSONNAGES_DES_JEUX, PRETRESSE_DE_WARHAMMER, type PersonnageDeDemonstration } from './personnagesDesJeux';
+import { PERSONNAGES_DES_JEUX, PRETRESSE_DE_WARHAMMER, SORCIER_DE_WARHAMMER, type PersonnageDeDemonstration } from './personnagesDesJeux';
 import type { useSessionOSStore } from '../src/modules/session/useSessionOSStore';
 import type { useRessourcesDeTableStore } from '../src/modules/table/useRessourcesDeTableStore';
 import type { useCombatStore } from '../src/modules/combat/useCombatStore';
@@ -1379,11 +1379,12 @@ async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
     await corruption.getByRole('button', { name: 'Ne rien inscrire' }).click();
 
     // La prière : un 41 contre 62 l'exauce, et le 1 des unités appelle la Colère des dieux.
-    await f.evaluate(({ joueur, campagne, templateId, systemId, nom, sheetData }) => {
+    await f.evaluate(({ joueur, campagne, templateId, systemId, autres }) => {
         (window as unknown as Fenetre).useSessionOSStore.setState(s => ({ players: s.players.map(p => p.id !== joueur ? p
-            : { ...p, characters: [...p.characters, { id: 'demo-warhammer-adelheid', name: nom, portraitUrl: '', campaignId: campagne, templateId, systemId, sheetData } as never] }) }));
-    }, { joueur: JOUEUR, campagne: c.campagne, templateId: c.pilote.gameDriver.templateId, systemId: c.pilote.gameDriver.id,
-        nom: PRETRESSE_DE_WARHAMMER.personnage, sheetData: PRETRESSE_DE_WARHAMMER.sheetData });
+            : { ...p, characters: [...p.characters, ...autres.map(a => ({ ...a, portraitUrl: '', campaignId: campagne, templateId, systemId }) as never)] }) }));
+    }, { joueur: JOUEUR, campagne: c.campagne, templateId: c.pilote.gameDriver.templateId, systemId: c.pilote.gameDriver.id, autres: [
+        { id: 'demo-warhammer-adelheid', name: PRETRESSE_DE_WARHAMMER.personnage, sheetData: PRETRESSE_DE_WARHAMMER.sheetData },
+        { id: 'demo-warhammer-konrad', name: SORCIER_DE_WARHAMMER.personnage, sheetData: SORCIER_DE_WARHAMMER.sheetData }] });
     await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: 'demo-warhammer-adelheid' });
     await test_.selectOption('competence_libre_1');
     await panneau.getByRole('button', { name: /^Intermédiaire/ }).click();
@@ -1395,6 +1396,25 @@ async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
     await panneau.getByRole('button', { name: 'Tirer la Colère' }).click();
     await expect(panneau.locator('[data-colere]')).toContainText('Points de Péché 2 − 1 = 1');
     await photographier(etape('Résultat'), 'jeu-warhammer-colere');
+
+    // Le Sort : un 13 contre 74 le lance, avec deux DR de mieux que son NI. Puis un Round de Focalisation.
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: 'demo-warhammer-konrad' });
+    await test_.selectOption('competence_libre_1');
+    await panneau.getByRole('button', { name: /^Intermédiaire/ }).click();
+    await expect(panneau.locator('[data-choix-du-sort]')).toContainText('NI 4');
+    await photographier(etape('Composer'), 'jeu-warhammer-sort');
+    await etape('Préparer').getByLabel(/Dé déjà lancé/).fill('13');
+    await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+    await expect(panneau.locator('[data-suites-du-sort]')).toContainText('2 DR de mieux que le NI 4');
+    await panneau.getByRole('button', { name: /^Portée : une de plus/ }).click();
+    await photographier(etape('Résultat'), 'jeu-warhammer-sort-resultat');
+    await panneau.getByRole('combobox', { name: 'Sort', exact: true }).selectOption('sort_2');
+    await panneau.getByRole('button', { name: /^Focaliser d’abord/ }).click();
+    await etape('Préparer').getByLabel(/Dé déjà lancé/).fill('24');
+    await panneau.getByRole('button', { name: 'Focaliser', exact: true }).click();
+    await expect(panneau.locator('[data-focalisation] [data-total]')).toHaveText('3 / 8');
+    await panneau.getByRole('button', { name: 'Interrompu…' }).click();
+    await photographier(etape('Composer'), 'jeu-warhammer-focalisation');
     await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
     await fenetre.evaluate(w => w.setContentSize(1440, 900));
 

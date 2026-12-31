@@ -1,11 +1,11 @@
-import { test, expect, chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect, chromium, type Browser, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import AdmZip from 'adm-zip';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lancerGmOs, attendreLHydratation, presenterLaTablette, type GmOsLance } from './lancerGmOs';
-import { PERSONNAGES_DES_JEUX, PRETRESSE_DE_WARHAMMER, type PersonnageDeDemonstration } from './personnagesDesJeux';
+import { PERSONNAGES_DES_JEUX, PRETRESSE_DE_WARHAMMER, SORCIER_DE_WARHAMMER, type PersonnageDeDemonstration } from './personnagesDesJeux';
 import type { useSessionOSStore } from '../src/modules/session/useSessionOSStore';
 import type { useRessourcesDeTableStore } from '../src/modules/table/useRessourcesDeTableStore';
 import { PORT_FICHES_PAR_DEFAUT } from '../electron/portsDeGmOs';
@@ -93,7 +93,9 @@ function ecrireLaSemence(): string {
             sheetData: pilote.sheetTemplate?.reglesDeFiche === 'rdd-231'
                 ? { ...perso.sheetData, [CLE_REPRISE_RDD]: 1 } : perso.sheetData,
         }, ...(perso.slug === 'warhammer' ? [{ id: 'guide-pj-warhammer-pretresse', name: PRETRESSE_DE_WARHAMMER.personnage, portraitUrl: '', campaignId: campagneDe(perso.slug),
-            templateId: pilote.gameDriver.templateId, systemId: pilote.gameDriver.id, sheetData: PRETRESSE_DE_WARHAMMER.sheetData }] : [])]),
+            templateId: pilote.gameDriver.templateId, systemId: pilote.gameDriver.id, sheetData: PRETRESSE_DE_WARHAMMER.sheetData },
+        { id: 'guide-pj-warhammer-sorcier', name: SORCIER_DE_WARHAMMER.personnage, portraitUrl: '', campaignId: campagneDe(perso.slug),
+            templateId: pilote.gameDriver.templateId, systemId: pilote.gameDriver.id, sheetData: SORCIER_DE_WARHAMMER.sheetData }] : [])]),
     });
     const chemin = path.join(os.tmpdir(), `gmos-semence-des-guides-${process.pid}.json`);
     fs.writeFileSync(chemin, JSON.stringify(semence));
@@ -157,35 +159,60 @@ async function photographier(page: Page, nom: string, cible?: ReturnType<Page['l
     if (cible) await cible.screenshot(options); else await page.screenshot(options);
 }
 
-/** Warhammer (31/12/2026, T7) : la prêtresse prie sur sa propre tablette ; un 22 contre 62, exaucé, appelle la Colère. */
-async function photographierLaPriere(campagne: string): Promise<void> {
-    // Une autre tablette, et la prêtresse présente à la séance : l'appareil de Greta resterait lié à Greta.
-    await gmos.fenetre.evaluate(id => (window as unknown as Fenetre).useSessionOSStore.setState(e => ({
-        sessions: e.sessions.map(x => (x.campaignId === id ? { ...x, sessionEntityIds: ['guide-pj-warhammer-pretresse'] } : x)) })), campagne);
+/** Le panneau d'un autre personnage du jeu, sur sa propre tablette : l'appareil de Greta resterait lié à Greta. */
+async function surUneAutreTablette(campagne: string, id: string, nom: string, faire: (page: Page, panneau: Locator) => Promise<void>): Promise<void> {
+    await gmos.fenetre.evaluate(({ campagne: id, personnage }) => (window as unknown as Fenetre).useSessionOSStore.setState(e => ({
+        sessions: e.sessions.map(x => (x.campaignId === id ? { ...x, sessionEntityIds: [personnage] } : x)) })), { campagne, personnage: id });
     const contexte: BrowserContext = await navigateur.newContext({ viewport: { width: LARGEUR, height: HAUTEUR }, isMobile: true, hasTouch: true,
         locale: 'fr-FR', serviceWorkers: 'block', reducedMotion: 'reduce' });
     await contexte.route('**/*', route => {
         const u = new URL(route.request().url());
         return ['data:', 'blob:'].includes(u.protocol) || (u.hostname === '127.0.0.1' && u.port === String(gmos.ports.sync)) ? route.continue() : route.abort();
     });
-    await presenterLaTablette(contexte, 'guide-warhammer-pretresse');
+    await presenterLaTablette(contexte, `tablette-${id}`);
     const page = await contexte.newPage();
     page.setDefaultTimeout(20_000);
     await page.goto(`http://127.0.0.1:${gmos.ports.sync}/?window=tablet&sync=${gmos.ports.sync}`);
-    await page.getByRole('button', { name: new RegExp(PRETRESSE_DE_WARHAMMER.personnage) }).click();
+    await page.getByRole('button', { name: new RegExp(nom) }).click();
     await expect(page.getByText('Connecté', { exact: true })).toBeVisible({ timeout: 15_000 });
     await page.getByTitle('Fiche Personnage', { exact: true }).click();
     await page.getByRole('tab', { name: 'Lancer un test', exact: true }).click();
     const panneau = page.locator('#fiche-joueur-test [data-panneau-de-jet]').first();
-    await panneau.locator('select').first().selectOption('competence_libre_1');
     await page.setViewportSize({ width: LARGEUR, height: 3200 });
+    await faire(page, panneau);
+    await contexte.close();
+}
+
+/** Warhammer (31/12/2026, T7) : la prêtresse prie ; un 22 contre 62, exaucé, appelle la Colère. */
+const photographierLaPriere = (campagne: string) => surUneAutreTablette(campagne, 'guide-pj-warhammer-pretresse', PRETRESSE_DE_WARHAMMER.personnage, async (page, panneau) => {
+    await panneau.locator('select').first().selectOption('competence_libre_1');
     await photographier(page, 'jeu-warhammer-tablette-priere', panneau.locator('section[aria-label="Composer"]'));
     await page.evaluate(() => { Math.random = () => 0.25; });
     await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
     await panneau.getByRole('button', { name: /^Cibles : une de plus/ }).click();
     await photographier(page, 'jeu-warhammer-tablette-colere', panneau.locator('section[aria-label="Résultat"]'));
-    await contexte.close();
-}
+});
+
+/** Warhammer (31/12/2026, T10) : le sorcier focalise deux Rounds, 24 puis 37 contre 58, puis lance un autre Sort au 13. */
+const photographierLeSort = (campagne: string) => surUneAutreTablette(campagne, 'guide-pj-warhammer-sorcier', SORCIER_DE_WARHAMMER.personnage, async (page, panneau) => {
+    const lancer = async (dizaine: number, unite: number, bouton: string) => {
+        await page.evaluate(des => { const file = [...des]; Math.random = () => file.shift() ?? 0.25; }, [dizaine / 10 + 0.01, unite / 10 + 0.01]);
+        await panneau.getByRole('button', { name: bouton, exact: true }).click();
+    };
+    await panneau.locator('select').first().selectOption('competence_libre_2');
+    await panneau.getByRole('combobox', { name: 'Sort', exact: true }).selectOption('sort_2');
+    await lancer(2, 4, 'Focaliser');
+    await expect(panneau.locator('[data-focalisation] [data-total]')).toHaveText('3 / 8', { timeout: 10_000 });
+    await lancer(3, 7, 'Focaliser');
+    await expect(panneau.locator('[data-focalisation] [data-total]')).toHaveText('5 / 8', { timeout: 10_000 });
+    await photographier(page, 'jeu-warhammer-tablette-focalisation', panneau.locator('section[aria-label="Composer"]'));
+    await panneau.locator('select').first().selectOption('competence_libre_1');
+    await panneau.getByRole('combobox', { name: 'Sort', exact: true }).selectOption('sort_1');
+    await lancer(1, 3, 'Lancer');
+    await expect(panneau.locator('[data-suites-du-sort]')).toContainText('2 DR de mieux que le NI 4');
+    await panneau.getByRole('button', { name: /^Portée : une de plus/ }).click();
+    await photographier(page, 'jeu-warhammer-tablette-sort', panneau.locator('section[aria-label="Résultat"]'));
+});
 
 for (const { perso, pilote } of JEUX) {
     test(pilote.gameDriver.name, async () => {
@@ -271,6 +298,6 @@ for (const { perso, pilote } of JEUX) {
         } finally {
             await contexte.close();
         }
-        if (perso.slug === 'warhammer') await photographierLaPriere(campagne);
+        if (perso.slug === 'warhammer') { await photographierLaPriere(campagne); await photographierLeSort(campagne); }
     });
 }

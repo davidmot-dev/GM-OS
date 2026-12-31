@@ -12,7 +12,7 @@ compte d'après la zone touchée.
 > Règles relues contre le *Livre de base* français et son errata. Pages citées : **imprimées** (page du
 > PDF = imprimée + 2).
 
-**Réimporter le pilote avec « Remplacer ».** La 2.1.0 ajoute la Corruption et les prières, et garde toute la fiche de la 2.0.0 : rien
+**Réimporter le pilote avec « Remplacer ».** La 2.1.0 ajoute la Corruption, les prières et la magie, et garde toute la fiche de la 2.0.0 : rien
 à ressaisir. Le pilote forgé ne pouvait lancer aucun Test : ses
 Compétences étaient quatre blocs de texte. La version 2.0.0 garde son identifiant, mais **sa fiche
 change**. Sur un personnage créé avec l'ancienne, les Compétences, les armes et les Talents sont à
@@ -147,6 +147,46 @@ tableau ; tu appliques l'effet, puis « Appliqué, retirer 1 Péché ».
 Pour la tirer : son panneau, le Test de Prière, puis **« Colère des dieux… »** sous le compteur de Péché. Son Test n'est pas à
 refaire.
 
+## Les Sorts
+
+![Le Sort se choisit à côté du Test, avec ses deux gestes](captures/jeu-warhammer-sort.jpg)
+
+Le bloc paraît quand le Test choisi est **Langue (Magick)** ou **Focalisation**, et que la fiche porte au moins un Sort. Il demande
+le pilote 2.1.0.
+
+1. **Sort** : ceux de la table « Sorts et Prières ». Le NI vient de sa ligne : sans NI inscrit, le Sort se lit NI 0, et le panneau le dit.
+2. **« Lancer maintenant » ou « Focaliser d'abord »** : le bouton choisit la bonne Compétence de la fiche.
+3. **Composant** (son prix est le NI, en pistoles), **grimoire** (NI doublé), **Influence corruptrice** proche.
+4. **Pénalité de DR** : GM-OS propose 1 par PA de la zone la mieux protégée (p. 237). Corrige-la : ajoute 1 sans la tenue du Domaine,
+   retire le métal pour un magicien du Métal, le cuir pour un magicien des Bêtes.
+5. **Cible, ou auteur du Contre-sort**, au poste : la Résistance à la Magie de la cible se propose (− 2 DR par niveau, p. 144). Pour un
+   Contre-sort, choisir sa Langue (Magick) dans « Son Test ».
+
+![Un 13 contre 74 : deux DR de mieux que le NI 4, une amélioration](captures/jeu-warhammer-sort-resultat.jpg)
+
+Le Sort part si le Test réussit **et** si le DR atteint le NI (p. 234). Sous le NI, rien ne part, sans autre peine. Chaque tranche de
+2 DR au-delà du NI donne une amélioration (p. 238).
+
+- **Un double réussi** est une Incantation Critique : trois effets au choix, et une Imparfaite Mineure, sauf Diction instinctive.
+- **Un double raté** est une Imparfaite Mineure. Un 8 aux unités près d'une Influence corruptrice en est une aussi ; avec un double, c'est une Majeure.
+- **« Tirer le tableau »** affiche la ligne. Tu appliques l'effet. Un composant annule une Mineure et ramène une Majeure à une Mineure.
+
+### Focaliser
+
+![Un Round de Focalisation, et le Test de Calme d'un sorcier interrompu](captures/jeu-warhammer-focalisation.jpg)
+
+Chaque **« Focaliser »** ajoute ses DR au total, qui s'écrit aussitôt sur la fiche : il survit à la fermeture du panneau et au
+redémarrage. Au NI atteint, ou sur un double réussi, le Sort se lance au Round suivant à NI 0. GM-OS ne compte pas les Rounds : c'est à
+toi de faire attendre. L'Avantage ne compte pas pour une Focalisation.
+
+- Un double raté, ou un raté finissant par 0, est une Imparfaite **Majeure** (p. 237).
+- **« Interrompu… »** lance le Calme Difficile (− 20). Raté : une Mineure à tirer, et « Perdre l'énergie ».
+- **Un seul Sort à la fois** : focaliser un autre Sort remplace le premier. Le panneau prévient.
+- Une fois le Sort lancé, **« Dépenser l'énergie »** remet le total à 0. Sans ce geste, le Sort resterait prêt.
+
+**Quand le joueur lance sur sa tablette**, le journal dit si le Sort part et quel tableau tirer. Pour le tirer : son panneau, puis
+**« Incantation Imparfaite… »**. Pour contrer son Sort, saisir son dé dans « Dé déjà lancé » et choisir l'auteur du Contre-sort.
+
 ## La fiche du jeu
 
 ![La fiche HTML, première page](captures/jeu-warhammer-fiche.jpg)
@@ -161,7 +201,8 @@ de son côté. Un nom long dans les lignes libres est coupé à l'affichage, pas
 
 ## Ce qui n'est pas automatique
 
-- La magie : les sorts se notent, ils ne se lancent pas encore. Les deux Tableaux des Incantations Imparfaites sont dans Table-OS.
-- Les effets des prières, de la Colère des dieux, des Blessures critiques, des Maladresses et des mutations.
+- Les Dégâts d'un Projectile magique : le Sort se lance, le coup se porte encore à la main.
+- La durée d'un Sort en cours, et le Round d'attente après une Focalisation.
+- Les effets des Sorts, des Incantations Imparfaites, des prières, de la Colère des dieux, des Blessures critiques, des Maladresses et des mutations.
 - Le métal d'une armure : contre une arme Perforante, « PA sans métal » dit la part de cuir.
 - Les Augmentations par carrière et l'expérience.

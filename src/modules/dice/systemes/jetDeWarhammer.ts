@@ -352,16 +352,18 @@ export interface CampDeWarhammer {
     valeur: number;
     /** Les DR achetés par la Chance, après le jet (p. 170). */
     bonusDR?: number;
+    /** Ce que l'armure et la tenue retirent au DR d'un Test de magie (p. 237) : 0 ou négatif. */
+    tenue?: number;
     /** Son arme ; le + 10 d'une arme Précise est **déjà** dans `valeur`. */
     arme?: ArmeDuTest;
 }
 
-/** Le dé d'un camp, jugé avec les DR de son arme et ceux de sa Chance. */
+/** Le dé d'un camp, jugé avec les DR de son arme, de sa Chance et de sa tenue de magicien. */
 export function jugerLeCamp(
-    { de, valeur, bonusDR = 0, arme }: Pick<CampDeWarhammer, 'valeur' | 'bonusDR' | 'arme'> & { de: number }, options: OptionsDeWarhammer = {},
+    { de, valeur, bonusDR = 0, tenue = 0, arme }: Pick<CampDeWarhammer, 'valeur' | 'bonusDR' | 'tenue' | 'arme'> & { de: number }, options: OptionsDeWarhammer = {},
 ): TestDeWarhammer {
     const { reussi } = jugerLeTest(de, valeur, options);
-    return jugerLeTest(de, valeur, options, bonusDR + drDeLArme(arme, reussi));
+    return jugerLeTest(de, valeur, options, bonusDR + tenue + drDeLArme(arme, reussi));
 }
 
 /** Le même camp avec une autre arme : le + 10 de la précédente s'en va avec elle. */
@@ -395,11 +397,11 @@ export function direLeDR(dr: number): string {
 
 /** Le résultat du moteur, dit avec les mots du livre : « Succès, DR +3 — 21 contre 54 ». */
 export function nommerLeJetDeWarhammer(
-    brut: RollResult, echelle: EchelleDuJet, options: OptionsDeWarhammer = {}, bonusDR = 0, arme?: ArmeDuTest,
+    brut: RollResult, echelle: EchelleDuJet, options: OptionsDeWarhammer = {}, bonusDR = 0, arme?: ArmeDuTest, tenue = 0,
 ): RollResult {
-    const test = jugerLeCamp({ de: brut.total, valeur: echelle.chances, bonusDR, arme }, options);
+    const test = jugerLeCamp({ de: brut.total, valeur: echelle.chances, bonusDR, arme, tenue }, options);
     const parLArme = drDeLArme(arme, test.reussi);
-    const ajouts = [...(bonusDR ? [`Chance +${bonusDR}`] : []), ...(parLArme ? [`${arme!.nom} ${parLArme < 0 ? '−' : '+'}${Math.abs(parLArme)}`] : [])];
+    const ajouts = [...(bonusDR ? [`Chance +${bonusDR}`] : []), ...(tenue ? [`armure et tenue −${-tenue}`] : []), ...(parLArme ? [`${arme!.nom} ${parLArme < 0 ? '−' : '+'}${Math.abs(parLArme)}`] : [])];
     const libelle = LIBELLES_DES_RESULTATS[test.resultat];
     const de = test.de === 100 ? '00' : String(test.de).padStart(2, '0');
     const automatique = test.automatique === 'succes' ? ', succès automatique' : test.automatique === 'echec' ? ', échec automatique' : '';

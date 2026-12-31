@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T9 livrés sur 16 (lots A et B à essayer par David ; lot C, la magie : règles faites, reste son écran) — registre § 389, qui fait foi.
+> État : en cours, T1 à T10 livrés sur 16 (lots A et B et le bloc du Sort à essayer par David ; lot C : reste le Projectile magique, T11) — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -325,8 +325,15 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       Un double réussi monte le total au NI : la fiche garde ainsi « prêt » sans champ de plus. Rien ne paraît encore à l'écran.
       `npx vitest run src/modules/dice/systemes src/modules/tables --maxWorkers=4` : 1 479 essais passés ; `npx tsc -b` et ESLint
       sans erreur.
-- [ ] T10 · Le bloc du Sort, au poste et sur la tablette — couvre C14 à C20, C22 à C27, C35, C36, C39 · essais :
-      `MagieWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · à essayer par David
+- [x] T10 · Le bloc du Sort, au poste et sur la tablette — couvre C14 à C20, C22 à C27, C35, C36, C39 · essais :
+      `MagieWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · **à essayer par David**
+      Livré le 31/12 : `MagieWarhammer.tsx` (écran), `sortAuJetDeWarhammer.ts` (préparation, issue, ligne du journal). Lu ainsi :
+      - « Focaliser » écrit le total sur la fiche en lançant : lancer est le geste (C35), et un oubli perdrait le Round. La Chance
+        recompte ce Round. L'énergie d'un Sort focalisé, elle, ne part que sur « Dépenser l'énergie ».
+      - Le bloc ne paraît pas sans un Sort sur la fiche (C36). La demande de Test du meneur ne porte pas le Sort : le joueur le choisit.
+      - Contre un Sort, seule une Langue (Magick) s'oppose ; l'adversaire choisi est la cible, ou l'auteur du Contre-sort.
+      Vérifié : suite complète (14 050 passés, 4 sautés) ; e2e tablette → poste ; recette § 388 avec le pilote 2.0.0 ; captures avec le vrai 2.1.0, relues ;
+      `npx tsc -b` et ESLint sans erreur. Vraie tablette non essayée.
 - [ ] T11 · Le Projectile magique jusqu'à « Porter le coup » — couvre C21 · essais : `coupsDeWarhammer.test.ts`,
       `CoupDeWarhammer.test.tsx` · touche `src/` ⛔ · à essayer par David
 

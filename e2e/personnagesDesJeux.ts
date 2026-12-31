@@ -403,6 +403,17 @@ export const PERSONNAGES_DES_JEUX: PersonnageDeDemonstration[] = [
 ];
 
 /** Warhammer, T7 (31/12/2026) : Greta ne prie pas. La prêtresse des maquettes, Prière 62 et 2 Points de Péché. */
+/** Le sorcier des maquettes du Sort (31/12/2026, T10) : Langue (Magick) 74, Focalisation 58. */
+export const SORCIER_DE_WARHAMMER = {
+    personnage: 'Konrad Vogt',
+    sheetData: {
+        nom: 'Konrad Vogt', race: 'Humain', carriere: 'Sorcier', capacite_combat: 30, capacite_tir: 31, force: 28, endurance: 33, initiative: 36,
+        agilite: 32, dexterite: 35, intelligence: 49, force_mentale: 45, sociabilite: 34, points_blessure: 12, destin: 2, chance: 2, resilience: 2, determination: 2,
+        competence_libre_1_nom: 'Langue (Magick)', competence_libre_1: 25, competence_libre_2_nom: 'Focalisation (Aqshy)', competence_libre_2: 13,
+        sort_1: 'Carreau', sort_1_ni: 4, sort_1_portee: '45 mètres', sort_1_cible: '1', sort_1_duree: 'Instantanée', sort_1_effets: 'Projectile magique, Dégâts +4',
+        sort_2: 'Grande barrière', sort_2_ni: 8, sort_2_portee: '10 mètres', sort_2_cible: 'Vous', sort_2_duree: '(Bonus de Force Mentale) Rounds',
+    },
+};
 export const PRETRESSE_DE_WARHAMMER = {
     personnage: 'Sœur Adelheid',
     sheetData: {

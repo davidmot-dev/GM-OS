@@ -37,9 +37,10 @@ const FICHE = { id: 'tpl-warhammer-essai', name: 'Fiche fictive de Warhammer', e
     { id: 'competences', label: 'Compétences', fields: [
         { id: 'athletisme', label: 'Athlétisme', type: 'number' }, { id: 'melee', label: 'Corps à corps', type: 'number' },
         { id: 'resistance', label: 'Résistance', type: 'number' }, { id: 'calme', label: 'Calme', type: 'number' },
-        { id: 'priere', label: 'Prière', type: 'number' }] },
+        { id: 'priere', label: 'Prière', type: 'number' }, { id: 'magick', label: 'Langue (Magick)', type: 'number' }, { id: 'focalisation', label: 'Focalisation', type: 'number' }] },
     { id: 'sorts', label: 'Sorts et Prières', fields: [{ id: 'peche', label: 'Points de Péché', type: 'number' },
-        ...['s1', 's1_portee', 's1_cible', 's1_duree', 's1_effets'].map(id => ({ id, label: id, type: 'text' }))] },
+        ...['s1', 's1_portee', 's1_cible', 's1_duree', 's1_effets', 's2', 's2_portee', 'foc_sort'].map(id => ({ id, label: id, type: 'text' })),
+        ...['s2_ni', 'foc_dr'].map(id => ({ id, label: id, type: 'number' }))] },
     { id: 'combat', label: 'Combat', fields: [
         ...['e', 'f', 'pb', 'pb_max', 'pa_bras'].map(id => ({ id, label: id, type: 'number' })),
         ...['', '2', '3'].flatMap(n => [`arme${n}`, `degats${n}`, `atouts${n}`]).map(id => ({ id, label: id, type: 'text' }))] },
@@ -54,8 +55,9 @@ const PILOTE = {
         sens: 'sous-ou-egal', reserve: { base: 1, max: 1, faces: 100 },
         seuil: [{ id: 'test', label: 'Test', sectionId: 'competences', sectionsSupplementaires: ['caracteristiques'] }],
         warhammer: { caracteristiques: ['cc', 'ag'], saisie: 'augmentations', competences: { athletisme: { caracteristique: 'ag' }, melee: { caracteristique: 'cc' },
-            resistance: { caracteristique: 'e' }, calme: { caracteristique: 'fm' }, priere: { caracteristique: 'soc' } },
-            prieres: { peche: 'peche' }, sorts: [{ nom: 's1', portee: 's1_portee', cible: 's1_cible', duree: 's1_duree', effets: 's1_effets' }],
+            resistance: { caracteristique: 'e' }, calme: { caracteristique: 'fm' }, priere: { caracteristique: 'soc' }, magick: { caracteristique: 'fm' }, focalisation: { caracteristique: 'fm' } },
+            prieres: { peche: 'peche' }, sorts: [{ nom: 's1', portee: 's1_portee', cible: 's1_cible', duree: 's1_duree', effets: 's1_effets' }, { nom: 's2', ni: 's2_ni', portee: 's2_portee' }],
+            magie: { focalisation: { sort: 'foc_sort', dr: 'foc_dr' } },
             codes: { E: 'e', FM: 'fm' }, corruption: { points: 'points_corruption', mutation: 'mutation', race: 'race', resistance: 'resistance', calme: 'calme' },
             combat: { corpsACorps: ['melee'] },
             reserves: { chance: 'chance', destin: 'destin', determination: 'determination', resilience: 'resilience' } },
@@ -81,7 +83,8 @@ function semence(): string {
         sheetData: { cc: 45, ag: 30, athletisme: 4, melee: 10, e: 30, f: 35, pb: 12, pb_max: 12, arme: 'Épée', degats: '+BF +4',
             arme2: 'Rapière', degats2: '+BF +4', atouts2: 'Rapide, Empaleuse, Précise', arme3: 'Bec de corbin', degats3: '+BF +4', atouts3: 'Dévastatrice, Percutante, Perforante, Taille',
             chance: 2, destin: 2, determination: 1, resilience: 1, fm: 42, resistance: 10, race: 'Halfling', points_corruption: 7,
-            soc: 42, priere: 20, peche: 2, s1: 'Bénédiction de Guérison', s1_portee: 'Contact', s1_cible: '1', s1_duree: 'Instantanée', s1_effets: '+1 Point de Blessure' },
+            soc: 42, priere: 20, peche: 2, s1: 'Bénédiction de Guérison', s1_portee: 'Contact', s1_cible: '1', s1_duree: 'Instantanée', s1_effets: '+1 Point de Blessure',
+            magick: 20, focalisation: 15, s2: 'Grande barrière', s2_ni: 8, s2_portee: '10 mètres' },
     }] });
     os_.entities.push({ id: 'recette-garde', type: 'npc', name: 'Garde', campaignId: CAMPAGNE, templateId: FICHE.id, sheetData: { cc: 35, ag: 30, melee: 5, e: 35, f: 30, pb: 11, pb_max: 11, pa_bras: 1,
         arme: 'Hallebarde', degats: '+BF +4', arme2: 'Main gauche', degats2: '+BF +2', atouts2: 'Défensive' } });
@@ -338,6 +341,45 @@ test('le meneur règle, la tablette lance, le DR est le même des deux côtés (
         await expect.poll(peche).toBe(1);
         await expect(colere.getByRole('button', { name: 'Tirer à nouveau' })).toBeDisabled();
         await expect(panneau.locator('[data-risque]')).toContainText('Points de Péché : 1.', { timeout: 10_000 });
+
+        // ── Le Sort : la tablette focalise puis lance ; le total vit sur la fiche, les tableaux se tirent au poste ──
+        const energie = () => f.evaluate(id => { const s = (window as unknown as Fenetre).useSessionOSStore.getState().players.flatMap(p => p.characters).find(c => c.id === id)!.sheetData!;
+            return [s.foc_sort, s.foc_dr]; }, MOLLI);
+        const demanderEtOuvrir = async (champ: string, nom: string) => {
+            await poste.locator('select').first().selectOption(champ);
+            await poste.getByRole('button', { name: 'Demander à Molli' }).click();
+            await expect(banniere).toContainText(nom, { timeout: 15_000 });
+            await banniere.getByRole('button', { name: 'Lancer' }).click();
+            await expect(panneau.getByRole('combobox', { name: 'Sort', exact: true })).toHaveValue('s2', { timeout: 10_000 });
+        };
+        await demanderEtOuvrir('focalisation', 'Focalisation');
+        await expect(panneau.getByRole('button', { name: /Interrompu|Incantation Imparfaite/ })).toHaveCount(0);
+        await forcerLeDe(0.25);
+        await panneau.getByRole('button', { name: 'Focaliser', exact: true }).click();
+        await forcerLeDe(null);
+        const sort = panneau.locator('[data-suites-du-sort]');
+        await expect(sort).toContainText('prêt, à lancer au prochain Round à NI 0');
+        await expect(sort.locator('[data-imparfaite]')).toContainText('Le meneur tire le tableau.');
+        await expect.poll(energie).toEqual(['Grande barrière', 8]);
+        await panneau.locator('section[aria-label="Composer"]').screenshot({ path: path.join(SORTIE, 'tablette-focalisation.png') });
+        await poste.getByRole('button', { name: 'Incantation Imparfaite…' }).click();
+        await poste.getByRole('button', { name: 'Tirer le tableau' }).first().click();
+        await expect(poste.locator('[data-choix-du-sort] [data-tirage-warhammer] [role="status"]')).toHaveCount(1);
+        await poste.getByRole('region', { name: 'Composer' }).screenshot({ path: path.join(SORTIE, 'poste-sort.png') });
+        // Un autre panneau, ouvert par une autre demande : l'énergie est toujours là (C27).
+        await demanderEtOuvrir('magick', 'Langue (Magick)');
+        await expect(panneau.getByRole('button', { name: 'Lancer le Sort focalisé, NI 0' })).toHaveAttribute('aria-pressed', 'true');
+        await forcerLeDe(0.25);
+        await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+        await forcerLeDe(null);
+        await expect(sort).toContainText('Sort lancé : 4 DR de mieux que le NI 0');
+        await panneau.locator('section[aria-label="Résultat"]').screenshot({ path: path.join(SORTIE, 'tablette-sort.png') });
+        expect(await energie()).toEqual(['Grande barrière', 8]);
+        await sort.getByRole('button', { name: 'Dépenser l’énergie' }).click();
+        await expect.poll(energie).toEqual(['', 0]);
+        await expect.poll(journal, { timeout: 10_000 }).toEqual(expect.arrayContaining([
+            expect.stringMatching(/Sort \| Grande barrière — Focalisation 0 → 8 \/ 8, prêt au prochain Round/),
+            expect.stringMatching(/Sort \| Grande barrière — Sort lancé : 4 DR de mieux que le NI 0 · DR \+4 · 2 améliorations/)]));
 
         // ── La carte et la fin du Round ──
         await f.evaluate(() => {

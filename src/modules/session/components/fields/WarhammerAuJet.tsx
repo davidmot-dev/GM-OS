@@ -6,6 +6,7 @@ import { useCombatStore } from '../../../combat/useCombatStore';
 import type { ComposanteDeJet } from '../../../dice/DescripteurDeJet';
 import { malusDeLEtat, malusDesEtats, nommerLEtat, type EtatPorte } from '../../../dice/systemes/etatsDeWarhammer';
 import { ATOUTS_DE_WARHAMMER, direLesEffetsSurLeTest, drDeLArme, type ArmeDuTest } from '../../../dice/systemes/atoutsDeWarhammer';
+import { natureDeLaMagie } from '../../../dice/systemes/magieDeWarhammer';
 import type { ArmeDeWarhammer, RegleDesBlessuresDeWarhammer, ReglageDeLArme } from '../../../combat/logic/coupsDeWarhammer';
 import {
     BORNES_DU_CHOIX, direLeDR, jugerLeCamp, opposerWarhammer,
@@ -218,12 +219,13 @@ export const DeDejaLance: React.FC<{
 
 /** Un garde-fou pour la saisie : le livre ne borne pas les DR achetés d'un même Test. */
 const DR_DE_CHANCE_MAX = 9;
-/** Ce que le DR doit à la Chance et à l'arme. */
-const OrigineDuDR: React.FC<{ bonusDR?: number; arme?: ArmeDuTest; reussi: boolean }> = ({ bonusDR, arme, reussi }) => {
+/** Ce que le DR doit à la Chance, à la tenue et à l'arme. */
+const OrigineDuDR: React.FC<{ bonusDR?: number; tenue?: number; arme?: ArmeDuTest; reussi: boolean }> = ({ bonusDR, tenue, arme, reussi }) => {
     const parLArme = drDeLArme(arme, reussi);
     return (
         <>
             {bonusDR ? <span data-dr-de-chance className="text-xs text-app-text/60">dont +{bonusDR} par la Chance</span> : null}
+            {tenue ? <span data-dr-de-la-tenue className="text-xs text-app-text/60">dont {signe(tenue)} par l’armure et la tenue</span> : null}
             {parLArme ? <span data-dr-de-l-arme className="text-xs text-app-text/60">dont {signe(parLArme)} par l’arme, {arme!.nom}</span> : null}
         </>
     );
@@ -241,7 +243,9 @@ export const AdversaireWarhammer: React.FC<{
     setReglage: (r: ReglageDeLAdversaire) => void;
     /** Où sa fiche range ses armes. */
     regleDuCoup?: RegleDesBlessuresDeWarhammer;
-}> = ({ regle, composantes, sections, lanceur, nature, reglage, setReglage, regleDuCoup }) => {
+    /** Une Incantation : l'adversaire en est la cible, et ne s'y oppose que par un Contre-sort (p. 237). */
+    incantation?: boolean;
+}> = ({ regle, composantes, sections, lanceur, nature, reglage, setReglage, regleDuCoup, incantation = false }) => {
     const players = useSessionOSStore(s => s.players);
     const entities = useSessionOSStore(s => s.entities);
     const campagne = useSessionOSStore(s => s.activeCampaignId);
@@ -250,7 +254,8 @@ export const AdversaireWarhammer: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const tous = useMemo(() => adversairesDeWarhammer(lanceur), [players, entities, campagne, plateau, lanceur]);
     const adversaire = tous.find(a => a.cle === reglage.cle);
-    const tests = adversaire ? testsDeLAdversaire(regle, composantes, sections, adversaire.valeurs) : [];
+    const tests = (adversaire ? testsDeLAdversaire(regle, composantes, sections, adversaire.valeurs) : [])
+        .filter(t => !incantation || natureDeLaMagie(regle, t.id, adversaire!.valeurs, t.label) === 'incantation');
     const sonArme = armeDeLAdversaire(regle, reglage, adversaire, regleDuCoup, nature);
     const camp = campDeLAdversaire(regle, reglage, adversaire, sections, sonArme.arme);
     const avantage = avantageDeLAdversaire(regle, reglage, adversaire);
@@ -266,7 +271,7 @@ export const AdversaireWarhammer: React.FC<{
     return (
         <div data-adversaire-warhammer className="flex w-full flex-col gap-2 border-t border-app-border/40 pt-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <label className="flex flex-col gap-1"><span className={etiquette}>{nature === 'projectiles' ? 'Cible du tir' : 'Test opposé à'}</span>
+                <label className="flex flex-col gap-1"><span className={etiquette}>{incantation ? 'Cible, ou auteur du Contre-sort' : nature === 'projectiles' ? 'Cible du tir' : 'Test opposé à'}</span>
                     <select value={reglage.cle} className={champ}
                         onChange={e => choisir(e.target.value)}>
                         <option value="">— personne —</option>
@@ -278,13 +283,13 @@ export const AdversaireWarhammer: React.FC<{
                 {reglage.cle && tests.length > 0 && (
                     <label className="flex flex-col gap-1"><span className={etiquette}>Son Test</span>
                         <select value={reglage.champ} onChange={e => setReglage({ ...reglage, champ: e.target.value, dOffice: false, arme: undefined })} className={champ}>
-                            <option value="">{nature ? '— ne se défend pas —' : '— choisir —'}</option>
+                            <option value="">{incantation ? '— pas de Contre-sort —' : nature ? '— ne se défend pas —' : '— choisir —'}</option>
                             {tests.map(t => <option key={t.id} value={t.id}>{t.label} ({t.score})</option>)}
                         </select>
                     </label>
                 )}
                 {reglage.cle && tests.length === 0 && (
-                    <label className="flex flex-col gap-1"><span className={etiquette}>Sa valeur, sans modificateur</span>
+                    <label className="flex flex-col gap-1"><span className={etiquette}>{incantation ? 'Sa Langue (Magick), s’il contre le Sort' : 'Sa valeur, sans modificateur'}</span>
                         <input type="number" min={0} max={200} value={reglage.saisie} className={`${champ} font-mono`}
                             onChange={e => setReglage({ ...reglage, saisie: e.target.value })} />
                     </label>
@@ -314,6 +319,7 @@ export const AdversaireWarhammer: React.FC<{
             {reglage.cle && (
                 <span data-valeur-adverse className="text-xs text-app-text/60">
                     {camp ? <>{camp.nom} : <span className="font-mono font-black text-app-text">{nombre(camp.valeur)}</span> à ne pas dépasser.</>
+                        : incantation ? 'Sans Contre-sort, le Sort se juge seul.'
                         : nature === 'projectiles' ? 'Un tir est un Test simple : la cible ne se défend pas, sauf si tu lui choisis un Test.'
                         : nature ? 'Sans Test, elle ne se défend pas : l’attaque se juge seule.'
                         : 'Choisir son Test ou saisir sa valeur : sans elle, le jet part sans opposition.'}
@@ -327,9 +333,9 @@ const couleur = (test: TestDeWarhammer) => (test.reussi ? 'text-etat-succes' : '
 
 /** Le résultat d'un Test simple : le dé, le DR en grand, la ligne du livre (critères C4 et C24). */
 export const ResultatWarhammer: React.FC<{
-    de: number; valeur: number; bonusDR?: number; arme?: ArmeDuTest; options?: OptionsDeWarhammer; children?: React.ReactNode;
-}> = ({ de, valeur, bonusDR, arme, options, children }) => {
-    const test = jugerLeCamp({ de, valeur, bonusDR, arme }, options);
+    de: number; valeur: number; bonusDR?: number; tenue?: number; arme?: ArmeDuTest; options?: OptionsDeWarhammer; children?: React.ReactNode;
+}> = ({ de, valeur, bonusDR, tenue, arme, options, children }) => {
+    const test = jugerLeCamp({ de, valeur, bonusDR, tenue, arme }, options);
     return (
         <div data-resultat-warhammer className="flex flex-wrap items-center justify-around gap-x-6 gap-y-4">
             <div className="flex flex-col items-center gap-1">
@@ -339,7 +345,7 @@ export const ResultatWarhammer: React.FC<{
             <div className={`flex flex-col items-center text-center ${couleur(test)}`}>
                 <span className="whitespace-nowrap font-mono text-5xl font-black leading-none">{direLeDR(test.dr)}</span>
                 <span className="mt-2 text-lg font-black">{LIBELLES_DES_RESULTATS[test.resultat]}</span>
-                <OrigineDuDR bonusDR={bonusDR} arme={arme} reussi={test.reussi} />
+                <OrigineDuDR bonusDR={bonusDR} tenue={tenue} arme={arme} reussi={test.reussi} />
                 {test.automatique && (
                     <span className="text-xs text-app-text/60">
                         {test.automatique === 'succes' ? 'De 01 à 05, un Test réussit toujours.' : 'De 96 à 00, un Test échoue toujours.'}
@@ -374,7 +380,7 @@ const Camp: React.FC<{ camp: CampDeWarhammer; de: number | null; options?: Optio
             </div>
             {test && <span className={`font-mono text-3xl font-black leading-none ${couleur(test)}`}>{direLeDR(test.dr)}</span>}
             {test && <span className={`text-sm font-bold ${couleur(test)}`}>{LIBELLES_DES_RESULTATS[test.resultat]}</span>}
-            {test && <OrigineDuDR bonusDR={camp.bonusDR} arme={camp.arme} reussi={test.reussi} />}
+            {test && <OrigineDuDR bonusDR={camp.bonusDR} tenue={camp.tenue} arme={camp.arme} reussi={test.reussi} />}
             {children}
         </div>
     );

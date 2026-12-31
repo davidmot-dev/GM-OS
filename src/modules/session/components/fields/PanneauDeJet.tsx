@@ -133,6 +133,10 @@ import { CoupDeWarhammer } from './CoupDeWarhammer';
 import { CorruptionDuJoueur, CorruptionWarhammer, SombrePacte } from './CorruptionWarhammer';
 import { ChoixDeLaPriere, SuitesDeLaPriere, type PriereDuLancer, type ReglageDeLaPriere } from './PriereWarhammer';
 import { colereDesDieux, direLaColereAttendue, estUnTestDePriere, prieresDeLaFiche } from '../../../dice/systemes/prieresDeWarhammer';
+import { ChoixDuSort, SuitesDuSort, type RoundDeFocalisation } from './MagieWarhammer';
+import { ecrireLaFocalisation, lireLaFocalisation, natureDeLaMagie, sortsDeLaFiche, type ChoixDuCritique, type NatureDeMagie } from '../../../dice/systemes/magieDeWarhammer';
+import { direLeSort, focalisationApres, issueDuSort, preparerLeSort, type ReglageDuSort, type SortDuLancer } from '../../../dice/systemes/sortAuJetDeWarhammer';
+import { niveauDuTalent } from '../../../dice/systemes/talentsDeWarhammer';
 import { lireLaCorruption } from '../../../dice/systemes/corruptionDeWarhammer';
 import type { EchelleDuJet } from '../../../dice/degresDeReussite';
 import { armeDuTest, armesDuTest, issueDuCoup, type CampDuCoup, type ReglageDeLArme } from '../../../combat/logic/coupsDeWarhammer';
@@ -879,8 +883,28 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         return cible && regleWarhammer ? faceA(regleWarhammer, composantesDuJet(descripteur), template.sections, cible) : SANS_ADVERSAIRE;
     });
     // Contre un tir, la cible ne se défend pas (p. 159) : la défense de mêlée proposée d'office s'efface.
-    const adversaireWarhammer = adversaireSaisiWarhammer.dOffice && natureWarhammer === 'projectiles'
-        ? { ...adversaireSaisiWarhammer, champ: '' } : adversaireSaisiWarhammer;
+    // Un Sort ne se pare pas : seule une Langue (Magick) le contre, et rien ne s'oppose à une Focalisation (p. 237).
+    const natureMagieWarhammer = regleWarhammer ? natureDeLaMagie(regleWarhammer, champWarhammer, valeurs,
+        template.sections.flatMap(s => s.fields).find(f => f.id === champWarhammer)?.label) : null;
+    const cibleWarhammer = regleWarhammer && !pourLesJoueurs && natureMagieWarhammer === 'incantation' && adversaireSaisiWarhammer.cle
+        ? adversairesDeWarhammer(personnageId).find(a => a.cle === adversaireSaisiWarhammer.cle) : undefined;
+    const contreLeSort = !!regleWarhammer && !!cibleWarhammer && natureDeLaMagie(regleWarhammer, adversaireSaisiWarhammer.champ, cibleWarhammer.valeurs,
+        template.sections.flatMap(s => s.fields).find(f => f.id === adversaireSaisiWarhammer.champ)?.label) === 'incantation';
+    const adversaireWarhammer = natureMagieWarhammer === 'focalisation' ? SANS_ADVERSAIRE
+        : (adversaireSaisiWarhammer.dOffice && natureWarhammer === 'projectiles') || (natureMagieWarhammer === 'incantation' && !contreLeSort)
+            ? { ...adversaireSaisiWarhammer, champ: '' } : adversaireSaisiWarhammer;
+    /*
+      Le Sort (31/12/2026, second chantier, T10) se choisit à côté de son Test. La pénalité d'armure et la Résistance
+      à la Magie se proposent, et se corrigent ; le réglage est celui d'un personnage.
+    */
+    const [reglageDuSort, setReglageDuSort] = useState<ReglageDuSort & { qui?: string }>({});
+    const reglageDuSortIci = reglageDuSort.qui === personnageId ? reglageDuSort : {};
+    const [roundsDeFocalisation, setRoundsDeFocalisation] = useState<{ qui?: string; sort: string; faits: RoundDeFocalisation[] }>({ sort: '', faits: [] });
+    const armuresWarhammer = Object.values(regleDuCoupWarhammer?.armures ?? {}).map(id => Number(valeurs[id]) || 0);
+    const sortWarhammer = regleWarhammer ? preparerLeSort(regleWarhammer, valeurs, natureMagieWarhammer, reglageDuSortIci, {
+        armures: armuresWarhammer,
+        resistance: cibleWarhammer ? niveauDuTalent(regleWarhammer.talents, cibleWarhammer.valeurs, 'Résistance à la Magie') : 0,
+    }) : null;
     const [deSaisiWarhammer, setDeSaisiWarhammer] = useState('');
     /** Les DR que ce dé a déjà reçus de la Chance, payés sur la tablette du joueur (T7). */
     const [drSaisiWarhammer, setDrSaisiWarhammer] = useState(0);
@@ -901,6 +925,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         coup?: { premier: Omit<CampDuCoup, 'test'>; second: Omit<CampDuCoup, 'test'>; applique: boolean };
         /** La prière dite, et le Péché qu'elle affrontait ; `subie` : la Colère est réglée, le Test ne bouge plus. */
         priere?: PriereDuLancer & { subie?: boolean };
+        /** Le Sort de ce Test ; `depensee` : son énergie focalisée est réglée, le Test ne bouge plus. */
+        sort?: SortDuLancer & { choix?: ChoixDuCritique; depensee?: boolean };
     } | null>(null);
     const [dernierDG, setDernierDG] = useState<{ personnageId?: string; jet: DernierJetDG } | null>(null);
     const [ecritsDG, setEcritsDG] = useState({ base: valeurs, personnageId, maj: {} as Record<string, unknown> });
@@ -2201,7 +2227,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             // RuneQuest : le degré du moteur, dit avec les mots du livre (p. 142).
             : regleRuneQuest && jet.echelle ? nommerLeJetDeRuneQuest(brutDuMoteur, jet.echelle)
             : regleDeltaGreen && jet.echelle ? nommerLeJetDeDeltaGreen(brutDuMoteur, jet.echelle)
-            : regleWarhammer && jet.echelle ? nommerLeJetDeWarhammer(brutDuMoteur, jet.echelle, regleWarhammer.options, bonusDRWarhammer, armeWarhammer)
+            : regleWarhammer && jet.echelle ? nommerLeJetDeWarhammer(brutDuMoteur, jet.echelle, regleWarhammer.options, bonusDRWarhammer, armeWarhammer, sortWarhammer?.tenue)
             : desStarTrek ? resultatDeStarTrek(desStarTrek, complicationStarTrek, jet.reussitesRequises)
             : brutDuMoteur;
         /*
@@ -2512,7 +2538,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
           Warhammer (T5, 30/12/2026) : le dé d'un adversaire part avec celui du personnage. Celui d'un
           autre personnage de joueur attend David, qui le lance ou le saisit (décision Q4).
         */
-        let oppositionWarhammer = '', colereWarhammer = '';
+        let oppositionWarhammer = '', colereWarhammer = '', sortADire = '';
         if (regleWarhammer && jet.warhammer) {
             const calcul = jet.warhammer;
             const adverse = !pourLesJoueurs && adversaireWarhammer.cle
@@ -2520,7 +2546,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             const second = pourLesJoueurs ? null : campDeLAdversaire(regleWarhammer, adversaireWarhammer, adverse, template.sections,
                 armeDeLAdversaire(regleWarhammer, adversaireWarhammer, adverse, regleDuCoupWarhammer, natureWarhammer).arme);
             const premier = { nom: nomDuLanceurWarhammer, test: jet.composantes.map(nomAuSeuil).join(' + '), score: calcul.score, valeur: calcul.valeur,
-                ...(bonusDRWarhammer ? { bonusDR: bonusDRWarhammer } : {}), ...(armeWarhammer ? { arme: armeWarhammer } : {}) };
+                ...(bonusDRWarhammer ? { bonusDR: bonusDRWarhammer } : {}), ...(armeWarhammer ? { arme: armeWarhammer } : {}),
+                ...(sortWarhammer?.tenue ? { tenue: sortWarhammer.tenue } : {}) };
             const deDuSecond = second && !adverse?.pj ? DiceEngine.roll(100) : null;
             // Le coup (T6) : l'un des deux Tests en porte un, et une cible est nommée.
             const natureAdverse = second && adversaireWarhammer.champ ? natureDuTest(regleWarhammer, adversaireWarhammer.champ, adverse?.valeurs ?? {}) : null;
@@ -2532,7 +2559,15 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             } : undefined;
             setDeSaisiWarhammer('');
             setDrSaisiWarhammer(0);
-            setWarhammerDuLancer(d => ({ calcul, premier, lanceur: personnageId, ...(adverse ? { adverse: adverse.cle } : {}), ...(second ? { second } : {}), deDuSecond, ...(coup ? { coup } : {}), ...(priereWarhammer ? { priere: priereWarhammer } : {}), compte: (d?.compte ?? 0) + 1 }));
+            setWarhammerDuLancer(d => ({ calcul, premier, lanceur: personnageId, ...(adverse ? { adverse: adverse.cle } : {}), ...(second ? { second } : {}), deDuSecond, ...(coup ? { coup } : {}), ...(priereWarhammer ? { priere: priereWarhammer } : {}), ...(sortWarhammer ? { sort: sortWarhammer } : {}), compte: (d?.compte ?? 0) + 1 }));
+            if (sortWarhammer) {
+                const lance = { ...premier, de: res.total };
+                const garde = garderLaFocalisation(sortWarhammer, lance, false);
+                if (Object.keys(garde).length) ecrireSurLaFiche?.(garde);
+                sortADire = second && deDuSecond === null ? '' : direLeSortLance(sortWarhammer, lance, second && deDuSecond !== null ? { ...second, de: deDuSecond } : undefined);
+                // Le composant part avec le Sort (p. 236) : le suivant en demande un autre.
+                if (sortWarhammer.composant) setReglageDuSort(r => ({ ...r, composant: false }));
+            }
             if (priereWarhammer) colereWarhammer = colereAAnnoncer(priereWarhammer, { ...premier, de: res.total });
             if (second && deDuSecond !== null) {
                 oppositionWarhammer = opposerWarhammer({ ...premier, de: res.total }, { ...second, de: deDuSecond }, regleWarhammer.options).texte;
@@ -2681,6 +2716,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         if (oppositionADire) redire(oppositionADire.titre, oppositionADire.res);
         if (oppositionWarhammer) direLOppositionWarhammer(oppositionWarhammer);
         if (colereWarhammer) direHorsDuJet('Colère des dieux', colereWarhammer);
+        if (sortADire) direHorsDuJet('Sort', sortADire);
 
         /**
          * « Après la résolution d'un test réussi, chaque réussite excédentaire
@@ -3250,6 +3286,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         const second = { ...warhammerDuLancer.second, ...(bonusDR === undefined ? {} : { bonusDR }) };
         setWarhammerDuLancer({ ...warhammerDuLancer, second, deDuSecond: de });
         direLOppositionWarhammer(opposerWarhammer({ ...warhammerDuLancer.premier, de: resultat.total }, { ...second, de }, regleWarhammer?.options).texte);
+        if (warhammerDuLancer.sort) direHorsDuJet('Sort', direLeSortLance(warhammerDuLancer.sort, { ...warhammerDuLancer.premier, de: resultat.total }, { ...second, de }));
     };
     /**
      * L'arme de l'attaquant, corrigée sous le résultat (T8) : le Test se rejuge sur le même dé, car elle
@@ -3278,12 +3315,14 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         const { calcul } = warhammerDuLancer;
         // Deux Tests neufs : la Chance dépensée sur les précédents ne les suit pas.
         const premier = { ...warhammerDuLancer.premier, bonusDR: 0 }, second = { ...warhammerDuLancer.second, bonusDR: 0 };
-        const nouveau = nommerLeJetDeWarhammer(DiceEngine.rollThreshold(100, 1, 0, calcul.valeur, 'under', calcul.echelle), calcul.echelle, regleWarhammer?.options, 0, premier.arme);
+        const nouveau = nommerLeJetDeWarhammer(DiceEngine.rollThreshold(100, 1, 0, calcul.valeur, 'under', calcul.echelle), calcul.echelle, regleWarhammer?.options, 0, premier.arme, premier.tenue);
         const de = DiceEngine.roll(100);
+        const sort = warhammerDuLancer.sort && { ...warhammerDuLancer.sort, choix: undefined };
         setResultat(nouveau);
-        setWarhammerDuLancer({ ...warhammerDuLancer, premier, second, relances: {}, deDuSecond: de, compte: warhammerDuLancer.compte + 1 });
+        setWarhammerDuLancer({ ...warhammerDuLancer, ...(sort ? { sort } : {}), premier, second, relances: {}, deDuSecond: de, compte: warhammerDuLancer.compte + 1 });
         redire(`${premier.test} · relance`, nouveau);
         direLOppositionWarhammer(opposerWarhammer({ ...premier, de: nouveau.total }, { ...second, de }, regleWarhammer?.options).texte);
+        if (sort) direHorsDuJet('Sort', direLeSortLance(sort, { ...premier, de: nouveau.total }, { ...second, de }));
     };
 
     /** `horsDuJet` : ce qu'on dit n'est pas un jet, et ne répond donc pas à celui que le meneur a demandé. */
@@ -3310,6 +3349,47 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         return cause ? [nom, direLaColereAttendue(cause, peche)].filter(Boolean).join(' — ') : '';
     };
 
+    /** « Lancer maintenant » et « Focaliser d'abord » passent d'une Compétence de la fiche à l'autre. */
+    const testsDeMagieWarhammer = (): Partial<Record<NatureDeMagie, () => void>> => {
+        const composante = descripteur.seuil?.[0], vers: Partial<Record<NatureDeMagie, () => void>> = {};
+        if (!composante || !regleWarhammer) return vers;
+        for (const c of champsProposes(composante, template.sections, valeurs, regleWarhammer)) {
+            const nature = natureDeLaMagie(regleWarhammer, c.id, valeurs, c.label);
+            if (nature && !vers[nature]) vers[nature] = () => setChoix(x => ({ ...x, [composante.id]: c.id }));
+        }
+        return vers;
+    };
+    const viderLaFocalisation = () => { if (regleWarhammer) ecrireSurLaFiche?.(ecrireLaFocalisation(regleWarhammer, null)); };
+    /** Le Calme d'un sorcier interrompu : Difficile (− 20), États compris (p. 237). */
+    const calmeDifficileWarhammer = () => {
+        const score = regleWarhammer?.corruption ? lireLeScore(regleWarhammer, regleWarhammer.corruption.calme, valeurs)?.score : null;
+        return typeof score === 'number' ? score - 20 + malusDesEtats(etatsWarhammer, {}).points : null;
+    };
+
+    /** Au journal du meneur, depuis la tablette comme au poste : le Sort part-il, et que reste-t-il à tirer ? */
+    const direLeSortLance = (sort: SortDuLancer & { choix?: ChoixDuCritique }, camp: CampDeWarhammer & { de: number }, second?: CampDeWarhammer & { de: number }) => {
+        const options = regleWarhammer?.options;
+        return direLeSort(sort, jugerLeCamp(camp, options), issueDuSort(sort, camp, { second, choix: sort.choix, options }));
+    };
+    /**
+     * **Un Round de Focalisation s'écrit sur la fiche en le lançant** (C27) : lancer est le geste, et un total
+     * oublié perdrait le Round. `repris` : la Chance a changé ce Test, qui se recompte depuis le même total.
+     *
+     * Rend ce qui est à écrire, sans l'écrire : l'éditeur de fiche repart de sa dernière lecture, et deux écritures
+     * dans le même geste, la Chance puis le total, feraient perdre la première.
+     */
+    const garderLaFocalisation = (sort: SortDuLancer, camp: CampDeWarhammer & { de: number }, repris: boolean): Record<string, unknown> => {
+        if (!regleWarhammer || !ecrireSurLaFiche || sort.nature !== 'focalisation') return {};
+        const { options } = regleWarhammer, apres = focalisationApres(sort, issueDuSort(sort, camp, { options }));
+        if (!apres) return {};
+        const round = { de: camp.de, valeur: camp.valeur, dr: jugerLeCamp(camp, options).dr, total: apres.dr };
+        setRoundsDeFocalisation(r => {
+            const faits = r.qui === personnageId && r.sort === sort.nom && sort.avant > 0 ? r.faits : [];
+            return { qui: personnageId, sort: sort.nom, faits: [...(repris ? faits.slice(0, -1) : faits), round] };
+        });
+        return ecrireLaFocalisation(regleWarhammer, apres);
+    };
+
     /**
      * **Ce qu'un camp peut encore changer au dernier Test** : un point de Chance (T7, C19, p. 170) relance un
      * échec, une fois, ou ajoute 1 DR ; un Sombre Pacte (31/12/2026, C8, p. 182) relance tout Test raté, même
@@ -3319,7 +3399,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const reprisesDuCampWarhammer = (camp: 'premier' | 'second') => {
         const reserves = regleWarhammer?.reserves;
         const lance = warhammerDuLancer;
-        if (!regleWarhammer || !lance || !resultat || lance.coup?.applique || lance.priere?.subie || lance.lanceur !== personnageId) return null;
+        if (!regleWarhammer || !lance || !resultat || lance.coup?.applique || lance.priere?.subie || lance.sort?.depensee || lance.lanceur !== personnageId) return null;
         const deux = camp === 'second';
         const adverse = deux ? adversairesDeWarhammer(personnageId).find(a => a.cle === lance.adverse) : undefined;
         const test = deux ? lance.second : lance.premier;
@@ -3334,16 +3414,19 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             const maj = !pacte ? reserves && depenserUneReserve(reserves, 'chance', fiche)
                 : corruption && { [regleWarhammer.corruption!.points]: corruption.points + 1 };
             if (!maj) return;
-            if (adverse) ecrireChezLAdversaire(adverse.cle, maj); else ecrireSurLaFiche?.(maj);
             const relance = quoi !== '+1 DR';
             const nouveau = { ...test, bonusDR: (test.bonusDR ?? 0) + (relance ? 0 : 1) };
             const lancer = (): RollResult => DiceEngine.rollThreshold(100, 1, 0, lance.calcul.valeur, 'under', lance.calcul.echelle);
             const res = deux ? resultat
-                : nommerLeJetDeWarhammer(relance ? lancer() : resultat, lance.calcul.echelle, regleWarhammer.options, nouveau.bonusDR, nouveau.arme);
+                : nommerLeJetDeWarhammer(relance ? lancer() : resultat, lance.calcul.echelle, regleWarhammer.options, nouveau.bonusDR, nouveau.arme, nouveau.tenue);
+            // Un nouveau dé, un nouveau Critique : l'effet choisi ne vaut plus.
+            const sort = lance.sort && { ...lance.sort, ...(relance && !deux ? { choix: undefined } : {}) };
             const deDuSecond = deux && relance ? DiceEngine.roll(100) : lance.deDuSecond;
             const premier = deux ? lance.premier : nouveau, second = deux ? nouveau : lance.second;
+            if (adverse) ecrireChezLAdversaire(adverse.cle, maj);
+            else ecrireSurLaFiche?.({ ...maj, ...(sort ? garderLaFocalisation(sort, { ...premier, de: res.total }, true) : {}) });
             if (!deux) setResultat(res);
-            setWarhammerDuLancer({ ...lance, premier, ...(second ? { second } : {}), deDuSecond,
+            setWarhammerDuLancer({ ...lance, ...(sort ? { sort } : {}), premier, ...(second ? { second } : {}), deDuSecond,
                 // Un nouveau dé, un nouveau coup : la zone et les tables tirées ne valent plus.
                 // Le Pacte n'use pas la relance de la Chance, et ne dépend pas d'elle.
                 ...(relance ? { relances: { ...lance.relances, ...(pacte ? {} : { [camp]: true }) }, compte: lance.compte + 1 } : {}) });
@@ -3356,6 +3439,10 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 if (opposition) direLOppositionWarhammer(opposition);
                 const colere = relance && lance.priere ? colereAAnnoncer(lance.priere, { ...nouveau, de: res.total }) : '';
                 if (colere) direHorsDuJet('Colère des dieux', colere);
+            }
+            if (sort) {
+                const camp = { ...premier, de: res.total };
+                if (!second || deDuSecond !== null) direHorsDuJet('Sort', direLeSortLance(sort, camp, second && deDuSecond !== null ? { ...second, de: deDuSecond } : undefined));
             }
             if (pacte && corruption) {
                 const { points, seuil } = corruption;
@@ -3841,6 +3928,17 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                             direHorsDuJet('Points de Péché', `${priereWarhammer.peche} → ${n}`);
                         }, colere: { d100: () => DiceEngine.roll(100), consigner: direHorsDuJet,
                             retirerUnPeche: (apres: number) => ecrireSurLaFiche({ [regleWarhammer.prieres!.peche]: apres }) } } : {})} />
+                )}
+
+                {/* Warhammer, T10 : le Sort à côté du Test. Les tableaux et l'Interruption restent au poste (Q3). */}
+                {sortWarhammer && regleWarhammer && (
+                    <ChoixDuSort key={`sort-de-${personnageId}`} sort={sortWarhammer} inscrits={sortsDeLaFiche(regleWarhammer, valeurs)}
+                        enCours={lireLaFocalisation(regleWarhammer, valeurs)} joueur={pourLesJoueurs} armure={Math.max(0, ...armuresWarhammer)}
+                        regler={r => setReglageDuSort({ ...reglageDuSortIci, ...r, qui: personnageId })}
+                        allerA={testsDeMagieWarhammer()} consigner={direHorsDuJet}
+                        rounds={sortWarhammer.avant > 0 && roundsDeFocalisation.qui === personnageId && roundsDeFocalisation.sort === sortWarhammer.nom ? roundsDeFocalisation.faits : []}
+                        {...(ecrireSurLaFiche ? { vider: viderLaFocalisation } : {})}
+                        {...(!pourLesJoueurs ? { poste: { d100: () => DiceEngine.roll(100), options: regleWarhammer.options, calme: calmeDifficileWarhammer() } } : {})} />
                 )}
 
                 {/* Le calcul, sous les choix : d'où sortent le seuil et la réserve. */}
@@ -4353,8 +4451,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         avantageDuPlateau={avantageDuPlateau} etats={{ portes: etatsWarhammer, reglages: reglagesDesEtats, regler: setReglagesDesEtats }}>
                         <ChoixDeLArme libelle="Arme du Test" armes={armesWarhammer} arme={armeWarhammer} regler={reglage => setArmeReglee({ champ: champWarhammer, reglage })} />
                     </PreparationWarhammer>}
-                    {regleWarhammer && !pourLesJoueurs && (
-                        <AdversaireWarhammer regle={regleWarhammer} composantes={composantesARetenir} sections={template.sections}
+                    {regleWarhammer && !pourLesJoueurs && natureMagieWarhammer !== 'focalisation' && (
+                        <AdversaireWarhammer incantation={natureMagieWarhammer === 'incantation'} regle={regleWarhammer} composantes={composantesARetenir} sections={template.sections}
                             lanceur={personnageId} nature={natureWarhammer} reglage={adversaireWarhammer} setReglage={setAdversaireWarhammer} regleDuCoup={regleDuCoupWarhammer} />
                     )}
                     {regleWarhammer && !pourLesJoueurs && <DeDejaLance valeur={deSaisiWarhammer} changer={setDeSaisiWarhammer}
@@ -4751,7 +4849,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         >
                             {cache && !pourLesJoueurs
                                 ? <span className="flex items-center gap-2"><EyeOff size={13} aria-hidden />Lancer en caché</span>
-                                : regleArkeos ? 'Miser' : 'Lancer'}
+                                : regleArkeos ? 'Miser' : sortWarhammer?.nature === 'focalisation' ? 'Focaliser' : 'Lancer'}
                         </button>
                     </div>
                 </div>
@@ -4776,7 +4874,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                             d100={() => DiceEngine.roll(100)} poserLeDe={poserLeDeAdverse} relancerLesDeux={relancerLesDeuxWarhammer}
                             {...(regleWarhammer?.reserves || regleWarhammer?.corruption ? { chance: { premier: reprisesDuCampWarhammer('premier'), second: reprisesDuCampWarhammer('second') } } : {})}
                             fige={!!warhammerDuLancer.coup?.applique} />
-                        : <ResultatWarhammer de={resultat.total} valeur={warhammerDuLancer.calcul.valeur} bonusDR={warhammerDuLancer.premier.bonusDR} arme={warhammerDuLancer.premier.arme} options={regleWarhammer?.options}>
+                        : <ResultatWarhammer de={resultat.total} valeur={warhammerDuLancer.calcul.valeur} bonusDR={warhammerDuLancer.premier.bonusDR} tenue={warhammerDuLancer.premier.tenue} arme={warhammerDuLancer.premier.arme} options={regleWarhammer?.options}>
                             {reprisesDuCampWarhammer('premier')}
                         </ResultatWarhammer>)}
                     {warhammerDuLancer?.priere && warhammerDuLancer.lanceur === personnageId && regleWarhammer?.prieres && (
@@ -4789,6 +4887,22 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                                 setWarhammerDuLancer(d => d && { ...d, ...(d.priere ? { priere: { ...d.priere, subie: true } } : {}) });
                             } } : {})} />
                     )}
+                    {warhammerDuLancer?.sort && warhammerDuLancer.lanceur === personnageId && regleWarhammer && (() => {
+                        const { sort, premier, second, deDuSecond } = warhammerDuLancer, camp = { ...premier, de: resultat.total }, { options } = regleWarhammer;
+                        return <SuitesDuSort key={`sort-${warhammerDuLancer.compte}`} sort={sort} joueur={pourLesJoueurs} test={jugerLeCamp(camp, options)}
+                            issue={second && deDuSecond === null ? null
+                                : issueDuSort(sort, camp, { choix: sort.choix, options, ...(second && deDuSecond !== null ? { second: { ...second, de: deDuSecond } } : {}) })}
+                            choisir={choix => {
+                                setWarhammerDuLancer(d => d && { ...d, sort: { ...sort, choix } });
+                                direHorsDuJet('Sort', direLeSortLance({ ...sort, choix }, camp, second && deDuSecond !== null ? { ...second, de: deDuSecond } : undefined));
+                            }}
+                            d100={() => DiceEngine.roll(100)} consigner={direHorsDuJet}
+                            {...(ecrireSurLaFiche ? { depenser: () => {
+                                viderLaFocalisation();
+                                setWarhammerDuLancer(d => d && { ...d, sort: { ...sort, depensee: true } });
+                                direHorsDuJet('Focalisation', `${sort.nom} : ${sort.avant} → 0`);
+                            } } : {})} />;
+                    })()}
                     {issueWarhammer && warhammerDuLancer && (
                         <CoupDeWarhammer key={`${warhammerDuLancer.compte}-${warhammerDuLancer.deDuSecond}`} issue={issueWarhammer} d100={() => DiceEngine.roll(100)} changerLArme={changerLArmeWarhammer}
                             consigner={(titre, texte) => redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: texte })}

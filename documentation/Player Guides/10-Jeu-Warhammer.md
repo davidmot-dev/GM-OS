@@ -14,6 +14,7 @@
 | **Vos réserves** | Chance, Destin, Détermination, Résilience, sous le jet |
 | **Votre Corruption** | Vos points, votre seuil et vos mutations, dès que vous en avez |
 | **Vos prières** | Si vous avez la Compétence Prière : la prière à dire, vos améliorations, la Colère des dieux |
+| **Vos Sorts** | Si vous avez Langue (Magick) et un Sort sur votre fiche : le lancer, le focaliser, placer ses améliorations |
 | **Modules du jeu** | Aucun |
 
 <!-- captures-tablette -->
@@ -87,6 +88,30 @@ La **Colère des dieux** peut tomber même sur une prière exaucée. Le Meneur e
 
 ---
 
+## Lancer un Sort
+
+Le bloc paraît quand vous choisissez le Test de **Langue (Magick)** ou de **Focalisation**, si votre fiche porte un Sort.
+
+1. **Choisissez votre Sort.** Son **NI** est le nombre de DR à atteindre. Inscrivez-le sur votre fiche : sans lui, la tablette lit 0.
+2. **Lancer maintenant**, ou **Focaliser d'abord** quand le NI est trop haut pour un seul jet.
+3. **Cochez** ce qui compte : un composant, votre grimoire (NI doublé), une Influence corruptrice proche. La pénalité d'armure est
+   proposée ; corrigez-la si le Meneur est d'accord.
+4. **Lancez.** Réussir le Test ne suffit pas : vos DR doivent atteindre le NI. Au-delà, chaque tranche de 2 DR donne une amélioration.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Une Focalisation à 5 sur 8, après deux Rounds](captures/jeu-warhammer-tablette-focalisation.jpg) | ![Un Sort lancé : deux DR de mieux que son NI, une amélioration](captures/jeu-warhammer-tablette-sort.jpg) |
+| *Focaliser, Round après Round* | *Le Sort part* |
+
+**Focaliser** ajoute vos DR à un total gardé sur votre fiche. Au NI atteint, lancez le Sort au Round suivant, à NI 0, puis touchez
+**Dépenser l'énergie**. Raté, l'énergie est perdue.
+
+Un **double réussi** vous donne un effet au choix. Un double peut aussi déclencher une **Incantation Imparfaite** : le Meneur est prévenu
+et tire le tableau.
+
+---
+
 ## Votre Corruption
 
 Une carte sous le jet montre vos points, votre seuil et vos mutations. Elle ne paraît pas tant que vous n'avez rien. Au-dessus du
@@ -123,7 +148,8 @@ Votre tablette compte les points et prévient le Meneur. L'effet, lui, se joue �
 - Le jet de l'adversaire et le verdict d'un **Test opposé**.
 - Le **coup** : la zone touchée, les Dégâts, l'armure, puis les Points de Blessure écrits sur les fiches.
 - L'**Avantage** des adversaires. Le vôtre s'affiche.
-- Vos **Points de Péché** : lui seul les change. Et le tableau de la **Colère des dieux**.
+- Vos **Points de Péché** : lui seul les change. Et les tableaux de la **Colère des dieux** et des **Incantations Imparfaites**.
+- Le **Contre-sort** d'un adversaire, la Résistance à la Magie de votre cible, et le Test de Calme quand on vous interrompt.
 - Les **expositions** à la Corruption et le tirage des mutations. Si le Meneur vous demande de lancer, donnez-lui votre dé.
 - Les **jets cachés**.
 
