@@ -1,0 +1,7 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';import {empreinte} from './archives-de-recette.mjs';
+const root='output/campagnes-tests/warhammer/le-pont-des-quittances-20261231/';
+execFileSync(process.execPath,['node_modules/vitest/vitest.mjs','run','--config','outils/campagnes-de-recette/warhammer.vitest.config.mts','--maxWorkers=4','--reporter=json','--outputFile='+root+'verification-vitest.json'],{stdio:'inherit'});
+const pr=JSON.parse(fs.readFileSync(root+'provenance.json')),t=JSON.parse(fs.readFileSync(root+'verification-vitest.json'));assert.ok(t.success);assert.equal(t.numFailedTests,0);
+const names=['outils/campagnes-de-recette/warhammer.test.ts','outils/campagnes-de-recette/warhammer.setup.ts','outils/campagnes-de-recette/warhammer.vitest.config.mts',...t.testResults.map(r=>path.relative(process.cwd(),r.name).replaceAll('\\','/'))];
+fs.writeFileSync(root+'verification-tests-lies.json',JSON.stringify({archiveSha256:pr.campagne.sha256,rapportSha256:empreinte(fs.readFileSync(root+'verification-vitest.json')),total:t.numTotalTests,reussis:t.numPassedTests,echecs:t.numFailedTests,codeVitest:0,sources:[...new Set(names)].map(f=>({fichier:f,sha256:empreinte(fs.readFileSync(f))}))},null,2)+'\n');
+execFileSync(process.execPath,['outils/campagnes-de-recette/warhammer-verifier.mjs'],{stdio:'inherit'});

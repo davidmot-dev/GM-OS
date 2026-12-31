@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import AdmZip from 'adm-zip';
+import {createHash} from 'node:crypto';
+const file='Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver';
+const b=fs.readFileSync(file),s=JSON.parse(new AdmZip(b).readAsText('state.json'));
+const d=s.gameDriver,t=s.sheetTemplate;
+fs.mkdirSync('output/campagnes-tests/warhammer',{recursive:true});
+const summary={file,sha256:createHash('sha256').update(b).digest('hex'),driver:d,template:t};
+fs.writeFileSync('output/campagnes-tests/warhammer/pilote-inspecte.json',JSON.stringify(summary,null,2));
+console.log(JSON.stringify({id:d.id,version:d.version,template:t.id,jet:d.jet,combat:d.combat,modules:d.modulesDuJeu,sections:t.sections.map(sec=>({name:sec.title??sec.name,id:sec.id,fields:sec.fields.map(f=>[f.id,f.type,f.defaultValue])})),catalogue:d.catalogue,bestiaire:d.bestiaire},null,2));

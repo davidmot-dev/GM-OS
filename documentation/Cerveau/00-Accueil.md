@@ -22,6 +22,7 @@ cliquables. Ce coffre n'a rien à voir avec le Nexus Wiki, le coffre du jeu que 
 
 - [Registre des chantiers](../Planning/2026-08-23-chantiers-gares.md) : la seule liste de ce qui reste (section ⭐ et « vue d'un coup d'œil »).
 - [Note du jour](../Planning/2026-12-31-etat-et-reprise.md) : par quoi reprendre. Les plus anciennes sont dans `Planning/Archive/`.
+- [Passation Codex — campagne Warhammer](../Planning/2026-12-31-etat-et-reprise-codex-warhammer.md) : complément du 31/12, sources et livraison de la campagne de recette.
 - [Guide des essais](../Planning/2026-12-16-guide-des-essais.md) : la recette automatique et les essais à l'œil.
 - [Passation Claude ↔ Codex](../Planning/2026-10-04-passation-claude-codex.md) et [AGENTS.md](../../AGENTS.md) : les règles des agents.
 - [Leçons apprises](../Lessons_Learned.md) et [la documentation, dossier par dossier](../README.md).

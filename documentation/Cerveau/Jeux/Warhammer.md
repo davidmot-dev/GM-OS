@@ -10,6 +10,7 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- [Le Pont des quittances — campagne de recette](../../Planning/2026-12-31-campagne-recette-warhammer.md) : une archive, douze séances et douze ateliers hors fiction ; 67 cas humains non testés, contrôles automatisés distincts.
 - **Le pilote**, dernier corrigé : [Warhammer-2.0.0.gmos-driver](../../../Export%20Dirvers/corriges/Warhammer-2.0.0.gmos-driver) (à réimporter par la Forge). Construit par `outils/warhammer/finir_warhammer.mjs`, contrôlé par `verifier_pilote.mjs`.
 - **Le manuel du meneur** : [54-Jeu-Warhammer](../../User%20Guides/54-Jeu-Warhammer.md). **Le guide des joueurs** : [10-Jeu-Warhammer](../../Player%20Guides/10-Jeu-Warhammer.md).
 - **La fiche HTML** : `docs/fiches/Warhammer/`, et sa [correspondance](../../../docs/systems/warhammer/fiche/correspondance.json). La **synthèse** : [améliorations de tous les pilotes](../../Planning/2026-10-20-ameliorations-tous-les-pilotes.md).
@@ -23,6 +24,7 @@ tags: [cerveau, jeu]
 
 ## Dans le registre
 
+- [§ 388 · Warhammer — campagne de recette — 31/12/2026](../../Planning/2026-08-23-chantiers-gares.md#388--warhammer--campagne-de-recette--31122026).
 - [§ 387 · Warhammer — thème, bannière, identité et fiche PJ — 31/12/2026](../../Planning/2026-08-23-chantiers-gares.md#387--warhammer--thème-bannière-identité-et-fiche-pj--31122026).
 - [§ 386 · Warhammer — le jet, l'opposition et le coup porté, spécifiés — 30/12/2026](../../Planning/2026-08-23-chantiers-gares.md#386--warhammer--le-jet-lopposition-et-le-coup-porté-spécifiés--30122026).
 - [§ 383 · Warhammer — sommaire et index du livre de base — 30/12/2026](../../Planning/2026-08-23-chantiers-gares.md#383--warhammer--sommaire-et-index-du-livre-de-base--30122026).
