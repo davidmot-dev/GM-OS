@@ -445,6 +445,13 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**31/12/2026 — Atelier des adversaires : tout nombre à 0 dans la fiche naît à 1.** 🔴 À corriger. Trouvé en préparant le pilote
+Warhammer 2.1.0 (§ 389, T2) ; le défaut est ancien et vaut pour tous les jeux.
+- **Ce qu'on voit sur Warhammer** : un adversaire fabriqué est « Petit » (il perd son Bonus de Force et naît à 9 ou 10 Points de Blessure au
+  lieu de 11 ou 12), porte 1 PA partout, 1 Point de Corruption et 1 de Péché.
+- **La cause** : `fabriquer` (`fabriqueDAdversaire.ts`) prend 1 pour plancher de chaque champ nombre, même quand son défaut est 0.
+- **À vérifier avant de corriger** : quels pilotes comptent sur ce plancher, leurs Compétences ayant 0 pour défaut.
+
 **31/12/2026 — Barre de santé : le chiffre saisi ne tenait pas.** ✅ Corrigé le 31/12/2026 (David : « oui, corrige la barre des PJ et
 pousse production »), commit `f439fbb9`. Essayé par David le 31/12 : *« les essais sont bons »*.
 - **Ce qu'on voyait** : un PJ à 12 / 12. On saisit 5 : la barre et la fiche restent à 12, seul `hp` passe à 5, et un coup de 1 donne 11.
@@ -18321,7 +18328,7 @@ David invoque **GM-OS Campagnes de test : Warhammer**.
 
 David : *« oui, commite et pousse production et ensuite commence les trois rouges qui restent »*.
 
-- **En cours, T1 livré** : [la spécification](2026-12-31-warhammer-magie-prieres-corruption.md), 39 critères et 16 tâches en
+- **En cours, T1 et T2 livrés** : [la spécification](2026-12-31-warhammer-magie-prieres-corruption.md), 39 critères et 16 tâches en
   quatre lots, livre et errata relus (p. 163, 182-185, 217-222, 234-239, 310, Talents p. 132-144).
 - **Décisions de David (31/12)** : l'ordre est Corruption, prières, magie, combat ; un catalogue des Sorts et des prières
   en dernière étape ; sur la tablette, le joueur lance et David tire les tables ; un 0 aux unités vaut 10 contre le Péché.
@@ -18330,14 +18337,18 @@ David : *« oui, commite et pousse production et ensuite commence les trois roug
   mutation (`corruptionDeWarhammer.ts`) ; Talents lus par leur nom (`talentsDeWarhammer.ts`) ; tables
   `corruption_physique.json` et `corruption_mentale.json` dans Table-OS. **Vérifié** : 1 406 essais de
   `dice/systemes` et `tables`, `tsc -b`, ESLint. Rien ne paraît encore à l'écran : la carte est T4.
-- **Reste** : T2 (pilote 2.1.0 et ses contrôles), T3 (maquettes, choix de David), T4 (la carte), puis les lots B, C, D.
-  Demander « GM-OS tourne-t-il ? » avant T2.
+- **T2, le pilote 2.1.0 (31/12)** : `Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver`, même identifiant. Blocs `corruption`,
+  `prieres`, `magie`, `sorts`, `talents` (`jetDeWarhammer.ts`) et `blessuresWarhammer.silhouette`, facultatifs ; trois champs :
+  `focalisation_sort`, `focalisation_dr`, `silhouette`. Contrôles dans `controlesDuPilote.ts`. **Vérifié** : zéro constat, la
+  2.0.0 retrouvée champ à champ, 3 494 essais, `tsc -b`, ESLint. **À réimporter avec la carte (T4)** : rien ne s'y voit avant.
+- **Reste** : T3 (maquettes, choix de David), T4 (la carte), puis les lots B, C, D.
+  Demander « GM-OS tourne-t-il ? » avant T4.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : T1 livré sur 16 tâches (règles et tables de la Corruption) — 31/12/2026 | T2 : le pilote 2.1.0 et ses contrôles | GM-OS fermé |
+| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : T1 (règles et tables de la Corruption) et T2 (pilote 2.1.0) livrés sur 16 tâches — 31/12/2026 | T3 : les maquettes de la carte Corruption | Choix de David sur les maquettes |
 | 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; Blessures d'un PNJ et barre de santé corrigées (§ 1 bis), essayées par David — 31/12/2026 | Dérouler le cahier à la table : MAT, LIM, ARME-06 et une vraie tablette | Aucun blocage |
 | 322 | **Warhammer : thème, bannière, identité et fiche PJ** | §387 ; ✅ quatre livrables construits et contrôlés, fiche deux pages/393 clés, thème 0/0 — 31/12/2026 | Examiner la galerie ; fiche intégrée et reliée par T9 (§ 386) | Aucun blocage pour la livraison graphique |
 | 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves), T8 (les Atouts et Défauts d'arme) et T9 (pilote 2.0.0, fiche HTML reliée, manuel, guide des joueurs) livrés ; ✅ clos, essayé par David — 31/12/2026 | Second chantier : magie, prières, Corruption | Aucun blocage |

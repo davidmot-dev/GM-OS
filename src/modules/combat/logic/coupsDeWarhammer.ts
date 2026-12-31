@@ -23,6 +23,8 @@ export interface RegleDesBlessuresDeWarhammer {
     armures?: Partial<Record<ZoneDeWarhammer, string>>;
     /** Les lignes d'armes de la fiche : leur nom, leurs Dégâts tels que le livre les écrit, leurs Atouts et Défauts (T8). */
     armes?: { nom: string; degats: string; atouts?: string }[];
+    /** Le champ texte de la silhouette d'une créature (p. 310) ; vide, un humanoïde. */
+    silhouette?: string;
 }
 
 type Valeurs = Record<string, unknown>;

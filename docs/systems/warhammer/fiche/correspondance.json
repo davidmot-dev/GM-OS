@@ -1,7 +1,7 @@
 {
   "version": 1,
   "gabaritDeLaFiche": "warhammer-v4-fr",
-  "commentaire": "Correspondance entre la fiche GM-OS de Warhammer (pilote 2.0.0, outils/warhammer/finir_warhammer.mjs) et le gabarit warhammer-v4-fr livré le 2026-12-31. Le champ d'une Compétence porte ses Augmentations ; GM-OS y ajoute la Caractéristique au moment du Test. Les totaux de la feuille se remplissent à la main.",
+  "commentaire": "Correspondance entre la fiche GM-OS de Warhammer (pilote 2.1.0, outils/warhammer/finir_warhammer.mjs) et le gabarit warhammer-v4-fr livré le 2026-12-31. Le champ d'une Compétence porte ses Augmentations ; GM-OS y ajoute la Caractéristique au moment du Test. Les totaux de la feuille se remplissent à la main.",
   "champs": [
     {
       "gmos": "nom",

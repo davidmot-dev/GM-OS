@@ -96,6 +96,7 @@ it.each([
     ['des armes sans Atouts', { armes: [{ nom: 'epee', degats: 'epee_degats' }] }, {}, 'avertissement combat.blessuresWarhammer.armes', '« atouts »'],
     ['une zone inventée', { armures: { ...ARMURES, queue: 'pa_tete' } }, {}, 'erreur combat.blessuresWarhammer.armures', '« queue »'],
     ['une zone oubliée', { armures: { ...ARMURES, corps: undefined } }, {}, 'avertissement combat.blessuresWarhammer.armures', 'corps'],
+    ['une silhouette absente de la fiche', { silhouette: 'x' }, {}, 'erreur combat.blessuresWarhammer.silhouette', '« x »'],
     ['une autre mécanique', { mecanique: 'wh40k' }, {}, 'erreur combat.blessuresWarhammer.mecanique', 'wh40k'],
     ['aucune jauge principale', {}, { statsToTrack: [] }, 'erreur combat.statsToTrack', 'Points de Blessure'],
 ])('le coup : signale %s', (_nom, blessures, combat, tete, extrait) => {
@@ -116,4 +117,44 @@ it('les réserves : absentes, incomplètes ou mal reliées, c’est dit', () => 
     dit({ ...BLOC.reserves, chance: 'x' }, 'erreur', '« x »');
     dit({ ...BLOC.reserves, chanceux: 'talent' }, 'erreur', '« talent »');
     expect(constats({ reserves: { ...BLOC.reserves, chanceux: undefined } })).toEqual([]);
+});
+
+/** Second chantier (31/12/2026, T2) : la Corruption, les prières et la magie. */
+const COMPLETE = { ...fiche, sections: [...fiche.sections, { id: 'ame', label: 'Âme', fields: [
+    ...nombres('end', 'fm', 'calme', 'pc', 'peche', 's1_ni', 'foc_dr', 't1_niveau'),
+    ...['mutation', 'race', 's1', 's1_effets', 'foc_sort', 't1'].map(id => ({ id, label: id, type: 'text' })),
+] }] } as unknown as SheetTemplate;
+const SECOND = {
+    caracteristiques: ['ag', 'int', 'end', 'fm'], codes: { E: 'end', FM: 'fm' },
+    competences: { ...BLOC.competences, calme: { caracteristique: 'fm' } },
+    talents: [{ nom: 't1', niveau: 't1_niveau' }],
+    sorts: [{ nom: 's1', ni: 's1_ni', effets: 's1_effets' }],
+    corruption: { points: 'pc', mutation: 'mutation', race: 'race', resistance: 'athletisme', calme: 'calme' },
+    prieres: { peche: 'peche' },
+    magie: { focalisation: { sort: 'foc_sort', dr: 'foc_dr' } },
+};
+const constatsDuSecond = (warhammer: Record<string, unknown> = {}) => constats({ ...SECOND, ...warhammer }, {}, COMPLETE);
+
+it('le second chantier : complet, ou absent, il ne dit rien', () => {
+    expect(constatsDuSecond()).toEqual([]);
+    expect(constatsDuSecond({ corruption: undefined, prieres: undefined, magie: undefined, sorts: undefined, talents: undefined })).toEqual([]);
+    // Une prière n'a pas de NI.
+    expect(constatsDuSecond({ magie: undefined, sorts: [{ nom: 's1' }] })).toEqual([]);
+});
+
+it.each([
+    ['des Points de Corruption absents', { corruption: { ...SECOND.corruption, points: 'x' } }, 'erreur jet.warhammer.corruption.points', '« x »'],
+    ['une case Mutation qui ne prend qu’un nombre', { corruption: { ...SECOND.corruption, mutation: 'pc' } }, 'erreur jet.warhammer.corruption.mutation', 'champ texte'],
+    ['une race oubliée', { corruption: { ...SECOND.corruption, race: undefined } }, 'erreur jet.warhammer.corruption.race', 'la race'],
+    ['une Résistance qui n’est pas une Compétence', { corruption: { ...SECOND.corruption, resistance: 'pc' } }, 'erreur jet.warhammer.corruption.resistance', '« pc »'],
+    ['un Péché en texte', { prieres: { peche: 'race' } }, 'erreur jet.warhammer.prieres.peche', 'champ nombre'],
+    ['une Focalisation sans total', { magie: { focalisation: { sort: 'foc_sort' } } }, 'erreur jet.warhammer.magie.focalisation', 'le total'],
+    ['une magie sans Sorts', { sorts: [] }, 'erreur jet.warhammer.sorts', 'aucune'],
+    ['un Sort sans NI', { sorts: [{ nom: 's1' }] }, 'erreur jet.warhammer.sorts', 'NI'],
+    ['un détail de Sort absent', { sorts: [{ nom: 's1', ni: 's1_ni', portee: 'x' }] }, 'erreur jet.warhammer.sorts', '« x »'],
+    ['un Talent absent', { talents: [{ nom: 'x' }] }, 'erreur jet.warhammer.talents', '« x »'],
+    ['aucun Talent', { talents: undefined }, 'avertissement jet.warhammer.talents', 'Âme pure'],
+    ['une Force Mentale introuvable', { codes: { E: 'end' } }, 'erreur jet.warhammer.codes', 'où lire FM'],
+])('le second chantier : signale %s', (_nom, warhammer, tete, extrait) => {
+    expect(constatsDuSecond(warhammer).some(c => c.startsWith(`${tete} `) && c.includes(extrait))).toBe(true);
 });

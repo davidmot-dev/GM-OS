@@ -8,6 +8,7 @@ import {
 import { bonusDePrecision, drDeLArme, lireLArmeDuTest, type ArmeDuTest } from './atoutsDeWarhammer';
 import { competenceDuLivre, lireLeCodeDeCaracteristique, type CodeDeCaracteristique } from './competencesDeWarhammer';
 import type { ReservesDeWarhammer } from './reservesDeWarhammer';
+import type { LigneDeTalent } from './talentsDeWarhammer';
 
 /**
  * **Le bloc `jet.warhammer` d'un pilote** — 30/12/2026, tâche T4 de
@@ -60,6 +61,39 @@ export interface RegleDeWarhammer {
     codes?: Partial<Record<CodeDeCaracteristique, string>>;
     /** Où la fiche tient la Chance, le Destin, la Détermination et la Résilience (T7, p. 170-172). */
     reserves?: ReservesDeWarhammer;
+    /*
+      Le second chantier (31/12/2026, `2026-12-31-warhammer-magie-prieres-corruption.md`) : chaque bloc est
+      facultatif, et son écran ne paraît pas sans lui. Un pilote 2.0.0 marche donc comme avant (C37).
+    */
+    /** Les lignes de Talents : Âme pure, Diction instinctive ou Résistance à la Magie s'y lisent par leur nom. */
+    talents?: LigneDeTalent[];
+    /** La table « Sorts et Prières » de la feuille, commune aux deux. */
+    sorts?: LigneDeSort[];
+    corruption?: CorruptionDuPilote;
+    prieres?: { /** Les Points de Péché (p. 218). */ peche: string };
+    magie?: { /** La Focalisation en cours (p. 237) : le Sort visé et le total des DR, gardés sur la fiche. */ focalisation: { sort: string; dr: string } };
+}
+
+/** Une ligne de la table « Sorts et Prières » ; une prière n'a pas de NI. */
+export interface LigneDeSort {
+    nom: string;
+    ni?: string;
+    portee?: string;
+    cible?: string;
+    duree?: string;
+    /** C'est là que se lisent les Dégâts d'un Projectile magique. */
+    effets?: string;
+}
+
+/** Où la fiche tient la Corruption (p. 182-185). La Force Mentale et l'Endurance viennent des `codes`. */
+export interface CorruptionDuPilote {
+    points: string;
+    /** Un texte : GM-OS y ajoute une ligne par mutation, il ne réécrit rien. */
+    mutation: string;
+    race: string;
+    /** Les deux Compétences qu'un Test d'exposition peut prendre. */
+    resistance: string;
+    calme: string;
 }
 
 export type NatureDuTest = 'corps-a-corps' | 'projectiles';

@@ -1277,6 +1277,7 @@ export function controlerLePilote(
             ...ZONES_DE_WARHAMMER.flatMap(({ cle, label }): [string, string, string][] => (bw.armures?.[cle] ? [['armures', bw.armures[cle], `l’armure (${label})`]] : [])),
             ...(bw.armes ?? []).flatMap((a): [string, string | undefined, string][] => [['armes', a.nom, 'le nom d’une arme'], ['armes', a.degats, 'les Dégâts d’une arme'],
                 ...(a.atouts === undefined ? [] : [['armes', a.atouts, 'les Atouts d’une arme'] as [string, string, string]])]),
+            ...(bw.silhouette === undefined ? [] : [['silhouette', bw.silhouette, 'la silhouette d’une créature'] as [string, string, string]]),
         ];
         for (const [cle, champ, quoi] of lus) {
             if (!champ || !tousLesChamps.has(champ)) erreur(`combat.blessuresWarhammer.${cle}`, `Le coup lit ${quoi} dans « ${champ ?? '—'} », absent de la fiche.`);
@@ -1464,6 +1465,43 @@ export function controlerLePilote(
             for (const champ of Object.values(reserves)) {
                 if (champ && !tousLesChamps.has(champ)) erreur('jet.warhammer.reserves', `Les réserves lisent « ${champ} », absent de la fiche.`);
             }
+        }
+        // Second chantier (31/12/2026) : Corruption, prières et magie. Facultatifs, mais jamais à moitié.
+        const typeDuChamp = new Map(sections.flatMap(s => s.fields ?? []).map(f => [f.id, f.type]));
+        const relier = (ou: string, champ: string | undefined, quoi: string, attendu: 'nombre' | 'texte') => {
+            const type = champ ? typeDuChamp.get(champ) : undefined;
+            if (!type) erreur(`jet.warhammer.${ou}`, `Il manque ${quoi} : « ${champ ?? '—'} » n’est pas sur la fiche.`);
+            else if ((type === 'number') !== (attendu === 'nombre') || type === 'checkbox') erreur(`jet.warhammer.${ou}`, `${quoi[0].toUpperCase()}${quoi.slice(1)} se lit dans « ${champ} », qui n’est pas un champ ${attendu}.`);
+        };
+        const { corruption, prieres, magie } = wh;
+        if (corruption) {
+            relier('corruption.points', corruption.points, 'les Points de Corruption', 'nombre');
+            relier('corruption.mutation', corruption.mutation, 'la case des mutations', 'texte');
+            relier('corruption.race', corruption.race, 'la race', 'texte');
+            for (const [cle, nom] of [['resistance', 'Résistance'], ['calme', 'Calme']] as const) {
+                if (!declares.has(corruption[cle])) erreur(`jet.warhammer.corruption.${cle}`, `Une exposition se teste sous ${nom} (p. 182) : « ${corruption[cle] ?? '—'} » n’est pas une Compétence déclarée.`);
+            }
+        }
+        if (prieres) relier('prieres.peche', prieres.peche, 'les Points de Péché', 'nombre');
+        if (magie) {
+            relier('magie.focalisation', magie.focalisation?.sort, 'le Sort en cours de Focalisation', 'texte');
+            relier('magie.focalisation', magie.focalisation?.dr, 'le total des DR de la Focalisation', 'nombre');
+        }
+        for (const { nom, ni, portee, cible, duree, effets } of wh.sorts ?? []) {
+            relier('sorts', nom, 'le nom d’un Sort', 'texte');
+            if (ni !== undefined) relier('sorts', ni, 'le NI d’un Sort', 'nombre');
+            for (const champ of [portee, cible, duree, effets]) if (champ !== undefined) relier('sorts', champ, 'le détail d’un Sort', 'texte');
+        }
+        if ((prieres || magie) && !wh.sorts?.length) erreur('jet.warhammer.sorts', 'La magie et les prières se choisissent dans les lignes « Sorts et Prières » : aucune n’est déclarée.');
+        if (magie && wh.sorts?.some(s => !s.ni)) erreur('jet.warhammer.sorts', 'Un Sort part quand le DR atteint son NI (p. 234) : une ligne ne dit pas où le lire.');
+        for (const { nom, niveau } of wh.talents ?? []) {
+            relier('talents', nom, 'le nom d’un Talent', 'texte');
+            if (niveau !== undefined) relier('talents', niveau, 'le niveau d’un Talent', 'nombre');
+        }
+        if (corruption || prieres || magie) {
+            const sansChamp = (['E', 'FM'] as const).filter(code => !caracteristiques.has(wh.codes?.[code] ?? ''));
+            if (sansChamp.length) erreur('jet.warhammer.codes', `La Corruption, la magie et les prières comptent des Bonus : dire où lire ${sansChamp.join(' et ')} dans « codes ».`);
+            if (!wh.talents?.length) avertir('jet.warhammer.talents', 'Aucune ligne de Talents déclarée : Âme pure, Diction instinctive et Résistance à la Magie ne compteront pas (p. 132-144).');
         }
         const plafond = wh.plafondDAvantage;
         if (plafond !== undefined && !(typeof plafond === 'number' ? Number.isInteger(plafond) && plafond >= 0 : caracteristiques.has(plafond?.bonusDe))) {

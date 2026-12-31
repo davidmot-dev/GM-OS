@@ -3,7 +3,7 @@
 // exemples du livre avec les vrais moteurs : le Test, les lignes libres, les Points de Blessure, le coup,
 // les portées. Pages imprimées (PDF = imprimée + 2).
 // Usage : node outils/warhammer/verifier_pilote.mjs [chemin.gmos-driver]
-//   sans argument : Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver
+//   sans argument : Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver
 import '../campagnes-de-recette/charger-typescript.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -18,9 +18,11 @@ const { champsProposes } = await import('../../src/modules/dice/demandeDeJet.ts'
 const { natureDuTest, nommerLeJetDeWarhammer } = await import('../../src/modules/dice/systemes/jetDeWarhammer.ts');
 const { santeDeDepart, valeurDuChamp } = await import('../../src/modules/combat/logic/SanteDuCombattant.ts');
 const { armesDuTest, armeProposee, compterLeCoup } = await import('../../src/modules/combat/logic/coupsDeWarhammer.ts');
+const { seuilDeCorruption, inscrireLaMutation, compterLesMutations } = await import('../../src/modules/dice/systemes/corruptionDeWarhammer.ts');
+const { niveauDuTalent } = await import('../../src/modules/dice/systemes/talentsDeWarhammer.ts');
 const { armesDeLaFiche } = await import('../../src/modules/map/echelle/porteeDeLArme.ts');
 
-const fichier = process.argv[2] ?? 'Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver';
+const fichier = process.argv[2] ?? 'Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver';
 const { gameDriver: pilote, sheetTemplate: fiche } = JSON.parse(new AdmZip(fichier).readAsText('state.json'));
 const constats = controlerLePilote(pilote, fiche);
 console.log(JSON.stringify({ fichier, version: pilote.version, constats }, null, 2));
@@ -73,4 +75,26 @@ assert.deepEqual([coup.degats, coup.bonusDEndurance, coup.armure, coup.perte], [
 
 // p. 297 : la portée se lit sur la ligne de l'arme.
 assert.deepEqual(armesDeLaFiche(de(armes), pilote.tactical.armes).map(a => [a.nom, a.portee]), [['Épée', 'Moyenne'], ['Arc', '50']]);
-console.log('exemples du livre : conformes');
+
+// p. 183 et 132 : BFM 4 + BE 3, Âme pure une fois ; la mutation s'inscrit dans la case déclarée.
+const { corruption, codes, talents, sorts, magie, prieres } = pilote.jet.warhammer;
+const hanna = de({ force_mentale: 42, endurance: 35, talent_3: 'Âme pure', points_corruption: 8 });
+assert.equal(seuilDeCorruption({ forceMentale: hanna[codes.FM], endurance: hanna[codes.E] }, niveauDuTalent(talents, hanna, 'Âme pure')), 8);
+assert.equal(hanna[corruption.points], 8);
+assert.deepEqual(compterLesMutations(inscrireLaMutation(hanna[corruption.mutation], 'corps', 'Peau d’acier')), { corps: 1, esprit: 0 });
+// Une Compétence testée à l'exposition se prépare : Résistance 35 + 5.
+assert.equal(preparer({ ...hanna, resistance: 5 }, corruption.resistance).seuil, 40);
+
+// La 2.0.0 reste entière : mêmes identifiants, mêmes champs du même type, trois de plus.
+const { gameDriver: avant, sheetTemplate: ficheAvant } = JSON.parse(new AdmZip('Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver').readAsText('state.json'));
+assert.deepEqual([pilote.id, pilote.templateId, fiche.id], [avant.id, avant.templateId, ficheAvant.id]);
+const champsDe = f => new Map(f.sections.flatMap(s => s.fields).map(c => [c.id, c]));
+const [neufs, anciens] = [champsDe(fiche), champsDe(ficheAvant)];
+for (const [id, champ] of anciens) assert.deepEqual(neufs.get(id), champ, `${id} a changé depuis la 2.0.0`);
+assert.deepEqual([...neufs.keys()].filter(id => !anciens.has(id)).sort(), ['focalisation_dr', 'focalisation_sort', 'silhouette']);
+const { talents: _t, sorts: _s, corruption: _c, prieres: _p, magie: _m, ...jetAvant } = pilote.jet.warhammer;
+assert.deepEqual(jetAvant, avant.jet.warhammer);
+const { silhouette, ...coupAvant } = regle;
+assert.deepEqual(coupAvant, avant.combat.blessuresWarhammer);
+assert.deepEqual([silhouette, sorts.length, talents.length, prieres.peche, magie.focalisation.dr], ['silhouette', 8, 12, 'peche', 'focalisation_dr']);
+console.log('exemples du livre : conformes ; la 2.0.0 est entière, trois champs de plus');

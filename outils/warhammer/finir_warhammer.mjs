@@ -1,7 +1,8 @@
-// Le pilote Warhammer (4e édition) 2.0.0 — 31/12/2026, skill finir-un-pilote.
-// Demande de David : « oui, construis le pilote 2.0.0 et relie la fiche ».
+// Le pilote Warhammer (4e édition) 2.1.0 — 31/12/2026, skill finir-un-pilote.
+// Demandes de David : « oui, construis le pilote 2.0.0 et relie la fiche », puis « commence les trois rouges
+// qui restent » (magie, prières, Corruption, combat particulier ; registre § 389).
 // Part de l'export de David (Export Dirvers/Warhammer_driver_gmos_*.gmos-driver), GARDE l'identifiant
-// du pilote et de sa fiche, et écrit Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver, plus la
+// du pilote et de sa fiche, et écrit Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver, plus la
 // correspondance docs/systems/warhammer/fiche/correspondance.json.
 //
 // Source : livre de base français (docs/systems/warhammer/livres.json) et son errata, pages IMPRIMÉES ;
@@ -24,6 +25,13 @@
 //  - Avantage retiré de la fiche : GM-OS le tient sur le plateau (p. 164). Corruption et Péché ne sont plus
 //    comptés deux fois.
 //
+// La 2.1.0 ajoute, sans rien retirer à la 2.0.0 :
+//  - la Corruption (p. 182-185), les prières (p. 217-221) et la magie (p. 234-238) : `corruption`, `prieres`,
+//    `magie`, avec les lignes de Sorts et de Talents (`sorts`, `talents`) ;
+//  - trois champs : `focalisation_sort` et `focalisation_dr` (le total focalisé survit au redémarrage), et
+//    `silhouette` (zones des créatures, p. 310). La silhouette est un TEXTE, vide pour un humanoïde : l'Atelier
+//    des adversaires tire au sort les menus, un bandit y naîtrait « araignée ».
+//
 // Les Caractéristiques naissent à 30, « la moyenne humaine » (p. 33) : à zéro, un personnage naîtrait à un
 // Point de Blessure.
 //
@@ -33,7 +41,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import AdmZip from 'adm-zip';
 
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 const dossier = 'Export Dirvers';
 const source = process.argv[2]
     ?? path.join(dossier, fs.readdirSync(dossier).filter(f => /^Warhammer_driver.*\.gmos-driver$/.test(f)).sort().at(-1));
@@ -81,7 +89,7 @@ const COMPETENCES = [
 assert.equal(COMPETENCES.length, 26);
 for (const [, nom, cle] of COMPETENCES) assert.ok(zones.has(`skills.${cle}.advances`), `${nom} : skills.${cle}`);
 const SPECIALISEES = { art: 'skills.art.speciality', corps_a_corps: 'skills.melee.speciality' };
-const LIBRES = 13, ARMES = 7;
+const LIBRES = 13, ARMES = 7, TALENTS = 12, SORTS = 8;
 
 const sections = [
     { id: 'informations_personnelles', label: 'Informations personnelles', fields: [
@@ -114,7 +122,7 @@ const sections = [
         t(`competence_libre_${k}_caracteristique`, `Compétence ${k} — Caractéristique`, `skills.advanced.${i}.attribute`),
         n(`competence_libre_${k}`, `Compétence ${k} — Augmentations`, `skills.advanced.${i}.advances`, { libelleSur: `competence_libre_${k}_nom` }),
     ]) },
-    { id: 'talents', label: 'Talents', fields: lignes(12, (i, k) => [
+    { id: 'talents', label: 'Talents', fields: lignes(TALENTS, (i, k) => [
         t(`talent_${k}`, `Talent ${k}`, `talents.${i}.name`), n(`talent_${k}_niveau`, `Talent ${k} — nombre de prises`, `talents.${i}.taken`),
         t(`talent_${k}_description`, `Talent ${k} — description`, `talents.${i}.description`),
     ]) },
@@ -127,6 +135,7 @@ const sections = [
         n('tete', 'Tête', 'protection.head'), n('bras_gauche', 'Bras gauche', 'protection.left_arm'), n('bras_droit', 'Bras droit', 'protection.right_arm'),
         n('corps', 'Corps', 'protection.body'), n('jambe_gauche', 'Jambe gauche', 'protection.left_leg'), n('jambe_droite', 'Jambe droite', 'protection.right_leg'),
         n('bouclier', 'Bouclier', 'protection.shield'),
+        t('silhouette', 'Silhouette : quadrupède, oiseau, serpent, araignée (vide : humanoïde)'),
     ] },
     { id: 'pieces_armure', label: 'Pièces d’armure', fields: lignes(5, (i, k) => [
         t(`armure_${k}`, `Armure ${k}`, `armour.${i}.name`), t(`armure_${k}_localisation`, `Armure ${k} — Localisation`, `armour.${i}.location`),
@@ -136,11 +145,11 @@ const sections = [
     { id: 'deplacement', label: 'Mouvement', fields: [
         n('mouvement', 'Mouvement', 'movement.movement'), n('marche', 'Marche', 'movement.walk'), n('course', 'Course', 'movement.run'),
     ] },
-    { id: 'sorts_prieres', label: 'Sorts et Prières', fields: lignes(8, (i, k) => [
+    { id: 'sorts_prieres', label: 'Sorts et Prières', fields: [...lignes(SORTS, (i, k) => [
         t(`sort_${k}`, `Sort ou Prière ${k}`, `spells.${i}.name`), n(`sort_${k}_ni`, `Sort ${k} — NI`, `spells.${i}.cn`),
         t(`sort_${k}_portee`, `Sort ${k} — Portée`, `spells.${i}.range`), t(`sort_${k}_cible`, `Sort ${k} — Cible`, `spells.${i}.target`),
         t(`sort_${k}_duree`, `Sort ${k} — Durée`, `spells.${i}.duration`), t(`sort_${k}_effets`, `Sort ${k} — Effets`, `spells.${i}.effects`),
-    ]) },
+    ]), t('focalisation_sort', 'Focalisation en cours — Sort'), n('focalisation_dr', 'Focalisation en cours — total des DR')] },
     { id: 'psychologie', label: 'Psychologie, Corruption et mutation', fields: [
         z('psychologie', 'Psychologie', 'profile.psychology'), z('mutation', 'Corruption et mutation', 'profile.corruption_mutation'),
     ] },
@@ -207,6 +216,11 @@ const pilote = {
             // « Tests de combat ou de psychologie » (p. 164) ; les lignes « Projectiles (…) » se reconnaissent à leur nom.
             combat: { corpsACorps: ['corps_a_corps_base', 'corps_a_corps'], avantage: ['esquive', 'calme', 'intimidation'] },
             reserves: { chance: 'chance', destin: 'destin', determination: 'determination', resilience: 'resilience', chanceux: 'talent_chanceux', obstine: 'talent_obstine' },
+            talents: lignes(TALENTS, (_, k) => [{ nom: `talent_${k}`, niveau: `talent_${k}_niveau` }]),
+            sorts: lignes(SORTS, (_, k) => [{ nom: `sort_${k}`, ni: `sort_${k}_ni`, portee: `sort_${k}_portee`, cible: `sort_${k}_cible`, duree: `sort_${k}_duree`, effets: `sort_${k}_effets` }]),
+            corruption: { points: 'points_corruption', mutation: 'mutation', race: 'race', resistance: 'resistance', calme: 'calme' },
+            prieres: { peche: 'peche' },
+            magie: { focalisation: { sort: 'focalisation_sort', dr: 'focalisation_dr' } },
         },
     },
     tactical: {
@@ -242,6 +256,7 @@ const pilote = {
             mecanique: 'warhammer', endurance: 'endurance', force: 'force',
             armures: { tete: 'tete', brasGauche: 'bras_gauche', brasDroit: 'bras_droit', corps: 'corps', jambeGauche: 'jambe_gauche', jambeDroite: 'jambe_droite' },
             armes: lignes(ARMES, (_, k) => [{ nom: `arme_${k}`, degats: `arme_${k}_degats`, atouts: `arme_${k}_atouts` }]),
+            silhouette: 'silhouette',
         },
     },
     ui_config: { ...ancien.ui_config, gauges: ancien.ui_config.gauges.filter(g => g.fieldId !== 'avantage') },

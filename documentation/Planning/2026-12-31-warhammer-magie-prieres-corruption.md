@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 livré sur 16 — registre § 389, qui fait foi.
+> État : en cours, T1 et T2 livrés sur 16 — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -206,6 +206,11 @@ Talents et la case Mutation. Le Domaine se lit sur « Magie des Arcanes (Feu) »
 dans ses effets. Illisible : David saisit, comme pour une arme. **À ajouter au pilote** : `focalisation_sort`,
 `focalisation_dr` et `silhouette`.
 
+**Fixé en T2 (31/12).** Les lignes « Sorts et Prières » servent à la magie comme aux prières : un seul bloc `sorts`, à
+côté de `talents`. La silhouette est un champ **texte**, vide pour un humanoïde, dans `combat.blessuresWarhammer` : l'Atelier
+des adversaires tire au sort les menus. Il met aussi 1 dans tout champ nombre dont le défaut est 0 : en lot C, un total
+focalisé **sans nom de Sort** ne compte pas.
+
 ### Données : qui lit, qui écrit
 
 - **Points de Corruption, Péché** : sur la fiche, et suivis par la carte de combat (`statsToTrack`). Avant T4, recenser
@@ -253,8 +258,12 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       `corruption_mentale` (p. 184-185, relues en image). Rien ne paraît encore à l'écran.
       `npx vitest run src/modules/dice/systemes src/modules/tables --maxWorkers=4` : 1 406 essais passés ;
       `npx tsc -b` et ESLint sans erreur.
-- [ ] T2 · Le pilote 2.1.0 : blocs `corruption`, `prieres`, `magie`, `combat.silhouette`, les trois champs, leurs
+- [x] T2 · Le pilote 2.1.0 : blocs `corruption`, `prieres`, `magie`, `combat.silhouette`, les trois champs, leurs
       contrôles — couvre C37 · essais : `controlesDuPilote`, `verifier_pilote.mjs` · touche `src/` ⛔
+      Livré le 31/12 : `Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver`, 332 champs, zéro constat, la 2.0.0
+      gardée entière (comparée champ à champ). `npx vitest run src/modules/forge/rules src/modules/dice
+      src/modules/combat/logic src/modules/fiches electron/manuelDesJeux.test.ts --maxWorkers=4` : 3 494 essais
+      passés ; `npx tsc -b` et ESLint sans erreur. C37 garde sa suite complète pour la fin du lot.
 - [ ] T3 · Maquettes de la carte Corruption — choix de David
 - [ ] T4 · La carte, « Exposition », la mutation, « Je te renie ! », le Sombre Pacte — couvre C2, C5 à C9, C35, C36 ·
       essais : `CorruptionWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · à essayer par David
