@@ -1,6 +1,6 @@
 # 🐀 Warhammer — la tablette du joueur
 
-> **Pilote :** Warhammer 2.0.0. Les gestes communs à tous les jeux sont dans
+> **Pilote :** Warhammer 2.1.0. Les gestes communs à tous les jeux sont dans
 > [La tablette du joueur](./01-La-tablette-du-joueur.md). Le détail des règles, côté meneur :
 > [guide Warhammer](../User%20Guides/54-Jeu-Warhammer.md).
 
@@ -12,6 +12,7 @@
 | **Le jet** | Un **d100** : faites la valeur affichée, ou moins |
 | **Après le jet** | Les **DR** (Degrés de Réussite), et votre **Chance** pour relancer ou gagner un DR |
 | **Vos réserves** | Chance, Destin, Détermination, Résilience, sous le jet |
+| **Votre Corruption** | Vos points, votre seuil et vos mutations, dès que vous en avez |
 | **Modules du jeu** | Aucun |
 
 <!-- captures-tablette -->
@@ -42,7 +43,7 @@ de justesse : le mot en dessous le dit. Contre un adversaire, c'est le plus haut
 <!-- captures-tablette -->
 | | |
 | :---: | :---: |
-| ![Le panneau de jet : Ramer, valeur 45](captures/jeu-warhammer-tablette-test.jpg) | ![Un 46 contre 45 : Échec Minime, et la Chance pour relancer](captures/jeu-warhammer-tablette-resultat.jpg) |
+| ![Le panneau de jet : Ramer, valeur 45](captures/jeu-warhammer-tablette-test.jpg) | ![Un 77 contre 45 : un Échec, la Chance pour relancer, et le Sombre Pacte](captures/jeu-warhammer-tablette-resultat.jpg) |
 | *Le Test préparé* | *Le résultat, et la Chance* |
 
 ### La Chance, tout de suite après
@@ -51,6 +52,27 @@ Sous le résultat, un point de Chance permet de :
 
 - **Relancer** un Test raté, une seule fois par Test ;
 - ajouter **+1 DR**, réussi ou raté.
+
+### Le Sombre Pacte
+
+Sous un Test raté, vous pouvez aussi **relancer contre 1 Point de Corruption**, même si vous avez déjà relancé. Vous seul en
+décidez. Le bloc dit combien de points vous avez, et prévient quand le prochain dépasse votre seuil : le Meneur vous
+demandera alors un Test de Résistance.
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Sous un Échec : la Chance, puis le Sombre Pacte](captures/jeu-warhammer-tablette-sombre-pacte.jpg) | ![La carte Corruption : 7 points pour un seuil de 7, aucune mutation](captures/jeu-warhammer-tablette-corruption.jpg) |
+| *Le Sombre Pacte* | *Votre Corruption* |
+
+---
+
+## Votre Corruption
+
+Une carte sous le jet montre vos points, votre seuil et vos mutations. Elle ne paraît pas tant que vous n'avez rien. Au-dessus du
+seuil, chaque point gagné vous fait risquer une mutation.
+
+Un compte comme « Corps 1 / 4 » se surveille : avec plus de mutations que le second nombre, votre personnage bascule dans le Chaos.
 
 ---
 
@@ -81,10 +103,11 @@ Votre tablette compte les points et prévient le Meneur. L'effet, lui, se joue �
 - Le jet de l'adversaire et le verdict d'un **Test opposé**.
 - Le **coup** : la zone touchée, les Dégâts, l'armure, puis les Points de Blessure écrits sur les fiches.
 - L'**Avantage** des adversaires. Le vôtre s'affiche.
+- Les **expositions** à la Corruption et le tirage des mutations. Si le Meneur vous demande de lancer, donnez-lui votre dé.
 - Les **jets cachés**.
 
 ---
 
-*Page écrite le 2026-12-31 d'après le pilote 2.0.0 et les gardes `pourLesJoueurs` de `PanneauDeJet.tsx` ;
+*Page écrite le 2026-12-31 d'après le pilote 2.1.0 et les gardes `pourLesJoueurs` de `PanneauDeJet.tsx` ;
 captures du même jour par `e2e/capturesDesGuidesDesJoueurs.spec.ts` (tablette émulée 768 × 1024). Non
 essayée sur tablette réelle.*

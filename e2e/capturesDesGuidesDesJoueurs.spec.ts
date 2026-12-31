@@ -210,9 +210,15 @@ for (const { perso, pilote } of JEUX) {
                 // Un panneau plus haut que l'écran se photographierait coupé : la page s'allonge le temps des deux prises.
                 await tablette.setViewportSize({ width: LARGEUR, height: 3200 });
                 await photographier(tablette, `jeu-${perso.slug}-tablette-test`, panneau);
+                // Warhammer : la Chance et le Sombre Pacte ne se montrent que sous un Test raté, un 77 (31/12/2026).
+                if (perso.slug === 'warhammer') await tablette.evaluate(() => { Math.random = () => 0.75; });
                 await panneau.getByRole('button', { name: /^(Lancer|Miser)$/ }).click(); // « Miser » chez Arkeos (18/12/2026)
                 await tablette.waitForTimeout(1_500);
                 await photographier(tablette, `jeu-${perso.slug}-tablette-resultat`, panneau);
+                if (perso.slug === 'warhammer') {
+                    await photographier(tablette, 'jeu-warhammer-tablette-sombre-pacte', panneau.locator('section[aria-label="Résultat"]'));
+                    await photographier(tablette, 'jeu-warhammer-tablette-corruption', panneau.locator('[data-carte-du-jeu="corruption-warhammer"]'));
+                }
                 await tablette.setViewportSize({ width: LARGEUR, height: HAUTEUR });
             } else {
                 test.info().annotations.push({ type: 'sans test', description: `${pilote.gameDriver.name} : pas d'onglet « Lancer un test » ou pas de composantes` });

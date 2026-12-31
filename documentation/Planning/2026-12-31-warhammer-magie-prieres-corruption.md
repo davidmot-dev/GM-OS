@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T3 livrés sur 16 — registre § 389, qui fait foi.
+> État : en cours, T1 à T4 livrés sur 16 (lot A, à essayer par David) — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -114,6 +114,9 @@ qui se livrent séparément : **A** la Corruption, **B** les prières, **C** la 
   avec leurs noms. — essai
 - C34 · Une aile se lit sur le Tableau des Critiques des bras, comme le dit le livre. — essai
 
+**Lu ainsi en T4 (C36)** : au poste, tout personnage de joueur a la carte, sinon David ne pourrait pas l'exposer une
+première fois. Sur la tablette, elle attend un premier point ou une première mutation. Un adversaire n'en a jamais.
+
 **Partout**
 
 - C35 · Rien ne s'écrit sur une fiche sans un geste. Les tables se lisent, David applique. — essai
@@ -159,6 +162,7 @@ qui se livrent séparément : **A** la Corruption, **B** les prières, **C** la 
 | 163 | Dégâts d'une clef : « vous ignorez tous les PA » | Le BE compte toujours |
 | 310 | Pattes et abdomen d'une araignée : ni PA ni Tableau des Critiques nommés | Pattes : jambe ; abdomen : corps |
 | 183 | « Plus de mutations que le BE » | Les physiques ; les mentales ont leur propre limite |
+| 182-183 | Un Sombre Pacte pris sur le Test de Résistance lui-même | C'est un gain au-dessus du seuil : la relance réussie appelle un autre Test |
 | 235 | « Point de Destin » à la ligne 76-80 | Errata : Point de Chance |
 
 ## Décisions
@@ -266,8 +270,17 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       passés ; `npx tsc -b` et ESLint sans erreur. C37 garde sa suite complète pour la fin du lot.
 - [x] T3 · Maquettes de la carte Corruption — David a pris A (pas à pas) au poste avec C (tablette), le 31/12 :
       [images et relecture](visuels/warhammer-corruption-2026-12-31/README.md)
-- [ ] T4 · La carte, « Exposition », la mutation, « Je te renie ! », le Sombre Pacte — couvre C2, C5 à C9, C35, C36 ·
-      essais : `CorruptionWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · à essayer par David
+- [x] T4 · La carte, « Exposition », la mutation, « Je te renie ! », le Sombre Pacte — couvre C2, C5 à C9, C35, C36 ·
+      essais : `CorruptionWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · **à essayer par David**
+      Livré le 31/12 : `CorruptionWarhammer.tsx` (la carte du meneur, celle du joueur, le Sombre Pacte) ;
+      `lireLaCorruption` dans `corruptionDeWarhammer.ts` ; le tirage des tables sort de `CoupDeWarhammer.tsx` vers
+      `TirageWarhammer.tsx` et `lireLaLigneDeWarhammer.ts`. Ajouté au dessin A : « Dé déjà lancé », puisque le joueur lance
+      (Q3) ; la Chance et le Pacte sous ces Tests ; « Contenir la Corruption… » après un Pacte pris ailleurs ; les
+      points et les mutations restent visibles pendant une exposition. L'effet d'une mutation n'est pas gardé
+      sur la fiche : la tablette n'en montre que le nom, contrairement à la maquette C.
+      Vérifié : suite complète, 13 946 essais passés et 4 sautés ; `e2e/jetDeWarhammerSurLaTablette.spec.ts` (pacte sur
+      une tablette émulée, mutation inscrite au poste) ; `e2e/campagneDeRecetteWarhammer.spec.ts` avec le pilote 2.0.0, inchangé
+      (C37) ; captures prises avec le vrai pilote 2.1.0 ; `npx tsc -b` et ESLint sans erreur.
 
 **Lot B · Les prières**
 

@@ -50,6 +50,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 360 · Arkeos Adventures fini — `jet.arkeos`, une mise sans dé — 17/12/2026
 - § 361 · Arkeos 2.1.0 — le Souvenir prend son point d'Intrigue, l'étape « Miser », la mise bornée — 18/12/2026
 - § 386 · Warhammer — `jet.warhammer`, le d100 en Degrés de Réussite — 30/12/2026
+- § 389 · Warhammer — la carte Corruption et le Sombre Pacte sous un Test raté — 31/12/2026
 
 ## Les pièges
 

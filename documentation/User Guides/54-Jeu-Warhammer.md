@@ -1,7 +1,7 @@
 # 🐀 Jeu — Warhammer (4e édition)
 
-> **Pilote décrit :** « Warhammer », forgé par David, exporté le 2026-12-31, version **2.0.0 du
-> 2026-12-31** (`Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver`, construit par
+> **Pilote décrit :** « Warhammer », forgé par David, exporté le 2026-12-31, version **2.1.0 du
+> 2026-12-31** (`Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver`, construit par
 > `outils/warhammer/finir_warhammer.mjs`). Thème `warhammer`, bannière et fiche HTML livrés par GM-OS
 > Studio le 31/12. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
@@ -12,7 +12,8 @@ compte d'après la zone touchée.
 > Règles relues contre le *Livre de base* français et son errata. Pages citées : **imprimées** (page du
 > PDF = imprimée + 2).
 
-**Réimporter le pilote avec « Remplacer ».** Le pilote forgé ne pouvait lancer aucun Test : ses
+**Réimporter le pilote avec « Remplacer ».** La 2.1.0 ajoute la Corruption et garde toute la fiche de la 2.0.0 : rien
+à ressaisir. Le pilote forgé ne pouvait lancer aucun Test : ses
 Compétences étaient quatre blocs de texte. La version 2.0.0 garde son identifiant, mais **sa fiche
 change**. Sur un personnage créé avec l'ancienne, les Compétences, les armes et les Talents sont à
 ressaisir.
@@ -93,6 +94,33 @@ ligne. **Rien ne s'écrit avant « Porter le coup ».** La zone et l'arme se cha
 Les effets de cette carte se jouent à la table : GM-OS compte les points et dit ce qu'ils achètent
 (p. 170-172).
 
+## La Corruption
+
+![Au repos : les points, le seuil, l'exposition et les mutations](captures/jeu-warhammer-corruption.jpg)
+
+La carte est sous le jet, chez le meneur, pour un personnage de joueur. Un adversaire n'en a pas. Elle demande le pilote 2.1.0.
+
+1. **Exposer** : Mineure, Modérée ou Majeure, puis Résistance ou Calme, puis « Lancer le Test ». Si le joueur a déjà
+   lancé, saisir son dé. GM-OS compte les points (p. 182-183) ; « Inscrire » les écrit sur la fiche.
+2. **Au-dessus du seuil** (Bonus de Force Mentale + Bonus d'Endurance, plus le Talent Âme pure), chaque point gagné
+   demande un Test de Résistance. Réussi, la Corruption est contenue pour cette fois.
+3. **Raté, une mutation** : corps ou esprit selon la race lue sur la fiche, puis la ligne de la table (p. 184-185). Si la
+   race ne se lit pas, GM-OS propose les quatre.
+
+![Une exposition menée jusqu'à la mutation, avant de l'inscrire](captures/jeu-warhammer-mutation.jpg)
+
+**Rien ne s'écrit avant « Inscrire sur la fiche »** : la case Mutation reçoit une ligne, et la Corruption perd le Bonus de
+Force Mentale. L'effet de la mutation s'applique à la main.
+
+- **« Je te renie ! »** se propose dès l'échec, et jusqu'à l'inscription : 1 Résilience, perdue pour de bon. Pas de
+  mutation, mais les points restent.
+- **Le Sombre Pacte** paraît sous **tout Test raté** d'un personnage de joueur, même déjà relancé : une relance contre
+  1 Point de Corruption. Le joueur l'accepte sur sa tablette, et le journal te dit si son seuil est dépassé. Tu ouvres alors
+  « Contenir la Corruption… ». Sous un Test lancé chez toi, clique seulement si le joueur accepte.
+- **Retirer des points** : « Sombres murmures : −1 » et « Absolution… », quand l'acte est joué.
+- **L'âme perdue** : GM-OS te prévient quand un personnage a plus de mutations du corps que son Bonus d'Endurance, ou
+  de l'esprit que son Bonus de Force Mentale (p. 183). Il ne change rien à la fiche.
+
 ## La fiche du jeu
 
 ![La fiche HTML, première page](captures/jeu-warhammer-fiche.jpg)
@@ -107,7 +135,7 @@ de son côté. Un nom long dans les lignes libres est coupé à l'affichage, pas
 
 ## Ce qui n'est pas automatique
 
-- La magie, les prières et la Corruption : les sorts se notent, ils ne se lancent pas encore.
-- Les effets des Blessures critiques et des Maladresses.
+- La magie et les prières : les sorts se notent, ils ne se lancent pas encore.
+- Les effets des Blessures critiques, des Maladresses et des mutations.
 - Le métal d'une armure : contre une arme Perforante, « PA sans métal » dit la part de cuir.
 - Les Augmentations par carrière et l'expérience.

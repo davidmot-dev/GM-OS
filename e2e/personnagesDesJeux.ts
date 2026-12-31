@@ -387,7 +387,7 @@ export const PERSONNAGES_DES_JEUX: PersonnageDeDemonstration[] = [
             nom: 'Greta Holz', race: 'Humaine', classe: 'Riverains', carriere: 'Patrouilleur fluvial', niveau: '1', age: '27',
             capacite_combat: 41, capacite_tir: 36, force: 35, endurance: 42, initiative: 38, agilite: 33, dexterite: 30,
             intelligence: 31, force_mentale: 34, sociabilite: 29,
-            points_blessure: 14, destin: 2, chance: 2, resilience: 1, determination: 1, motivation: 'Le fleuve d’abord',
+            points_blessure: 14, destin: 2, chance: 2, resilience: 1, determination: 1, motivation: 'Le fleuve d’abord', points_corruption: 7,
             athletisme: 5, corps_a_corps_base: 10, esquive: 5, perception: 8, ramer: 10, resistance: 5, calme: 3,
             competence_libre_1_nom: 'Projectiles (Arc)', competence_libre_1: 7,
             competence_libre_2_nom: 'Natation', competence_libre_2: 5,

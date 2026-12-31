@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Bouton, Etiquette } from '../../../../components/socle';
-import { gmToast } from '../../../../stores/useToastStore';
 import {
     armeDuTest, armesDuTest, avantageApresLOpposition, compterLeCoup, libelleDeLaZone,
     type AvantageDesCamps, type CoupDeWarhammer as Coup, type IssueDuCoup, type RegleDesBlessuresDeWarhammer,
@@ -13,10 +12,8 @@ import {
     ZONES_DE_WARHAMMER, critiqueOuMaladresse, inverserLeDe, localiserLeCoup, localiserLeCoupCritique, type ZoneDeWarhammer,
 } from '../../../dice/systemes/degatsDeWarhammer';
 import { TABLE_DES_OUPS, incidentDeTir, lireLeCritique, tableDesCritiques } from '../../../dice/systemes/tablesDeWarhammer';
-import { entreeDeLaTable } from '../../../dice/systemes/yearZero';
-import { pontDesTables } from '../../../tables/pontDesTables';
-import type { TableEntry } from '../../../tables/types';
 import { useSessionOSStore } from '../../useSessionOSStore';
+import { TirageWarhammer as Tirage } from './TirageWarhammer';
 import { Compteur } from './WarhammerAuJet';
 
 /**
@@ -56,47 +53,6 @@ const Ligne: React.FC<{ libelle: string; valeur: string; forte?: boolean }> = ({
         <span>{libelle}</span><span className="font-mono">{valeur}</span>
     </div>
 );
-
-/** Un tirage de Table-OS que le coup demande. La ligne se lit ; rien ne s'applique seul. */
-const Tirage: React.FC<{
-    titre: string;
-    texte: string;
-    bouton: string;
-    /** Lance ses dés, et dit la table à lire et le nombre lu. */
-    tirer: () => { table: { univers: string; table: string }; de: number; lu: number; precision?: string };
-    consigner: (titre: string, texte: string) => void;
-    children?: React.ReactNode;
-}> = ({ titre, texte, bouton, tirer, consigner, children }) => {
-    const [ligne, setLigne] = useState<{ tete: string; entree?: TableEntry } | null>(null);
-    const lancer = async () => {
-        const { table, de, lu, precision } = tirer();
-        const data = await pontDesTables()?.loadTable(table.univers, table.table).catch(() => null);
-        if (!data) {
-            gmToast(`La table « ${table.univers} / ${table.table} » est introuvable : la tirer à la main.`, 'warning');
-            return;
-        }
-        const entree = entreeDeLaTable(data.entries, lu);
-        const tete = [`${deuxChiffres(de)}${lu === de ? '' : `, lu ${deuxChiffres(lu)}`}`, precision].filter(Boolean).join(' · ');
-        setLigne({ tete, ...(entree ? { entree } : {}) });
-        consigner(titre, [tete, entree?.title, entree?.effect].filter(Boolean).join(' — '));
-    };
-    return (
-        <div data-tirage-warhammer className="flex flex-col gap-2 rounded-lg border border-app-border/60 p-3">
-            <div className="flex flex-wrap items-center gap-3">
-                <Etiquette ton="danger">{titre}</Etiquette>
-                <span className="flex-1 basis-48 text-xs">{texte}</span>
-                <Bouton variante="danger" cibleTactile onClick={() => { void lancer(); }}>{ligne ? 'Tirer à nouveau' : bouton}</Bouton>
-            </div>
-            {ligne && (
-                <p role="status" className="text-sm">
-                    <span className="font-mono text-app-text/60">{ligne.tete}</span>{' '}
-                    <strong>{ligne.entree?.title}</strong>{ligne.entree?.effect ? ` : ${ligne.entree.effect}` : ''}
-                </p>
-            )}
-            {children}
-        </div>
-    );
-};
 
 /** Ce que le geste de David a fait, gardé tel quel : le plateau, lui, a bougé. */
 interface Applique { avant: AvantageDesCamps; pvAvant?: number; coup?: Coup }

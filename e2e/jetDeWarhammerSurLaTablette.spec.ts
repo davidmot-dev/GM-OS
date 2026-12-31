@@ -19,7 +19,8 @@ import type { useCombatStore } from '../src/modules/combat/useCombatStore';
  * recalcule le DR depuis le dé affiché. Enfin (T6) le coup, les deux dés saisis : la zone, le compte, et
  * la fiche du garde après « Porter le coup ». Et (T7) la Chance dépensée sur la tablette, écrite chez le
  * meneur, que « Début de séance » rend. Et (T8) l'arme : Précise voyage avec la demande, et les Atouts se
- * lisent ligne à ligne sous le coup.
+ * lisent ligne à ligne sous le coup. Et (31/12, second chantier, T4) le Sombre Pacte accepté sur la tablette,
+ * puis la mutation tirée et inscrite au poste.
  *
  * Pilote **fictif** : celui de David n'existe pas encore (T9). Il n'éprouve que le panneau.
  *
@@ -31,13 +32,17 @@ const SORTIE = path.resolve('output/verification-warhammer-t5');
 const CAMPAGNE = 'recette-warhammer', MOLLI = 'recette-pj-molli';
 const FICHE = { id: 'tpl-warhammer-essai', name: 'Fiche fictive de Warhammer', emoji: '🐀', sections: [
     { id: 'caracteristiques', label: 'Caractéristiques', fields: [
-        { id: 'cc', label: 'Capacité de Combat', type: 'number', defaultValue: 0 }, { id: 'ag', label: 'Agilité', type: 'number', defaultValue: 0 }] },
+        { id: 'cc', label: 'Capacité de Combat', type: 'number', defaultValue: 0 }, { id: 'ag', label: 'Agilité', type: 'number', defaultValue: 0 },
+        { id: 'fm', label: 'Force Mentale', type: 'number', defaultValue: 0 }] },
     { id: 'competences', label: 'Compétences', fields: [
-        { id: 'athletisme', label: 'Athlétisme', type: 'number' }, { id: 'melee', label: 'Corps à corps', type: 'number' }] },
+        { id: 'athletisme', label: 'Athlétisme', type: 'number' }, { id: 'melee', label: 'Corps à corps', type: 'number' },
+        { id: 'resistance', label: 'Résistance', type: 'number' }, { id: 'calme', label: 'Calme', type: 'number' }] },
     { id: 'combat', label: 'Combat', fields: [
         ...['e', 'f', 'pb', 'pb_max', 'pa_bras'].map(id => ({ id, label: id, type: 'number' })),
         ...['', '2', '3'].flatMap(n => [`arme${n}`, `degats${n}`, `atouts${n}`]).map(id => ({ id, label: id, type: 'text' }))] },
     { id: 'reserves', label: 'Destin et Résilience', fields: ['chance', 'destin', 'determination', 'resilience'].map(id => ({ id, label: id, type: 'number' })) },
+    { id: 'corruption', label: 'Corruption', fields: [{ id: 'race', label: 'Race', type: 'text' }, { id: 'points_corruption', label: 'Points de Corruption', type: 'number' },
+        { id: 'mutation', label: 'Mutation', type: 'textarea' }] },
 ] };
 const PILOTE = {
     id: 'pilote-warhammer-essai', name: 'Pilote fictif de Warhammer', templateId: FICHE.id, version: '0.0.1',
@@ -45,7 +50,9 @@ const PILOTE = {
     jet: {
         sens: 'sous-ou-egal', reserve: { base: 1, max: 1, faces: 100 },
         seuil: [{ id: 'test', label: 'Test', sectionId: 'competences', sectionsSupplementaires: ['caracteristiques'] }],
-        warhammer: { caracteristiques: ['cc', 'ag'], saisie: 'augmentations', competences: { athletisme: { caracteristique: 'ag' }, melee: { caracteristique: 'cc' } },
+        warhammer: { caracteristiques: ['cc', 'ag'], saisie: 'augmentations', competences: { athletisme: { caracteristique: 'ag' }, melee: { caracteristique: 'cc' },
+            resistance: { caracteristique: 'e' }, calme: { caracteristique: 'fm' } },
+            codes: { E: 'e', FM: 'fm' }, corruption: { points: 'points_corruption', mutation: 'mutation', race: 'race', resistance: 'resistance', calme: 'calme' },
             combat: { corpsACorps: ['melee'] },
             reserves: { chance: 'chance', destin: 'destin', determination: 'determination', resilience: 'resilience' } },
     },
@@ -69,7 +76,7 @@ function semence(): string {
         id: MOLLI, name: 'Molli', portraitUrl: '', campaignId: CAMPAGNE, templateId: FICHE.id, systemId: PILOTE.id,
         sheetData: { cc: 45, ag: 30, athletisme: 4, melee: 10, e: 30, f: 35, pb: 12, pb_max: 12, arme: 'Épée', degats: '+BF +4',
             arme2: 'Rapière', degats2: '+BF +4', atouts2: 'Rapide, Empaleuse, Précise', arme3: 'Bec de corbin', degats3: '+BF +4', atouts3: 'Dévastatrice, Percutante, Perforante, Taille',
-            chance: 2, destin: 2, determination: 1, resilience: 1 },
+            chance: 2, destin: 2, determination: 1, resilience: 1, fm: 42, resistance: 10, race: 'Halfling', points_corruption: 7 },
     }] });
     os_.entities.push({ id: 'recette-garde', type: 'npc', name: 'Garde', campaignId: CAMPAGNE, templateId: FICHE.id, sheetData: { cc: 35, ag: 30, melee: 5, e: 35, f: 30, pb: 11, pb_max: 11, pa_bras: 1,
         arme: 'Hallebarde', degats: '+BF +4', arme2: 'Main gauche', degats2: '+BF +2', atouts2: 'Défensive' } });
@@ -207,7 +214,7 @@ test('le meneur règle, la tablette lance, le DR est le même des deux côtés (
         });
         await poste.getByLabel('Test opposé à').selectOption({ label: 'Garde' });
         await expect(poste.getByLabel('Son Test')).toHaveValue('melee');
-        await poste.getByLabel(/Dé déjà lancé/).fill('23');
+        await poste.getByRole('region', { name: 'Préparer' }).getByLabel(/Dé déjà lancé/).fill('23');
         await poste.getByRole('button', { name: 'Lancer', exact: true }).click();
         await poste.getByRole('button', { name: 'Saisir le dé' }).click();
         await poste.getByLabel('Dé de Garde').fill('61');
@@ -233,7 +240,7 @@ test('le meneur règle, la tablette lance, le DR est le même des deux côtés (
         await poste.getByLabel('Arme du Test').selectOption('Bec de corbin');
         await poste.getByLabel('Son arme').selectOption('Main gauche');
         await poste.locator('[data-preparation-warhammer]').screenshot({ path: path.join(SORTIE, 'poste-arme.png') });
-        await poste.getByLabel(/Dé déjà lancé/).fill('28');
+        await poste.getByRole('region', { name: 'Préparer' }).getByLabel(/Dé déjà lancé/).fill('28');
         await poste.getByRole('button', { name: 'Lancer', exact: true }).click();
         await poste.getByRole('button', { name: 'Saisir le dé' }).click();
         await poste.getByLabel('Dé de Garde').fill('41');
@@ -245,6 +252,48 @@ test('le meneur règle, la tablette lance, le DR est le même des deux côtés (
         await expect(compte).toContainText('Armure, bras droit (1 PA, Perforante)');
         await expect(compte).toContainText('À appliquer à la main : Taille');
         await poste.locator('[data-coup-warhammer]').screenshot({ path: path.join(SORTIE, 'poste-coup-atouts.png') });
+
+        // ── La Corruption : le pacte sur la tablette, la mutation au poste ──
+        const ame = () => f.evaluate(id => {
+            const v = (window as unknown as Fenetre).useSessionOSStore.getState().players.flatMap(p => p.characters).find(c => c.id === id)!.sheetData!;
+            return [v.points_corruption, v.mutation ?? ''];
+        }, MOLLI);
+        // Le dé de la tablette, le temps de deux lancers : 88 contre 75, puis 22.
+        const forcerLeDe = (hasard: number | null) => tablette.evaluate(h => {
+            const w = window as unknown as { vraiHasard?: () => number };
+            w.vraiHasard ??= Math.random;
+            Math.random = h === null ? w.vraiHasard : () => h;
+        }, hasard);
+        await forcerLeDe(0.85);
+        await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+        const pacte = panneau.locator('[data-sombre-pacte]');
+        await expect(pacte).toContainText('À 8, vous dépassez votre seuil');
+        await panneau.locator('[data-resultat-warhammer]').screenshot({ path: path.join(SORTIE, 'tablette-sombre-pacte.png') });
+        await forcerLeDe(0.25);
+        await pacte.getByRole('button', { name: 'Accepter le pacte' }).click();
+        await forcerLeDe(null);
+        await expect(pacte).toHaveCount(0);
+        await expect.poll(ame, { timeout: 10_000 }).toEqual([8, '']);
+        await expect.poll(() => f.evaluate(() => (window as unknown as Fenetre).useDiceStore.getState().history.map(h => `${h.title} | ${h.totalDisplay}`)), { timeout: 10_000 })
+            .toEqual(expect.arrayContaining([expect.stringMatching(/relance \(Sombre Pacte\)/), expect.stringMatching(/Sombre Pacte \| Corruption 7 → 8, au-dessus du seuil 7/)]));
+
+        const corruption = poste.locator('[data-corruption-warhammer]');
+        await corruption.screenshot({ path: path.join(SORTIE, 'poste-corruption.png') });
+        await corruption.getByRole('button', { name: /^Contenir la Corruption/ }).click();
+        await corruption.getByLabel(/Dé déjà lancé/).fill('72');
+        await corruption.getByRole('button', { name: 'Lancer le Test' }).click();
+        await corruption.screenshot({ path: path.join(SORTIE, 'poste-corruption-test.png') });
+        await corruption.getByRole('button', { name: 'Passer à la mutation' }).click();
+        await corruption.getByRole('button', { name: 'Tirer la mutation' }).click();
+        await expect(corruption.locator('[data-mutation-tiree]')).toBeVisible();
+        expect(await ame()).toEqual([8, '']);
+        await corruption.screenshot({ path: path.join(SORTIE, 'poste-corruption-mutation.png') });
+        await corruption.getByRole('button', { name: 'Inscrire sur la fiche' }).click();
+        await expect.poll(ame).toEqual([4, expect.stringMatching(/^(Corps|Esprit) · \S/)]);
+        const sienne = tablette.locator('[data-corruption-du-joueur]').first();
+        await expect(sienne.locator('[data-points]')).toHaveText('4', { timeout: 10_000 });
+        await expect(sienne).toContainText(String((await ame())[1]));
+        await sienne.screenshot({ path: path.join(SORTIE, 'tablette-corruption.png') });
 
         // ── La carte et la fin du Round ──
         await f.evaluate(() => {

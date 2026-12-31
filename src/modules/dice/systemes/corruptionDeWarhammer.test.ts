@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-    compterLesMutations, corpsOuEsprit, corruptionApresMutation, doitContenirLaCorruption, inscrireLaMutation, limiteFranchie,
+    compterLesMutations, corpsOuEsprit, corruptionApresMutation, direLeBareme, doitContenirLaCorruption, inscrireLaMutation, limiteFranchie, lireLaCorruption,
     lireLaRace, pointsDeLExposition, seuilDeCorruption, type ExpositionDeWarhammer,
 } from './corruptionDeWarhammer';
+import type { RegleDeWarhammer } from './jetDeWarhammer';
 import { jugerLeTest } from './warhammer';
 
 /** T1 (31/12/2026) : C1, C3 à C6, p. 182-185 (pages imprimées). */
@@ -84,5 +85,27 @@ describe('C5 et C6 — la case Mutation et la limite', () => {
         expect(limiteFranchie({ corps: 4, esprit: 3 }, MOLLI)).toBeNull();
         expect(limiteFranchie({ corps: 5, esprit: 0 }, MOLLI)).toBe('corps');
         expect(limiteFranchie({ corps: 0, esprit: 4 }, MOLLI)).toBe('esprit');
+    });
+});
+
+it('le barème de chaque exposition, comme sur la carte', () => {
+    expect((['mineure', 'moderee', 'majeure'] as const).map(direLeBareme))
+        .toEqual(['échec : 1', 'échec : 2 · DR 0-1 : 1', 'échec : 3 · DR 0-1 : 2 · DR 2-3 : 1']);
+});
+
+describe('lire la Corruption sur la fiche', () => {
+    const corruption = { points: 'pc', mutation: 'mut', race: 'race', resistance: 'res', calme: 'cal' };
+    const regle = { caracteristiques: ['e', 'fm'], saisie: 'augmentations', corruption, codes: { E: 'e', FM: 'fm' }, talents: [{ nom: 't1', niveau: 'n1' }] } as RegleDeWarhammer;
+
+    it('points, seuil, Âme pure et mutations', () => {
+        expect(lireLaCorruption(regle, { e: 41, fm: 34, pc: '6', t1: 'Âme pure', n1: 1, mut: 'Une marque.\r\nCorps · Émacié\n' })).toMatchObject({
+            points: 6, seuil: 8, amePure: 1, bonusDEndurance: 4, bonusDeForceMentale: 3, lignes: ['Une marque.', 'Corps · Émacié'], mutations: { corps: 1, esprit: 0 },
+        });
+        expect(lireLaCorruption(regle, { pc: '' })).toMatchObject({ points: 0, seuil: 0, lignes: [] });
+    });
+
+    it('rien sans le bloc du pilote, ni sans les deux Caractéristiques', () => {
+        expect(lireLaCorruption({ ...regle, corruption: undefined }, {})).toBeNull();
+        expect(lireLaCorruption({ ...regle, codes: { E: 'e' } }, {})).toBeNull();
     });
 });

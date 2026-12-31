@@ -1,5 +1,7 @@
 import { bonusDeCaracteristique, type TestDeWarhammer } from './warhammer';
 import { net } from './competencesDeWarhammer';
+import type { RegleDeWarhammer } from './jetDeWarhammer';
+import { niveauDuTalent } from './talentsDeWarhammer';
 
 /**
  * **La Corruption et les mutations de Warhammer** — 31/12/2026, tâche T1 de
@@ -25,6 +27,12 @@ export type ExpositionDeWarhammer = typeof EXPOSITIONS_DE_WARHAMMER[number]['cle
 export function pointsDeLExposition(exposition: ExpositionDeWarhammer, test: Pick<TestDeWarhammer, 'reussi' | 'dr'>): number {
     const { echec, succes } = EXPOSITIONS_DE_WARHAMMER.find(e => e.cle === exposition)!;
     return test.reussi ? succes.find(s => test.dr < s.dr)?.points ?? 0 : echec;
+}
+
+/** « échec : 2 · DR 0-1 : 1 », sous le nom de l'exposition. */
+export function direLeBareme(exposition: ExpositionDeWarhammer): string {
+    const { echec, succes } = EXPOSITIONS_DE_WARHAMMER.find(e => e.cle === exposition)!;
+    return [`échec : ${echec}`, ...succes.map(s => `DR ${s.dr - 2}-${s.dr - 1} : ${s.points}`)].join(' · ');
 }
 
 /** Les deux Caractéristiques dont les Bonus bornent la Corruption, en valeurs courantes. */
@@ -99,4 +107,32 @@ export function compterLesMutations(texte: unknown): Record<NatureDeMutation, nu
 export function limiteFranchie(mutations: Record<NatureDeMutation, number>, { forceMentale, endurance }: AmeDeWarhammer): NatureDeMutation | null {
     if (mutations.corps > bonusDeCaracteristique(endurance)) return 'corps';
     return mutations.esprit > bonusDeCaracteristique(forceMentale) ? 'esprit' : null;
+}
+
+/** Ce que la fiche dit de la Corruption d'un personnage. */
+export interface CorruptionLue {
+    points: number;
+    ame: AmeDeWarhammer;
+    bonusDEndurance: number;
+    bonusDeForceMentale: number;
+    amePure: number;
+    seuil: number;
+    /** La case « Mutation », ligne à ligne, prose du joueur comprise. */
+    lignes: string[];
+    mutations: Record<NatureDeMutation, number>;
+}
+
+/** `null` : le pilote ne dit pas où lire la Corruption, la Force Mentale ou l'Endurance (un pilote 2.0.0). */
+export function lireLaCorruption({ corruption, codes, talents }: RegleDeWarhammer, valeurs: Record<string, unknown>): CorruptionLue | null {
+    if (!corruption || !codes?.FM || !codes.E) return null;
+    const entier = (champ: string) => Math.max(0, Math.floor(Number(valeurs[champ])) || 0);
+    const ame = { forceMentale: entier(codes.FM), endurance: entier(codes.E) };
+    const amePure = niveauDuTalent(talents, valeurs, 'Âme pure');
+    const texte = valeurs[corruption.mutation];
+    return {
+        points: entier(corruption.points), ame, amePure, seuil: seuilDeCorruption(ame, amePure),
+        bonusDEndurance: bonusDeCaracteristique(ame.endurance), bonusDeForceMentale: bonusDeCaracteristique(ame.forceMentale),
+        lignes: String(texte ?? '').split(/\r?\n/).map(l => l.trim()).filter(Boolean),
+        mutations: compterLesMutations(texte),
+    };
 }

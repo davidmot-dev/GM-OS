@@ -62,9 +62,7 @@ Puis : « oui, corrige la barre des PJ et pousse production ». Le chiffre saisi
 
 Poussé sur `production` (`f439fbb9`), puis essayé par David : « les essais sont bons ».
 
-**Premier geste** : le second chantier Warhammer, [spécifié le jour même](2026-12-31-warhammer-magie-prieres-corruption.md) (registre § 389) : T1,
-les règles de la Corruption. À décider par David avant ou après : les PNJ des
-autres jeux, qui naissent à 10 / 10 sans regarder leur fiche.
+À décider par David : les PNJ des autres jeux, qui naissent à 10 / 10 sans regarder leur fiche.
 
 À ne pas repayer :
 
@@ -75,6 +73,21 @@ autres jeux, qui naissent à 10 / 10 sans regarder leur fiche.
 - Un cahier de recette peut se tromper : avant d'accuser GM-OS, relire la page du livre et le nom exact dans l'archive.
 - Un échec d'essai se relit à l'écran d'abord : trois sur cinq étaient des attentes fausses de l'essai (Journal sans séance
   démarrée, « Métier » qui est une vraie Compétence, masque `•••••` pris pour un secret).
+
+## La Corruption de Warhammer (Claude Code)
+
+David : « oui, commite et pousse production et ensuite commence les trois rouges qui restent », puis « Oui, A avec C » sur les
+maquettes. Lot A du [second chantier](2026-12-31-warhammer-magie-prieres-corruption.md) livré, T1 à T4 (registre § 389) : règles, deux
+tables, pilote 2.1.0, carte au poste et sur la tablette, Sombre Pacte.
+
+**Premier geste** : l'essai de David. Réimporter `Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver` avec « Remplacer », exposer un
+personnage, tirer une mutation, accepter un Sombre Pacte sur une tablette. Ensuite T5, les règles des prières.
+
+À ne pas repayer :
+
+- Un second champ de même nom dans le panneau de jet casse les essais qui le cherchent partout : viser l'étape ou la carte.
+- La Chance et le Sombre Pacte ne se montrent que sous un Test raté : une capture doit forcer le dé, sinon elle peut les manquer.
+- Une page de livre citée de mémoire se vérifie : l'Absolution est p. 185, pas p. 183.
 
 ## Reprendre
 

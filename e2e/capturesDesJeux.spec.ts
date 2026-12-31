@@ -1312,7 +1312,7 @@ async function scenesDArkeos(c: ContexteDeScene): Promise<void> {
 /**
  * **Warhammer 4** (2026-12-31, « construis le pilote 2.0.0 et relie la fiche ») : le vrai pilote. Une
  * ligne libre qui dit sa Caractéristique, un Test opposé et son coup, dés saisis (23 : bras droit), les
- * réserves, puis la fiche HTML reliée — et une saisie qui en revient.
+ * réserves, la Corruption (pilote 2.1.0), puis la fiche HTML reliée — et une saisie qui en revient.
  */
 async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
     const f = gmos.fenetre;
@@ -1345,7 +1345,7 @@ async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
     await panneau.getByRole('button', { name: /^Intermédiaire/ }).click();
     await panneau.getByLabel('Test opposé à').selectOption({ label: 'Pillard' });
     await panneau.getByLabel('Son Test').selectOption('corps_a_corps_base');
-    await panneau.getByLabel(/Dé déjà lancé/).fill('23');
+    await etape('Préparer').getByLabel(/Dé déjà lancé/).fill('23');
     await photographier(etape('Préparer'), 'jeu-warhammer-preparation');
     await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
     await panneau.getByRole('button', { name: 'Saisir le dé' }).click();
@@ -1358,6 +1358,25 @@ async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
 
     const reserves = panneau.locator('[data-carte-du-jeu="reserves-warhammer"]');
     await photographier(reserves, 'jeu-warhammer-reserves');
+
+    // La Corruption : au repos, puis une exposition menée jusqu'à la mutation. Rien ne s'inscrit avant le geste.
+    const corruption = panneau.locator('[data-carte-du-jeu="corruption-warhammer"]');
+    await corruption.getByRole('button', { name: /^Modérée/ }).click();
+    await photographier(corruption, 'jeu-warhammer-corruption');
+    const lancerLeTest = async (de: string) => {
+        await corruption.getByLabel(/Dé déjà lancé/).fill(de);
+        await corruption.getByRole('button', { name: 'Lancer le Test' }).click();
+    };
+    await lancerLeTest('38');
+    await corruption.getByRole('button', { name: 'Inscrire 1 point' }).click();
+    await expect.poll(async () => (await fiche()).points_corruption).toBe(8);
+    await lancerLeTest('72');
+    await corruption.getByRole('button', { name: 'Passer à la mutation' }).click();
+    await corruption.getByRole('button', { name: 'Tirer la mutation' }).click();
+    await expect(corruption.locator('[data-mutation-tiree]')).toBeVisible();
+    await expect(corruption).toContainText('Points de Corruption 8 − 3 = 5');
+    await photographier(corruption, 'jeu-warhammer-mutation');
+    await corruption.getByRole('button', { name: 'Ne rien inscrire' }).click();
     await fenetre.evaluate(w => w.setContentSize(1440, 900));
 
     // La fiche HTML, reliée ; puis une saisie qui revient dans GM-OS.

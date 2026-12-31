@@ -130,6 +130,8 @@ import { ChanceWarhammer, ReservesWarhammer } from './ReservesWarhammer';
 import { aDesReserves, depenserUneReserve, pointsDesReserves } from '../../../dice/systemes/reservesDeWarhammer';
 import { jugerLeTest } from '../../../dice/systemes/warhammer';
 import { CoupDeWarhammer } from './CoupDeWarhammer';
+import { CorruptionDuJoueur, CorruptionWarhammer, SombrePacte } from './CorruptionWarhammer';
+import { lireLaCorruption } from '../../../dice/systemes/corruptionDeWarhammer';
 import type { EchelleDuJet } from '../../../dice/degresDeReussite';
 import { armeDuTest, armesDuTest, issueDuCoup, type CampDuCoup, type ReglageDeLArme } from '../../../combat/logic/coupsDeWarhammer';
 import type { ArmeDuTest } from '../../../dice/systemes/atoutsDeWarhammer';
@@ -815,6 +817,13 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const natureWarhammer = regleWarhammer ? natureDuTest(regleWarhammer, champWarhammer, valeurs) : null;
     const combattantWarhammer = useCombatStore(s => (regleWarhammer && personnageId
         ? s.combatants.find(c => [c.id, c.sourcePlayerId, c.sourceEntityId].includes(personnageId)) : undefined));
+    /*
+      La Corruption (31/12/2026, second chantier, T4) est celle d'un personnage de joueur : la carte et le
+      Sombre Pacte ne paraissent pas pour un adversaire (C36).
+    */
+    const estUnPJWarhammer = useSessionOSStore(s => !!regleWarhammer && s.players.some(p => p.characters.some(c => c.id === personnageId)))
+        || !!combattantWarhammer?.isPlayer || !!pourLesJoueurs;
+    const corruptionWarhammer = regleWarhammer && ecrireSurLaFiche && estUnPJWarhammer ? lireLaCorruption(regleWarhammer, valeurs) : null;
     const avantageDuPlateau = regleWarhammer && lAvantageAide(regleWarhammer, champWarhammer, valeurs) ? combattantWarhammer?.warhammer?.avantage ?? 0 : 0;
     const [choixSaisiWarhammer, setChoixSaisiWarhammer] = useState<ChoixDeWarhammer>(() => compositionInitiale?.warhammer ?? CHOIX_DE_WARHAMMER);
     const [avantageSaisi, setAvantageSaisi] = useState<{ valeur: number; plateau: number } | null>(() =>
@@ -3275,13 +3284,15 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     };
 
     /**
-     * **Un point de Chance sur le dernier Test** (T7, C19, p. 170) : relancer un échec, une fois, ou + 1 DR.
-     * Seul le dé de ce camp repart, sur la valeur de son premier lancer ; l'opposition se redit ensuite.
+     * **Ce qu'un camp peut encore changer au dernier Test** : un point de Chance (T7, C19, p. 170) relance un
+     * échec, une fois, ou ajoute 1 DR ; un Sombre Pacte (31/12/2026, C8, p. 182) relance tout Test raté, même
+     * déjà relancé, contre 1 Point de Corruption. Seul le dé de ce camp repart, sur la valeur de son premier
+     * lancer ; l'opposition se redit ensuite.
      */
-    const chanceDuCampWarhammer = (camp: 'premier' | 'second') => {
+    const reprisesDuCampWarhammer = (camp: 'premier' | 'second') => {
         const reserves = regleWarhammer?.reserves;
         const lance = warhammerDuLancer;
-        if (!reserves || !lance || !resultat || lance.coup?.applique || lance.lanceur !== personnageId) return null;
+        if (!regleWarhammer || !lance || !resultat || lance.coup?.applique || lance.lanceur !== personnageId) return null;
         const deux = camp === 'second';
         const adverse = deux ? adversairesDeWarhammer(personnageId).find(a => a.cle === lance.adverse) : undefined;
         const test = deux ? lance.second : lance.premier;
@@ -3289,11 +3300,15 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         if (!test || de === null || (deux ? !adverse : !ecrireSurLaFiche)) return null;
         const fiche = adverse?.valeurs ?? valeurs;
 
-        const payer = (quoi: 'relance' | '+1 DR') => {
-            const maj = depenserUneReserve(reserves, 'chance', fiche);
+        const corruption = deux ? (adverse?.pj ? lireLaCorruption(regleWarhammer, fiche) : null) : corruptionWarhammer;
+
+        const payer = (quoi: 'relance' | '+1 DR' | 'pacte') => {
+            const pacte = quoi === 'pacte';
+            const maj = !pacte ? reserves && depenserUneReserve(reserves, 'chance', fiche)
+                : corruption && { [regleWarhammer.corruption!.points]: corruption.points + 1 };
             if (!maj) return;
             if (adverse) ecrireChezLAdversaire(adverse.cle, maj); else ecrireSurLaFiche?.(maj);
-            const relance = quoi === 'relance';
+            const relance = quoi !== '+1 DR';
             const nouveau = { ...test, bonusDR: (test.bonusDR ?? 0) + (relance ? 0 : 1) };
             const lancer = (): RollResult => DiceEngine.rollThreshold(100, 1, 0, lance.calcul.valeur, 'under', lance.calcul.echelle);
             const res = deux ? resultat
@@ -3303,8 +3318,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             if (!deux) setResultat(res);
             setWarhammerDuLancer({ ...lance, premier, ...(second ? { second } : {}), deDuSecond,
                 // Un nouveau dé, un nouveau coup : la zone et les tables tirées ne valent plus.
-                ...(relance ? { relances: { ...lance.relances, [camp]: true }, compte: lance.compte + 1 } : {}) });
-            const titre = `${deux ? test.nom : test.test} · ${quoi} (1 Chance)`;
+                // Le Pacte n'use pas la relance de la Chance, et ne dépend pas d'elle.
+                ...(relance ? { relances: { ...lance.relances, ...(pacte ? {} : { [camp]: true }) }, compte: lance.compte + 1 } : {}) });
+            const titre = `${deux ? test.nom : test.test} · ${pacte ? 'relance (Sombre Pacte)' : `${quoi} (1 Chance)`}`;
             const opposition = second && deDuSecond !== null
                 ? opposerWarhammer({ ...premier, de: res.total }, { ...second, de: deDuSecond }, regleWarhammer.options).texte : '';
             if (deux) redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: opposition });
@@ -3312,10 +3328,18 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 redire(titre, res);
                 if (opposition) direLOppositionWarhammer(opposition);
             }
+            if (pacte && corruption) {
+                const { points, seuil } = corruption;
+                redire(`${deux ? `${test.nom} · ` : ''}Sombre Pacte`, { total: 0, modifier: 0, rolls: [],
+                    totalDisplay: `Corruption ${points} → ${points + 1}${points + 1 > seuil ? `, au-dessus du seuil ${seuil} : Test de Résistance` : ''}` }, true);
+            }
         };
         const rate = !jugerLeTest(de, test.valeur, regleWarhammer.options).reussi;
-        return <ChanceWarhammer points={pointsDesReserves(reserves, fiche).chance} ajouterUnDR={() => payer('+1 DR')}
-            {...(rate && !lance.relances?.[camp] ? { relancer: () => payer('relance') } : {})} />;
+        return (<>
+            {reserves && <ChanceWarhammer points={pointsDesReserves(reserves, fiche).chance} ajouterUnDR={() => payer('+1 DR')}
+                {...(rate && !lance.relances?.[camp] ? { relancer: () => payer('relance') } : {})} />}
+            {rate && corruption && <SombrePacte points={corruption.points} seuil={corruption.seuil} joueur={pourLesJoueurs} accepter={() => payer('pacte')} />}
+        </>);
     };
 
     /**
@@ -4710,10 +4734,10 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         ? <OppositionWarhammer key={warhammerDuLancer.compte} premier={{ ...warhammerDuLancer.premier, de: resultat.total }}
                             second={warhammerDuLancer.second} deDuSecond={warhammerDuLancer.deDuSecond} options={regleWarhammer?.options}
                             d100={() => DiceEngine.roll(100)} poserLeDe={poserLeDeAdverse} relancerLesDeux={relancerLesDeuxWarhammer}
-                            {...(regleWarhammer?.reserves ? { chance: { premier: chanceDuCampWarhammer('premier'), second: chanceDuCampWarhammer('second') } } : {})}
+                            {...(regleWarhammer?.reserves || regleWarhammer?.corruption ? { chance: { premier: reprisesDuCampWarhammer('premier'), second: reprisesDuCampWarhammer('second') } } : {})}
                             fige={!!warhammerDuLancer.coup?.applique} />
                         : <ResultatWarhammer de={resultat.total} valeur={warhammerDuLancer.calcul.valeur} bonusDR={warhammerDuLancer.premier.bonusDR} arme={warhammerDuLancer.premier.arme} options={regleWarhammer?.options}>
-                            {chanceDuCampWarhammer('premier')}
+                            {reprisesDuCampWarhammer('premier')}
                         </ResultatWarhammer>)}
                     {issueWarhammer && warhammerDuLancer && (
                         <CoupDeWarhammer key={`${warhammerDuLancer.compte}-${warhammerDuLancer.deDuSecond}`} issue={issueWarhammer} d100={() => DiceEngine.roll(100)} changerLArme={changerLArmeWarhammer}
@@ -5656,6 +5680,15 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                 <CarteDuJeu id="reserves-warhammer" titre="Chance, Destin, Détermination, Résilience">
                     <ReservesWarhammer key={personnageId} reserves={regleWarhammer.reserves} valeurs={valeurs} ecrire={ecrireSurLaFiche} joueur={pourLesJoueurs}
                         consigner={(titre, texte) => redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: texte }, true)} />
+                </CarteDuJeu>
+            )}
+            {/* La Corruption : le meneur mène l'exposition ; le joueur lit la sienne, quand il en a une (C36). */}
+            {corruptionWarhammer && regleWarhammer && ecrireSurLaFiche && (!pourLesJoueurs || corruptionWarhammer.points > 0 || corruptionWarhammer.lignes.length > 0) && (
+                <CarteDuJeu id="corruption-warhammer" titre={`Corruption${!pourLesJoueurs && nomDuPersonnage ? ` — ${nomDuPersonnage}` : ''}`}>
+                    {pourLesJoueurs ? <CorruptionDuJoueur etat={corruptionWarhammer} />
+                        : <CorruptionWarhammer key={personnageId} regle={regleWarhammer} etat={corruptionWarhammer} valeurs={valeurs} ecrire={ecrireSurLaFiche}
+                            d100={() => DiceEngine.roll(100)} malus={malusDesEtats(etatsWarhammer, {}).points}
+                            consigner={(titre, texte) => redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: texte }, true)} />}
                 </CarteDuJeu>
             )}
             {combatAlien?.actions&&<ActionsAlien personnageId={personnageId} joueur={pourLesJoueurs}/>}
