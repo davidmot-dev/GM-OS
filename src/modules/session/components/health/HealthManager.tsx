@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSessionOSStore, type HealthSystem, type PersistenceBadge } from '../../useSessionOSStore';
 import { HealthInterpreter, nombreOuRepli, listeOuVide, objetOuVide, seuilAtteint } from '../../logic/HealthInterpreter';
-import { santePrincipaleDuPersonnage, santePrincipaleDuPnj } from '../../logic/santePrincipale';
+import { laFicheDuPnjFaitFoi, santePrincipaleDuPersonnage, santePrincipaleDuPnj } from '../../logic/santePrincipale';
 import { santeAlignee } from '../../../combat/logic/SanteDuCombattant';
 import type { PlayerCharacter } from '../../store/types';
 import { DamageCalculator } from '../../logic/DamageCalculator';
@@ -102,6 +102,7 @@ export const HealthManager: React.FC<HealthManagerProps> = ({ id, type, initialH
     updateCharacterHP,
     updateCharacterMaxHP,
     updateEntityHP,
+    updateEntitySheetData,
     updateEntityMaxHP,
     updateCharacterHealth, 
     updateEntityHealth, 
@@ -466,6 +467,8 @@ export const HealthManager: React.FC<HealthManagerProps> = ({ id, type, initialH
                             if (player) updateCharacterHP(player.id, id, val);
                         } else {
                             updateEntityHP(id, val);
+                            // La barre lit la fiche : le chiffre saisi s'y écrit, sinon il ne bouge pas (31/12/2026).
+                            if (principale && laFicheDuPnjFaitFoi(activeDriver)) updateEntitySheetData(id, principale.champ, Math.max(0, val));
                         }
                     }}
                     onMaxChange={(val) => {

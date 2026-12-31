@@ -30,7 +30,7 @@ import { moniteurSelonLeJeu } from '../../combat/logic/moniteurDeShadowrun';
 import { CLE_SUIVI_SHADOWRUN, lireSuiviShadowrun } from '../../dice/systemes/suiviDeShadowrun';
 import { cosmsDesIds, idsDesCosmsCourants, loiEnVigueur } from '../logic/cosmsCourants';
 import { champDeSantePrincipale, maximumDeLaJauge, santeAlignee, santePrincipaleDeLaFiche, valeurDuChamp } from '../../combat/logic/SanteDuCombattant';
-import { santePrincipaleDuPersonnage } from '../logic/santePrincipale';
+import { laFicheDuPnjFaitFoi, santePrincipaleDuPersonnage, santePrincipaleDuPnj } from '../logic/santePrincipale';
 import { arreterLaPaniqueAlien, changerLeStressAlien } from '../../dice/systemes/paniqueAlien';
 import { CLE_CTHULHU_HACK, lireCH, signalerImpactCH, usureArmureCH } from '../../dice/systemes/cthulhuHack';
 import { CLE_COMBAT_ALIEN, demanderUnCritique, lireLeCombatAlien, santeHumaineParDefaut, suitLaSanteAlien } from '../../dice/systemes/combatAlien';
@@ -1114,13 +1114,18 @@ export const createEntitySlice: CreateurDeSlice<EntitySlice> = (set, get) => ({
             const humainAlien = !!piloteOuvert?.combat.alien && suitLaSanteAlien(piloteOuvert.combat.alien, entity.sheetData ?? {});
             // Humain par défaut (09/11/2026) : le premier coup l'inscrit, pour qu'un PNJ Brisé à 0 reste suivi.
             const humainParDefaut = !!piloteOuvert?.combat.alien && santeHumaineParDefaut(piloteOuvert.combat.alien, entity.sheetData ?? {});
-            const baseHealth = humainAlien ? santeAlignee(entity.healthSystem || HealthInterpreter.createDefault('hp'),santePrincipaleDeLaFiche(piloteOuvert,xeno?.etat==='ruse'?{...entity.sheetData,[piloteOuvert!.combat.alien!.sante]:1}:entity.sheetData)) ?? HealthInterpreter.createDefault('hp') : casesAligneesSurLaFiche(entity.healthSystem, piloteOuvert?.combat, entity.sheetData) || HealthInterpreter.createDefault('hp');
+            // Warhammer et RuneQuest (31/12/2026) : la fiche du PNJ fait foi, le coup en part et y revient.
+            const suivi = laFicheDuPnjFaitFoi(piloteOuvert)
+                ? santePrincipaleDuPnj(get().entities.find(e => e.id === targetId), piloteOuvert) : null;
+            const baseHealth = suivi ? santeAlignee(entity.healthSystem ?? HealthInterpreter.createDefault('hp'), suivi) ?? HealthInterpreter.createDefault('hp') : humainAlien ? santeAlignee(entity.healthSystem || HealthInterpreter.createDefault('hp'),santePrincipaleDeLaFiche(piloteOuvert,xeno?.etat==='ruse'?{...entity.sheetData,[piloteOuvert!.combat.alien!.sante]:1}:entity.sheetData)) ?? HealthInterpreter.createDefault('hp') : casesAligneesSurLaFiche(entity.healthSystem, piloteOuvert?.combat, entity.sheetData) || HealthInterpreter.createDefault('hp');
             // Argyropée : un PNJ aussi tombe inconscient sous zéro (p. 52) — `santeSousZero.ts`.
             const updatedHealth = HealthInterpreter.calculateNextState(marquerSousZero(baseHealth, piloteOuvert), impact);
             const newHp = (updatedHealth.data.current as number) ?? entity.hp;
             
             get().updateEntityHealth(targetId, updatedHealth);
             get().updateEntityHP(targetId, newHp);
+            const surLaFiche = suivi && updatedHealth.type === 'hp' ? { [suivi.champ]: newHp } : {};
+            for (const [champ, v] of Object.entries(surLaFiche)) get().updateEntitySheetData(targetId, champ, v);
             if (humainAlien && piloteOuvert?.combat.alien) {
                 const f = get().entities.find(e => e.id === targetId)?.sheetData ?? {};
                 const lu = lireLeCombatAlien(f), suivi = humainParDefaut ? { ...lu, humain: true } : lu, a = piloteOuvert.combat.alien;
@@ -1139,7 +1144,7 @@ export const createEntitySlice: CreateurDeSlice<EntitySlice> = (set, get) => ({
               c'est ainsi qu'un soin disparaissait sans laisser de trace.
             */
             plateauDeCombat()?.refleterLaFiche?.(targetId, {
-                hp: newHp, healthSystem: get().entities.find(e => e.id === targetId)?.healthSystem ?? updatedHealth, ...(regle ? { sheetData: regle.fiche } : {}),
+                hp: newHp, healthSystem: get().entities.find(e => e.id === targetId)?.healthSystem ?? updatedHealth, ...(regle || suivi ? { sheetData: { ...regle?.fiche, ...surLaFiche } } : {}),
             });
 
             if (typeof window !== 'undefined' && window.useJournalStore) {

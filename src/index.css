@@ -351,8 +351,9 @@
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   }
 
+  /* Pas de couleur ici : le gris clair fixe écrasait celle du thème, illisible sur un parchemin (31/12/2026). */
   .stitch-label {
-    @apply text-ui-10 font-bold uppercase tracking-[0.15em] text-slate-300/90;
+    @apply text-ui-10 font-bold uppercase tracking-[0.15em];
     font-family: 'Inter', sans-serif;
   }
 

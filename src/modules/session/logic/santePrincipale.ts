@@ -28,16 +28,28 @@ export function santePrincipaleDuPersonnage(
 }
 
 /**
- * **La santé principale d'un PNJ, lue sur sa fiche** — 09/11/2026. Seul Alien la fait suivre à un
- * PNJ : humain (déclaré ou par défaut) ou synthétique, sa Santé plafonnée à sa Force. Le
- * xénomorphe garde sa projection (`alignerJaugeXeno`, qui connaît la ruse). Deux lecteurs : la
+ * **Les jeux où la fiche d'un PNJ fait foi, comme celle d'un PJ** — 31/12/2026. Un PNJ garde sa santé
+ * à deux endroits, sa fiche et sa jauge, et naît à 10 / 10. Warhammer (`pointsDeBlessure`) et RuneQuest
+ * (`totalDuCombattant`, au passage du round) lisent la fiche : la jauge seule écrite, un soin à la carte
+ * se perdait au coup suivant. Les autres jeux partent de la jauge : les y joindre rendrait à leurs PNJ
+ * déjà blessés les points que la fiche porte encore.
+ */
+export function laFicheDuPnjFaitFoi(pilote: GameDriver | null | undefined): boolean {
+    return !!(pilote?.jet?.warhammer || pilote?.combat?.coupsLocalises);
+}
+
+/**
+ * **La santé principale d'un PNJ, lue sur sa fiche** — 09/11/2026 pour Alien, 31/12/2026 pour les jeux
+ * de `laFicheDuPnjFaitFoi`. Alien la fait suivre à un PNJ humain (déclaré ou par défaut) ou
+ * synthétique, sa Santé plafonnée à sa Force. Le xénomorphe garde sa projection (`alignerJaugeXeno`, qui connaît la ruse). Deux lecteurs : la
  * console de dommage (`HealthManager`) et la carte de la galerie (`NpcGallery`) — David : « Webb
  * 10/10 qui est faux ».
  */
 export function santePrincipaleDuPnj(
-    entite: { sheetData?: Record<string, unknown> } | undefined,
+    entite: { sheetData?: Record<string, unknown>; maxHp?: number } | undefined,
     pilote: GameDriver | null | undefined,
 ): { champ: string; courant: number; max: number } | null {
+    if (entite && laFicheDuPnjFaitFoi(pilote)) return santePrincipaleDeLaFiche(pilote, entite.sheetData, entite.maxHp);
     const alien = pilote?.combat?.alien, fiche = entite?.sheetData ?? {};
     if (!entite || !alien || lireLeCombatAlien(fiche).xenomorphe || !suitLaSanteAlien(alien, fiche)) return null;
     return santePrincipaleDeLaFiche(pilote, fiche);

@@ -720,7 +720,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
             )}
 
             {activeDriver?.ui_config?.gauges && activeDriver.ui_config.gauges.length > 0 ? (
-                <div className="flex gap-6 px-3">
+                <div data-rangee-de-jauges className="flex flex-wrap gap-x-6 gap-y-3 px-3">
                     {activeDriver.ui_config.gauges.map((gaugeConfig: { fieldId: string; label: string; style: string; color: string }, idx: number) => {
                         // Extract value from sheetData (persistent or local)
                         const sheetData = (sourceCharacter?.sheetData || combatant.sheetData) as Record<string, string | number | boolean> | undefined;
@@ -796,12 +796,12 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                             return (
                                 <div 
                                     key={idx} 
-                                    className="flex-1 flex flex-col gap-1.5 cursor-pointer select-none group/gauge"
+                                    className="flex-1 min-w-fit flex flex-col gap-1.5 cursor-pointer select-none group/gauge"
                                     onClick={(e) => handleGaugeClick(e, gaugeConfig.fieldId, -1)}
                                     onContextMenu={(e) => handleGaugeClick(e, gaugeConfig.fieldId, 1)}
                                     title={`${gaugeConfig.label}: ${val}/${max} (L-Click: -1 | R-Click: +1)`}
                                 >
-                                    <div className="flex items-center justify-between px-1">
+                                    <div className="flex items-center justify-between gap-2 whitespace-nowrap px-1">
                                         <span className="stitch-label text-app-text"><IconeDuChamp nom={iconeDuChampDuGabarit(sourceTemplate, gaugeConfig.fieldId)} />{gaugeConfig.label}</span>
                                         {reglageDeJauge(gaugeConfig.fieldId, gaugeConfig.label, <span className="text-ui-12 font-black text-accent drop-shadow-[0_0_3px_rgba(231,176,8,0.3)]" style={styleDuChiffre}>{val} <span className="opacity-50">/ {max}</span></span>)}
                                     </div>
@@ -827,12 +827,12 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                             return (
                                 <div 
                                     key={idx} 
-                                    className="flex-1 flex flex-col gap-1.5 cursor-pointer select-none"
+                                    className="flex-1 min-w-fit flex flex-col gap-1.5 cursor-pointer select-none"
                                     onClick={(e) => handleGaugeClick(e, gaugeConfig.fieldId, -1)}
                                     onContextMenu={(e) => handleGaugeClick(e, gaugeConfig.fieldId, 1)}
                                     title={`${gaugeConfig.label}: ${val}/${max} (L-Click: -1 | R-Click: +1)`}
                                 >
-                                    <div className="flex justify-between items-center px-1">
+                                    <div className="flex justify-between items-center gap-2 whitespace-nowrap px-1">
                                         <span className="stitch-label text-app-text"><IconeDuChamp nom={iconeDuChampDuGabarit(sourceTemplate, gaugeConfig.fieldId)} />{gaugeConfig.label}</span>
                                         {reglageDeJauge(gaugeConfig.fieldId, gaugeConfig.label, <span className="text-ui-12 font-black text-accent" style={styleDuChiffre}>{val} <span className="opacity-50">/ {max}</span></span>)}
                                     </div>
@@ -850,12 +850,12 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                         return (
                             <div 
                                 key={idx} 
-                                className="flex-1 flex flex-col gap-1 cursor-pointer select-none"
+                                className="flex-1 min-w-fit flex flex-col gap-1 cursor-pointer select-none"
                                 onClick={(e) => handleGaugeClick(e, gaugeConfig.fieldId, -1)}
                                 onContextMenu={(e) => handleGaugeClick(e, gaugeConfig.fieldId, 1)}
                                 title={`${gaugeConfig.label}: ${val}/${max} (L-Click: -1 | R-Click: +1)`}
                             >
-                                <div className="flex justify-between items-center px-0.5">
+                                <div className="flex justify-between items-center gap-2 whitespace-nowrap px-0.5">
                                     <span className="text-ui-10 font-black uppercase tracking-wider text-app-text/80"><IconeDuChamp nom={iconeDuChampDuGabarit(sourceTemplate, gaugeConfig.fieldId)} />{gaugeConfig.label}</span>
                                     {reglageDeJauge(gaugeConfig.fieldId, gaugeConfig.label, <span className="text-ui-10 font-bold text-app-text/90">{val} <span className="opacity-50">/ {max}</span></span>)}
                                 </div>
@@ -875,7 +875,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                   Rien à suivre : pas de rangée — elle laissait un vide en bas
                   de chaque carte (2026-09-30).
                 */
-                    (activeDriver?.combat?.statsToTrack ?? []).some(stat => !stat.isMainHP) && <div className="flex gap-6 px-3">
+                    (activeDriver?.combat?.statsToTrack ?? []).some(stat => !stat.isMainHP) && <div data-rangee-de-jauges className="flex flex-wrap gap-x-6 gap-y-3 px-3">
                         {activeDriver?.combat?.statsToTrack
                             .filter(stat => !stat.isMainHP)
                             .map((stat, idx) => {
@@ -900,12 +900,12 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                                 return (
                                     <div 
                                         key={idx} 
-                                        className="flex-1 flex flex-col gap-1.5 cursor-pointer select-none group/gauge"
+                                        className="flex-1 min-w-fit flex flex-col gap-1.5 cursor-pointer select-none group/gauge"
                                         onClick={(e) => handleGaugeClick(e, stat.fieldId, -1)}
                                         onContextMenu={(e) => handleGaugeClick(e, stat.fieldId, 1)}
                                         title={`${stat.label}: ${val}/${max} (L-Click: -1 | R-Click: +1)`}
                                     >
-                                        <div className="flex items-center justify-between px-1">
+                                        <div className="flex items-center justify-between gap-2 whitespace-nowrap px-1">
                                             <span className="stitch-label text-app-text/70"><IconeDuChamp nom={iconeDuChampDuGabarit(sourceTemplate, stat.fieldId)} />{stat.label}</span>
                                             {reglageDeJauge(stat.fieldId, stat.label, <span className="text-ui-11 font-black text-accent">{val} <span className="opacity-50">/ {max}</span></span>)}
                                         </div>

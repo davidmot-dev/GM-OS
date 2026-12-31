@@ -61,7 +61,7 @@ export const Select: React.FC<SelectProps> = ({
             title={title}
         >
             {label && (
-                <span className="stitch-label px-1">{label}</span>
+                <span className="stitch-label text-app-text/80 px-1">{label}</span>
             )}
             
             <button

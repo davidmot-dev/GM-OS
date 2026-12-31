@@ -50,3 +50,17 @@ describe('une jauge sans couleur déclarée', () => {
         expect(container.querySelector('[class*="primary"]:not([class*="glow-primary"])')).toBeNull();
     });
 });
+
+/**
+ * **Le nom d'une jauge prend la couleur du thème, et la rangée passe à la ligne** — 31/12/2026, trouvé
+ * sur le parchemin de Warhammer : gris clair sur crème, et la sixième jauge sortait du cadre.
+ */
+describe('la rangée des jauges', () => {
+    it('passe à la ligne, et chaque jauge garde une largeur lisible', () => {
+        ouvrirLaTable('segmented');
+        const { container } = render(<CombatCard combatant={RACHEL as never} isActive={false} />);
+        const rangee = container.querySelector('[data-rangee-de-jauges]')!;
+        expect(rangee.className).toContain('flex-wrap');
+        expect(rangee.children[0].className).toMatch(/min-w-/);
+    });
+});
