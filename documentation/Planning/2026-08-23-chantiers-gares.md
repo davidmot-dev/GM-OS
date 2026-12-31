@@ -18321,18 +18321,23 @@ David invoque **GM-OS Campagnes de test : Warhammer**.
 
 David : *« oui, commite et pousse production et ensuite commence les trois rouges qui restent »*.
 
-- **Spécifié, pas commencé** : [la spécification](2026-12-31-warhammer-magie-prieres-corruption.md), 39 critères et 16 tâches en
-  quatre lots, livre et errata relus (p. 163, 182-185, 217-222, 234-239, 310, Talents p. 132-144). Aucun code.
+- **En cours, T1 livré** : [la spécification](2026-12-31-warhammer-magie-prieres-corruption.md), 39 critères et 16 tâches en
+  quatre lots, livre et errata relus (p. 163, 182-185, 217-222, 234-239, 310, Talents p. 132-144).
 - **Décisions de David (31/12)** : l'ordre est Corruption, prières, magie, combat ; un catalogue des Sorts et des prières
   en dernière étape ; sur la tablette, le joueur lance et David tire les tables ; un 0 aux unités vaut 10 contre le Péché.
 - **Hors champ** : maladies, Psychologie, Taille, règles optionnelles, effets propres à chaque Sort.
-- **Premier geste** : T1, les règles de la Corruption et ses deux tables. Demander « GM-OS tourne-t-il ? » avant.
+- **T1, les règles de la Corruption (31/12)** : exposition, seuil, corps ou esprit selon la race, limites, inscription d'une
+  mutation (`corruptionDeWarhammer.ts`) ; Talents lus par leur nom (`talentsDeWarhammer.ts`) ; tables
+  `corruption_physique.json` et `corruption_mentale.json` dans Table-OS. **Vérifié** : 1 406 essais de
+  `dice/systemes` et `tables`, `tsc -b`, ESLint. Rien ne paraît encore à l'écran : la carte est T4.
+- **Reste** : T2 (pilote 2.1.0 et ses contrôles), T3 (maquettes, choix de David), T4 (la carte), puis les lots B, C, D.
+  Demander « GM-OS tourne-t-il ? » avant T2.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; spécifié, pas commencé : 39 critères, 16 tâches, quatre lots — 31/12/2026 | T1 : les règles de la Corruption et ses deux tables | GM-OS fermé |
+| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : T1 livré sur 16 tâches (règles et tables de la Corruption) — 31/12/2026 | T2 : le pilote 2.1.0 et ses contrôles | GM-OS fermé |
 | 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; Blessures d'un PNJ et barre de santé corrigées (§ 1 bis), essayées par David — 31/12/2026 | Dérouler le cahier à la table : MAT, LIM, ARME-06 et une vraie tablette | Aucun blocage |
 | 322 | **Warhammer : thème, bannière, identité et fiche PJ** | §387 ; ✅ quatre livrables construits et contrôlés, fiche deux pages/393 clés, thème 0/0 — 31/12/2026 | Examiner la galerie ; fiche intégrée et reliée par T9 (§ 386) | Aucun blocage pour la livraison graphique |
 | 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves), T8 (les Atouts et Défauts d'arme) et T9 (pilote 2.0.0, fiche HTML reliée, manuel, guide des joueurs) livrés ; ✅ clos, essayé par David — 31/12/2026 | Second chantier : magie, prières, Corruption | Aucun blocage |

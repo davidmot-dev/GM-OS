@@ -1,0 +1,146 @@
+{
+    "name": "Tableau de Corruption mentale",
+    "dice": "1d100",
+    "entries": [
+        {
+            "min": 1,
+            "max": 5,
+            "title": "Atroces désirs",
+            "description": "Des envies inavouables s'imposent.",
+            "effect": "−5 Sociabilité, −5 Force Mentale."
+        },
+        {
+            "min": 6,
+            "max": 10,
+            "title": "Bête intérieure",
+            "description": "Quelque chose gronde sous la raison.",
+            "effect": "+10 Force Mentale, −5 Sociabilité, −5 Intelligence."
+        },
+        {
+            "min": 11,
+            "max": 15,
+            "title": "Rêves chaotiques",
+            "description": "Les nuits ne reposent plus.",
+            "effect": "État Exténué pendant les deux premières heures de chaque journée."
+        },
+        {
+            "min": 16,
+            "max": 20,
+            "title": "Formication",
+            "description": "Des insectes semblent courir sous la peau.",
+            "effect": "−5 Initiative, −5 Dextérité."
+        },
+        {
+            "min": 21,
+            "max": 25,
+            "title": "Imprévisible fantaisiste",
+            "description": "Les idées partent dans tous les sens.",
+            "effect": "−5 Intelligence, −5 Force Mentale."
+        },
+        {
+            "min": 26,
+            "max": 30,
+            "title": "Terrible inquiétude",
+            "description": "Une angoisse sans objet ne lâche plus prise.",
+            "effect": "−10 Force Mentale."
+        },
+        {
+            "min": 31,
+            "max": 35,
+            "title": "Pulsions de haine",
+            "description": "Les autres peuples deviennent insupportables.",
+            "effect": "Sujet à l'Hostilité envers tous ceux qui ne sont pas de votre race (Psychologie, p. 190)."
+        },
+        {
+            "min": 36,
+            "max": 40,
+            "title": "Cœur desséché",
+            "description": "Plus rien n'émeut.",
+            "effect": "+10 Force Mentale, −10 Sociabilité."
+        },
+        {
+            "min": 41,
+            "max": 45,
+            "title": "Pensées envieuses",
+            "description": "Le bien d'autrui obsède.",
+            "effect": "−10 Sociabilité."
+        },
+        {
+            "min": 46,
+            "max": 50,
+            "title": "Esprit solitaire",
+            "description": "La solitude devient intenable.",
+            "effect": "−10 aux Tests quand vous êtes seul."
+        },
+        {
+            "min": 51,
+            "max": 55,
+            "title": "Blocage mental",
+            "description": "La pensée se heurte à un mur.",
+            "effect": "−10 Intelligence."
+        },
+        {
+            "min": 56,
+            "max": 60,
+            "title": "Urgence profanatoire",
+            "description": "Le besoin de souiller ce qui est sacré.",
+            "effect": "−10 Force Mentale, +10 Agilité."
+        },
+        {
+            "min": 61,
+            "max": 65,
+            "title": "Morale douteuse",
+            "description": "Le courage cède au premier revers.",
+            "effect": "1 État Brisé à chaque échec d'un Test dérivé de la Force Mentale."
+        },
+        {
+            "min": 66,
+            "max": 70,
+            "title": "Esprit suspicieux",
+            "description": "Tout le monde complote.",
+            "effect": "−5 Initiative, −5 Intelligence."
+        },
+        {
+            "min": 71,
+            "max": 75,
+            "title": "Accro à l'adrénaline",
+            "description": "Seul le danger donne goût à la vie.",
+            "effect": "+10 Force Mentale, −10 Initiative."
+        },
+        {
+            "min": 76,
+            "max": 80,
+            "title": "Visions torturées",
+            "description": "Des images atroces surgissent à tout moment.",
+            "effect": "−10 Initiative."
+        },
+        {
+            "min": 81,
+            "max": 85,
+            "title": "Totalement déséquilibré",
+            "description": "La raison a lâché, et ne s'en inquiète pas.",
+            "effect": "−20 Sociabilité, +10 Force Mentale."
+        },
+        {
+            "min": 86,
+            "max": 90,
+            "title": "Infinie malveillance",
+            "description": "Faire du mal devient la seule chose facile.",
+            "effect": "−10 aux Tests qui ne visent pas à blesser autrui, +10 à ceux qui y visent."
+        },
+        {
+            "min": 91,
+            "max": 95,
+            "title": "Colère impie",
+            "description": "Une rage venue d'ailleurs.",
+            "effect": "Sujet à Frénésie (Psychologie, p. 190), +10 à la Capacité de Combat."
+        },
+        {
+            "min": 96,
+            "max": 100,
+            "title": "Affreusement nerveux",
+            "description": "Un sursaut à chaque bruit.",
+            "effect": "+5 Agilité, −5 Sociabilité."
+        }
+    ]
+}

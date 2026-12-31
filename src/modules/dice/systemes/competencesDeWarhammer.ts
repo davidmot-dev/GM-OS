@@ -35,7 +35,7 @@ export const COMPETENCES_DU_LIVRE: readonly CompetenceDuLivre[] = [
 ];
 
 /** Sans casse, sans accents, sans ponctuation : « Résistance à l'alcool » et « resistance a l’alcool » se valent. */
-const net = (texte: string) => texte.normalize('NFD').replace(/\p{Mn}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+export const net = (texte: string) => texte.normalize('NFD').replace(/\p{Mn}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 // Les plus longs d'abord : « Résistance à l'alcool » n'est pas « Résistance ».
 const PAR_NOM = COMPETENCES_DU_LIVRE.map(c => ({ cle: net(c.nom), competence: c })).sort((a, b) => b.cle.length - a.cle.length);

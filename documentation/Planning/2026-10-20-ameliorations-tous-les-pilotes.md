@@ -1955,7 +1955,7 @@ identifiant, à réimporter avec **Remplacer**.
 | 🟢 P1 | La fiche HTML reliée, les lignes libres, les portées | **Livré le 31/12** : 325 clés sur 393, le reste étant des totaux ; portées de l'arme (p. 297). Essayé par David le 31/12 |
 | 🟢 P1 | Soigner ou blesser un PNJ depuis sa carte de Combat-OS | **Trouvé et corrigé le 31/12** (registre § 1 bis) : la carte changeait, sa fiche non, et le coup suivant repartait de l'ancienne valeur. Essayé par David le 31/12 |
 | 🔴 P1 | La magie et les prières | **Spécifié le 31/12** (registre § 389), pas commencé : lots B et C (p. 217-238) |
-| 🔴 P2 | La Corruption et les mutations | **Spécifié le 31/12** (§ 389), premier lot à faire. Aujourd'hui les points se notent, rien ne se teste seul (p. 182-185) |
+| 🔴 P2 | La Corruption et les mutations | **En cours** (§ 389) : règles et deux tables livrées le 31/12 (T1) ; le pilote 2.1.0 et la carte à l'écran restent à faire. Aujourd'hui les points se notent, rien ne se teste seul (p. 182-185) |
 | 🔴 P3 | Combat monté, Empoignade, localisation des créatures non humaines | **Spécifié le 31/12** (§ 389), lot D (p. 163, 310) |
 
 **Cas témoin :** dé 23 contre 51, dé adverse 61 contre 40 : DR 5, bras droit, épée 7 + 5 − 3 − 1 = 8 Points de Blessure.

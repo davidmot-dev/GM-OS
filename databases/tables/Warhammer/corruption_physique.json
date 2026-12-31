@@ -1,0 +1,146 @@
+{
+    "name": "Tableau de Corruption physique",
+    "dice": "1d100",
+    "entries": [
+        {
+            "min": 1,
+            "max": 5,
+            "title": "Pattes d'animaux",
+            "description": "Les jambes deviennent celles d'une bête.",
+            "effect": "+1 Mouvement."
+        },
+        {
+            "min": 6,
+            "max": 10,
+            "title": "Corpulent",
+            "description": "Le corps enfle et s'alourdit.",
+            "effect": "−1 Mouvement, +5 Force, +5 Endurance."
+        },
+        {
+            "min": 11,
+            "max": 15,
+            "title": "Doigts distendus",
+            "description": "Les doigts s'allongent, souples et trop fins.",
+            "effect": "+10 Dextérité."
+        },
+        {
+            "min": 16,
+            "max": 20,
+            "title": "Émacié",
+            "description": "La chair fond sur les os.",
+            "effect": "−10 Force, +5 Agilité."
+        },
+        {
+            "min": 21,
+            "max": 25,
+            "title": "Œil énorme",
+            "description": "Un œil grossit hors de proportion.",
+            "effect": "+10 aux Tests de Perception qui font appel à la vue."
+        },
+        {
+            "min": 26,
+            "max": 30,
+            "title": "Articulation supplémentaire aux jambes",
+            "description": "Les jambes plient en un endroit de trop.",
+            "effect": "+5 Agilité."
+        },
+        {
+            "min": 31,
+            "max": 35,
+            "title": "Bouche supplémentaire",
+            "description": "Une seconde bouche s'ouvre dans la chair.",
+            "effect": "Tirer sa place sur le Tableau des Localisations (p. 159)."
+        },
+        {
+            "min": 36,
+            "max": 40,
+            "title": "Tentacule épais",
+            "description": "Un tentacule pousse.",
+            "effect": "Trait de créature Tentacule (p. 343)."
+        },
+        {
+            "min": 41,
+            "max": 45,
+            "title": "Peau brillante",
+            "description": "La peau luit doucement.",
+            "effect": "Éclaire comme une bougie."
+        },
+        {
+            "min": 46,
+            "max": 50,
+            "title": "Beauté surnaturelle",
+            "description": "Des traits d'une perfection qui dérange.",
+            "effect": "+10 Sociabilité. Aucune cicatrice ne reste."
+        },
+        {
+            "min": 51,
+            "max": 55,
+            "title": "Visage inversé",
+            "description": "Le visage est à l'envers.",
+            "effect": "−20 aux Tests de Sociabilité."
+        },
+        {
+            "min": 56,
+            "max": 60,
+            "title": "Peau d'acier",
+            "description": "La peau durcit et prend un éclat de métal.",
+            "effect": "+2 PA à toutes les Localisations, −10 Agilité."
+        },
+        {
+            "min": 61,
+            "max": 65,
+            "title": "Langue pendante",
+            "description": "La langue ne tient plus dans la bouche.",
+            "effect": "−10 à tous les Tests de Langue quand vous parlez."
+        },
+        {
+            "min": 66,
+            "max": 70,
+            "title": "Plumes éparses",
+            "description": "Des plumes percent la peau par touffes.",
+            "effect": "Tirer deux places sur le Tableau des Localisations (p. 159)."
+        },
+        {
+            "min": 71,
+            "max": 75,
+            "title": "Court sur pattes",
+            "description": "Les jambes raccourcissent.",
+            "effect": "−1 Mouvement."
+        },
+        {
+            "min": 76,
+            "max": 80,
+            "title": "Écailles épineuses",
+            "description": "Des écailles hérissées couvrent le corps.",
+            "effect": "+1 PA à toutes les Localisations."
+        },
+        {
+            "min": 81,
+            "max": 85,
+            "title": "Cornes asymétriques",
+            "description": "Deux cornes mal assorties poussent sur le crâne.",
+            "effect": "+1 PA à la Tête. Arme de créature : Dégâts égaux au Bonus de Force (p. 338)."
+        },
+        {
+            "min": 86,
+            "max": 90,
+            "title": "Suintement de pus",
+            "description": "Une plaie suinte sans jamais se fermer.",
+            "effect": "Tirer son origine sur le Tableau des Localisations (p. 159)."
+        },
+        {
+            "min": 91,
+            "max": 95,
+            "title": "Groin poilu",
+            "description": "Le nez devient un groin velu.",
+            "effect": "+10 en Pistage."
+        },
+        {
+            "min": 96,
+            "max": 100,
+            "title": "Choix du MJ",
+            "description": "Le Chaos ne suit pas les tables.",
+            "effect": "Le meneur choisit une mutation ou un Trait de créature (p. 340)."
+        }
+    ]
+}

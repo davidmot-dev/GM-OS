@@ -3,7 +3,7 @@ import type { TableData } from '../../tables/types';
 import { TableEngine } from '../../tables/TableEngine';
 import { jugerLeTest } from './warhammer';
 import { ZONES_DE_WARHAMMER, perdreLesPoints } from './degatsDeWarhammer';
-import { TABLE_DES_OUPS, incidentDeTir, lireLeCritique, tableDesCritiques } from './tablesDeWarhammer';
+import { TABLES_DE_CORRUPTION, TABLE_DES_OUPS, incidentDeTir, lireLeCritique, tableDesCritiques } from './tablesDeWarhammer';
 
 /**
  * Les tables du combat de Warhammer (4e édition, livre de base français ; pages **imprimées**, PDF =
@@ -56,7 +56,27 @@ describe('C26 — chaque zone a sa table (p. 174-178)', () => {
     it('ne nomme que des États du livre (p. 167-169)', () => {
         const etats = new Set(Object.values(fichiers).flatMap(t => t.entries)
             .flatMap(e => [...(e.effect ?? '').matchAll(/États? (À Terre|[A-ZÉ]\p{L}+)/gu)].map(m => m[1])));
-        expect([...etats].sort()).toEqual(['Assourdi', 'Aveuglé', 'Exténué', 'Hémorragique', 'Inconscient', 'Sonné', 'À Terre'].sort());
+        expect([...etats].sort()).toEqual(['Assourdi', 'Aveuglé', 'Brisé', 'Exténué', 'Hémorragique', 'Inconscient', 'Sonné', 'À Terre'].sort());
+    });
+});
+
+describe('les Tableaux de Corruption (p. 184-185, relevés en image ; second chantier, C5)', () => {
+    /** Les effets chiffrés, ligne à ligne ; `null` : la ligne n'en a pas. */
+    const chiffres = (nature: 'corps' | 'esprit') => table(TABLES_DE_CORRUPTION[nature]).entries
+        .map(e => (e.effect ?? '').match(/[+−]\d+/g)?.map(n => Number(n.replace('−', '-'))) ?? null);
+
+    it.each(['corps', 'esprit'] as const)('%s : vingt lignes de cinq faces, de 01 à 00', nature => {
+        const t = table(TABLES_DE_CORRUPTION[nature]);
+        expect(t.dice).toBe('1d100');
+        expect(t.entries.map(e => [e.min, e.max])).toEqual(Array.from({ length: 20 }, (_, i) => [5 * i + 1, 5 * i + 5]));
+        expect(new Set(t.entries.map(e => e.title)).size).toBe(20);
+    });
+
+    it('les nombres du livre', () => {
+        expect(chiffres('corps')).toEqual([[1], [-1, 5, 5], [10], [-10, 5], [10], [5], null, null, null, [10],
+            [-20], [2, -10], [-10], null, [-1], [1], [1], null, [10], null]);
+        expect(chiffres('esprit')).toEqual([[-5, -5], [10, -5, -5], null, [-5, -5], [-5, -5], [-10], null, [10, -10], [-10], [-10],
+            [-10], [-10, 10], null, [-5, -5], [10, -10], [-10], [-20, 10], [-10, 10], [10], [5, -5]]);
     });
 });
 

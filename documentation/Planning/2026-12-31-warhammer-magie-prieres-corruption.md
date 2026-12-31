@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : spécifié, pas commencé — registre § 389, qui fait foi.
+> État : en cours, T1 livré sur 16 — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -246,9 +246,13 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
 
 **Lot A · La Corruption**
 
-- [ ] T1 · Les règles : exposition, seuil, corps ou esprit, limites, Talents lus par leur nom ; les deux tables,
+- [x] T1 · Les règles : exposition, seuil, corps ou esprit, limites, Talents lus par leur nom ; les deux tables,
       copiées depuis la page en image — couvre C1 à C6 · essais : `corruptionDeWarhammer.test.ts`,
       `tablesDeWarhammer.test.ts` · touche `src/` ⛔
+      Livré le 31/12 : `corruptionDeWarhammer.ts`, `talentsDeWarhammer.ts`, tables `corruption_physique` et
+      `corruption_mentale` (p. 184-185, relues en image). Rien ne paraît encore à l'écran.
+      `npx vitest run src/modules/dice/systemes src/modules/tables --maxWorkers=4` : 1 406 essais passés ;
+      `npx tsc -b` et ESLint sans erreur.
 - [ ] T2 · Le pilote 2.1.0 : blocs `corruption`, `prieres`, `magie`, `combat.silhouette`, les trois champs, leurs
       contrôles — couvre C37 · essais : `controlesDuPilote`, `verifier_pilote.mjs` · touche `src/` ⛔
 - [ ] T3 · Maquettes de la carte Corruption — choix de David

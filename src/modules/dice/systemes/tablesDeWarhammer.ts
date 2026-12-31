@@ -11,6 +11,7 @@
  * imprimée + 2). Tout est pur.
  */
 
+import type { NatureDeMutation } from './corruptionDeWarhammer';
 import type { ZoneDeWarhammer } from './degatsDeWarhammer';
 import { critiqueOuMaladresse } from './degatsDeWarhammer';
 import type { TestDeWarhammer } from './warhammer';
@@ -39,6 +40,12 @@ const CRITIQUES: Record<ZoneDeWarhammer, string> = {
 export function tableDesCritiques(zone: ZoneDeWarhammer): RefDeTable {
     return { univers: UNIVERS, table: CRITIQUES[zone] };
 }
+
+/** Les Tableaux de Corruption physique (p. 184) et mentale (p. 185) — 31/12/2026, second chantier, T1. */
+export const TABLES_DE_CORRUPTION: Record<NatureDeMutation, RefDeTable> = {
+    corps: { univers: UNIVERS, table: 'corruption_physique' },
+    esprit: { univers: UNIVERS, table: 'corruption_mentale' },
+};
 
 /**
  * Le nombre à lire sur le Tableau des Critiques.
