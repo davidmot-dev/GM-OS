@@ -57,12 +57,17 @@ David : « j'ai créé une campagne de test pour Warhammer, peux-tu vérifier qu
 David, ensuite : « oui, corrige tout et commite, gm-os est fermé, codex a fini ». Corrigés : les Blessures d'un PNJ soigné ou blessé depuis
 sa carte (Warhammer et RuneQuest), les noms de jauges illisibles, les cas faux du cahier ; lot régénéré et réemballé.
 
-**Premier geste** : David blesse puis soigne un PNJ depuis sa carte, et lui porte un coup. Ensuite, la barre d'un PJ, où le chiffre saisi ne
-tient pas ([registre § 1 bis](2026-08-23-chantiers-gares.md)), puis le second chantier : magie, prières, Corruption.
+Puis : « oui, corrige la barre des PJ et pousse production ». Le chiffre saisi dans la barre s'écrit sur la fiche et au plateau
+([registre § 1 bis](2026-08-23-chantiers-gares.md)).
+
+**Premier geste** : David blesse puis soigne un PNJ depuis sa carte, lui porte un coup, et saisit un chiffre dans la barre d'un PJ. Ensuite,
+le second chantier : magie, prières, Corruption.
 
 À ne pas repayer :
 
 - Une même donnée à deux endroits : la santé d'un PNJ vit sur sa fiche et dans sa jauge. Chercher tous ses lecteurs avant de corriger un écrivain.
+- Avant de rendre un écrivain plus complet, séparer les gestes des recopies : `syncCombatantToSession` part à chaque État posé, et
+  aurait ramené sur la fiche les points de vie d'un plateau en retard.
 - « Ce fichier n'existe pas » se vérifie par une recherche dans tout `src/` : `porteeDeLArme.ts` existait, dans Map-OS.
 - Un cahier de recette peut se tromper : avant d'accuser GM-OS, relire la page du livre et le nom exact dans l'archive.
 - Un échec d'essai se relit à l'écran d'abord : trois sur cinq étaient des attentes fausses de l'essai (Journal sans séance

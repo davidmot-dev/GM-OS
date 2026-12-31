@@ -445,14 +445,17 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
-**31/12/2026 — Barre de santé d'un PJ : le chiffre saisi ne tient pas.** À corriger. Trouvé en corrigeant le défaut suivant,
-reproduit par un essai jetable.
-- **Ce qu'on voit** : un PJ à 12 / 12. On saisit 5 dans sa barre : la barre reste à 12, sa fiche aussi, seul `hp` passe à 5. Un coup
-  de 1 repart de 12 et donne 11. « Soigner » et « Infliger dégâts » marchent.
-- **D'où ça vient** : `updateCharacterHP` (`entitySlice.ts`) n'écrit pas le champ de santé principal de la fiche, que la barre lit
-  (`santePrincipaleDuPersonnage`). Delta Green et Rêve de Dragon ont leur propre écriture ; les autres jeux en points de vie non.
-- **À regarder avec** : les autres appelants de cette action, les boutons du cockpit (`CharacterGrid.tsx`) et les vitaux envoyés par
-  la tablette (`sessionActions.ts`).
+**31/12/2026 — Barre de santé : le chiffre saisi ne tenait pas.** ✅ Corrigé le 31/12/2026 (David : « oui, corrige la barre des PJ et
+pousse production »). À essayer par David.
+- **Ce qu'on voyait** : un PJ à 12 / 12. On saisit 5 : la barre et la fiche restent à 12, seul `hp` passe à 5, et un coup de 1 donne 11.
+  Pour un PNJ, le chiffre tenait, puis se perdait au premier État posé en combat.
+- **La correction** : `updateCharacterHP` écrit aussi la santé principale de la fiche et prévient le plateau ; `updateEntityHP` prévient le
+  plateau. Tous les gestes en profitent : barre, cockpit, fiche, « soigner le groupe », tablette.
+- **Les recopies n'écrivent pas la fiche** (option `recopie`) : le plateau vers la fiche (`syncCombatantToSession`), un coup (qui l'a déjà
+  écrite), l'enregistrement de la fiche. Un plateau en retard y effacerait une blessure.
+- **Traveller reste à part** : son total est la somme END + FOR + DEX, et un chiffre saisi ne dit pas laquelle change. La barre y revient à
+  sa valeur ; corriger les caractéristiques sur la fiche, ou passer par « Soigner » et « Infliger dégâts ».
+- **La preuve** : `chiffreSaisiDansLaBarre.test.tsx`, et le cas `CARTE-BARRE` de `e2e/campagneDeRecetteWarhammer.spec.ts`.
 
 **31/12/2026 — Combat-OS : soigner ou blesser un PNJ depuis sa carte ne change pas sa fiche.** ✅ Corrigé le 31/12/2026 pour
 Warhammer et RuneQuest (David : « oui, corrige tout et commite »). À essayer par David. Relevé en vérifiant la campagne Warhammer (§ 388).

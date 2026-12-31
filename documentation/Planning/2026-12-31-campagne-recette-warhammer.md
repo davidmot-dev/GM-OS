@@ -43,7 +43,7 @@ Par Claude Code, à la demande de David. `e2e/campagneDeRecetteWarhammer.spec.ts
 - **56 cas sur 67 joués, 56 réussis**, aucune erreur de page. L'import ajoute une campagne, garde les anciens PJ et avatars ; après
   redémarrage, tout est là. La tablette, simulée dans Edge, ne reçoit d'un adversaire ni Blessures, ni fiche, ni secret.
 - **L'essai passe en entier.** Il avait d'abord montré un défaut de GM-OS sur les PNJ soignés ou blessés depuis leur carte
-  (`CARTE-SOIN`, `CARTE-DEGATS`, deux contrôles ajoutés hors du cahier), corrigé le même jour : [registre § 1 bis](2026-08-23-chantiers-gares.md).
+  (`CARTE-SOIN`, `CARTE-DEGATS`, `CARTE-BARRE`, contrôles ajoutés hors du cahier), corrigé le même jour : [registre § 1 bis](2026-08-23-chantiers-gares.md).
 - **ARME-06, en partie** : l'essai tire au panneau du Test. Il n'ouvre pas « Conseil tactique » avec deux pions sur une carte ; les cinq
   bandes sont prouvées par le calcul seul (`warhammer.test.ts`). À regarder à l'écran.
 - **Pas joués** : DR-05 et DR-06, MAT-01 à 04, LIM-01 à 05, une vraie tablette, l'écoute des deux signaux.

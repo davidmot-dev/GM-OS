@@ -60,7 +60,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 ## Les pièges
 
 - La santé d'un PNJ de la Galerie vit à deux endroits, sa fiche et sa jauge (`hp`, `healthSystem`). `laFicheDuPnjFaitFoi` nomme les jeux où la fiche fait foi (Warhammer, RuneQuest) ; un nouveau jeu qui lit la fiche d'un PNJ doit s'y ajouter, sinon un soin se perd au coup suivant (§ 1 bis, 31/12/2026).
-- Sur un PJ, le chiffre saisi dans la barre ne s'écrit pas sur la fiche (§ 1 bis, 31/12/2026).
+- `updateCharacterHP` et `updateEntityHP` sont des gestes : ils préviennent le plateau, et le premier écrit la fiche. Une copie qui peut être en retard (le plateau vers la fiche) passe `{ recopie: true }`, sinon elle efface une blessure (§ 1 bis, 31/12/2026).
 - Un meneur ne joue pas deux combats à la fois, il alterne : 48 fichiers lisent `useCombatStore` en supposant une seule instance ; le plateau se gare sous sa scène.
 - Le combat appartient à une scène ; s'il y en a plusieurs en cours, un bandeau demande, jamais une fenêtre bloquante.
 - Coups localisés de RuneQuest : membre au double par coup, zones vitales en cumulé.

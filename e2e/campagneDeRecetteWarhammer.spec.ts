@@ -459,6 +459,15 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
             const o = (await plateau())[1]; const s = (await cible()).points_blessure; return `plateau ${o.hp}, fiche ${s}`;
         });
 
+        await cas('CARTE-BARRE', async () => {
+            await poserLePlateau(); await surLaCarte();
+            const saisir = (rang: number, v: string) => f.getByTitle('Actuel', { exact: true }).nth(rang).fill(v);
+            await saisir(0, '5'); await saisir(1, '6'); await expect(f.getByTitle('Actuel', { exact: true }).nth(0)).toHaveValue('5');
+            await f.evaluate(() => { const c = (window as unknown as Fenetre).useCombatStore.getState(); for (const x of c.combatants) c.addStatus(x.id, { name: 'Sonné', icon: '💫', duration: 1 }); });
+            const pj = await f.evaluate(() => (window as unknown as Fenetre).useSessionOSStore.getState().players.flatMap(p => p.characters).find(c => c.name === '[RECETTE] COMBAT')!.sheetData!.points_blessure);
+            const lu = [(await plateau())[0].hp, pj, (await plateau())[1].hp, (await cible()).points_blessure];
+            await ecrire(COMBAT, { points_blessure: 12 }); expect(lu).toEqual([5, 5, 6, 6]); return lu.join(' / ');
+        });
         for (const [id, bouton, montant, attendu] of [['CARTE-SOIN', 'Soigner', 3, 7], ['CARTE-DEGATS', 'Infliger dégâts', 2, 2]] as const) await cas(id, async () => {
             await poserLePlateau(); await ouvrir(COMBAT); await frapper(23, 64);
             await panneau().getByRole('button', { name: 'Porter le coup' }).click(); await expect(panneau().getByText('Le coup est porté.')).toBeVisible();

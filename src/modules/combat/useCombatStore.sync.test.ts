@@ -42,7 +42,7 @@ describe('Combat-OS to Session-OS Alignment', () => {
         useCombatStore.getState().applyDamage(10, 'slashing', [combatantId]);
 
         // Vérifier que SessionStore a été appelé avec les nouveaux PV (40)
-        expect(mockUpdateEntityHP).toHaveBeenCalledWith('npc-1', 40);
+        expect(mockUpdateEntityHP).toHaveBeenCalledWith('npc-1', 40, { recopie: true });
     });
 
     it('should synchronize Narrative Notes and Secrets to Session-OS', () => {

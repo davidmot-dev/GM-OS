@@ -1547,12 +1547,13 @@ export const useCombatStore = create<CombatState>()(
                     if (typeof pv === 'number') {
                         sessionStore.players.forEach((p: Player) => {
                             const char = p.characters.find((char: PlayerCharacter) => char.id === combatant.sourcePlayerId);
-                            if (char) sessionStore.updateCharacterHP(p.id, char.id, pv);
+                            // Une recopie : un plateau en retard ne doit pas effacer une blessure de la fiche.
+                            if (char) sessionStore.updateCharacterHP(p.id, char.id, pv, { recopie: true });
                         });
                     }
                 } else if (!combatant.isPlayer && combatant.sourceEntityId) {
                     if (typeof pv === 'number' && typeof sessionStore.updateEntityHP === 'function') {
-                        sessionStore.updateEntityHP(combatant.sourceEntityId, pv);
+                        sessionStore.updateEntityHP(combatant.sourceEntityId, pv, { recopie: true });
                     }
                     
                     // 2. Sync Narrative & Status

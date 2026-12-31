@@ -126,7 +126,7 @@ describe('useCharacterEditor', () => {
         expect(updateCharacterMaxHP).toHaveBeenCalledWith('player-1', 'char-1', 12);
         // Les points courants ne dépassent jamais le plafond, et ne montent pas
         // tout seuls : le personnage était à 10, il y reste.
-        expect(updateCharacterHP).toHaveBeenCalledWith('player-1', 'char-1', 10);
+        expect(updateCharacterHP).toHaveBeenCalledWith('player-1', 'char-1', 10, { recopie: true });
     });
 
     it('mais sans formule, on ne touche pas au réglage du meneur', () => {

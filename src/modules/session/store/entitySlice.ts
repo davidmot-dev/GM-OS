@@ -192,7 +192,8 @@ export interface EntitySliceActions {
     addEntity: (entity: Omit<Entity, 'id'>) => void;
     updateEntity: (id: string, updates: Partial<Entity>) => void;
     deleteEntity: (id: string) => void;
-    updateEntityHP: (entityId: string, hp: number) => void;
+    /** Fixer les points de vie d'un PNJ ; le plateau l'apprend, sauf `recopie` (voir `updateCharacterHP`). */
+    updateEntityHP: (entityId: string, hp: number, options?: { recopie?: boolean }) => void;
     updateEntityMaxHP: (entityId: string, maxHp: number) => void;
     updateEntityHealth: (entityId: string, health: HealthSystem) => void;
     /**
@@ -238,7 +239,13 @@ export interface EntitySliceActions {
     /** **Un PJ devient un PNJ de sa campagne**, au rôle choisi (§ 268). Même contrat. */
     transformerEnPnj: (joueurId: string, personnageId: string, role: Entity['role']) => import('../logic/transformationDuPersonnage').RefusDeTransformation | null;
     linkCharacterToCampaign: (playerId: string, characterId: string, campaignId: string | null, templateId?: string) => void;
-    updateCharacterHP: (playerId: string, characterId: string, hp: number) => void;
+    /**
+     * **Fixer les points de vie d'un PJ** : la barre, le cockpit, la fiche, la tablette. Le geste écrit
+     * aussi la santé principale de la fiche, que la barre lit, et prévient le plateau de combat
+     * (31/12/2026, registre § 1 bis). `recopie` : ce n'est pas un geste, la valeur vient d'une autre
+     * copie qui peut être en retard ; ni la fiche ni le plateau ne changent.
+     */
+    updateCharacterHP: (playerId: string, characterId: string, hp: number, options?: { recopie?: boolean }) => void;
     updateCharacterMaxHP: (playerId: string, characterId: string, maxHp: number) => void;
     updateCharacterHealth: (playerId: string, characterId: string, health: HealthSystem) => void;
     updateCharacter: (playerId: string, characterId: string, updates: Partial<PlayerCharacter>) => void;
@@ -379,7 +386,7 @@ export const createEntitySlice: CreateurDeSlice<EntitySlice> = (set, get) => ({
         if (entity) gmToast(i18next.t('modules:session.toasts.entity_deleted', { name: entity.name }), 'info');
     },
 
-    updateEntityHP: (entityId: string, hp: number) => {
+    updateEntityHP: (entityId, hp, options) => {
         set((state) => ({
             entities: state.entities.map((e) => {
                 if (e.id !== entityId) return e;
@@ -405,6 +412,8 @@ export const createEntitySlice: CreateurDeSlice<EntitySlice> = (set, get) => ({
             }),
         }));
         const e=get().entities.find(e=>e.id===entityId);
+        // Sans ce retour, le premier État posé recopiait l'ancien compte du plateau (31/12/2026).
+        if (e && !options?.recopie) plateauDeCombat()?.refleterLaFiche?.(e.id, { hp: e.hp, healthSystem: e.healthSystem });
         if(e?.healthSystem?.data.alienXenomorphe)plateauDeCombat()?.refleterLaFiche?.(e.id,{hp:e.hp,healthSystem:e.healthSystem,sheetData:e.sheetData});
     },
 
@@ -609,7 +618,7 @@ export const createEntitySlice: CreateurDeSlice<EntitySlice> = (set, get) => ({
             ),
         })),
 
-    updateCharacterHP: (playerId, characterId, hp) =>
+    updateCharacterHP: (playerId, characterId, hp, options) => {
         set((state) => ({
             players: state.players.map((p) =>
                 p.id === playerId
@@ -634,7 +643,24 @@ export const createEntitySlice: CreateurDeSlice<EntitySlice> = (set, get) => ({
                       }
                     : p
             ),
-        })),
+        }));
+        if (options?.recopie) return;
+        const lire = () => get().players.find(p => p.id === playerId)?.characters.find(c => c.id === characterId);
+        const c = lire();
+        if (!c) return;
+        const etat = get() as unknown as { campaigns?: Campaign[]; customGameDrivers?: GameDriver[]; activeCampaignId?: string | null };
+        const pilote = piloteDuPersonnage(c, etat.campaigns ?? [], etat.customGameDrivers ?? [], etat.activeCampaignId ?? null);
+        // Traveller : le total vient d'END + FOR + DEX, un chiffre ne dit pas laquelle change.
+        const champ = pilote?.combat?.physiqueTraveller ? null : champDeSantePrincipale(pilote);
+        const avant = champ ? c.sheetData?.[champ] : undefined;
+        // Une fiche muette, ou un champ qui porte autre chose qu'un nombre, reste telle quelle.
+        const ecrire = !!champ && avant !== undefined && avant !== '' && Number.isFinite(Number(avant));
+        if (ecrire && Number(avant) !== c.hp) get().updateCharacter(playerId, characterId, { sheetData: { ...c.sheetData, [champ!]: c.hp } });
+        const apres = lire() ?? c;
+        plateauDeCombat()?.refleterLaFiche?.(characterId, {
+            hp: apres.hp, healthSystem: apres.healthSystem, ...(ecrire ? { sheetData: { [champ!]: apres.sheetData?.[champ!] } } : {}),
+        });
+    },
 
     updateCharacterMaxHP: (playerId, characterId, maxHp) =>
         set((state) => ({
@@ -1123,7 +1149,7 @@ export const createEntitySlice: CreateurDeSlice<EntitySlice> = (set, get) => ({
             const newHp = (updatedHealth.data.current as number) ?? entity.hp;
             
             get().updateEntityHealth(targetId, updatedHealth);
-            get().updateEntityHP(targetId, newHp);
+            get().updateEntityHP(targetId, newHp, { recopie: true });
             const surLaFiche = suivi && updatedHealth.type === 'hp' ? { [suivi.champ]: newHp } : {};
             for (const [champ, v] of Object.entries(surLaFiche)) get().updateEntitySheetData(targetId, champ, v);
             if (humainAlien && piloteOuvert?.combat.alien) {
@@ -1203,7 +1229,7 @@ export const createEntitySlice: CreateurDeSlice<EntitySlice> = (set, get) => ({
             const newHp = (updatedHealth.data.current as number) ?? character.hp;
             
             get().updateCharacterHealth(player.id, targetId, updatedHealth);
-            get().updateCharacterHP(player.id, targetId, newHp);
+            get().updateCharacterHP(player.id, targetId, newHp, { recopie: true });
 
             if (piloteDuPJ?.jet?.cthulhuHack) {
                 const courant = get().players.find(p => p.id === player.id)?.characters.find(c => c.id === targetId);

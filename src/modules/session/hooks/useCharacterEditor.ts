@@ -136,7 +136,8 @@ export function useCharacterEditor() {
                 // Les points courants suivent le plafond quand il monte, et ne
                 // le dépassent jamais quand il descend.
                 const courant = typeof character.hp === 'number' ? character.hp : nouveauMax;
-                updateCharacterHP(selectedPlayer.id, character.id, Math.min(courant, nouveauMax));
+                // La fiche vient d'être enregistrée : `courant` date d'avant, il ne doit pas la réécrire.
+                updateCharacterHP(selectedPlayer.id, character.id, Math.min(courant, nouveauMax), { recopie: true });
             }
         }
         setSaved(true);
