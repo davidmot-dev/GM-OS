@@ -77,7 +77,9 @@ ligne. **Rien ne s'écrit avant « Porter le coup ».** La zone et l'arme se cha
   choisit **avant** de lancer. Les autres comptent dans le coup, ou se rappellent sous le calcul (Taille,
   Assommante…).
 - **Les portées** se comptent sur celle de l'arme (p. 297) : jusqu'au dixième +40, à la moitié +20, à la
-  portée +0, au double −10, au triple −30.
+  portée +0, au double −10, au triple −30. Avec deux pions sur une carte à l'échelle, **Dice-OS ›
+  « Conseil tactique »** mesure la distance et donne ce nombre ; au panneau du Test, la Difficulté se
+  choisit à la main.
 
 ## Chance, Destin, Détermination, Résilience
 

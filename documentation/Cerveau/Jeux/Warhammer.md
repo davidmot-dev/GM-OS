@@ -10,10 +10,11 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
-- [Le Pont des quittances — campagne de recette](../../Planning/2026-12-31-campagne-recette-warhammer.md) : une archive, douze séances et douze ateliers hors fiction ; 67 cas humains non testés, contrôles automatisés distincts.
-- **Le pilote**, dernier corrigé : [Warhammer-2.0.0.gmos-driver](../../../Export%20Dirvers/corriges/Warhammer-2.0.0.gmos-driver) (à réimporter par la Forge). Construit par `outils/warhammer/finir_warhammer.mjs`, contrôlé par `verifier_pilote.mjs`.
+- [Le Pont des quittances — campagne de recette](../../Planning/2026-12-31-campagne-recette-warhammer.md) : une archive, douze séances et douze ateliers hors fiction ; 56 cas sur 67 joués dans l'application par [campagneDeRecetteWarhammer.spec.ts](../../../e2e/campagneDeRecetteWarhammer.spec.ts).
+- **Le pilote**, dernier corrigé : [Warhammer-2.0.0.gmos-driver](../../../Export%20Dirvers/corriges/Warhammer-2.0.0.gmos-driver) (réimporté et essayé par David le 31/12). Construit par `outils/warhammer/finir_warhammer.mjs`, contrôlé par `verifier_pilote.mjs`.
 - **Le manuel du meneur** : [54-Jeu-Warhammer](../../User%20Guides/54-Jeu-Warhammer.md). **Le guide des joueurs** : [10-Jeu-Warhammer](../../Player%20Guides/10-Jeu-Warhammer.md).
 - **La fiche HTML** : `docs/fiches/Warhammer/`, et sa [correspondance](../../../docs/systems/warhammer/fiche/correspondance.json). La **synthèse** : [améliorations de tous les pilotes](../../Planning/2026-10-20-ameliorations-tous-les-pilotes.md).
+- Piège du combat : un PNJ de la Galerie a ses Blessures à deux endroits, sa fiche et sa jauge. La fiche fait foi (`laFicheDuPnjFaitFoi`, `santePrincipale.ts`) : tout ce qui touche la santé passe par `handleApplyImpact`, qui écrit les deux (corrigé le 31/12, registre § 1 bis).
 - Pièges de la fiche : le champ d'une Compétence porte ses **Augmentations**, pas son total. Une ligne libre dit sa Caractéristique par son nom (`competencesDeWarhammer.ts`). Dans une formule de santé, écrire `//` pour un Bonus : `/` garde les décimales.
 - [Création GM-OS Studio — thème, bannière, identité visuelle et fiche PJ](../../../output/gmos-studio/warhammer/creation-20261231/README.md) : fichiers et aperçus ; [note du 31/12/2026](../../Planning/2026-12-31-etat-et-reprise.md).
 - [Références locales](../../../docs/Reference/_Warhammer/) : livre de base, PDF de sommaire, PDF d'index, fiche PJ et images.

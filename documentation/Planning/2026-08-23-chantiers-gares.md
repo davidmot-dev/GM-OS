@@ -445,6 +445,32 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**31/12/2026 — Barre de santé d'un PJ : le chiffre saisi ne tient pas.** À corriger. Trouvé en corrigeant le défaut suivant,
+reproduit par un essai jetable.
+- **Ce qu'on voit** : un PJ à 12 / 12. On saisit 5 dans sa barre : la barre reste à 12, sa fiche aussi, seul `hp` passe à 5. Un coup
+  de 1 repart de 12 et donne 11. « Soigner » et « Infliger dégâts » marchent.
+- **D'où ça vient** : `updateCharacterHP` (`entitySlice.ts`) n'écrit pas le champ de santé principal de la fiche, que la barre lit
+  (`santePrincipaleDuPersonnage`). Delta Green et Rêve de Dragon ont leur propre écriture ; les autres jeux en points de vie non.
+- **À regarder avec** : les autres appelants de cette action, les boutons du cockpit (`CharacterGrid.tsx`) et les vitaux envoyés par
+  la tablette (`sessionActions.ts`).
+
+**31/12/2026 — Combat-OS : soigner ou blesser un PNJ depuis sa carte ne change pas sa fiche.** ✅ Corrigé le 31/12/2026 pour
+Warhammer et RuneQuest (David : « oui, corrige tout et commite »). À essayer par David. Relevé en vérifiant la campagne Warhammer (§ 388).
+- **Ce qu'on voyait** : un PNJ de la Galerie tombe à 4 Points de Blessure. « Soigner » 3 : la carte dit 7, sa fiche reste à 4, et le
+  coup suivant part de 4. De même pour « Infliger dégâts » et « Calculer ».
+- **La correction** : `laFicheDuPnjFaitFoi` (`santePrincipale.ts`) nomme les jeux où la fiche d'un PNJ fait foi. `handleApplyImpact` part
+  de la fiche, l'écrit et reflète le plateau ; la barre (`HealthManager`) la lit, et le chiffre saisi s'y écrit.
+- **RuneQuest avait le même défaut** : au passage du round, il lit le total sur la fiche (`totalDuCombattant`).
+- **Un PNJ déjà blessé** avant la correction repart de la valeur de sa fiche.
+- **Laissé tel quel, exprès** : les autres jeux en points de vie partent de la jauge, donc rien ne se perd entre deux coups. Mais un PNJ y
+  naît à 10 / 10 sans regarder sa fiche (Alien excepté). Les aligner rendrait des points aux PNJ déjà blessés : à décider par David.
+- **La preuve** : `santeDuPnjSurSaFiche.test.tsx`, et les cas `CARTE-SOIN` et `CARTE-DEGATS` de `e2e/campagneDeRecetteWarhammer.spec.ts`.
+
+**31/12/2026 — Carte de Combat-OS, thème Warhammer : des libellés presque illisibles.** ✅ Corrigé le 31/12/2026, à voir par David. Les
+noms des jauges prennent la couleur du texte du thème (`.stitch-label` imposait un gris clair) et la rangée passe à la ligne au lieu
+de déborder. **Reste** : Destin et Résilience s'affichent « 2 / 10 ». Le pilote ne leur déclare pas de maximum, et `CombatCard` prend
+alors 10. À régler dans le pilote ou dans la carte.
+
 **31/12/2026 — Tablettes : trois autres données du meneur y arrivaient sans être affichées.** ✅ Corrigé le 31/12/2026
 (David : « oui, retire-les aussi »), dans `caviardageDesJoueurs.ts`. Relevé en retirant les PNJ cachés.
 - **Les lieux non visités** ne partent plus ; marquer un lieu « visité » le fait partir.
@@ -18261,7 +18287,9 @@ David : *« je vais commencer Warhammer (V4) »*, puis *« oui, écris la spéci
 - **Moteur (T9)** : `//`, division entière, dans les formules de santé (`SanteDuCombattant.ts`).
 - **Choix faits en T9, à juger par David** : une Caractéristique neuve vaut 30 (« moyenne humaine », p. 33) ; un champ « Petit » à 1 pour un halfling ; l'Avantage quitte la fiche, il vit au plateau.
 - **Vérifié (T9)** : `outils/warhammer/verifier_pilote.mjs` (0 constat, exemples du livre) ; `fiche:valider` 0 erreur, 0 avertissement ; vrai pilote dans une instance jetable, captures relues (`e2e/capturesDesJeux.spec.ts`, `e2e/capturesDesGuidesDesJoueurs.spec.ts`), `e2e/jetDeWarhammerSurLaTablette.spec.ts` ; suite complète le 31/12, 13 861 passés et 4 sautés ; `npx tsc -b`, eslint.
-- **Reste** : l'essai de David (T5 à T9), dont une vraie tablette. La magie, les prières et la Corruption sont le second chantier.
+- **Essayé par David le 31/12** : *« les essais sont bons, mets à jour le registre »*. T5 à T9 sont clos.
+- **Trouvé après cet essai, corrigé le même jour** : soigner ou blesser un PNJ depuis sa carte de Combat-OS ne changeait pas sa fiche (§ 1 bis). À essayer par David.
+- **Reste** : la magie, les prières et la Corruption, second chantier.
 
 ### 387 · Warhammer — thème, bannière, identité et fiche PJ — 31/12/2026
 
@@ -18270,7 +18298,7 @@ David demande à GM-OS Studio : *« construit les thème, la bannière, la réf�
 - **Livré** : [quatre productions, galerie et ZIP](../../output/gmos-studio/warhammer/creation-20261231/README.md). Thème clair parchemin et métal dans `docs/systems/warhammer/theme/` : trois ornements, une matière et quinze icônes SVG originales ; validateur accepté **0 erreur, 0 avertissement**. Bannière `Warhammer Band.webp`, **2 400 × 600 px, 118 542 octets** ; STYLE / AVOID de 41/12 mots. Fiche HTML fidèle aux deux pages du PDF, **393 champs et clés**, modèle neuf `warhammer-v4-fr`, dans `docs/fiches/Warhammer/`.
 - **Décision de David** : « Oui, recadrer et agrandir de 10,5 % » le 31/12, après l’affichage du résultat natif 2 172 × 724 px. La bannière livrée est recadrée au centre puis rééchantillonnée, sans prétendre ajouter du détail.
 - **Vérifié** : thème conforme, textes et matière lisibles ; identité au format demandé ; fiche acceptée **0 erreur**, avertissements de modèle neuf et de correspondance absente. Recette Edge hors ligne : sauvegarde/rechargement, toutes les clés en aller-retour JSON, refus d’import sans perte, réinitialisation annulée/confirmée, zoom 20–400 %, raccourcis, tablette tactile simulée, impression sur deux pages A4 ; aucun accès réseau ni erreur JS. Les deux pages en mode Zones ont été examinées face au PDF. Bannière vue entière et en en-têtes de 54 px, larges et étroits ; aperçu du thème en maquette locale.
-- **Portée et suite** : construction terminée ; jugement de David dans GM-OS et vraie tablette non réalisés. La fiche reste autonome et importable : installation au moteur, correspondance avec le pilote et sélection de la bannière/identité dans son éditeur à effectuer lors de l’intégration ; **T9 du §386 reste distinct**. Les totaux de la fiche se saisissent manuellement. Aucun `src/`, `electron/`, moteur, export ou donnée personnelle modifié ; aucune installation, aucun service, aucun Git d’écriture. [Note du jour](2026-12-31-etat-et-reprise.md).
+- **Portée et suite** : construction terminée ; jugement de David dans GM-OS rendu le 31/12 (*« les essais sont bons »*, § 386). La fiche reste autonome et importable : installation au moteur, correspondance avec le pilote et sélection de la bannière/identité dans son éditeur à effectuer lors de l’intégration ; **T9 du §386 reste distinct**. Les totaux de la fiche se saisissent manuellement. Aucun `src/`, `electron/`, moteur, export ou donnée personnelle modifié ; aucune installation, aucun service, aucun Git d’écriture. [Note du jour](2026-12-31-etat-et-reprise.md).
 
 ### 388 · Warhammer — campagne de recette — 31/12/2026
 
@@ -18280,14 +18308,19 @@ David invoque **GM-OS Campagnes de test : Warhammer**.
 - **Vérifié** : **333 tests automatisés réussis**, ajout Nexus en mémoire préservant anciens PJ et avatars, schéma natif accepté, champs et santé par le moteur réel ; projections joueur pures GM-05/PNJ cachés et partage ciblé ; restauration locale argent et témoins de fiction conservés après sérialisation. Vérificateur portable accepté ; 43 images et deux WAV décodés hors ligne, zéro débordement, cinq planches examinées. Rapports liés au SHA-256 de l’archive, contrôlés avant conditionnement.
 - **Portée** : **PRÉPARÉ**, les 67 cas humains restent **NON TESTÉ**. Import Electron, persistance disque réelle, fiche reliée en situation, Hub et réseau/tablettes physiques **NON EXÉCUTÉS** ici. Aucun module compatible inventé ; magie, foi et Corruption restent manuelles. Les 22 fichiers du corpus relevés portent `relu:false` ; aucune relecture intégrale revendiquée par ce chantier.
 - **Premier geste** : vérifier le pilote 2.0.0 puis importer la campagne par **Ajouter**. Pour les essais, ouvrir directement l’acte **ATELIERS DE RECETTE — hors fiction** et suivre le cahier. Restauration locale des seuls champs d’essai ; **Nexus Remplacer réimporte toute la campagne**. Aucun code applicatif, profil personnel ou Git d’écriture touché.
+- **Vérifiée dans l'application (Claude Code, 31/12)** — David : *« j'ai créé une campagne de test pour Warhammer, peux-tu vérifier que tout se comporte correctement »*. `e2e/campagneDeRecetteWarhammer.spec.ts` importe le vrai pilote et l'archive dans une instance jetable, à côté d'une campagne témoin, puis joue les cas et redémarre. **56 des 67 cas joués, 56 réussis**, aucune erreur de page : import, Tests, opposition, coup, armes, Avantage, réserves, fiche HTML, tablette simulée, confidentialité.
+- **Un défaut de GM-OS trouvé et corrigé**, hors du cahier : un PNJ soigné ou blessé depuis sa carte (§ 1 bis).
+- **Sept cas du cahier corrigés** (JET-05, DR-05, ARME-01, ARME-02, ARME-03, ARME-06, AV-05), DR-06 précisé : [la liste](2026-12-31-campagne-recette-warhammer.md#vérification-dans-lapplication--31122026). GM-OS y suivait le livre. Lot régénéré : l'archive est `e8f158f0…`, 334 tests automatisés réussis, et l'essai dans l'application passe en entier. L'emballage refuse désormais une archive que cet essai n'a pas vue.
+- **ARME-06 joué en partie** : les bandes de « Conseil tactique » sont prouvées par le calcul, pas à l'écran.
+- **Pas joués** : DR-05 et DR-06 (réglage du pilote, sans bouton), MAT-01 à 04 et LIM-01 à 05 (à la main), vraie tablette.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 323 | **Warhammer : Le Pont des quittances, campagne de recette** | §388 ; ✅ lot préparé, une campagne, douze séances et 67 cas ; 333 tests automatisés réussis — 31/12/2026 | Importer par Ajouter ; ouvrir les ateliers et remplir le cahier | Recette humaine, Electron et tablettes non exécutée ici |
+| 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; 🟠 Blessures d'un PNJ corrigées (§ 1 bis), à essayer — 31/12/2026 | Blesser puis soigner un PNJ depuis sa carte, et lui porter un coup | L'essai de David |
 | 322 | **Warhammer : thème, bannière, identité et fiche PJ** | §387 ; ✅ quatre livrables construits et contrôlés, fiche deux pages/393 clés, thème 0/0 — 31/12/2026 | Examiner la galerie ; fiche intégrée et reliée par T9 (§ 386) | Aucun blocage pour la livraison graphique |
-| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves), T8 (les Atouts et Défauts d'arme) et T9 (pilote 2.0.0, fiche HTML reliée, manuel, guide des joueurs) livrés — 31/12/2026 | Réimporter `Warhammer-2.0.0` avec « Remplacer » : un Test, un coup, la fiche du jeu | L'essai de David |
+| 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves), T8 (les Atouts et Défauts d'arme) et T9 (pilote 2.0.0, fiche HTML reliée, manuel, guide des joueurs) livrés ; ✅ clos, essayé par David — 31/12/2026 | Second chantier : magie, prières, Corruption | Aucun blocage |
 | 320 | **Shaan : sommaire et index du Manuel d’itinérance** | §385 ; ✅ deux Markdown plats, 216 et 98 entrées, six pages et dix-huit colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 319 | **Kult : sommaire et index de Divinité Perdue** | §384 ; ✅ deux Markdown plats, 202 et 625 entrées, huit pages et vingt colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |
 | 318 | **Warhammer : sommaire et index du livre de base** | §383 ; ✅ deux Markdown plats, 384 et 1 267 entrées, neuf pages et 33 colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |

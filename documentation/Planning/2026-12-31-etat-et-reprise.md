@@ -3,7 +3,7 @@ title: "État et reprise — 31/12/2026"
 date: 2026-12-31
 type: note-du-jour
 jeux: ["Warhammer"]
-modules: []
+modules: ["Combat-OS"]
 ---
 
 # État et reprise — 31/12/2026
@@ -34,12 +34,11 @@ aucun jet possible, les Compétences étant quatre blocs de texte ; formule des 
 
 ## Le pilote Warhammer 2.0.0 (Claude Code)
 
-David : « oui, construis le pilote 2.0.0 et relie la fiche, gm-os est fermé ». Livré et commité :
+David : « oui, construis le pilote 2.0.0 et relie la fiche, gm-os est fermé ». Livré et commité, sauf le pilote, hors du dépôt :
 `Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver`, fiche HTML intégrée au moteur (version 36) et reliée, manuel, guide des
 joueurs, synthèse ([registre § 386](2026-08-23-chantiers-gares.md#386--warhammer--le-jet-lopposition-et-le-coup-porté-spécifiés--30122026)).
 
-**Premier geste** : David réimporte le pilote avec « Remplacer », puis essaie un Test, un coup et la fiche du jeu. Ensuite, le
-second chantier : magie, prières, Corruption.
+Essayé par David le jour même : « les essais sont bons ». La suite est dans la section d'après.
 
 À ne pas repayer :
 
@@ -48,6 +47,26 @@ second chantier : magie, prières, Corruption.
 - Deux e2e qui ouvrent une tablette ne se lancent pas en même temps : la tablette de l'un a rejoint l'instance de l'autre, et
   l'essai a attendu quatre minutes sur « Aucun PJ détecté ».
 - Une capture se relit avec sa légende : deux sur huit ne montraient pas ce qu'elles annonçaient.
+
+## La campagne Warhammer vérifiée dans l'application (Claude Code)
+
+David : « j'ai créé une campagne de test pour Warhammer, peux-tu vérifier que tout se comporte correctement ». Nouvel essai
+`e2e/campagneDeRecetteWarhammer.spec.ts` : 56 cas du cahier joués sur 67, tous réussis
+([détail et cas corrigés](2026-12-31-campagne-recette-warhammer.md#vérification-dans-lapplication--31122026)).
+
+David, ensuite : « oui, corrige tout et commite, gm-os est fermé, codex a fini ». Corrigés : les Blessures d'un PNJ soigné ou blessé depuis
+sa carte (Warhammer et RuneQuest), les noms de jauges illisibles, les cas faux du cahier ; lot régénéré et réemballé.
+
+**Premier geste** : David blesse puis soigne un PNJ depuis sa carte, et lui porte un coup. Ensuite, la barre d'un PJ, où le chiffre saisi ne
+tient pas ([registre § 1 bis](2026-08-23-chantiers-gares.md)), puis le second chantier : magie, prières, Corruption.
+
+À ne pas repayer :
+
+- Une même donnée à deux endroits : la santé d'un PNJ vit sur sa fiche et dans sa jauge. Chercher tous ses lecteurs avant de corriger un écrivain.
+- « Ce fichier n'existe pas » se vérifie par une recherche dans tout `src/` : `porteeDeLArme.ts` existait, dans Map-OS.
+- Un cahier de recette peut se tromper : avant d'accuser GM-OS, relire la page du livre et le nom exact dans l'archive.
+- Un échec d'essai se relit à l'écran d'abord : trois sur cinq étaient des attentes fausses de l'essai (Journal sans séance
+  démarrée, « Métier » qui est une vraie Compétence, masque `•••••` pris pour un secret).
 
 ## Reprendre
 

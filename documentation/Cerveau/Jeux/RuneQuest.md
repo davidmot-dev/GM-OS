@@ -19,6 +19,7 @@ tags: [cerveau, jeu]
 - **La synthèse des pilotes**, section « RuneQuest » : [améliorations de tous les pilotes](../../Planning/2026-10-20-ameliorations-tous-les-pilotes.md).
 - **Le corpus** de l'Oracle : `docs/systems/runequest/` ; les livres et leur décalage : [livres.json](../../../docs/systems/runequest/livres.json).
 - **Les outils** du pilote, de la fiche et des captures : `outils/runequest`.
+- Piège du combat : les points de vie d'un PNJ se lisent sur sa fiche au passage du round (`totalDuCombattant`). Un soin à la carte doit donc l'écrire, par `handleApplyImpact` (corrigé le 31/12/2026, registre § 1 bis).
 
 ## Les dossiers de chantier
 

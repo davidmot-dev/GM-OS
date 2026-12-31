@@ -11,7 +11,8 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage"]
 > Demande de David (30/12/2026) : « je vais commencer Warhammer (V4) », puis « oui, écris la
 > spécification et déplace l'errata, j'ai commencé à Forger Warhammer ».
 >
-> État : en cours, T0 à T7 faits le 30/12, T8 et T9 le 31/12 (T5 à T9 à essayer par David, avec le pilote 2.0.0) — registre § 386, qui fait foi.
+> État : clos. T0 à T7 faits le 30/12, T8 et T9 le 31/12 ; pilote 2.0.0 essayé par David le 31/12 (« les essais sont bons »),
+> C24 compris — registre § 386, qui fait foi. Un défaut trouvé ensuite, sur les PNJ soignés depuis leur carte, corrigé le même jour : registre § 1 bis.
 
 Source : `Livre de base.pdf` (4e édition, version française de Khaos Project). Pages **imprimées** ;
 PDF = imprimée + 2.

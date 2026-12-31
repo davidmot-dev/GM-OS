@@ -55,9 +55,12 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 319 · RuneQuest — possession et exorcisme — 05/12/2026
 - § 361 · Arkeos 2.1.0 — « Affronter » dans Combat-OS, l'Archétype, le Souvenir, « Miser » — 18/12/2026
 - § 386 · Warhammer — le coup porté, l'Avantage et la fin du Round — 30/12/2026
+- § 388 · Warhammer — campagne de recette, vérifiée dans l'application — 31/12/2026
 
 ## Les pièges
 
+- La santé d'un PNJ de la Galerie vit à deux endroits, sa fiche et sa jauge (`hp`, `healthSystem`). `laFicheDuPnjFaitFoi` nomme les jeux où la fiche fait foi (Warhammer, RuneQuest) ; un nouveau jeu qui lit la fiche d'un PNJ doit s'y ajouter, sinon un soin se perd au coup suivant (§ 1 bis, 31/12/2026).
+- Sur un PJ, le chiffre saisi dans la barre ne s'écrit pas sur la fiche (§ 1 bis, 31/12/2026).
 - Un meneur ne joue pas deux combats à la fois, il alterne : 48 fichiers lisent `useCombatStore` en supposant une seule instance ; le plateau se gare sous sa scène.
 - Le combat appartient à une scène ; s'il y en a plusieurs en cours, un bandeau demande, jamais une fenêtre bloquante.
 - Coups localisés de RuneQuest : membre au double par coup, zones vitales en cumulé.
