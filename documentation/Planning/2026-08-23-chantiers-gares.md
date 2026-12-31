@@ -18356,14 +18356,21 @@ David : *« oui, commite et pousse production et ensuite commence les trois roug
 - **T6, les maquettes (31/12)** : [trois dessins](visuels/warhammer-sort-priere-2026-12-31/README.md), A dans les étapes du panneau ou B une
   carte à part au poste, C pour la tablette. David a pris « A, avec le tableau des améliorations et la jauge du NI pris à B, et C
   sur la tablette ».
-- **Reste** : l'essai de David (réimporter la 2.1.0 avec **Remplacer**), puis T7, et les lots C et D, chacun après sa question
+- **T7, le bloc de la prière (31/12)** : `PriereWarhammer.tsx`, branché dans `PanneauDeJet.tsx` quand le Test est « Prière ». La
+  prière, Bénédiction ou Miracle, le Péché réglable au poste ; les améliorations dans un tableau
+  (`AmeliorationsWarhammer.tsx`, qui servira aux Sorts) ; la Colère tirée au poste, un Péché retiré sur un geste. Sur la
+  tablette, le joueur prie et place ses améliorations, le journal du meneur annonce la Colère. David : « Oui, un
+  bouton » pour la tirer depuis le bloc, sans ressaisir le dé du joueur. **Vérifié** : suite complète (13 985 passés, 4 sautés),
+  tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0, `tsc -b`, ESLint. Vraie tablette
+  non essayée.
+- **Reste** : l'essai de David (réimporter la 2.1.0 avec **Remplacer**), puis les lots C et D, chacun après sa question
   « GM-OS tourne-t-il ? ».
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : lot A, la Corruption, livré (T1 à T4 sur 16 : règles, pilote 2.1.0, maquettes, carte au poste et sur la tablette), à essayer par David ; lot B, les règles des prières et la Colère des dieux livrées (T5) — 31/12/2026 | David : réimporter la 2.1.0 avec Remplacer, exposer un PJ, accepter un Sombre Pacte. Puis T7, le bloc de la prière | Essai de David |
+| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : lot A, la Corruption, livré (T1 à T4 sur 16 : règles, pilote 2.1.0, maquettes, carte au poste et sur la tablette), à essayer par David ; lot B, les prières, livré (T5 à T7), à essayer aussi — 31/12/2026 | David : réimporter la 2.1.0 avec Remplacer, exposer un PJ, accepter un Sombre Pacte, dire une prière. Puis T8, les règles de la magie | Essai de David |
 | 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; Blessures d'un PNJ et barre de santé corrigées (§ 1 bis), essayées par David — 31/12/2026 | Dérouler le cahier à la table : MAT, LIM, ARME-06 et une vraie tablette | Aucun blocage |
 | 322 | **Warhammer : thème, bannière, identité et fiche PJ** | §387 ; ✅ quatre livrables construits et contrôlés, fiche deux pages/393 clés, thème 0/0 — 31/12/2026 | Examiner la galerie ; fiche intégrée et reliée par T9 (§ 386) | Aucun blocage pour la livraison graphique |
 | 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves), T8 (les Atouts et Défauts d'arme) et T9 (pilote 2.0.0, fiche HTML reliée, manuel, guide des joueurs) livrés ; ✅ clos, essayé par David — 31/12/2026 | Second chantier : magie, prières, Corruption | Aucun blocage |

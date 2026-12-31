@@ -33,10 +33,13 @@ const CAMPAGNE = 'recette-warhammer', MOLLI = 'recette-pj-molli';
 const FICHE = { id: 'tpl-warhammer-essai', name: 'Fiche fictive de Warhammer', emoji: '🐀', sections: [
     { id: 'caracteristiques', label: 'Caractéristiques', fields: [
         { id: 'cc', label: 'Capacité de Combat', type: 'number', defaultValue: 0 }, { id: 'ag', label: 'Agilité', type: 'number', defaultValue: 0 },
-        { id: 'fm', label: 'Force Mentale', type: 'number', defaultValue: 0 }] },
+        { id: 'fm', label: 'Force Mentale', type: 'number', defaultValue: 0 }, { id: 'soc', label: 'Sociabilité', type: 'number', defaultValue: 0 }] },
     { id: 'competences', label: 'Compétences', fields: [
         { id: 'athletisme', label: 'Athlétisme', type: 'number' }, { id: 'melee', label: 'Corps à corps', type: 'number' },
-        { id: 'resistance', label: 'Résistance', type: 'number' }, { id: 'calme', label: 'Calme', type: 'number' }] },
+        { id: 'resistance', label: 'Résistance', type: 'number' }, { id: 'calme', label: 'Calme', type: 'number' },
+        { id: 'priere', label: 'Prière', type: 'number' }] },
+    { id: 'sorts', label: 'Sorts et Prières', fields: [{ id: 'peche', label: 'Points de Péché', type: 'number' },
+        ...['s1', 's1_portee', 's1_cible', 's1_duree', 's1_effets'].map(id => ({ id, label: id, type: 'text' }))] },
     { id: 'combat', label: 'Combat', fields: [
         ...['e', 'f', 'pb', 'pb_max', 'pa_bras'].map(id => ({ id, label: id, type: 'number' })),
         ...['', '2', '3'].flatMap(n => [`arme${n}`, `degats${n}`, `atouts${n}`]).map(id => ({ id, label: id, type: 'text' }))] },
@@ -51,7 +54,8 @@ const PILOTE = {
         sens: 'sous-ou-egal', reserve: { base: 1, max: 1, faces: 100 },
         seuil: [{ id: 'test', label: 'Test', sectionId: 'competences', sectionsSupplementaires: ['caracteristiques'] }],
         warhammer: { caracteristiques: ['cc', 'ag'], saisie: 'augmentations', competences: { athletisme: { caracteristique: 'ag' }, melee: { caracteristique: 'cc' },
-            resistance: { caracteristique: 'e' }, calme: { caracteristique: 'fm' } },
+            resistance: { caracteristique: 'e' }, calme: { caracteristique: 'fm' }, priere: { caracteristique: 'soc' } },
+            prieres: { peche: 'peche' }, sorts: [{ nom: 's1', portee: 's1_portee', cible: 's1_cible', duree: 's1_duree', effets: 's1_effets' }],
             codes: { E: 'e', FM: 'fm' }, corruption: { points: 'points_corruption', mutation: 'mutation', race: 'race', resistance: 'resistance', calme: 'calme' },
             combat: { corpsACorps: ['melee'] },
             reserves: { chance: 'chance', destin: 'destin', determination: 'determination', resilience: 'resilience' } },
@@ -76,7 +80,8 @@ function semence(): string {
         id: MOLLI, name: 'Molli', portraitUrl: '', campaignId: CAMPAGNE, templateId: FICHE.id, systemId: PILOTE.id,
         sheetData: { cc: 45, ag: 30, athletisme: 4, melee: 10, e: 30, f: 35, pb: 12, pb_max: 12, arme: 'Épée', degats: '+BF +4',
             arme2: 'Rapière', degats2: '+BF +4', atouts2: 'Rapide, Empaleuse, Précise', arme3: 'Bec de corbin', degats3: '+BF +4', atouts3: 'Dévastatrice, Percutante, Perforante, Taille',
-            chance: 2, destin: 2, determination: 1, resilience: 1, fm: 42, resistance: 10, race: 'Halfling', points_corruption: 7 },
+            chance: 2, destin: 2, determination: 1, resilience: 1, fm: 42, resistance: 10, race: 'Halfling', points_corruption: 7,
+            soc: 42, priere: 20, peche: 2, s1: 'Bénédiction de Guérison', s1_portee: 'Contact', s1_cible: '1', s1_duree: 'Instantanée', s1_effets: '+1 Point de Blessure' },
     }] });
     os_.entities.push({ id: 'recette-garde', type: 'npc', name: 'Garde', campaignId: CAMPAGNE, templateId: FICHE.id, sheetData: { cc: 35, ag: 30, melee: 5, e: 35, f: 30, pb: 11, pb_max: 11, pa_bras: 1,
         arme: 'Hallebarde', degats: '+BF +4', arme2: 'Main gauche', degats2: '+BF +2', atouts2: 'Défensive' } });
@@ -294,6 +299,45 @@ test('le meneur règle, la tablette lance, le DR est le même des deux côtés (
         await expect(sienne.locator('[data-points]')).toHaveText('4', { timeout: 10_000 });
         await expect(sienne).toContainText(String((await ame())[1]));
         await sienne.screenshot({ path: path.join(SORTIE, 'tablette-corruption.png') });
+
+        // ── La prière : elle se dit sur la tablette, la Colère se tire au poste ──
+        const peche = () => f.evaluate(id => (window as unknown as Fenetre).useSessionOSStore.getState().players.flatMap(p => p.characters).find(c => c.id === id)!.sheetData!.peche, MOLLI);
+        const journal = () => f.evaluate(() => (window as unknown as Fenetre).useDiceStore.getState().history.map(h => `${h.title} | ${h.totalDisplay}`));
+        await poste.getByLabel('Test opposé à').selectOption('');
+        await poste.locator('select').first().selectOption('priere');
+        await poste.getByRole('button', { name: /^Intermédiaire/ }).click();
+        await expect(poste.locator('[data-risque]')).toHaveText('Colère des dieux si le dé des unités fait 1 ou 2.');
+        await poste.getByRole('region', { name: 'Composer' }).screenshot({ path: path.join(SORTIE, 'poste-priere-composer.png') });
+        await poste.getByRole('button', { name: 'Demander à Molli' }).click();
+        await expect(banniere).toContainText('Prière', { timeout: 15_000 });
+        await banniere.getByRole('button', { name: 'Lancer' }).click();
+        await expect(panneau.getByRole('combobox', { name: 'Prière', exact: true })).toHaveValue('s1', { timeout: 10_000 });
+        await expect(panneau.locator('[data-risque]')).toContainText('Points de Péché : 2.');
+        await expect(panneau.getByRole('button', { name: /Péché/ })).toHaveCount(0);
+        await forcerLeDe(0.25);
+        await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+        await forcerLeDe(null);
+        const suites = panneau.locator('[data-suites-de-la-priere]');
+        await expect(suites).toContainText('votre prière est exaucée');
+        await expect(suites.locator('[data-colere]')).toContainText('Le meneur tire le tableau.');
+        await expect(suites.getByRole('button', { name: /Tirer/ })).toHaveCount(0);
+        await suites.getByRole('button', { name: /^Cibles? : une de plus/ }).click();
+        await panneau.locator('section[aria-label="Résultat"]').screenshot({ path: path.join(SORTIE, 'tablette-priere.png') });
+        await suites.getByRole('button', { name: 'Dire au meneur' }).click();
+        await expect.poll(journal, { timeout: 10_000 }).toEqual(expect.arrayContaining([
+            expect.stringMatching(/Colère des dieux \| Bénédiction de Guérison — par le Péché : au meneur de tirer d100 \+ 20/),
+            expect.stringMatching(/Bénédiction de Guérison · améliorations \| .*1 → 2/)]));
+        // Le meneur tire le tableau sans refaire le Test, et le Péché ne baisse que sur son geste.
+        const colere = poste.locator('[data-choix-de-la-priere] [data-colere]');
+        await poste.getByRole('button', { name: 'Colère des dieux…' }).click();
+        await colere.getByRole('button', { name: 'Tirer la Colère' }).click();
+        await expect(colere).toContainText('Points de Péché 2 − 1 = 1');
+        expect(await peche()).toBe(2);
+        await poste.getByRole('region', { name: 'Composer' }).screenshot({ path: path.join(SORTIE, 'poste-priere-colere.png') });
+        await colere.getByRole('button', { name: 'Appliqué, retirer 1 Péché' }).click();
+        await expect.poll(peche).toBe(1);
+        await expect(colere.getByRole('button', { name: 'Tirer à nouveau' })).toBeDisabled();
+        await expect(panneau.locator('[data-risque]')).toContainText('Points de Péché : 1.', { timeout: 10_000 });
 
         // ── La carte et la fin du Round ──
         await f.evaluate(() => {

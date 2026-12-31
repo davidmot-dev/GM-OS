@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T5 livrés sur 16 (lot A à essayer par David ; lot B commencé) — registre § 389, qui fait foi.
+> État : en cours, T1 à T7 livrés sur 16 (lots A et B à essayer par David ; reste la magie, le combat, le catalogue) — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -175,6 +175,8 @@ première fois. Sur la tablette, elle attend un premier point ou une première m
     portée, cible, durée, effet résumé et page. Les règles marchent d'abord avec les lignes saisies.
   - **Q3 · La tablette** : « Il lance, tu tires les tables ». Le joueur choisit son Sort, lance et lit s'il part. Les
     tables d'incantation, de Colère et de mutation se tirent au poste. Le Sombre Pacte reste au joueur.
+  - **La Colère d'une prière dite sur la tablette** (T7, 31/12) : « Oui, un bouton ». Le meneur la tire depuis le bloc de la
+    prière, sans ressaisir le dé du joueur.
   - **Q4 · Le 0 des unités** : « Il vaut 10 ». Un prêtre sans Péché ne risque la Colère que sur une Maladresse.
 
 ## Le comment
@@ -293,8 +295,15 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
 - [x] T6 · Maquettes du bloc « Sort ou prière », pour B et C — David a pris, le 31/12, « A, avec le tableau des améliorations
       et la jauge du NI pris à B, et C sur la tablette » :
       [images et relecture](visuels/warhammer-sort-priere-2026-12-31/README.md)
-- [ ] T7 · Le bloc de la prière — couvre C10 à C13, C35, C36 · essai : `PriereWarhammer.test.tsx` · touche `src/` ⛔ ·
-      à essayer par David
+- [x] T7 · Le bloc de la prière — couvre C10 à C13, C35, C36 · essai : `PriereWarhammer.test.tsx` · touche `src/` ⛔ ·
+      **à essayer par David**
+      Livré le 31/12 : `PriereWarhammer.tsx` (le choix à côté du Test, les suites sous le résultat, « Colère des dieux… » au
+      poste), `AmeliorationsWarhammer.tsx` (le tableau, prêt pour les Sorts), `TirageWarhammer.tsx` (un tirage appliqué ne se
+      refait plus). Le pilote 2.1.0 suffit. La demande du meneur ne porte pas la prière : le joueur la choisit. Une ligne de
+      la table avec un NI est un Sort et ne se prie pas.
+      Vérifié : suite complète, 13 985 essais passés et 4 sautés ; `e2e/jetDeWarhammerSurLaTablette.spec.ts` (la prière sur une
+      tablette émulée, la Colère au poste) ; `e2e/campagneDeRecetteWarhammer.spec.ts` avec le pilote 2.0.0, inchangé (C37),
+      joué avant l'ajout du bouton ; captures avec le vrai pilote 2.1.0 ; `npx tsc -b` et ESLint sans erreur.
 
 **Lot C · La magie**
 

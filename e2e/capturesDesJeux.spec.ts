@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lancerGmOs, attendreLHydratation, ouvrirLeModule, ongletDeLaFiche, type GmOsLance } from './lancerGmOs';
-import { PERSONNAGES_DES_JEUX, type PersonnageDeDemonstration } from './personnagesDesJeux';
+import { PERSONNAGES_DES_JEUX, PRETRESSE_DE_WARHAMMER, type PersonnageDeDemonstration } from './personnagesDesJeux';
 import type { useSessionOSStore } from '../src/modules/session/useSessionOSStore';
 import type { useRessourcesDeTableStore } from '../src/modules/table/useRessourcesDeTableStore';
 import type { useCombatStore } from '../src/modules/combat/useCombatStore';
@@ -1377,6 +1377,25 @@ async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
     await expect(corruption).toContainText('Points de Corruption 8 − 3 = 5');
     await photographier(corruption, 'jeu-warhammer-mutation');
     await corruption.getByRole('button', { name: 'Ne rien inscrire' }).click();
+
+    // La prière : un 41 contre 62 l'exauce, et le 1 des unités appelle la Colère des dieux.
+    await f.evaluate(({ joueur, campagne, templateId, systemId, nom, sheetData }) => {
+        (window as unknown as Fenetre).useSessionOSStore.setState(s => ({ players: s.players.map(p => p.id !== joueur ? p
+            : { ...p, characters: [...p.characters, { id: 'demo-warhammer-adelheid', name: nom, portraitUrl: '', campaignId: campagne, templateId, systemId, sheetData } as never] }) }));
+    }, { joueur: JOUEUR, campagne: c.campagne, templateId: c.pilote.gameDriver.templateId, systemId: c.pilote.gameDriver.id,
+        nom: PRETRESSE_DE_WARHAMMER.personnage, sheetData: PRETRESSE_DE_WARHAMMER.sheetData });
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: 'demo-warhammer-adelheid' });
+    await test_.selectOption('competence_libre_1');
+    await panneau.getByRole('button', { name: /^Intermédiaire/ }).click();
+    await expect(panneau.locator('[data-choix-de-la-priere]')).toBeVisible();
+    await photographier(etape('Composer'), 'jeu-warhammer-priere');
+    await etape('Préparer').getByLabel(/Dé déjà lancé/).fill('41');
+    await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+    await panneau.getByRole('button', { name: /^Cibles : une de plus/ }).click();
+    await panneau.getByRole('button', { name: 'Tirer la Colère' }).click();
+    await expect(panneau.locator('[data-colere]')).toContainText('Points de Péché 2 − 1 = 1');
+    await photographier(etape('Résultat'), 'jeu-warhammer-colere');
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
     await fenetre.evaluate(w => w.setContentSize(1440, 900));
 
     // La fiche HTML, reliée ; puis une saisie qui revient dans GM-OS.

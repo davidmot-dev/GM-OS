@@ -12,7 +12,7 @@ compte d'après la zone touchée.
 > Règles relues contre le *Livre de base* français et son errata. Pages citées : **imprimées** (page du
 > PDF = imprimée + 2).
 
-**Réimporter le pilote avec « Remplacer ».** La 2.1.0 ajoute la Corruption et garde toute la fiche de la 2.0.0 : rien
+**Réimporter le pilote avec « Remplacer ».** La 2.1.0 ajoute la Corruption et les prières, et garde toute la fiche de la 2.0.0 : rien
 à ressaisir. Le pilote forgé ne pouvait lancer aucun Test : ses
 Compétences étaient quatre blocs de texte. La version 2.0.0 garde son identifiant, mais **sa fiche
 change**. Sur un personnage créé avec l'ancienne, les Compétences, les armes et les Talents sont à
@@ -121,6 +121,32 @@ Force Mentale. L'effet de la mutation s'applique à la main.
 - **L'âme perdue** : GM-OS te prévient quand un personnage a plus de mutations du corps que son Bonus d'Endurance, ou
   de l'esprit que son Bonus de Force Mentale (p. 183). Il ne change rien à la fiche.
 
+## Les prières
+
+![La prière se choisit à côté du Test](captures/jeu-warhammer-priere.jpg)
+
+Le bloc paraît quand le Test choisi est **Prière** : une ligne libre qui porte ce nom suffit. Il demande le pilote 2.1.0.
+
+1. **Prière** : celles de la table « Sorts et Prières » de la fiche. Une ligne avec un NI est un Sort et n'y figure pas. Pour une
+   prière qui n'est pas inscrite, prendre « une autre, hors de la fiche ».
+2. **Bénédiction ou Miracle** : lu d'après le nom (p. 221), à corriger d'un clic.
+3. **Péché** : le compteur écrit sur la fiche ; 1 à 3 points par faute (p. 217). La ligne dessous dit quels chiffres des unités
+   appellent la Colère.
+
+![Un 41 contre 62 : la prière est exaucée, et le 1 des unités appelle la Colère](captures/jeu-warhammer-colere.jpg)
+
+Sous un succès, une **amélioration** par tranche de +2 DR, à placer dans le tableau ; la même peut se prendre plusieurs fois.
+Une Bénédiction gagne 6 mètres, 1 cible ou 6 Rounds (p. 220) ; un Miracle ajoute à nouveau sa valeur de base (p. 222). Au
+Contact, une Bénédiction passe à 6 mètres. Ce qui ne s'allonge pas porte un tiret. Le tableau ne change rien à la fiche : « Noter au journal » garde le choix.
+
+**La Colère des dieux** tombe sur une Maladresse, ou quand le chiffre des unités ne dépasse pas les Points de Péché, **même si la
+prière est exaucée** (p. 218). Un 0 aux unités vaut 10. « Tirer la Colère » ajoute 10 par Point de Péché et affiche la ligne du
+tableau ; tu appliques l'effet, puis « Appliqué, retirer 1 Péché ».
+
+**Quand le joueur prie sur sa tablette**, il place ses améliorations et le journal t'annonce la Colère, avec le nombre à ajouter.
+Pour la tirer : son panneau, le Test de Prière, puis **« Colère des dieux… »** sous le compteur de Péché. Son Test n'est pas à
+refaire.
+
 ## La fiche du jeu
 
 ![La fiche HTML, première page](captures/jeu-warhammer-fiche.jpg)
@@ -135,7 +161,7 @@ de son côté. Un nom long dans les lignes libres est coupé à l'affichage, pas
 
 ## Ce qui n'est pas automatique
 
-- La magie et les prières : les sorts se notent, ils ne se lancent pas encore.
-- Les effets des Blessures critiques, des Maladresses et des mutations.
+- La magie : les sorts se notent, ils ne se lancent pas encore.
+- Les effets des prières, de la Colère des dieux, des Blessures critiques, des Maladresses et des mutations.
 - Le métal d'une armure : contre une arme Perforante, « PA sans métal » dit la part de cuir.
 - Les Augmentations par carrière et l'expérience.

@@ -401,3 +401,14 @@ export const PERSONNAGES_DES_JEUX: PersonnageDeDemonstration[] = [
         composantes: ['ramer'],
     },
 ];
+
+/** Warhammer, T7 (31/12/2026) : Greta ne prie pas. La prêtresse des maquettes, Prière 62 et 2 Points de Péché. */
+export const PRETRESSE_DE_WARHAMMER = {
+    personnage: 'Sœur Adelheid',
+    sheetData: {
+        nom: 'Sœur Adelheid', race: 'Humaine', carriere: 'Prêtresse', capacite_combat: 31, capacite_tir: 28, force: 30, endurance: 34, initiative: 33,
+        agilite: 30, dexterite: 32, intelligence: 36, force_mentale: 40, sociabilite: 42, points_blessure: 13, destin: 2, chance: 2, resilience: 2, determination: 2,
+        competence_libre_1_nom: 'Prière', competence_libre_1: 20, peche: 2,
+        sort_1: 'Bénédiction de Guérison', sort_1_portee: 'Contact', sort_1_cible: '1', sort_1_duree: 'Instantanée', sort_1_effets: '+1 Point de Blessure',
+    },
+};

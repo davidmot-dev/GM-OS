@@ -122,7 +122,7 @@ import { CHOIX_D_ARGYROPEE, CHANCES_DE_SILENCIADA, LIBELLES_D_ARGYROPEE, bilanDe
     type ChoixDArgyropee, type JetDArgyropee, type MancheDOpposition } from '../../../dice/systemes/argyropee';
 import { PreparationRuneQuest, SuitesRuneQuest } from './RuneQuestAuJet';
 import { nommerLeJetDeDeltaGreen } from '../../../dice/systemes/deltaGreen';
-import { CHOIX_DE_WARHAMMER, changerLArmeDuCamp, echelleDeWarhammer, lAvantageAide, lireLeScore, natureDuTest, nommerLeJetDeWarhammer, opposerWarhammer,
+import { CHOIX_DE_WARHAMMER, changerLArmeDuCamp, echelleDeWarhammer, jugerLeCamp, lAvantageAide, lireLeScore, natureDuTest, nommerLeJetDeWarhammer, opposerWarhammer,
     type CalculDeWarhammer, type CampDeWarhammer, type ChoixDeWarhammer } from '../../../dice/systemes/jetDeWarhammer';
 import { AdversaireWarhammer, ChoixDeLArme, DeDejaLance, OppositionWarhammer, PreparationWarhammer, ResultatWarhammer, ScoreWarhammer } from './WarhammerAuJet';
 import { SANS_ADVERSAIRE, adversairesDeWarhammer, armeDeLAdversaire, campDeLAdversaire, ecrireChezLAdversaire, faceA } from './adversairesDeWarhammer';
@@ -131,6 +131,8 @@ import { aDesReserves, depenserUneReserve, pointsDesReserves } from '../../../di
 import { jugerLeTest } from '../../../dice/systemes/warhammer';
 import { CoupDeWarhammer } from './CoupDeWarhammer';
 import { CorruptionDuJoueur, CorruptionWarhammer, SombrePacte } from './CorruptionWarhammer';
+import { ChoixDeLaPriere, SuitesDeLaPriere, type PriereDuLancer, type ReglageDeLaPriere } from './PriereWarhammer';
+import { colereDesDieux, direLaColereAttendue, estUnTestDePriere, prieresDeLaFiche } from '../../../dice/systemes/prieresDeWarhammer';
 import { lireLaCorruption } from '../../../dice/systemes/corruptionDeWarhammer';
 import type { EchelleDuJet } from '../../../dice/degresDeReussite';
 import { armeDuTest, armesDuTest, issueDuCoup, type CampDuCoup, type ReglageDeLArme } from '../../../combat/logic/coupsDeWarhammer';
@@ -824,6 +826,20 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const estUnPJWarhammer = useSessionOSStore(s => !!regleWarhammer && s.players.some(p => p.characters.some(c => c.id === personnageId)))
         || !!combattantWarhammer?.isPlayer || !!pourLesJoueurs;
     const corruptionWarhammer = regleWarhammer && ecrireSurLaFiche && estUnPJWarhammer ? lireLaCorruption(regleWarhammer, valeurs) : null;
+    /*
+      La prière (31/12/2026, second chantier, T7) se choisit à côté du Test, et seulement pour lui. Le réglage
+      est celui d'un personnage : un autre lanceur repart de sa propre fiche.
+    */
+    const [reglageDeLaPriere, setReglageDeLaPriere] = useState<ReglageDeLaPriere & { qui?: string }>({});
+    const priereWarhammer = useMemo((): PriereDuLancer | null => {
+        const libelle = template.sections.flatMap(s => s.fields).find(f => f.id === champWarhammer)?.label;
+        if (!regleWarhammer?.prieres || !estUnTestDePriere(regleWarhammer, champWarhammer, valeurs, libelle)) return null;
+        const reglage = reglageDeLaPriere.qui === personnageId ? reglageDeLaPriere : {};
+        const inscrites = prieresDeLaFiche(regleWarhammer, valeurs);
+        const choisie = reglage.champ === '' ? undefined : inscrites.find(p => p.champ === reglage.champ) ?? inscrites[0];
+        const peche = Math.max(0, Math.floor(Number(valeurs[regleWarhammer.prieres.peche])) || 0);
+        return { ...(choisie ?? { champ: '', nom: '' }), nature: reglage.nature ?? choisie?.nature ?? 'benediction', peche };
+    }, [regleWarhammer, champWarhammer, valeurs, template.sections, reglageDeLaPriere, personnageId]);
     const avantageDuPlateau = regleWarhammer && lAvantageAide(regleWarhammer, champWarhammer, valeurs) ? combattantWarhammer?.warhammer?.avantage ?? 0 : 0;
     const [choixSaisiWarhammer, setChoixSaisiWarhammer] = useState<ChoixDeWarhammer>(() => compositionInitiale?.warhammer ?? CHOIX_DE_WARHAMMER);
     const [avantageSaisi, setAvantageSaisi] = useState<{ valeur: number; plateau: number } | null>(() =>
@@ -883,6 +899,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         lanceur?: string; adverse?: string; relances?: { premier?: boolean; second?: boolean };
         /** Au poste, en combat : ce qu'il faut pour porter le coup (T6). */
         coup?: { premier: Omit<CampDuCoup, 'test'>; second: Omit<CampDuCoup, 'test'>; applique: boolean };
+        /** La prière dite, et le Péché qu'elle affrontait ; `subie` : la Colère est réglée, le Test ne bouge plus. */
+        priere?: PriereDuLancer & { subie?: boolean };
     } | null>(null);
     const [dernierDG, setDernierDG] = useState<{ personnageId?: string; jet: DernierJetDG } | null>(null);
     const [ecritsDG, setEcritsDG] = useState({ base: valeurs, personnageId, maj: {} as Record<string, unknown> });
@@ -2494,7 +2512,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
           Warhammer (T5, 30/12/2026) : le dé d'un adversaire part avec celui du personnage. Celui d'un
           autre personnage de joueur attend David, qui le lance ou le saisit (décision Q4).
         */
-        let oppositionWarhammer = '';
+        let oppositionWarhammer = '', colereWarhammer = '';
         if (regleWarhammer && jet.warhammer) {
             const calcul = jet.warhammer;
             const adverse = !pourLesJoueurs && adversaireWarhammer.cle
@@ -2514,7 +2532,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             } : undefined;
             setDeSaisiWarhammer('');
             setDrSaisiWarhammer(0);
-            setWarhammerDuLancer(d => ({ calcul, premier, lanceur: personnageId, ...(adverse ? { adverse: adverse.cle } : {}), ...(second ? { second } : {}), deDuSecond, ...(coup ? { coup } : {}), compte: (d?.compte ?? 0) + 1 }));
+            setWarhammerDuLancer(d => ({ calcul, premier, lanceur: personnageId, ...(adverse ? { adverse: adverse.cle } : {}), ...(second ? { second } : {}), deDuSecond, ...(coup ? { coup } : {}), ...(priereWarhammer ? { priere: priereWarhammer } : {}), compte: (d?.compte ?? 0) + 1 }));
+            if (priereWarhammer) colereWarhammer = colereAAnnoncer(priereWarhammer, { ...premier, de: res.total });
             if (second && deDuSecond !== null) {
                 oppositionWarhammer = opposerWarhammer({ ...premier, de: res.total }, { ...second, de: deDuSecond }, regleWarhammer.options).texte;
             }
@@ -2661,6 +2680,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         // Argyropée : la manche de l'adversaire se dit APRÈS le test du personnage.
         if (oppositionADire) redire(oppositionADire.titre, oppositionADire.res);
         if (oppositionWarhammer) direLOppositionWarhammer(oppositionWarhammer);
+        if (colereWarhammer) direHorsDuJet('Colère des dieux', colereWarhammer);
 
         /**
          * « Après la résolution d'un test réussi, chaque réussite excédentaire
@@ -3283,6 +3303,13 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         }
     };
 
+    const direHorsDuJet = (titre: string, texte: string) => redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: texte }, true);
+    /** La Colère se tire au poste (Q3) : la tablette la signale au meneur, avec le nombre à ajouter. */
+    const colereAAnnoncer = ({ nom, peche }: PriereDuLancer, camp: CampDeWarhammer & { de: number }) => {
+        const cause = pourLesJoueurs ? colereDesDieux(jugerLeCamp(camp, regleWarhammer?.options), peche) : null;
+        return cause ? [nom, direLaColereAttendue(cause, peche)].filter(Boolean).join(' — ') : '';
+    };
+
     /**
      * **Ce qu'un camp peut encore changer au dernier Test** : un point de Chance (T7, C19, p. 170) relance un
      * échec, une fois, ou ajoute 1 DR ; un Sombre Pacte (31/12/2026, C8, p. 182) relance tout Test raté, même
@@ -3292,7 +3319,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const reprisesDuCampWarhammer = (camp: 'premier' | 'second') => {
         const reserves = regleWarhammer?.reserves;
         const lance = warhammerDuLancer;
-        if (!regleWarhammer || !lance || !resultat || lance.coup?.applique || lance.lanceur !== personnageId) return null;
+        if (!regleWarhammer || !lance || !resultat || lance.coup?.applique || lance.priere?.subie || lance.lanceur !== personnageId) return null;
         const deux = camp === 'second';
         const adverse = deux ? adversairesDeWarhammer(personnageId).find(a => a.cle === lance.adverse) : undefined;
         const test = deux ? lance.second : lance.premier;
@@ -3327,6 +3354,8 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             else {
                 redire(titre, res);
                 if (opposition) direLOppositionWarhammer(opposition);
+                const colere = relance && lance.priere ? colereAAnnoncer(lance.priere, { ...nouveau, de: res.total }) : '';
+                if (colere) direHorsDuJet('Colère des dieux', colere);
             }
             if (pacte && corruption) {
                 const { points, seuil } = corruption;
@@ -3802,6 +3831,17 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         ?? tousLesPilotes(pilotesPerso).find(d => d.templateId === template.id);
                     return <LigneDuReferentiel key={composante.id} pilote={pilote} chemin={nomDuChamp.referentiel} nom={String(valeurs[nomDuChamp.id] ?? '')} />;
                 })}
+
+                {/* Warhammer, T7 : la prière à côté du Test. Le Péché se règle au poste (C13). */}
+                {priereWarhammer && regleWarhammer && (
+                    <ChoixDeLaPriere key={`priere-de-${personnageId}`} priere={priereWarhammer} inscrites={prieresDeLaFiche(regleWarhammer, valeurs)}
+                        regler={r => setReglageDeLaPriere({ ...r, qui: personnageId })}
+                        {...(!pourLesJoueurs && ecrireSurLaFiche ? { changerLePeche: (n: number) => {
+                            ecrireSurLaFiche({ [regleWarhammer.prieres!.peche]: n });
+                            direHorsDuJet('Points de Péché', `${priereWarhammer.peche} → ${n}`);
+                        }, colere: { d100: () => DiceEngine.roll(100), consigner: direHorsDuJet,
+                            retirerUnPeche: (apres: number) => ecrireSurLaFiche({ [regleWarhammer.prieres!.peche]: apres }) } } : {})} />
+                )}
 
                 {/* Le calcul, sous les choix : d'où sortent le seuil et la réserve. */}
                 {((descripteur.seuil ?? []).length > 0 || !!descripteur.cible || jet.desEchelonnes.length > 0
@@ -4739,6 +4779,16 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         : <ResultatWarhammer de={resultat.total} valeur={warhammerDuLancer.calcul.valeur} bonusDR={warhammerDuLancer.premier.bonusDR} arme={warhammerDuLancer.premier.arme} options={regleWarhammer?.options}>
                             {reprisesDuCampWarhammer('premier')}
                         </ResultatWarhammer>)}
+                    {warhammerDuLancer?.priere && warhammerDuLancer.lanceur === personnageId && regleWarhammer?.prieres && (
+                        <SuitesDeLaPriere key={`priere-${warhammerDuLancer.compte}`} priere={warhammerDuLancer.priere} joueur={pourLesJoueurs}
+                            test={jugerLeCamp({ ...warhammerDuLancer.premier, de: resultat.total }, regleWarhammer.options)}
+                            pecheActuel={Math.max(0, Math.floor(Number(valeurs[regleWarhammer.prieres.peche])) || 0)}
+                            d100={() => DiceEngine.roll(100)} consigner={direHorsDuJet}
+                            {...(ecrireSurLaFiche ? { retirerUnPeche: (apres: number) => {
+                                ecrireSurLaFiche({ [regleWarhammer.prieres!.peche]: apres });
+                                setWarhammerDuLancer(d => d && { ...d, ...(d.priere ? { priere: { ...d.priere, subie: true } } : {}) });
+                            } } : {})} />
+                    )}
                     {issueWarhammer && warhammerDuLancer && (
                         <CoupDeWarhammer key={`${warhammerDuLancer.compte}-${warhammerDuLancer.deDuSecond}`} issue={issueWarhammer} d100={() => DiceEngine.roll(100)} changerLArme={changerLArmeWarhammer}
                             consigner={(titre, texte) => redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: texte })}

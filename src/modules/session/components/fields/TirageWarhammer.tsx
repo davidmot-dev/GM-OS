@@ -17,14 +17,16 @@ export const TirageWarhammer: React.FC<{
     /** Lance ses dés, et dit la table à lire et le nombre lu. */
     tirer: () => { table: { univers: string; table: string }; de: number; lu: number; precision?: string };
     consigner: (titre: string, texte: string) => void;
+    /** Le résultat est appliqué : il ne se tire plus. */
+    fige?: boolean;
     children?: React.ReactNode;
-}> = ({ titre, texte, bouton, tirer, consigner, children }) => {
+}> = ({ titre, texte, bouton, tirer, consigner, fige = false, children }) => {
     const [ligne, setLigne] = useState<{ tete: string; entree?: TableEntry } | null>(null);
     const lancer = async () => {
         const { table, de, lu, precision } = tirer();
         const entree = await lireLaLigne(table, lu);
         if (entree === null) return;
-        const tete = [`${deuxChiffres(de)}${lu === de ? '' : `, lu ${deuxChiffres(lu)}`}`, precision].filter(Boolean).join(' · ');
+        const tete = [`${deuxChiffres(de)}${lu === de ? '' : `, lu ${String(lu).padStart(2, '0')}`}`, precision].filter(Boolean).join(' · ');
         setLigne({ tete, ...(entree ? { entree } : {}) });
         consigner(titre, [tete, entree?.title, entree?.effect].filter(Boolean).join(' — '));
     };
@@ -33,7 +35,7 @@ export const TirageWarhammer: React.FC<{
             <div className="flex flex-wrap items-center gap-3">
                 <Etiquette ton="danger">{titre}</Etiquette>
                 <span className="flex-1 basis-48 text-xs">{texte}</span>
-                <Bouton variante="danger" cibleTactile onClick={() => { void lancer(); }}>{ligne ? 'Tirer à nouveau' : bouton}</Bouton>
+                <Bouton variante="danger" cibleTactile disabled={fige} onClick={() => { void lancer(); }}>{ligne ? 'Tirer à nouveau' : bouton}</Bouton>
             </div>
             {ligne && (
                 <p role="status" className="text-sm">

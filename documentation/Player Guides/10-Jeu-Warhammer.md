@@ -13,6 +13,7 @@
 | **Après le jet** | Les **DR** (Degrés de Réussite), et votre **Chance** pour relancer ou gagner un DR |
 | **Vos réserves** | Chance, Destin, Détermination, Résilience, sous le jet |
 | **Votre Corruption** | Vos points, votre seuil et vos mutations, dès que vous en avez |
+| **Vos prières** | Si vous avez la Compétence Prière : la prière à dire, vos améliorations, la Colère des dieux |
 | **Modules du jeu** | Aucun |
 
 <!-- captures-tablette -->
@@ -67,6 +68,25 @@ demandera alors un Test de Résistance.
 
 ---
 
+## Prier
+
+Le bloc paraît quand vous choisissez le Test de **Prière**.
+
+1. **Choisissez votre prière** parmi celles de votre fiche. La tablette sait si c'est une Bénédiction ou un Miracle ; corrigez-la si besoin.
+2. **Lisez le risque** : vos Points de Péché, et les chiffres des unités qui appellent la Colère des dieux.
+3. **Lancez.** Exaucée, votre prière gagne une amélioration par tranche de +2 DR. Placez-les avec **+** et **−**, plusieurs fois
+   sur la même ligne si vous voulez, puis « Dire au meneur ».
+
+<!-- captures-tablette -->
+| | |
+| :---: | :---: |
+| ![Le choix de la prière, et le risque de Colère](captures/jeu-warhammer-tablette-priere.jpg) | ![Une prière exaucée : deux améliorations, et la Colère des dieux](captures/jeu-warhammer-tablette-colere.jpg) |
+| *La prière* | *Exaucée, mais la Colère gronde* |
+
+La **Colère des dieux** peut tomber même sur une prière exaucée. Le Meneur est prévenu et tire le tableau.
+
+---
+
 ## Votre Corruption
 
 Une carte sous le jet montre vos points, votre seuil et vos mutations. Elle ne paraît pas tant que vous n'avez rien. Au-dessus du
@@ -103,6 +123,7 @@ Votre tablette compte les points et prévient le Meneur. L'effet, lui, se joue �
 - Le jet de l'adversaire et le verdict d'un **Test opposé**.
 - Le **coup** : la zone touchée, les Dégâts, l'armure, puis les Points de Blessure écrits sur les fiches.
 - L'**Avantage** des adversaires. Le vôtre s'affiche.
+- Vos **Points de Péché** : lui seul les change. Et le tableau de la **Colère des dieux**.
 - Les **expositions** à la Corruption et le tirage des mutations. Si le Meneur vous demande de lancer, donnez-lui votre dé.
 - Les **jets cachés**.
 

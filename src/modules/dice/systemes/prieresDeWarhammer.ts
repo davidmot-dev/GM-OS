@@ -1,4 +1,6 @@
+import { competenceDuLivre, net } from './competencesDeWarhammer';
 import { critiqueOuMaladresse } from './degatsDeWarhammer';
+import type { RegleDeWarhammer } from './jetDeWarhammer';
 import type { TestDeWarhammer } from './warhammer';
 
 /**
@@ -17,6 +19,44 @@ export type NatureDePriere = 'benediction' | 'miracle';
 
 /** Ce qu'une amélioration peut allonger. Les clés sont celles de la table « Sorts et Prières » de la fiche. */
 export type AxeDePriere = 'portee' | 'cible' | 'duree';
+
+export const NOMS_DES_AXES: Record<AxeDePriere, string> = { portee: 'Portée', cible: 'Cibles', duree: 'Durée' };
+
+/** Les dix-neuf Bénédictions du livre (p. 221) ; tout autre nom est un Miracle, sauf avis du meneur. */
+const BENEDICTIONS = new Set(['Bataille', 'Chance', 'Charisme', 'Conscience', 'Convalescence', 'Courage', 'Droiture', 'Finesse', 'Grâce',
+    'Guérison', 'La Chasse', 'Protection', 'Puissance', 'Sagesse', 'Sauvagerie', 'Souffle', 'Ténacité', 'Vigueur', 'Vivacité'].map(net));
+
+/** « Bénédiction de Guérison » ou « Guérison » seul : une Bénédiction. Un nom vide aussi, la plus courante. */
+export function natureDeLaPriere(nom: string): NatureDePriere {
+    const lu = net(nom);
+    return !lu || lu.startsWith('benediction') || BENEDICTIONS.has(lu) ? 'benediction' : 'miracle';
+}
+
+/** Ce Test est-il celui de Prière ? `libelle` : le nom du champ, quand la Compétence n'est pas sur une ligne libre. */
+export function estUnTestDePriere(regle: RegleDeWarhammer, champ: string | undefined, valeurs: Record<string, unknown>, libelle?: string): boolean {
+    if (!regle.prieres || !champ) return false;
+    const ligne = regle.lignes?.[champ];
+    return competenceDuLivre(ligne ? valeurs[ligne.nom] : libelle)?.nom === 'Prière';
+}
+
+/** Une prière que la fiche porte ; `champ` est celui de son nom, il la désigne. */
+export interface PriereDeLaFiche extends Partial<Record<AxeDePriere, string>> {
+    champ: string;
+    nom: string;
+    nature: NatureDePriere;
+    effets?: string;
+}
+
+/** Les prières de la table « Sorts et Prières ». Une ligne avec un NI est un Sort : elle ne se prie pas. */
+export function prieresDeLaFiche({ sorts }: RegleDeWarhammer, valeurs: Record<string, unknown>): PriereDeLaFiche[] {
+    const lire = (champ?: string) => (champ ? String(valeurs[champ] ?? '').trim() : '');
+    return (sorts ?? []).flatMap(s => {
+        const nom = lire(s.nom);
+        if (!nom || Number(lire(s.ni)) > 0) return [];
+        const details = Object.fromEntries((['portee', 'cible', 'duree', 'effets'] as const).map(cle => [cle, lire(s[cle])]).filter(([, v]) => v));
+        return [{ champ: s.nom, nom, nature: natureDeLaPriere(nom), ...details }];
+    });
+}
 
 /** Une amélioration par tranche de + 2 DR, sur un Test réussi (p. 220 et 222). */
 export const ameliorationsDePriere = (test: Pick<TestDeWarhammer, 'reussi' | 'dr'>): number =>
@@ -91,6 +131,10 @@ export function colereDesDieux(test: Pick<TestDeWarhammer, 'double' | 'reussi' |
     if (critiqueOuMaladresse(test) === 'maladresse') return 'maladresse';
     return (test.de % 10 || 10) <= peche ? 'peche' : null;
 }
+
+/** « Le 1 des unités… » se dit à l'écran, qui a le dé ; ici, ce que le journal du meneur doit savoir pour tirer. */
+export const direLaColereAttendue = (cause: CauseDeColere, peche: number): string =>
+    `${cause === 'maladresse' ? 'Maladresse' : 'par le Péché'} : au meneur de tirer d100${peche ? ` + ${10 * peche}` : ''}`;
 
 /** Le nombre à lire sur la table : le d100, + 10 par Point de Péché (p. 218). 151 et plus : la dernière ligne. */
 export const lireLaColere = (de: number, peche: number): number => (de === 0 ? 100 : de) + 10 * Math.max(0, peche);

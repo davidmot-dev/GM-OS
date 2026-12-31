@@ -81,14 +81,17 @@ maquettes. Lot A du [second chantier](2026-12-31-warhammer-magie-prieres-corrupt
 tables, pilote 2.1.0, carte au poste et sur la tablette, Sombre Pacte.
 
 **Premier geste** : l'essai de David. Réimporter `Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver` avec « Remplacer », exposer un
-personnage, tirer une mutation, accepter un Sombre Pacte sur une tablette. T5, les règles des prières et la table de la Colère des dieux, est livré
-aussi ; ensuite T6, les maquettes du bloc « Sort ou prière ».
+personnage, tirer une mutation, accepter un Sombre Pacte sur une tablette, puis dire une prière (ligne libre « Prière »). Le lot B, les
+prières, est livré aussi (T5 à T7) : bloc de la prière au poste et sur la tablette, Colère des dieux tirée au poste. Ensuite T8, les règles de la magie ;
+les maquettes sont déjà choisies.
 
 À ne pas repayer :
 
 - Un second champ de même nom dans le panneau de jet casse les essais qui le cherchent partout : viser l'étape ou la carte.
 - La Chance et le Sombre Pacte ne se montrent que sous un Test raté : une capture doit forcer le dé, sinon elle peut les manquer.
 - Une page de livre citée de mémoire se vérifie : l'Absolution est p. 185, pas p. 183.
+- `sr-only` posé sur un `th` le sort du tableau et décale l'en-tête d'une colonne : le mettre sur un `span` dedans. Aucun essai ne le voyait, la capture oui.
+- Une seconde tablette dans un essai veut son propre contexte de navigateur : une page de plus garde l'identité de la première.
 
 ## Reprendre
 
