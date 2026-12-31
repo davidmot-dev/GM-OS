@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T10 livrés sur 16 (lots A et B et le bloc du Sort à essayer par David ; lot C : reste le Projectile magique, T11) — registre § 389, qui fait foi.
+> État : en cours, T1 à T11 livrés sur 16 (lots A, B et C à essayer par David ; reste le lot D, le combat particulier, puis le catalogue) — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -334,9 +334,15 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       - Contre un Sort, seule une Langue (Magick) s'oppose ; l'adversaire choisi est la cible, ou l'auteur du Contre-sort.
       Vérifié : suite complète (14 050 passés, 4 sautés) ; e2e tablette → poste ; recette § 388 avec le pilote 2.0.0 ; captures avec le vrai 2.1.0, relues ;
       `npx tsc -b` et ESLint sans erreur. Vraie tablette non essayée.
-- [ ] T11 · Le Projectile magique jusqu'à « Porter le coup » — couvre C21 · essais : `coupsDeWarhammer.test.ts`,
-      `CoupDeWarhammer.test.tsx` · touche `src/` ⛔ · à essayer par David
-
+- [x] T11 · Le Projectile magique jusqu'à « Porter le coup » — couvre C21 · essais : `coupsDeWarhammer.test.ts`,
+      `projectileDeWarhammer.test.ts`, `ProjectileWarhammer.test.tsx` · touche `src/` ⛔ · **à essayer par David**
+      Livré le 31/12 : `projectileDeWarhammer.ts` (Dégâts lus dans les Effets), `ProjectileWarhammer.tsx` (écran, au poste). Lu ainsi :
+      - La Blessure critique d'une Incantation Critique tombe sur la zone du Sort : le nouveau dé de la p. 174 ne vaut que pour un Coup
+        Critique (p. 159).
+      - Blesser sans Test opposé donne 1 Avantage (p. 164) : un seul par Sort, même s'il touche plusieurs cibles.
+      - Un Sort de contact manqué suit la règle de la mêlée : l'Avantage passe à la cible.
+      - « Dégâts égaux à votre Bonus… » ne se devine pas : David saisit.
+      Vérifié : suite complète (14 081 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
 **Lot D · Le combat particulier**
 
 - [ ] T12 · Les silhouettes — couvre C33, C34 · essai : `degatsDeWarhammer.test.ts`, `CoupDeWarhammer.test.tsx` ·

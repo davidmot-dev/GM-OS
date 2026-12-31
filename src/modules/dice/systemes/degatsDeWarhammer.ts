@@ -33,6 +33,8 @@ export const ZONES_DE_WARHAMMER = [
 
 export type ZoneDeWarhammer = typeof ZONES_DE_WARHAMMER[number]['cle'];
 
+export const libelleDeZone = (zone: ZoneDeWarhammer): string => ZONES_DE_WARHAMMER.find(z => z.cle === zone)?.label ?? zone;
+
 /** 23 devient 32, 05 devient 50. 00 reste 00, donc 100. */
 export function inverserLeDe(de: number): number {
     const d = de % 100;

@@ -1407,7 +1407,17 @@ async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
     await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
     await expect(panneau.locator('[data-suites-du-sort]')).toContainText('2 DR de mieux que le NI 4');
     await panneau.getByRole('button', { name: /^Portée : une de plus/ }).click();
-    await photographier(etape('Résultat'), 'jeu-warhammer-sort-resultat');
+    await photographier(panneau.locator('[data-suites-du-sort]'), 'jeu-warhammer-sort-resultat');
+    // Le Projectile magique (T11) : le même 13 se lit 31, au bras droit, où le Pillard a 1 PA.
+    const projectile = panneau.locator('[data-projectile-warhammer]');
+    await projectile.getByLabel('Cible du Sort').selectOption({ label: 'Pillard' });
+    await expect(projectile.locator('[data-zone-warhammer]')).toHaveText('Bras droit');
+    await expect(projectile.locator('[data-calcul-warhammer]')).toContainText('Points de Blessure perdus10');
+    await photographier(projectile, 'jeu-warhammer-projectile');
+    await projectile.getByRole('button', { name: 'Porter le coup' }).click();
+    await expect(projectile.getByText('Le coup est porté.')).toBeVisible();
+    await expect.poll(() => f.evaluate(() => (window as unknown as Fenetre).useSessionOSStore.getState()
+        .entities.find(e => e.id === 'demo-warhammer-pillard')!.sheetData!.points_blessure)).toBe(0);
     await panneau.getByRole('combobox', { name: 'Sort', exact: true }).selectOption('sort_2');
     await panneau.getByRole('button', { name: /^Focaliser d’abord/ }).click();
     await etape('Préparer').getByLabel(/Dé déjà lancé/).fill('24');

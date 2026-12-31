@@ -136,3 +136,14 @@ describe('qui attaque, et qui l’emporte (p. 159)', () => {
         expect(issueDuCoup(camp('A', null, { de: 23, valeur: 50, score: 50 }), camp('B', null, { de: 61, valeur: 40, score: 40 }))).toBeNull();
     });
 });
+
+describe('un Sort qui ignore l’armure ou l’Endurance (T11, C21)', () => {
+    const regle = { mecanique: 'warhammer' as const, endurance: 'e', force: 'f', armures: { corps: 'pa' } };
+    const compter = (ignore?: { armure?: number; endurance?: boolean }) =>
+        compterLeCoup({ regle, degatsDArme: 8, dr: 6, zone: 'corps', valeursDeLaCible: { e: 35, pa: 2 }, ignore });
+    it('14 Dégâts, 3 d’Endurance, 2 PA', () => {
+        expect(compter()).toEqual({ degats: 14, bonusDEndurance: 3, armure: 2, perte: 9 });
+        expect(compter({ armure: 1 })).toEqual({ degats: 14, bonusDEndurance: 3, armure: 1, armureDeLaFiche: 2, perte: 10 });
+        expect(compter({ armure: 9, endurance: true })).toEqual({ degats: 14, bonusDEndurance: 0, armure: 0, armureDeLaFiche: 2, perte: 14 });
+    });
+});

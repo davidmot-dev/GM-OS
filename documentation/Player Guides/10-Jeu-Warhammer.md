@@ -104,6 +104,9 @@ Le bloc paraît quand vous choisissez le Test de **Langue (Magick)** ou de **Foc
 | ![Une Focalisation à 5 sur 8, après deux Rounds](captures/jeu-warhammer-tablette-focalisation.jpg) | ![Un Sort lancé : deux DR de mieux que son NI, une amélioration](captures/jeu-warhammer-tablette-sort.jpg) |
 | *Focaliser, Round après Round* | *Le Sort part* |
 
+**Un Projectile magique** affiche ses Dégâts et la zone touchée, avant l'Endurance et l'armure de la cible. Le Meneur les applique. Pour
+qu'ils se lisent, écrivez-les dans les Effets du Sort : « Projectile magique, Dégâts +4 ».
+
 **Focaliser** ajoute vos DR à un total gardé sur votre fiche. Au NI atteint, lancez le Sort au Round suivant, à NI 0, puis touchez
 **Dépenser l'énergie**. Raté, l'énergie est perdue.
 

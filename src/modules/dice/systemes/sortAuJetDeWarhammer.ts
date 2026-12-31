@@ -5,8 +5,9 @@ import {
     type CauseImparfaite, type ChoixDuCritique, type FocalisationEnCours, type GraviteImparfaite, type IncantationImparfaite, type IssueDeLIncantation,
     type IssueDeLaFocalisation, type NatureDeMagie, type SortDeLaFiche,
 } from './magieDeWarhammer';
+import { direLeProjectile, estUnSortDeContact, lireLeProjectile, type ProjectileMagique } from './projectileDeWarhammer';
 import { niveauDuTalent } from './talentsDeWarhammer';
-import type { OptionsDeWarhammer, TestDeWarhammer } from './warhammer';
+import { bonusDeCaracteristique, type OptionsDeWarhammer, type TestDeWarhammer } from './warhammer';
 
 /**
  * **Le Sort d'un Test de Warhammer, de sa préparation à son issue** — 31/12/2026, tâche T10 de
@@ -48,6 +49,11 @@ export interface SortDuLancer extends SortDeLaFiche {
     composant: boolean;
     dictionInstinctive: boolean;
     harmonisation: boolean;
+    /** Ses Dégâts, lus dans ses Effets ; `null` : ce n'est pas un Projectile magique (T11). */
+    projectile: ProjectileMagique | null;
+    /** Il faut toucher la cible (p. 236). */
+    contact: boolean;
+    bonusFM: number;
 }
 
 export const SORT_HORS_FICHE = 'Sort hors de la fiche';
@@ -78,6 +84,8 @@ export function preparerLeSort(regle: RegleDeWarhammer, valeurs: Record<string, 
         // Le composant protège « quand vous incantez » (p. 236).
         composant: nature === 'incantation' && !!reglage.composant,
         dictionInstinctive: talent('Diction instinctive'), harmonisation: talent('Harmonisation aethyrique'),
+        projectile: lireLeProjectile(sort.effets), contact: estUnSortDeContact(sort),
+        bonusFM: bonusDeCaracteristique(Number(valeurs[regle.codes?.FM ?? '']) || 0),
     };
 }
 
@@ -124,10 +132,12 @@ const CAUSES: Record<CauseImparfaite, string> = {
 export const direLesCauses = (causes: readonly CauseImparfaite[]): string => causes.map(c => CAUSES[c]).join(', et ');
 
 /** La ligne du journal : ce qu'est devenu le Sort, et ce qu'il reste à tirer au meneur. */
-export function direLeSort(sort: SortDuLancer, test: Pick<TestDeWarhammer, 'dr'>, { incantation, focalisation, imparfaite, critique }: IssueDuSort): string {
+export function direLeSort(sort: SortDuLancer, test: Pick<TestDeWarhammer, 'dr' | 'de'>, { incantation, focalisation, imparfaite, critique }: IssueDuSort): string {
+    const degats = incantation?.lance ? sort.projectile?.degats ?? null : null;
     const suite = [
         ...(incantation ? [direLIncantation(sort, incantation), direLeDR(incantation.dissipe ? test.dr : incantation.dr)] : []),
         ...(incantation?.ameliorations ? [`${incantation.ameliorations} amélioration${incantation.ameliorations > 1 ? 's' : ''}`] : []),
+        ...(incantation && degats !== null ? [direLeProjectile({ ...sort, degats, dr: incantation.dr, de: test.de })] : []),
         ...(focalisation ? [`Focalisation ${sort.avant} → ${focalisation.total} / ${sort.niVise}${focalisation.pret ? ', prêt au prochain Round' : ''}`] : []),
         ...(critique ? [incantation ? 'Incantation Critique' : 'Focalisation Critique'] : []),
         ...(imparfaite?.gravite ? [`${direLaGravite(imparfaite.gravite)} à tirer`] : []),

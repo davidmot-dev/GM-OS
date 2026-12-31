@@ -126,7 +126,7 @@ describe('incanter (C14 à C20)', () => {
         expect(bloc('ameliorations-warhammer').textContent).toContain('1 amélioration au choix');
         toucher('Portée : une de plus'); toucher('Noter au journal');
         expect(dits().at(-1)).toMatchObject({ titre: 'Carreau · améliorations', totalDisplay: 'Portée : 45 mètres → 90 mètres' });
-        expect(dits().find(d => d.titre === 'Sort')?.totalDisplay).toBe('Carreau — Sort lancé : 2 DR de mieux que le NI 4 · DR +6 · 1 amélioration');
+        expect(dits().find(d => d.titre === 'Sort')?.totalDisplay).toBe('Carreau — Sort lancé : 2 DR de mieux que le NI 4 · DR +6 · 1 amélioration · 14 Dégâts, bras droit');
         expect(bloc('imparfaite')).toBeNull();
     });
 

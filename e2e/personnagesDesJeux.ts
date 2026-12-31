@@ -402,7 +402,6 @@ export const PERSONNAGES_DES_JEUX: PersonnageDeDemonstration[] = [
     },
 ];
 
-/** Warhammer, T7 (31/12/2026) : Greta ne prie pas. La prêtresse des maquettes, Prière 62 et 2 Points de Péché. */
 /** Le sorcier des maquettes du Sort (31/12/2026, T10) : Langue (Magick) 74, Focalisation 58. */
 export const SORCIER_DE_WARHAMMER = {
     personnage: 'Konrad Vogt',
@@ -414,6 +413,7 @@ export const SORCIER_DE_WARHAMMER = {
         sort_2: 'Grande barrière', sort_2_ni: 8, sort_2_portee: '10 mètres', sort_2_cible: 'Vous', sort_2_duree: '(Bonus de Force Mentale) Rounds',
     },
 };
+/** Warhammer, T7 (31/12/2026) : Greta ne prie pas. La prêtresse des maquettes, Prière 62 et 2 Points de Péché. */
 export const PRETRESSE_DE_WARHAMMER = {
     personnage: 'Sœur Adelheid',
     sheetData: {

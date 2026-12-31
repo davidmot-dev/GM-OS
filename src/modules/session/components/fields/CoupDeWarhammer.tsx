@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Bouton, Etiquette } from '../../../../components/socle';
 import {
-    armeDuTest, armesDuTest, avantageApresLOpposition, compterLeCoup, libelleDeLaZone,
+    armeDuTest, armesDuTest, avantageApresLOpposition, compterLeCoup,
     type AvantageDesCamps, type CoupDeWarhammer as Coup, type IssueDuCoup, type RegleDesBlessuresDeWarhammer,
 } from '../../../combat/logic/coupsDeWarhammer';
 import { valeursDuCombattant } from '../../../combat/ficheDesCombattants';
@@ -9,7 +9,7 @@ import { pointsDeBlessure, porterUnCoupDeWarhammer } from '../../../combat/porte
 import { useCombatStore } from '../../../combat/useCombatStore';
 import { ATOUTS_DE_WARHAMMER, atoutsEnVigueur, type ArmeDuTest } from '../../../dice/systemes/atoutsDeWarhammer';
 import {
-    ZONES_DE_WARHAMMER, critiqueOuMaladresse, inverserLeDe, localiserLeCoup, localiserLeCoupCritique, type ZoneDeWarhammer,
+    ZONES_DE_WARHAMMER, critiqueOuMaladresse, inverserLeDe, libelleDeZone, localiserLeCoup, localiserLeCoupCritique, type SuiteDeLaPerte, type ZoneDeWarhammer,
 } from '../../../dice/systemes/degatsDeWarhammer';
 import { TABLE_DES_OUPS, incidentDeTir, lireLeCritique, tableDesCritiques } from '../../../dice/systemes/tablesDeWarhammer';
 import { useSessionOSStore } from '../../useSessionOSStore';
@@ -39,8 +39,9 @@ const FORMES: Record<ZoneDeWarhammer, React.ReactElement<React.SVGProps<SVGEleme
     jambeDroite: <rect x="22" y="79" width="13" height="56" rx="1" />,
     jambeGauche: <rect x="37" y="79" width="13" height="56" rx="1" />,
 };
-const Silhouette: React.FC<{ zone: ZoneDeWarhammer }> = ({ zone }) => (
-    <svg viewBox="0 0 72 138" className="h-36 w-20 shrink-0" role="img" aria-label={`Zone touchée : ${libelleDeLaZone(zone)}`}>
+/** Partagée avec le Projectile magique (T11), dont la zone peut rester à choisir. */
+export const Silhouette: React.FC<{ zone: ZoneDeWarhammer | null }> = ({ zone }) => (
+    <svg viewBox="0 0 72 138" className="h-36 w-20 shrink-0" role="img" aria-label={`Zone touchée : ${zone ? libelleDeZone(zone) : 'à choisir'}`}>
         {ZONES_DE_WARHAMMER.map(({ cle }) => React.cloneElement(FORMES[cle], {
             key: cle, strokeWidth: 1.5, stroke: 'currentColor', fill: cle === zone ? 'currentColor' : 'none',
             className: cle === zone ? 'text-etat-danger' : 'text-app-text/40',
@@ -48,11 +49,29 @@ const Silhouette: React.FC<{ zone: ZoneDeWarhammer }> = ({ zone }) => (
     </svg>
 );
 
-const Ligne: React.FC<{ libelle: string; valeur: string; forte?: boolean }> = ({ libelle, valeur, forte }) => (
+export const Ligne: React.FC<{ libelle: string; valeur: string; forte?: boolean }> = ({ libelle, valeur, forte }) => (
     <div className={`flex items-baseline justify-between gap-4 border-t border-app-border/40 py-2 ${forte ? 'font-black' : ''}`}>
         <span>{libelle}</span><span className="font-mono">{valeur}</span>
     </div>
 );
+
+/** Les Points de Blessure, avant et après : ce qui part est hachuré. */
+export const SuiteDesPoints: React.FC<{ nom: string; avant: number; suite: SuiteDeLaPerte; max?: number }> = ({ nom, avant, suite, max = 0 }) => {
+    const part = (n: number) => `${(100 * n) / Math.max(1, avant, max)}%`;
+    return (
+        <div data-suite-warhammer className="flex flex-col gap-1 text-sm">
+            <span>{nom} : <span className="font-mono font-black">{avant} → {suite.restants}</span> Points de Blessure
+                {suite.aTerre && <strong className="text-etat-danger"> — À Terre</strong>}</span>
+            <div aria-hidden className="flex h-4 overflow-hidden rounded border border-app-border">
+                <div className="bg-etat-succes" style={{ width: part(suite.restants) }} />
+                <div className="text-etat-danger" style={{
+                    width: part(avant - suite.restants),
+                    backgroundImage: 'repeating-linear-gradient(135deg, currentColor 0 4px, transparent 4px 8px)',
+                }} />
+            </div>
+        </div>
+    );
+};
 
 /** Ce que le geste de David a fait, gardé tel quel : le plateau, lui, a bougé. */
 interface Applique { avant: AvantageDesCamps; pvAvant?: number; coup?: Coup }
@@ -137,7 +156,7 @@ export const CoupDeWarhammer: React.FC<{
     const appliquer = () => {
         if (peutPorter) {
             porterUnCoupDeWarhammer({
-                cible: cible.id, perte: coup.perte, zone: libelleDeLaZone(zone),
+                cible: cible.id, perte: coup.perte, zone: libelleDeZone(zone),
                 calcul: `${nomDeLArme} ${degatsDArme} ${coup.uniteALaPlaceDuDR === undefined ? signe(dr).replace(' ', ' DR ') : `+ ${coup.uniteALaPlaceDuDR} (Dévastatrice)`}`
                     + `${coup.percutante ? ` + ${coup.percutante} (Percutante)` : ''} = ${coup.degats}, moins ${coup.bonusDEndurance} d’Endurance et ${coup.armure} d’armure`,
             });
@@ -151,14 +170,12 @@ export const CoupDeWarhammer: React.FC<{
     };
 
     const incident = tir ? incidentDeTir(attaquant.jugement) : null;
-    const max = Math.max(1, pvAvant ?? 0, cible?.hpMax ?? 0);
-    const part = (n: number) => `${(100 * n) / max}%`;
     // Les PA de la zone, avant ce que l'arme en fait.
     const armureLue = coup ? coup.armureDeLaFiche ?? coup.armure : 0;
     const enduranceInconnue = !!regle && String(valeursDeLaCible[regle.endurance] ?? '').trim() === '';
     const tirerUnCritique = (surZone: ZoneDeWarhammer, chute?: { depassement: number; bonusDEndurance: number }) => () => {
         const tire = d100();
-        return { table: tableDesCritiques(surZone), de: tire, lu: lireLeCritique(tire, chute), precision: libelleDeLaZone(surZone) };
+        return { table: tableDesCritiques(surZone), de: tire, lu: lireLeCritique(tire, chute), precision: libelleDeZone(surZone) };
     };
 
     const choixDeLArme = (<>
@@ -200,7 +217,7 @@ export const CoupDeWarhammer: React.FC<{
                     <div className="flex flex-wrap items-start gap-5">
                         <Silhouette zone={zone} />
                         <div className="flex flex-1 basis-56 flex-col gap-2">
-                            <span data-zone-warhammer className="text-xl font-black">{libelleDeLaZone(zone)}</span>
+                            <span data-zone-warhammer className="text-xl font-black">{libelleDeZone(zone)}</span>
                             <span className="font-mono text-xs text-app-text/60">
                                 {zoneChoisie ? 'zone choisie' : deDeZone === null ? `${deuxChiffres(de)} se lit ${deuxChiffres(inverserLeDe(de))}`
                                     : `Coup Critique : nouveau dé, ${deuxChiffres(deDeZone)}`}
@@ -236,7 +253,7 @@ export const CoupDeWarhammer: React.FC<{
                             {!!coup.percutante && <Ligne libelle="Percutante : l’unité du dé" valeur={signe(coup.percutante)} />}
                             <Ligne forte libelle="Dégâts" valeur={String(coup.degats)} />
                             <Ligne libelle={`Bonus d’Endurance de ${defenseur.nom}`} valeur={signe(-coup.bonusDEndurance)} />
-                            <Ligne libelle={`Armure, ${libelleDeLaZone(zone).toLowerCase()}${coup.armureDeLaFiche === undefined ? '' : ` (${coup.armureDeLaFiche} PA, ${[
+                            <Ligne libelle={`Armure, ${libelleDeZone(zone).toLowerCase()}${coup.armureDeLaFiche === undefined ? '' : ` (${coup.armureDeLaFiche} PA, ${[
                                 ...(atouts.has('perforante') ? ['Perforante'] : []), ...(atouts.has('inoffensive') ? ['Inoffensive'] : [])].join(', ')})`}`} valeur={coup.armure ? signe(-coup.armure) : '0'} />
                             <div className="flex items-baseline justify-between gap-4 border-t border-app-border/40 pt-3 text-base font-black text-etat-danger">
                                 <span>Points de Blessure perdus</span><span className="font-mono text-xl">{coup.perte}</span>
@@ -251,17 +268,7 @@ export const CoupDeWarhammer: React.FC<{
                     )}
 
                     {coup?.suite && pvAvant !== undefined && (
-                        <div data-suite-warhammer className="flex flex-col gap-1 text-sm">
-                            <span>{defenseur.nom} : <span className="font-mono font-black">{pvAvant} → {coup.suite.restants}</span> Points de Blessure
-                                {coup.suite.aTerre && <strong className="text-etat-danger"> — À Terre</strong>}</span>
-                            <div aria-hidden className="flex h-4 overflow-hidden rounded border border-app-border">
-                                <div className="bg-etat-succes" style={{ width: part(coup.suite.restants) }} />
-                                <div className="text-etat-danger" style={{
-                                    width: part(pvAvant - coup.suite.restants),
-                                    backgroundImage: 'repeating-linear-gradient(135deg, currentColor 0 4px, transparent 4px 8px)',
-                                }} />
-                            </div>
-                        </div>
+                        <SuiteDesPoints nom={defenseur.nom} avant={pvAvant} suite={coup.suite} max={cible?.hpMax} />
                     )}
                     {!cible && coup && <p className="text-xs text-app-text/60">{defenseur.nom} n’est pas sur le plateau : retirer ces points à la main.</p>}
                     {cible && pvAvant === undefined && <p className="text-xs text-app-text/60">Les Points de Blessure de {defenseur.nom} ne se lisent pas : les retirer à la main.</p>}
@@ -285,7 +292,7 @@ export const CoupDeWarhammer: React.FC<{
 
             {doubleDAttaque === 'critique' && (
                 <Tirage titre="Coup Critique" bouton="Tirer la Blessure critique" consigner={consigner} tirer={tirerUnCritique(zone)}
-                    texte={`${deuxChiffres(de)} réussi : ${defenseur.nom} reçoit une Blessure critique, ${libelleDeLaZone(zone).toLowerCase()}${touche ? '' : ', même s’il l’emporte'}.`}>
+                    texte={`${deuxChiffres(de)} réussi : ${defenseur.nom} reçoit une Blessure critique, ${libelleDeZone(zone).toLowerCase()}${touche ? '' : ', même s’il l’emporte'}.`}>
                     {tir && atouts.has('empaleuse') && (
                         <p className="text-xs text-app-text/70">Empaleuse : la munition reste logée, et empêche de guérir 1 Blessure tant qu’elle n’est pas retirée (p. 298).</p>
                     )}

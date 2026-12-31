@@ -171,6 +171,27 @@ Le Sort part si le Test réussit **et** si le DR atteint le NI (p. 234). Sous le
 - **Un double raté** est une Imparfaite Mineure. Un 8 aux unités près d'une Influence corruptrice en est une aussi ; avec un double, c'est une Majeure.
 - **« Tirer le tableau »** affiche la ligne. Tu appliques l'effet. Un composant annule une Mineure et ramène une Majeure à une Mineure.
 
+### Les Dégâts d'un Projectile magique
+
+![Le Carreau de Konrad sur un Pillard : la zone, le calcul, « Porter le coup »](captures/jeu-warhammer-projectile.jpg)
+
+Quand le Sort part, le bloc **Dégâts du Sort** paraît sous le résultat, au poste. Il s'ouvre seul si les **Effets** de la fiche disent
+« Projectile magique » ou « Dégâts +4 ». Sinon, touche « Ce Sort inflige des Dégâts… ».
+
+1. **Cible du Sort** : celle choisie avant de lancer, ou une autre.
+2. **Zone** : le dé de Langue (Magick) inversé (p. 236). Elle se change.
+3. **Dégâts** : ceux du Sort, plus le DR, plus le Bonus de Force Mentale. L'Endurance et l'armure les réduisent. Si la fiche ne donne pas de
+   nombre (« égaux à votre Bonus de Force Mentale »), saisis les Dégâts du Sort.
+4. **« PA ignorés »** et **« Ignore le Bonus d'Endurance »** : remplis d'après les Effets, à corriger selon le Domaine.
+5. **« Porter le coup »** écrit les Points de Blessure et l'Avantage : + 1 au lanceur (p. 164), 0 à la cible.
+
+- **Plusieurs cibles** : « Toucher une autre cible » garde le même dé et la même zone. Le lanceur ne gagne qu'un Avantage par Sort.
+- **Sort de contact** (portée « Contact » ou « Toucher ») : GM-OS demande d'abord un Corps à corps (Bagarre) opposé, dont le dé donne la
+  zone. Joué à la table, touche « Déjà touché ».
+- **Incantation Critique** : si « Blessure critique » est choisie, elle se tire sur la zone du Sort.
+- **Lancé sur la tablette** : le journal dit les Dégâts et la zone. Pour porter le coup, saisis le dé du joueur dans « Dé déjà lancé ». Si
+  le Sort était focalisé, fais-le avant que le joueur dépense l'énergie.
+
 ### Focaliser
 
 ![Un Round de Focalisation, et le Test de Calme d'un sorcier interrompu](captures/jeu-warhammer-focalisation.jpg)
@@ -201,7 +222,7 @@ de son côté. Un nom long dans les lignes libres est coupé à l'affichage, pas
 
 ## Ce qui n'est pas automatique
 
-- Les Dégâts d'un Projectile magique : le Sort se lance, le coup se porte encore à la main.
+- Un double au Corps à corps (Bagarre) d'un Sort de contact : le Critique ou la Maladresse se règle à la main.
 - La durée d'un Sort en cours, et le Round d'attente après une Focalisation.
 - Les effets des Sorts, des Incantations Imparfaites, des prières, de la Colère des dieux, des Blessures critiques, des Maladresses et des mutations.
 - Le métal d'une armure : contre une arme Perforante, « PA sans métal » dit la part de cuir.

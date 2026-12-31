@@ -82,9 +82,9 @@ tables, pilote 2.1.0, carte au poste et sur la tablette, Sombre Pacte.
 
 **Premier geste** : l'essai de David. Réimporter `Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver` avec « Remplacer », exposer un
 personnage, tirer une mutation, accepter un Sombre Pacte sur une tablette, dire une prière (ligne libre « Prière »), puis focaliser et lancer un Sort (lignes « Langue
-(Magick) » et « Focalisation », un Sort avec son NI). Le lot B, les
-prières, est livré aussi (T5 à T7) : bloc de la prière au poste et sur la tablette, Colère des dieux tirée au poste. T8 à T10, les
-règles de la magie, leurs deux tables et le bloc du Sort, sont livrés ; ensuite T11, le Projectile magique jusqu'à « Porter le coup ».
+(Magick) » et « Focalisation », un Sort avec son NI et « Projectile magique, Dégâts +4 » dans ses Effets), et porter le coup. Le lot B, les
+prières, est livré aussi (T5 à T7) : bloc de la prière au poste et sur la tablette, Colère des dieux tirée au poste. Le lot C, la
+magie, est livré (T8 à T11), Projectile magique compris ; ensuite T12, les silhouettes des créatures, premier geste du lot D.
 
 À ne pas repayer :
 
@@ -94,6 +94,7 @@ règles de la magie, leurs deux tables et le bloc du Sort, sont livrés ; ensuit
 - `sr-only` posé sur un `th` le sort du tableau et décale l'en-tête d'une colonne : le mettre sur un `span` dedans. Aucun essai ne le voyait, la capture oui.
 - L'éditeur de fiche réécrit toute la fiche depuis sa dernière lecture (`CharacterSheetEditor.tsx`) : deux `ecrireSurLaFiche` dans le
   même geste perdent la première. Réunir les champs en une écriture, et essayer avec un `setValeurs({ ...valeurs, ...maj })`.
+- En JavaScript, `\b` ne voit pas les lettres accentuées : `\bépée\b` ne trouve jamais « épée ». Écrire `(?<!\p{L})…(?!\p{L})` avec le drapeau `u`.
 - Une seconde tablette dans un essai veut son propre contexte de navigateur : une page de plus garde l'identité de la première.
 
 ## Reprendre

@@ -1,5 +1,5 @@
 import { atoutsEnVigueur, lireLesAtouts, type ArmeDuTest, type TraitsDArme } from '../../dice/systemes/atoutsDeWarhammer';
-import { ZONES_DE_WARHAMMER, armureContreLArme, degatsDuCoup, effetsSurLesDegats, perdreLesPoints, perteDeBlessures, type SuiteDeLaPerte, type ZoneDeWarhammer } from '../../dice/systemes/degatsDeWarhammer';
+import { armureContreLArme, degatsDuCoup, effetsSurLesDegats, perdreLesPoints, perteDeBlessures, type SuiteDeLaPerte, type ZoneDeWarhammer } from '../../dice/systemes/degatsDeWarhammer';
 import { etatsPortes, nommerLEtat } from '../../dice/systemes/etatsDeWarhammer';
 import { jugerLeCamp, type CampDeWarhammer, type NatureDuTest } from '../../dice/systemes/jetDeWarhammer';
 import { bonusDeCaracteristique, opposerLesTests, type OptionsDeWarhammer, type TestDeWarhammer } from '../../dice/systemes/warhammer';
@@ -33,8 +33,6 @@ const nombre = (brut: unknown): number => {
     const n = Number(String(brut ?? '').trim().replace('−', '-') || 0);
     return Number.isFinite(n) ? Math.trunc(n) : 0;
 };
-
-export const libelleDeLaZone = (zone: ZoneDeWarhammer): string => ZONES_DE_WARHAMMER.find(z => z.cle === zone)?.label ?? zone;
 
 export interface DegatsDArme {
     total: number;
@@ -117,7 +115,7 @@ export interface CoupDeWarhammer {
     bonusDEndurance: number;
     /** Les PA qui comptent contre cette arme. */
     armure: number;
-    /** Ceux de la fiche, quand l'arme en change le compte. */
+    /** Ceux de la fiche, quand l'arme ou le Sort en change le compte. */
     armureDeLaFiche?: number;
     /** Dévastatrice : le dé des unités a remplacé un DR plus bas. */
     uniteALaPlaceDuDR?: number;
@@ -128,7 +126,7 @@ export interface CoupDeWarhammer {
     suite?: SuiteDeLaPerte;
 }
 
-export function compterLeCoup({ regle, degatsDArme, dr, zone, valeursDeLaCible, pointsDeBlessure, arme, de = 0, charge, sansMetal }: {
+export function compterLeCoup({ regle, degatsDArme, dr, zone, valeursDeLaCible, pointsDeBlessure, arme, de = 0, charge, sansMetal, ignore }: {
     regle: RegleDesBlessuresDeWarhammer;
     degatsDArme: number;
     /** Le DR final d'un Test opposé, ou celui du tir. */
@@ -143,12 +141,14 @@ export function compterLeCoup({ regle, degatsDArme, dr, zone, valeursDeLaCible, 
     charge?: boolean;
     /** Les PA de la zone qui ne viennent pas du métal (Perforante, p. 298). */
     sansMetal?: number;
+    /** Ce qu'un Sort ignore (p. 240-257) : des PA de la zone, le Bonus d'Endurance. */
+    ignore?: { armure?: number; endurance?: boolean };
 }): CoupDeWarhammer {
     const champ = regle.armures?.[zone];
-    const bonusDEndurance = bonusDeCaracteristique(nombre(valeursDeLaCible[regle.endurance]));
+    const bonusDEndurance = ignore?.endurance ? 0 : bonusDeCaracteristique(nombre(valeursDeLaCible[regle.endurance]));
     const armureDeLaFiche = champ ? Math.max(0, nombre(valeursDeLaCible[champ])) : 0;
     const atouts = atoutsEnVigueur(arme);
-    const armure = armureContreLArme(armureDeLaFiche, atouts, sansMetal);
+    const armure = Math.max(0, armureContreLArme(armureDeLaFiche, atouts, sansMetal) - Math.max(0, ignore?.armure ?? 0));
     const effets = effetsSurLesDegats(atouts, { de, dr, charge });
     const degats = degatsDuCoup(degatsDArme, effets.dr) + effets.percutante;
     const perte = perteDeBlessures({ degats, bonusDEndurance, armure, inoffensive: atouts.has('inoffensive') });

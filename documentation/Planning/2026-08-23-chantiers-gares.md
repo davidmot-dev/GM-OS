@@ -18376,14 +18376,17 @@ David : *« oui, commite et pousse production et ensuite commence les trois roug
   les deux tableaux, « Interrompu… ». Le total focalisé s'écrit en lançant ; l'énergie ne se dépense que sur un geste. **Vérifié** :
   suite complète (14 050 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0, `tsc -b`, ESLint.
   Vraie tablette non essayée.
-- **Reste** : l'essai de David (réimporter la 2.1.0 avec **Remplacer**), puis T11 et le lot D, chacun après sa question
+- **T11, le Projectile magique (31/12)** : `projectileDeWarhammer.ts` lit les Dégâts dans les Effets du Sort ; `ProjectileWarhammer.tsx` donne au
+  poste la zone, le calcul, « Porter le coup », les autres cibles et le contact d'un Sort de contact (p. 236). `compterLeCoup` accepte ce qu'un Sort
+  ignore (`ignore`). La tablette et le journal disent les Dégâts et la zone, sans rien de la cible. **Vérifié** : suite complète (14 081 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
+- **Reste** : l'essai de David (réimporter la 2.1.0 avec **Remplacer**), puis le lot D, chaque tâche après sa question
   « GM-OS tourne-t-il ? ».
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : lot A, la Corruption, livré (T1 à T4 sur 16 : règles, pilote 2.1.0, maquettes, carte au poste et sur la tablette), à essayer par David ; lot B, les prières, livré (T5 à T7), à essayer aussi ; lot C, la magie : règles et bloc du Sort livrés (T8 à T10), à essayer aussi, reste le Projectile magique — 31/12/2026 | David : réimporter la 2.1.0 avec Remplacer, exposer un PJ, accepter un Sombre Pacte, dire une prière, focaliser puis lancer un Sort. Puis T11, le Projectile magique | Essai de David |
+| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : lot A, la Corruption, livré (T1 à T4 sur 16 : règles, pilote 2.1.0, maquettes, carte au poste et sur la tablette), à essayer par David ; lot B, les prières, livré (T5 à T7), à essayer aussi ; lot C, la magie, livré (T8 à T11), à essayer aussi ; reste le lot D, le combat particulier — 31/12/2026 | David : réimporter la 2.1.0 avec Remplacer, exposer un PJ, accepter un Sombre Pacte, dire une prière, focaliser puis lancer un Sort, porter le coup d'un Projectile magique. Puis T12, les silhouettes | Essai de David |
 | 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; Blessures d'un PNJ et barre de santé corrigées (§ 1 bis), essayées par David — 31/12/2026 | Dérouler le cahier à la table : MAT, LIM, ARME-06 et une vraie tablette | Aucun blocage |
 | 322 | **Warhammer : thème, bannière, identité et fiche PJ** | §387 ; ✅ quatre livrables construits et contrôlés, fiche deux pages/393 clés, thème 0/0 — 31/12/2026 | Examiner la galerie ; fiche intégrée et reliée par T9 (§ 386) | Aucun blocage pour la livraison graphique |
 | 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves), T8 (les Atouts et Défauts d'arme) et T9 (pilote 2.0.0, fiche HTML reliée, manuel, guide des joueurs) livrés ; ✅ clos, essayé par David — 31/12/2026 | Second chantier : magie, prières, Corruption | Aucun blocage |

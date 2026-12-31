@@ -7,6 +7,7 @@ import {
 } from '../../../dice/systemes/magieDeWarhammer';
 import { direLIncantation, direLaGravite, direLesCauses, type IssueDuSort, type ReglageDuSort, type SortDuLancer } from '../../../dice/systemes/sortAuJetDeWarhammer';
 import { direLeDR } from '../../../dice/systemes/jetDeWarhammer';
+import { direLeProjectile } from '../../../dice/systemes/projectileDeWarhammer';
 import { TABLES_IMPARFAITES } from '../../../dice/systemes/tablesDeWarhammer';
 import { jugerLeTest, type OptionsDeWarhammer, type TestDeWarhammer } from '../../../dice/systemes/warhammer';
 import { AmeliorationsWarhammer } from './AmeliorationsWarhammer';
@@ -202,7 +203,7 @@ export const ChoixDuSort: React.FC<{
 };
 
 export const SuitesDuSort: React.FC<Tirer & {
-    sort: SortDuLancer & { choix?: ChoixDuCritique; depensee?: boolean };
+    sort: SortDuLancer & { choix?: ChoixDuCritique; depensee?: boolean; coupPorte?: boolean };
     test: TestDeWarhammer;
     /** `null` : le dé du Contre-sort manque encore. */
     issue: IssueDuSort | null;
@@ -234,7 +235,7 @@ export const SuitesDuSort: React.FC<Tirer & {
                     <span className="flex flex-wrap items-center gap-3"><Etiquette ton="succes">Incantation Critique</Etiquette><span className="text-xs">Un effet au choix (p. 234).</span></span>
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                         {CHOIX_DU_CRITIQUE.map(c => (
-                            <button key={c.cle} type="button" aria-pressed={sort.choix === c.cle} disabled={sort.depensee} onClick={() => choisir(c.cle)}
+                            <button key={c.cle} type="button" aria-pressed={sort.choix === c.cle} disabled={sort.depensee || sort.coupPorte} onClick={() => choisir(c.cle)}
                                 className={`flex min-h-[44px] flex-col gap-1 rounded-lg border p-2 text-left text-xs disabled:opacity-60 ${focus} ${
                                     sort.choix === c.cle ? 'border-accent bg-accent text-app-on-accent' : 'border-app-border/40 bg-app-bg/60 hover:border-accent/60'}`}>
                                 <span className="font-black">{c.cle === 'blessure-critique' ? 'Blessure critique' : c.label}</span><span>{c.aide}</span>
@@ -242,6 +243,11 @@ export const SuitesDuSort: React.FC<Tirer & {
                         ))}
                     </div>
                 </div>
+            )}
+            {joueur && incantation?.lance && typeof sort.projectile?.degats === 'number' && (
+                <p data-projectile-du-joueur className="text-center text-sm">
+                    {direLeProjectile({ ...sort, degats: sort.projectile.degats, dr: incantation.dr, de: test.de })}, avant l’Endurance et l’armure de la cible. Le meneur les applique.
+                </p>
             )}
             {!!incantation?.ameliorations && <AmeliorationsWarhammer total={incantation.ameliorations} lignes={lignes} joueur={joueur} retenir={t => consigner(`${sort.nom} · améliorations`, t)} />}
             {imparfaite?.gravite && (joueur ? (
