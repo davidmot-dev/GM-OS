@@ -688,6 +688,10 @@ interface CombatState {
     reglerLAvantage: (combatantId: string, points: number) => void;
     /** Le Round `round` est réglé : ceux que David a cochés perdent 1 point d'Avantage (C17). */
     cloreLeRoundDeWarhammer: (round: number, perdants: readonly string[]) => void;
+    /** **L'Empoignade de Warhammer** (T13, 01/01/2027, p. 163) : ces deux-là se tiennent ; un lien précédent tombe. */
+    empoigner: (a: string, b: string) => void;
+    /** Il n'est plus Empoigné, ni celui qui le tenait. Les États Empêtré restent : David les retire. */
+    finirLEmpoignade: (combatantId: string) => void;
     /**
      * Le personnage de ce combattant vient de devenir PJ, ou PNJ (§ 268) : son genre, son lien et
      * son camp suivent (`logic/genreDuCombattant.ts`). N'appelle pas `syncCombatantToSession` : la
@@ -1987,6 +1991,31 @@ export const useCombatStore = create<CombatState>()(
                         ...c.warhammer, regleAuRound: round,
                         avantage: Math.max(0, (c.warhammer?.avantage ?? 0) - (perdants.includes(c.id) ? 1 : 0)),
                     } })),
+                }));
+                get().broadcastSync();
+            },
+
+            empoigner: (a, b) => {
+                if (a === b || ![a, b].every(id => get().combatants.some(c => c.id === id))) return;
+                get().finirLEmpoignade(a);
+                get().finirLEmpoignade(b);
+                set(s => ({
+                    combatants: s.combatants.map(c => (c.id === a || c.id === b
+                        ? { ...c, warhammer: { ...c.warhammer, avantage: c.warhammer?.avantage ?? 0, empoigneAvec: c.id === a ? b : a } } : c)),
+                }));
+                get().broadcastSync();
+            },
+
+            finirLEmpoignade: (combatantId) => {
+                const concerne = (c: Combatant) => !!c.warhammer?.empoigneAvec && [c.id, c.warhammer.empoigneAvec].includes(combatantId);
+                if (!get().combatants.some(concerne)) return;
+                set(s => ({
+                    combatants: s.combatants.map(c => {
+                        if (!concerne(c)) return c;
+                        const reste = { ...c.warhammer!, avantage: c.warhammer!.avantage };
+                        delete reste.empoigneAvec;
+                        return { ...c, warhammer: reste };
+                    }),
                 }));
                 get().broadcastSync();
             },

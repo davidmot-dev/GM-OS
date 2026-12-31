@@ -19,7 +19,7 @@ import {
 import { useSessionOSStore } from '../../useSessionOSStore';
 import {
     ADVERSAIRE_SAISI, SANS_ADVERSAIRE, adversairesDeWarhammer, armeDeLAdversaire, avantageAuPlateau, avantageDeLAdversaire, campDeLAdversaire, faceA,
-    testsDeLAdversaire, type ReglageDeLAdversaire,
+    malusDeLAdversaire, testsDeLAdversaire, type ReglageDeLAdversaire,
 } from './adversairesDeWarhammer';
 
 /**
@@ -260,7 +260,7 @@ export const AdversaireWarhammer: React.FC<{
     const camp = campDeLAdversaire(regle, reglage, adversaire, sections, sonArme.arme);
     const avantage = avantageDeLAdversaire(regle, reglage, adversaire);
     const etats = adversaire?.etats ?? [];
-    const malus = malusDesEtats(etats);
+    const malus = malusDeLAdversaire(reglage, etats);
     const choisir = (cle: string) => {
         // Un autre adversaire repart de zéro : garder la difficulté du précédent fausserait son Test.
         const nouveau = tous.find(a => a.cle === cle);

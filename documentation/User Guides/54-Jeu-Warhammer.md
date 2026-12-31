@@ -82,6 +82,36 @@ ligne. **Rien ne s'écrit avant « Porter le coup ».** La zone et l'arme se cha
   « Conseil tactique »** mesure la distance et donne ce nombre ; au panneau du Test, la Difficulté se
   choisit à la main.
 
+### L'Empoignade
+
+![Greta empoigne le Pillard au lieu de le blesser](captures/jeu-warhammer-empoignade-declaree.jpg)
+
+Au Corps à corps, contre un combattant du plateau, **Préparer** demande ce que fait l'attaque si elle touche (p. 163).
+
+1. Choisis **Empoigner** avant de lancer. L'attaque se fait à mains nues.
+2. Gagnée, elle n'inflige aucun Dégât. Le bouton **Empoigner** rend la cible Empêtrée et note que les deux se tiennent.
+3. Au tour d'un Empoigné, ouvre son panneau : **Composer** propose la suite.
+
+![Au tour de Greta : rompre, ou Force contre Force](captures/jeu-warhammer-empoignade-tour.jpg)
+
+- **Rompre l'Empoignade**, sans Test, s'il a plus d'Avantage que l'autre. À égalité, le bouton ne paraît pas.
+- **Force contre Force** prépare le Test opposé. L'Avantage et l'État Empêtré comptent déjà.
+
+![Greta l'emporte : faire mal, empêtrer davantage ou se défaire](captures/jeu-warhammer-empoignade-force.jpg)
+
+Celui qui gagne choisit une suite, et **Appliquer** l'écrit :
+
+- **Faire mal** : Bonus de Force + DR, à la zone de son dé de Force. L'armure ne compte pas, l'Endurance si.
+- **Empêtrer davantage** : un État Empêtré de plus à l'autre.
+- **Se défaire** : un État Empêtré de moins, et un de plus par DR.
+
+Celui qui perd n'obtient rien, et l'autre gagne 1 Avantage.
+
+**Un tiers qui frappe un Empoigné** a son bonus proposé sous **Situation** : + 20 contre celui qui a le moins d'Avantage, + 10 contre l'autre.
+À égalité, le livre ne dit rien : c'est + 10 contre chacun. Un clic éteint le bonus.
+
+Sur le plateau, chaque carte dit « Empoigné avec… ». **Fin de l'Empoignade** y met fin pour les deux ; les États Empêtré se retirent à part.
+
 ### Un loup, un serpent, une araignée
 
 ![Le Carreau de Konrad sur un loup : la patte avant droite](captures/jeu-warhammer-silhouette.jpg)
@@ -240,5 +270,6 @@ de son côté. Un nom long dans les lignes libres est coupé à l'affichage, pas
 - La durée d'un Sort en cours, et le Round d'attente après une Focalisation.
 - Les effets des Sorts, des Incantations Imparfaites, des prières, de la Colère des dieux, des Blessures critiques, des Maladresses et des mutations.
 - La Localisation d'une créature de deux Tailles de plus : GM-OS lit le dé, tu choisis la zone.
+- La fin d'une Empoignade, hors rupture : « Fin de l'Empoignade », sur la carte. Un autre Test que la Force (Charme, Commandement…) se choisit à la main.
 - Le métal d'une armure : contre une arme Perforante, « PA sans métal » dit la part de cuir.
 - Les Augmentations par carrière et l'expérience.

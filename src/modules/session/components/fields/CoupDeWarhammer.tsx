@@ -5,6 +5,8 @@ import {
     type AvantageDesCamps, type CoupDeWarhammer as Coup, type IssueDuCoup, type RegleDesBlessuresDeWarhammer,
 } from '../../../combat/logic/coupsDeWarhammer';
 import { valeursDuCombattant } from '../../../combat/ficheDesCombattants';
+import { changerLEmpetrement } from '../../../combat/changerLEmpetrement';
+import { niveauDEmpetre } from '../../../combat/logic/empoignadeDeWarhammer';
 import { pointsDeBlessure, porterUnCoupDeWarhammer } from '../../../combat/porterUnCoupDeWarhammer';
 import { useCombatStore } from '../../../combat/useCombatStore';
 import { ATOUTS_DE_WARHAMMER, atoutsEnVigueur, type ArmeDuTest } from '../../../dice/systemes/atoutsDeWarhammer';
@@ -56,7 +58,7 @@ export const SuiteDesPoints: React.FC<{ nom: string; avant: number; suite: Suite
 };
 
 /** Ce que le geste de David a fait, gardé tel quel : le plateau, lui, a bougé. */
-interface Applique { avant: AvantageDesCamps; pvAvant?: number; coup?: Coup }
+interface Applique { avant: AvantageDesCamps; pvAvant?: number; coup?: Coup; empetre?: number }
 
 export const CoupDeWarhammer: React.FC<{
     issue: IssueDuCoup;
@@ -66,7 +68,9 @@ export const CoupDeWarhammer: React.FC<{
     surApplication: () => void;
     /** David corrige l'arme de l'attaquant : le Test se rejuge, le même dé en main (T8). */
     changerLArme: (arme: ArmeDuTest | undefined) => void;
-}> = ({ issue, d100, consigner, surApplication, changerLArme }) => {
+    /** L'Empoignade a été déclarée avant le jet (T13, p. 163) : gagnée, elle remplace les Dégâts. */
+    empoignade?: boolean;
+}> = ({ issue, d100, consigner, surApplication, changerLArme, empoignade = false }) => {
     const { attaquant, defenseur, vainqueur, dr } = issue;
     const plateau = useCombatStore(s => s.combatants);
     const regle: RegleDesBlessuresDeWarhammer | undefined = useSessionOSStore(s => s.getActiveDriver()?.combat?.blessuresWarhammer);
@@ -126,7 +130,9 @@ export const CoupDeWarhammer: React.FC<{
 
     const touche = vainqueur === 'attaquant';
     const pvAvant = applique ? applique.pvAvant : cible ? pointsDeBlessure(cible) : undefined;
-    const coup = applique ? applique.coup : touche && regle && degatsDArme !== null
+    const empoigne = empoignade && touche && !!porteur && !!cible;
+    const empetre = applique?.empetre ?? niveauDEmpetre(cible?.statuses);
+    const coup = applique ? applique.coup : touche && !empoigne && regle && degatsDArme !== null
         ? compterLeCoup({ regle, degatsDArme, dr, zone, valeursDeLaCible, arme: armeDAttaque, de, charge, sansMetal, ...(pvAvant === undefined ? {} : { pointsDeBlessure: pvAvant }) }) : undefined;
 
     const avant = applique?.avant ?? { premier: porteur?.warhammer?.avantage ?? 0, second: cible?.warhammer?.avantage ?? 0 };
@@ -147,11 +153,16 @@ export const CoupDeWarhammer: React.FC<{
                     + `${coup.percutante ? ` + ${coup.percutante} (Percutante)` : ''} = ${coup.degats}, moins ${coup.bonusDEndurance} d’Endurance et ${coup.armure} d’armure`,
             });
         }
+        if (empoigne) {
+            useCombatStore.getState().empoigner(porteur.id, cible.id);
+            changerLEmpetrement(cible.id, empetre + 1);
+            consigner('Empoignade', `${attaquant.nom} et ${defenseur.nom} sont Empoignés. ${defenseur.nom} : Empêtré ${empetre} → ${empetre + 1}.`);
+        }
         // Le coup d'abord : la perte met l'Avantage de la cible à 0 d'elle-même ; puis le gain de l'attaquant.
         const { reglerLAvantage } = useCombatStore.getState();
         if (porteur) reglerLAvantage(porteur.id, apres.premier);
         if (cible) reglerLAvantage(cible.id, apres.second);
-        setApplique({ avant, ...(pvAvant === undefined ? {} : { pvAvant }), ...(peutPorter ? { coup } : {}) });
+        setApplique({ avant, ...(pvAvant === undefined ? {} : { pvAvant }), ...(peutPorter ? { coup } : {}), ...(empoigne ? { empetre } : {}) });
         surApplication();
     };
 
@@ -195,11 +206,19 @@ export const CoupDeWarhammer: React.FC<{
             {vainqueur === null && !defenseur.jugement && <p className="text-sm text-app-text/70">Attaque manquée : aucun coup à porter.</p>}
             {/* L'arme corrigée peut faire perdre l'attaque : elle doit rester corrigeable. */}
             {!touche && corrigee && !applique && choixDeLArme}
+            {empoigne && (
+                <div data-empoignade-gagnee className="flex flex-col gap-2 border-l-4 border-accent pl-4 text-sm">
+                    <span><Etiquette ton="accent">Empoignade</Etiquette></span>
+                    <span>Aucun Dégât.</span>
+                    <span>{attaquant.nom} et {defenseur.nom} sont Empoignés.</span>
+                    <span>{defenseur.nom} : Empêtré <span className="font-mono">{empetre} → {empetre + 1}</span></span>
+                </div>
+            )}
             {touche && !regle && (
                 <p className="text-sm text-app-text/70">Le pilote ne dit pas où lire l’Endurance et l’armure : le coup se compte à la main.</p>
             )}
 
-            {touche && regle && (
+            {touche && regle && !empoigne && (
                 <>
                     <div className="flex flex-wrap items-start gap-5">
                         <DessinDeLaZone zone={zone} silhouette={silhouette} />
@@ -264,16 +283,16 @@ export const CoupDeWarhammer: React.FC<{
                 </>
             )}
 
-            {applique ? <p role="status" className="text-right text-sm font-bold text-etat-succes">{applique.coup ? (applique.coup.perte ? 'Le coup est porté.' : 'Le coup ne blesse pas.') : 'L’Avantage est réglé.'}</p>
+            {applique ? <p role="status" className="text-right text-sm font-bold text-etat-succes">{applique.empetre !== undefined ? 'L’Empoignade est posée.' : applique.coup ? (applique.coup.perte ? 'Le coup est porté.' : 'Le coup ne blesse pas.') : 'L’Avantage est réglé.'}</p>
                 : ignore ? (
                     <div className="flex items-center justify-end gap-3 text-sm text-app-text/70">
-                        Rien n’est appliqué.<Bouton cibleTactile onClick={() => setIgnore(false)}>Revenir au coup</Bouton>
+                        Rien n’est appliqué.<Bouton cibleTactile onClick={() => setIgnore(false)}>{empoigne ? 'Revenir à l’Empoignade' : 'Revenir au coup'}</Bouton>
                     </div>
                 ) : (peutPorter || mouvements.length > 0) && (
                     <div className="flex flex-wrap justify-end gap-3">
                         <Bouton cibleTactile onClick={() => setIgnore(true)}>Ne rien appliquer</Bouton>
                         {/* Un coup touché dont l'arme manque ne se réduit pas à son Avantage : David choisit l'arme d'abord. */}
-                        {touche && cible && regle && pvAvant !== undefined
+                        {empoigne ? <Bouton variante="accent" cibleTactile onClick={appliquer}>Empoigner</Bouton> : touche && cible && regle && pvAvant !== undefined
                             ? <Bouton variante="danger" cibleTactile disabled={!coup} onClick={appliquer}>Porter le coup</Bouton>
                             : <Bouton variante="accent" cibleTactile onClick={appliquer}>Appliquer l’Avantage</Bouton>}
                     </div>

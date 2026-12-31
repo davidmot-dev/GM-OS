@@ -163,7 +163,12 @@ const sansCesClefs = (objet: object, clefs: ReadonlySet<string>): Record<string,
     Object.fromEntries(Object.entries(objet).filter(([cle]) => !clefs.has(cle)));
 
 function sansLaFicheAdverse(c: unknown): unknown {
-    if (!c || typeof c !== 'object' || (c as CombattantLu).isPlayer) return c;
+    if (!c || typeof c !== 'object') return c;
+    if ((c as CombattantLu).isPlayer) {
+        // Warhammer : qui tient ce personnage peut être un adversaire caché ; aucun écran de joueur ne le lit.
+        const { warhammer } = c as { warhammer?: { empoigneAvec?: string } };
+        return warhammer?.empoigneAvec ? { ...c, warhammer: sansCesClefs(warhammer, new Set(['empoigneAvec'])) } : c;
+    }
     const reste = sansCesClefs(c, FICHE_DU_COMBATTANT);
     // Horloge, cases, blessures : l'écran d'initiative les montre. Des points de vie, il ne dit rien (`abregerLaSante`).
     if ((reste.healthSystem as { type?: unknown } | undefined)?.type === 'hp') delete reste.healthSystem;

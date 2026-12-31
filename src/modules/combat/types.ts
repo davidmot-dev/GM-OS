@@ -113,8 +113,11 @@ export interface Combatant {
      * **L'Avantage de Warhammer** (T6, 30/12/2026, p. 164) : ses points, le dernier Round où il en a
      * gagné, et le dernier Round dont la fin est réglée. Écrit par `reglerLAvantage` et
      * `cloreLeRoundDeWarhammer` seulement ; il vit sur le plateau et finit avec le combat.
+     *
+     * `empoigneAvec` (T13, 01/01/2027, p. 163) : l'autre Empoigné, écrit par `empoigner` et
+     * `finirLEmpoignade`. Le lien ne vaut que réciproque : le lire par `logic/empoignadeDeWarhammer.ts`.
      */
-    warhammer?: { avantage: number; gagneAuRound?: number; regleAuRound?: number };
+    warhammer?: { avantage: number; gagneAuRound?: number; regleAuRound?: number; empoigneAvec?: string };
     /**
      * **Un être désincarné** — l'esprit de RuneQuest (registre § 315, 04/12/2026,
      * `logic/espritDeRuneQuest.ts`) : un POU, un CHA, des PM, **ni points de vie ni

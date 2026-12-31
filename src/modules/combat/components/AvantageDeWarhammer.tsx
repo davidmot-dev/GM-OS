@@ -2,6 +2,8 @@ import React from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { BORNES_DU_CHOIX } from '../../dice/systemes/jetDeWarhammer';
 import { etatsPortes, malusDeLEtat, malusDesEtats, nommerLEtat } from '../../dice/systemes/etatsDeWarhammer';
+import { Bouton, Etiquette } from '../../../components/socle';
+import { empoigneAvec } from '../logic/empoignadeDeWarhammer';
 import type { Combatant } from '../types';
 import { useCombatStore } from '../useCombatStore';
 
@@ -15,6 +17,8 @@ const bouton = 'flex min-h-[44px] min-w-[44px] items-center justify-center round
 export const AvantageDeWarhammer: React.FC<{ combattant: Combatant }> = ({ combattant }) => {
     const round = useCombatStore(s => s.round);
     const regler = useCombatStore(s => s.reglerLAvantage);
+    const finir = useCombatStore(s => s.finirLEmpoignade);
+    const autre = useCombatStore(s => empoigneAvec(s.combatants, combattant.id));
     const avantage = combattant.warhammer?.avantage ?? 0;
     const etats = etatsPortes(combattant.statuses).filter(e => e.malus);
     const pire = malusDesEtats(etats);
@@ -27,6 +31,13 @@ export const AvantageDeWarhammer: React.FC<{ combattant: Combatant }> = ({ comba
             {avantage > 0 && (
                 <span className="text-ui-11 text-app-text/60">
                     + {10 * avantage} en combat et en psychologie{combattant.warhammer?.gagneAuRound === round ? ' · gagné ce Round' : ''}
+                </span>
+            )}
+            {autre && (
+                <span data-empoigne className="flex basis-full flex-wrap items-center gap-2">
+                    <Etiquette ton="accent">Empoigné avec {autre.name}</Etiquette>
+                    {/* David seul dit quand elle cesse (T13) : les États Empêtré se retirent à part. */}
+                    <Bouton cibleTactile onClick={() => finir(combattant.id)}>Fin de l’Empoignade</Bouton>
                 </span>
             )}
             {etats.length > 0 && (

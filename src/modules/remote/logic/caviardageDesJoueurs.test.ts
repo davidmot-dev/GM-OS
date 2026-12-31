@@ -163,11 +163,13 @@ describe('le combat de la table', () => {
 
     it('l’Avantage de Warhammer : celui d’un PJ se voit, celui d’un adversaire reste au meneur (30/12/2026)', () => {
         const plateau = [
-            { id: 'salundra', isPlayer: true, statuses: [], warhammer: { avantage: 2 } },
+            { id: 'salundra', isPlayer: true, statuses: [], warhammer: { avantage: 2, empoigneAvec: 'garde' } },
             { id: 'garde', isPlayer: false, statuses: [], warhammer: { avantage: 1 } },
         ];
         const table = caviarderPourLesJoueurs({ combat: { combatants: plateau, currentTurnIdx: 1 } }).combat;
         expect(table.combatants[0]).toHaveProperty('warhammer.avantage', 2);
+        // T13 : qui le tient peut être un adversaire caché.
+        expect(table.combatants[0]).not.toHaveProperty('warhammer.empoigneAvec');
         expect(table.combatants[1]).not.toHaveProperty('warhammer');
         expect(table.currentTurnIdx).toBe(1);
         expect(plateau[1]).toHaveProperty('warhammer.avantage', 1);

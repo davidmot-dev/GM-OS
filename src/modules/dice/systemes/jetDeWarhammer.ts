@@ -130,6 +130,15 @@ export function lAvantageAide(regle: RegleDeWarhammer, champ: string | undefined
         || natureDeLaMagie(regle, champ, valeurs) === 'incantation');
 }
 
+/**
+ * Un modificateur que le plateau propose et que le meneur peut éteindre (T13) : frapper un Empoigné. Il se
+ * combine aux difficultés, sous le même plafond (p. 162).
+ */
+export interface SituationDeWarhammer {
+    libelle: string;
+    points: number;
+}
+
 /** Ce que le meneur ou le joueur règle avant de lancer. */
 export interface ChoixDeWarhammer {
     /** Vide : Intermédiaire (+0). Plusieurs se combinent, entre −30 et +60 (p. 162). */
@@ -144,6 +153,7 @@ export interface ChoixDeWarhammer {
     etats?: number;
     /** L'arme d'un Test de combat (T8) : ses Atouts et Défauts peuvent changer la valeur ou le DR. */
     arme?: ArmeDuTest;
+    situations?: SituationDeWarhammer[];
 }
 
 export const CHOIX_DE_WARHAMMER: ChoixDeWarhammer = { difficultes: [], avantage: 0, aides: 0, exceptionnel: 0 };
@@ -167,16 +177,22 @@ export function lireLeChoixDeWarhammer(v: unknown): ChoixDeWarhammer | undefined
         || (c.etats !== undefined && !entier(c.etats, -BORNES_DU_CHOIX.etats, 0))) return undefined;
     const arme = lireLArmeDuTest(c.arme);
     if (c.arme !== undefined && !arme) return undefined;
+    const uneSituation = (s: unknown): s is SituationDeWarhammer => !!s && typeof s === 'object'
+        && typeof (s as SituationDeWarhammer).libelle === 'string' && (s as SituationDeWarhammer).libelle.length <= 80
+        && entier((s as SituationDeWarhammer).points, -60, 60);
+    if (c.situations !== undefined && !(Array.isArray(c.situations) && c.situations.length <= 6 && c.situations.every(uneSituation))) return undefined;
+    const situations = ((c.situations ?? []) as SituationDeWarhammer[]).map(({ libelle, points }) => ({ libelle, points }));
     return { difficultes: [...c.difficultes] as DifficulteDeWarhammer[], avantage: c.avantage, aides: c.aides, exceptionnel: c.exceptionnel,
-        ...(c.etats ? { etats: c.etats as number } : {}), ...(arme ? { arme } : {}) };
+        ...(c.etats ? { etats: c.etats as number } : {}), ...(arme ? { arme } : {}), ...(situations.length ? { situations } : {}) };
 }
 
 /** « Accessible +20 · Avantage 1 » : ce que le meneur a réglé, pour la bannière de la tablette. */
-export function direLeChoixDeWarhammer({ difficultes, avantage, aides, exceptionnel, etats, arme }: ChoixDeWarhammer): string {
+export function direLeChoixDeWarhammer({ difficultes, avantage, aides, exceptionnel, etats, arme, situations }: ChoixDeWarhammer): string {
     const court = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n)}`;
     const retenues = DIFFICULTES_DE_WARHAMMER.filter(d => difficultes.length ? difficultes.includes(d.cle) : d.cle === 'intermediaire');
     return [
         ...retenues.map(d => `${d.label} ${court(d.modificateur)}`),
+        ...(situations ?? []).map(s => `${s.libelle} ${court(s.points)}`),
         ...(avantage ? [`Avantage ${avantage}`] : []),
         ...(aides ? [`Soutien ${aides}`] : []),
         ...(exceptionnel ? [`situation ${court(exceptionnel)}`] : []),
@@ -301,7 +317,10 @@ export function calculerWarhammer(
     regle: RegleDeWarhammer, lecture: LectureDeWarhammer & { score: number }, choix: ChoixDeWarhammer, valeurs: Record<string, unknown>,
 ): CalculDeWarhammer {
     const remarques = lecture.remarque ? [lecture.remarque] : [];
-    const difficultes = choix.difficultes.flatMap(cle => DIFFICULTES_DE_WARHAMMER.filter(d => d.cle === cle));
+    const difficultes = [
+        ...choix.difficultes.flatMap(cle => DIFFICULTES_DE_WARHAMMER.filter(d => d.cle === cle)),
+        ...(choix.situations ?? []).map(s => ({ label: s.libelle, modificateur: s.points })),
+    ];
 
     const plafond = regle.plafondDAvantage === undefined ? Infinity
         : typeof regle.plafondDAvantage === 'number' ? regle.plafondDAvantage

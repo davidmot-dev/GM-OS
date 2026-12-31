@@ -60,6 +60,15 @@ describe('la carte', () => {
         expect(screen.queryAllByRole('button', { name: /À Terre$/ })).toHaveLength(0);
     });
 
+    it('dit avec qui il est Empoigné, et David y met fin pour les deux (T13)', () => {
+        combat().empoigner(un('Garde').id, un('Salundra').id);
+        render(<Carte />);
+        expect(document.querySelector('[data-empoigne]')!.textContent).toContain('Empoigné avec Salundra');
+        fireEvent.click(screen.getByRole('button', { name: 'Fin de l’Empoignade' }));
+        expect(document.querySelector('[data-empoigne]')).toBeNull();
+        expect(un('Salundra').warhammer).toEqual({ avantage: 0 });
+    });
+
     it('un autre jeu garde ses états et n’a pas d’Avantage', () => {
         ouvrir({});
         render(<Carte />);

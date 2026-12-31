@@ -1435,6 +1435,51 @@ async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
     await expect(panneau.locator('[data-focalisation] [data-total]')).toHaveText('3 / 8');
     await panneau.getByRole('button', { name: 'Interrompu…' }).click();
     await photographier(etape('Composer'), 'jeu-warhammer-focalisation');
+
+    // L'Empoignade (T13) : Greta tient le Pillard, puis Force contre Force. Le plateau repart à neuf.
+    await f.evaluate(({ personnage }) => {
+        const session = (window as unknown as Fenetre).useSessionOSStore;
+        session.setState(s => ({ entities: s.entities.map(e => (e.id !== 'demo-warhammer-pillard' ? e
+            : { ...e, hp: 12, sheetData: { ...e.sheetData, points_blessure: 12 } })) as never }));
+        const combat = (window as unknown as Fenetre).useCombatStore.getState();
+        combat.clearCombatants();
+        combat.addCombatant({ name: 'Greta Holz', init: 38, statuses: [], faction: 'player', isPlayer: true, sourcePlayerId: personnage, hp: 14, hpMax: 14 } as never);
+        combat.addCombatant({ name: 'Pillard', init: 30, statuses: [], faction: 'enemy', isPlayer: false, sourceEntityId: 'demo-warhammer-pillard', hp: 12, hpMax: 12 } as never);
+    }, { personnage: c.personnage });
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
+    const opposer = async (de: string, sien: string) => {
+        await etape('Préparer').getByLabel(/Dé déjà lancé/).fill(de);
+        await panneau.getByRole('button', { name: 'Lancer', exact: true }).click();
+        await panneau.getByRole('button', { name: 'Saisir le dé' }).click();
+        await panneau.getByLabel('Dé de Pillard').fill(sien);
+        await panneau.getByRole('button', { name: 'Poser' }).click();
+    };
+    await test_.selectOption('corps_a_corps_base');
+    await panneau.getByLabel('Test opposé à').selectOption({ label: 'Pillard' });
+    await panneau.getByLabel('Son Test').selectOption('corps_a_corps_base');
+    await panneau.getByRole('button', { name: /^Empoigner/ }).click();
+    await photographier(etape('Préparer'), 'jeu-warhammer-empoignade-declaree');
+    await opposer('23', '61');
+    await expect(panneau.locator('[data-empoignade-gagnee]')).toContainText('Pillard : Empêtré 0 → 1');
+    await photographier(etape('Résultat'), 'jeu-warhammer-empoignade-gagnee');
+    await panneau.getByRole('button', { name: 'Empoigner', exact: true }).click();
+    await expect(panneau.getByText('L’Empoignade est posée.')).toBeVisible();
+    await panneau.getByRole('button', { name: /^Force contre Force/ }).click();
+    await photographier(etape('Composer'), 'jeu-warhammer-empoignade-tour');
+    await opposer('18', '47');
+    await expect(panneau.locator('[data-suites-de-la-force]')).toContainText('sans armure');
+    await photographier(etape('Résultat'), 'jeu-warhammer-empoignade-force');
+    // Un tiers : + 20 contre celui qui a le moins d'Avantage.
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: 'demo-warhammer-konrad' });
+    await test_.selectOption('corps_a_corps_base');
+    await panneau.getByLabel('Test opposé à').selectOption({ label: 'Pillard' });
+    await expect(panneau.getByRole('button', { name: /^Empoigné, le moins d’Avantage/ })).toHaveAttribute('aria-pressed', 'true');
+    await photographier(etape('Préparer'), 'jeu-warhammer-empoignade-tiers');
+    await ouvrirLeModule(gmos, 'Combat-OS');
+    const carteDuPillard = f.locator('[data-combattant]').filter({ hasText: 'Pillard' }).first();
+    await expect(carteDuPillard.locator('[data-empoigne]')).toBeVisible({ timeout: 15_000 });
+    await photographier(carteDuPillard, 'jeu-warhammer-empoignade-plateau');
+
     await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
     await fenetre.evaluate(w => w.setContentSize(1440, 900));
 

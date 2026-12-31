@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T12 livrés sur 16 (lots A, B, C et les silhouettes à essayer par David ; restent l'Empoignade, le combat monté, puis le catalogue) — registre § 389, qui fait foi.
+> État : en cours, T1 à T13 livrés sur 16 (lots A, B, C, les silhouettes et l'Empoignade à essayer par David ; restent le combat monté, puis le catalogue) — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -353,9 +353,18 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       - Une créature de deux Tailles de plus (p. 310) : David choisit la zone à la main.
       - La tablette ne connaît pas la silhouette : elle dit « bras droit (31) », et David relit le nombre.
       Vérifié : suite complète (14 093 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
-- [ ] T13 · L'Empoignade, après maquette — couvre C28 à C30 · essai : `empoignadeDeWarhammer.test.ts` · touche `src/` ⛔
+- [x] T13 · L'Empoignade, après maquette — couvre C28 à C30 · essais : `empoignadeDeWarhammer.test.ts`, `EmpoignadeWarhammer.test.tsx` ·
+      touche `src/` ⛔ · **à essayer par David**
       Maquettes : David a pris A avec C, et « Fin de l'Empoignade » de B, le 31/12 : [images et relecture](visuels/warhammer-empoignade-2026-12-31/README.md) (C sert
       aussi à T14). À égalité d'Avantage, un tiers a + 10 contre chacun, modifiable (le livre se tait).
+      Livré le 01/01/2027 : `empoignadeDeWarhammer.ts` (règles), `EmpoignadeWarhammer.tsx` (écran), `empoigneAvec` sur le combattant. Lu ainsi :
+      - Le Test de Force est un Test opposé en combat : le gagnant prend 1 Avantage, le perdant perd tout le sien (p. 164).
+      - Le bonus d'un tiers est une difficulté, sous le plafond de + 60 (p. 162). Il porte sur « toucher » : une arme, pas un Sort.
+      - « DR obtenu », pour les Dégâts comme pour se défaire : le DR final du Test opposé.
+      - Un Critique au corps à corps garde sa Blessure critique, même en Empoignant (p. 159).
+      - Rompre ne retire pas l'État Empêtré : le livre ne le dit pas.
+      - Au poste seulement ; l'autre Empoigné ne part pas aux tablettes, il peut être un adversaire caché.
+      Vérifié : suite complète (14 118 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
 - [ ] T14 · Le combat monté — couvre C31, C32 · essais : `coupsDeWarhammer.test.ts`, `WarhammerAuJet.test.tsx` ·
       touche `src/` ⛔ · le lot à essayer par David
 

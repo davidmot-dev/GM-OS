@@ -125,11 +125,12 @@ import { nommerLeJetDeDeltaGreen } from '../../../dice/systemes/deltaGreen';
 import { CHOIX_DE_WARHAMMER, changerLArmeDuCamp, echelleDeWarhammer, jugerLeCamp, lAvantageAide, lireLeScore, natureDuTest, nommerLeJetDeWarhammer, opposerWarhammer,
     type CalculDeWarhammer, type CampDeWarhammer, type ChoixDeWarhammer } from '../../../dice/systemes/jetDeWarhammer';
 import { AdversaireWarhammer, ChoixDeLArme, DeDejaLance, OppositionWarhammer, PreparationWarhammer, ResultatWarhammer, ScoreWarhammer } from './WarhammerAuJet';
-import { SANS_ADVERSAIRE, adversairesDeWarhammer, armeDeLAdversaire, campDeLAdversaire, ecrireChezLAdversaire, faceA } from './adversairesDeWarhammer';
+import { SANS_ADVERSAIRE, adversairesDeWarhammer, armeDeLAdversaire, campDeLAdversaire, ecrireChezLAdversaire, faceA, type ReglageDeLAdversaire } from './adversairesDeWarhammer';
 import { ChanceWarhammer, ReservesWarhammer } from './ReservesWarhammer';
 import { aDesReserves, depenserUneReserve, pointsDesReserves } from '../../../dice/systemes/reservesDeWarhammer';
 import { jugerLeTest } from '../../../dice/systemes/warhammer';
 import { CoupDeWarhammer } from './CoupDeWarhammer';
+import { DeclarerLEmpoignade, EmpoignadeEnCours, SituationWarhammer, SuitesDeLaForce } from './EmpoignadeWarhammer';
 import { CorruptionDuJoueur, CorruptionWarhammer, SombrePacte } from './CorruptionWarhammer';
 import { ChoixDeLaPriere, SuitesDeLaPriere, type PriereDuLancer, type ReglageDeLaPriere } from './PriereWarhammer';
 import { colereDesDieux, direLaColereAttendue, estUnTestDePriere, prieresDeLaFiche } from '../../../dice/systemes/prieresDeWarhammer';
@@ -140,7 +141,9 @@ import { direLeSort, focalisationApres, issueDuSort, preparerLeSort, type Reglag
 import { niveauDuTalent } from '../../../dice/systemes/talentsDeWarhammer';
 import { lireLaCorruption } from '../../../dice/systemes/corruptionDeWarhammer';
 import type { EchelleDuJet } from '../../../dice/degresDeReussite';
-import { armeDuTest, armesDuTest, issueDuCoup, type CampDuCoup, type ReglageDeLArme } from '../../../combat/logic/coupsDeWarhammer';
+import { valeursDuCombattant as ficheDuPlateau } from '../../../combat/ficheDesCombattants';
+import { EMPETRE, bonusContreUnEmpoigne, empoigneAvec } from '../../../combat/logic/empoignadeDeWarhammer';
+import { MAINS_NUES, armeDuTest, armesDuTest, issueDuCoup, type CampDuCoup, type ReglageDeLArme } from '../../../combat/logic/coupsDeWarhammer';
 import type { ArmeDuTest } from '../../../dice/systemes/atoutsDeWarhammer';
 import { etatsPortes, malusDesEtats } from '../../../dice/systemes/etatsDeWarhammer';
 import { cocherExperienceDG } from '../../../dice/systemes/deltaGreenSuites';
@@ -845,7 +848,28 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         const peche = Math.max(0, Math.floor(Number(valeurs[regleWarhammer.prieres.peche])) || 0);
         return { ...(choisie ?? { champ: '', nom: '' }), nature: reglage.nature ?? choisie?.nature ?? 'benediction', peche };
     }, [regleWarhammer, champWarhammer, valeurs, template.sections, reglageDeLaPriere, personnageId]);
-    const avantageDuPlateau = regleWarhammer && lAvantageAide(regleWarhammer, champWarhammer, valeurs) ? combattantWarhammer?.warhammer?.avantage ?? 0 : 0;
+    const [adversaireSaisiWarhammer, setAdversaireWarhammer] = useState(() => {
+        const cible = regleWarhammer && warhammerDuCombattant && !pourLesJoueurs
+            ? adversairesDeWarhammer(personnageId).find(a => a.combattant === warhammerDuCombattant.cible) : undefined;
+        return cible && regleWarhammer ? faceA(regleWarhammer, composantesDuJet(descripteur), template.sections, cible) : SANS_ADVERSAIRE;
+    });
+    const regleDuCoupWarhammer = useSessionOSStore(s => s.getActiveDriver())?.combat?.blessuresWarhammer;
+    /*
+      L'Empoignade (01/01/2027, second chantier, T13), au poste seulement. Entre les deux Empoignés, un Test de
+      Force compte l'Avantage et l'État Empêtré (p. 163, 168), que ce Test ignore partout ailleurs.
+    */
+    const plateauWarhammer = useCombatStore(s => (regleWarhammer && !pourLesJoueurs ? s.combatants : undefined));
+    const cibleAuPlateauWarhammer = plateauWarhammer?.find(c => `combat:${c.id}` === adversaireSaisiWarhammer.cle);
+    const empoigneurWarhammer = plateauWarhammer && empoigneAvec(plateauWarhammer, combattantWarhammer?.id);
+    const champDeForceWarhammer = regleDuCoupWarhammer && regleWarhammer?.caracteristiques?.includes(regleDuCoupWarhammer.force) ? regleDuCoupWarhammer.force : undefined;
+    const forceContreForce = !!empoigneurWarhammer && !!champDeForceWarhammer && champWarhammer === champDeForceWarhammer && cibleAuPlateauWarhammer === empoigneurWarhammer;
+    const peutEmpoigner = natureWarhammer === 'corps-a-corps' && !!regleDuCoupWarhammer && !!combattantWarhammer && !!cibleAuPlateauWarhammer
+        && !empoigneurWarhammer && !empoigneAvec(plateauWarhammer!, cibleAuPlateauWarhammer.id);
+    // La déclaration vaut pour ce Test contre cet adversaire : en changer l'efface.
+    const [declaree, setDeclaree] = useState('');
+    const cleDeLaDeclaration = `${personnageId}|${champWarhammer}|${adversaireSaisiWarhammer.cle}`;
+    const empoignadeDeclaree = peutEmpoigner && declaree === cleDeLaDeclaration;
+    const avantageDuPlateau = regleWarhammer && (forceContreForce || lAvantageAide(regleWarhammer, champWarhammer, valeurs)) ? combattantWarhammer?.warhammer?.avantage ?? 0 : 0;
     const [choixSaisiWarhammer, setChoixSaisiWarhammer] = useState<ChoixDeWarhammer>(() => compositionInitiale?.warhammer ?? CHOIX_DE_WARHAMMER);
     const [avantageSaisi, setAvantageSaisi] = useState<{ valeur: number; plateau: number } | null>(() =>
         (compositionInitiale?.warhammer ? { valeur: compositionInitiale.warhammer.avantage, plateau: avantageDuPlateau } : null));
@@ -853,36 +877,49 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     if (avantageSaisi && avantageSaisi.plateau !== avantageDuPlateau) setAvantageSaisi(null);
     const etatsWarhammer = useMemo(() => (compositionInitiale?.warhammer ? [] : etatsPortes(combattantWarhammer?.statuses)),
         [compositionInitiale?.warhammer, combattantWarhammer?.statuses]);
-    const [reglagesDesEtats, setReglagesDesEtats] = useState<Record<string, boolean>>({});
+    const [reglagesDesEtatsSaisis, setReglagesDesEtats] = useState<Record<string, boolean>>({});
+    // Empêtré pèse sur l'Empoignade (p. 168) : proposé coché, David le décoche.
+    const reglagesDesEtats = useMemo(() => (forceContreForce || empoignadeDeclaree ? { [EMPETRE]: true, ...reglagesDesEtatsSaisis } : reglagesDesEtatsSaisis),
+        [forceContreForce, empoignadeDeclaree, reglagesDesEtatsSaisis]);
+    // Ce que le plateau donne à qui attaque un Empoigné (C30) ; éteint, il ne revient pas pour cette cible.
+    const attaqueAdverseWarhammer = !!regleWarhammer && !natureWarhammer && !!cibleAuPlateauWarhammer
+        && natureDuTest(regleWarhammer, adversaireSaisiWarhammer.champ, ficheDuPlateau(cibleAuPlateauWarhammer)) !== null;
+    const [situationsEteintes, setSituationsEteintes] = useState<string[]>([]);
+    const lanceurAuPlateau = combattantWarhammer?.id, viseAuPlateau = cibleAuPlateauWarhammer?.id;
+    const situationsWarhammer = useMemo(() => {
+        if (!plateauWarhammer || (!natureWarhammer && !attaqueAdverseWarhammer)) return [];
+        const [attaquant, vise] = natureWarhammer ? [lanceurAuPlateau, viseAuPlateau] : [viseAuPlateau, lanceurAuPlateau];
+        const s = bonusContreUnEmpoigne(plateauWarhammer, vise, attaquant);
+        const cle = `${vise}|${s?.libelle}`;
+        return s ? [{ ...s, cle, allumee: !situationsEteintes.includes(cle) }] : [];
+    }, [plateauWarhammer, natureWarhammer, attaqueAdverseWarhammer, lanceurAuPlateau, viseAuPlateau, situationsEteintes]);
+    const situationsComptees = useMemo(() => situationsWarhammer.filter(s => s.allumee).map(({ libelle, points }) => ({ libelle, points })), [situationsWarhammer]);
     /*
       T8 : l'arme se choisit avant le jet, elle peut en changer la valeur. Une Compétence sans Augmentation
       perd les Atouts de l'arme (p. 296).
     */
-    const regleDuCoupWarhammer = useSessionOSStore(s => s.getActiveDriver())?.combat?.blessuresWarhammer;
     // Le réglage vaut pour le Test où il a été fait : passer de la mêlée au tir ne garde pas l'épée.
     const [armeReglee, setArmeReglee] = useState<{ champ?: string; reglage: ReglageDeLArme }>(() => ({ champ: champWarhammer, reglage: compositionInitiale?.warhammer?.arme ?? {} }));
-    const reglageDeLArme = armeReglee.champ === champWarhammer ? armeReglee.reglage : undefined;
+    const armeChoisieWarhammer = armeReglee.champ === champWarhammer ? armeReglee.reglage : undefined;
+    const reglageDeLArme = useMemo(() => (empoignadeDeclaree ? { nom: MAINS_NUES } : armeChoisieWarhammer), [empoignadeDeclaree, armeChoisieWarhammer]);
     const armesWarhammer = useMemo(() => armesDuTest(regleDuCoupWarhammer, valeurs, natureWarhammer), [regleDuCoupWarhammer, valeurs, natureWarhammer]);
     const sansAugmentationWarhammer = !!regleWarhammer && !!champWarhammer && lireLeScore(regleWarhammer, champWarhammer, valeurs)?.augmentations === 0;
     const armeWarhammer = useMemo(() => armeDuTest(armesWarhammer, natureWarhammer, reglageDeLArme ?? {}, { sansAugmentation: sansAugmentationWarhammer }),
         [armesWarhammer, natureWarhammer, reglageDeLArme, sansAugmentationWarhammer]);
     const choixWarhammer = useMemo((): ChoixDeWarhammer => {
-        const { etats: imposes, ...saisi } = choixSaisiWarhammer;
+        const { etats: imposes, situations: imposees, ...saisi } = choixSaisiWarhammer;
         delete saisi.arme;
+        const situations = compositionInitiale?.warhammer ? imposees : natureWarhammer ? situationsComptees : undefined;
         const etats = compositionInitiale?.warhammer ? imposes : malusDesEtats(etatsWarhammer, reglagesDesEtats).points;
-        return { ...saisi, avantage: avantageSaisi?.valeur ?? avantageDuPlateau, ...(etats ? { etats } : {}), ...(armeWarhammer ? { arme: armeWarhammer } : {}) };
-    }, [armeWarhammer, choixSaisiWarhammer, avantageSaisi, avantageDuPlateau, compositionInitiale?.warhammer, etatsWarhammer, reglagesDesEtats]);
+        return { ...saisi, avantage: avantageSaisi?.valeur ?? avantageDuPlateau, ...(etats ? { etats } : {}), ...(armeWarhammer ? { arme: armeWarhammer } : {}),
+            ...(situations?.length ? { situations } : {}) };
+    }, [natureWarhammer, situationsComptees, armeWarhammer, choixSaisiWarhammer, avantageSaisi, avantageDuPlateau, compositionInitiale?.warhammer, etatsWarhammer, reglagesDesEtats]);
     const setChoixWarhammer = (maj: (c: ChoixDeWarhammer) => ChoixDeWarhammer) => {
         const apres = maj(choixWarhammer);
         if (apres.avantage !== choixWarhammer.avantage) setAvantageSaisi({ valeur: apres.avantage, plateau: avantageDuPlateau });
         // Les États se relisent sur le plateau : seuls ceux que le meneur a imposés restent dans la saisie.
-        setChoixSaisiWarhammer({ ...apres, etats: choixSaisiWarhammer.etats });
+        setChoixSaisiWarhammer({ ...apres, etats: choixSaisiWarhammer.etats, situations: choixSaisiWarhammer.situations });
     };
-    const [adversaireSaisiWarhammer, setAdversaireWarhammer] = useState(() => {
-        const cible = regleWarhammer && warhammerDuCombattant && !pourLesJoueurs
-            ? adversairesDeWarhammer(personnageId).find(a => a.combattant === warhammerDuCombattant.cible) : undefined;
-        return cible && regleWarhammer ? faceA(regleWarhammer, composantesDuJet(descripteur), template.sections, cible) : SANS_ADVERSAIRE;
-    });
     // Contre un tir, la cible ne se défend pas (p. 159) : la défense de mêlée proposée d'office s'efface.
     // Un Sort ne se pare pas : seule une Langue (Magick) le contre, et rien ne s'oppose à une Focalisation (p. 237).
     const natureMagieWarhammer = regleWarhammer ? natureDeLaMagie(regleWarhammer, champWarhammer, valeurs,
@@ -891,9 +928,11 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         ? adversairesDeWarhammer(personnageId).find(a => a.cle === adversaireSaisiWarhammer.cle) : undefined;
     const contreLeSort = !!regleWarhammer && !!cibleWarhammer && natureDeLaMagie(regleWarhammer, adversaireSaisiWarhammer.champ, cibleWarhammer.valeurs,
         template.sections.flatMap(s => s.fields).find(f => f.id === adversaireSaisiWarhammer.champ)?.label) === 'incantation';
-    const adversaireWarhammer = natureMagieWarhammer === 'focalisation' ? SANS_ADVERSAIRE
+    const adversaireWarhammer: ReglageDeLAdversaire = natureMagieWarhammer === 'focalisation' ? SANS_ADVERSAIRE
         : (adversaireSaisiWarhammer.dOffice && natureWarhammer === 'projectiles') || (natureMagieWarhammer === 'incantation' && !contreLeSort)
-            ? { ...adversaireSaisiWarhammer, champ: '' } : adversaireSaisiWarhammer;
+            ? { ...adversaireSaisiWarhammer, champ: '' }
+            : { ...adversaireSaisiWarhammer, empoignade: forceContreForce && adversaireSaisiWarhammer.champ === champDeForceWarhammer,
+                situations: attaqueAdverseWarhammer ? situationsComptees : undefined };
     /*
       Le Sort (31/12/2026, second chantier, T10) se choisit à côté de son Test. La pénalité d'armure et la Résistance
       à la Magie se proposent, et se corrigent ; le réglage est celui d'un personnage.
@@ -923,7 +962,9 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         /** Qui a lancé, contre qui, et qui a déjà relancé par la Chance : une fois par Test (T7). */
         lanceur?: string; adverse?: string; relances?: { premier?: boolean; second?: boolean };
         /** Au poste, en combat : ce qu'il faut pour porter le coup (T6). */
-        coup?: { premier: Omit<CampDuCoup, 'test'>; second: Omit<CampDuCoup, 'test'>; applique: boolean };
+        coup?: { premier: Omit<CampDuCoup, 'test'>; second: Omit<CampDuCoup, 'test'>; applique: boolean; empoignade?: boolean };
+        /** Le Test de Force de deux Empoignés (T13), par leur identifiant du plateau ; `applique` : ses suites sont écrites. */
+        empoignade?: { lanceur: string; autre: string; applique: boolean };
         /** La prière dite, et le Péché qu'elle affrontait ; `subie` : la Colère est réglée, le Test ne bouge plus. */
         priere?: PriereDuLancer & { subie?: boolean };
         /** Le Sort de ce Test ; `depensee`, son énergie est réglée, `coupPorte`, ses Dégâts le sont : le Test ne bouge plus. */
@@ -2556,11 +2597,13 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
             const coup = !pourLesJoueurs && adversaireWarhammer.cle && (nature || natureAdverse) ? {
                 premier: { nom: premier.nom, valeurs, nature, ...(combattantWarhammer ? { combattant: combattantWarhammer.id } : {}) },
                 second: { nom: adverse?.nom ?? 'Adversaire', valeurs: adverse?.valeurs ?? {}, nature: natureAdverse, ...(adverse?.combattant ? { combattant: adverse.combattant } : {}) },
-                applique: false,
+                applique: false, ...(empoignadeDeclaree ? { empoignade: true } : {}),
             } : undefined;
+            const empoignade = forceContreForce && second && combattantWarhammer && empoigneurWarhammer
+                ? { lanceur: combattantWarhammer.id, autre: empoigneurWarhammer.id, applique: false } : undefined;
             setDeSaisiWarhammer('');
             setDrSaisiWarhammer(0);
-            setWarhammerDuLancer(d => ({ calcul, premier, lanceur: personnageId, ...(adverse ? { adverse: adverse.cle } : {}), ...(second ? { second } : {}), deDuSecond, ...(coup ? { coup } : {}), ...(priereWarhammer ? { priere: priereWarhammer } : {}), ...(sortWarhammer ? { sort: sortWarhammer } : {}), compte: (d?.compte ?? 0) + 1 }));
+            setWarhammerDuLancer(d => ({ calcul, premier, lanceur: personnageId, ...(adverse ? { adverse: adverse.cle } : {}), ...(second ? { second } : {}), deDuSecond, ...(coup ? { coup } : {}), ...(empoignade ? { empoignade } : {}), ...(priereWarhammer ? { priere: priereWarhammer } : {}), ...(sortWarhammer ? { sort: sortWarhammer } : {}), compte: (d?.compte ?? 0) + 1 }));
             if (sortWarhammer) {
                 const lance = { ...premier, de: res.total };
                 const garde = garderLaFocalisation(sortWarhammer, lance, false);
@@ -3271,6 +3314,15 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
         redire(`${cocDuLancer.titre} · échelle du héros`, { total: 0, modifier: 0, rolls: [], totalDisplay: `Critique : +1 échelon → ${Math.min(20, herosCoc + 1)}` });
     };
 
+    /** Les deux Forces d'une Empoignade, Avantage et État Empêtré comptés ; `null` quand une fiche ne les dit pas. */
+    const campsDeLaForce = () => {
+        if (!regleWarhammer || !champDeForceWarhammer || !combattantWarhammer || !empoigneurWarhammer) return null;
+        const tous = adversairesDeWarhammer();
+        const camp = (id: string) => campDeLAdversaire(regleWarhammer, { ...SANS_ADVERSAIRE, cle: `combat:${id}`, champ: champDeForceWarhammer, empoignade: true },
+            tous.find(a => a.combattant === id), template.sections);
+        const sien = camp(combattantWarhammer.id), autre = camp(empoigneurWarhammer.id);
+        return sien && autre ? { sien, autre } : null;
+    };
     /** L'attaque du dernier lancer, ou rien : hors du combat, ou tant que le dé de l'adversaire manque. */
     const issueDuCoupWarhammer = () => {
         const { coup, premier, second, deDuSecond } = warhammerDuLancer ?? {};
@@ -3400,7 +3452,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
     const reprisesDuCampWarhammer = (camp: 'premier' | 'second') => {
         const reserves = regleWarhammer?.reserves;
         const lance = warhammerDuLancer;
-        if (!regleWarhammer || !lance || !resultat || lance.coup?.applique || lance.priere?.subie || lance.sort?.depensee || lance.sort?.coupPorte || lance.lanceur !== personnageId) return null;
+        if (!regleWarhammer || !lance || !resultat || lance.coup?.applique || lance.empoignade?.applique || lance.priere?.subie || lance.sort?.depensee || lance.sort?.coupPorte || lance.lanceur !== personnageId) return null;
         const deux = camp === 'second';
         const adverse = deux ? adversairesDeWarhammer(personnageId).find(a => a.cle === lance.adverse) : undefined;
         const test = deux ? lance.second : lance.premier;
@@ -3919,6 +3971,16 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         ?? tousLesPilotes(pilotesPerso).find(d => d.templateId === template.id);
                     return <LigneDuReferentiel key={composante.id} pilote={pilote} chemin={nomDuChamp.referentiel} nom={String(valeurs[nomDuChamp.id] ?? '')} />;
                 })}
+
+                {/* Warhammer, T13 : au tour d'un Empoigné, ce que le livre lui permet (p. 163). Au poste seulement. */}
+                {regleWarhammer && !pourLesJoueurs && combattantWarhammer && (
+                    <EmpoignadeEnCours key={`empoignade-de-${combattantWarhammer.id}`} combattant={combattantWarhammer} choisie={forceContreForce}
+                        camps={campsDeLaForce()} consigner={direHorsDuJet}
+                        forceContreForce={() => {
+                            setChoix(c => ({ ...c, [descripteur.seuil![0].id]: champDeForceWarhammer! }));
+                            setAdversaireWarhammer({ ...SANS_ADVERSAIRE, cle: `combat:${empoigneurWarhammer!.id}`, champ: champDeForceWarhammer! });
+                        }} />
+                )}
 
                 {/* Warhammer, T7 : la prière à côté du Test. Le Péché se règle au poste (C13). */}
                 {priereWarhammer && regleWarhammer && (
@@ -4450,12 +4512,16 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                     )}
                     {regleWarhammer && <PreparationWarhammer choix={choixWarhammer} setChoix={setChoixWarhammer} calcul={jet.warhammer}
                         avantageDuPlateau={avantageDuPlateau} etats={{ portes: etatsWarhammer, reglages: reglagesDesEtats, regler: setReglagesDesEtats }}>
-                        <ChoixDeLArme libelle="Arme du Test" armes={armesWarhammer} arme={armeWarhammer} regler={reglage => setArmeReglee({ champ: champWarhammer, reglage })} />
+                        <ChoixDeLArme libelle="Arme du Test" armes={armesWarhammer} arme={armeWarhammer} regler={reglage => { setDeclaree(''); setArmeReglee({ champ: champWarhammer, reglage }); }} />
                     </PreparationWarhammer>}
                     {regleWarhammer && !pourLesJoueurs && natureMagieWarhammer !== 'focalisation' && (
                         <AdversaireWarhammer incantation={natureMagieWarhammer === 'incantation'} regle={regleWarhammer} composantes={composantesARetenir} sections={template.sections}
                             lanceur={personnageId} nature={natureWarhammer} reglage={adversaireWarhammer} setReglage={setAdversaireWarhammer} regleDuCoup={regleDuCoupWarhammer} />
                     )}
+                    {peutEmpoigner && <DeclarerLEmpoignade empoigner={empoignadeDeclaree} changer={oui => setDeclaree(oui ? cleDeLaDeclaration : '')}
+                        arme={armeDuTest(armesWarhammer, natureWarhammer, armeChoisieWarhammer ?? {})?.nom} />}
+                    <SituationWarhammer situations={situationsWarhammer} {...(attaqueAdverseWarhammer ? { pour: cibleAuPlateauWarhammer!.name } : {})}
+                        basculer={cle => setSituationsEteintes(s => (s.includes(cle) ? s.filter(x => x !== cle) : [...s, cle]))} />
                     {regleWarhammer && !pourLesJoueurs && <DeDejaLance valeur={deSaisiWarhammer} changer={setDeSaisiWarhammer}
                         {...(regleWarhammer.reserves ? { chance: { dr: drSaisiWarhammer, changer: setDrSaisiWarhammer } } : {})} />}
                     {regleRuneQuest && (
@@ -4874,7 +4940,7 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                             second={warhammerDuLancer.second} deDuSecond={warhammerDuLancer.deDuSecond} options={regleWarhammer?.options}
                             d100={() => DiceEngine.roll(100)} poserLeDe={poserLeDeAdverse} relancerLesDeux={relancerLesDeuxWarhammer}
                             {...(regleWarhammer?.reserves || regleWarhammer?.corruption ? { chance: { premier: reprisesDuCampWarhammer('premier'), second: reprisesDuCampWarhammer('second') } } : {})}
-                            fige={!!warhammerDuLancer.coup?.applique || !!warhammerDuLancer.sort?.coupPorte} />
+                            fige={!!warhammerDuLancer.coup?.applique || !!warhammerDuLancer.empoignade?.applique || !!warhammerDuLancer.sort?.coupPorte} />
                         : <ResultatWarhammer de={resultat.total} valeur={warhammerDuLancer.calcul.valeur} bonusDR={warhammerDuLancer.premier.bonusDR} tenue={warhammerDuLancer.premier.tenue} arme={warhammerDuLancer.premier.arme} options={regleWarhammer?.options}>
                             {reprisesDuCampWarhammer('premier')}
                         </ResultatWarhammer>)}
@@ -4918,8 +4984,17 @@ const PanneauDeJet: React.FC<PanneauDeJetProps> = ({
                         )}
                         </>);
                     })()}
+                    {warhammerDuLancer?.empoignade && warhammerDuLancer.second && warhammerDuLancer.deDuSecond !== null && regleDuCoupWarhammer && (
+                        <SuitesDeLaForce key={`empoignade-${warhammerDuLancer.compte}-${warhammerDuLancer.deDuSecond}`} {...warhammerDuLancer.empoignade} de={resultat.total}
+                            issue={opposerWarhammer({ ...warhammerDuLancer.premier, de: resultat.total }, { ...warhammerDuLancer.second, de: warhammerDuLancer.deDuSecond }, regleWarhammer?.options)}
+                            regle={regleDuCoupWarhammer} d100={() => DiceEngine.roll(100)} consigner={direHorsDuJet}
+                            surApplication={() => {
+                                setWarhammerDuLancer(d => d && { ...d, ...(d.empoignade ? { empoignade: { ...d.empoignade, applique: true } } : {}) });
+                                setAdversaireWarhammer(r => ({ ...r, avantage: undefined }));
+                            }} />
+                    )}
                     {issueWarhammer && warhammerDuLancer && (
-                        <CoupDeWarhammer key={`${warhammerDuLancer.compte}-${warhammerDuLancer.deDuSecond}`} issue={issueWarhammer} d100={() => DiceEngine.roll(100)} changerLArme={changerLArmeWarhammer}
+                        <CoupDeWarhammer empoignade={warhammerDuLancer.coup?.empoignade} key={`${warhammerDuLancer.compte}-${warhammerDuLancer.deDuSecond}`} issue={issueWarhammer} d100={() => DiceEngine.roll(100)} changerLArme={changerLArmeWarhammer}
                             consigner={(titre, texte) => redire(titre, { total: 0, modifier: 0, rolls: [], totalDisplay: texte })}
                             surApplication={() => {
                                 setWarhammerDuLancer(d => d && { ...d, ...(d.coup ? { coup: { ...d.coup, applique: true } } : {}) });

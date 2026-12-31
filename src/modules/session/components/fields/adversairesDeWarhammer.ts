@@ -11,6 +11,7 @@ import type { ArmeDuTest } from '../../../dice/systemes/atoutsDeWarhammer';
 import {
     armeDuTest, armesDuTest, type ArmeDeWarhammer, type RegleDesBlessuresDeWarhammer, type ReglageDeLArme,
 } from '../../../combat/logic/coupsDeWarhammer';
+import { EMPETRE } from '../../../combat/logic/empoignadeDeWarhammer';
 import { useSessionOSStore } from '../../useSessionOSStore';
 
 /**
@@ -37,7 +38,7 @@ export interface AdversaireDeWarhammer {
 }
 
 /** Ce que David règle pour l'adversaire. Le Soutien n'y est pas : il se dit dans « Autre ». */
-export interface ReglageDeLAdversaire extends Pick<ChoixDeWarhammer, 'difficultes' | 'exceptionnel'> {
+export interface ReglageDeLAdversaire extends Pick<ChoixDeWarhammer, 'difficultes' | 'exceptionnel' | 'situations'> {
     /** Vide : le Test n'est pas opposé. */
     cle: string;
     champ: string;
@@ -47,6 +48,8 @@ export interface ReglageDeLAdversaire extends Pick<ChoixDeWarhammer, 'difficulte
     avantage?: { valeur: number; plateau: number };
     /** L'arme de son Test de combat ; absent, GM-OS propose. */
     arme?: ReglageDeLArme;
+    /** Son Test de Force d'une Empoignade (T13) : l'Avantage et l'État Empêtré y comptent (p. 163, 168). */
+    empoignade?: boolean;
     /** La valeur nue, quand elle ne se lit sur aucune fiche. */
     saisie: string;
 }
@@ -105,7 +108,11 @@ export function testsDeLAdversaire(
 
 /** L'Avantage du plateau qui compte pour son Test : une Compétence que l'Avantage n'aide pas n'en a pas. */
 export const avantageAuPlateau = (regle: RegleDeWarhammer, reglage: ReglageDeLAdversaire, adversaire?: AdversaireDeWarhammer): number =>
-    adversaire && (!reglage.champ || lAvantageAide(regle, reglage.champ, adversaire.valeurs)) ? adversaire.avantage : 0;
+    adversaire && (!reglage.champ || reglage.empoignade || lAvantageAide(regle, reglage.champ, adversaire.valeurs)) ? adversaire.avantage : 0;
+
+/** Le pire de ses États pour ce Test. */
+export const malusDeLAdversaire = (reglage: ReglageDeLAdversaire, etats: readonly EtatPorte[]) =>
+    malusDesEtats(etats, reglage.empoignade ? { [EMPETRE]: true } : {});
 
 /** Son Avantage : celui du plateau, sauf ce que David a saisi depuis (C18). */
 export function avantageDeLAdversaire(regle: RegleDeWarhammer, reglage: ReglageDeLAdversaire, adversaire?: AdversaireDeWarhammer): number {
@@ -160,6 +167,7 @@ export function campDeLAdversaire(
     // Sans fiche, le Bonus qui plafonne l'Avantage est inconnu : à David d'en juger, plutôt que de l'annuler.
     const { valeur } = calculerWarhammer(lue ? regle : { ...regle, plafondDAvantage: undefined }, { ...(lue ?? { champ: '' }), score },
         { ...CHOIX_DE_WARHAMMER, difficultes: reglage.difficultes, avantage: avantageDeLAdversaire(regle, reglage, adversaire),
-            exceptionnel: reglage.exceptionnel, etats: malusDesEtats(adversaire?.etats ?? []).points, ...(arme ? { arme } : {}) }, valeurs);
+            exceptionnel: reglage.exceptionnel, etats: malusDeLAdversaire(reglage, adversaire?.etats ?? []).points,
+            ...(reglage.situations ? { situations: reglage.situations } : {}), ...(arme ? { arme } : {}) }, valeurs);
     return { nom: adversaire?.nom ?? 'Adversaire', ...(lue ? { test: noms[reglage.champ] ?? reglage.champ } : {}), score, valeur, ...(arme ? { arme } : {}) };
 }

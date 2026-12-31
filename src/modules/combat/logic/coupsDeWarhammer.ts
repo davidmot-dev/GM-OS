@@ -69,7 +69,7 @@ export interface ArmeDeWarhammer extends TraitsDArme {
     degats: DegatsDArme | null;
 }
 
-const MAINS_NUES = 'Mains nues';
+export const MAINS_NUES = 'Mains nues';
 
 /** Les armes nommées sur la fiche, puis les mains nues, « +BF +0 », Inoffensives (p. 294). */
 export function armesDeWarhammer(regle: RegleDesBlessuresDeWarhammer | undefined, valeurs: Valeurs): ArmeDeWarhammer[] {
