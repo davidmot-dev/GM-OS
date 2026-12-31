@@ -23,6 +23,7 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 
 - [Warhammer — magie, prières, Corruption et combat particulier](2026-12-31-warhammer-magie-prieres-corruption.md) : spécification du second chantier, 31/12/2026.
 - [Warhammer — carte Corruption, prompts Stitch](2026-12-31-warhammer-corruption-prompt-stitch.md) : trois dessins, 31/12/2026.
+- [Warhammer — Sort ou prière, prompts Stitch](2026-12-31-warhammer-sort-priere-prompt-stitch.md) : trois dessins, 31/12/2026.
 - [État et reprise Codex — campagne Warhammer](2026-12-31-etat-et-reprise-codex-warhammer.md) : livraison, reprise et périmètre du commit demandé par David.
 - [Warhammer — Le Pont des quittances, campagne de recette](2026-12-31-campagne-recette-warhammer.md) : douze séances, ateliers et preuves séparées des essais humains.
 - [État et reprise — 31/12/2026](2026-12-31-etat-et-reprise.md) : thème, bannière, identité et fiche PJ de Warhammer, livrés par GM-OS Studio.

@@ -290,7 +290,9 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       calculée. Rien ne paraît encore dans le panneau de jet ; la table est déjà dans Table-OS.
       `npx vitest run src/modules/dice/systemes src/modules/tables --maxWorkers=4` : 1 432 essais passés ;
       `npx tsc -b` et ESLint sans erreur.
-- [ ] T6 · Maquettes du bloc « Sort ou prière », pour B et C — choix de David
+- [x] T6 · Maquettes du bloc « Sort ou prière », pour B et C — David a pris, le 31/12, « A, avec le tableau des améliorations
+      et la jauge du NI pris à B, et C sur la tablette » :
+      [images et relecture](visuels/warhammer-sort-priere-2026-12-31/README.md)
 - [ ] T7 · Le bloc de la prière — couvre C10 à C13, C35, C36 · essai : `PriereWarhammer.test.tsx` · touche `src/` ⛔ ·
       à essayer par David
 
