@@ -4,7 +4,7 @@ import { TableEngine } from '../../tables/TableEngine';
 import { jugerLeTest } from './warhammer';
 import { ZONES_DE_WARHAMMER, perdreLesPoints } from './degatsDeWarhammer';
 import { lireLaColere } from './prieresDeWarhammer';
-import { TABLES_DE_CORRUPTION, TABLE_DE_LA_COLERE, TABLE_DES_OUPS, incidentDeTir, lireLeCritique, tableDesCritiques } from './tablesDeWarhammer';
+import { TABLES_DE_CORRUPTION, TABLES_IMPARFAITES, TABLE_DE_LA_COLERE, TABLE_DES_OUPS, incidentDeTir, lireLeCritique, tableDesCritiques } from './tablesDeWarhammer';
 
 /**
  * Les tables du combat de Warhammer (4e édition, livre de base français ; pages **imprimées**, PDF =
@@ -57,7 +57,7 @@ describe('C26 — chaque zone a sa table (p. 174-178)', () => {
     it('ne nomme que des États du livre (p. 167-169)', () => {
         const etats = new Set(Object.values(fichiers).flatMap(t => t.entries)
             .flatMap(e => [...(e.effect ?? '').matchAll(/États? (À Terre|[A-ZÉ]\p{L}+)/gu)].map(m => m[1])));
-        expect([...etats].sort()).toEqual(['Assourdi', 'Aveuglé', 'Brisé', 'Enflammé', 'Exténué', 'Hémorragique', 'Inconscient', 'Sonné', 'À Terre'].sort());
+        expect([...etats].sort()).toEqual(['Assourdi', 'Aveuglé', 'Brisé', 'Empêtré', 'Enflammé', 'Exténué', 'Hémorragique', 'Inconscient', 'Sonné', 'Surpris', 'À Terre'].sort());
     });
 });
 
@@ -106,6 +106,22 @@ describe('le Tableau de la Colère des dieux (p. 218-219, relevé en image ; sec
     it('les effets que les Points de Péché aggravent (sans compter un nombre fixe)', () => {
         const aggraves = colere.entries.filter(e => e.effect?.includes('+ Points de Péché')).map(e => e.min);
         expect(aggraves).toEqual([11, 26, 31, 36, 41, 46, 51, 56, 61, 66, 71, 76, 81, 89, 106, 116, 131]);
+    });
+});
+
+describe('les Tableaux des Incantations Imparfaites (p. 234-235, relevés en image ; second chantier, C17 et C18)', () => {
+    it.each(['mineure', 'majeure'] as const)('%s : vingt lignes de cinq faces, de 01 à 00', gravite => {
+        const t = table(TABLES_IMPARFAITES[gravite]);
+        expect(t.dice).toBe('1d100');
+        expect(t.entries.map(e => [e.min, e.max])).toEqual(Array.from({ length: 20 }, (_, i) => [5 * i + 1, 5 * i + 5]));
+        expect(new Set(t.entries.map(e => e.title)).size).toBe(20);
+    });
+
+    it('les lignes qui touchent à la Corruption, et celle qui renvoie à l’autre tableau', () => {
+        const corrompt = (g: 'mineure' | 'majeure') => table(TABLES_IMPARFAITES[g]).entries.filter(e => e.effect?.includes('Corruption')).map(e => e.min);
+        expect([corrompt('mineure'), corrompt('majeure')]).toEqual([[26, 81], [1, 56, 81]]);
+        expect(TableEngine.resolveEntry(table(TABLES_IMPARFAITES.mineure), 100).effect).toContain('Imparfaites Majeures');
+        expect(TableEngine.resolveEntry(table(TABLES_IMPARFAITES.majeure), 100).title).toBe('Contre-réaction aethyrique');
     });
 });
 

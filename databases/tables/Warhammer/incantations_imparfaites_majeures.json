@@ -1,0 +1,146 @@
+{
+    "name": "Tableau des Incantations Imparfaites Majeures",
+    "dice": "1d100",
+    "entries": [
+        {
+            "min": 1,
+            "max": 5,
+            "title": "Voix fantomatiques",
+            "description": "Le Royaume du Chaos murmure, sombre et envoûtant.",
+            "effect": "Dans un rayon de Force Mentale mètres, toute créature consciente : Test de Calme Accessible (+20) ; échec : 1 Point de Corruption."
+        },
+        {
+            "min": 6,
+            "max": 10,
+            "title": "Regard maudit",
+            "description": "Les yeux prennent une couleur anormale, celle du Domaine.",
+            "effect": "1 État Aveuglé pendant 1d10 heures, que rien ne retire."
+        },
+        {
+            "min": 11,
+            "max": 15,
+            "title": "Choc aethyrique",
+            "description": "La magie traverse le corps.",
+            "effect": "Perte : 1d10 Points de Blessure, sans Bonus d'Endurance ni PA. Test de Résistance Accessible (+20) ; échec : 1 État Sonné."
+        },
+        {
+            "min": 16,
+            "max": 20,
+            "title": "Marche de la mort",
+            "description": "Chaque pas sème la mort.",
+            "effect": "Pendant 1d10 heures, les plantes proches fanent et meurent."
+        },
+        {
+            "min": 21,
+            "max": 25,
+            "title": "Rébellion intestinale",
+            "description": "Les intestins n'obéissent plus.",
+            "effect": "1 État Exténué, qui reste tant que le lanceur n'a pas pu se changer et se laver."
+        },
+        {
+            "min": 26,
+            "max": 30,
+            "title": "Feu de l'âme",
+            "description": "Des flammes impies, à la couleur du Domaine.",
+            "effect": "1 État Enflammé."
+        },
+        {
+            "min": 31,
+            "max": 35,
+            "title": "Propos ésotériques",
+            "description": "Un flot de paroles sans aucun sens.",
+            "effect": "Pendant 1d10 Rounds : ni communication parlée, ni Test d'Incantation. Le reste est permis."
+        },
+        {
+            "min": 36,
+            "max": 40,
+            "title": "Essaim",
+            "description": "Rats, araignées géantes ou serpents aethyriques, au choix du meneur.",
+            "effect": "Une nuée engage le lanceur : profil habituel de la créature, avec le Trait Nuée. Elle se retire après 1d10 Rounds."
+        },
+        {
+            "min": 41,
+            "max": 45,
+            "title": "Poupée de chiffon",
+            "description": "Une main invisible jette le lanceur au loin.",
+            "effect": "Projeté à 1d10 mètres, dans une direction au hasard. Perte : 1d10 Points de Blessure, sans PA. 1 État À Terre."
+        },
+        {
+            "min": 46,
+            "max": 50,
+            "title": "Membre gelé",
+            "description": "Un membre se fige sur place.",
+            "effect": "Un membre au hasard, inutile pendant 1d10 heures, comme s'il était Amputé (p. 180)."
+        },
+        {
+            "min": 51,
+            "max": 55,
+            "title": "Vue assombrie",
+            "description": "Les Vents se voilent.",
+            "effect": "Pendant 1d10 heures : Seconde vue perdue, et −20 aux Tests de Focalisation."
+        },
+        {
+            "min": 56,
+            "max": 60,
+            "title": "Clairvoyance chaotique",
+            "description": "L'avenir s'ouvre, à un prix.",
+            "effect": "1d10 Points de Chance en plus, même au-delà de la limite. Chacun dépensé donne 1 Point de Corruption. Le reste est perdu en fin de séance."
+        },
+        {
+            "min": 61,
+            "max": 65,
+            "title": "Lévitation",
+            "description": "Les Vents de la Magie soulèvent le lanceur.",
+            "effect": "À 1d10 mètres du sol pendant 1d10 minutes ; il y revient dès qu'on le laisse. À la fin, règles de Chute (p. 166)."
+        },
+        {
+            "min": 66,
+            "max": 70,
+            "title": "Régurgitation",
+            "description": "Bien plus que ce qu'un corps peut contenir.",
+            "effect": "1 État Sonné, pendant 1d10 Rounds."
+        },
+        {
+            "min": 71,
+            "max": 75,
+            "title": "Secousse du Chaos",
+            "description": "Le sol se dérobe.",
+            "effect": "Dans un rayon de 1d100 mètres, toute créature : Test d'Athlétisme Accessible (+20) ; échec : 1 État À Terre."
+        },
+        {
+            "min": 76,
+            "max": 80,
+            "title": "Cœur de traître",
+            "description": "Les Dieux Sombres proposent un marché.",
+            "effect": "Trahir ou attaquer un allié de toutes ses forces : tous les Points de Chance reviennent. Faire perdre 1 Point de Destin à un autre Personnage : +1 Point de Destin."
+        },
+        {
+            "min": 81,
+            "max": 85,
+            "title": "Terrible affaiblissement",
+            "description": "Tout cède à la fois.",
+            "effect": "1 Point de Corruption, 1 État À Terre et 1 État Exténué."
+        },
+        {
+            "min": 86,
+            "max": 90,
+            "title": "Puanteur infernale",
+            "description": "Personne ne s'en approche volontiers.",
+            "effect": "Trait de créature Perturbant (p. 341) pendant 1d10 heures, et sans doute l'inimitié de qui a du nez."
+        },
+        {
+            "min": 91,
+            "max": 95,
+            "title": "Drain de puissance",
+            "description": "La source se tarit.",
+            "effect": "Pendant 1d10 minutes, le Talent qui permet de lancer des Sorts ne sert plus."
+        },
+        {
+            "min": 96,
+            "max": 100,
+            "title": "Contre-réaction aethyrique",
+            "description": "La magie se retourne contre tous.",
+            "effect": "Dans un rayon de Bonus de Force Mentale mètres, alliés comme ennemis. Perte : 1d10 Points de Blessure, sans Bonus d'Endurance ni PA, et 1 État À Terre. Personne à portée : la tête du lanceur explose, il meurt."
+        }
+    ]
+}

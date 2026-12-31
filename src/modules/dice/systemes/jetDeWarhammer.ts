@@ -7,6 +7,7 @@ import {
 } from './warhammer';
 import { bonusDePrecision, drDeLArme, lireLArmeDuTest, type ArmeDuTest } from './atoutsDeWarhammer';
 import { competenceDuLivre, lireLeCodeDeCaracteristique, type CodeDeCaracteristique } from './competencesDeWarhammer';
+import { natureDeLaMagie } from './magieDeWarhammer';
 import type { ReservesDeWarhammer } from './reservesDeWarhammer';
 import type { LigneDeTalent } from './talentsDeWarhammer';
 
@@ -123,9 +124,10 @@ export function natureDuTest(regle: RegleDeWarhammer, champ: string | undefined,
         : regle.combat?.projectiles?.includes(champ) ? 'projectiles' : null;
 }
 
-/** L'Avantage du plateau s'ajoute-t-il à ce Test (p. 164) ? */
+/** L'Avantage du plateau s'ajoute-t-il à ce Test (p. 164) ? À l'Incantation aussi, jamais à la Focalisation (p. 236). */
 export function lAvantageAide(regle: RegleDeWarhammer, champ: string | undefined, valeurs: Record<string, unknown>): boolean {
-    return !!champ && (natureDuTest(regle, champ, valeurs) !== null || !!regle.combat?.avantage?.includes(champ));
+    return !!champ && (natureDuTest(regle, champ, valeurs) !== null || !!regle.combat?.avantage?.includes(champ)
+        || natureDeLaMagie(regle, champ, valeurs) === 'incantation');
 }
 
 /** Ce que le meneur ou le joueur règle avant de lancer. */

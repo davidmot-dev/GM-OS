@@ -72,7 +72,7 @@ ligne. **Rien ne s'écrit avant « Porter le coup ».** La zone et l'arme se cha
 - **À 0**, la cible est À Terre, pas morte. GM-OS tire la Blessure critique et affiche sa ligne ; son
   effet s'applique à la main.
 - **L'Avantage** se tient sur la carte de Combat-OS : +1 à qui l'emporte, 0 à qui perd, est blessé ou
-  subit un État. Il compte d'office dans les Tests de combat et de psychologie. « Fin du Round » propose
+  subit un État. Il compte d'office dans les Tests de combat, de psychologie et de Langue (Magick). « Fin du Round » propose
   qui en perd un.
 - **Les Atouts d'arme** : Précise, Pointue, Imprécise et Défensive changent le Test, donc l'arme se
   choisit **avant** de lancer. Les autres comptent dans le coup, ou se rappellent sous le calcul (Taille,
@@ -161,7 +161,7 @@ de son côté. Un nom long dans les lignes libres est coupé à l'affichage, pas
 
 ## Ce qui n'est pas automatique
 
-- La magie : les sorts se notent, ils ne se lancent pas encore.
+- La magie : les sorts se notent, ils ne se lancent pas encore. Les deux Tableaux des Incantations Imparfaites sont dans Table-OS.
 - Les effets des prières, de la Colère des dieux, des Blessures critiques, des Maladresses et des mutations.
 - Le métal d'une armure : contre une arme Perforante, « PA sans métal » dit la part de cuir.
 - Les Augmentations par carrière et l'expérience.

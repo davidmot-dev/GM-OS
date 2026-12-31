@@ -1,0 +1,146 @@
+{
+    "name": "Tableau des Incantations Imparfaites Mineures",
+    "dice": "1d100",
+    "entries": [
+        {
+            "min": 1,
+            "max": 5,
+            "title": "Signe de Sorcière",
+            "description": "La magie marque une naissance à venir.",
+            "effect": "La prochaine créature vivante à naître dans un rayon de 1 kilomètre mute."
+        },
+        {
+            "min": 6,
+            "max": 10,
+            "title": "Lait caillé",
+            "description": "Une odeur aigre se répand.",
+            "effect": "Tout le lait dans un rayon de 1d100 mètres tourne aussitôt."
+        },
+        {
+            "min": 11,
+            "max": 15,
+            "title": "Mildiou",
+            "description": "La calamité tombe sur les cultures.",
+            "effect": "Bonus de Force Mentale champs, dans un rayon de Bonus de Force Mentale kilomètres : toutes les cultures pourrissent pendant la nuit."
+        },
+        {
+            "min": 16,
+            "max": 20,
+            "title": "Cérumen",
+            "description": "Une cire épaisse bouche les oreilles.",
+            "effect": "1 État Assourdi, qui reste jusqu'à ce que quelqu'un les nettoie avec un Test de Guérison réussi."
+        },
+        {
+            "min": 21,
+            "max": 25,
+            "title": "Lueur occulte",
+            "description": "Le lanceur luit d'une lueur sinistre, à la couleur de son Domaine.",
+            "effect": "Autant de lumière qu'un grand bûcher, pendant au moins 1d10 Rounds."
+        },
+        {
+            "min": 26,
+            "max": 30,
+            "title": "Murmures mortels",
+            "description": "Des voix promettent beaucoup.",
+            "effect": "Test de Force Mentale Accessible (+20) ; échec : 1 Point de Corruption."
+        },
+        {
+            "min": 31,
+            "max": 35,
+            "title": "Rupture",
+            "description": "Le nez, les yeux et les oreilles saignent en abondance.",
+            "effect": "1d10 États Hémorragique."
+        },
+        {
+            "min": 36,
+            "max": 40,
+            "title": "Secousse spirituelle",
+            "description": "L'esprit vacille, le corps suit.",
+            "effect": "1 État À Terre."
+        },
+        {
+            "min": 41,
+            "max": 45,
+            "title": "Délié",
+            "description": "Toutes les boucles s'ouvrent, tous les lacets se défont.",
+            "effect": "Ceintures et sacs tombent, les poches s'ouvrent, l'armure glisse."
+        },
+        {
+            "min": 46,
+            "max": 50,
+            "title": "Tenue indisciplinée",
+            "description": "Les vêtements se tordent d'eux-mêmes.",
+            "effect": "1 État Empêtré, avec une Force de 1d10 × 5 pour y résister."
+        },
+        {
+            "min": 51,
+            "max": 55,
+            "title": "Malédiction de la sobriété",
+            "description": "Le vin prend un goût infect et amer.",
+            "effect": "Tout l'alcool dans un rayon de 1d100 mètres s'évente."
+        },
+        {
+            "min": 56,
+            "max": 60,
+            "title": "Drain de l'âme",
+            "description": "La fatigue tombe d'un coup.",
+            "effect": "1 État Exténué, pendant 1d10 heures."
+        },
+        {
+            "min": 61,
+            "max": 65,
+            "title": "Distraction",
+            "description": "Le cœur bat, l'attention s'échappe.",
+            "effect": "Engagé en combat : 1 État Surpris. Sinon, incapable de se concentrer pendant quelques instants."
+        },
+        {
+            "min": 66,
+            "max": 70,
+            "title": "Visions impies",
+            "description": "Des actes profanes passent devant les yeux.",
+            "effect": "1 État Aveuglé. Test de Calme Intermédiaire (+0) ; échec : 1 État Aveuglé de plus."
+        },
+        {
+            "min": 71,
+            "max": 75,
+            "title": "Langue maladroite",
+            "description": "Les mots se dérobent.",
+            "effect": "−10 aux Tests de Langue, Incantation comprise, pendant 1d10 Rounds."
+        },
+        {
+            "min": 76,
+            "max": 80,
+            "title": "L'horreur !",
+            "description": "Quelque chose a regardé en retour.",
+            "effect": "Test de Calme Difficile (−20) ; échec : 1 État Brisé."
+        },
+        {
+            "min": 81,
+            "max": 85,
+            "title": "Malédiction de corruption",
+            "description": "Le Chaos laisse sa trace.",
+            "effect": "1 Point de Corruption."
+        },
+        {
+            "min": 86,
+            "max": 90,
+            "title": "Double problème",
+            "description": "Le Sort frappe aussi ailleurs.",
+            "effect": "L'effet du Sort se produit ailleurs, dans un rayon de 1d10 kilomètres. Le meneur dit ce qui en découle."
+        },
+        {
+            "min": 91,
+            "max": 95,
+            "title": "Multiplication d'infortune",
+            "description": "Un malheur en appelle un autre.",
+            "effect": "Deux tirages sur ce tableau, en relançant tout résultat de 91 à 00."
+        },
+        {
+            "min": 96,
+            "max": 100,
+            "title": "Chaos en cascade",
+            "description": "Le pire se déchaîne.",
+            "effect": "Un nouveau tirage, sur le Tableau des Incantations Imparfaites Majeures."
+        }
+    ]
+}

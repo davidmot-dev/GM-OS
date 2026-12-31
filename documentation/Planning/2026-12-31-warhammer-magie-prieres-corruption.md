@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T7 livrés sur 16 (lots A et B à essayer par David ; reste la magie, le combat, le catalogue) — registre § 389, qui fait foi.
+> État : en cours, T1 à T8 livrés sur 16 (lots A et B à essayer par David ; lot C, la magie, commencé) — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -163,7 +163,9 @@ première fois. Sur la tablette, elle attend un premier point ou une première m
 | 310 | Pattes et abdomen d'une araignée : ni PA ni Tableau des Critiques nommés | Pattes : jambe ; abdomen : corps |
 | 183 | « Plus de mutations que le BE » | Les physiques ; les mentales ont leur propre limite |
 | 182-183 | Un Sombre Pacte pris sur le Test de Résistance lui-même | C'est un gain au-dessus du seuil : la relance réussie appelle un autre Test |
-| 235 | « Point de Destin » à la ligne 76-80 | Errata : Point de Chance |
+| 235 | « Point de Destin » à la ligne 76-80 | Le PDF porte déjà l'errata : trahir rend les Points de Chance ; faire perdre un Point de Destin en donne un |
+| 234 | « État Enchevêtré » à la ligne 46-50 des Mineures | L'État Empêtré, le seul de ce sens dans la liste du livre |
+| 237 | Une armure de cuir ou de métal : la fiche ne le dit pas | Le malus est proposé sur les PA, David le corrige |
 
 ## Décisions
 
@@ -307,8 +309,12 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
 
 **Lot C · La magie**
 
-- [ ] T8 · Incantation : NI, améliorations, armure, Critique, Imparfaite, composant, grimoire ; les deux tables —
+- [x] T8 · Incantation : NI, améliorations, armure, Critique, Imparfaite, composant, grimoire ; les deux tables —
       couvre C14 à C20, C26 · essai : `magieDeWarhammer.test.ts` · touche `src/` ⛔
+      Livré le 31/12 : `magieDeWarhammer.ts` et les tables `incantations_imparfaites_mineures` et `_majeures` (p. 234-235,
+      relues en image), déjà dans Table-OS. Seul effet à l'écran avant T10 : avec le pilote 2.1.0, l'Avantage du plateau compte
+      pour Langue (Magick) (C26). `npx vitest run src/modules/dice/systemes src/modules/tables src/modules/session/components/fields` :
+      2 014 essais passés ; `src/modules/combat src/modules/forge/rules` : 2 075 ; `npx tsc -b` et ESLint sans erreur.
 - [ ] T9 · Focalisation et Contre-sort — couvre C22 à C25 · même essai · touche `src/` ⛔
 - [ ] T10 · Le bloc du Sort, au poste et sur la tablette — couvre C14 à C20, C22 à C27, C35, C36, C39 · essais :
       `MagieWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · à essayer par David

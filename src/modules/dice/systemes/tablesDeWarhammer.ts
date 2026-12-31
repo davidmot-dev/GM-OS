@@ -14,6 +14,7 @@
 import type { NatureDeMutation } from './corruptionDeWarhammer';
 import type { ZoneDeWarhammer } from './degatsDeWarhammer';
 import { critiqueOuMaladresse } from './degatsDeWarhammer';
+import type { GraviteImparfaite } from './magieDeWarhammer';
 import type { TestDeWarhammer } from './warhammer';
 
 /** Une table de Table-OS, telle que les pilotes la citent. */
@@ -49,6 +50,12 @@ export const TABLES_DE_CORRUPTION: Record<NatureDeMutation, RefDeTable> = {
 
 /** Le Tableau de la Colère des dieux (p. 218-219), lu à `lireLaColere` — 31/12/2026, second chantier, T5. */
 export const TABLE_DE_LA_COLERE: RefDeTable = { univers: UNIVERS, table: 'colere_des_dieux' };
+
+/** Les deux Tableaux des Incantations Imparfaites (p. 234-235) — 31/12/2026, second chantier, T8. */
+export const TABLES_IMPARFAITES: Record<GraviteImparfaite, RefDeTable> = {
+    mineure: { univers: UNIVERS, table: 'incantations_imparfaites_mineures' },
+    majeure: { univers: UNIVERS, table: 'incantations_imparfaites_majeures' },
+};
 
 /**
  * Le nombre à lire sur le Tableau des Critiques.
