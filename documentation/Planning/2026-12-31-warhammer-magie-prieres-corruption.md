@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 et T2 livrés sur 16 — registre § 389, qui fait foi.
+> État : en cours, T1 à T3 livrés sur 16 — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -264,7 +264,8 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       gardée entière (comparée champ à champ). `npx vitest run src/modules/forge/rules src/modules/dice
       src/modules/combat/logic src/modules/fiches electron/manuelDesJeux.test.ts --maxWorkers=4` : 3 494 essais
       passés ; `npx tsc -b` et ESLint sans erreur. C37 garde sa suite complète pour la fin du lot.
-- [ ] T3 · Maquettes de la carte Corruption — choix de David
+- [x] T3 · Maquettes de la carte Corruption — David a pris A (pas à pas) au poste avec C (tablette), le 31/12 :
+      [images et relecture](visuels/warhammer-corruption-2026-12-31/README.md)
 - [ ] T4 · La carte, « Exposition », la mutation, « Je te renie ! », le Sombre Pacte — couvre C2, C5 à C9, C35, C36 ·
       essais : `CorruptionWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · à essayer par David
 

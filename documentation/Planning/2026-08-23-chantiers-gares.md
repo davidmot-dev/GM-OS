@@ -18341,14 +18341,16 @@ David : *« oui, commite et pousse production et ensuite commence les trois roug
   `prieres`, `magie`, `sorts`, `talents` (`jetDeWarhammer.ts`) et `blessuresWarhammer.silhouette`, facultatifs ; trois champs :
   `focalisation_sort`, `focalisation_dr`, `silhouette`. Contrôles dans `controlesDuPilote.ts`. **Vérifié** : zéro constat, la
   2.0.0 retrouvée champ à champ, 3 494 essais, `tsc -b`, ESLint. **À réimporter avec la carte (T4)** : rien ne s'y voit avant.
-- **Reste** : T3 (maquettes, choix de David), T4 (la carte), puis les lots B, C, D.
+- **T3, les maquettes (31/12)** : [trois dessins](visuels/warhammer-corruption-2026-12-31/README.md), A pas à pas ou B jauge et registre au
+  poste, C pour la tablette. David a pris **A avec C**.
+- **Reste** : T4 (la carte), puis les lots B, C, D.
   Demander « GM-OS tourne-t-il ? » avant T4.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : T1 (règles et tables de la Corruption) et T2 (pilote 2.1.0) livrés sur 16 tâches — 31/12/2026 | T3 : les maquettes de la carte Corruption | Choix de David sur les maquettes |
+| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : T1 (règles et tables de la Corruption), T2 (pilote 2.1.0) et T3 (maquettes, David a pris A avec C) livrés sur 16 tâches — 31/12/2026 | T4 : la carte Corruption, au poste et sur la tablette | GM-OS fermé |
 | 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; Blessures d'un PNJ et barre de santé corrigées (§ 1 bis), essayées par David — 31/12/2026 | Dérouler le cahier à la table : MAT, LIM, ARME-06 et une vraie tablette | Aucun blocage |
 | 322 | **Warhammer : thème, bannière, identité et fiche PJ** | §387 ; ✅ quatre livrables construits et contrôlés, fiche deux pages/393 clés, thème 0/0 — 31/12/2026 | Examiner la galerie ; fiche intégrée et reliée par T9 (§ 386) | Aucun blocage pour la livraison graphique |
 | 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves), T8 (les Atouts et Défauts d'arme) et T9 (pilote 2.0.0, fiche HTML reliée, manuel, guide des joueurs) livrés ; ✅ clos, essayé par David — 31/12/2026 | Second chantier : magie, prières, Corruption | Aucun blocage |
