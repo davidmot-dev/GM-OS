@@ -62,7 +62,8 @@ Puis : « oui, corrige la barre des PJ et pousse production ». Le chiffre saisi
 
 Poussé sur `production` (`f439fbb9`), puis essayé par David : « les essais sont bons ».
 
-**Premier geste** : le second chantier Warhammer, à spécifier : magie, prières, Corruption. À décider par David avant ou après : les PNJ des
+**Premier geste** : le second chantier Warhammer, [spécifié le jour même](2026-12-31-warhammer-magie-prieres-corruption.md) (registre § 389) : T1,
+les règles de la Corruption. À décider par David avant ou après : les PNJ des
 autres jeux, qui naissent à 10 / 10 sans regarder leur fiche.
 
 À ne pas repayer :

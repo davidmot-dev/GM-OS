@@ -20,11 +20,13 @@ tags: [cerveau, jeu]
 - [Références locales](../../../docs/Reference/_Warhammer/) : livre de base, PDF de sommaire, PDF d'index, fiche PJ et images.
 - [Sommaire et index en Markdown plat](../../../output/sommaires/warhammer/README.md).
 - [Spécification du jet et du combat](../../Planning/2026-12-30-warhammer-jet-et-combat.md) : critères, décisions, tâches.
+- [Spécification du second chantier](../../Planning/2026-12-31-warhammer-magie-prieres-corruption.md) : magie, prières, Corruption, combat particulier ; pas commencé.
 - [Note du 30/12/2026](../../Planning/2026-12-30-etat-et-reprise.md).
 - Tables du combat dans Table-OS : `databases/tables/Warhammer/`. Règles : `src/modules/dice/systemes/warhammer.ts`, `degatsDeWarhammer.ts`, `tablesDeWarhammer.ts`. Le bloc du pilote : `jetDeWarhammer.ts`, modèle dans la spécification. États : `etatsDeWarhammer.ts`. Le coup : `src/modules/combat/porterUnCoupDeWarhammer.ts` (seule porte qui écrit), `logic/coupsDeWarhammer.ts`, `CoupDeWarhammer.tsx`. Les Atouts et Défauts d'arme : `atoutsDeWarhammer.ts`. Piège : certains changent le **Test** (Précise, Pointue, Imprécise, Défensive), donc l'arme se choisit avant le jet et le Test se juge par `jugerLeCamp`, jamais par `jugerLeTest` seul. Les réserves (Chance, Destin…) : `reservesDeWarhammer.ts` et `ReservesWarhammer.tsx`. À l'écran : `WarhammerAuJet.tsx` et `adversairesDeWarhammer.ts` ([maquettes](../../Planning/visuels/warhammer-jet-2026-12-30/README.md)).
 
 ## Dans le registre
 
+- [§ 389 · Warhammer — magie, prières, Corruption et combat particulier, spécifiés — 31/12/2026](../../Planning/2026-08-23-chantiers-gares.md#389--warhammer--magie-prières-corruption-et-combat-particulier-spécifiés--31122026).
 - [§ 388 · Warhammer — campagne de recette — 31/12/2026](../../Planning/2026-08-23-chantiers-gares.md#388--warhammer--campagne-de-recette--31122026).
 - [§ 387 · Warhammer — thème, bannière, identité et fiche PJ — 31/12/2026](../../Planning/2026-08-23-chantiers-gares.md#387--warhammer--thème-bannière-identité-et-fiche-pj--31122026).
 - [§ 386 · Warhammer — le jet, l'opposition et le coup porté, spécifiés — 30/12/2026](../../Planning/2026-08-23-chantiers-gares.md#386--warhammer--le-jet-lopposition-et-le-coup-porté-spécifiés--30122026).
