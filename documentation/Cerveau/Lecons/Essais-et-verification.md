@@ -88,4 +88,16 @@ Le 31/12, deux essais Playwright lancés ensemble ouvraient chacun un GM-OS et u
 
 *Source : [note du 31/12](../../Planning/2026-12-31-etat-et-reprise.md).*
 
+## Un écart avec le cahier n'accuse pas encore GM-OS
+
+Le 31/12, sept cas du cahier Warhammer étaient faux : le code suivait le livre. Et trois échecs sur cinq de l'essai venaient de l'essai lui-même (Journal sans séance démarrée, « Métier » qui est une vraie Compétence). Relire l'écran, la page du livre et le nom exact dans l'archive avant de conclure.
+
+*Source : [campagne Warhammer](../../Planning/2026-12-31-campagne-recette-warhammer.md), [note du 31/12](../../Planning/2026-12-31-etat-et-reprise.md).*
+
+## « Ce fichier n'existe pas » se prouve par une recherche dans tout `src/`
+
+Le 31/12, `porteeDeLArme.ts` a été déclaré absent, et le cas de recette faux. Il existait, dans Map-OS, et la mécanique se lisait dans Dice-OS › « Conseil tactique ». Une absence s'annonce après une recherche sur tout le dépôt, pas sur le module où on l'attendait.
+
+*Source : [note du 31/12](../../Planning/2026-12-31-etat-et-reprise.md).*
+
 Related: [données et persistance](Donnees-et-persistance.md) · [Windows et outillage](Windows-et-outillage.md) · [git et push](Git-et-push.md) · [tablettes et réseau](Tablettes-et-reseau.md) · [les leçons](INDEX.md)

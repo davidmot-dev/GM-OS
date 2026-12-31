@@ -8,8 +8,8 @@ tags: [cerveau, index, lecon]
 
 Les pièges payés, rangés par thème. Ils vivaient dans la mémoire privée de Claude, que Codex ne lit pas ; ils sont recopiés ici le 17/12/2026. La mémoire de Claude continue d'exister ; **une leçon nouvelle s'écrit ici aussi**.
 
-- [Données et persistance](Donnees-et-persistance.md) : 9 leçons.
-- [Essais et vérification](Essais-et-verification.md) : 13 leçons.
+- [Données et persistance](Donnees-et-persistance.md) : 10 leçons.
+- [Essais et vérification](Essais-et-verification.md) : 15 leçons.
 - [Windows et outillage](Windows-et-outillage.md) : 8 leçons.
 - [Git et push](Git-et-push.md) : 6 leçons.
 - [Tablettes et réseau](Tablettes-et-reseau.md) : 6 leçons.

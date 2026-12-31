@@ -64,4 +64,10 @@ La purge d'un pilote ou d'une campagne passe par le registre des détenteurs et 
 
 *Source : [registre](../../Planning/2026-08-23-chantiers-gares.md) § 81, [cascade de suppression](../../Technical%20Docs/campaign-deletion-cascade.md).*
 
+## Un geste écrit partout, une recopie n'écrit que sa copie
+
+La santé d'un combattant vit sur sa fiche, dans sa jauge et au plateau de combat. Le 31/12, rendre l'écriture plus complète semblait suffire ; mais `syncCombatantToSession` repart à chaque État posé, et aurait ramené sur la fiche les points de vie d'un plateau en retard. Avant de corriger un écrivain, lister **tous** ses appelants et séparer les gestes (barre, tablette) des recopies, qui passent `{ recopie: true }`.
+
+*Source : [registre](../../Planning/2026-08-23-chantiers-gares.md) § 1 bis (31/12), [note du 31/12](../../Planning/2026-12-31-etat-et-reprise.md).*
+
 Related: [essais et vérification](Essais-et-verification.md) · [Windows et outillage](Windows-et-outillage.md) · [git et push](Git-et-push.md) · [tablettes et réseau](Tablettes-et-reseau.md) · [les leçons](INDEX.md)

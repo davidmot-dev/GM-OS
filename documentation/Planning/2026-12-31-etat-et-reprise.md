@@ -60,8 +60,10 @@ sa carte (Warhammer et RuneQuest), les noms de jauges illisibles, les cas faux d
 Puis : « oui, corrige la barre des PJ et pousse production ». Le chiffre saisi dans la barre s'écrit sur la fiche et au plateau
 ([registre § 1 bis](2026-08-23-chantiers-gares.md)).
 
-**Premier geste** : David blesse puis soigne un PNJ depuis sa carte, lui porte un coup, et saisit un chiffre dans la barre d'un PJ. Ensuite,
-le second chantier : magie, prières, Corruption.
+Poussé sur `production` (`f439fbb9`), puis essayé par David : « les essais sont bons ».
+
+**Premier geste** : le second chantier Warhammer, à spécifier : magie, prières, Corruption. À décider par David avant ou après : les PNJ des
+autres jeux, qui naissent à 10 / 10 sans regarder leur fiche.
 
 À ne pas repayer :
 

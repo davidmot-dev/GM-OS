@@ -446,7 +446,7 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
 **31/12/2026 — Barre de santé : le chiffre saisi ne tenait pas.** ✅ Corrigé le 31/12/2026 (David : « oui, corrige la barre des PJ et
-pousse production »). À essayer par David.
+pousse production »), commit `f439fbb9`. Essayé par David le 31/12 : *« les essais sont bons »*.
 - **Ce qu'on voyait** : un PJ à 12 / 12. On saisit 5 : la barre et la fiche restent à 12, seul `hp` passe à 5, et un coup de 1 donne 11.
   Pour un PNJ, le chiffre tenait, puis se perdait au premier État posé en combat.
 - **La correction** : `updateCharacterHP` écrit aussi la santé principale de la fiche et prévient le plateau ; `updateEntityHP` prévient le
@@ -458,7 +458,7 @@ pousse production »). À essayer par David.
 - **La preuve** : `chiffreSaisiDansLaBarre.test.tsx`, et le cas `CARTE-BARRE` de `e2e/campagneDeRecetteWarhammer.spec.ts`.
 
 **31/12/2026 — Combat-OS : soigner ou blesser un PNJ depuis sa carte ne change pas sa fiche.** ✅ Corrigé le 31/12/2026 pour
-Warhammer et RuneQuest (David : « oui, corrige tout et commite »). À essayer par David. Relevé en vérifiant la campagne Warhammer (§ 388).
+Warhammer et RuneQuest (David : « oui, corrige tout et commite »), commit `8f9b977b`. Essayé par David sur Warhammer le 31/12. Relevé en vérifiant la campagne Warhammer (§ 388).
 - **Ce qu'on voyait** : un PNJ de la Galerie tombe à 4 Points de Blessure. « Soigner » 3 : la carte dit 7, sa fiche reste à 4, et le
   coup suivant part de 4. De même pour « Infliger dégâts » et « Calculer ».
 - **La correction** : `laFicheDuPnjFaitFoi` (`santePrincipale.ts`) nomme les jeux où la fiche d'un PNJ fait foi. `handleApplyImpact` part
@@ -469,7 +469,7 @@ Warhammer et RuneQuest (David : « oui, corrige tout et commite »). À essayer 
   naît à 10 / 10 sans regarder sa fiche (Alien excepté). Les aligner rendrait des points aux PNJ déjà blessés : à décider par David.
 - **La preuve** : `santeDuPnjSurSaFiche.test.tsx`, et les cas `CARTE-SOIN` et `CARTE-DEGATS` de `e2e/campagneDeRecetteWarhammer.spec.ts`.
 
-**31/12/2026 — Carte de Combat-OS, thème Warhammer : des libellés presque illisibles.** ✅ Corrigé le 31/12/2026, à voir par David. Les
+**31/12/2026 — Carte de Combat-OS, thème Warhammer : des libellés presque illisibles.** ✅ Corrigé le 31/12/2026, commit `8f9b977b`, vu par David le même jour. Les
 noms des jauges prennent la couleur du texte du thème (`.stitch-label` imposait un gris clair) et la rangée passe à la ligne au lieu
 de déborder. **Reste** : Destin et Résilience s'affichent « 2 / 10 ». Le pilote ne leur déclare pas de maximum, et `CombatCard` prend
 alors 10. À régler dans le pilote ou dans la carte.
@@ -18291,7 +18291,7 @@ David : *« je vais commencer Warhammer (V4) »*, puis *« oui, écris la spéci
 - **Choix faits en T9, à juger par David** : une Caractéristique neuve vaut 30 (« moyenne humaine », p. 33) ; un champ « Petit » à 1 pour un halfling ; l'Avantage quitte la fiche, il vit au plateau.
 - **Vérifié (T9)** : `outils/warhammer/verifier_pilote.mjs` (0 constat, exemples du livre) ; `fiche:valider` 0 erreur, 0 avertissement ; vrai pilote dans une instance jetable, captures relues (`e2e/capturesDesJeux.spec.ts`, `e2e/capturesDesGuidesDesJoueurs.spec.ts`), `e2e/jetDeWarhammerSurLaTablette.spec.ts` ; suite complète le 31/12, 13 861 passés et 4 sautés ; `npx tsc -b`, eslint.
 - **Essayé par David le 31/12** : *« les essais sont bons, mets à jour le registre »*. T5 à T9 sont clos.
-- **Trouvé après cet essai, corrigé le même jour** : soigner ou blesser un PNJ depuis sa carte de Combat-OS ne changeait pas sa fiche (§ 1 bis). À essayer par David.
+- **Trouvé après cet essai, corrigé le même jour** : soigner ou blesser un PNJ depuis sa carte de Combat-OS ne changeait pas sa fiche (§ 1 bis). Essayé par David le 31/12.
 - **Reste** : la magie, les prières et la Corruption, second chantier.
 
 ### 387 · Warhammer — thème, bannière, identité et fiche PJ — 31/12/2026
@@ -18321,7 +18321,7 @@ David invoque **GM-OS Campagnes de test : Warhammer**.
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; 🟠 Blessures d'un PNJ corrigées (§ 1 bis), à essayer — 31/12/2026 | Blesser puis soigner un PNJ depuis sa carte, et lui porter un coup | L'essai de David |
+| 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; Blessures d'un PNJ et barre de santé corrigées (§ 1 bis), essayées par David — 31/12/2026 | Dérouler le cahier à la table : MAT, LIM, ARME-06 et une vraie tablette | Aucun blocage |
 | 322 | **Warhammer : thème, bannière, identité et fiche PJ** | §387 ; ✅ quatre livrables construits et contrôlés, fiche deux pages/393 clés, thème 0/0 — 31/12/2026 | Examiner la galerie ; fiche intégrée et reliée par T9 (§ 386) | Aucun blocage pour la livraison graphique |
 | 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves), T8 (les Atouts et Défauts d'arme) et T9 (pilote 2.0.0, fiche HTML reliée, manuel, guide des joueurs) livrés ; ✅ clos, essayé par David — 31/12/2026 | Second chantier : magie, prières, Corruption | Aucun blocage |
 | 320 | **Shaan : sommaire et index du Manuel d’itinérance** | §385 ; ✅ deux Markdown plats, 216 et 98 entrées, six pages et dix-huit colonnes contrôlées — 30/12/2026 | Extraction terminée | Aucun blocage |

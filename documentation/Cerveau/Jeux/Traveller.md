@@ -19,6 +19,7 @@ tags: [cerveau, jeu]
 - **La synthèse des pilotes**, section « Traveller » : [améliorations de tous les pilotes](../../Planning/2026-10-20-ameliorations-tous-les-pilotes.md).
 - **Le corpus** de l'Oracle : `docs/systems/traveller/` ; les livres et leur décalage : [livres.json](../../../docs/systems/traveller/livres.json).
 - **Les outils** du pilote, de la fiche et des captures : `outils/traveller`.
+- Piège de la santé : le total est la somme END + FOR + DEX. Un chiffre saisi dans la barre ne s'écrit donc pas sur la fiche ; passer par « Soigner », « Infliger dégâts » ou les caractéristiques (31/12/2026, registre § 1 bis).
 - **La campagne de recette** : [2026-11-27-campagne-test-traveller.md](../../Planning/2026-11-27-campagne-test-traveller.md).
 
 ## Les dossiers de chantier
