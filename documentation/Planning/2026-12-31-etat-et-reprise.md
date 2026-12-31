@@ -82,8 +82,8 @@ tables, pilote 2.1.0, carte au poste et sur la tablette, Sombre Pacte.
 
 **Premier geste** : l'essai de David. Réimporter `Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver` avec « Remplacer », exposer un
 personnage, tirer une mutation, accepter un Sombre Pacte sur une tablette, puis dire une prière (ligne libre « Prière »). Le lot B, les
-prières, est livré aussi (T5 à T7) : bloc de la prière au poste et sur la tablette, Colère des dieux tirée au poste. T8, les règles de
-l'incantation et leurs deux tables, est livré ; ensuite T9, la Focalisation et le Contre-sort. Les maquettes du Sort sont déjà choisies.
+prières, est livré aussi (T5 à T7) : bloc de la prière au poste et sur la tablette, Colère des dieux tirée au poste. T8 et T9, les
+règles de la magie et leurs deux tables, sont livrés ; ensuite T10, le bloc du Sort. Ses maquettes sont déjà choisies.
 
 À ne pas repayer :
 

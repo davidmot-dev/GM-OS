@@ -18367,6 +18367,9 @@ David : *« oui, commite et pousse production et ensuite commence les trois roug
   ses trois choix, Imparfaite Mineure ou Majeure, composant, grimoire (`magieDeWarhammer.ts`) ; deux tables de vingt lignes.
   L'Avantage compte pour Langue (Magick), jamais pour la Focalisation (`lAvantageAide`). **Vérifié** : 2 014 essais de `dice/systemes`,
   `tables` et du panneau de jet, 2 075 du combat et de la Forge, `tsc -b`, ESLint. Suite complète non relancée ; le bloc du Sort est T10.
+- **T9, la Focalisation et le Contre-sort (31/12)** : même fichier. Total gardé sur la fiche, Majeure sur un double raté ou un nombre
+  finissant par 0, interruption, Contre-sort au DR final, Résistance à la Magie. **Vérifié** : 1 479 essais de `dice/systemes` et
+  `tables`, `tsc -b`, ESLint. Suite complète non relancée depuis T7. Rien à l'écran avant T10.
 - **Reste** : l'essai de David (réimporter la 2.1.0 avec **Remplacer**), puis la fin du lot C et le lot D, chacun après sa question
   « GM-OS tourne-t-il ? ».
 
@@ -18374,7 +18377,7 @@ David : *« oui, commite et pousse production et ensuite commence les trois roug
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : lot A, la Corruption, livré (T1 à T4 sur 16 : règles, pilote 2.1.0, maquettes, carte au poste et sur la tablette), à essayer par David ; lot B, les prières, livré (T5 à T7), à essayer aussi ; lot C, les règles de l'incantation livrées (T8) — 31/12/2026 | David : réimporter la 2.1.0 avec Remplacer, exposer un PJ, accepter un Sombre Pacte, dire une prière. Puis T9, la Focalisation et le Contre-sort | Essai de David |
+| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : lot A, la Corruption, livré (T1 à T4 sur 16 : règles, pilote 2.1.0, maquettes, carte au poste et sur la tablette), à essayer par David ; lot B, les prières, livré (T5 à T7), à essayer aussi ; lot C, les règles de la magie livrées (T8, T9), sans écran encore — 31/12/2026 | David : réimporter la 2.1.0 avec Remplacer, exposer un PJ, accepter un Sombre Pacte, dire une prière. Puis T10, le bloc du Sort | Essai de David |
 | 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; Blessures d'un PNJ et barre de santé corrigées (§ 1 bis), essayées par David — 31/12/2026 | Dérouler le cahier à la table : MAT, LIM, ARME-06 et une vraie tablette | Aucun blocage |
 | 322 | **Warhammer : thème, bannière, identité et fiche PJ** | §387 ; ✅ quatre livrables construits et contrôlés, fiche deux pages/393 clés, thème 0/0 — 31/12/2026 | Examiner la galerie ; fiche intégrée et reliée par T9 (§ 386) | Aucun blocage pour la livraison graphique |
 | 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves), T8 (les Atouts et Défauts d'arme) et T9 (pilote 2.0.0, fiche HTML reliée, manuel, guide des joueurs) livrés ; ✅ clos, essayé par David — 31/12/2026 | Second chantier : magie, prières, Corruption | Aucun blocage |

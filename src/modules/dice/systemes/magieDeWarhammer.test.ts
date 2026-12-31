@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { lAvantageAide, type RegleDeWarhammer } from './jetDeWarhammer';
 import {
-    augmenterLeSort, estUneIncantationCritique, incantationImparfaite, incanter, malusDeTenue, natureDeLaMagie, niDuSort, prixDuComposant,
+    augmenterLeSort, ecrireLaFocalisation, energieDepensee, estUneIncantationCritique, focalisationPrete, focaliser, incantationImparfaite, incanter,
+    interrompreLaFocalisation, lireLaFocalisation, malusDeTenue, natureDeLaMagie, niDuSort, prixDuComposant, sortsDeLaFiche,
 } from './magieDeWarhammer';
+import { niveauDuTalent } from './talentsDeWarhammer';
 import { jugerLeTest } from './warhammer';
 
 /**
- * T8 — l'incantation (31/12/2026), critères C14 à C20 et C26 de
- * `2026-12-31-warhammer-magie-prieres-corruption.md`. Livre p. 234-238 et errata ; pages **imprimées**.
+ * T8 et T9 — la magie (31/12/2026), critères C14 à C20 et C22 à C27 de
+ * `2026-12-31-warhammer-magie-prieres-corruption.md`. Livre p. 144, 154, 234-238 et errata ; pages **imprimées**.
  */
 const regle: RegleDeWarhammer = {
     caracteristiques: ['int', 'fm'], codes: { Int: 'int', FM: 'fm' }, combat: { corpsACorps: ['melee'] },
@@ -35,12 +37,12 @@ describe('quel Test est-ce', () => {
 
 describe('le Sort part-il (C14, C15, C20)', () => {
     it('réussi et au NI : il part ; réussi sous le NI : rien, et l’écart se dit', () => {
-        expect(incanter(jugerLeTest(12, 55), 4)).toEqual({ lance: true, manque: 0, ameliorations: 0 });
-        expect(incanter(jugerLeTest(31, 55), 4)).toEqual({ lance: false, manque: 2, ameliorations: 0 });
+        expect(incanter(jugerLeTest(12, 55), 4)).toMatchObject({ lance: true, manque: 0, ameliorations: 0 });
+        expect(incanter(jugerLeTest(31, 55), 4)).toMatchObject({ lance: false, manque: 2, ameliorations: 0 });
     });
 
     it('un échec ne lance rien, même un Sort mineur', () => {
-        expect(incanter(jugerLeTest(56, 55), 0)).toEqual({ lance: false, manque: 0, ameliorations: 0 });
+        expect(incanter(jugerLeTest(56, 55), 0)).toMatchObject({ lance: false, manque: 0, ameliorations: 0 });
     });
 
     it('les améliorations se comptent au-delà du NI (p. 238)', () => {
@@ -55,8 +57,8 @@ describe('le Sort part-il (C14, C15, C20)', () => {
     it('la tenue retire des DR sans changer un succès en échec, mais le NI peut manquer', () => {
         const test = jugerLeTest(12, 55, {}, malusDeTenue([1, 0, 2], false));
         expect(test).toMatchObject({ reussi: true, dr: 1 });
-        expect(incanter(test, 4)).toEqual({ lance: false, manque: 3, ameliorations: 0 });
-        expect(incanter(jugerLeTest(54, 55, {}, -1), 0)).toEqual({ lance: false, manque: 1, ameliorations: 0 });
+        expect(incanter(test, 4)).toMatchObject({ lance: false, manque: 3, ameliorations: 0 });
+        expect(incanter(jugerLeTest(54, 55, {}, -1), 0)).toMatchObject({ lance: false, manque: 1, ameliorations: 0 });
     });
 });
 
@@ -75,14 +77,14 @@ describe('l’Incantation Critique (C17, p. 234)', () => {
     });
 
     it('Puissance totale lance sous le NI, sans amélioration ; les deux autres demandent le NI', () => {
-        expect(incanter(critique, 6, 'puissance-totale')).toEqual({ lance: true, manque: 0, ameliorations: 0 });
-        expect(incanter(critique, 6, 'force-ineluctable').lance).toBe(false);
-        expect(incanter(critique, 6, 'blessure-critique').lance).toBe(false);
-        expect(incanter(critique, 0, 'puissance-totale').ameliorations).toBe(1);
+        expect(incanter(critique, 6, { choix: 'puissance-totale' })).toMatchObject({ lance: true, manque: 0, ameliorations: 0 });
+        expect(incanter(critique, 6, { choix: 'force-ineluctable' }).lance).toBe(false);
+        expect(incanter(critique, 6, { choix: 'blessure-critique' }).lance).toBe(false);
+        expect(incanter(critique, 0, { choix: 'puissance-totale' }).ameliorations).toBe(1);
     });
 
     it('Puissance totale ne vaut que sous une Critique', () => {
-        expect(incanter(jugerLeTest(34, 55), 6, 'puissance-totale').lance).toBe(false);
+        expect(incanter(jugerLeTest(34, 55), 6, { choix: 'puissance-totale' }).lance).toBe(false);
     });
 });
 
@@ -139,5 +141,130 @@ describe('la Surincantation (C15, p. 238)', () => {
     it('le « + » d’une durée qui se prolonge n’entre pas dans le compte', () => {
         expect(augmenterLeSort('duree', '(Bonus de Force Mentale) Rounds +', 0)).toBe('(Bonus de Force Mentale) Rounds +');
         expect(augmenterLeSort('duree', '(Bonus de Force Mentale) Rounds +', 1)).toBe('(Bonus de Force Mentale) Rounds × 2');
+    });
+});
+
+describe('la Focalisation (C22, C23, p. 154 et 237)', () => {
+    const f = (total: number, de: number, o?: Parameters<typeof focaliser>[3], ni = 8) => focaliser(total, jugerLeTest(de, 55), ni, o);
+
+    it('trois Rounds pour un NI 8 : 3, 5, 8, puis le Sort part à NI 0', () => {
+        const rounds = [21, 36, 24].reduce<ReturnType<typeof focaliser>[]>((r, de) => [...r, f(r.at(-1)?.total ?? 0, de)], []);
+        expect(rounds.map(r => [r.total, r.pret, r.imparfaite])).toEqual([[3, false, null], [5, false, null], [8, true, null]]);
+        expect(incanter(jugerLeTest(51, 55), niDuSort(8, { focalise: true }))).toMatchObject({ lance: true, ameliorations: 0 });
+    });
+
+    it('un échec retire des DR, sans descendre sous 0 ; l’option « DR 0 » s’y applique', () => {
+        expect([f(3, 72).total, f(1, 72).total]).toEqual([1, 0]);
+        expect(focaliser(2, jugerLeTest(51, 55), 8).total).toBe(2);
+        expect(focaliser(2, jugerLeTest(51, 55), 8, {}, { etenduSansZero: true }).total).toBe(3);
+    });
+
+    it('un double réussi : prêt tout de suite, au NI, et une Mineure, sauf Harmonisation aethyrique', () => {
+        expect(f(0, 44)).toEqual({ total: 8, pret: true, critique: true, imparfaite: { sansComposant: 'mineure', causes: ['critique'] } });
+        expect(f(0, 44, { harmonisation: true })).toEqual({ total: 8, pret: true, critique: true, imparfaite: null });
+        expect(f(9, 44).total).toBe(10);
+    });
+
+    it('raté sur 00, 99, 90 ou 88 : une Majeure, que l’Harmonisation n’évite pas (p. 237)', () => {
+        expect([100, 99, 90, 88].map(de => f(5, de, { harmonisation: true }).imparfaite?.sansComposant)).toEqual(['majeure', 'majeure', 'majeure', 'majeure']);
+        expect([f(5, 91).imparfaite, f(5, 50).imparfaite, f(5, 10).imparfaite]).toEqual([null, null, null]);
+    });
+
+    it('un 8 aux unités près d’une Influence : Mineure seul, Majeure avec un double', () => {
+        expect(f(0, 18, { influence: true }).imparfaite).toEqual({ sansComposant: 'mineure', causes: ['influence'] });
+        expect(focaliser(0, jugerLeTest(88, 95), 8, { influence: true }).imparfaite?.sansComposant).toBe('majeure');
+        expect(f(0, 88, { influence: true }).imparfaite).toEqual({ sansComposant: 'majeure', causes: ['maladresse', 'influence'] });
+    });
+
+    it('le Sort focalisé raté perd l’énergie et fait une Mineure, une seule même sur un double', () => {
+        const rate = jugerLeTest(72, 55), double = jugerLeTest(77, 55);
+        expect(incantationImparfaite(rate, { focalise: true })).toEqual({ gravite: 'mineure', sansComposant: 'mineure', causes: ['energie-perdue'] });
+        expect(incantationImparfaite(double, { focalise: true })?.gravite).toBe('mineure');
+        expect(incantationImparfaite(jugerLeTest(78, 55), { focalise: true, influence: true })?.gravite).toBe('majeure');
+        expect(incantationImparfaite(rate)).toBeNull();
+        expect(energieDepensee(rate, incanter(rate, 0))).toBe(true);
+    });
+
+    it('l’énergie part avec le Sort ; réussi sous le NI 0 par la faute de l’armure, elle reste', () => {
+        const reussi = jugerLeTest(51, 55), alourdi = jugerLeTest(51, 55, {}, -2);
+        expect(energieDepensee(reussi, incanter(reussi, 0))).toBe(true);
+        expect(incanter(alourdi, 0).lance).toBe(false);
+        expect(energieDepensee(alourdi, incanter(alourdi, 0))).toBe(false);
+    });
+
+    it('interrompu : le Calme garde tout, ou tout est perdu avec une Mineure (C24)', () => {
+        expect(interrompreLaFocalisation(5, { reussi: true })).toEqual({ total: 5, imparfaite: null });
+        expect(interrompreLaFocalisation(5, { reussi: false })).toEqual({ total: 0, imparfaite: 'mineure' });
+    });
+});
+
+describe('la Focalisation sur la fiche (C27)', () => {
+    it('s’écrit, se relit et s’efface', () => {
+        const ecrit = ecrireLaFocalisation(regle, { sort: 'Dôme', dr: 5 });
+        expect(ecrit).toEqual({ foc_sort: 'Dôme', foc_dr: 5 });
+        expect(lireLaFocalisation(regle, ecrit)).toEqual({ sort: 'Dôme', dr: 5 });
+        expect(lireLaFocalisation(regle, ecrireLaFocalisation(regle, null))).toBeNull();
+    });
+
+    it('un total sans nom de Sort ne compte pas ; un pilote sans `magie` n’écrit rien', () => {
+        expect(lireLaFocalisation(regle, { foc_sort: ' ', foc_dr: 1 })).toBeNull();
+        expect([lireLaFocalisation({ caracteristiques: [] }, { foc_sort: 'Dôme' }), ecrireLaFocalisation({ caracteristiques: [] }, { sort: 'Dôme', dr: 2 })]).toEqual([null, {}]);
+    });
+
+    it('elle ne sert qu’au Sort visé, une fois le NI atteint', () => {
+        const cours = { sort: 'Dôme', dr: 7 };
+        expect([focalisationPrete(cours, 'dome', 7), focalisationPrete(cours, 'Dôme', 14), focalisationPrete(cours, 'Carreau', 4), focalisationPrete(null, 'Dôme', 0)])
+            .toEqual([true, false, false, false]);
+    });
+
+    it('les Sorts de la fiche : un NI, ou un Sort mineur ; une Bénédiction n’en est pas un', () => {
+        const avec = { ...regle, sorts: [1, 2, 3, 4].map(k => ({ nom: `s${k}`, ni: `s${k}_ni`, portee: `s${k}_p` })) };
+        expect(sortsDeLaFiche(avec, { s1: 'Carreau', s1_ni: '4', s1_p: '(Force Mentale) mètres', s2: 'Fléchette', s2_ni: 0, s3: 'Bénédiction de Guérison', s4_ni: 3 })).toEqual([
+            { champ: 's1', nom: 'Carreau', ni: 4, portee: '(Force Mentale) mètres' }, { champ: 's2', nom: 'Fléchette', ni: 0 },
+        ]);
+    });
+});
+
+describe('le Contre-sort et la Résistance à la Magie (C25, p. 144 et 237)', () => {
+    const sort = jugerLeTest(12, 55); // DR +4
+    const contre = (dr: number, score = 50) => ({ dr, score, scoreDuLanceur: 55 });
+
+    it('le Contre-sort l’emporte : rien ne part', () => {
+        expect(incanter(sort, 0, { contreSort: contre(6) })).toEqual({ lance: false, dr: -2, manque: 0, ameliorations: 0, dissipe: true });
+    });
+
+    it('sinon, le DR final se compare au NI', () => {
+        expect(incanter(sort, 3, { contreSort: contre(1) })).toMatchObject({ lance: true, dr: 3, dissipe: false });
+        expect(incanter(sort, 4, { contreSort: contre(1) })).toMatchObject({ lance: false, dr: 3, manque: 1, dissipe: false });
+        expect(incanter(sort, 4, { contreSort: contre(-3) })).toMatchObject({ lance: true, dr: 7, ameliorations: 1 });
+    });
+
+    it('à DR égaux, la valeur départage ; à égalité parfaite, le Sort garde un DR de 0', () => {
+        expect(incanter(sort, 0, { contreSort: contre(4, 60) }).dissipe).toBe(true);
+        expect(incanter(sort, 0, { contreSort: contre(4, 50) })).toMatchObject({ lance: true, dr: 0 });
+        expect(incanter(sort, 0, { contreSort: contre(4, 55) })).toMatchObject({ lance: true, dr: 0 });
+    });
+
+    it('deux Tests ratés : le moins mauvais l’emporte, et son DR final compte', () => {
+        expect(incanter(jugerLeTest(62, 55), 2, { contreSort: contre(-4) })).toMatchObject({ lance: true, dr: 3 });
+    });
+
+    it('Force inéluctable ignore le Contre-sort si le DR suffit ; Puissance totale peut être dissipée', () => {
+        const critique = jugerLeTest(11, 55); // DR +4
+        expect(incanter(critique, 4, { choix: 'force-ineluctable', contreSort: contre(9) })).toMatchObject({ lance: true, dr: 4, dissipe: false });
+        expect(incanter(critique, 5, { choix: 'force-ineluctable', contreSort: contre(9) }).dissipe).toBe(true);
+        expect(incanter(critique, 9, { choix: 'puissance-totale', contreSort: contre(9) }).dissipe).toBe(true);
+        expect(incanter(critique, 9, { choix: 'puissance-totale', contreSort: contre(2) }).lance).toBe(true);
+    });
+
+    it('la Résistance à la Magie retire 2 DR par niveau', () => {
+        expect(incanter(sort, 0, { resistance: 1 })).toMatchObject({ lance: true, dr: 2, ameliorations: 1 });
+        expect(incanter(sort, 3, { resistance: 1 })).toMatchObject({ lance: false, dr: 2, manque: 1 });
+        expect(incanter(sort, 3, { resistance: 1, contreSort: contre(-3) })).toMatchObject({ lance: true, dr: 5 });
+    });
+
+    it('« Résistance (Magie) » est un autre Talent', () => {
+        const lignes = [{ nom: 't1', niveau: 't1_n' }, { nom: 't2', niveau: 't2_n' }];
+        expect(niveauDuTalent(lignes, { t1: 'Résistance à la Magie', t1_n: 2, t2: 'Résistance (Magie)', t2_n: 1 }, 'Résistance à la Magie')).toBe(2);
     });
 });

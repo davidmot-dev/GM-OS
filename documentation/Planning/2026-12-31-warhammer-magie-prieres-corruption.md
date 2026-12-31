@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T8 livrés sur 16 (lots A et B à essayer par David ; lot C, la magie, commencé) — registre § 389, qui fait foi.
+> État : en cours, T1 à T9 livrés sur 16 (lots A et B à essayer par David ; lot C, la magie : règles faites, reste son écran) — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -166,6 +166,10 @@ première fois. Sur la tablette, elle attend un premier point ou une première m
 | 235 | « Point de Destin » à la ligne 76-80 | Le PDF porte déjà l'errata : trahir rend les Points de Chance ; faire perdre un Point de Destin en donne un |
 | 234 | « État Enchevêtré » à la ligne 46-50 des Mineures | L'État Empêtré, le seul de ce sens dans la liste du livre |
 | 237 | Une armure de cuir ou de métal : la fiche ne le dit pas | Le malus est proposé sur les PA, David le corrige |
+| 237 | Contre-sort : les deux Tests ratent | Le plus haut DR l'emporte, comme dans tout Test opposé (p. 154) : le Sort peut partir sur son DR final |
+| 237 | Contre-sort à égalité parfaite | Il n'a pas réussi : le Sort garde un DR final de 0 |
+| 237 | Sort focalisé, Test réussi mais DR sous 0 par la faute de l'armure | Il ne part pas ; le Test n'a pas échoué, l'énergie reste |
+| 236-237 | Un composant pendant la Focalisation | Il protège « quand vous incantez » : pas ici |
 
 ## Décisions
 
@@ -315,7 +319,12 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       relues en image), déjà dans Table-OS. Seul effet à l'écran avant T10 : avec le pilote 2.1.0, l'Avantage du plateau compte
       pour Langue (Magick) (C26). `npx vitest run src/modules/dice/systemes src/modules/tables src/modules/session/components/fields` :
       2 014 essais passés ; `src/modules/combat src/modules/forge/rules` : 2 075 ; `npx tsc -b` et ESLint sans erreur.
-- [ ] T9 · Focalisation et Contre-sort — couvre C22 à C25 · même essai · touche `src/` ⛔
+- [x] T9 · Focalisation et Contre-sort — couvre C22 à C25 · même essai · touche `src/` ⛔
+      Livré le 31/12, dans `magieDeWarhammer.ts` : Test étendu, Focalisation Critique et sa Majeure, interruption, lecture et
+      écriture du total sur la fiche (C27, dont l'écran est T10), Sorts lus sur la fiche, Contre-sort, Résistance à la Magie.
+      Un double réussi monte le total au NI : la fiche garde ainsi « prêt » sans champ de plus. Rien ne paraît encore à l'écran.
+      `npx vitest run src/modules/dice/systemes src/modules/tables --maxWorkers=4` : 1 479 essais passés ; `npx tsc -b` et ESLint
+      sans erreur.
 - [ ] T10 · Le bloc du Sort, au poste et sur la tablette — couvre C14 à C20, C22 à C27, C35, C36, C39 · essais :
       `MagieWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · à essayer par David
 - [ ] T11 · Le Projectile magique jusqu'à « Porter le coup » — couvre C21 · essais : `coupsDeWarhammer.test.ts`,
