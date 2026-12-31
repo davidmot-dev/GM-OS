@@ -19,7 +19,7 @@
 import type { AtoutDArme } from './atoutsDeWarhammer';
 import type { TestDeWarhammer } from './warhammer';
 
-/** Le Tableau de Localisation (p. 159) ; `max` est la dernière face de la zone. Les créatures ont les leurs. */
+/** Le Tableau de Localisation (p. 159) ; `max` est la dernière face de la zone. Les créatures : {@link SILHOUETTES_DE_WARHAMMER}. */
 export const ZONES_DE_WARHAMMER = [
     { cle: 'tete', label: 'Tête', max: 9 },
     /** « Ou bras secondaire » : pour un gaucher, c'est le droit. */
@@ -33,7 +33,41 @@ export const ZONES_DE_WARHAMMER = [
 
 export type ZoneDeWarhammer = typeof ZONES_DE_WARHAMMER[number]['cle'];
 
-export const libelleDeZone = (zone: ZoneDeWarhammer): string => ZONES_DE_WARHAMMER.find(z => z.cle === zone)?.label ?? zone;
+export interface ZoneDeSilhouette { cle: ZoneDeWarhammer; label: string; max: number }
+
+/** Le tableau du livre avec d'autres noms : « remplacez simplement les bras par les membres antérieurs » (p. 310). */
+const renommer = (noms: Partial<Record<ZoneDeWarhammer, string>>): ZoneDeSilhouette[] => ZONES_DE_WARHAMMER.map(z => ({ ...z, label: noms[z.cle] ?? z.label }));
+
+/**
+ * **Les silhouettes des créatures** (p. 310) — 31/12/2026, T12 de
+ * `documentation/Planning/2026-12-31-warhammer-magie-prieres-corruption.md` (C33, C34).
+ *
+ * Chaque zone garde la clé de son équivalent humain : l'armure de la fiche et le Tableau des Critiques en
+ * découlent. Une aile est un bras, « faites un jet sur le Tableau des Bras » ; un abdomen est un corps. Les pattes
+ * d'une araignée ne font qu'une zone, et lisent les PA de la jambe droite.
+ */
+export const SILHOUETTES_DE_WARHAMMER = {
+    humanoide: { label: 'Humanoïde', zones: [...ZONES_DE_WARHAMMER] },
+    quadrupede: { label: 'Quadrupède', zones: renommer({
+        brasGauche: 'Patte avant gauche', brasDroit: 'Patte avant droite', jambeGauche: 'Patte arrière gauche', jambeDroite: 'Patte arrière droite' }) },
+    oiseau: { label: 'Oiseau', zones: renommer({ brasGauche: 'Aile gauche', brasDroit: 'Aile droite', jambeGauche: 'Patte gauche', jambeDroite: 'Patte droite' }) },
+    serpent: { label: 'Serpent', zones: [{ cle: 'tete', label: 'Tête', max: 19 }, { cle: 'corps', label: 'Corps', max: 100 }] },
+    araignee: { label: 'Araignée', zones: [{ cle: 'tete', label: 'Tête', max: 9 }, { cle: 'jambeDroite', label: 'Pattes', max: 79 }, { cle: 'corps', label: 'Abdomen', max: 100 }] },
+} as const satisfies Record<string, { label: string; zones: readonly ZoneDeSilhouette[] }>;
+
+export type SilhouetteDeWarhammer = keyof typeof SILHOUETTES_DE_WARHAMMER;
+
+export const zonesDe = (silhouette: SilhouetteDeWarhammer): readonly ZoneDeSilhouette[] => SILHOUETTES_DE_WARHAMMER[silhouette].zones;
+
+/** Le champ texte de la fiche : « Quadrupède », « araignee géante ». Vide, un humanoïde ; `null`, un mot que GM-OS ne connaît pas. */
+export function lireLaSilhouette(texte: unknown): SilhouetteDeWarhammer | null {
+    const net = String(texte ?? '').normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
+    if (!net) return 'humanoide';
+    return (Object.keys(SILHOUETTES_DE_WARHAMMER) as SilhouetteDeWarhammer[]).find(cle => net.includes(cle)) ?? null;
+}
+
+export const libelleDeZone = (zone: ZoneDeWarhammer, silhouette: SilhouetteDeWarhammer = 'humanoide'): string =>
+    zonesDe(silhouette).find(z => z.cle === zone)?.label ?? ZONES_DE_WARHAMMER.find(z => z.cle === zone)?.label ?? zone;
 
 /** 23 devient 32, 05 devient 50. 00 reste 00, donc 100. */
 export function inverserLeDe(de: number): number {
@@ -42,22 +76,23 @@ export function inverserLeDe(de: number): number {
 }
 
 /** La zone d'un nombre déjà prêt à lire, de 1 à 100 (0 vaut « 00 »). */
-export function localiser(nombre: number): ZoneDeWarhammer {
+export function localiser(nombre: number, silhouette: SilhouetteDeWarhammer = 'humanoide'): ZoneDeWarhammer {
     const n = nombre === 0 ? 100 : nombre;
-    return ZONES_DE_WARHAMMER.find(z => n <= z.max)?.cle ?? 'jambeDroite';
+    const zones = zonesDe(silhouette);
+    return (zones.find(z => n <= z.max) ?? zones[zones.length - 1]).cle;
 }
 
 /** La zone d'un coup ordinaire : le dé d'attaque, inversé (p. 159). */
-export function localiserLeCoup(deDAttaque: number): ZoneDeWarhammer {
-    return localiser(inverserLeDe(deDAttaque));
+export function localiserLeCoup(deDAttaque: number, silhouette?: SilhouetteDeWarhammer): ZoneDeWarhammer {
+    return localiser(inverserLeDe(deDAttaque), silhouette);
 }
 
 /**
  * La zone d'un Coup Critique : un **nouveau** d100, sans l'inverser. Elle remplace celle du coup, y
  * compris pour l'armure qui protège des Dégâts ordinaires (p. 174).
  */
-export function localiserLeCoupCritique(nouveauDe: number): ZoneDeWarhammer {
-    return localiser(nouveauDe);
+export function localiserLeCoupCritique(nouveauDe: number, silhouette?: SilhouetteDeWarhammer): ZoneDeWarhammer {
+    return localiser(nouveauDe, silhouette);
 }
 
 /** Dégâts d'Arme, Bonus de Force compris s'il y a lieu, plus le DR final du Test (p. 159). */

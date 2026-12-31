@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import type { SheetSection } from '../../../../data/defaultSheetTemplates';
 import { Bouton, Etiquette } from '../../../../components/socle';
-import { avantageApresLOpposition, compterLeCoup, type AvantageDesCamps, type CoupDeWarhammer as Coup, type RegleDesBlessuresDeWarhammer } from '../../../combat/logic/coupsDeWarhammer';
+import { avantageApresLOpposition, compterLeCoup, silhouetteDe, type AvantageDesCamps, type CoupDeWarhammer as Coup, type RegleDesBlessuresDeWarhammer } from '../../../combat/logic/coupsDeWarhammer';
 import { pointsDeBlessure, porterUnCoupDeWarhammer } from '../../../combat/porterUnCoupDeWarhammer';
 import { useCombatStore } from '../../../combat/useCombatStore';
 import type { ComposanteDeJet } from '../../../dice/DescripteurDeJet';
-import { ZONES_DE_WARHAMMER, inverserLeDe, libelleDeZone, localiserLeCoup, type ZoneDeWarhammer } from '../../../dice/systemes/degatsDeWarhammer';
+import { inverserLeDe, libelleDeZone, localiserLeCoup, zonesDe, type SilhouetteDeWarhammer, type ZoneDeWarhammer } from '../../../dice/systemes/degatsDeWarhammer';
 import { opposerWarhammer, natureDuTest, type CampDeWarhammer, type RegleDeWarhammer } from '../../../dice/systemes/jetDeWarhammer';
 import type { ChoixDuCritique } from '../../../dice/systemes/magieDeWarhammer';
 import { bonusDeCaracteristique } from '../../../dice/systemes/warhammer';
@@ -13,7 +13,8 @@ import type { SortDuLancer } from '../../../dice/systemes/sortAuJetDeWarhammer';
 import { lireLeCritique, tableDesCritiques } from '../../../dice/systemes/tablesDeWarhammer';
 import { useSessionOSStore } from '../../useSessionOSStore';
 import { SANS_ADVERSAIRE, adversairesDeWarhammer, campDeLAdversaire, faceA, testsDeLAdversaire, type AdversaireDeWarhammer } from './adversairesDeWarhammer';
-import { Ligne, Silhouette, SuiteDesPoints } from './CoupDeWarhammer';
+import { Ligne, SuiteDesPoints } from './CoupDeWarhammer';
+import { ChoixDeLaSilhouette, DessinDeLaZone } from './SilhouetteWarhammer';
 import { TirageWarhammer as Tirage } from './TirageWarhammer';
 import { Compteur, DeDejaLance, OppositionWarhammer } from './WarhammerAuJet';
 
@@ -108,6 +109,7 @@ export const ProjectileWarhammer: React.FC<{
     const [ouvert, setOuvert] = useState(projectile !== null);
     const [cle, setCle] = useState(cibleDuTest ?? '');
     const [saisie, setSaisie] = useState(projectile?.degats === null || !projectile ? '' : String(projectile.degats));
+    const [silhouetteChoisie, setSilhouetteChoisie] = useState<SilhouetteDeWarhammer | null>(null);
     const [zoneChoisie, setZoneChoisie] = useState<ZoneDeWarhammer | null>(null);
     const [paIgnores, setPaIgnores] = useState<number | null>(null);
     const [sansEndurance, setSansEndurance] = useState(!!projectile?.ignoreEndurance);
@@ -138,7 +140,9 @@ export const ProjectileWarhammer: React.FC<{
     const touche = !deContact || !!touchee || opposition?.vainqueur === 'premier';
     // La zone vient du Test qui a touché : l'Incantation, ou le Corps à corps (Bagarre) d'un Sort de contact.
     const deDeZone = !deContact ? de : touchee ? touchee.de : contact?.premier.de ?? null;
-    const zone = zoneChoisie ?? (deDeZone === null ? null : localiserLeCoup(deDeZone));
+    const silhouette = silhouetteChoisie ?? silhouetteDe(regleDuCoup, visee?.valeurs ?? {}).silhouette;
+    const nomDeZone = (z: ZoneDeWarhammer) => libelleDeZone(z, silhouette);
+    const zone = zoneChoisie ?? (deDeZone === null ? null : localiserLeCoup(deDeZone, silhouette));
 
     const degatsDuSort = saisie.trim() !== '' && Number.isInteger(Number(saisie)) ? Number(saisie) : null;
     const champDeLArmure = zone ? regleDuCoup?.armures?.[zone] : undefined;
@@ -162,7 +166,7 @@ export const ProjectileWarhammer: React.FC<{
     const appliquer = () => {
         if (peutPorter && zone) {
             porterUnCoupDeWarhammer({
-                cible: cible.id, perte: coup.perte, zone: libelleDeZone(zone),
+                cible: cible.id, perte: coup.perte, zone: nomDeZone(zone),
                 calcul: `${sort.nom} ${degatsDuSort} + ${bonusFM} de Force Mentale ${signe(dr).replace(' ', ' DR ')} = ${coup.degats}, moins ${coup.bonusDEndurance} d’Endurance et ${coup.armure} d’armure`,
             });
         }
@@ -174,13 +178,13 @@ export const ProjectileWarhammer: React.FC<{
         surApplication();
     };
     const viser = (nouvelle: string) => {
-        setCle(nouvelle); setZoneChoisie(null); setPaIgnores(null); setContact(null); setTouchee(null);
+        setCle(nouvelle); setZoneChoisie(null); setSilhouetteChoisie(null); setPaIgnores(null); setContact(null); setTouchee(null);
     };
     const uneAutre = () => { if (!manquee) setAvantageGagne(true); setApplique(null); viser(''); };
 
     const tirerUnCritique = (chute?: { depassement: number; bonusDEndurance: number }) => () => {
         const tire = d100();
-        return { table: tableDesCritiques(zone!), de: tire, lu: lireLeCritique(tire, chute), precision: libelleDeZone(zone!) };
+        return { table: tableDesCritiques(zone!), de: tire, lu: lireLeCritique(tire, chute), precision: nomDeZone(zone!) };
     };
     // Le − 20 d'une chute se mesure à l'Endurance de la cible, même quand le Sort l'ignore pour les Dégâts (p. 172).
     const enduranceDeLaCible = regleDuCoup && visee ? bonusDeCaracteristique(Number(visee.valeurs[regleDuCoup.endurance]) || 0) : 0;
@@ -228,16 +232,18 @@ export const ProjectileWarhammer: React.FC<{
             {visee && touche && regleDuCoup && (
                 <>
                     <div className="flex flex-wrap items-start gap-5">
-                        <Silhouette zone={zone} />
+                        <DessinDeLaZone zone={zone} silhouette={silhouette} />
                         <div className="flex flex-1 basis-56 flex-col gap-2">
-                            <span data-zone-warhammer className="text-xl font-black">{zone ? libelleDeZone(zone) : 'Zone à choisir'}</span>
+                            <span data-zone-warhammer className="text-xl font-black">{zone ? nomDeZone(zone) : 'Zone à choisir'}</span>
                             {(zoneChoisie || deDeZone !== null) && <span className="font-mono text-xs text-app-text/60">
                                 {zoneChoisie ? 'zone choisie' : `${deuxChiffres(deDeZone!)} se lit ${deuxChiffres(inverserLeDe(deDeZone!))}`}
                             </span>}
                             <select aria-label="Changer la zone" className={champ} disabled={!!applique} value={zone ?? ''} onChange={e => setZoneChoisie(e.target.value as ZoneDeWarhammer)}>
                                 {!zone && <option value="">— choisir —</option>}
-                                {ZONES_DE_WARHAMMER.map(z => <option key={z.cle} value={z.cle}>{z.label}</option>)}
+                                {zonesDe(silhouette).map(z => <option key={z.cle} value={z.cle}>{z.label}</option>)}
                             </select>
+                            {!visee.pj && <ChoixDeLaSilhouette regle={regleDuCoup} valeurs={visee.valeurs} silhouette={silhouette} fige={!!applique}
+                                changer={s => { setSilhouetteChoisie(s); setZoneChoisie(null); }} />}
                             {armureLue > 0 && !applique && <Compteur libelle="PA ignorés" valeur={ignores} min={0} max={armureLue}
                                 aide={`Sur ${armureLue} PA : selon le Sort et son Domaine`} changer={setPaIgnores} />}
                             <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-xs font-bold">
@@ -254,7 +260,7 @@ export const ProjectileWarhammer: React.FC<{
                             <Ligne libelle="DR du Sort" valeur={signe(dr)} />
                             <Ligne forte libelle="Dégâts" valeur={String(coup.degats)} />
                             <Ligne libelle={`Bonus d’Endurance de ${visee.nom}${sansEndurance ? ' (ignoré)' : ''}`} valeur={coup.bonusDEndurance ? signe(-coup.bonusDEndurance) : '0'} />
-                            <Ligne libelle={`Armure, ${libelleDeZone(zone).toLowerCase()}${coup.armureDeLaFiche === undefined ? '' : ` (${coup.armureDeLaFiche} PA, dont ${coup.armureDeLaFiche - coup.armure} sans effet)`}`}
+                            <Ligne libelle={`Armure, ${nomDeZone(zone).toLowerCase()}${coup.armureDeLaFiche === undefined ? '' : ` (${coup.armureDeLaFiche} PA, dont ${coup.armureDeLaFiche - coup.armure} sans effet)`}`}
                                 valeur={coup.armure ? signe(-coup.armure) : '0'} />
                             <div className="flex items-baseline justify-between gap-4 border-t border-app-border/40 pt-3 text-base font-black text-etat-danger">
                                 <span>Points de Blessure perdus</span><span className="font-mono text-xl">{coup.perte}</span>
@@ -287,7 +293,7 @@ export const ProjectileWarhammer: React.FC<{
 
             {sort.choix === 'blessure-critique' && visee && touche && zone && (
                 <Tirage key={`critique-${cle}`} titre="Incantation Critique" bouton="Tirer la Blessure critique" consigner={consigner} tirer={tirerUnCritique()}
-                    texte={`${visee.nom} reçoit aussi une Blessure critique, ${libelleDeZone(zone).toLowerCase()} (p. 234).`} />
+                    texte={`${visee.nom} reçoit aussi une Blessure critique, ${nomDeZone(zone).toLowerCase()} (p. 234).`} />
             )}
             {applique?.coup?.suite?.blessureCritique && visee && (
                 <Tirage key={`chute-${cle}`} titre="Blessure critique" bouton="Tirer la Blessure critique" consigner={consigner}

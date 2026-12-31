@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
     ZONES_DE_WARHAMMER, armureContreLArme, critiqueOuMaladresse, degatsDuCoup, effetsSurLesDegats, inverserLeDe, localiser, localiserLeCoup,
-    localiserLeCoupCritique, perdreLesPoints, perteDeBlessures,
+    SILHOUETTES_DE_WARHAMMER, libelleDeZone, lireLaSilhouette, localiserLeCoupCritique, perdreLesPoints, perteDeBlessures, zonesDe, type SilhouetteDeWarhammer,
 } from './degatsDeWarhammer';
 import type { AtoutDArme } from './atoutsDeWarhammer';
 import { jugerLeTest, opposerLesTests } from './warhammer';
@@ -161,5 +161,35 @@ describe('C13 — la localisation d’un Coup Critique (p. 174)', () => {
         expect(localiserLeCoupCritique(23)).toBe('brasGauche');
         expect(localiserLeCoup(23)).toBe('brasDroit');
         expect(localiserLeCoupCritique(0)).toBe('jambeDroite');
+    });
+});
+
+describe('les silhouettes des créatures (T12, C33, C34, p. 310)', () => {
+    const dit = (de: number, s: SilhouetteDeWarhammer) => libelleDeZone(localiser(de, s), s);
+    it.each<[SilhouetteDeWarhammer, [number, number, string][]]>([
+        ['serpent', [[1, 19, 'Tête'], [20, 100, 'Corps']]],
+        ['araignee', [[1, 9, 'Tête'], [10, 79, 'Pattes'], [80, 100, 'Abdomen']]],
+        ['quadrupede', [[1, 9, 'Tête'], [10, 24, 'Patte avant gauche'], [25, 44, 'Patte avant droite'], [45, 79, 'Corps'], [80, 89, 'Patte arrière gauche'], [90, 100, 'Patte arrière droite']]],
+        ['oiseau', [[1, 9, 'Tête'], [10, 24, 'Aile gauche'], [25, 44, 'Aile droite'], [45, 79, 'Corps'], [80, 89, 'Patte gauche'], [90, 100, 'Patte droite']]],
+    ])('%s : chaque face du d100 a sa zone', (silhouette, attendu) => {
+        for (const [de, a, zone] of attendu) for (let n = de; n <= a; n++) expect(dit(n, silhouette)).toBe(zone);
+        expect(zonesDe(silhouette)).toHaveLength(attendu.length);
+    });
+
+    it('le dé d’attaque s’inverse, celui d’un Coup Critique non', () => {
+        // 81 se lit 18 : la tête d'un serpent, le bras gauche d'un humanoïde.
+        expect([localiserLeCoup(81, 'serpent'), localiserLeCoup(81)]).toEqual(['tete', 'brasGauche']);
+        expect(libelleDeZone(localiserLeCoupCritique(81, 'araignee'), 'araignee')).toBe('Abdomen');
+        expect(localiser(0, 'serpent')).toBe('corps');
+    });
+
+    it('une aile est un bras : son armure, et le Tableau des Critiques des bras (C34)', () => {
+        expect(zonesDe('oiseau').filter(z => z.label.startsWith('Aile')).map(z => z.cle)).toEqual(['brasGauche', 'brasDroit']);
+    });
+
+    it('la fiche la dit en toutes lettres ; vide, un humanoïde ; un mot inconnu se signale', () => {
+        expect(['Quadrupède', ' araignée géante', 'SERPENT', 'oiseau', 'Humanoïde', '', undefined, 'dragon'].map(lireLaSilhouette))
+            .toEqual(['quadrupede', 'araignee', 'serpent', 'oiseau', 'humanoide', 'humanoide', 'humanoide', null]);
+        expect(Object.values(SILHOUETTES_DE_WARHAMMER).map(s => lireLaSilhouette(s.label))).toEqual(Object.keys(SILHOUETTES_DE_WARHAMMER));
     });
 });

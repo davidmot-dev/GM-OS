@@ -36,7 +36,7 @@ const PILOTE = {
     },
     combat: {
         defaultHealthType: 'hp', statsToTrack: [{ fieldId: 'pb', label: 'Points de Blessure', isMainHP: true, max: 'pb_max' }],
-        blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', armures: { brasDroit: 'pa_bras' }, armes: [{ nom: 'arme', degats: 'degats', atouts: 'atouts' }, { nom: 'arme2', degats: 'degats2', atouts: 'atouts2' }] },
+        blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', silhouette: 'sil', armures: { brasDroit: 'pa_bras' }, armes: [{ nom: 'arme', degats: 'degats', atouts: 'atouts' }, { nom: 'arme2', degats: 'degats2', atouts: 'atouts2' }] },
     },
 } as unknown as GameDriver;
 const SALUNDRA = { ag: 30, cc: 45, ct: 40, melee: 10, arc: 10, e: 32, f: 35, pb: 12, pb_max: 12, arme: 'Épée', degats: '+BF +4' };
@@ -380,4 +380,56 @@ it('la tablette ne porte aucun coup', () => {
     deuxD10(23); lancer();
     expect(bloc('coup-warhammer')).toBeNull();
     expect(screen.queryByText('Dé déjà lancé')).toBeNull();
+});
+
+describe('la silhouette d’une créature (T12, C33, C34)', () => {
+    const enCreature = (silhouette: string) => useSessionOSStore.setState(s => ({ entities: s.entities.map(e => ({ ...e, sheetData: { ...GARDE, sil: silhouette } })) }) as never);
+    const zone = () => bloc('zone-warhammer')!.textContent;
+    const silhouette = () => screen.getByRole('combobox', { name: /^Silhouette/ }) as HTMLSelectElement;
+
+    it('l’aile droite d’un oiseau : l’armure du bras, son nom partout, le Tableau des bras', async () => {
+        const loadTable = vi.fn(() => Promise.resolve(null));
+        (window as unknown as { appBridge?: unknown }).appBridge = { tables: { loadTable } };
+        enCreature('Oiseau'); monter(); viserLeGarde();
+        // 44 contre 55 : un double réussi ; le nouveau dé, 32, est l'aile droite.
+        deuxD10(44); d100(71); d100(32); lancer();
+        expect([zone(), silhouette().value]).toEqual(['Aile droite', 'oiseau']);
+        expect(bloc('calcul-warhammer')!.textContent).toContain('Armure, aile droite− 1');
+        d100(5); fireEvent.click(bouton('Tirer la Blessure critique'));
+        await waitFor(() => expect(loadTable).toHaveBeenCalledWith('Warhammer', 'critiques_bras'));
+        expect(screen.getByRole('img', { name: 'Zone touchée : Aile droite' })).toBeTruthy();
+    });
+
+    it('un serpent n’a que deux zones ; David change de silhouette, la zone choisie s’oublie', () => {
+        enCreature('serpent'); monter(); viserLeGarde();
+        deuxD10(23); d100(71); lancer();
+        const zones = () => [...(screen.getByLabelText('Changer la zone') as HTMLSelectElement).options].map(o => o.text);
+        expect([zone(), ...zones()]).toEqual(['Corps', 'Tête', 'Corps']);
+        fireEvent.change(screen.getByLabelText('Changer la zone'), { target: { value: 'tete' } });
+        fireEvent.change(silhouette(), { target: { value: 'araignee' } });
+        expect([zone(), ...zones()]).toEqual(['Pattes', 'Tête', 'Pattes', 'Abdomen']);
+        fireEvent.click(bouton('Porter le coup'));
+        // 13 Dégâts, 3 d'Endurance, aucune armure aux pattes : 10 perdus sur 11 (9 au bras droit).
+        expect(pbDuGarde()).toBe(1);
+        expect(silhouette().disabled).toBe(true);
+        // La fiche, elle, n'a pas changé : le choix ne vaut que pour ce coup (C35).
+        expect(useSessionOSStore.getState().entities[0].sheetData).toMatchObject({ sil: 'serpent' });
+    });
+
+    it('un mot inconnu se lit humanoïde, et se dit', () => {
+        enCreature('dragon'); monter(); viserLeGarde();
+        deuxD10(23); d100(71); lancer();
+        expect([zone(), silhouette().value]).toEqual(['Bras droit', 'humanoide']);
+        expect(document.body.textContent).toContain('La fiche dit « dragon »');
+    });
+
+    it('le Critique d’un défenseur touche l’attaquant dans sa propre silhouette', async () => {
+        const loadTable = vi.fn(() => Promise.resolve(null));
+        (window as unknown as { appBridge?: unknown }).appBridge = { tables: { loadTable } };
+        monter('melee', { valeurs: { ...SALUNDRA, sil: 'araignée' } }); viserLeGarde();
+        deuxD10(23); d100(33); lancer();
+        // 50 se lit tel quel : les pattes, donc le Tableau des jambes.
+        d100(50); d100(12); fireEvent.click(bouton('Tirer la Blessure critique'));
+        await waitFor(() => expect(loadTable).toHaveBeenCalledWith('Warhammer', 'critiques_jambe'));
+    });
 });

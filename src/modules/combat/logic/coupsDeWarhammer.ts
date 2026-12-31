@@ -1,5 +1,5 @@
 import { atoutsEnVigueur, lireLesAtouts, type ArmeDuTest, type TraitsDArme } from '../../dice/systemes/atoutsDeWarhammer';
-import { armureContreLArme, degatsDuCoup, effetsSurLesDegats, perdreLesPoints, perteDeBlessures, type SuiteDeLaPerte, type ZoneDeWarhammer } from '../../dice/systemes/degatsDeWarhammer';
+import { armureContreLArme, degatsDuCoup, effetsSurLesDegats, perdreLesPoints, lireLaSilhouette, perteDeBlessures, type SilhouetteDeWarhammer, type SuiteDeLaPerte, type ZoneDeWarhammer } from '../../dice/systemes/degatsDeWarhammer';
 import { etatsPortes, nommerLEtat } from '../../dice/systemes/etatsDeWarhammer';
 import { jugerLeCamp, type CampDeWarhammer, type NatureDuTest } from '../../dice/systemes/jetDeWarhammer';
 import { bonusDeCaracteristique, opposerLesTests, type OptionsDeWarhammer, type TestDeWarhammer } from '../../dice/systemes/warhammer';
@@ -25,6 +25,13 @@ export interface RegleDesBlessuresDeWarhammer {
     armes?: { nom: string; degats: string; atouts?: string }[];
     /** Le champ texte de la silhouette d'une créature (p. 310) ; vide, un humanoïde. */
     silhouette?: string;
+}
+
+/** Ce que dit la fiche ; `inconnue` : le mot qu'elle porte et que GM-OS ne sait pas lire. */
+export function silhouetteDe(regle: RegleDesBlessuresDeWarhammer | undefined, valeurs: Record<string, unknown>): { silhouette: SilhouetteDeWarhammer; inconnue?: string } {
+    const texte = regle?.silhouette ? String(valeurs[regle.silhouette] ?? '').trim() : '';
+    const lue = lireLaSilhouette(texte);
+    return lue ? { silhouette: lue } : { silhouette: 'humanoide', inconnue: texte };
 }
 
 type Valeurs = Record<string, unknown>;

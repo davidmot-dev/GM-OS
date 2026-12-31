@@ -105,7 +105,8 @@ Le bloc paraît quand vous choisissez le Test de **Langue (Magick)** ou de **Foc
 | *Focaliser, Round après Round* | *Le Sort part* |
 
 **Un Projectile magique** affiche ses Dégâts et la zone touchée, avant l'Endurance et l'armure de la cible. Le Meneur les applique. Pour
-qu'ils se lisent, écrivez-les dans les Effets du Sort : « Projectile magique, Dégâts +4 ».
+qu'ils se lisent, écrivez-les dans les Effets du Sort : « Projectile magique, Dégâts +4 ». La zone est celle d'un humain : contre une bête, le Meneur
+relit le nombre entre parenthèses.
 
 **Focaliser** ajoute vos DR à un total gardé sur votre fiche. Au NI atteint, lancez le Sort au Round suivant, à NI 0, puis touchez
 **Dépenser l'énergie**. Raté, l'énergie est perdue.

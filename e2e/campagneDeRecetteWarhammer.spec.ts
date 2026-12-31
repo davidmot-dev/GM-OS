@@ -388,7 +388,7 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
         await cas('ARME-01', async () => {
             await poserLePlateau(); await ouvrir(COMBAT); await frapper(23, 64, 'Épée de travail');
             const avant = await suite();
-            await panneau().locator('[data-coup-warhammer] select').nth(1).selectOption({ index: 1 });
+            await panneau().locator('[data-coup-warhammer]').getByRole('combobox', { name: /^Arme/ }).selectOption({ index: 1 });
             const apres = await suite(); expect(avant).toContain('12 → 4'); expect(apres).toContain('12 → 3');
             await expect(panneau().locator('[data-camp-warhammer]').first()).toContainText('23'); return `${avant} / ${apres}`;
         });

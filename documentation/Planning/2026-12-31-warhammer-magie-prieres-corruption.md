@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T11 livrés sur 16 (lots A, B et C à essayer par David ; reste le lot D, le combat particulier, puis le catalogue) — registre § 389, qui fait foi.
+> État : en cours, T1 à T12 livrés sur 16 (lots A, B, C et les silhouettes à essayer par David ; restent l'Empoignade, le combat monté, puis le catalogue) — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -345,8 +345,14 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       Vérifié : suite complète (14 081 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
 **Lot D · Le combat particulier**
 
-- [ ] T12 · Les silhouettes — couvre C33, C34 · essai : `degatsDeWarhammer.test.ts`, `CoupDeWarhammer.test.tsx` ·
-      touche `src/` ⛔
+- [x] T12 · Les silhouettes — couvre C33, C34 · essais : `degatsDeWarhammer.test.ts`, `CoupDeWarhammer.test.tsx`,
+      `ProjectileWarhammer.test.tsx` · touche `src/` ⛔ · **à essayer par David**
+      Livré le 31/12 : `SILHOUETTES_DE_WARHAMMER` (zones), `silhouetteDe` (la fiche), `SilhouetteWarhammer.tsx` (dessins et choix). Lu ainsi :
+      - La fiche garde la silhouette ; le choix du panneau ne vaut que pour ce coup, et ne paraît pas contre un personnage de joueur.
+      - Chaque zone garde la clé d'une zone humaine, dont elle prend l'armure et le Tableau des Critiques. Les pattes d'araignée : la jambe droite.
+      - Une créature de deux Tailles de plus (p. 310) : David choisit la zone à la main.
+      - La tablette ne connaît pas la silhouette : elle dit « bras droit (31) », et David relit le nombre.
+      Vérifié : suite complète (14 093 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
 - [ ] T13 · L'Empoignade, après maquette — couvre C28 à C30 · essai : `empoignadeDeWarhammer.test.ts` · touche `src/` ⛔
 - [ ] T14 · Le combat monté — couvre C31, C32 · essais : `coupsDeWarhammer.test.ts`, `WarhammerAuJet.test.tsx` ·
       touche `src/` ⛔ · le lot à essayer par David

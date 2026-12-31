@@ -29,6 +29,6 @@ it('« Contact » et « Toucher » demandent de toucher la cible (p. 236, 240, 2
 });
 
 it('au journal : Dégâts du Sort + Bonus de Force Mentale + DR, et la zone du dé inversé (C21)', () => {
-    expect(direLeProjectile({ degats: 4, bonusFM: 4, dr: 6, de: 13, contact: false })).toBe('14 Dégâts, bras droit');
+    expect(direLeProjectile({ degats: 4, bonusFM: 4, dr: 6, de: 13, contact: false })).toBe('14 Dégâts, bras droit (31)');
     expect(direLeProjectile({ degats: 4, bonusFM: 4, dr: 6, de: 13, contact: true })).toBe('14 Dégâts, zone au Corps à corps (Bagarre)');
 });

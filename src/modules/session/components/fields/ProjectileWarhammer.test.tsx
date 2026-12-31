@@ -37,7 +37,7 @@ const PILOTE = {
     },
     combat: {
         defaultHealthType: 'hp', statsToTrack: [{ fieldId: 'pb', label: 'Points de Blessure', isMainHP: true, max: 'pb_max' }],
-        blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', armures: { brasDroit: 'pa_bras' } },
+        blessuresWarhammer: { mecanique: 'warhammer', endurance: 'e', force: 'f', silhouette: 'sil', armures: { brasDroit: 'pa_bras' } },
     },
 } as unknown as GameDriver;
 const KONRAD = {
@@ -162,6 +162,16 @@ describe('le Projectile magique (C21)', () => {
     });
 });
 
+it('un Sort suit la silhouette de sa cible, et la quitte avec elle (T12)', () => {
+    useSessionOSStore.setState(s => ({ entities: s.entities.map(e => (e.id === 'g' ? { ...e, sheetData: { ...GARDE, sil: 'quadrupède' } } : e)) }) as never);
+    monter(); viserAvant('Garde'); lancer(13);
+    expect(bloc('zone-warhammer')!.textContent).toBe('Patte avant droite');
+    choisir(/^Silhouette/, 'serpent');
+    expect(bloc('zone-warhammer')!.textContent).toBe('Corps');
+    choisir('Cible du Sort', cle('Sergent'));
+    expect(bloc('zone-warhammer')!.textContent).toBe('Bras droit');
+});
+
 describe('un Sort de contact (p. 236)', () => {
     const CONTACT = { s1_portee: 'Contact', libre_2: 12, libre_2_nom: 'Corps à corps (Bagarre)' };
     const contact = () => bloc('contact-du-sort')!;
@@ -202,7 +212,7 @@ describe('un Sort de contact (p. 236)', () => {
 
 it('sur la tablette : les Dégâts et la zone, jamais la cible ni « Porter le coup »', () => {
     monter({}, true); lancer(13);
-    expect(bloc('projectile-du-joueur')!.textContent).toContain('14 Dégâts, bras droit, avant l’Endurance et l’armure de la cible');
+    expect(bloc('projectile-du-joueur')!.textContent).toContain('14 Dégâts, bras droit (31), avant l’Endurance et l’armure de la cible');
     expect(bloc('projectile-warhammer')).toBeNull();
     expect(document.body.textContent).not.toContain('Garde');
 });

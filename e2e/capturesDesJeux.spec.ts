@@ -1410,6 +1410,16 @@ async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
     await photographier(panneau.locator('[data-suites-du-sort]'), 'jeu-warhammer-sort-resultat');
     // Le Projectile magique (T11) : le même 13 se lit 31, au bras droit, où le Pillard a 1 PA.
     const projectile = panneau.locator('[data-projectile-warhammer]');
+    // Contre un loup (T12), la même zone est une patte avant : sa fiche dit sa silhouette.
+    await f.evaluate(({ campagne, templateId }) => {
+        (window as unknown as Fenetre).useSessionOSStore.setState(s => ({ entities: [...s.entities, { id: 'demo-warhammer-loup', type: 'npc',
+            name: 'Loup', campaignId: campagne, templateId, sheetData: { capacite_combat: 35, agilite: 30, force: 30, endurance: 30, points_blessure: 10, silhouette: 'Quadrupède' } } as never] }));
+        (window as unknown as Fenetre).useCombatStore.getState()
+            .addCombatant({ name: 'Loup', init: 25, statuses: [], faction: 'enemy', isPlayer: false, sourceEntityId: 'demo-warhammer-loup', hp: 10, hpMax: 10 } as never);
+    }, { campagne: c.campagne, templateId: c.pilote.gameDriver.templateId });
+    await projectile.getByLabel('Cible du Sort').selectOption({ label: 'Loup' });
+    await expect(projectile.locator('[data-zone-warhammer]')).toHaveText('Patte avant droite');
+    await photographier(projectile, 'jeu-warhammer-silhouette');
     await projectile.getByLabel('Cible du Sort').selectOption({ label: 'Pillard' });
     await expect(projectile.locator('[data-zone-warhammer]')).toHaveText('Bras droit');
     await expect(projectile.locator('[data-calcul-warhammer]')).toContainText('Points de Blessure perdus10');

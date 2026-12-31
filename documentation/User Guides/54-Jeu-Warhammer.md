@@ -82,6 +82,20 @@ ligne. **Rien ne s'écrit avant « Porter le coup ».** La zone et l'arme se cha
   « Conseil tactique »** mesure la distance et donne ce nombre ; au panneau du Test, la Difficulté se
   choisit à la main.
 
+### Un loup, un serpent, une araignée
+
+![Le Carreau de Konrad sur un loup : la patte avant droite](captures/jeu-warhammer-silhouette.jpg)
+
+Écris la **Silhouette** sur la fiche de la créature : quadrupède, oiseau, serpent ou araignée. Vide, elle vaut humanoïde. Le dessin, les
+zones et leurs noms suivent (p. 310), pour une arme comme pour un Sort.
+
+- **La corriger pour un seul coup** : la liste **Silhouette**, sous la zone. La fiche ne change pas. Un mot que GM-OS ne connaît pas se lit
+  humanoïde, et il te prévient.
+- **Les Points d'Armure** se lisent sur les cases de la fiche : une aile ou une patte avant sur le bras, les pattes d'une araignée sur la
+  jambe droite, son abdomen sur le corps.
+- **La Blessure critique** d'une aile se tire sur le Tableau des bras.
+- **Une créature de deux catégories de Taille de plus** : le livre fait choisir la zone la plus proche de l'attaquant. Change la zone à la main.
+
 ## Chance, Destin, Détermination, Résilience
 
 ![La carte des quatre réserves, sous le jet](captures/jeu-warhammer-reserves.jpg)
@@ -189,7 +203,7 @@ Quand le Sort part, le bloc **Dégâts du Sort** paraît sous le résultat, au p
 - **Sort de contact** (portée « Contact » ou « Toucher ») : GM-OS demande d'abord un Corps à corps (Bagarre) opposé, dont le dé donne la
   zone. Joué à la table, touche « Déjà touché ».
 - **Incantation Critique** : si « Blessure critique » est choisie, elle se tire sur la zone du Sort.
-- **Lancé sur la tablette** : le journal dit les Dégâts et la zone. Pour porter le coup, saisis le dé du joueur dans « Dé déjà lancé ». Si
+- **Lancé sur la tablette** : le journal dit les Dégâts, la zone et le dé inversé : « bras droit (31) ». Devant un serpent, relis ce nombre. Pour porter le coup, saisis le dé du joueur dans « Dé déjà lancé ». Si
   le Sort était focalisé, fais-le avant que le joueur dépense l'énergie.
 
 ### Focaliser
@@ -225,5 +239,6 @@ de son côté. Un nom long dans les lignes libres est coupé à l'affichage, pas
 - Un double au Corps à corps (Bagarre) d'un Sort de contact : le Critique ou la Maladresse se règle à la main.
 - La durée d'un Sort en cours, et le Round d'attente après une Focalisation.
 - Les effets des Sorts, des Incantations Imparfaites, des prières, de la Colère des dieux, des Blessures critiques, des Maladresses et des mutations.
+- La Localisation d'une créature de deux Tailles de plus : GM-OS lit le dé, tu choisis la zone.
 - Le métal d'une armure : contre une arme Perforante, « PA sans métal » dit la part de cuir.
 - Les Augmentations par carrière et l'expérience.

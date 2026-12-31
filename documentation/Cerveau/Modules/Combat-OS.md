@@ -56,7 +56,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 361 · Arkeos 2.1.0 — « Affronter » dans Combat-OS, l'Archétype, le Souvenir, « Miser » — 18/12/2026
 - § 386 · Warhammer — le coup porté, l'Avantage et la fin du Round — 30/12/2026
 - § 388 · Warhammer — campagne de recette, vérifiée dans l'application — 31/12/2026
-- § 389 · Warhammer — le Projectile magique et le Sort de contact passent par `porterUnCoupDeWarhammer`, comme une arme — 31/12/2026
+- § 389 · Warhammer — le Projectile magique et le Sort de contact passent par `porterUnCoupDeWarhammer`, comme une arme ; la silhouette d'une créature (`silhouetteDe`) donne ses zones. Piège : ses clés restent celles d'un humain, l'armure et le Tableau des Critiques en dépendent — 31/12/2026
 
 ## Les pièges
 

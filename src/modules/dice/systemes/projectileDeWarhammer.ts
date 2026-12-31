@@ -1,4 +1,4 @@
-import { libelleDeZone, localiserLeCoup } from './degatsDeWarhammer';
+import { inverserLeDe, libelleDeZone, localiserLeCoup } from './degatsDeWarhammer';
 
 /**
  * **Le Projectile magique de Warhammer** — 31/12/2026, tâche T11 de
@@ -48,9 +48,12 @@ export function lireLeProjectile(effets: string | undefined): ProjectileMagique 
 /** Sa portée est « Contact » ou « Toucher » : il faut atteindre la cible (p. 236). */
 export const estUnSortDeContact = ({ portee }: { portee?: string }): boolean => /^\s*(contact|toucher)\b/i.test(portee ?? '');
 
-/** Pour le journal, et pour le joueur : « 14 Dégâts, Bras droit », avant l'Endurance et l'armure de la cible. */
+/**
+ * Pour le journal, et pour le joueur : « 14 Dégâts, bras droit (31) », avant l'Endurance et l'armure de la cible. Le nombre
+ * reste : la tablette ne sait pas si la cible est un serpent, le meneur si.
+ */
 export function direLeProjectile({ degats, bonusFM, dr, de, contact }: {
     degats: number; bonusFM: number; dr: number; /** Le dé de Langue (Magick). */ de: number; contact: boolean;
 }): string {
-    return `${degats + bonusFM + dr} Dégâts, ${contact ? 'zone au Corps à corps (Bagarre)' : libelleDeZone(localiserLeCoup(de)).toLowerCase()}`;
+    return `${degats + bonusFM + dr} Dégâts, ${contact ? 'zone au Corps à corps (Bagarre)' : `${libelleDeZone(localiserLeCoup(de)).toLowerCase()} (${String(inverserLeDe(de) % 100).padStart(2, '0')})`}`;
 }
