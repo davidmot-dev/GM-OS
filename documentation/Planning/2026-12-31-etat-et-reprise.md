@@ -85,7 +85,8 @@ personnage, tirer une mutation, accepter un Sombre Pacte sur une tablette, dire 
 (Magick) » et « Focalisation », un Sort avec son NI et « Projectile magique, Dégâts +4 » dans ses Effets), et porter le coup. Le lot B, les
 prières, est livré aussi (T5 à T7) : bloc de la prière au poste et sur la tablette, Colère des dieux tirée au poste. Le lot C, la
 magie, est livré (T8 à T11), Projectile magique compris. T12 aussi, les
-silhouettes des créatures (champ « Silhouette » de la fiche d'une bête) ; ensuite T13, les maquettes de l'Empoignade.
+silhouettes des créatures (champ « Silhouette » de la fiche d'une bête) ; ensuite T13, l'Empoignade, dont les
+[trois maquettes](visuels/warhammer-empoignade-2026-12-31/README.md) sont choisies (A avec C).
 
 À ne pas repayer :
 

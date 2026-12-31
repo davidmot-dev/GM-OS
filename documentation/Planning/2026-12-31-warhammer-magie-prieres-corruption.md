@@ -354,6 +354,8 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       - La tablette ne connaît pas la silhouette : elle dit « bras droit (31) », et David relit le nombre.
       Vérifié : suite complète (14 093 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
 - [ ] T13 · L'Empoignade, après maquette — couvre C28 à C30 · essai : `empoignadeDeWarhammer.test.ts` · touche `src/` ⛔
+      Maquettes : David a pris A avec C, et « Fin de l'Empoignade » de B, le 31/12 : [images et relecture](visuels/warhammer-empoignade-2026-12-31/README.md) (C sert
+      aussi à T14). À égalité d'Avantage, un tiers a + 10 contre chacun, modifiable (le livre se tait).
 - [ ] T14 · Le combat monté — couvre C31, C32 · essais : `coupsDeWarhammer.test.ts`, `WarhammerAuJet.test.tsx` ·
       touche `src/` ⛔ · le lot à essayer par David
 
