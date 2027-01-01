@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 
 /** **La carte et la fin du Round de Warhammer** — T6, 30/12/2026 : critères C17, C18 et C22. */
 vi.mock('react-i18next', () => ({
@@ -67,6 +67,26 @@ describe('la carte', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Fin de l’Empoignade' }));
         expect(document.querySelector('[data-empoigne]')).toBeNull();
         expect(un('Salundra').warhammer).toEqual({ avantage: 0 });
+    });
+
+    it('« À cheval », avec la Force de la monture ; mettre pied à terre l’oublie, le reste demeure (T14)', () => {
+        combat().empoigner(un('Garde').id, un('Salundra').id); combat().reglerLAvantage(un('Garde').id, 2);
+        render(<Carte />);
+        const selle = screen.getByRole('button', { name: 'À cheval' });
+        expect([selle.getAttribute('aria-pressed'), screen.queryByLabelText('Force de la monture')]).toEqual(['false', null]);
+        fireEvent.click(selle);
+        expect(un('Garde').warhammer).toMatchObject({ avantage: 2, empoigneAvec: un('Salundra').id, monture: {} });
+        const saisir = (texte: string) => {
+            const champ = screen.getByLabelText('Force de la monture');
+            fireEvent.change(champ, { target: { value: texte } }); fireEvent.blur(champ);
+            return un('Garde').warhammer?.monture;
+        };
+        expect([saisir('45'), saisir('0'), saisir('45'), saisir('4.5'), saisir('45'), saisir('')]).toEqual([{ force: 45 }, {}, { force: 45 }, {}, { force: 45 }, {}]);
+        saisir('45');
+        act(() => { combat().reglerLAvantage(un('Garde').id, 1); combat().finirLEmpoignade(un('Garde').id); });
+        expect(un('Garde').warhammer).toMatchObject({ avantage: 1, monture: { force: 45 } });
+        fireEvent.click(screen.getByRole('button', { name: 'À cheval' }));
+        expect([un('Garde').warhammer?.avantage, 'monture' in un('Garde').warhammer!, screen.queryByLabelText('Force de la monture')]).toEqual([1, false, null]);
     });
 
     it('un autre jeu garde ses états et n’a pas d’Avantage', () => {

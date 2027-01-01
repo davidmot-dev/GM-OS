@@ -58,6 +58,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 388 · Warhammer — campagne de recette, vérifiée dans l'application — 31/12/2026
 - § 389 · Warhammer — le Projectile magique et le Sort de contact passent par `porterUnCoupDeWarhammer`, comme une arme ; la silhouette d'une créature (`silhouetteDe`) donne ses zones. Piège : ses clés restent celles d'un humain, l'armure et le Tableau des Critiques en dépendent — 31/12/2026
 - § 389 · Warhammer — l'Empoignade : `warhammer.empoigneAvec` sur les deux combattants, lu par `empoigneAvec()` (`logic/empoignadeDeWarhammer.ts`). Piège : le lien ne vaut que réciproque ; un combattant retiré libère donc l'autre, et lire le champ seul donnerait une Empoignade finie — 01/01/2027
+- § 389 · Warhammer — le combat monté : `warhammer.monture` sur le combattant, écrit par `mettreEnSelle` ; sa seule présence dit « à cheval », `force` peut manquer. Piège : à l'écriture de `warhammer`, garder le reste (`...c.warhammer`), cinq actions y écrivent — 01/01/2027
 
 ## Les pièges
 

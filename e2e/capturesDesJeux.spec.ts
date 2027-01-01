@@ -1480,6 +1480,34 @@ async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
     await expect(carteDuPillard.locator('[data-empoigne]')).toBeVisible({ timeout: 15_000 });
     await photographier(carteDuPillard, 'jeu-warhammer-empoignade-plateau');
 
+    // Le combat monté (T14) : Greta charge, la Force de sa monture dans les Dégâts ; puis le Pillard en selle.
+    await carteDuPillard.getByRole('button', { name: 'Fin de l’Empoignade' }).click();
+    const carteDeGreta = f.locator('[data-combattant]').filter({ hasText: 'Greta Holz' }).first();
+    await carteDeGreta.getByRole('button', { name: 'À cheval' }).click();
+    await carteDeGreta.getByLabel('Force de la monture').fill('45');
+    await carteDeGreta.getByLabel('Force de la monture').press('Enter');
+    await photographier(carteDeGreta, 'jeu-warhammer-monte-plateau');
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
+    await test_.selectOption('corps_a_corps_base');
+    await panneau.getByLabel('Test opposé à').selectOption({ label: 'Pillard' });
+    await panneau.getByLabel('Son Test').selectOption('corps_a_corps_base');
+    await expect(panneau.getByRole('button', { name: /^Cible plus petite que la monture/ })).toHaveAttribute('aria-pressed', 'true');
+    await panneau.getByRole('button', { name: /^Charge : Force de la monture/ }).click();
+    await photographier(etape('Préparer'), 'jeu-warhammer-monte-charge');
+    await opposer('23', '61');
+    await expect(panneau.locator('[data-calcul-warhammer]')).toContainText('Bonus de Force de la monture 4');
+    await photographier(etape('Résultat'), 'jeu-warhammer-monte-degats');
+    await ouvrirLeModule(gmos, 'Combat-OS');
+    await carteDuPillard.getByRole('button', { name: 'À cheval' }).click();
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: 'demo-warhammer-konrad' });
+    await test_.selectOption('corps_a_corps_base');
+    await panneau.getByLabel('Test opposé à').selectOption({ label: 'Pillard' });
+    await panneau.getByLabel('Son Test').selectOption('esquive');
+    await expect(panneau.getByRole('button', { name: /^Esquive à cheval/ })).toHaveAttribute('aria-pressed', 'true');
+    await photographier(etape('Préparer'), 'jeu-warhammer-monte-viser');
+    await panneau.getByRole('button', { name: /^La monture/ }).click();
+    await expect(panneau.getByRole('button', { name: /^Plus petit que la monture/ })).toHaveCount(0);
+
     await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
     await fenetre.evaluate(w => w.setContentSize(1440, 900));
 

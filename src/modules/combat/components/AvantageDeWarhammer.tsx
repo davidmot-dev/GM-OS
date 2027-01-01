@@ -6,6 +6,7 @@ import { Bouton, Etiquette } from '../../../components/socle';
 import { empoigneAvec } from '../logic/empoignadeDeWarhammer';
 import type { Combatant } from '../types';
 import { useCombatStore } from '../useCombatStore';
+import { MontureDeWarhammer } from './MontureDeWarhammer';
 
 /**
  * **L'Avantage et les États sur la carte de combat** — Warhammer, 30/12/2026, tâche T6 de
@@ -33,6 +34,7 @@ export const AvantageDeWarhammer: React.FC<{ combattant: Combatant }> = ({ comba
                     + {10 * avantage} en combat et en psychologie{combattant.warhammer?.gagneAuRound === round ? ' · gagné ce Round' : ''}
                 </span>
             )}
+            <MontureDeWarhammer combattant={combattant} />
             {autre && (
                 <span data-empoigne className="flex basis-full flex-wrap items-center gap-2">
                     <Etiquette ton="accent">Empoigné avec {autre.name}</Etiquette>

@@ -30,11 +30,14 @@ const bouton = (allume: boolean) => 'flex min-h-[48px] rounded-lg border px-4 py
     + 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent '
     + (allume ? 'border-accent bg-accent text-app-on-accent' : 'border-app-border/40 bg-app-bg/60 hover:border-accent/60');
 
-const Choix: React.FC<{ titre: string; detail: string; allume?: boolean; choisir: () => void }> = ({ titre, detail, allume, choisir }) => (
+/** Un grand bouton à deux lignes ; `allume` absent, ce n'est pas un choix qui reste. */
+export const ChoixWarhammer: React.FC<{ titre: string; detail: string; allume?: boolean; choisir: () => void }> = ({ titre, detail, allume, choisir }) => (
     <button type="button" {...(allume === undefined ? {} : { 'aria-pressed': allume })} onClick={choisir} className={`${bouton(!!allume)} flex-1 basis-48 flex-col justify-center`}>
         <span>{titre}</span><span className="text-xs font-normal opacity-80">{detail}</span>
     </button>
 );
+
+const Choix = ChoixWarhammer;
 
 /** La déclaration, **avant** le lancer (p. 163) : à mains nues, contre quelqu'un du plateau. */
 export const DeclarerLEmpoignade: React.FC<{ empoigner: boolean; arme?: string; changer: (empoigner: boolean) => void }> = ({ empoigner, arme, changer }) => (

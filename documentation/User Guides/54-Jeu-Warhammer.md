@@ -112,6 +112,29 @@ Celui qui perd n'obtient rien, et l'autre gagne 1 Avantage.
 
 Sur le plateau, chaque carte dit « Empoigné avec… ». **Fin de l'Empoignade** y met fin pour les deux ; les États Empêtré se retirent à part.
 
+### Le combat monté
+
+![Greta à cheval, sur sa carte de combat](captures/jeu-warhammer-monte-plateau.jpg)
+
+Dans Combat-OS, la carte d'un combattant porte **À cheval**. La **Force de la monture** ne sert qu'en Charge.
+
+Au panneau du Test, **Préparer** propose alors ce que dit le livre (p. 163), chez celui qui est concerné. Un clic éteint ou rallume chaque bouton.
+
+![Greta attaque à cheval, et Charge](captures/jeu-warhammer-monte-charge.jpg)
+
+- **Cible plus petite que la monture, + 20** : pour toute attaque d'un cavalier, tir compris. Contre un autre cavalier, le bouton attend ton clic.
+- **Charge : Force de la monture dans les Dégâts** : éteint d'office, au Corps à corps seulement. Le calcul du coup dit « Bonus de Force de la monture ».
+- **Esquive à cheval, − 20** : pour un cavalier qui esquive. Le Talent Acrobaties équestres l'enlève (p. 132).
+
+![Konrad, à pied, contre le Pillard à cheval](captures/jeu-warhammer-monte-viser.jpg)
+
+Contre un cavalier, choisis qui **Viser** :
+
+- **Le cavalier** : − 10 au Corps à corps, pour qui se bat à pied.
+- **La monture** : ni malus, ni Empoignade. Le coup se compte sur un quadrupède, et ses Points de Blessure se retirent à la main.
+
+Une monture qui combat d'elle-même entre au plateau comme un autre combattant : choisis-la comme adversaire.
+
 ### Un loup, un serpent, une araignée
 
 ![Le Carreau de Konrad sur un loup : la patte avant droite](captures/jeu-warhammer-silhouette.jpg)
@@ -271,5 +294,7 @@ de son côté. Un nom long dans les lignes libres est coupé à l'affichage, pas
 - Les effets des Sorts, des Incantations Imparfaites, des prières, de la Colère des dieux, des Blessures critiques, des Maladresses et des mutations.
 - La Localisation d'une créature de deux Tailles de plus : GM-OS lit le dé, tu choisis la zone.
 - La fin d'une Empoignade, hors rupture : « Fin de l'Empoignade », sur la carte. Un autre Test que la Force (Charme, Commandement…) se choisit à la main.
+- La Taille d'une monture ou d'une créature : ses effets sur les Dégâts (p. 342) se rappellent après une Charge montée, et se comptent à la main.
+- L'Endurance, l'armure et les Points de Blessure d'une monture visée, si elle n'est pas au plateau.
 - Le métal d'une armure : contre une arme Perforante, « PA sans métal » dit la part de cuir.
 - Les Augmentations par carrière et l'expérience.

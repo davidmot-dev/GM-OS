@@ -18,12 +18,18 @@ d'un tiers, la pastille et « Fin de l'Empoignade » sur la carte.
 Règles : `src/modules/combat/logic/empoignadeDeWarhammer.ts`. Écran : `EmpoignadeWarhammer.tsx`. Le lien vit sur le combattant
 (`warhammer.empoigneAvec`) et finit avec le combat.
 
+## Le combat monté de Warhammer (Claude Code)
+
+T14, d'après la maquette C. Livré : « À cheval » et la Force de la monture sur la carte ; au panneau, + 20, − 10 et − 20 au bon camp, « Viser » le
+cavalier ou la monture, la Charge dans les Dégâts. Règles : `src/modules/combat/logic/combatMonteDeWarhammer.ts`. Écran : `CombatMonteWarhammer.tsx`,
+`MontureDeWarhammer.tsx`.
+
 ## Reprendre
 
 1. **L'essai de David**, avec le pilote 2.1.0 (`Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver`, « Remplacer ») : ceux de la
-   [note du 31/12](2026-12-31-etat-et-reprise.md), puis empoigner un adversaire, faire Force contre Force, le frapper avec un troisième.
-2. **T14, le combat monté** (C31, C32) : le dessin C est déjà pris. `ChoixDeWarhammer.situations` et `SituationWarhammer` sont là pour ses boutons.
-   « À cheval » doit faire 44 px au moins, le dessin l'a fait trop petit. Puis T15, le catalogue, et T16, la recette.
+   [note du 31/12](2026-12-31-etat-et-reprise.md), puis empoigner un adversaire, faire Force contre Force, le frapper avec un troisième ; enfin mettre un PJ à cheval,
+   charger, et faire viser sa monture.
+2. **T15, le catalogue des Sorts et des prières** (C38) : extraire, relire contre le livre et l'errata, relier aux lignes de la fiche. Puis T16, la recette.
 
 ## À ne pas repayer
 

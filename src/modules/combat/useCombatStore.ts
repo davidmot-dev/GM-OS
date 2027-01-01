@@ -692,6 +692,8 @@ interface CombatState {
     empoigner: (a: string, b: string) => void;
     /** Il n'est plus Empoigné, ni celui qui le tenait. Les États Empêtré restent : David les retire. */
     finirLEmpoignade: (combatantId: string) => void;
+    /** Warhammer, T14 (01/01/2027, p. 163) : à cheval, avec la Force de sa monture ; `null`, il met pied à terre. */
+    mettreEnSelle: (combatantId: string, monture: { force?: number } | null) => void;
     /**
      * Le personnage de ce combattant vient de devenir PJ, ou PNJ (§ 268) : son genre, son lien et
      * son camp suivent (`logic/genreDuCombattant.ts`). N'appelle pas `syncCombatantToSession` : la
@@ -2015,6 +2017,18 @@ export const useCombatStore = create<CombatState>()(
                         const reste = { ...c.warhammer!, avantage: c.warhammer!.avantage };
                         delete reste.empoigneAvec;
                         return { ...c, warhammer: reste };
+                    }),
+                }));
+                get().broadcastSync();
+            },
+
+            mettreEnSelle: (combatantId, monture) => {
+                set(s => ({
+                    combatants: s.combatants.map(c => {
+                        if (c.id !== combatantId) return c;
+                        const warhammer = { ...c.warhammer, avantage: c.warhammer?.avantage ?? 0, ...(monture ? { monture } : {}) };
+                        if (!monture) delete warhammer.monture;
+                        return { ...c, warhammer };
                     }),
                 }));
                 get().broadcastSync();

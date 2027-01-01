@@ -70,7 +70,9 @@ export const CoupDeWarhammer: React.FC<{
     changerLArme: (arme: ArmeDuTest | undefined) => void;
     /** L'Empoignade a été déclarée avant le jet (T13, p. 163) : gagnée, elle remplace les Dégâts. */
     empoignade?: boolean;
-}> = ({ issue, d100, consigner, surApplication, changerLArme, empoignade = false }) => {
+    /** Une Charge à cheval (T14) : `attaquant.valeurs` porte déjà la Force de la monture. */
+    chargeMontee?: boolean;
+}> = ({ issue, d100, consigner, surApplication, changerLArme, empoignade = false, chargeMontee = false }) => {
     const { attaquant, defenseur, vainqueur, dr } = issue;
     const plateau = useCombatStore(s => s.combatants);
     const regle: RegleDesBlessuresDeWarhammer | undefined = useSessionOSStore(s => s.getActiveDriver()?.combat?.blessuresWarhammer);
@@ -109,7 +111,7 @@ export const CoupDeWarhammer: React.FC<{
         return i >= 0 ? String(i) : armes.length ? '' : AUTRE;
     });
     const [corrigee, setCorrigee] = useState(false);
-    const [charge, setCharge] = useState(false);
+    const [charge, setCharge] = useState(chargeMontee);
     const [sansMetal, setSansMetal] = useState(0);
     const [saisie, setSaisie] = useState('');
     const choisie = arme === '' || arme === AUTRE ? undefined : armes[Number(arme)];
@@ -255,7 +257,7 @@ export const CoupDeWarhammer: React.FC<{
 
                     {coup && (
                         <div data-calcul-warhammer className="text-sm">
-                            <Ligne libelle={`${nomDeLArme}${lue?.detail ? ` (${lue.detail})` : ''}`} valeur={String(degatsDArme)} />
+                            <Ligne libelle={`${nomDeLArme}${lue?.detail ? ` (${chargeMontee ? lue.detail.replace('Bonus de Force', 'Bonus de Force de la monture') : lue.detail})` : ''}`} valeur={String(degatsDArme)} />
                             {coup.uniteALaPlaceDuDR === undefined ? <Ligne libelle={defenseur.jugement ? 'DR final' : 'DR'} valeur={signe(dr)} />
                                 : <Ligne libelle={`Dévastatrice : l’unité du dé, plus haute que le DR ${dr}`} valeur={signe(coup.uniteALaPlaceDuDR)} />}
                             {!!coup.percutante && <Ligne libelle="Percutante : l’unité du dé" valeur={signe(coup.percutante)} />}
@@ -271,6 +273,7 @@ export const CoupDeWarhammer: React.FC<{
                                     ? 'Une arme Inoffensive peut ne rien retirer (p. 299).' : 'Un coup qui touche en retire au moins 1 (p. 159).'}</span>
                             )}
                             {!!choisie?.autres.length && <p data-atouts-a-la-main className="text-xs text-app-text/60">À appliquer à la main : {choisie.autres.join(', ')} (p. 297-299).</p>}
+                            {chargeMontee && <p data-taille-a-la-main className="text-xs text-app-text/60">À appliquer à la main : la Taille de la monture, qui rend l’arme Dévastatrice, ou plus, contre une cible plus petite (p. 163, 342).</p>}
                             {enduranceInconnue && <p className="text-xs text-etat-alerte">Pas d’Endurance lisible sur la fiche de {defenseur.nom} : son Bonus est compté 0.</p>}
                         </div>
                     )}

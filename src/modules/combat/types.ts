@@ -117,7 +117,9 @@ export interface Combatant {
      * `empoigneAvec` (T13, 01/01/2027, p. 163) : l'autre Empoigné, écrit par `empoigner` et
      * `finirLEmpoignade`. Le lien ne vaut que réciproque : le lire par `logic/empoignadeDeWarhammer.ts`.
      */
-    warhammer?: { avantage: number; gagneAuRound?: number; regleAuRound?: number; empoigneAvec?: string };
+    warhammer?: { avantage: number; gagneAuRound?: number; regleAuRound?: number; empoigneAvec?: string;
+        /** Il est à cheval (T14, 01/01/2027, p. 163) ; `force`, celle de la monture, pour une Charge. Écrit par `mettreEnSelle`. */
+        monture?: { force?: number } };
     /**
      * **Un être désincarné** — l'esprit de RuneQuest (registre § 315, 04/12/2026,
      * `logic/espritDeRuneQuest.ts`) : un POU, un CHA, des PM, **ni points de vie ni
