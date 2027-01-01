@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { lancerGmOs, attendreLHydratation, ouvrirLeModule, ongletDeLaFiche, presenterLaTablette, type GmOsLance } from './lancerGmOs';
+import { jouerAuPoste, jouerSurLaTablette, type OutilsDeRecette, type SurUneTablette } from './casDuSecondChantierWarhammer';
 import { PORT_FICHES_PAR_DEFAUT } from '../electron/portsDeGmOs';
 import type { useSessionOSStore } from '../src/modules/session/useSessionOSStore';
 import type { useDiceStore } from '../src/stores/useDiceStore';
@@ -17,30 +18,41 @@ import type { useCombatStore } from '../src/modules/combat/useCombatStore';
  * joués au panneau, au combat, sur la fiche HTML et sur une tablette ; puis un vrai redémarrage. **Un cas qui
  * échoue n'arrête pas les autres** : chacun s'écrit dans `verification-electron.json`.
  *
+ * Deux lots depuis le 01/01/2027 (registre § 389, T16) : celui du 31/12 avec le pilote **2.0.0**, qui doit marcher comme
+ * avant (C37), et sa révision avec le **2.2.0**, qui joue en plus les ateliers 13 à 20 (`casDuSecondChantierWarhammer.ts`).
+ *
  *   npm run build
- *   npx playwright test e2e/campagneDeRecetteWarhammer.spec.ts --reporter=list
+ *   npx playwright test e2e/campagneDeRecetteWarhammer.spec.ts --reporter=list            (les deux)
+ *   npx playwright test e2e/campagneDeRecetteWarhammer.spec.ts --reporter=list -g 2.2.0   (un seul)
  */
 type Fenetre = { useSessionOSStore: typeof useSessionOSStore; useDiceStore: typeof useDiceStore; useCombatStore: typeof useCombatStore };
-const LOT = path.resolve('output/campagnes-tests/warhammer/le-pont-des-quittances-20261231');
 const ARCHIVE = '01-Warhammer-Le-Pont-des-quittances.gmos';
-const PILOTE = path.resolve('Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver');
-const SORTIE = path.join(LOT, 'captures-electron');
-const P = 'recette-wh-pont-20261231-', C = `${P}campagne-complete`;
 const SECRET = 'SECRET_MJ_WH_QUITTANCES';
-const JET = `${P}pj-jet`, COMBAT = `${P}pj-combat`, RESERVES = `${P}pj-reserves`, HEDWIG = `${P}pj-hedwig`, CIBLE = `${P}pnj-recette`;
+
+interface Lot { jour: string; version: string; pj: number; scenes: number; rencontres: number; images: number; secondChantier: boolean }
+const LOTS: Lot[] = [
+    { jour: '20261231', version: '2.0.0', pj: 6, scenes: 48, rencontres: 5, images: 43, secondChantier: false },
+    { jour: '20270101', version: '2.2.0', pj: 9, scenes: 56, rencontres: 9, images: 46, secondChantier: true },
+];
 
 interface Constat { id: string; reussi: boolean; observe: string }
-const constats: Constat[] = [];
 
-test.skip(!fs.existsSync(path.join(LOT, ARCHIVE)) || !fs.existsSync(PILOTE), 'la campagne ou le pilote manquent : ils vivent hors de git');
+for (const lot of LOTS) test(`Warhammer ${lot.version} : la campagne importée, jouée et rouverte`, () => jouerLeLot(lot));
 
-test('Warhammer : la campagne importée, jouée et rouverte', async () => {
+async function jouerLeLot(lot: Lot): Promise<void> {
+    const LOT = path.resolve('output/campagnes-tests/warhammer', `le-pont-des-quittances-${lot.jour}`);
+    const PILOTE = path.resolve(`Export Dirvers/corriges/Warhammer-${lot.version}.gmos-driver`);
+    const SORTIE = path.join(LOT, 'captures-electron');
+    const P = `recette-wh-pont-${lot.jour}-`, C = `${P}campagne-complete`;
+    const JET = `${P}pj-jet`, COMBAT = `${P}pj-combat`, RESERVES = `${P}pj-reserves`, HEDWIG = `${P}pj-hedwig`, CIBLE = `${P}pnj-recette`;
+    const constats: Constat[] = [];
+    test.skip(!fs.existsSync(path.join(LOT, ARCHIVE)) || !fs.existsSync(PILOTE), 'la campagne ou le pilote manquent : ils vivent hors de git');
     test.setTimeout(900_000);
     fs.mkdirSync(SORTIE, { recursive: true });
     const preparerLeProfil = (profil: string) => {
         fs.mkdirSync(path.join(profil, 'corpus/fiches'), { recursive: true });
         fs.copyFileSync('docs/fiches/Character_Sheet_Manager.html', path.join(profil, 'corpus/fiches/Character_Sheet_Manager.html'));
-        for (const d of ['theme', 'fiche']) fs.cpSync(path.resolve('docs/systems/warhammer', d), path.join(profil, 'corpus/systems/warhammer', d), { recursive: true });
+        for (const d of ['theme', 'fiche', 'sorts']) fs.cpSync(path.resolve('docs/systems/warhammer', d), path.join(profil, 'corpus/systems/warhammer', d), { recursive: true });
     };
     let g: GmOsLance = await lancerGmOs({ preparerLeProfil });
     let f = g.fenetre;
@@ -99,16 +111,17 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
     const choisir = (champ: string) => panneau().locator('select').first().selectOption(champ);
     const score = () => panneau().locator('[data-score-warhammer]').innerText();
     const aNePasDepasser = async () => (await panneau().locator('[data-valeur-warhammer]').innerText()).replace(/\s+/g, ' ');
+    // Depuis le pilote 2.1.0, la carte Corruption a son propre « Dé déjà lancé » : celui du Test est dans « Préparer ».
     const lancer = async (de: number) => {
-        await panneau().getByLabel(/Dé déjà lancé/).fill(String(de));
+        await panneau().getByRole('region', { name: 'Préparer' }).getByLabel(/Dé déjà lancé/).fill(String(de));
         await panneau().getByRole('button', { name: 'Lancer', exact: true }).click();
     };
     const resultat = async () => (await panneau().locator('[data-resultat-warhammer]').innerText()).replace(/\s+/g, ' ');
     const difficulte = (nom: string) => panneau().getByRole('group', { name: 'Difficulté' }).getByRole('button', { name: new RegExp(`^${nom}`) }).click();
     /** Oppose à la valeur nue `contre`, les deux dés saisis. */
     const opposer = async (de: number, contre: number, son: number) => {
-        await panneau().getByLabel(/Test opposé à|Cible du tir/).selectOption({ label: 'Un autre (saisir sa valeur)' });
-        await panneau().getByLabel('Sa valeur, sans modificateur').fill(String(contre));
+        await panneau().getByLabel(/Test opposé à|Cible du tir|auteur du Contre-sort/).selectOption({ label: 'Un autre (saisir sa valeur)' });
+        await panneau().getByLabel(/^Sa valeur, sans modificateur|^Sa Langue \(Magick\)/).fill(String(contre));
         await lancer(de);
         await panneau().getByRole('button', { name: 'Saisir le dé' }).click();
         await panneau().getByLabel(/^Dé de /).fill(String(son));
@@ -183,13 +196,13 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
                 const s = (window as unknown as Fenetre).useSessionOSStore.getState(), de = (l: { campaignId?: string }[]) => l.filter(x => x.campaignId === id).length;
                 return { campagnes: s.campaigns.length, joueurs: s.players.length, pj: de(s.players.flatMap(p => p.characters)), pnj: de(s.entities), scenes: de(s.scenes), seances: de(s.sessions), actes: de(s.actes), lieux: de(s.atlasMaps), indices: de(s.clues), rencontres: de(s.rencontres) };
             }, C);
-            expect(n).toEqual({ campagnes: 2, joueurs: 3, pj: 6, pnj: n.pnj, scenes: 48, seances: 12, actes: 5, lieux: 10, indices: 26, rencontres: 5 });
+            expect(n).toEqual({ campagnes: 2, joueurs: 3, pj: lot.pj, pnj: n.pnj, scenes: lot.scenes, seances: 12, actes: 5, lieux: 10, indices: 26, rencontres: lot.rencontres });
             expect(await lesAnciens()).toEqual(attendus);
             return JSON.stringify(n);
         });
         await cas('IMP-02', async () => {
             const d = await f.evaluate(() => { const s = (window as unknown as Fenetre).useSessionOSStore.getState(); return [s.customGameDrivers.map(d => [d.id, d.version]), s.customSheetTemplates.map(t => t.id)]; });
-            expect(d).toEqual([[['custom-1798673679997', '2.0.0']], ['tpl-1798673679998']]);
+            expect(d).toEqual([[['custom-1798673679997', lot.version]], ['tpl-1798673679998']]);
         });
         await cas('IMP-05', async () => {
             // Chaque média de l'archive se décode dans la fenêtre, depuis l'adresse que l'import a écrite.
@@ -211,7 +224,7 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
                 return { nombre: adresses.length, morts: lus.filter(Boolean) };
             }, C);
             expect(morts.morts).toEqual([]);
-            expect(morts.nombre).toBe(43);
+            expect(morts.nombre).toBe(lot.images);
             return `${morts.nombre} images lues`;
         });
 
@@ -222,11 +235,11 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
             await photo(f, '02-trame');
         });
         await cas('SCENE-1', async () => {
-            await f.evaluate(id => {
+            await f.evaluate(({ id, scene }) => {
                 const s = (window as unknown as Fenetre).useSessionOSStore;
                 s.setState(e => ({ sessions: e.sessions.map(x => x.campaignId === id && x.number === 1 ? { ...x, status: 'active', sessionEntityIds: [...x.sessionEntityIds!, ...e.players.flatMap(p => p.characters).filter(c => c.campaignId === id && c.name.startsWith('[RECETTE]')).map(c => c.id)] } : x) } as never));
-                s.getState().ouvrirLaScene('recette-wh-pont-20261231-scene-01-1');
-            }, C);
+                s.getState().ouvrirLaScene(scene);
+            }, { id: C, scene: `${P}scene-01-1` });
             await expect(f.getByText(/S01\.1/).first()).toBeVisible();
             await photo(f, '03-scene');
         });
@@ -331,7 +344,7 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
 
         // ── 04 : le coup ──
         await cas('RENCONTRE', async () => {
-            await f.evaluate(() => { const s = (window as unknown as Fenetre).useSessionOSStore.getState(); s.ouvrirLaScene('recette-wh-pont-20261231-atelier-coup'); });
+            await f.evaluate(scene => { const s = (window as unknown as Fenetre).useSessionOSStore.getState(); s.ouvrirLaScene(scene); }, `${P}atelier-coup`);
             await f.keyboard.press('Escape');
             await ouvrirLeModule(g, 'Combat-OS');
             await f.getByRole('button', { name: 'Rencontres préparées' }).click();
@@ -563,12 +576,17 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
             await ongletDeLaFiche(f, 'Lancer un test'); await choisir('corps_a_corps_base'); await expect(panneau().locator('[data-valeur-warhammer]')).toContainText('65'); await ecrire(COMBAT, { arme_1_atouts: '' });
         });
 
+        // ── 13 à 20 : le second chantier, au poste ──
+        const outils: OutilsDeRecette = { g, f, P, cas, photo, panneau, ouvrir, choisir, lancer, resultat, aNePasDepasser, opposer, suite, compte, ecrire, valeur, cible, plateau, poserLePlateau };
+        if (lot.secondChantier) await jouerAuPoste(outils);
+
         // ── 11 : une vraie tablette ──
         const recus: string[] = [];
         const navigateur = await chromium.launch({ channel: 'msedge', args: ['--mute-audio'] });
         try {
+            const allumer = async (appareil: string) => {
             const contexte = await navigateur.newContext({ viewport: { width: 768, height: 1024 }, isMobile: true, hasTouch: true, locale: 'fr-FR', serviceWorkers: 'block', reducedMotion: 'reduce' });
-            await presenterLaTablette(contexte, 'recette-warhammer-pont');
+            await presenterLaTablette(contexte, appareil);
             await contexte.route('**/*', route => {
                 const u = new URL(route.request().url());
                 if (['about:', 'blob:', 'data:'].includes(u.protocol)) return route.continue();
@@ -577,6 +595,9 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
                 return [String(g.ports.fiches), String(g.ports.sync)].includes(u.port) ? route.continue() : route.abort();
             });
             const t = await contexte.newPage(); surveiller(t, 'tablette'); t.setDefaultTimeout(20_000);
+            return { contexte, t };
+            };
+            const { contexte, t } = await allumer('recette-warhammer-pont');
             t.on('websocket', ws => ws.on('framereceived', x => { recus.push(String(x.payload)); }));
             await poserLePlateau();
             await t.goto(`http://127.0.0.1:${g.ports.sync}/?window=tablet&sync=${g.ports.sync}`);
@@ -597,6 +618,7 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
                 await p.getByRole('button', { name: 'Lancer', exact: true }).tap(); await expect(p.locator('[data-resultat-warhammer]')).toBeVisible();
                 await photo(t, '12-tablette-test');
                 await expect.poll(async () => (await journal()).filter(l => l.includes('Charme') && l.includes('contre 66')).length, { timeout: 10_000 }).toBe(1);
+                if (lot.secondChantier) await cas('COR-06', async () => { await expect(t.locator('[data-corruption-du-joueur]')).toHaveCount(0); await expect(panneau().locator('[data-corruption-warhammer]')).toBeVisible(); });
                 await expect(p.getByText('Motivation suivie')).toHaveCount(0); await expect(p.getByText('Test opposé à')).toHaveCount(0);
                 await ecrire(JET, { determination: 1 });
             });
@@ -623,6 +645,16 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
                 return `le joueur reçoit : ${[...cles].join(', ')}`;
             });
             await contexte.close();
+            const surUneTablette: SurUneTablette = async (appareil, nom, faire) => {
+                const autre = await allumer(appareil);
+                try {
+                    await autre.t.goto(`http://127.0.0.1:${g.ports.sync}/?window=tablet&sync=${g.ports.sync}`);
+                    await autre.t.getByRole('button', { name: nom }).tap(); await expect(autre.t.getByText('Connecté', { exact: true })).toBeVisible({ timeout: 15_000 });
+                    await autre.t.getByTitle('Fiche Personnage', { exact: true }).tap(); await ongletDeLaFiche(autre.t, 'Lancer un test');
+                    await faire(autre.t, autre.t.locator('#fiche-joueur-test [data-panneau-de-jet]').first());
+                } finally { await autre.contexte.close(); }
+            };
+            if (lot.secondChantier) await jouerSurLaTablette(outils, surUneTablette);
         } finally { await navigateur.close(); }
 
         // ── 12 : la restauration locale, puis un vrai redémarrage ──
@@ -634,7 +666,12 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
             expect(Number(await valeur(JET, 'richesse_argent'))).toBe(5); expect((await valeur(HEDWIG, 'force'))).toBe(38);
             expect(await f.evaluate(id => (window as unknown as Fenetre).useSessionOSStore.getState().scenes.find(s => s.id === id)!.notesDuMeneur, `${P}scene-01-1`)).toContain('TEMOIN_FICTION');
             expect(await valeur(JET, 'competence_libre_3_nom')).toBe('Savoir (Droit des péages de la Reik et de ses affluents)');
-            expect(await f.evaluate(() => (window as unknown as Fenetre).useSessionOSStore.getState().players.map(p => p.characters.length))).toEqual([3, 3, 3]);
+            expect(await f.evaluate(() => (window as unknown as Fenetre).useSessionOSStore.getState().players.map(p => p.characters.length))).toEqual(Array(3).fill(1 + lot.pj / 3));
+        });
+        if (lot.secondChantier) await cas('FOC-06', async () => {
+            const sorcier = `${P}pj-sorcier`; expect([await valeur(sorcier, 'focalisation_sort'), Number(await valeur(sorcier, 'focalisation_dr'))]).toEqual(['Attaques en chaîne', 3]);
+            await f.setViewportSize({ width: 1440, height: 1400 }).catch(() => undefined); await ouvrir(sorcier); await choisir('competence_libre_2');
+            await panneau().getByRole('combobox', { name: 'Sort', exact: true }).selectOption('sort_2'); await expect(panneau().locator('[data-focalisation] [data-total]')).toHaveText('3 / 6');
         });
         await cas('ERREURS', async () => { expect(erreurs).toEqual([]); });
     } finally {
@@ -645,4 +682,4 @@ test('Warhammer : la campagne importée, jouée et rouverte', async () => {
         fs.rmSync(profil, { recursive: true, force: true });
     }
     expect(constats.filter(c => !c.reussi).map(c => `${c.id} : ${c.observe}`)).toEqual([]);
-});
+}

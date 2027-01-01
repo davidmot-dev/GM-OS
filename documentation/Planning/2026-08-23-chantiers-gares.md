@@ -18328,7 +18328,7 @@ David invoque **GM-OS Campagnes de test : Warhammer**.
 
 David : *« oui, commite et pousse production et ensuite commence les trois rouges qui restent »*.
 
-- **En cours, lot A livré (T1 à T4)** : [la spécification](2026-12-31-warhammer-magie-prieres-corruption.md), 39 critères et 16 tâches en
+- **Livré, T1 à T16, à essayer par David** : [la spécification](2026-12-31-warhammer-magie-prieres-corruption.md), 39 critères et 16 tâches en
   quatre lots, livre et errata relus (p. 163, 182-185, 217-222, 234-239, 310, Talents p. 132-144).
 - **Décisions de David (31/12)** : l'ordre est Corruption, prières, magie, combat ; un catalogue des Sorts et des prières
   en dernière étape ; sur la tablette, le joueur lance et David tire les tables ; un 0 aux unités vaut 10 contre le Péché.
@@ -18393,14 +18393,16 @@ David : *« oui, commite et pousse production et ensuite commence les trois roug
   135 Sorts, 19 Bénédictions et 60 Miracles, errata compris. Choisir un nom remplit sa ligne : champ `referentielRemplit` du pilote,
   `remplirParLeReferentiel.ts`, `ChampDuReferentiel.tsx`, au poste, chez un PNJ et sur la tablette. Une saisie à la main ne s'écrase que sur un geste.
   **Vérifié** : suite complète (14 165 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.2.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
-- **Reste** : l'essai de David (réimporter la 2.2.0 avec **Remplacer**), puis T16 (la recette), après sa question
-  « GM-OS tourne-t-il ? ».
+- **T16, la recette (01/01/2027)** : 45 cas neufs, 112 en tout, dans une [campagne révisée](2026-12-31-campagne-recette-warhammer.md#révision-du-01012027--pilote-220) qui
+  s'ajoute à côté de celle du § 388. **Vérifié** : 101 cas joués dans l'application (`campagneDeRecetteWarhammer.spec.ts`, `casDuSecondChantierWarhammer.ts`), tous
+  réussis, aucun défaut de GM-OS trouvé ; le lot du 31/12 avec la 2.0.0 passe encore en entier (C37) ; suite complète (14 165 passés, 4 sautés), `tsc -b`, ESLint.
+- **Reste** : l'essai de David, et une vraie tablette. Réimporter la 2.2.0 avec **Remplacer**, puis importer la campagne révisée par **Ajouter**.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; en cours : lot A, la Corruption, livré (T1 à T4 sur 16 : règles, pilote 2.1.0, maquettes, carte au poste et sur la tablette), à essayer par David ; lot B, les prières, livré (T5 à T7), à essayer aussi ; lot C, la magie, livré (T8 à T11), à essayer aussi ; lot D, le combat particulier : silhouettes (T12), Empoignade (T13) et combat monté (T14) livrés, à essayer aussi ; catalogue des Sorts et prières (T15), pilote 2.2.0, livré, à essayer aussi — 01/01/2027 | David : réimporter la 2.2.0 avec Remplacer, exposer un PJ, accepter un Sombre Pacte, dire une prière, focaliser puis lancer un Sort, porter le coup d'un Projectile magique, frapper un loup, empoigner un adversaire, charger à cheval, choisir un Sort dans la liste. Ensuite T16, la recette | Essai de David |
+| 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; livré, à essayer par David (T1 à T16) : lot A, la Corruption (T1 à T4 : règles, pilote 2.1.0, maquettes, carte au poste et sur la tablette), à essayer par David ; lot B, les prières, livré (T5 à T7), à essayer aussi ; lot C, la magie, livré (T8 à T11), à essayer aussi ; lot D, le combat particulier : silhouettes (T12), Empoignade (T13) et combat monté (T14) livrés, à essayer aussi ; catalogue des Sorts et prières (T15), pilote 2.2.0, livré, à essayer aussi ; recette portée à 112 cas (T16) — 01/01/2027 | David : réimporter la 2.2.0 avec Remplacer, exposer un PJ, accepter un Sombre Pacte, dire une prière, focaliser puis lancer un Sort, porter le coup d'un Projectile magique, frapper un loup, empoigner un adversaire, charger à cheval, choisir un Sort dans la liste. La campagne révisée du Pont des quittances a un atelier pour chacun | Essai de David |
 | 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; Blessures d'un PNJ et barre de santé corrigées (§ 1 bis), essayées par David — 31/12/2026 | Dérouler le cahier à la table : MAT, LIM, ARME-06 et une vraie tablette | Aucun blocage |
 | 322 | **Warhammer : thème, bannière, identité et fiche PJ** | §387 ; ✅ quatre livrables construits et contrôlés, fiche deux pages/393 clés, thème 0/0 — 31/12/2026 | Examiner la galerie ; fiche intégrée et reliée par T9 (§ 386) | Aucun blocage pour la livraison graphique |
 | 321 | **Warhammer : le jet, l'opposition et le coup porté** | § 386 ; T0 (corpus), T1 (juger un Test), T2 (opposer), T3 (le coup), T3 bis (les tables), T4 (le bloc du pilote), T5 (le panneau et le Test opposé), T6 (le coup, l'Avantage, la fin du Round), T7 (la Chance et les autres réserves), T8 (les Atouts et Défauts d'arme) et T9 (pilote 2.0.0, fiche HTML reliée, manuel, guide des joueurs) livrés ; ✅ clos, essayé par David — 31/12/2026 | Second chantier : magie, prières, Corruption | Aucun blocage |

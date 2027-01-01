@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T15 livrés sur 16 (lots A à D et catalogue à essayer par David ; reste la recette) — registre § 389, qui fait foi.
+> État : livré, T1 à T16, à essayer par David — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -240,7 +240,7 @@ focalisé **sans nom de Sort** ne compte pas.
 - [ ] Caviardage : le Sort, le Péché et la silhouette d'un adversaire ne partent pas aux joueurs.
 - [ ] Un champ nombre vide s'affiche 0 : un Sort sans NI saisi passerait pour un Sort mineur. Le panneau montre le NI.
 - [ ] Sélecteur zustand : ne jamais y fabriquer un tableau.
-- [ ] Un pilote 2.0.0 sans les nouveaux blocs marche comme avant (C37).
+- [x] Un pilote 2.0.0 sans les nouveaux blocs marche comme avant (C37) : le lot de recette du 31/12 rejoué en entier le 01/01/2027.
 - [x] Catalogue : la tablette ne lit que les `.json` du corpus, pas les `.md`. L'Oracle indexe `docs/` : éviter les doublons (vérifié à T15 : il n'indexe pas les `.json`).
 - [ ] Textes : clés i18n présentes ; tailles dans les deux régimes.
 - [ ] Chemin de données, ports, Échap : non concernés.
@@ -386,7 +386,10 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       - « Enchevêtrement » est un Sort d'Arcane et un Miracle de Taal : un bouton pour chacun.
       - Trouvé en passant et corrigé : une portée « Toucher », « ZdE (Spécial) » ou « Jusqu'au lever du soleil » ne s'allonge plus en « × 2 ».
       Vérifié : suite complète (14 165 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.2.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
-- [ ] T16 · Ajouter les cas au cahier de recette et à son essai ; la suite complète — couvre C37
+- [x] T16 · Ajouter les cas au cahier de recette et à son essai ; la suite complète — couvre C37
+      Livré le 01/01/2027 : 45 cas neufs, 112 en tout, dans une [campagne révisée](2026-12-31-campagne-recette-warhammer.md#révision-du-01012027--pilote-220) avec le pilote 2.2.0.
+      Vérifié : 101 cas joués dans l'application, tous réussis ; le lot du 31/12 avec la 2.0.0 passe encore (C37) ; suite complète (14 165 passés, 4 sautés) ;
+      `tsc -b`, ESLint. Vraie tablette non essayée.
 
 À **chaque lot** : manuel (53 et 54), guide des joueurs, synthèse, registre et cerveau, dans la même livraison.
 

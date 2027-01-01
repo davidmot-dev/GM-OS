@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import AdmZip from 'adm-zip';
 import {createHash} from 'node:crypto';
-const file='Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver';
+const file='Export Dirvers/corriges/Warhammer-2.2.0.gmos-driver';
 const b=fs.readFileSync(file),s=JSON.parse(new AdmZip(b).readAsText('state.json'));
 const d=s.gameDriver,t=s.sheetTemplate;
 fs.mkdirSync('output/campagnes-tests/warhammer',{recursive:true});

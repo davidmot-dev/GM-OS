@@ -29,15 +29,24 @@ cavalier ou la monture, la Charge dans les Dégâts. Règles : `src/modules/comb
 T15, pilote **2.2.0**. 214 entrées dans `docs/systems/warhammer/sorts/catalogue.json`, relues contre le livre et l'errata. Le pilote dit quels champs un nom
 remplit (`referentielRemplit`) ; règles dans `src/modules/session/logic/remplirParLeReferentiel.ts`. Un autre jeu peut s'en servir sans code.
 
+## La recette de Warhammer, avec le pilote 2.2.0 (Claude Code)
+
+T16, la dernière tâche du second chantier. 45 cas neufs, 112 en tout, dans une
+[campagne révisée](2026-12-31-campagne-recette-warhammer.md#révision-du-01012027--pilote-220) ; 101 joués dans l'application, tous réussis. Les cas neufs sont joués par
+`e2e/casDuSecondChantierWarhammer.ts`. Le lot du 31/12, avec la 2.0.0, reste en place et passe encore.
+
 ## Reprendre
 
 1. **L'essai de David**, avec le pilote 2.2.0 (`Export Dirvers/corriges/Warhammer-2.2.0.gmos-driver`, « Remplacer ») : ceux de la
    [note du 31/12](2026-12-31-etat-et-reprise.md), puis empoigner un adversaire, faire Force contre Force, le frapper avec un troisième ; enfin mettre un PJ à cheval,
    charger, et faire viser sa monture ; et choisir un Sort dans la liste, au poste puis sur la tablette.
-2. **T16, la recette** (C37) : ajouter les cas au cahier et à son essai.
+   La campagne révisée a un atelier pour chacun : l'importer par **Ajouter**, puis suivre son cahier.
+2. **Une vraie tablette** : aucune n'a encore servi pour ce chantier.
 
 ## À ne pas repayer
 
+- La carte Corruption a aussi un « Dé déjà lancé » : un essai vise celui de la région « Préparer ».
+- Régénérer une archive de recette périme l'essai, les rapports et la revue des images, liés à son empreinte. Finir les textes d'abord.
 - Un nom de liste peut en commencer un autre (« Purification », « Purification de l'eau ») : ce qui se remplit pendant la frappe doit pouvoir se remplacer.
 - Dans un essai, un `Math.random` fixé donne le même identifiant à deux États posés de suite : en retirer un les retire tous. Le faire avancer.
 - Un modificateur « pour toucher » est une difficulté chez Warhammer : il entre sous le plafond de + 60 (p. 162). Les États, non.

@@ -10,6 +10,36 @@ modules: ["Combat-OS", "Dice-OS"]
 
 David invoque **GM-OS Campagnes de test : Warhammer**. [Registre § 388](2026-08-23-chantiers-gares.md#388--warhammer--campagne-de-recette--31122026).
 
+## Révision du 01/01/2027 — pilote 2.2.0
+
+T16 du [second chantier](2026-12-31-warhammer-magie-prieres-corruption.md), par Claude Code : la recette couvre maintenant la Corruption, les
+prières, la magie, les créatures, l'Empoignade, le combat monté et le catalogue des Sorts. L'intrigue n'a pas changé.
+
+- **À importer** : [la campagne révisée](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20270101/01-Warhammer-Le-Pont-des-quittances.gmos), dans Nexus, par **Ajouter**. Ses identifiants sont neufs : elle se pose
+  à côté de celle du 31/12 et n'y touche pas. Le pilote [2.2.0](../../Export%20Dirvers/corriges/Warhammer-2.2.0.gmos-driver) d'abord, avec **Remplacer**.
+- **Avec elle** : [consignes](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20270101/LIRE-MOI.md), [cahier](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20270101/CAHIER-DE-RECETTE.md), [états de référence](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20270101/ETATS-DE-REFERENCE.md), [résultats vierges](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20270101/resultats.csv),
+  [matrice](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20270101/MATRICE-COUVERTURE.md), [rapport](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20270101/RAPPORT-DE-VERIFICATION.md), [ZIP](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20270101/Warhammer-Le-Pont-des-quittances-20270101.zip).
+- **112 cas**, dont 45 neufs, dans vingt ateliers. Trois PJ de plus, `[RECETTE] SORCIER`, `PRÊTRESSE` et `CAVALIER`, et un loup.
+
+| Atelier | Cas | Ce qu'on y éprouve |
+| --- | --- | --- |
+| 13 · Corruption | COR-01 à 06 | exposition, mutation tirée, « Je te renie ! », Sombre Pacte |
+| 14 · Prières | PRI-01 à 05 | améliorations, Péché, Colère des dieux, prière depuis la tablette |
+| 15 · Incantation | MAG-01 à 09 | NI, Incantation Imparfaite, Contre-sort, Projectile magique |
+| 16 · Focalisation | FOC-01 à 07 | DR gardés d'un Round à l'autre et après un redémarrage |
+| 17 · Silhouettes | SIL-01 à 03 | zones d'un loup, d'un oiseau |
+| 18 · Empoignade | EMP-01 à 06 | déclarer, rompre, Force contre Force, un tiers, finir |
+| 19 · Combat monté | MON-01 à 04 | taille de la monture, Charge, « Viser », Esquive à cheval |
+| 20 · Catalogue | CAT-01 à 05 | un nom choisi remplit sa ligne, au poste et sur la tablette |
+
+**Vérifié** : 512 contrôles automatiques du lot réussis. `e2e/campagneDeRecetteWarhammer.spec.ts` joue la campagne dans une instance jetable, redémarrage compris :
+**101 des 112 cas joués, tous réussis**, aucun défaut de GM-OS trouvé. Le lot du 31/12, avec le pilote 2.0.0, passe encore en entier.
+
+**Pas joués** : DR-05 et DR-06 (réglage du pilote, sans bouton), MAT-01 à 04 et LIM-01 à 05 (à la main), une vraie tablette, l'écoute des deux signaux.
+ARME-06 reste joué au panneau seulement. Les 112 essais humains sont **NON TESTÉ**.
+
+Ce qui suit décrit la livraison du 31/12. Son lot reste en place, avec son pilote 2.0.0.
+
 ## Livraison et import
 
 Une campagne originale complète, **Le Pont des quittances**, dans [l’unique .gmos](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20261231/01-Warhammer-Le-Pont-des-quittances.gmos). [ZIP](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20261231/Warhammer-Le-Pont-des-quittances-20261231.zip), [consignes d’import](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20261231/LIRE-MOI.md), [guide du meneur](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20261231/CAMPAGNE-DU-MENEUR.md), [galerie](../../output/campagnes-tests/warhammer/le-pont-des-quittances-20261231/GALERIE.html).
@@ -64,7 +94,8 @@ ateliers ont changé, ni l'intrigue ni les personnages.
 
 ## Reproduire
 
-Depuis la racine du dépôt, avec les dépendances existantes :
+Depuis la racine du dépôt, avec les dépendances existantes. Le générateur produit la révision du 01/01/2027. Le lot du 31/12 ne se régénère plus : ses
+sources sont dans son dossier `reproduction/` et dans git. L'essai joue les deux lots ; `-g 2.0.0` ou `-g 2.2.0` n'en joue qu'un.
 
 1. `node outils/campagnes-de-recette/warhammer.mjs --regenerer`
 2. `node outils/campagnes-de-recette/warhammer-controler.mjs`
