@@ -36,7 +36,9 @@ prières, la magie, les créatures, l'Empoignade, le combat monté et le catalog
 **101 des 112 cas joués, tous réussis**, aucun défaut de GM-OS trouvé. Le lot du 31/12, avec le pilote 2.0.0, passe encore en entier.
 
 **Pas joués** : DR-05 et DR-06 (réglage du pilote, sans bouton), MAT-01 à 04 et LIM-01 à 05 (à la main), une vraie tablette, l'écoute des deux signaux.
-ARME-06 reste joué au panneau seulement. Les 112 essais humains sont **NON TESTÉ**.
+ARME-06 reste joué au panneau seulement. À la livraison, les 112 essais humains étaient **NON TESTÉ**.
+
+**Essayé par David le 01/01/2027** : « les essais sont bons ». Il n'a pas donné de résultat cas par cas : `resultats.csv` reste vierge.
 
 Ce qui suit décrit la livraison du 31/12. Son lot reste en place, avec son pilote 2.0.0.
 

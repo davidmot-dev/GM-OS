@@ -35,13 +35,14 @@ T16, la dernière tâche du second chantier. 45 cas neufs, 112 en tout, dans une
 [campagne révisée](2026-12-31-campagne-recette-warhammer.md#révision-du-01012027--pilote-220) ; 101 joués dans l'application, tous réussis. Les cas neufs sont joués par
 `e2e/casDuSecondChantierWarhammer.ts`. Le lot du 31/12, avec la 2.0.0, reste en place et passe encore.
 
+## Essayé par David
+
+David, le 01/01/2027 : « les essais sont bons ». Le second chantier Warhammer est clos (registre § 389) ; T16 est commitée (`aff28c62`) et poussée sur `production`.
+
 ## Reprendre
 
-1. **L'essai de David**, avec le pilote 2.2.0 (`Export Dirvers/corriges/Warhammer-2.2.0.gmos-driver`, « Remplacer ») : ceux de la
-   [note du 31/12](2026-12-31-etat-et-reprise.md), puis empoigner un adversaire, faire Force contre Force, le frapper avec un troisième ; enfin mettre un PJ à cheval,
-   charger, et faire viser sa monture ; et choisir un Sort dans la liste, au poste puis sur la tablette.
-   La campagne révisée a un atelier pour chacun : l'importer par **Ajouter**, puis suivre son cahier.
-2. **Une vraie tablette** : aucune n'a encore servi pour ce chantier.
+1. **L'Atelier des adversaires** met 1 dans tout nombre laissé à 0, pour tous les jeux : un adversaire Warhammer naît « Petit » (registre § 1 bis). À proposer à David.
+2. **Une vraie tablette** : David n'a pas précisé s'il en a essayé une pour ce chantier.
 
 ## À ne pas repayer
 

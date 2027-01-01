@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : livré, T1 à T16, à essayer par David — registre § 389, qui fait foi.
+> État : clos, T1 à T16, essayé par David le 01/01/2027 (« les essais sont bons ») — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -279,7 +279,7 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
 - [x] T3 · Maquettes de la carte Corruption — David a pris A (pas à pas) au poste avec C (tablette), le 31/12 :
       [images et relecture](visuels/warhammer-corruption-2026-12-31/README.md)
 - [x] T4 · La carte, « Exposition », la mutation, « Je te renie ! », le Sombre Pacte — couvre C2, C5 à C9, C35, C36 ·
-      essais : `CorruptionWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · **à essayer par David**
+      essais : `CorruptionWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · essayé par David le 01/01/2027
       Livré le 31/12 : `CorruptionWarhammer.tsx` (la carte du meneur, celle du joueur, le Sombre Pacte) ;
       `lireLaCorruption` dans `corruptionDeWarhammer.ts` ; le tirage des tables sort de `CoupDeWarhammer.tsx` vers
       `TirageWarhammer.tsx` et `lireLaLigneDeWarhammer.ts`. Ajouté au dessin A : « Dé déjà lancé », puisque le joueur lance
@@ -302,7 +302,7 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       et la jauge du NI pris à B, et C sur la tablette » :
       [images et relecture](visuels/warhammer-sort-priere-2026-12-31/README.md)
 - [x] T7 · Le bloc de la prière — couvre C10 à C13, C35, C36 · essai : `PriereWarhammer.test.tsx` · touche `src/` ⛔ ·
-      **à essayer par David**
+      essayé par David le 01/01/2027
       Livré le 31/12 : `PriereWarhammer.tsx` (le choix à côté du Test, les suites sous le résultat, « Colère des dieux… » au
       poste), `AmeliorationsWarhammer.tsx` (le tableau, prêt pour les Sorts), `TirageWarhammer.tsx` (un tirage appliqué ne se
       refait plus). Le pilote 2.1.0 suffit. La demande du meneur ne porte pas la prière : le joueur la choisit. Une ligne de
@@ -326,7 +326,7 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       `npx vitest run src/modules/dice/systemes src/modules/tables --maxWorkers=4` : 1 479 essais passés ; `npx tsc -b` et ESLint
       sans erreur.
 - [x] T10 · Le bloc du Sort, au poste et sur la tablette — couvre C14 à C20, C22 à C27, C35, C36, C39 · essais :
-      `MagieWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · **à essayer par David**
+      `MagieWarhammer.test.tsx`, e2e tablette · touche `src/` ⛔ · essayé par David le 01/01/2027
       Livré le 31/12 : `MagieWarhammer.tsx` (écran), `sortAuJetDeWarhammer.ts` (préparation, issue, ligne du journal). Lu ainsi :
       - « Focaliser » écrit le total sur la fiche en lançant : lancer est le geste (C35), et un oubli perdrait le Round. La Chance
         recompte ce Round. L'énergie d'un Sort focalisé, elle, ne part que sur « Dépenser l'énergie ».
@@ -335,7 +335,7 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       Vérifié : suite complète (14 050 passés, 4 sautés) ; e2e tablette → poste ; recette § 388 avec le pilote 2.0.0 ; captures avec le vrai 2.1.0, relues ;
       `npx tsc -b` et ESLint sans erreur. Vraie tablette non essayée.
 - [x] T11 · Le Projectile magique jusqu'à « Porter le coup » — couvre C21 · essais : `coupsDeWarhammer.test.ts`,
-      `projectileDeWarhammer.test.ts`, `ProjectileWarhammer.test.tsx` · touche `src/` ⛔ · **à essayer par David**
+      `projectileDeWarhammer.test.ts`, `ProjectileWarhammer.test.tsx` · touche `src/` ⛔ · essayé par David le 01/01/2027
       Livré le 31/12 : `projectileDeWarhammer.ts` (Dégâts lus dans les Effets), `ProjectileWarhammer.tsx` (écran, au poste). Lu ainsi :
       - La Blessure critique d'une Incantation Critique tombe sur la zone du Sort : le nouveau dé de la p. 174 ne vaut que pour un Coup
         Critique (p. 159).
@@ -346,7 +346,7 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
 **Lot D · Le combat particulier**
 
 - [x] T12 · Les silhouettes — couvre C33, C34 · essais : `degatsDeWarhammer.test.ts`, `CoupDeWarhammer.test.tsx`,
-      `ProjectileWarhammer.test.tsx` · touche `src/` ⛔ · **à essayer par David**
+      `ProjectileWarhammer.test.tsx` · touche `src/` ⛔ · essayé par David le 01/01/2027
       Livré le 31/12 : `SILHOUETTES_DE_WARHAMMER` (zones), `silhouetteDe` (la fiche), `SilhouetteWarhammer.tsx` (dessins et choix). Lu ainsi :
       - La fiche garde la silhouette ; le choix du panneau ne vaut que pour ce coup, et ne paraît pas contre un personnage de joueur.
       - Chaque zone garde la clé d'une zone humaine, dont elle prend l'armure et le Tableau des Critiques. Les pattes d'araignée : la jambe droite.
@@ -354,7 +354,7 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       - La tablette ne connaît pas la silhouette : elle dit « bras droit (31) », et David relit le nombre.
       Vérifié : suite complète (14 093 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
 - [x] T13 · L'Empoignade, après maquette — couvre C28 à C30 · essais : `empoignadeDeWarhammer.test.ts`, `EmpoignadeWarhammer.test.tsx` ·
-      touche `src/` ⛔ · **à essayer par David**
+      touche `src/` ⛔ · essayé par David le 01/01/2027
       Maquettes : David a pris A avec C, et « Fin de l'Empoignade » de B, le 31/12 : [images et relecture](visuels/warhammer-empoignade-2026-12-31/README.md) (C sert
       aussi à T14). À égalité d'Avantage, un tiers a + 10 contre chacun, modifiable (le livre se tait).
       Livré le 01/01/2027 : `empoignadeDeWarhammer.ts` (règles), `EmpoignadeWarhammer.tsx` (écran), `empoigneAvec` sur le combattant. Lu ainsi :
@@ -366,7 +366,7 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
       - Au poste seulement ; l'autre Empoigné ne part pas aux tablettes, il peut être un adversaire caché.
       Vérifié : suite complète (14 118 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.1.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
 - [x] T14 · Le combat monté — couvre C31, C32 · essais : `combatMonteDeWarhammer.test.ts`, `CombatMonteWarhammer.test.tsx`, `avantageDeWarhammer.test.tsx` ·
-      touche `src/` ⛔ · **le lot à essayer par David**
+      touche `src/` ⛔ · lot essayé par David le 01/01/2027
       Livré le 01/01/2027, d'après la maquette C : `combatMonteDeWarhammer.ts` (règles), `CombatMonteWarhammer.tsx` (panneau), `MontureDeWarhammer.tsx` (carte),
       `warhammer.monture` sur le combattant. Lu ainsi (p. 163) :
       - GM-OS ne connaît pas les Tailles : le + 20 est allumé contre un piéton, éteint contre un autre cavalier, et David tranche.
@@ -379,7 +379,7 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
 **Pour finir**
 
 - [x] T15 · Le catalogue : extraire, relire contre le livre et l'errata, relier aux huit lignes — couvre C38 (Q2) · essais :
-      `catalogueDeWarhammer.test.ts`, `ChampDuReferentiel.test.tsx`, `NpcDetail.sorts.test.tsx` · touche `src/` ⛔ · **à essayer par David**
+      `catalogueDeWarhammer.test.ts`, `ChampDuReferentiel.test.tsx`, `NpcDetail.sorts.test.tsx` · touche `src/` ⛔ · essayé par David le 01/01/2027
       Livré le 01/01/2027, **pilote 2.2.0** : `docs/systems/warhammer/sorts/catalogue.json` (135, 19 et 60 entrées, effets résumés avec nos mots) et
       `referentielRemplit` sur les huit noms de Sorts (`logic/remplirParLeReferentiel.ts`), au poste, chez un PNJ et sur la tablette.
       - Une ligne vide, ou remplie par une autre entrée du catalogue, se remplit seule. Une saisie à la main attend « Remplir la ligne ».
