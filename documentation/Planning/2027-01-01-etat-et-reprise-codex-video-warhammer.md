@@ -16,6 +16,8 @@ modules: []
 
 ## Reprendre
 
+> **Clos le 01/01/2027** : David a essayé la vidéo, « les essais sont bons » (registre § 390). Ce qui suit date d'avant son essai.
+
 Ouvrir le lecteur lié dans la note pour regarder le film et juger le confort en lecture continue, non évalué humainement. La réalisation locale est terminée ; aucun blocage de permission. Le script exige `GMOS_WARHAMMER_TOURNAGE_AUTORISE=1` et un build dont les empreintes correspondent ; une répétition rapide ne peut servir au film final. Le film a ses propres preuves, distinctes des 101 cas de recette déjà joués par Claude Code et des essais du pilote confirmés par David.
 
 David demande ensuite **« commit »** : un commit local sur `production` pour les 17 fichiers de scripts, test et documentation de cette vidéo. Le MP4, les bruts et les preuves restent dans `output/`, hors Git. Les autres changements du dossier partagé restent hors de ce commit ; aucun push demandé pour ce lot.

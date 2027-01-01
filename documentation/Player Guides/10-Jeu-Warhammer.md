@@ -187,5 +187,5 @@ Votre tablette compte les points et prévient le Meneur. L'effet, lui, se joue �
 ---
 
 *Page écrite le 2026-12-31 et complétée le 2027-01-01, d'après le pilote 2.2.0 et les gardes `pourLesJoueurs` de `PanneauDeJet.tsx` ;
-captures des mêmes jours par `e2e/capturesDesGuidesDesJoueurs.spec.ts` (tablette émulée 768 × 1024). Non
-essayée sur tablette réelle.*
+captures des mêmes jours par `e2e/capturesDesGuidesDesJoueurs.spec.ts` (tablette émulée 768 × 1024).
+Essayée par David sur une tablette réelle le 2027-01-01.*

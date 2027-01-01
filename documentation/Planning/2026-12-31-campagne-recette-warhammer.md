@@ -35,7 +35,8 @@ prières, la magie, les créatures, l'Empoignade, le combat monté et le catalog
 **Vérifié** : 512 contrôles automatiques du lot réussis. `e2e/campagneDeRecetteWarhammer.spec.ts` joue la campagne dans une instance jetable, redémarrage compris :
 **101 des 112 cas joués, tous réussis**, aucun défaut de GM-OS trouvé. Le lot du 31/12, avec le pilote 2.0.0, passe encore en entier.
 
-**Pas joués** : DR-05 et DR-06 (réglage du pilote, sans bouton), MAT-01 à 04 et LIM-01 à 05 (à la main), une vraie tablette, l'écoute des deux signaux.
+**Essayés par David le 01/01/2027** : DR-05 et DR-06 (réglage du pilote, sans bouton), MAT-01 à 04 et LIM-01 à 05 (à la main), et une vraie tablette : « les essais sont
+bons, mets à jour le registre ». Aucun défaut signalé. L'écoute des deux signaux n'a pas été mentionnée.
 ARME-06 reste joué au panneau seulement. À la livraison, les 112 essais humains étaient **NON TESTÉ**.
 
 **Essayé par David le 01/01/2027** : « les essais sont bons ». Il n'a pas donné de résultat cas par cas : `resultats.csv` reste vierge.
@@ -78,7 +79,7 @@ Par Claude Code, à la demande de David. `e2e/campagneDeRecetteWarhammer.spec.ts
   (`CARTE-SOIN`, `CARTE-DEGATS`, `CARTE-BARRE`, contrôles ajoutés hors du cahier), corrigé le même jour : [registre § 1 bis](2026-08-23-chantiers-gares.md).
 - **ARME-06, en partie** : l'essai tire au panneau du Test. Il n'ouvre pas « Conseil tactique » avec deux pions sur une carte ; les cinq
   bandes sont prouvées par le calcul seul (`warhammer.test.ts`). À regarder à l'écran.
-- **Pas joués** : DR-05 et DR-06, MAT-01 à 04, LIM-01 à 05, une vraie tablette, l'écoute des deux signaux.
+- **Pas joués ce jour-là** : DR-05 et DR-06, MAT-01 à 04, LIM-01 à 05, une vraie tablette, l'écoute des deux signaux. Essayés par David le 01/01/2027, sauf l'écoute, non mentionnée.
 - **À savoir** : un jet lancé au poste s'écrit au Journal de Jeu, et seulement pendant une séance démarrée.
 
 Cas du cahier corrigés le 31/12, archive régénérée (la première était `ec951cfc…`). GM-OS y suivait le livre. Seuls les textes des

@@ -22,7 +22,7 @@ Trois pages tiennent l'état courant :
 | :--- | :--- |
 | [⭐ Registre des chantiers](./Planning/2026-08-23-chantiers-gares.md) | **La seule liste de ce qui reste**, avec les ancres de code de ce qui est clos. |
 | [État & reprise du jour](./Planning/2027-01-01-etat-et-reprise.md) | Par quoi reprendre, et ce qu'il ne faut pas repayer. **Un par journée de travail** — ce lien vise le plus récent, et si sa date vous surprend, c'est [le dossier `Planning/`](./Planning/INDEX.md) qui fait foi. |
-| [Passation Codex — vidéo Warhammer](./Planning/2027-01-01-etat-et-reprise-codex-video-warhammer.md) | Film 2.2.0 livré, 33 min 13 s, lecteur à huit chapitres et contrôles ; confort humain non évalué. |
+| [Passation Codex — vidéo Warhammer](./Planning/2027-01-01-etat-et-reprise-codex-video-warhammer.md) | Film 2.2.0 livré, 33 min 13 s, lecteur à huit chapitres et contrôles ; essayé par David le 01/01/2027. |
 | [Passation Codex — Warhammer](./Planning/2026-12-31-etat-et-reprise-codex-warhammer.md) | Complément du 31/12 : campagne de recette, contrôles et périmètre du commit. |
 | [Revue des guides](./Planning/2026-09-04-revue-des-guides.md) | Le plan de la revue écran par écran : dix lots à suivre un par un, et les 28 défauts ouverts par risque. |
 | [Leçons apprises](./Lessons_Learned.md) | Les défauts qui ont coûté cher, et la règle qu'ils ont laissée. **À lire avant de recommencer un module.** |

@@ -53,10 +53,12 @@ leur plancher de 1. Commit `3a3a23e6`, poussé ; essayé par David le même jour
 
 David, le 01/01/2027 : « les essais sont bons ». Le second chantier Warhammer est clos (registre § 389) ; T16 est commitée (`aff28c62`) et poussée sur `production`.
 
+Le soir, en réponse à la liste des trois essais Warhammer restants : « les essais sont bons, mets à jour le registre ». La vidéo de Codex (§ 390), le guide des
+joueurs sur une vraie tablette et les onze cas à la main de la recette (§ 388) sont donc clos.
+
 ## Reprendre
 
-1. **Les gabarits rangés au bestiaire** avant le 01/01/2027 gardent leurs anciennes valeurs : à refaire par David.
-2. **La recette de Warhammer, à la table** : onze cas à la main (DR-05, DR-06, MAT-01 à 04, LIM-01 à 05). David n'a pas précisé s'il les a joués, ni s'il a essayé une vraie tablette.
+Warhammer n'a plus rien d'ouvert. Reste un geste de David : **les gabarits rangés au bestiaire** avant le 01/01/2027 gardent leurs anciennes valeurs, à refaire.
 
 ## À ne pas repayer
 
