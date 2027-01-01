@@ -47,7 +47,7 @@ Une jauge dont le jeu ne fixe pas de maximum montre son chiffre seul (`maximumAf
 touchés au registre, § 1 bis. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`. Commit `edff48da`, poussé ; essayé par David le même jour.
 
 Ensuite, le maximum calculé à 0 : « Chance 0 / 0 » et non « 0 / 1 » chez un adversaire de Warhammer sans Destin. Seule la carte change, les règles gardent
-leur plancher de 1. Essai de David attendu.
+leur plancher de 1. Commit `3a3a23e6`, poussé ; essayé par David le même jour.
 
 ## Essayé par David
 
@@ -55,9 +55,8 @@ David, le 01/01/2027 : « les essais sont bons ». Le second chantier Warhammer 
 
 ## Reprendre
 
-1. **L'essai de David** : fabriquer un adversaire de Warhammer et l'envoyer au combat. Sa carte dit « Chance 0 / 0 » (registre § 1 bis).
-2. **Les gabarits rangés au bestiaire** avant le 01/01/2027 gardent leurs anciennes valeurs : à refaire par David.
-3. **Une vraie tablette** : David n'a pas précisé s'il en a essayé une pour ce chantier.
+1. **Les gabarits rangés au bestiaire** avant le 01/01/2027 gardent leurs anciennes valeurs : à refaire par David.
+2. **La recette de Warhammer, à la table** : onze cas à la main (DR-05, DR-06, MAT-01 à 04, LIM-01 à 05). David n'a pas précisé s'il les a joués, ni s'il a essayé une vraie tablette.
 
 ## À ne pas repayer
 

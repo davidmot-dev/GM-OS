@@ -445,8 +445,8 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
-**01/01/2027 — Carte de Combat-OS : un maximum calculé à 0 s'affiche « / 1 ».** ✅ Corrigé le 01/01/2027 (David : « oui ») ; **essai de David attendu**.
-Vu en corrigeant le « / 10 » ci-dessous.
+**01/01/2027 — Carte de Combat-OS : un maximum calculé à 0 s'affiche « / 1 ».** ✅ Corrigé le 01/01/2027 (David : « oui »), commit `3a3a23e6`.
+Essayé par David le même jour : *« les essais sont bons »*. Vu en corrigeant le « / 10 » ci-dessous.
 - **Ce qu'on voyait** : sans Destin ni Talent Chanceux, un adversaire de Warhammer affichait « Chance 0 / 1 », et de même « Détermination 0 / 1 ».
 - **La cause** : `maximumDeLaJauge` passe par `santeDeDepart`, qui ne descend pas sous 1. C'est juste pour des points de vie, pas pour une réserve.
 - **La correction** : la carte seule (`maximumAffiche`) demande un plancher de 0, et affiche « 0 / 0 », barre vide. La santé principale garde 1, comme les
