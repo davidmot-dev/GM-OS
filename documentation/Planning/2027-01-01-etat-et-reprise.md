@@ -39,7 +39,7 @@ T16, la dernière tâche du second chantier. 45 cas neufs, 112 en tout, dans une
 
 Défaut du registre § 1 bis, corrigé à la demande de David. Un champ qui part de 0 y reste, sauf s'il est favorisé
 (`fabriqueDAdversaire.ts`) ; l'adversaire naît avec toute sa santé (`santeALaNaissance`, `invocationDeRencontre.ts`), sur le plateau
-comme dans la Galerie. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`. Essai de David attendu.
+comme dans la Galerie. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`. Commit `4a12d54f`, poussé ; essayé par David le même jour.
 
 ## Essayé par David
 
@@ -47,8 +47,9 @@ David, le 01/01/2027 : « les essais sont bons ». Le second chantier Warhammer 
 
 ## Reprendre
 
-1. **L'essai de David sur l'Atelier** : Combat-OS, « Fabriquer des adversaires », « Envoyer au combat ». L'adversaire arrive avec toute sa santé. Refaire les gabarits rangés avant au bestiaire.
-2. **Une vraie tablette** : David n'a pas précisé s'il en a essayé une pour ce chantier.
+1. **Destin et Résilience** s'affichent « 2 / 10 » sur la carte de combat de Warhammer (registre § 1 bis) : à régler dans le pilote ou dans `CombatCard`. À proposer à David.
+2. **Les gabarits rangés au bestiaire** avant le 01/01/2027 gardent leurs anciennes valeurs : à refaire par David.
+3. **Une vraie tablette** : David n'a pas précisé s'il en a essayé une pour ce chantier.
 
 ## À ne pas repayer
 

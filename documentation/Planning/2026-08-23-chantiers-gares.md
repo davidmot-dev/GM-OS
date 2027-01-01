@@ -446,7 +446,7 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
 **31/12/2026 — Atelier des adversaires : tout nombre à 0 dans la fiche naît à 1.** ✅ Corrigé le 01/01/2027 (David : « oui, commite et corrige
-l'Atelier des adversaires ») ; **essai de David attendu**. Trouvé en préparant le pilote Warhammer 2.1.0 (§ 389, T2) ; il valait pour tous les jeux.
+l'Atelier des adversaires »), commit `4a12d54f`. Essayé par David le même jour : *« les essais sont bons »*. Trouvé en préparant le pilote Warhammer 2.1.0 (§ 389, T2) ; il valait pour tous les jeux.
 - **Ce qu'on voyait sur Warhammer** : un adversaire fabriqué est « Petit » (il perd son Bonus de Force et naît à 9 ou 10 Points de Blessure au
   lieu de 11 ou 12), porte 1 PA partout, 1 Point de Corruption et 1 de Péché. Sa santé aussi naissait à 1 : 1 / 8 sur le plateau, 1 / 6 chez Degenesis,
   1 / 10 chez Symbaroum, 1 / 4 chez Argyropée, 1 / 2 chez Alien.
@@ -18406,7 +18406,7 @@ David : *« oui, commite et pousse production et ensuite commence les trois roug
   réussis, aucun défaut de GM-OS trouvé ; le lot du 31/12 avec la 2.0.0 passe encore en entier (C37) ; suite complète (14 165 passés, 4 sautés), `tsc -b`, ESLint.
 - ✅ **Essayé par David le 01/01/2027** : *« les essais sont bons, mets à jour le registre »*. Les trois rouges de la synthèse sont clos.
 - **Reste** : rien ici. David n'a pas précisé s'il a joué les onze cas du cahier que l'essai automatique ne joue pas, ni sur une vraie tablette. Hors chantier,
-  l'Atelier des adversaires mettait 1 dans un nombre à 0 : corrigé le 01/01/2027, essai de David attendu (§ 1 bis).
+  l'Atelier des adversaires mettait 1 dans un nombre à 0 : corrigé et essayé par David le 01/01/2027 (§ 1 bis).
 
 ## La vue d'un coup d'œil
 
