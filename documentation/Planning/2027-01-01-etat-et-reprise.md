@@ -35,13 +35,19 @@ T16, la dernière tâche du second chantier. 45 cas neufs, 112 en tout, dans une
 [campagne révisée](2026-12-31-campagne-recette-warhammer.md#révision-du-01012027--pilote-220) ; 101 joués dans l'application, tous réussis. Les cas neufs sont joués par
 `e2e/casDuSecondChantierWarhammer.ts`. Le lot du 31/12, avec la 2.0.0, reste en place et passe encore.
 
+## L'Atelier des adversaires, pour tous les jeux (Claude Code)
+
+Défaut du registre § 1 bis, corrigé à la demande de David. Un champ qui part de 0 y reste, sauf s'il est favorisé
+(`fabriqueDAdversaire.ts`) ; l'adversaire naît avec toute sa santé (`santeALaNaissance`, `invocationDeRencontre.ts`), sur le plateau
+comme dans la Galerie. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`. Essai de David attendu.
+
 ## Essayé par David
 
 David, le 01/01/2027 : « les essais sont bons ». Le second chantier Warhammer est clos (registre § 389) ; T16 est commitée (`aff28c62`) et poussée sur `production`.
 
 ## Reprendre
 
-1. **L'Atelier des adversaires** met 1 dans tout nombre laissé à 0, pour tous les jeux : un adversaire Warhammer naît « Petit » (registre § 1 bis). À proposer à David.
+1. **L'essai de David sur l'Atelier** : Combat-OS, « Fabriquer des adversaires », « Envoyer au combat ». L'adversaire arrive avec toute sa santé. Refaire les gabarits rangés avant au bestiaire.
 2. **Une vraie tablette** : David n'a pas précisé s'il en a essayé une pour ce chantier.
 
 ## À ne pas repayer
@@ -50,5 +56,6 @@ David, le 01/01/2027 : « les essais sont bons ». Le second chantier Warhammer 
 - Régénérer une archive de recette périme l'essai, les rapports et la revue des images, liés à son empreinte. Finir les textes d'abord.
 - Un nom de liste peut en commencer un autre (« Purification », « Purification de l'eau ») : ce qui se remplit pendant la frappe doit pouvoir se remplacer.
 - Dans un essai, un `Math.random` fixé donne le même identifiant à deux États posés de suite : en retirer un les retire tous. Le faire avancer.
+- Une valeur fausse peut en cacher une autre : le plancher de 1 de l'Atelier tenait aussi en vie des adversaires dont la jauge de santé part de 0. Mesurer sur tous les pilotes avant d'enlever une borne commune.
 - Un modificateur « pour toucher » est une difficulté chez Warhammer : il entre sous le plafond de + 60 (p. 162). Les États, non.
 - `flex-1 basis-48` sur un bouton d'une colonne lui donne 12 rem de **hauteur**. Les essais passaient, la capture l'a montré.

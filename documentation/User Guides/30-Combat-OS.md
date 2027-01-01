@@ -188,7 +188,9 @@ Le bouton **Fabriquer des adversaires**, sous l'ajout manuel, ouvre un atelier q
 
 ### D'où viennent les chiffres
 
-**Du gabarit de fiche de votre jeu, et de nulle part ailleurs.** Chaque caractéristique y porte déjà sa valeur ordinaire et son plafond : un adversaire fabriqué est donc dans l'échelle du jeu par construction. Sa santé est ensuite calculée par la formule du pilote, exactement comme pour un personnage.
+**Du gabarit de fiche de votre jeu, et de nulle part ailleurs.** Chaque caractéristique y porte déjà sa valeur ordinaire et son plafond : un adversaire fabriqué est donc dans l'échelle du jeu par construction. Sa santé est ensuite calculée par la formule du pilote, exactement comme pour un personnage, et il entre en jeu **avec toute sa santé**.
+
+**Ce qui part de 0 dans la fiche y reste** : l'armure, les blessures, la corruption, une compétence que personne n'apprend. Pour en donner à l'adversaire, favorisez le champ (▲).
 
 > [!NOTE]
 > Aucun chiffre n'est demandé à l'IA. C'est la leçon la plus chère de ce projet : un modèle qui recopie une table la recopie de travers sans que rien ne le dise. L'atelier tire, le livre décide des bornes.
@@ -196,7 +198,7 @@ Le bouton **Fabriquer des adversaires**, sous l'ajout manuel, ouvre un atelier q
 ### Les trois réglages
 
 1. **L'archétype** — Brute, Tireur, Rapide, Meneur, Spécialiste, ou Quelconque pour du figurant. Il décide de ce qui est poussé vers le haut et de ce qui est laissé bas.
-2. **Le rang** — Piétaille, Aguerri, Élite, Boss. Il décale les valeurs autour de la moyenne du jeu ; un boss n'est nul nulle part.
+2. **Le rang** — Piétaille, Aguerri, Élite, Boss. Il décale les valeurs autour de la moyenne du jeu ; un boss n'est faible nulle part, sauf dans ce qui part de 0.
 3. **Le nombre** — le rang en propose un par défaut (quatre piétailles, un boss).
 
 ### Ce que l'atelier a deviné, et que vous pouvez corriger
@@ -216,6 +218,9 @@ Il montre le **premier exemplaire**, pas une moyenne — vous voyez ce que vous 
 | **Envoyer au combat** | Les adversaires entrent directement dans l'ordre du tour, numérotés s'ils sont plusieurs. Rien n'est rangé dans la campagne. |
 | **Garder dans la campagne** | Ils deviennent des PNJ avec leur fiche — réutilisables, projetables au Player Hub. |
 | **Au bestiaire** | Range le modèle (pas les exemplaires) pour le retrouver plus tard. |
+
+> [!NOTE]
+> Un modèle rangé avant le 1ᵉʳ janvier 2027 a gardé les valeurs d'alors : 1 là où il fallait 0, et parfois 1 point de vie. Refaites-le.
 
 ### Revoir la fiche d'un adversaire
 

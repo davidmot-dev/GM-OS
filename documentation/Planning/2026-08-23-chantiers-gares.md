@@ -445,12 +445,20 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
-**31/12/2026 — Atelier des adversaires : tout nombre à 0 dans la fiche naît à 1.** 🔴 À corriger. Trouvé en préparant le pilote
-Warhammer 2.1.0 (§ 389, T2) ; le défaut est ancien et vaut pour tous les jeux.
-- **Ce qu'on voit sur Warhammer** : un adversaire fabriqué est « Petit » (il perd son Bonus de Force et naît à 9 ou 10 Points de Blessure au
-  lieu de 11 ou 12), porte 1 PA partout, 1 Point de Corruption et 1 de Péché.
-- **La cause** : `fabriquer` (`fabriqueDAdversaire.ts`) prend 1 pour plancher de chaque champ nombre, même quand son défaut est 0.
-- **À vérifier avant de corriger** : quels pilotes comptent sur ce plancher, leurs Compétences ayant 0 pour défaut.
+**31/12/2026 — Atelier des adversaires : tout nombre à 0 dans la fiche naît à 1.** ✅ Corrigé le 01/01/2027 (David : « oui, commite et corrige
+l'Atelier des adversaires ») ; **essai de David attendu**. Trouvé en préparant le pilote Warhammer 2.1.0 (§ 389, T2) ; il valait pour tous les jeux.
+- **Ce qu'on voyait sur Warhammer** : un adversaire fabriqué est « Petit » (il perd son Bonus de Force et naît à 9 ou 10 Points de Blessure au
+  lieu de 11 ou 12), porte 1 PA partout, 1 Point de Corruption et 1 de Péché. Sa santé aussi naissait à 1 : 1 / 8 sur le plateau, 1 / 6 chez Degenesis,
+  1 / 10 chez Symbaroum, 1 / 4 chez Argyropée, 1 / 2 chez Alien.
+- **La cause** : `fabriquer` (`fabriqueDAdversaire.ts`) prenait 1 pour plancher de chaque champ nombre, même quand son défaut est 0 ou moins.
+- **La correction** : un champ qui part de 0 ou de moins garde sa valeur, sauf s'il est favorisé. `santeALaNaissance` (`invocationDeRencontre.ts`) écrit
+  ensuite la santé de départ dans la fiche ; sans elle, retirer le plancher faisait naître des adversaires morts. La santé d'un gabarit ou d'une
+  créature du livre est respectée. Un compteur d'atteintes (blessures, fatigue…) n'est plus proposé comme favorisé. Un PNJ gardé dans la
+  campagne a la même santé détaillée que ses points de vie, au lieu de 10 / 10.
+- **La preuve** : mesure sur les 26 pilotes, plus aucun adversaire à points de vie ne naît blessé ; `fabriqueDAdversaire.test.ts`,
+  `invocationDeRencontre.test.ts` ; `e2e/adversairesFabriques.spec.ts` sur Warhammer, Symbaroum et Pendragon, du bouton au plateau et à la Galerie.
+- **Ce qui ne se corrige pas seul** : un gabarit rangé au bestiaire avant garde ses 1, il est à refaire. Une Brute de Warhammer garde 1 PA au corps, « Corps »
+  étant favorisé : un clic sur la puce l'enlève. Les champs du pilote BRP n'ont pas de valeur de départ : ses adversaires naissent à 1 à 3 partout, comme avant.
 
 **31/12/2026 — Barre de santé : le chiffre saisi ne tenait pas.** ✅ Corrigé le 31/12/2026 (David : « oui, corrige la barre des PJ et
 pousse production »), commit `f439fbb9`. Essayé par David le 31/12 : *« les essais sont bons »*.
@@ -18398,7 +18406,7 @@ David : *« oui, commite et pousse production et ensuite commence les trois roug
   réussis, aucun défaut de GM-OS trouvé ; le lot du 31/12 avec la 2.0.0 passe encore en entier (C37) ; suite complète (14 165 passés, 4 sautés), `tsc -b`, ESLint.
 - ✅ **Essayé par David le 01/01/2027** : *« les essais sont bons, mets à jour le registre »*. Les trois rouges de la synthèse sont clos.
 - **Reste** : rien ici. David n'a pas précisé s'il a joué les onze cas du cahier que l'essai automatique ne joue pas, ni sur une vraie tablette. Hors chantier,
-  l'Atelier des adversaires met toujours 1 dans un nombre à 0 (§ 1 bis).
+  l'Atelier des adversaires mettait 1 dans un nombre à 0 : corrigé le 01/01/2027, essai de David attendu (§ 1 bis).
 
 ## La vue d'un coup d'œil
 

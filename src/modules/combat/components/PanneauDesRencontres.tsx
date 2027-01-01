@@ -111,6 +111,7 @@ const PanneauDesRencontres: React.FC<Props> = ({ onClose, rencontreInitiale }) =
             champs,
             typeDeSante: driver?.combat?.defaultHealthType ?? 'hp',
             casesDeSante: driver?.combat?.casesDeSante,
+            combat: driver?.combat,
             gabarits: gabaritsDuJeu(jeuId),
             entites: entities,
             // Les lignes « créature du livre » se lisent dans le bestiaire du pilote (§ 210, étape D).

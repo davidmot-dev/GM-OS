@@ -12,7 +12,7 @@ import { CreaturesDuLivre } from './CreaturesDuLivre';
 import { useLivresDuPilote } from '../../forge/rules/useLivresDuJeu';
 import type { CreatureDuBestiaire } from '../../../types/drivers';
 import type { CampDeRencontre } from '../../../types/rencontres.types';
-import { santeDeDepart, valeurDuChamp } from '../logic/SanteDuCombattant';
+import { santeAlignee, santeDeDepart, valeurDuChamp } from '../logic/SanteDuCombattant';
 import { ARCHETYPES, archetypeParId, proposerLesChamps, RANGS, rangParId } from '../logic/archetypes';
 import { nommerLExemplaire } from '../logic/fabriqueDAdversaire';
 import {
@@ -186,7 +186,7 @@ export const AtelierDesAdversaires: React.FC<Props> = ({ onClose, jeuDemande }) 
         /* Le gabarit passe par-dessus la fabrique, champ par champ : la règle vit
            dans `logic/invocationDeRencontre`, partagée avec les rencontres. */
         const { sheetData, fabrique } = ficheDUnExemplaire(
-            { champs, repartition, archetypeId: archetypeCourant.id, rangId, gabarit, graine }, index);
+            { champs, repartition, archetypeId: archetypeCourant.id, rangId, gabarit, graine, combat: driver?.combat }, index);
         return { sheetData, fabrique, gabarit };
     };
 
@@ -205,6 +205,7 @@ export const AtelierDesAdversaires: React.FC<Props> = ({ onClose, jeuDemande }) 
             nomDeBase, nombre,
             typeDeSante: driver?.combat?.defaultHealthType ?? 'hp',
             casesDeSante: driver?.combat?.casesDeSante,
+            combat: driver?.combat,
         }).forEach(addCombatant);
         gmToast(`${nombre} adversaire(s) dans l’ordre du tour`, 'success');
         onClose();
@@ -240,7 +241,11 @@ export const AtelierDesAdversaires: React.FC<Props> = ({ onClose, jeuDemande }) 
                 campaignId: activeCampaignId,
                 templateId: driver?.templateId,
                 sheetData,
-                healthSystem: HealthInterpreter.createDefault(driver?.combat?.defaultHealthType ?? 'hp', { cases: driver?.combat?.casesDeSante }),
+                // Les mêmes points que `hp` : la santé par défaut dit 10 / 10, quel que soit le jeu.
+                healthSystem: santeAlignee(
+                    HealthInterpreter.createDefault(driver?.combat?.defaultHealthType ?? 'hp', { cases: driver?.combat?.casesDeSante }),
+                    { courant: depart, max: depart },
+                ),
             });
         }
         gmToast(`${nombre} PNJ ajouté(s) à la campagne`, 'success');

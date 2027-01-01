@@ -84,6 +84,55 @@ describe('adversairesDeLaRencontre — fabriqués à neuf', () => {
     });
 });
 
+/*
+  Registre § 1 bis, 31/12/2026 : la jauge de santé recevait le 1 du plancher, et un adversaire Warhammer
+  entrait au combat à 1 Point de Blessure sur 8. Il naît plein, comme un personnage (`naissanceDansLeJeu`).
+*/
+describe('un adversaire fabriqué naît à la santé de départ de son jeu', () => {
+    const avecSante: ContexteDInvocation['champs'] = [
+        ...champs,
+        { id: 'pv', label: 'Points de Blessure', type: 'number', defaultValue: 0 },
+        { id: 'pv_max', label: 'Maximum', type: 'number', defaultValue: 0 },
+    ];
+    const combat = (surcharge = {}) => ({
+        defaultHealthType: 'hp', santeDeDepart: 'force + agilite',
+        statsToTrack: [{ fieldId: 'pv', label: 'PV', isMainHP: true }], ...surcharge,
+    }) as unknown as ContexteDInvocation['combat'];
+    const brute = rencontre([{ genre: 'archetype', archetypeId: 'brute', rangId: 'pietaille', nombre: 3 }]);
+
+    it('⭐ la jauge principale prend la santé lue sur SA fiche', () => {
+        const { combattants } = adversairesDeLaRencontre(brute, ctx({ champs: avecSante, combat: combat() }));
+        for (const c of combattants) {
+            expect(c.sheetData?.pv).toBe(Number(c.sheetData?.force) + Number(c.sheetData?.agilite));
+            expect(c.sheetData?.pv_max, 'un champ que le jeu ne désigne pas ne bouge pas').toBe(0);
+        }
+    });
+
+    it('le maximum suit, quand le jeu le garde dans un champ de la fiche (Pendragon)', () => {
+        const suivi = combat({ statsToTrack: [{ fieldId: 'pv', label: 'PV', isMainHP: true, max: 'pv_max' }] });
+        // Chez Pendragon, l’identifiant du maximum évoque le combat : une brute le favorise, et il se tire à 1.
+        const repartitionDe = () => ({ favorises: ['force', 'pv_max'], negliges: [] });
+        const { combattants } = adversairesDeLaRencontre(brute, ctx({ champs: avecSante, combat: suivi, repartitionDe }));
+        const { force, agilite, pv, pv_max } = combattants[0].sheetData as Record<string, number>;
+        expect([pv, pv_max]).toEqual([force + agilite, force + agilite]);
+    });
+
+    it('⚠️ la santé qu’un gabarit du bestiaire porte reste une décision du meneur', () => {
+        const blesse = { ...gabarit, sheetData: { force: 9, pv: 3 } };
+        const ligne = rencontre([{ genre: 'gabarit', gabaritId: 'g-pillard', nombre: 1, nom: 'Pillard', archetypeId: 'brute', rangId: 'pietaille' }]);
+        expect(adversairesDeLaRencontre(ligne, ctx({ champs: avecSante, combat: combat(), gabarits: [blesse] })).combattants[0].sheetData?.pv).toBe(3);
+        // Sans elle, la santé se lit sur la fiche complète, valeurs du gabarit comprises.
+        const { sheetData } = adversairesDeLaRencontre(ligne, ctx({ champs: avecSante, combat: combat() })).combattants[0];
+        expect(sheetData?.pv).toBe(9 + Number(sheetData?.agilite));
+    });
+
+    it('sans santé de départ lisible, rien n’est inventé', () => {
+        for (const c of [undefined, combat({ santeDeDepart: undefined }), combat({ defaultHealthType: 'boxes' })]) {
+            expect(adversairesDeLaRencontre(brute, ctx({ champs: avecSante, combat: c })).combattants[0].sheetData?.pv).toBe(0);
+        }
+    });
+});
+
 describe('sceneDeLInvocation — où la rencontre se joue', () => {
     it('sa scène, sinon celle du combat, sinon la seule scène en cours', () => {
         expect(sceneDeLInvocation({ sceneId: 'sc-r' }, 'sc-combat', ['sc-1'])).toBe('sc-r');

@@ -133,6 +133,13 @@ export interface PropositionDeChamps {
 }
 
 /**
+ * Les mots d'un **compteur** : ce qu'on subit, qu'on dépense ou qu'on porte. « Physique — blessures » (Crimes)
+ * évoque la force autant que « Physique », et une brute y naissait blessée (registre § 1 bis, 01/01/2027).
+ * Ne vaut que pour un champ qui part de 0 : un vrai trait part d'une valeur.
+ */
+const MOTS_DES_COMPTEURS = ['blessure', 'fatigue', 'epuisement', 'noirci', 'temporaire', 'experience', 'encombrement', 'compteur', 'depense'];
+
+/**
  * Ce que l'archétype **propose** pour les champs d'un jeu donné.
  *
  * ⚠️ Une proposition, pas une décision : l'atelier l'affiche et la laisse
@@ -142,7 +149,7 @@ export interface PropositionDeChamps {
  */
 export function proposerLesChamps(
     archetype: Archetype,
-    champs: { id: string; label: string }[],
+    champs: { id: string; label: string; defaultValue?: unknown }[],
 ): PropositionDeChamps {
     const favorises: string[] = [];
     const negliges: string[] = [];
@@ -150,6 +157,8 @@ export function proposerLesChamps(
     for (const champ of champs) {
         const texte = deaccentue(`${champ.label} ${champ.id}`);
         const correspond = (mots: string[]) => mots.some(mot => texte.includes(mot));
+
+        if (champ.defaultValue === 0 && correspond(MOTS_DES_COMPTEURS)) continue;
 
         /*
           Un champ peut évoquer les deux listes — « Agilité au combat ». On

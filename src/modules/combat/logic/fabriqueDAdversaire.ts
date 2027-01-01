@@ -105,7 +105,23 @@ export function fabriquer(demande: DemandeDAdversaire): AdversaireFabrique {
         const neglige = demande.repartition.negliges.includes(champ.id);
 
         if (TYPES_CHIFFRES.has(champ.type)) {
-            const moyenne = typeof champ.defaultValue === 'number' ? champ.defaultValue : 1;
+            /* Une jauge muette est un compteur vide (les Blessures de NOC) ; un nombre muet, une valeur à tirer. */
+            const moyenne = typeof champ.defaultValue === 'number' ? champ.defaultValue
+                : champ.type === 'gauge' ? 0 : 1;
+
+            /*
+              **Un champ qui part de 0, ou de moins, garde sa valeur** (registre § 1 bis, 01/01/2027). Le
+              plancher de 1 ci-dessous faisait naître un adversaire Warhammer « Petit », avec 1 PA partout et
+              1 Point de Corruption, et montait à 1 une compétence de Rêve de Dragon qui part de −11. Dans
+              ces champs, 0 n'est pas « incapable » : c'est une blessure qu'on n'a pas, une bourse vide, ou
+              la moyenne du jeu. Même un boss n'y gagne rien. Un champ **favorisé** se tire toujours : c'est
+              ce que l'archétype sait faire.
+            */
+            if (moyenne <= 0 && !favorise) {
+                sheetData[champ.id] = moyenne;
+                continue;
+            }
+
             const plafond = champ.max ?? Math.max(moyenne * 2, moyenne + 3);
             /*
               Le plancher vaut 1 et non 0 : dans presque tous ces jeux, un score

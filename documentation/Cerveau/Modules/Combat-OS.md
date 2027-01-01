@@ -40,6 +40,7 @@ Initiative, rounds, cartes de combattant, jet des adversaires et calcul des dég
 - [combatOs.spec.ts](../../../e2e/combatOs.spec.ts)
 - [combatDesAdversaires.spec.ts](../../../e2e/combatDesAdversaires.spec.ts)
 - [combatSpatialAlien.spec.ts](../../../e2e/combatSpatialAlien.spec.ts)
+- [adversairesFabriques.spec.ts](../../../e2e/adversairesFabriques.spec.ts)
 - [clipDuCombatRuneQuest.spec.ts](../../../e2e/clipDuCombatRuneQuest.spec.ts)
 
 ## Dans le [registre](../../Planning/2026-08-23-chantiers-gares.md)
@@ -63,6 +64,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 ## Les pièges
 
 - La santé d'un PNJ de la Galerie vit à deux endroits, sa fiche et sa jauge (`hp`, `healthSystem`). `laFicheDuPnjFaitFoi` nomme les jeux où la fiche fait foi (Warhammer, RuneQuest) ; un nouveau jeu qui lit la fiche d'un PNJ doit s'y ajouter, sinon un soin se perd au coup suivant (§ 1 bis, 31/12/2026).
+- Atelier des adversaires : un champ qui part de 0 y reste, sauf s'il est favorisé ; la santé de départ s'écrit ensuite par `santeALaNaissance` (`logic/invocationDeRencontre.ts`). Qui invoque un adversaire doit passer `combat: driver?.combat`, sinon sa jauge reste à 0 (§ 1 bis, 01/01/2027).
 - `updateCharacterHP` et `updateEntityHP` sont des gestes : ils préviennent le plateau, et le premier écrit la fiche. Une copie qui peut être en retard (le plateau vers la fiche) passe `{ recopie: true }`, sinon elle efface une blessure (§ 1 bis, 31/12/2026).
 - Un meneur ne joue pas deux combats à la fois, il alterne : 48 fichiers lisent `useCombatStore` en supposant une seule instance ; le plateau se gare sous sa scène.
 - Le combat appartient à une scène ; s'il y en a plusieurs en cours, un bandeau demande, jamais une fenêtre bloquante.

@@ -191,7 +191,7 @@ export interface FocalisationEnCours {
     dr: number;
 }
 
-/** `null` sans Sort nommé : l'Atelier des adversaires met 1 dans tout nombre à 0, un total seul ne dit donc rien. */
+/** `null` sans Sort nommé : un total seul ne dit rien (un adversaire fabriqué avant le 01/01/2027 porte 1 partout). */
 export function lireLaFocalisation({ magie }: RegleDeWarhammer, valeurs: Record<string, unknown>): FocalisationEnCours | null {
     if (!magie) return null;
     const sort = String(valeurs[magie.focalisation.sort] ?? '').trim();

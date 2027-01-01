@@ -72,6 +72,15 @@ describe('proposerLesChamps', () => {
         expect(proposerLesChamps(brute, champs).favorises).toContain('x');
     });
 
+    it('ne favorise pas un compteur d’atteintes, même quand son libellé évoque la force', () => {
+        /* Libellés de Crimes, COC et Nephilim : une brute y naissait blessée (registre § 1 bis). */
+        const champs: SheetField[] = ['Physique — blessures', 'Physique — épuisement', 'Échelle de santé — échelons noircis', 'Cases temporaires physiques']
+            .map((label, i) => ({ id: `c${i}`, label, type: 'number', defaultValue: 0 }));
+        expect(proposerLesChamps(brute, champs).favorises).toEqual([]);
+        // Un vrai trait du même nom part d'une valeur : il reste favorisé.
+        expect(proposerLesChamps(brute, [{ id: 'p', label: 'Physique', type: 'number', defaultValue: 3 } as SheetField]).favorises).toEqual(['p']);
+    });
+
     it('ne favorise rien pour le figurant quelconque', () => {
         const quelconque = archetypeParId('quelconque');
         const { favorises, negliges } = proposerLesChamps(quelconque, CHAMPS_DUNE);
@@ -191,6 +200,52 @@ describe('fabriquer', () => {
         });
         expect(sheetData.nom).toBe('');
         expect(sheetData).not.toHaveProperty('total');
+    });
+
+    /*
+      Registre § 1 bis, 31/12/2026 : le plancher de 1 valait aussi pour un champ à 0. Un adversaire
+      Warhammer naissait « Petit », avec 1 PA partout et 1 Point de Corruption.
+    */
+    it.each(RANGS.map(r => r.id))('⭐ laisse à sa valeur un champ neutre ou négligé qui part de 0 ou de moins (%s)', (rangId) => {
+        const champs: SheetField[] = [
+            { id: 'petit', label: 'Petit : 1 pour un halfling', type: 'number', defaultValue: 0 },
+            { id: 'radiation', label: 'Radiation', type: 'gauge', defaultValue: 0, max: 10 },
+            { id: 'natation', label: 'Natation (-11)', type: 'number', defaultValue: -11, max: 11 },
+            { id: 'agilite', label: 'Agilité', type: 'number', defaultValue: 0, max: 5 },
+        ];
+        for (let graine = 1; graine <= 60; graine++) {
+            const { sheetData, pointsFaibles } = fabriquer({
+                champs, repartition: { favorises: [], negliges: ['agilite'] },
+                archetypeId: 'brute', rangId, hasard: hasardDeGraine(graine),
+            });
+            expect(sheetData).toEqual({ petit: 0, radiation: 0, natation: -11, agilite: 0 });
+            expect(pointsFaibles).toEqual([]);
+        }
+    });
+
+    it('donne au moins 1 à un champ favorisé qui part de 0 : l’archétype sait le faire', () => {
+        /* Chez Degenesis et Barbarians, une compétence moyenne vaut 0. Une brute doit savoir frapper. */
+        const champs: SheetField[] = [{ id: 'melee', label: 'Mêlée', type: 'number', defaultValue: 0, max: 5 }];
+        const tirer = (rangId: string) => Array.from({ length: 60 }, (_, i) => Number(fabriquer({
+            champs, repartition: { favorises: ['melee'], negliges: [] },
+            archetypeId: 'brute', rangId, hasard: hasardDeGraine(i + 1),
+        }).sheetData.melee));
+        expect(Math.min(...tirer('pietaille'))).toBeGreaterThanOrEqual(1);
+        expect(Math.min(...tirer('boss'))).toBeGreaterThanOrEqual(2);
+    });
+
+    it('une jauge sans valeur déclarée part de 0, un nombre sans valeur garde 1', () => {
+        /* NOC : Blessures et Trauma ne déclarent rien. Alien : la Force non plus, et elle se tire. */
+        const champs = [
+            { id: 'blessures', label: 'Blessures', type: 'gauge', max: 10 },
+            { id: 'force', label: 'Force', type: 'number' },
+        ] as unknown as SheetField[];
+        const { sheetData } = fabriquer({
+            champs, repartition: { favorises: [], negliges: [] },
+            archetypeId: 'quelconque', rangId: 'pietaille', hasard: hasardDeGraine(4),
+        });
+        expect(sheetData.blessures).toBe(0);
+        expect(Number(sheetData.force)).toBeGreaterThanOrEqual(1);
     });
 
     it('supporte un gabarit sans plafond déclaré', () => {

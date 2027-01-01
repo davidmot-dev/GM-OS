@@ -1,7 +1,7 @@
 import type { SheetField } from '../../../data/defaultSheetTemplates';
 import { DEFAULT_SHEET_TEMPLATES } from '../../../data/defaultSheetTemplates';
 import type { HealthSystem } from '../../../types/entity.types';
-import type { BestiaireDuJeu, CasesDeSante, CreatureDuBestiaire } from '../../../types/drivers';
+import type { BestiaireDuJeu, CasesDeSante, CreatureDuBestiaire, GameDriver } from '../../../types/drivers';
 import { ecrireLAttaque, ficheDePlateau } from '../../bestiaire/bestiaire';
 import { ficheAlienDeLaCreature } from '../../bestiaire/rolesDuBestiaire';
 import type { RegleDeCombatAlien } from '../../dice/systemes/combatAlien';
@@ -12,6 +12,7 @@ import type { Combatant } from '../types';
 import type { GabaritDAdversaire } from '../useBestiaireStore';
 import { archetypeParId, type PropositionDeChamps } from './archetypes';
 import { fabriquer, hasardDeGraine, nommerLExemplaire } from './fabriqueDAdversaire';
+import { champDeSantePrincipale, santeDeDepart, valeurDuChamp } from './SanteDuCombattant';
 
 /**
  * **Fabriquer et invoquer — une seule fois, pour l'atelier et les rencontres.**
@@ -47,9 +48,34 @@ export interface DemandeDExemplaires {
     typeDeSante: HealthSystem['type'];
     /** Les cases du jeu, quand son modèle de santé en compte (NOC). */
     casesDeSante?: CasesDeSante;
+    /** Le combat du pilote : il dit où lire la santé de départ, et quelle jauge la porte. */
+    combat?: GameDriver['combat'];
     faction?: CampDeRencontre;
     /** Les notes de jeu ; à défaut, celles du gabarit, sinon le résumé de l'archétype. */
     notes?: string;
+}
+
+/**
+ * **Un adversaire fabriqué naît plein** (registre § 1 bis, 01/01/2027) — la règle que les personnages
+ * suivent déjà (`naissanceDansLeJeu`). Sa jauge de santé part de 0 sur la fiche de la plupart des jeux :
+ * un adversaire Warhammer entrait à 1 Point de Blessure sur 8, celui de Symbaroum à 1 sur 10.
+ *
+ * La santé se lit sur la fiche finie, gabarit compris. Celle qu'un gabarit du bestiaire porte n'est pas
+ * touchée : c'est une décision du meneur. Sans santé de départ lisible, rien ne s'écrit.
+ */
+function santeALaNaissance(
+    combat: GameDriver['combat'] | undefined,
+    fiche: Record<string, number | string | boolean>,
+    decidees: Record<string, unknown> | undefined,
+): Record<string, number> {
+    const jauge = champDeSantePrincipale({ combat });
+    if (!jauge || (decidees && jauge in decidees)) return {};
+    const depart = santeDeDepart(combat?.santeDeDepart, champ => valeurDuChamp(fiche, champ));
+    if (depart === null || depart === undefined || depart <= 0) return {};
+    // Pendragon garde le maximum dans un champ à part : trop bas, il suivrait la jauge à la baisse.
+    const maximum = combat?.statsToTrack?.find(s => s.fieldId === jauge)?.max;
+    const aRemplir = maximum !== undefined && typeof fiche[maximum] === 'number' && fiche[maximum] < depart && !(decidees && maximum in decidees);
+    return { [jauge]: depart, ...(aRemplir ? { [maximum]: depart } : {}) };
 }
 
 /** Les valeurs d'UN exemplaire — l'aperçu de l'atelier en a besoin seul. */
@@ -65,7 +91,8 @@ export function ficheDUnExemplaire(demande: Omit<DemandeDExemplaires, 'nomDeBase
       remplissage. *Une décision passe devant un tirage* — et les champs qu'il
       n'a pas renseignés sont quand même remplis, au lieu de rester à zéro.
     */
-    const sheetData = demande.gabarit ? { ...fabrique.sheetData, ...demande.gabarit.sheetData } : fabrique.sheetData;
+    const fiche = { ...fabrique.sheetData, ...demande.gabarit?.sheetData };
+    const sheetData = { ...fiche, ...santeALaNaissance(demande.combat, fiche, demande.gabarit?.sheetData) };
     return { sheetData, fabrique };
 }
 
@@ -184,6 +211,8 @@ export interface ContexteDInvocation {
     champs: SheetField[];
     typeDeSante: HealthSystem['type'];
     casesDeSante?: CasesDeSante;
+    /** Le combat du pilote, pour la santé de départ des adversaires fabriqués. */
+    combat?: GameDriver['combat'];
     gabarits: readonly GabaritDAdversaire[];
     entites: readonly Entity[];
     /** Le bestiaire du pilote : les lignes « créature du livre » s'y lisent (§ 210, étape D). */
@@ -256,6 +285,7 @@ export function adversairesDeLaRencontre(rencontre: RencontrePreparee, ctx: Cont
             graine,
             typeDeSante: ctx.typeDeSante,
             casesDeSante: ctx.casesDeSante,
+            combat: ctx.combat,
             faction: ligne.faction,
         }));
     });
