@@ -18425,10 +18425,20 @@ David : *« oui, commite et pousse production et ensuite commence les trois roug
 - **Reste** : rien ici. David n'a pas précisé s'il a joué les onze cas du cahier que l'essai automatique ne joue pas, ni sur une vraie tablette. Hors chantier,
   l'Atelier des adversaires mettait 1 dans un nombre à 0 : corrigé et essayé par David le 01/01/2027 (§ 1 bis).
 
+### 390 · Warhammer — vidéo explicative — 01/01/2027
+
+David invoque **GM-OS Vidéos explicatives : « Warhammer »**.
+
+- **Préparé** : [plan, copie, textes et script](2027-01-01-video-explicative-warhammer.md), pilote courant **2.2.0** et campagne révisée du 01/01. Quarante séquences en huit chapitres, 80 cartes françaises sans voix ni musique ; échange complet, réponse adverse, Blessures/Avantage, Empoignade, combat monté, silhouette, Corruption, Prière, catalogue, Sort et Focalisation. Aucun module externe compatible déclaré.
+- **Vérifié hors application** : plan accepté, cartes trois lignes/46 caractères et temps minimaux ; quatre tests réussis, semence Nexus native avec profils/santé conservés ; compilation réussie. FFmpeg et FFprobe 9.0.2 vérifiés sans installation. La recette historique est conservée ; une cible saine distincte est préparée pour le Projectile.
+- **Accord donné par David le 01/01/2027 : « oui »** : instance Electron jetable, services locaux **4100/4101**, réseau externe/appareils coupés, données/sauvegardes/corpus/coffre jetables, conformément à AGENTS.md. Répétition rapide complète de 40 séquences réussie, zéro erreur de page ; cadrage du WebM examiné, prise normale de 40 séquences réussie, zéro erreur de page. **MP4 livré : 33 min 13 s, huit chapitres, 80 cartes, H.264 sans audio.** Calage 440 ms, trois repères et trois états examinés, résidu initial nettoyé sur 640 ms avant les gestes, durées conservées. Décodage intégral, 80 cartes et 40 états du MP4 final examinés en images ; lecteur hors ligne essayé dans Edge à 1600/390 px. Visionnage humain continu et confort humain non évalués. Le script exige l'accord avant lancement. Aucun `src/`, `electron/`, profil personnel ou Git d'écriture touché.
+- **Livraison** : [lecteur à chapitres et MP4](../../output/videos-explicatives/warhammer/2027-01-01-r1/LIRE-MOI.md), SRT, transcription, sources/empreintes et rapport. Ouvrir le lecteur pour le visionnage humain ; aucun tournage ou montage restant. [Passation Codex](2027-01-01-etat-et-reprise-codex-video-warhammer.md).
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 325 | **Warhammer : vidéo explicative** | §390 ; MP4 livré, 33 min 13 s, huit chapitres, 40 séquences et 80 cartes ; prise normale, calage, décodage et revue en images conformes — 01/01/2027 | Ouvrir le lecteur local à chapitres dans la note | Visionnage humain continu et confort humain non évalués |
 | 324 | **Warhammer : magie, prières, Corruption, combat particulier** | § 389 ; ✅ clos, essayé par David le 01/01/2027 (T1 à T16) : lot A, la Corruption (T1 à T4 : règles, pilote 2.1.0, maquettes, carte au poste et sur la tablette) ; lot B, les prières (T5 à T7) ; lot C, la magie (T8 à T11) ; lot D, le combat particulier : silhouettes (T12), Empoignade (T13) et combat monté (T14) ; catalogue des Sorts et prières (T15), pilote 2.2.0 ; recette portée à 112 cas (T16) — 01/01/2027 | — | Rien |
 | 323 | **Warhammer : Le Pont des quittances, campagne de recette** | § 388 ; ✅ vérifiée dans l'application : 56 cas joués sur 67, tous réussis ; cahier corrigé, lot régénéré ; Blessures d'un PNJ et barre de santé corrigées (§ 1 bis), essayées par David — 31/12/2026 | Dérouler le cahier à la table : MAT, LIM, ARME-06 et une vraie tablette | Aucun blocage |
 | 322 | **Warhammer : thème, bannière, identité et fiche PJ** | §387 ; ✅ quatre livrables construits et contrôlés, fiche deux pages/393 clés, thème 0/0 — 31/12/2026 | Examiner la galerie ; fiche intégrée et reliée par T9 (§ 386) | Aucun blocage pour la livraison graphique |

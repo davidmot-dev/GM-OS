@@ -21,6 +21,8 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 
 ## Les dossiers de chantier
 
+- [Warhammer — vidéo explicative](2027-01-01-video-explicative-warhammer.md) : film 2.2.0 livré, 33 min 13 s ; lecteur à huit chapitres, textes et contrôles.
+- [État et reprise Codex — vidéo Warhammer](2027-01-01-etat-et-reprise-codex-video-warhammer.md).
 - [Warhammer — magie, prières, Corruption et combat particulier](2026-12-31-warhammer-magie-prieres-corruption.md) : spécification du second chantier, 31/12/2026.
 - [Warhammer — carte Corruption, prompts Stitch](2026-12-31-warhammer-corruption-prompt-stitch.md) : trois dessins, 31/12/2026.
 - [Warhammer — Empoignade et combat monté, prompts Stitch](2026-12-31-warhammer-empoignade-prompt-stitch.md) : trois dessins, 31/12/2026.

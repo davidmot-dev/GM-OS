@@ -10,6 +10,7 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- [Vidéo explicative — pilote 2.2.0](../../Planning/2027-01-01-video-explicative-warhammer.md) : MP4 livré de 33 min 13 s, huit chapitres, 40 séquences et 80 cartes sans audio ; décodage et revue en images conformes, lecteur hors ligne. Visionnage humain continu et confort non évalués.
 - [Le Pont des quittances — campagne de recette](../../Planning/2026-12-31-campagne-recette-warhammer.md) : douze séances et des ateliers hors fiction. Deux lots : celui du 31/12 (67 cas, pilote 2.0.0) et sa révision du 01/01/2027 (112 cas, pilote 2.2.0), 101 joués dans l'application. [campagneDeRecetteWarhammer.spec.ts](../../../e2e/campagneDeRecetteWarhammer.spec.ts) joue les deux. Piège : régénérer une archive périme toutes ses preuves.
 - **Le pilote**, dernier corrigé : [Warhammer-2.2.0.gmos-driver](../../../Export%20Dirvers/corriges/Warhammer-2.2.0.gmos-driver) (essayé par David le 01/01/2027) : il ajoute à la 2.0.0 la Corruption, les prières, la magie et le catalogue des Sorts (§ 389). Construit par `outils/warhammer/finir_warhammer.mjs`, contrôlé par `verifier_pilote.mjs`. Garder la [2.0.0](../../../Export%20Dirvers/corriges/Warhammer-2.0.0.gmos-driver) : le lot de recette du 31/12 s'y attache.
 - **Le manuel du meneur** : [54-Jeu-Warhammer](../../User%20Guides/54-Jeu-Warhammer.md). **Le guide des joueurs** : [10-Jeu-Warhammer](../../Player%20Guides/10-Jeu-Warhammer.md).
@@ -27,6 +28,7 @@ tags: [cerveau, jeu]
 
 ## Dans le registre
 
+- [§ 390 · Warhammer — vidéo explicative — 01/01/2027](../../Planning/2026-08-23-chantiers-gares.md#390--warhammer--vidéo-explicative--01012027).
 - [§ 389 · Warhammer — magie, prières, Corruption et combat particulier, spécifiés — 31/12/2026](../../Planning/2026-08-23-chantiers-gares.md#389--warhammer--magie-prières-corruption-et-combat-particulier-spécifiés--31122026).
 - [§ 388 · Warhammer — campagne de recette — 31/12/2026](../../Planning/2026-08-23-chantiers-gares.md#388--warhammer--campagne-de-recette--31122026).
 - [§ 387 · Warhammer — thème, bannière, identité et fiche PJ — 31/12/2026](../../Planning/2026-08-23-chantiers-gares.md#387--warhammer--thème-bannière-identité-et-fiche-pj--31122026).
