@@ -174,10 +174,15 @@ Votre tablette compte les points et prévient le Meneur. L'effet, lui, se joue �
 - Le jet de l'adversaire et le verdict d'un **Test opposé**.
 - Le **coup** : la zone touchée, les Dégâts, l'armure, puis les Points de Blessure écrits sur les fiches.
 - L'**Avantage** des adversaires. Le vôtre s'affiche.
+- L'**Empoignade** : dites « je l'empoigne » avant de lancer. Le Meneur la déclare, puis règle la suite à votre tour.
+- Le **combat monté** : le bonus d'un cavalier qui attaque, le malus de son Esquive, la Charge et le choix de viser la monture.
 - Vos **Points de Péché** : lui seul les change. Et les tableaux de la **Colère des dieux** et des **Incantations Imparfaites**.
 - Le **Contre-sort** d'un adversaire, la Résistance à la Magie de votre cible, et le Test de Calme quand on vous interrompt.
 - Les **expositions** à la Corruption et le tirage des mutations. Si le Meneur vous demande de lancer, donnez-lui votre dé.
 - Les **jets cachés**.
+
+> **À cheval, ou autour d'une Empoignade**, la valeur de votre tablette ne compte pas ces bonus et ces malus. Donnez votre dé au
+> Meneur et attendez son verdict avant de dépenser votre Chance : un Échec affiché peut être une réussite, et l'inverse.
 
 ---
 
