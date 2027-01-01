@@ -44,7 +44,10 @@ points de vie du combattant.
 **Deux chemins**, selon ce que le pilote contient :
 
 - **avec `ui_config.gauges`** : chaque jauge a son style ;
-- **sans** : repli sur `combat.statsToTrack`, toutes en **segments**, sur une échelle de dix.
+- **sans** : repli sur `combat.statsToTrack`, toutes en **segments**.
+
+**Une jauge n'a de barre que si le jeu fixe un maximum**, dans le pilote (`statsToTrack[].max`) ou dans
+le champ de la fiche (`max`) : « Soif 1 / 5 ». Sinon la carte montre le chiffre seul : « Destin 2 ».
 
 > 🔎 **Une jauge se règle au clic**, ce qu'aucun guide ne disait : **clic gauche −1**, **clic droit
 > +1**. C'est le geste le plus rapide pour suivre une Santé mentale qui s'effrite.

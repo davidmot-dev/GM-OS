@@ -41,13 +41,18 @@ Défaut du registre § 1 bis, corrigé à la demande de David. Un champ qui part
 (`fabriqueDAdversaire.ts`) ; l'adversaire naît avec toute sa santé (`santeALaNaissance`, `invocationDeRencontre.ts`), sur le plateau
 comme dans la Galerie. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`. Commit `4a12d54f`, poussé ; essayé par David le même jour.
 
+## Le « / 10 » de la carte de combat, pour tous les jeux (Claude Code)
+
+Une jauge dont le jeu ne fixe pas de maximum montre son chiffre seul (`maximumAffiche`, `SanteDuCombattant.ts` ; `CombatCard.tsx`). Détail et jeux
+touchés au registre, § 1 bis. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`. Essai de David attendu.
+
 ## Essayé par David
 
 David, le 01/01/2027 : « les essais sont bons ». Le second chantier Warhammer est clos (registre § 389) ; T16 est commitée (`aff28c62`) et poussée sur `production`.
 
 ## Reprendre
 
-1. **Destin et Résilience** s'affichent « 2 / 10 » sur la carte de combat de Warhammer (registre § 1 bis) : à régler dans le pilote ou dans `CombatCard`. À proposer à David.
+1. **L'essai de David sur la carte de combat** : un personnage de Warhammer affiche « Destin 2 », sans « / 10 ». Ensuite, à lui proposer : « Chance 0 / 1 » chez un adversaire sans Destin (registre § 1 bis).
 2. **Les gabarits rangés au bestiaire** avant le 01/01/2027 gardent leurs anciennes valeurs : à refaire par David.
 3. **Une vraie tablette** : David n'a pas précisé s'il en a essayé une pour ce chantier.
 

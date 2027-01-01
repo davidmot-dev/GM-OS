@@ -41,7 +41,9 @@ combattant, sous ses points de vie.
 - **Il a un `ui_config.gauges`** — chaque jauge y porte **sa couleur et son style**, choisis par
   vous (ou par la Forge) : barre, segments, néon.
 - **Il n'en a pas** — repli sur `combat.statsToTrack` : toutes les ressources s'affichent en
-  **segments, dans la couleur d'accent**, sur une échelle de dix.
+  **segments, dans la couleur d'accent**.
+
+Sans maximum déclaré par le pilote ou par le champ, une jauge montre son chiffre seul, sans barre.
 
 > ⛔ **Correction.** Ce guide annonçait une coloration automatique par nom — *Sanity* en violet,
 > *Mana* en bleu, *XP* en ambre, le reste en indigo. **Cette table n'existe pas.** La couleur vient

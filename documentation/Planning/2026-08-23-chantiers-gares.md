@@ -445,6 +445,20 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 
 ### 1 bis · ⚠️ Constaté, pas encore traité
 
+**01/01/2027 — Carte de Combat-OS : un maximum calculé à 0 s'affiche « / 1 ».** 🔴 À corriger, petit. Vu en corrigeant le « / 10 » ci-dessous : sans Destin ni
+Talent Chanceux, un adversaire de Warhammer affiche « Chance 0 / 1 », et de même « Détermination 0 / 1 ». `maximumDeLaJauge` passe par `santeDeDepart`, qui
+ne descend pas sous 1 : juste pour des points de vie, pas pour une réserve. D'autres lisent cette fonction (Torg, Degenesis) : les relire avant d'y toucher.
+
+**31/12/2026 — Carte de Combat-OS : « / 10 » sur une jauge sans maximum.** ✅ Corrigé le 01/01/2027 (David : « oui, commite et corrige le « / 10 » ») ;
+**essai de David attendu**. Vu sur Destin et Résilience de Warhammer ; il valait pour tous les jeux.
+- **Ce qu'on voyait** : « 2 / 10 » pour le Destin de Warhammer, l'Honneur de Pendragon, le Stress d'Alien, la Corruption de Symbaroum. La carte prenait
+  aussi la valeur de départ d'un champ pour un maximum : « Argent 5 / 5 » chez Symbaroum, et « 7 / 7 » après un gain.
+- **La correction** : `maximumAffiche` (`SanteDuCombattant.ts`) ne lit que la formule du pilote, puis le maximum du champ. Sans l'un ni l'autre, la carte
+  montre le chiffre seul, sans barre. La santé principale garde la valeur de départ de son champ (Cthulhu Hack). − et + n'ont pas changé.
+- **Ce qui change pour un jeu dont la valeur de départ tenait lieu de maximum** : l'Héroïsme de Barbarians of Lemuria, les Points d'Anarchy de Shadowrun et le
+  Destin de Maléfices perdent leur « / 5 », « / 4 » et « / 1 ». Pour le remettre, déclarer le maximum dans le pilote.
+- **La preuve** : `jaugeSansMaximum.test.tsx` (dix-huit cas, les trois styles et le repli) et `e2e/adversairesFabriques.spec.ts` sur Warhammer, Symbaroum et Pendragon.
+
 **31/12/2026 — Atelier des adversaires : tout nombre à 0 dans la fiche naît à 1.** ✅ Corrigé le 01/01/2027 (David : « oui, commite et corrige
 l'Atelier des adversaires »), commit `4a12d54f`. Essayé par David le même jour : *« les essais sont bons »*. Trouvé en préparant le pilote Warhammer 2.1.0 (§ 389, T2) ; il valait pour tous les jeux.
 - **Ce qu'on voyait sur Warhammer** : un adversaire fabriqué est « Petit » (il perd son Bonus de Force et naît à 9 ou 10 Points de Blessure au
@@ -486,8 +500,7 @@ Warhammer et RuneQuest (David : « oui, corrige tout et commite »), commit `8f9
 
 **31/12/2026 — Carte de Combat-OS, thème Warhammer : des libellés presque illisibles.** ✅ Corrigé le 31/12/2026, commit `8f9b977b`, vu par David le même jour. Les
 noms des jauges prennent la couleur du texte du thème (`.stitch-label` imposait un gris clair) et la rangée passe à la ligne au lieu
-de déborder. **Reste** : Destin et Résilience s'affichent « 2 / 10 ». Le pilote ne leur déclare pas de maximum, et `CombatCard` prend
-alors 10. À régler dans le pilote ou dans la carte.
+de déborder. Le « 2 / 10 » de Destin et Résilience, relevé le même jour, est corrigé le 01/01/2027 (ci-dessus).
 
 **31/12/2026 — Tablettes : trois autres données du meneur y arrivaient sans être affichées.** ✅ Corrigé le 31/12/2026
 (David : « oui, retire-les aussi »), dans `caviardageDesJoueurs.ts`. Relevé en retirant les PNJ cachés.

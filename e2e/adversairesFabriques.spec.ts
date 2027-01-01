@@ -18,9 +18,9 @@ import type { useCombatStore } from '../src/modules/combat/useCombatStore';
 type Fenetre = { useSessionOSStore: typeof useSessionOSStore; useCombatStore: typeof useCombatStore };
 const SORTIE = path.resolve(process.env.GMOS_SORTIE_COMBAT ?? path.join(os.tmpdir(), 'gmos-adversaires-fabriques'));
 const JEUX = [
-    { fichier: 'Warhammer-2.2.0', sante: 'points_blessure', aZero: ['petit', 'points_corruption'], minimum: 8 },
-    { fichier: 'Symbaroum-2.1.0', sante: 'endurance_actuelle', aZero: ['corruption_temporaire'], minimum: 7 },
-    { fichier: 'Pendragon-2.5.0', sante: 'combat_current_hp', aZero: ['identity_glory'], minimum: 12 },
+    { fichier: 'Warhammer-2.2.0', sante: 'points_blessure', aZero: ['petit', 'points_corruption'], minimum: 8, sansMaximum: ['destin', 'resilience', 'points_corruption', 'peche'] },
+    { fichier: 'Symbaroum-2.1.0', sante: 'endurance_actuelle', aZero: ['corruption_temporaire'], minimum: 7, sansMaximum: ['corruption_temporaire', 'argent', 'experience'] },
+    { fichier: 'Pendragon-2.5.0', sante: 'combat_current_hp', aZero: ['identity_glory'], minimum: 12, sansMaximum: ['identity_honour'] },
 ];
 
 for (const jeu of JEUX) test(`${jeu.fichier} : un adversaire fabriqué entre au combat en pleine santé`, async () => {
@@ -60,6 +60,12 @@ for (const jeu of JEUX) test(`${jeu.fichier} : un adversaire fabriqué entre au 
             expect(c.hp).toBeGreaterThanOrEqual(jeu.minimum);
             expect([c.hp, c.fiche[jeu.sante]]).toEqual([c.hpMax, c.hpMax]);
             for (const champ of jeu.aZero) expect(c.fiche[champ], champ).toBe(0);
+        }
+        // Une jauge dont le jeu ne fixe pas de maximum ne dit que son chiffre : plus de « 0 / 10 » (§ 1 bis, 01/01/2027).
+        for (const champ of jeu.sansMaximum) {
+            const jauge = f.locator(`[data-reglage-de-jauge="${champ}"]`).first();
+            await expect(jauge, champ).toBeVisible();
+            await expect(jauge, champ).not.toContainText('/');
         }
         await f.screenshot({ path: path.join(SORTIE, `${jeu.fichier}-plateau.png`) });
 

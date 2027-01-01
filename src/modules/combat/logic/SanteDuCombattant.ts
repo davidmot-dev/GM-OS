@@ -506,6 +506,29 @@ export function maximumDeLaJauge(
 }
 
 /**
+ * **Le maximum qu'une jauge de la carte affiche, ou `null` si le jeu n'en fixe pas** (01/01/2027, § 1 bis ;
+ * David : « oui, commite et corrige le « / 10 » »).
+ *
+ * La carte mettait 10 d'office, et prenait la valeur de départ d'un champ pour un maximum : Destin de
+ * Warhammer « 2 / 10 », Argent de Symbaroum « 5 / 5 ». Dans l'ordre : la formule du pilote, le maximum du champ,
+ * et, pour la **santé principale** seulement, la valeur de départ (les PV de Cthulhu Hack).
+ */
+export function maximumAffiche(
+    suivi: { fieldId: string; valeur: number },
+    champ: { type?: string; max?: unknown; defaultValue?: unknown } | undefined,
+    statsToTrack: readonly { fieldId: string; max?: string; isMainHP?: boolean }[] | undefined,
+    valeurs: Record<string, unknown> | undefined | null,
+): number | null {
+    const duPilote = maximumDeLaJauge(suivi.fieldId, statsToTrack, valeurs);
+    if (duPilote !== null) return duPilote;
+    const principale = statsToTrack?.some(s => s.fieldId === suivi.fieldId && s.isMainHP) ?? false;
+    const declare = Number(champ?.max);
+    const max = Number.isFinite(declare) && declare > 0 ? declare
+        : principale && champ?.type === 'number' ? Number(champ.defaultValue) : Number.NaN;
+    return Number.isFinite(max) && max > 0 ? Math.max(max, suivi.valeur) : null;
+}
+
+/**
  * **La santé principale, telle que la fiche la porte** — Blade Runner, Cthulhu
  * Hack, 2026-10-16.
  *

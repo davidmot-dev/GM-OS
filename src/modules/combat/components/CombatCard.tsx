@@ -12,7 +12,7 @@ import { SanteDePendragon } from './SanteDePendragon';
 import { AvantageDeWarhammer } from './AvantageDeWarhammer';
 import { ETATS_DE_WARHAMMER, etatsPortes } from '../../dice/systemes/etatsDeWarhammer';
 import { DestrierDePendragon } from './DestrierDePendragon';
-import { estHorsDeCombat, santeAffichee, maximumDeLaJauge, champDeSantePrincipale, santeDesAtteintes } from '../logic/SanteDuCombattant';
+import { estHorsDeCombat, santeAffichee, maximumAffiche, maximumDeLaJauge, champDeSantePrincipale, santeDesAtteintes } from '../logic/SanteDuCombattant';
 import type { HealthSystem } from '../../session/useSessionOSStore';
 import { Bouton, Icone } from '../../../components/socle';
 import { useRegimeDInterface } from '../../session/hooks/useRegimeDInterface';
@@ -231,6 +231,21 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                 title={`${label} : ajouter 1`}
             >+</button>
         </span>
+    );
+
+    /** Une jauge dont le jeu ne fixe pas de maximum : son chiffre, sans barre ni « / 10 » (`maximumAffiche`). */
+    const jaugeSansMaximum = (fieldId: string, label: string, val: number, couleur?: string) => (
+        <div
+            key={fieldId}
+            data-jauge-sans-maximum
+            className="flex-1 min-w-fit self-start flex items-center justify-between gap-2 whitespace-nowrap px-1 cursor-pointer select-none"
+            onClick={(e) => handleGaugeClick(e, fieldId, -1)}
+            onContextMenu={(e) => handleGaugeClick(e, fieldId, 1)}
+            title={`${label}: ${val} (L-Click: -1 | R-Click: +1)`}
+        >
+            <span className="stitch-label text-app-text"><IconeDuChamp nom={iconeDuChampDuGabarit(sourceTemplate, fieldId)} />{label}</span>
+            {reglageDeJauge(fieldId, label, <span className="text-ui-12 font-black text-accent" style={couleur ? { color: couleur } : undefined}>{val}</span>)}
+        </div>
     );
 
     /*
@@ -742,24 +757,15 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                         }
                         const val = typeof sheetValRaw === 'number'? sheetValRaw : parseInt(String(sheetValRaw || 0), 10);
 
-                        // Attempt to find max from template, default to 10
-                        let max = 10;
-                        const fieldDef = sourceTemplate?.sections.flatMap(s => s.fields).find((f: { id: string; type: string; defaultValue?: string | number | boolean; max?: number }) => f.id === gaugeConfig.fieldId);
                         /* Le maximum que le champ déclare fait foi : la Détermination de Dune est une
-                           `gauge` de maximum 3, et la carte disait « 0/10 » (§ 1 bis, 19/11/2026). */
-                        const maxDuChamp = Number(fieldDef?.max);
-                        if (Number.isFinite(maxDuChamp) && maxDuChamp > 0) {
-                            max = Math.max(maxDuChamp, val > 0 ? val : 0);
-                        } else {
-                            if (fieldDef && fieldDef.type === 'number' && fieldDef.defaultValue) {
-                                max = Number(fieldDef.defaultValue);
-                            }
-                            // If it's something like Sanity or Stress, the max might be known, but 10 is a safe UI default for grids
-                            // We take the max of 10 or the current value if it exceeds 10
-                            max = Math.max(max, val > 0 ? val : 10);
+                           `gauge` de maximum 3, et la carte disait « 0/10 » (§ 1 bis, 19/11/2026). Celui
+                           du pilote l'emporte : le Choc de Torg plafonne à l'Esprit. */
+                        const fieldDef = sourceTemplate?.sections.flatMap(s => s.fields).find(f => f.id === gaugeConfig.fieldId);
+                        const max = maximumAffiche({ fieldId: gaugeConfig.fieldId, valeur: val }, fieldDef, activeDriver?.combat?.statsToTrack, sheetData);
+                        if (max === null) {
+                            const teinte = gaugeConfig.color?.trim();
+                            return jaugeSansMaximum(gaugeConfig.fieldId, gaugeConfig.label, val, teinte && !teinte.startsWith('bg-') ? teinte : undefined);
                         }
-                        // Le maximum que le pilote déclare l'emporte : le Choc de Torg plafonne à l'Esprit.
-                        max = maximumDeLaJauge(gaugeConfig.fieldId, activeDriver?.combat?.statsToTrack, sheetData) ?? max;
 
                         const percent = Math.min(100, Math.max(0, (val / max) * 100));
 
@@ -888,11 +894,9 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                                 // § 263, T20 : même règle que les jauges du pilote, plus haut.
                                 if (combatant.origineDuLivre && (ficheLue.valeurs[stat.fieldId] === undefined || ficheLue.valeurs[stat.fieldId] === '')) return null;
                                 const val = Number(ficheLue.valeurs[stat.fieldId] ?? 0);
-                                let max = 10;
-                                const fieldDef = sourceTemplate?.sections.flatMap(s => s.fields).find((f: { id: string; type: string; defaultValue?: string | number | boolean }) => f.id === stat.fieldId);
-                                if (fieldDef && fieldDef.type === 'number' && fieldDef.defaultValue) max = Number(fieldDef.defaultValue);
-                                max = Math.max(max, val > 0 ? val : 10);
-                                max = maximumDeLaJauge(stat.fieldId, activeDriver?.combat?.statsToTrack, ficheLue.valeurs) ?? max;
+                                const fieldDef = sourceTemplate?.sections.flatMap(s => s.fields).find(f => f.id === stat.fieldId);
+                                const max = maximumAffiche({ fieldId: stat.fieldId, valeur: val }, fieldDef, activeDriver?.combat?.statsToTrack, ficheLue.valeurs);
+                                if (max === null) return jaugeSansMaximum(stat.fieldId, stat.label, val);
 
                                 const segments = 10;
                                 const activeSegments = Math.round((val / max) * segments);

@@ -30,7 +30,7 @@ const ouvrirLaTable = (style: 'segmented' | 'neon' | 'bar') => useSessionOSStore
     customGameDrivers: [{
         id: 'jeu-test', name: 'Jeu d’essai',
         dice: { defaultDice: '1d6', logic: 'count-success', engine: 'standard' },
-        combat: { statsToTrack: [{ fieldId: 'stress', label: 'Stress', isMainHP: false }] },
+        combat: { statsToTrack: [{ fieldId: 'stress', label: 'Stress', isMainHP: false, max: '10' }] },
         ui_config: { gauges: [{ fieldId: 'stress', label: 'Stress', style }] },
     }],
     players: [{ id: 'j1', realName: 'Joueuse', avatarUrl: '', isOnline: true, characters: [
