@@ -449,8 +449,8 @@ consigne, c'est un vœu.* Une séance ne dira quelque chose que si l'on sait d'a
 Talent Chanceux, un adversaire de Warhammer affiche « Chance 0 / 1 », et de même « Détermination 0 / 1 ». `maximumDeLaJauge` passe par `santeDeDepart`, qui
 ne descend pas sous 1 : juste pour des points de vie, pas pour une réserve. D'autres lisent cette fonction (Torg, Degenesis) : les relire avant d'y toucher.
 
-**31/12/2026 — Carte de Combat-OS : « / 10 » sur une jauge sans maximum.** ✅ Corrigé le 01/01/2027 (David : « oui, commite et corrige le « / 10 » ») ;
-**essai de David attendu**. Vu sur Destin et Résilience de Warhammer ; il valait pour tous les jeux.
+**31/12/2026 — Carte de Combat-OS : « / 10 » sur une jauge sans maximum.** ✅ Corrigé le 01/01/2027 (David : « oui, commite et corrige le « / 10 » »),
+commit `edff48da`. Essayé par David le même jour : *« les essais sont bons »*. Vu sur Destin et Résilience de Warhammer ; il valait pour tous les jeux.
 - **Ce qu'on voyait** : « 2 / 10 » pour le Destin de Warhammer, l'Honneur de Pendragon, le Stress d'Alien, la Corruption de Symbaroum. La carte prenait
   aussi la valeur de départ d'un champ pour un maximum : « Argent 5 / 5 » chez Symbaroum, et « 7 / 7 » après un gain.
 - **La correction** : `maximumAffiche` (`SanteDuCombattant.ts`) ne lit que la formule du pilote, puis le maximum du champ. Sans l'un ni l'autre, la carte

@@ -44,7 +44,7 @@ comme dans la Galerie. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`.
 ## Le « / 10 » de la carte de combat, pour tous les jeux (Claude Code)
 
 Une jauge dont le jeu ne fixe pas de maximum montre son chiffre seul (`maximumAffiche`, `SanteDuCombattant.ts` ; `CombatCard.tsx`). Détail et jeux
-touchés au registre, § 1 bis. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`. Essai de David attendu.
+touchés au registre, § 1 bis. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`. Commit `edff48da`, poussé ; essayé par David le même jour.
 
 ## Essayé par David
 
@@ -52,7 +52,7 @@ David, le 01/01/2027 : « les essais sont bons ». Le second chantier Warhammer 
 
 ## Reprendre
 
-1. **L'essai de David sur la carte de combat** : un personnage de Warhammer affiche « Destin 2 », sans « / 10 ». Ensuite, à lui proposer : « Chance 0 / 1 » chez un adversaire sans Destin (registre § 1 bis).
+1. **« Chance 0 / 1 »** chez un adversaire de Warhammer sans Destin (registre § 1 bis) : relire d'abord ce que Torg et Degenesis lisent de `maximumDeLaJauge`. À proposer à David.
 2. **Les gabarits rangés au bestiaire** avant le 01/01/2027 gardent leurs anciennes valeurs : à refaire par David.
 3. **Une vraie tablette** : David n'a pas précisé s'il en a essayé une pour ce chantier.
 
