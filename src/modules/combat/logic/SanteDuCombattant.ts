@@ -276,6 +276,8 @@ export function valeurDuChamp(
 export function santeDeDepart(
     formule: string | undefined,
     lire: (champ: string) => number | undefined,
+    /** 1 pour une santé : on ne naît pas mort. 0 pour le maximum affiché d'une réserve (01/01/2027). */
+    plancher: 0 | 1 = 1,
 ): number | null {
     if (!formule?.trim()) return null;
 
@@ -314,7 +316,7 @@ export function santeDeDepart(
     try {
         const valeur = evaluerArithmetique(expression);
         if (valeur === null || !Number.isFinite(valeur)) return null;
-        return Math.max(1, Math.ceil(valeur));
+        return Math.max(plancher, Math.ceil(valeur));
     } catch {
         return null;
     }
@@ -500,9 +502,10 @@ export function maximumDeLaJauge(
     fieldId: string,
     statsToTrack: readonly { fieldId: string; max?: string }[] | undefined,
     valeurs: Record<string, unknown> | undefined | null,
+    plancher: 0 | 1 = 1,
 ): number | null {
     const formule = statsToTrack?.find(s => s.fieldId === fieldId)?.max;
-    return santeDeDepart(formule, champ => valeurDuChamp(valeurs, champ));
+    return santeDeDepart(formule, champ => valeurDuChamp(valeurs, champ), plancher);
 }
 
 /**
@@ -512,6 +515,9 @@ export function maximumDeLaJauge(
  * La carte mettait 10 d'office, et prenait la valeur de départ d'un champ pour un maximum : Destin de
  * Warhammer « 2 / 10 », Argent de Symbaroum « 5 / 5 ». Dans l'ordre : la formule du pilote, le maximum du champ,
  * et, pour la **santé principale** seulement, la valeur de départ (les PV de Cthulhu Hack).
+ *
+ * Une réserve peut avoir un maximum de 0 : la Chance d'un adversaire de Warhammer sans Destin disait « 0 / 1 ».
+ * Les règles qui lisent `maximumDeLaJauge` (Torg, Degenesis, Traveller, Vampire) gardent leur plancher de 1.
  */
 export function maximumAffiche(
     suivi: { fieldId: string; valeur: number },
@@ -519,9 +525,9 @@ export function maximumAffiche(
     statsToTrack: readonly { fieldId: string; max?: string; isMainHP?: boolean }[] | undefined,
     valeurs: Record<string, unknown> | undefined | null,
 ): number | null {
-    const duPilote = maximumDeLaJauge(suivi.fieldId, statsToTrack, valeurs);
-    if (duPilote !== null) return duPilote;
     const principale = statsToTrack?.some(s => s.fieldId === suivi.fieldId && s.isMainHP) ?? false;
+    const duPilote = maximumDeLaJauge(suivi.fieldId, statsToTrack, valeurs, principale ? 1 : 0);
+    if (duPilote !== null) return duPilote;
     const declare = Number(champ?.max);
     const max = Number.isFinite(declare) && declare > 0 ? declare
         : principale && champ?.type === 'number' ? Number(champ.defaultValue) : Number.NaN;

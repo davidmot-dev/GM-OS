@@ -46,13 +46,16 @@ comme dans la Galerie. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`.
 Une jauge dont le jeu ne fixe pas de maximum montre son chiffre seul (`maximumAffiche`, `SanteDuCombattant.ts` ; `CombatCard.tsx`). Détail et jeux
 touchés au registre, § 1 bis. Joué à l'écran par `e2e/adversairesFabriques.spec.ts`. Commit `edff48da`, poussé ; essayé par David le même jour.
 
+Ensuite, le maximum calculé à 0 : « Chance 0 / 0 » et non « 0 / 1 » chez un adversaire de Warhammer sans Destin. Seule la carte change, les règles gardent
+leur plancher de 1. Essai de David attendu.
+
 ## Essayé par David
 
 David, le 01/01/2027 : « les essais sont bons ». Le second chantier Warhammer est clos (registre § 389) ; T16 est commitée (`aff28c62`) et poussée sur `production`.
 
 ## Reprendre
 
-1. **« Chance 0 / 1 »** chez un adversaire de Warhammer sans Destin (registre § 1 bis) : relire d'abord ce que Torg et Degenesis lisent de `maximumDeLaJauge`. À proposer à David.
+1. **L'essai de David** : fabriquer un adversaire de Warhammer et l'envoyer au combat. Sa carte dit « Chance 0 / 0 » (registre § 1 bis).
 2. **Les gabarits rangés au bestiaire** avant le 01/01/2027 gardent leurs anciennes valeurs : à refaire par David.
 3. **Une vraie tablette** : David n'a pas précisé s'il en a essayé une pour ce chantier.
 

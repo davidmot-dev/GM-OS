@@ -22,6 +22,7 @@ vi.mock('../../voice/useVoiceStore', () => ({
 }));
 
 const { default: CombatCard } = await import('./CombatCard');
+const { maximumAffiche, maximumDeLaJauge } = await import('../logic/SanteDuCombattant');
 const { useSessionOSStore } = await import('../../session/useSessionOSStore');
 const { useCombatStore } = await import('../useCombatStore');
 
@@ -32,6 +33,8 @@ const CHAMPS = [
     { id: 'soif', label: 'Soif', type: 'gauge', defaultValue: 0, max: 5 },
     { id: 'choc', label: 'Choc', type: 'number', defaultValue: 0 },
     { id: 'esprit', label: 'Esprit', type: 'number', defaultValue: 8 },
+    { id: 'chance', label: 'Chance', type: 'number', defaultValue: 0 },
+    { id: 'chanceux', label: 'Chanceux', type: 'number', defaultValue: 0 },
 ];
 const SUIVIS = [
     { fieldId: 'pv', label: 'PV', isMainHP: true },
@@ -39,6 +42,7 @@ const SUIVIS = [
     { fieldId: 'argent', label: 'Argent', isMainHP: false },
     { fieldId: 'soif', label: 'Soif', isMainHP: false },
     { fieldId: 'choc', label: 'Choc', isMainHP: false, max: 'esprit' },
+    { fieldId: 'chance', label: 'Chance', isMainHP: false, max: 'chanceux' },
 ];
 
 const ouvrirLaTable = (style: string | null) => useSessionOSStore.setState({
@@ -55,7 +59,7 @@ const ouvrirLaTable = (style: string | null) => useSessionOSStore.setState({
 } as never);
 
 const COMBATTANT = { id: 'cb-1', name: 'Essai', init: 1, isPlayer: false, faction: 'enemy', statuses: [], hp: 9, hpMax: 12,
-    sheetData: { pv: 9, destin: 2, argent: 7, soif: 1, choc: 3, esprit: 8 } };
+    sheetData: { pv: 9, destin: 2, argent: 7, soif: 1, choc: 3, esprit: 8, chance: 0, chanceux: 0 } };
 
 const monter = (style: string | null) => {
     ouvrirLaTable(style);
@@ -84,6 +88,14 @@ describe.each(['segmented', 'neon', 'bar', null])('style %s', style => {
         expect(chiffre(monter(style)('choc'))).toBe('3 / 8');
     });
 
+    it('un maximum calculé à 0 dit 0, pas 1, et la barre reste vide', () => {
+        const jauge = monter(style)('chance');
+        expect(chiffre(jauge)).toBe('0 / 0');
+        const bloc = jauge.closest('[title^="Chance: 0/0"]')!;
+        expect(bloc.querySelector('.bg-accent, [style*="background-color"]:not([style*="width: 0%"])')).toBeNull();
+        expect(bloc.outerHTML).not.toContain('NaN');
+    });
+
     it('− et + règlent toujours la jauge', () => {
         const jauge = monter(style);
         fireEvent.click(jauge('destin').querySelector('[aria-label="Destin : ajouter 1"]')!);
@@ -95,6 +107,13 @@ it('un maximum du champ reste affiché', () => {
     expect(chiffre(monter('segmented')('soif'))).toBe('1 / 5');
     cleanup();
     expect(chiffre(monter(null)('soif'))).toBe('1 / 5');
+});
+
+it('une santé principale, et les règles qui lisent la formule, ne descendent pas sous 1', () => {
+    const suivis = [{ fieldId: 'pv', max: 'esprit', isMainHP: true }, { fieldId: 'choc', max: 'esprit' }];
+    expect(maximumAffiche({ fieldId: 'pv', valeur: 0 }, undefined, suivis, { esprit: 0 })).toBe(1);
+    expect(maximumDeLaJauge('choc', suivis, { esprit: 0 })).toBe(1);
+    expect(maximumAffiche({ fieldId: 'choc', valeur: 0 }, undefined, suivis, { esprit: 0 })).toBe(0);
 });
 
 it('la santé principale garde la valeur de départ de son champ pour maximum', () => {

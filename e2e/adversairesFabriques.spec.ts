@@ -67,6 +67,9 @@ for (const jeu of JEUX) test(`${jeu.fichier} : un adversaire fabriqué entre au 
             await expect(jauge, champ).toBeVisible();
             await expect(jauge, champ).not.toContainText('/');
         }
+        // Sans Destin, pas de Chance : le maximum calculé vaut 0, et la carte disait « 0 / 1 ».
+        if (jeu.fichier.startsWith('Warhammer')) for (const champ of ['chance', 'determination'])
+            await expect(f.locator(`[data-reglage-de-jauge="${champ}"]`).first(), champ).toContainText('0 / 0');
         await f.screenshot({ path: path.join(SORTIE, `${jeu.fichier}-plateau.png`) });
 
         await ouvrirLAtelier();

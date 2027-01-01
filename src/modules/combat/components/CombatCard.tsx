@@ -767,7 +767,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                             return jaugeSansMaximum(gaugeConfig.fieldId, gaugeConfig.label, val, teinte && !teinte.startsWith('bg-') ? teinte : undefined);
                         }
 
-                        const percent = Math.min(100, Math.max(0, (val / max) * 100));
+                        const percent = max > 0 ? Math.min(100, Math.max(0, (val / max) * 100)) : 0;
 
                         /*
                           **La couleur déclarée vaut pour les trois styles.**
@@ -899,7 +899,7 @@ const CombatCard: React.FC<CombatCardProps> = ({ combatant, isActive }) => {
                                 if (max === null) return jaugeSansMaximum(stat.fieldId, stat.label, val);
 
                                 const segments = 10;
-                                const activeSegments = Math.round((val / max) * segments);
+                                const activeSegments = max > 0 ? Math.round((val / max) * segments) : 0;
 
                                 return (
                                     <div 
