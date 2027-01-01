@@ -352,6 +352,16 @@ export function controlerLePilote(
                     }
                 }
             }
+            // Un nom du référentiel qui remplit sa ligne (Warhammer, 01/01/2027 : un Sort pose son NI, sa portée…).
+            if (champ.referentielRemplit !== undefined) {
+                const ou = `template.sections[${section.id}].fields[${champ.id}].referentielRemplit`;
+                if (champ.type !== 'text' || !champ.referentiel) {
+                    avertir(ou, `« ${champ.label} » remplit d'autres champs depuis une liste du jeu, mais n'est pas un champ texte relié à une liste (« referentiel ») : ce sera ignoré.`);
+                }
+                for (const cible of Object.keys(champ.referentielRemplit ?? {})) {
+                    if (!tousLesChamps.has(cible)) erreur(ou, `« ${champ.label} » remplit « ${cible} », absent de la fiche.`);
+                }
+            }
             // Les bornes demandées par le pilote (Rêve de Dragon, 09/12) : deux nombres dans l'ordre, sur un champ nombre.
             if (champ.bornes !== undefined) {
                 const ou = `template.sections[${section.id}].fields[${champ.id}].bornes`;

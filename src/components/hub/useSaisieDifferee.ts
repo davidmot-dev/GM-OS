@@ -14,12 +14,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
  * @param enregistre la fiche telle que le meneur l'a renvoyée
  */
 export function useSaisieDifferee(
-    envoyer: (champ: string, valeur: string) => void,
+    envoyer: (champ: string, valeur: string | number) => void,
     enregistre: Record<string, unknown> | undefined,
     delai = 700,
 ) {
-    const [brouillons, setBrouillons] = useState<Record<string, string>>({});
-    const enAttente = useRef<Record<string, string>>({});
+    const [brouillons, setBrouillons] = useState<Record<string, string | number>>({});
+    const enAttente = useRef<Record<string, string | number>>({});
     const minuteurs = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
     /*
       La dernière fonction d'envoi : la fermeture envoie avec elle, pas avec celle du premier rendu.
@@ -37,7 +37,7 @@ export function useSaisieDifferee(
         envoi.current(champ, valeur);
     };
 
-    const saisir = (champ: string, valeur: string) => {
+    const saisir = (champ: string, valeur: string | number) => {
         setBrouillons(b => ({ ...b, [champ]: valeur }));
         enAttente.current[champ] = valeur;
         clearTimeout(minuteurs.current[champ]);

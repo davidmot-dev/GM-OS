@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { useEffect, useState } from 'react';
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 
 /**
@@ -137,6 +138,71 @@ describe('les Vécus des époques incarnées', () => {
         render(<ChampDuReferentiel field={INCARNATIONS[0]} value="L'empire de Carthage" onChange={vi.fn()} pilote={PILOTE} champsDeLaFiche={CHAMPS_DE_LA_FICHE}
             valeurs={{ pastlives_0_name: 'Héros' }} />);
         expect(await screen.findByText('Aucun Vécu de la fiche ne vient encore de cette époque.')).toBeTruthy();
+    });
+});
+
+/** Warhammer, 01/01/2027 (C38) : le Sort choisi remplit sa ligne ; une saisie à la main attend un geste. */
+describe('un nom qui remplit sa ligne', () => {
+    const texte = (id: string) => ({ id, label: id, type: 'text' as const, defaultValue: '' });
+    const SORT = { ...texte('sort_1'), referentiel: 'sorts/essai.json', referentielRemplit: { sort_1_ni: 'NI', sort_1_portee: 'Portée', sort_1_effets: 'description' } };
+    const CHAMPS = [SORT, { id: 'sort_1_ni', label: 'NI', type: 'number' as const, defaultValue: 0 }, texte('sort_1_portee'), texte('sort_1_effets')];
+    const CATALOGUE = { referentiel: 'Sorts et prières', entrees: [
+        { nom: 'Purification', details: { Liste: 'Domaine du Feu', NI: 10, Portée: 'Force Mentale', Page: 248 }, description: 'Tout s’embrase.' },
+        { nom: 'Purification de l’eau', details: { Liste: 'Sort mineur', NI: 0, Portée: '1 mètre', Page: 241 }, description: 'L’eau devient pure.' },
+        { nom: 'Enchevêtrement', details: { Liste: 'Sort d’Arcane', NI: 3, Portée: 'Force Mentale', Page: 243 }, description: 'Des lianes.' },
+        { nom: 'Enchevêtrement', details: { Liste: 'Miracle de Taal', Portée: 'Sociabilité', Page: 227 }, description: 'Des ronces.' },
+    ] };
+    beforeEach(() => vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, text: async () => JSON.stringify(CATALOGUE) }))));
+    /* Une vraie fiche : ce qui s'écrit revient à l'écran. */
+    const poser = async (depart: Record<string, unknown> = {}) => {
+        const lue = { fiche: { ...depart } as Record<string, unknown> };
+        const Fiche = () => {
+            const [fiche, setFiche] = useState(depart);
+            useEffect(() => { lue.fiche = fiche; });
+            return <ChampDuReferentiel field={SORT} value={String(fiche.sort_1 ?? '')} pilote={PILOTE} valeurs={fiche} champsDeLaFiche={CHAMPS}
+                onChange={v => setFiche(f => ({ ...f, sort_1: v }))} remplir={posees => setFiche(f => ({ ...f, ...posees }))} />;
+        };
+        const { container } = render(<Fiche />);
+        await vi.waitFor(() => expect(container.querySelectorAll('datalist option')).toHaveLength(3));
+        const taper = (nom: string) => fireEvent.change(container.querySelector('input')!, { target: { value: nom } });
+        return { lue, taper, container };
+    };
+    const boutons = () => screen.queryAllByRole('button', { name: /Remplir la ligne/ }).map(b => b.textContent?.trim());
+
+    it('une ligne vide se remplit, et le nom qu’on prolonge la remplace', async () => {
+        const { lue, taper } = await poser();
+        taper('Purification');
+        expect(lue.fiche).toEqual({ sort_1: 'Purification', sort_1_ni: 10, sort_1_portee: 'Force Mentale', sort_1_effets: 'Tout s’embrase.' });
+        taper("purification de l'eau");
+        expect(lue.fiche).toMatchObject({ sort_1_ni: 0, sort_1_portee: '1 mètre', sort_1_effets: 'L’eau devient pure.' });
+        expect(boutons()).toEqual([]);
+    });
+
+    it('une saisie faite à la main reste, et un bouton propose l’entrée', async () => {
+        const { lue, taper } = await poser({ sort_1_effets: 'Ma version' });
+        taper('Purification');
+        expect(lue.fiche).toEqual({ sort_1: 'Purification', sort_1_effets: 'Ma version' });
+        expect(boutons()).toEqual(['Remplir la ligne — Domaine du Feu, NI 10']);
+        fireEvent.click(screen.getByRole('button', { name: /Remplir la ligne/ }));
+        expect(lue.fiche).toMatchObject({ sort_1_ni: 10, sort_1_effets: 'Tout s’embrase.' });
+        expect(boutons()).toEqual([]);
+    });
+
+    it('deux entrées du même nom : un bouton pour chacune, rien ne s’écrit seul', async () => {
+        const { lue, taper, container } = await poser();
+        taper('Enchevêtrement');
+        expect(lue.fiche).toEqual({ sort_1: 'Enchevêtrement' });
+        expect(boutons()).toEqual(['Remplir la ligne — Sort d’Arcane, NI 3', 'Remplir la ligne — Miracle de Taal']);
+        expect([...container.querySelectorAll('datalist option')].map(o => o.getAttribute('label'))[2]).toBe('Sort d’Arcane, NI 3 ou Miracle de Taal');
+        fireEvent.click(screen.getByRole('button', { name: /Miracle de Taal/ }));
+        expect(lue.fiche).toMatchObject({ sort_1_ni: 0, sort_1_portee: 'Sociabilité', sort_1_effets: 'Des ronces.' });
+    });
+
+    it('un nom inventé n’écrit que lui', async () => {
+        const { lue, taper } = await poser();
+        taper('Éclair de Konrad');
+        expect(lue.fiche).toEqual({ sort_1: 'Éclair de Konrad' });
+        expect(boutons()).toEqual([]);
     });
 });
 

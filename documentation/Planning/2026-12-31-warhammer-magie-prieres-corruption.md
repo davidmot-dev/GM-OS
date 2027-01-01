@@ -10,7 +10,7 @@ modules: ["Dice-OS", "Combat-OS", "Fiches-de-personnage", "Table-OS-et-butin"]
 > Demande de David (31/12/2026) : « oui, commite et pousse production et ensuite commence les trois
 > rouges qui restent ».
 >
-> État : en cours, T1 à T14 livrés sur 16 (lots A, B, C et D à essayer par David ; restent le catalogue, puis la recette) — registre § 389, qui fait foi.
+> État : en cours, T1 à T15 livrés sur 16 (lots A à D et catalogue à essayer par David ; reste la recette) — registre § 389, qui fait foi.
 
 Suite de [la première spécification](2026-12-30-warhammer-jet-et-combat.md). Source : `Livre de base.pdf`, et
 son errata. Pages **imprimées** ; PDF = imprimée + 2. Les pages 183, 237 et 310 ont été relues en image.
@@ -241,7 +241,7 @@ focalisé **sans nom de Sort** ne compte pas.
 - [ ] Un champ nombre vide s'affiche 0 : un Sort sans NI saisi passerait pour un Sort mineur. Le panneau montre le NI.
 - [ ] Sélecteur zustand : ne jamais y fabriquer un tableau.
 - [ ] Un pilote 2.0.0 sans les nouveaux blocs marche comme avant (C37).
-- [ ] Catalogue : la tablette ne lit que les `.json` du corpus, pas les `.md`. L'Oracle indexe `docs/` : éviter les doublons.
+- [x] Catalogue : la tablette ne lit que les `.json` du corpus, pas les `.md`. L'Oracle indexe `docs/` : éviter les doublons (vérifié à T15 : il n'indexe pas les `.json`).
 - [ ] Textes : clés i18n présentes ; tailles dans les deux régimes.
 - [ ] Chemin de données, ports, Échap : non concernés.
 
@@ -378,8 +378,14 @@ poste pour le Sort et le Sombre Pacte ; la suite complète pour C37.
 
 **Pour finir**
 
-- [ ] T15 · Le catalogue : extraire, relire contre le livre et l'errata, relier aux huit lignes — couvre C38 (Q2) · essai :
-      compte par liste et champs remplis · touche `src/` ⛔ · à essayer par David
+- [x] T15 · Le catalogue : extraire, relire contre le livre et l'errata, relier aux huit lignes — couvre C38 (Q2) · essais :
+      `catalogueDeWarhammer.test.ts`, `ChampDuReferentiel.test.tsx`, `NpcDetail.sorts.test.tsx` · touche `src/` ⛔ · **à essayer par David**
+      Livré le 01/01/2027, **pilote 2.2.0** : `docs/systems/warhammer/sorts/catalogue.json` (135, 19 et 60 entrées, effets résumés avec nos mots) et
+      `referentielRemplit` sur les huit noms de Sorts (`logic/remplirParLeReferentiel.ts`), au poste, chez un PNJ et sur la tablette.
+      - Une ligne vide, ou remplie par une autre entrée du catalogue, se remplit seule. Une saisie à la main attend « Remplir la ligne ».
+      - « Enchevêtrement » est un Sort d'Arcane et un Miracle de Taal : un bouton pour chacun.
+      - Trouvé en passant et corrigé : une portée « Toucher », « ZdE (Spécial) » ou « Jusqu'au lever du soleil » ne s'allonge plus en « × 2 ».
+      Vérifié : suite complète (14 165 passés, 4 sautés), tablette émulée → poste, recette § 388 avec le pilote 2.0.0, captures avec le vrai 2.2.0 relues, `tsc -b`, ESLint. Vraie tablette non essayée.
 - [ ] T16 · Ajouter les cas au cahier de recette et à son essai ; la suite complète — couvre C37
 
 À **chaque lot** : manuel (53 et 54), guide des joueurs, synthèse, registre et cerveau, dans la même livraison.

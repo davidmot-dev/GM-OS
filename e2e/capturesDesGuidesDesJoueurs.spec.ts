@@ -133,7 +133,7 @@ test.beforeAll(async () => {
             fs.mkdirSync(fiches, { recursive: true });
             fs.copyFileSync(path.join(ICI, '..', 'docs', 'fiches', 'Character_Sheet_Manager.html'),
                 path.join(fiches, 'Character_Sheet_Manager.html'));
-            for (const { perso } of JEUX) for (const dossier of ['fiche', 'theme']) {
+            for (const { perso } of JEUX) for (const dossier of ['fiche', 'theme', 'sorts']) {
                 const source = path.join(ICI, '..', 'docs', 'systems', perso.corpusId, dossier);
                 if (fs.existsSync(source)) fs.cpSync(source, path.join(profil, 'corpus', 'systems', perso.corpusId, dossier), { recursive: true });
             }
@@ -167,6 +167,10 @@ async function surUneAutreTablette(campagne: string, id: string, nom: string, fa
         locale: 'fr-FR', serviceWorkers: 'block', reducedMotion: 'reduce' });
     await contexte.route('**/*', route => {
         const u = new URL(route.request().url());
+        // Le serveur des fiches sert aussi les listes du jeu (le catalogue des Sorts) : sur son port d'essai.
+        if (u.hostname === '127.0.0.1' && [String(PORT_FICHES_PAR_DEFAUT), String(gmos.ports.fiches)].includes(u.port)) {
+            u.port = String(gmos.ports.fiches); return route.continue({ url: u.href });
+        }
         return ['data:', 'blob:'].includes(u.protocol) || (u.hostname === '127.0.0.1' && u.port === String(gmos.ports.sync)) ? route.continue() : route.abort();
     });
     await presenterLaTablette(contexte, `tablette-${id}`);
@@ -212,6 +216,21 @@ const photographierLeSort = (campagne: string) => surUneAutreTablette(campagne, 
     await expect(panneau.locator('[data-suites-du-sort]')).toContainText('2 DR de mieux que le NI 4');
     await panneau.getByRole('button', { name: /^Portée : une de plus/ }).click();
     await photographier(page, 'jeu-warhammer-tablette-sort', panneau.locator('section[aria-label="Résultat"]'));
+    // Le catalogue (01/01/2027, T15) : le Sort choisi sur la tablette remplit sa ligne, et la ligne entière arrive chez le meneur.
+    await page.getByRole('tab', { name: 'Vue synthétique', exact: true }).click();
+    const sort = page.locator('[data-champ-du-referentiel="sort_3"]');
+    await expect(sort.locator('datalist option')).toHaveCount(213, { timeout: 15_000 });
+    await sort.locator('input').fill('Fléchette');
+    await expect.poll(() => gmos.fenetre.evaluate(() => {
+        const d = (window as unknown as Fenetre).useSessionOSStore.getState().players.flatMap(p => p.characters).find(x => x.id === 'guide-pj-warhammer-sorcier')!.sheetData!;
+        return [d.sort_3, d.sort_3_ni, d.sort_3_cible, d.sort_3_duree, d.sort_3_effets];
+    }), { timeout: 10_000 }).toEqual(['Fléchette', 0, '1', 'Instantané', 'Projectile magique, Dégâts +0. (p. 241)']);
+    await page.locator('[data-champ-du-referentiel="sort_4"] input').fill('Enchevêtrement');
+    await expect(page.locator('[data-champ-du-referentiel="sort_4"]').getByRole('button', { name: /^Remplir la ligne/ })).toHaveCount(2);
+    const haut = (await sort.boundingBox())!, bas = (await page.locator('[data-champ-du-referentiel="sort_4"]').boundingBox())!;
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: path.join(SORTIE, 'jeu-warhammer-tablette-catalogue.jpg'), type: 'jpeg', quality: 82, animations: 'disabled', caret: 'hide', scale: 'css',
+        clip: { x: Math.max(0, haut.x - 12), y: haut.y - 12, width: haut.width + 24, height: bas.y - haut.y } });
 });
 
 for (const { perso, pilote } of JEUX) {

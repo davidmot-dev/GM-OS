@@ -3,7 +3,7 @@ title: "État et reprise — 01/01/2027"
 date: 2027-01-01
 type: note-du-jour
 jeux: ["Warhammer"]
-modules: ["Combat-OS", "Dice-OS"]
+modules: ["Combat-OS", "Dice-OS", "Fiches-de-personnage"]
 ---
 
 # État et reprise — 01/01/2027
@@ -24,15 +24,21 @@ T14, d'après la maquette C. Livré : « À cheval » et la Force de la monture 
 cavalier ou la monture, la Charge dans les Dégâts. Règles : `src/modules/combat/logic/combatMonteDeWarhammer.ts`. Écran : `CombatMonteWarhammer.tsx`,
 `MontureDeWarhammer.tsx`.
 
+## Le catalogue des Sorts et des prières de Warhammer (Claude Code)
+
+T15, pilote **2.2.0**. 214 entrées dans `docs/systems/warhammer/sorts/catalogue.json`, relues contre le livre et l'errata. Le pilote dit quels champs un nom
+remplit (`referentielRemplit`) ; règles dans `src/modules/session/logic/remplirParLeReferentiel.ts`. Un autre jeu peut s'en servir sans code.
+
 ## Reprendre
 
-1. **L'essai de David**, avec le pilote 2.1.0 (`Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver`, « Remplacer ») : ceux de la
+1. **L'essai de David**, avec le pilote 2.2.0 (`Export Dirvers/corriges/Warhammer-2.2.0.gmos-driver`, « Remplacer ») : ceux de la
    [note du 31/12](2026-12-31-etat-et-reprise.md), puis empoigner un adversaire, faire Force contre Force, le frapper avec un troisième ; enfin mettre un PJ à cheval,
-   charger, et faire viser sa monture.
-2. **T15, le catalogue des Sorts et des prières** (C38) : extraire, relire contre le livre et l'errata, relier aux lignes de la fiche. Puis T16, la recette.
+   charger, et faire viser sa monture ; et choisir un Sort dans la liste, au poste puis sur la tablette.
+2. **T16, la recette** (C37) : ajouter les cas au cahier et à son essai.
 
 ## À ne pas repayer
 
+- Un nom de liste peut en commencer un autre (« Purification », « Purification de l'eau ») : ce qui se remplit pendant la frappe doit pouvoir se remplacer.
 - Dans un essai, un `Math.random` fixé donne le même identifiant à deux États posés de suite : en retirer un les retire tous. Le faire avancer.
 - Un modificateur « pour toucher » est une difficulté chez Warhammer : il entre sous le plafond de + 60 (p. 162). Les États, non.
 - `flex-1 basis-48` sur un bouton d'une colonne lui donne 12 rem de **hauteur**. Les essais passaient, la capture l'a montré.

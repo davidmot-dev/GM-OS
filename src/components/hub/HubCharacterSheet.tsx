@@ -556,7 +556,8 @@ const HubCharacterSheetContent: React.FC<ContentProps> = ({
                                             <div key={field.id} className="col-span-2 md:col-span-3">
                                                 <ChampDuReferentiel field={field} value={String(value ?? '')}
                                                     onChange={v => saisir(field.id, v)} pilote={pilote}
-                                                    valeurs={valeursVues} champsDeLaFiche={champsDuGabarit} />
+                                                    valeurs={valeursVues} champsDeLaFiche={champsDuGabarit}
+                                                    remplir={posees => Object.entries(posees).forEach(([id, x]) => saisir(id, x))} />
                                             </div>
                                         );
                                         const plafond = plafondDuChamp(field, champsDuGabarit, id => valeursVues[id], f => evaluateFormula(f));

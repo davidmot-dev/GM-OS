@@ -87,8 +87,8 @@ const FIGEES: Record<AxeDePriere, RegExp> = {
     duree: /^instantanée?$/i,
 };
 
-/** Ce qu'un Miracle n'ajoute pas à lui-même : ces mots ne portent aucune valeur. */
-const SANS_VALEUR = /^(contact|spéciale?|zone d['’]effet)$/i;
+/** Ce qu'un Miracle ou un Sort n'ajoute pas à lui-même : ces mots, relevés dans les listes du livre, ne portent aucune valeur. */
+const SANS_VALEUR = /^(contact|toucher|spéciale?|zone d['’]effet|zde \((spécial|voir description|un lieu unique)\)|jusqu['’]au .*)$/i;
 
 /**
  * La portée, la cible ou la durée d'une prière après `fois` améliorations. `null` : elle ne s'allonge pas, donc

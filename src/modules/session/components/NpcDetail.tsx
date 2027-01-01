@@ -29,6 +29,8 @@ import { FaireUnPersonnageJoueur } from './TransformationDuPersonnage';
 import { IconeDuChamp } from '../../../components/socle/IconeDuChamp';
 import { bornesDuChamp, borner, horsBornes } from '../logic/bornesDuChamp';
 import { valeursQueLeChoixRemplit } from '../logic/choixQuiRemplit';
+import { piloteDuPersonnage } from '../logic/piloteDuPersonnage';
+import ChampDuReferentiel from './fields/ChampDuReferentiel';
 
 const ROLE_COLORS = {
     ally: 'bg-etat-succes/10 text-etat-succes border-etat-succes/20 hover:bg-etat-succes/20',
@@ -208,7 +210,7 @@ const NpcDetail: React.FC<NpcDetailProps> = ({ embeddedId }) => {
         customSheetTemplates,
         atlasMaps,
         clues, campaigns, players, activeCampaignId, setCurrentView, setActiveCampaignFormSection, setEditingClueId,
-        generateEntityPortrait, isGeneratingAIImage, getActiveDriver
+        generateEntityPortrait, isGeneratingAIImage, getActiveDriver, customGameDrivers
     } = useSessionOSStore();
 
     /**
@@ -307,6 +309,8 @@ const NpcDetail: React.FC<NpcDetailProps> = ({ embeddedId }) => {
       champs de jeu : on le dit au lieu de montrer des `stat1`.
     */
     const sectionsDuJeu = template.id !== 'generic' ? template.sections : [];
+    /** Le jeu de CE personnage : ses listes (les Sorts de Warhammer) se lisent dans son corpus. */
+    const piloteDeLaFiche = piloteDuPersonnage(selectedNpc, campaigns, customGameDrivers, activeCampaignId);
     const mort = selectedNpc.status === 'dead';
     const campagne = campaigns.find(c => c.id === (selectedNpc.campaignId || activeCampaignId));
     /*
@@ -676,6 +680,14 @@ const NpcDetail: React.FC<NpcDetailProps> = ({ embeddedId }) => {
 
                                     if (field.type === 'gauge') return <FieldGauge key={field.id} field={field} value={value as number} onChange={onChange} />;
                                     if (field.type === 'number') return <FieldNumber key={field.id} field={field} value={value as number} onChange={onChange} t={t} />;
+                                    // Warhammer (01/01/2027) : le Sort d'un PNJ remplit sa ligne, comme sur la fiche d'un PJ.
+                                    if (field.type === 'text' && field.referentiel && field.referentielRemplit) return (
+                                        <div key={field.id} className="col-span-full">
+                                            <ChampDuReferentiel field={field} value={String(value ?? '')} onChange={onChange} pilote={piloteDeLaFiche}
+                                                valeurs={selectedNpc.sheetData ?? {}} champsDeLaFiche={sectionsDuJeu.flatMap(s => s.fields)}
+                                                remplir={posees => Object.entries(posees).forEach(([id, x]) => updateEntitySheetData(selectedNpc.id, id, x))} />
+                                        </div>
+                                    );
                                     if (field.type === 'text') return <FieldText key={field.id} field={field} value={value as string} onChange={onChange} t={t} />;
                                     if (field.type === 'checkbox') return <FieldCheckbox key={field.id} field={field} value={value as boolean} onChange={onChange} t={t} />;
                                     if (field.type === 'select') return <FieldSelect key={field.id} field={field} value={value as string} onChange={onChange} t={t} />;

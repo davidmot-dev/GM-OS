@@ -43,6 +43,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 281 · Crimes, Dune et Star Trek — les chiffres des fiches HTML lisibles — 27/11/2026
 - § 330 · Le poids du moteur des fiches (livré, essayé par David le 07/12) — 07/12/2026
 - § 343 · Maléfices relié : fiches au moteur, correspondance, pilote 2.1.0 ; min et max dans les formules — 09/12/2026
+- § 389 · Warhammer — un nom choisi dans une liste du jeu remplit sa ligne (`referentielRemplit`, `remplirParLeReferentiel.ts`). Piège : trois écrans l'affichent (PJ, PNJ, tablette), chacun écrit à sa façon ; un quatrième devra passer `remplir` à `ChampDuReferentiel` — 01/01/2027
 - § 348 · Le portrait d'un personnage prend le style de son jeu — 11/12/2026
 - § 360 · Arkeos Adventures fini — fiche HTML au moteur 35, correspondance 45/45 — 17/12/2026
 - § 361 · Arkeos 2.1.0 — un menu qui remplit d'autres champs (`remplit` : l'Archétype pose les Traits) — 18/12/2026

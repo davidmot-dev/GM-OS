@@ -4,7 +4,9 @@ import type { SheetField } from '../../../../data/defaultSheetTemplates';
 import type { GameDriver } from '../../../../types/drivers';
 import { useDescriptionDeLEntree, useReferentiel } from '../../hooks/useReferentiel';
 import { direLesDetails, entreesDuNom, entreesSelon, estPermise, libelleCourt, liesALaValeur, nomsDuReferentiel, origineDansLaFiche, type EntreeDeReferentiel } from '../../logic/referentiels';
+import { entreeQuiRemplitSeule, entreesARemplir, etiquetteDeLEntree, valeursDeLEntree, type ValeursPosees } from '../../logic/remplirParLeReferentiel';
 import { IconeDuChamp } from '../../../../components/socle/IconeDuChamp';
+import { Bouton } from '../../../../components/socle';
 
 type PiloteDuJeu = Pick<GameDriver, 'id' | 'name'> & { corpusId?: string; ragPath?: string };
 
@@ -15,6 +17,9 @@ type PiloteDuJeu = Pick<GameDriver, 'id' | 'name'> & { corpusId?: string; ragPat
  * inventer son Vécu. Un nom qui s'y trouve gagne un bouton ⓘ, qui ouvre ce que
  * le corpus en dit — ses détails et sa description. Sans référentiel lisible, le
  * champ redevient un champ texte ordinaire.
+ *
+ * **Un nom choisi peut remplir sa ligne** (2027-01-01, les Sorts de Warhammer) :
+ * voir `referentielRemplit` et `logic/remplirParLeReferentiel.ts`.
  */
 const DescriptionDeLEntree: React.FC<{ pilote: PiloteDuJeu; chemin: string; entree: EntreeDeReferentiel; horsDeLaFiche?: string }> = ({ pilote, chemin, entree, horsDeLaFiche }) => {
     const description = useDescriptionDeLEntree(pilote, chemin, entree);
@@ -37,7 +42,9 @@ const ChampDuReferentiel: React.FC<{
     valeurs?: Record<string, unknown>;
     /** Tous les champs de la fiche : libellés des incarnations, Vécus qui en dépendent, degrés. */
     champsDeLaFiche?: SheetField[];
-}> = ({ field, value, onChange, pilote, valeurs = {}, champsDeLaFiche = [] }) => {
+    /** Écrit les champs que l'entrée choisie pose (`referentielRemplit`). */
+    remplir?: (valeurs: ValeursPosees) => void;
+}> = ({ field, value, onChange, pilote, valeurs = {}, champsDeLaFiche = [], remplir }) => {
     const referentiel = useReferentiel(pilote, field.referentiel);
     /*
       **Le lien dans l'autre sens** (2026-10-18) : les champs dont la liste suit
@@ -61,6 +68,15 @@ const ChampDuReferentiel: React.FC<{
     const horsDeLaFiche = (e: EntreeDeReferentiel) => selon && saisies.length > 0 && !estPermise(e, selon.detail, valeursSelon)
         ? `${selon.detail} « ${e.details?.[selon.detail] ?? '?'} » : absente des ${selon.libelle ?? 'champs'} de la fiche.`
         : undefined;
+
+    /* Un nom choisi remplit sa ligne : seul si elle est libre, sinon par un bouton. */
+    const remplit = remplir ? field.referentielRemplit : undefined;
+    const saisirLeNom = (nom: string) => {
+        onChange(nom);
+        const entree = remplit && entreeQuiRemplitSeule(remplit, referentiel, nom, valeurs, champsDeLaFiche);
+        if (remplit && entree) remplir?.(valeursDeLEntree(remplit, entree, champsDeLaFiche));
+    };
+    const aRemplir = remplit ? entreesARemplir(remplit, entrees, valeurs, champsDeLaFiche) : [];
 
     /* L'étiquette d'un Vécu : l'incarnation dont il vient, sous le même nom que le champ. */
     const libelleDe = (id: string) => libelleCourt(champsDeLaFiche.find(c => c.id === id)?.label ?? id);
@@ -87,7 +103,7 @@ const ChampDuReferentiel: React.FC<{
                     type="text"
                     value={value}
                     list={referentiel ? liste : undefined}
-                    onChange={e => onChange(e.target.value)}
+                    onChange={e => saisirLeNom(e.target.value)}
                     title={referentiel ? `${field.label} — ${referentiel.titre} proposés` : field.label}
                     className="flex-1 bg-transparent text-app-text text-sm font-medium focus:outline-none border-b border-app-border focus:border-accent/50 transition-colors pb-0.5"
                 />
@@ -101,8 +117,19 @@ const ChampDuReferentiel: React.FC<{
             </div>
             {referentiel && (
                 <datalist id={liste}>
-                    {nomsDuReferentiel(proposees).map(nom => <option key={nom} value={nom} />)}
+                    {nomsDuReferentiel(proposees).map(nom => <option key={nom} value={nom}
+                        label={remplit && entreesDuNom(proposees, nom).map(e => etiquetteDeLEntree(remplit, e)).join(' ou ') || undefined} />)}
                 </datalist>
+            )}
+            {remplit && aRemplir.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2" data-remplir-par-le-referentiel>
+                    {entrees.length > 1 && <p className="text-ui-10 text-app-text/60">{entrees.length} entrées portent ce nom :</p>}
+                    {aRemplir.map((e, i) => (
+                        <Bouton key={i} cibleTactile onClick={() => remplir?.(valeursDeLEntree(remplit, e, champsDeLaFiche))}>
+                            Remplir la ligne — {etiquetteDeLEntree(remplit, e)}
+                        </Bouton>
+                    ))}
+                </div>
             )}
             {selon && entrees.length > 0 && (origine ? (
                 <p className="text-ui-10 font-bold text-accent" data-origine-du-vecu>
@@ -130,7 +157,7 @@ const ChampDuReferentiel: React.FC<{
             {ouvert && entrees.length > 0 && pilote && field.referentiel && (
                 <div className="rounded-lg border border-accent/20 bg-accent/5 p-3 space-y-3" data-description-du-referentiel>
                     {entrees.length > 1 && (
-                        <p className="text-ui-10 text-app-text/50">{entrees.length} entrées portent ce nom, d’une époque à l’autre :</p>
+                        <p className="text-ui-10 text-app-text/50">{entrees.length} entrées portent ce nom{selon ? ', d’une époque à l’autre' : ''} :</p>
                     )}
                     {entrees.map((e, i) => <DescriptionDeLEntree key={i} pilote={pilote} chemin={field.referentiel!} entree={e} horsDeLaFiche={horsDeLaFiche(e)} />)}
                 </div>

@@ -34,6 +34,17 @@ it('2.1.0 : la jauge d’Intrigue du Souvenir doit être une réserve de table ;
     expect(avec({}).map(c => c.gravite)).toEqual(['avertissement']);
 });
 
+it('referentielRemplit : un champ texte relié à une liste ; champ absent ou liste oubliée signalés (Warhammer, 01/01/2027)', () => {
+    const avec = (referentielRemplit: Record<string, string>, referentiel?: string) => controlerLePilote({
+        id: 'x', name: 'x', jet: { sens: 'superieur-ou-egal', seuil: [] }, combat: {},
+    } as unknown as GameDriver, { id: 'f', name: 'f', sections: [
+        { id: 's', fields: [{ id: 'sort_1', label: 'Sort 1', type: 'text', referentiel, referentielRemplit }, { id: 'sort_1_ni', label: 'NI', type: 'number' }] },
+    ] } as unknown as SheetTemplate).filter(c => c.ou.endsWith('.referentielRemplit')).map(c => c.gravite);
+    expect(avec({ sort_1_ni: 'NI' }, 'sorts/catalogue.json')).toEqual([]);
+    expect(avec({ sort_1_duree: 'Durée' }, 'sorts/catalogue.json')).toEqual(['erreur']);
+    expect(avec({ sort_1_ni: 'NI' })).toEqual(['avertissement']);
+});
+
 it('remplit : un menu dont une option pose les Traits ; option inconnue ou champ absent signalés (p. 7)', () => {
     const avecArchetype = (remplit: Record<string, Record<string, number>>, type = 'select') => controlerLePilote({
         dice: { defaultDice: '1d6', logic: 'sum', engine: 'standard' }, combat,

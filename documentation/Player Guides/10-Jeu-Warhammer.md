@@ -1,6 +1,6 @@
 # 🐀 Warhammer — la tablette du joueur
 
-> **Pilote :** Warhammer 2.1.0. Les gestes communs à tous les jeux sont dans
+> **Pilote :** Warhammer 2.2.0. Les gestes communs à tous les jeux sont dans
 > [La tablette du joueur](./01-La-tablette-du-joueur.md). Le détail des règles, côté meneur :
 > [guide Warhammer](../User%20Guides/54-Jeu-Warhammer.md).
 
@@ -73,7 +73,7 @@ demandera alors un Test de Résistance.
 
 Le bloc paraît quand vous choisissez le Test de **Prière**.
 
-1. **Choisissez votre prière** parmi celles de votre fiche. La tablette sait si c'est une Bénédiction ou un Miracle ; corrigez-la si besoin.
+1. **Choisissez votre prière** parmi celles de votre fiche ([en inscrire une](#inscrire-un-sort-ou-une-prière)). La tablette sait si c'est une Bénédiction ou un Miracle ; corrigez-la si besoin.
 2. **Lisez le risque** : vos Points de Péché, et les chiffres des unités qui appellent la Colère des dieux.
 3. **Lancez.** Exaucée, votre prière gagne une amélioration par tranche de +2 DR. Placez-les avec **+** et **−**, plusieurs fois
    sur la même ligne si vous voulez, puis « Dire au meneur ».
@@ -92,7 +92,8 @@ La **Colère des dieux** peut tomber même sur une prière exaucée. Le Meneur e
 
 Le bloc paraît quand vous choisissez le Test de **Langue (Magick)** ou de **Focalisation**, si votre fiche porte un Sort.
 
-1. **Choisissez votre Sort.** Son **NI** est le nombre de DR à atteindre. Inscrivez-le sur votre fiche : sans lui, la tablette lit 0.
+1. **Choisissez votre Sort.** Son **NI** est le nombre de DR à atteindre. [La liste des Sorts](#inscrire-un-sort-ou-une-prière) l'inscrit
+   pour vous : sans lui, la tablette lit 0.
 2. **Lancer maintenant**, ou **Focaliser d'abord** quand le NI est trop haut pour un seul jet.
 3. **Cochez** ce qui compte : un composant, votre grimoire (NI doublé), une Influence corruptrice proche. La pénalité d'armure est
    proposée ; corrigez-la si le Meneur est d'accord.
@@ -113,6 +114,27 @@ relit le nombre entre parenthèses.
 
 Un **double réussi** vous donne un effet au choix. Un double peut aussi déclencher une **Incantation Imparfaite** : le Meneur est prévenu
 et tire le tableau.
+
+---
+
+## Inscrire un Sort ou une prière
+
+Dans **Vue synthétique**, section « Sorts et Prières » :
+
+1. Touchez une ligne « Sort ou Prière » et tapez le début du nom.
+2. Choisissez-le dans la liste. Le NI, la portée, la cible, la durée et les effets s'écrivent seuls.
+
+<!-- captures-tablette -->
+| |
+| :---: |
+| ![Fléchette, choisie dans la liste, a rempli sa ligne](captures/jeu-warhammer-tablette-catalogue.jpg) |
+| *La ligne se remplit* |
+
+- Si la ligne portait déjà quelque chose, rien ne change : touchez **Remplir la ligne** pour la remplacer.
+- Un Sort que votre Meneur a inventé se tape librement ici. Le reste de sa ligne s'écrit dans **Ma fiche**.
+- **ⓘ** montre les effets en entier, sur un nom reconnu.
+
+Les effets sont résumés. Le livre et votre Meneur ont le dernier mot.
 
 ---
 
@@ -159,6 +181,6 @@ Votre tablette compte les points et prévient le Meneur. L'effet, lui, se joue �
 
 ---
 
-*Page écrite le 2026-12-31 d'après le pilote 2.1.0 et les gardes `pourLesJoueurs` de `PanneauDeJet.tsx` ;
-captures du même jour par `e2e/capturesDesGuidesDesJoueurs.spec.ts` (tablette émulée 768 × 1024). Non
+*Page écrite le 2026-12-31 et complétée le 2027-01-01, d'après le pilote 2.2.0 et les gardes `pourLesJoueurs` de `PanneauDeJet.tsx` ;
+captures des mêmes jours par `e2e/capturesDesGuidesDesJoueurs.spec.ts` (tablette émulée 768 × 1024). Non
 essayée sur tablette réelle.*

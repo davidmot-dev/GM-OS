@@ -220,7 +220,7 @@ test.beforeAll(async () => {
             for (const { mise } of JEUX) {
                 // Alien remplit son catalogue d'équipement depuis ses fiches relues (§ 203, 02/11/2026) :
                 // il emporte aussi ses règles, son sommaire et son supplément.
-                const dossiers = mise.corpusId === 'alien' ? ['fiche', 'theme', 'rules', 'index', 'supplements'] : ['fiche', 'theme'];
+                const dossiers = mise.corpusId === 'alien' ? ['fiche', 'theme', 'rules', 'index', 'supplements'] : ['fiche', 'theme', 'sorts'];
                 for (const dossier of dossiers) {
                     const source = path.join(ICI, '..', 'docs', 'systems', mise.corpusId, dossier);
                     if (fs.existsSync(source)) {
@@ -1507,6 +1507,21 @@ async function scenesDeWarhammer(c: ContexteDeScene): Promise<void> {
     await photographier(etape('Préparer'), 'jeu-warhammer-monte-viser');
     await panneau.getByRole('button', { name: /^La monture/ }).click();
     await expect(panneau.getByRole('button', { name: /^Plus petit que la monture/ })).toHaveCount(0);
+
+    // Le catalogue (pilote 2.2.0, T15) : un Sort choisi remplit sa ligne ; « Enchevêtrement » porte deux entrées, un bouton chacune.
+    await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: 'demo-warhammer-konrad' }, 'Formulaire');
+    const sort = (k: number) => f.locator(`[data-champ-du-referentiel="sort_${k}"]`);
+    await expect(sort(3).locator('datalist option')).toHaveCount(213, { timeout: 15_000 });
+    await sort(3).locator('input').fill('Attaques en chaîne');
+    await expect(f.locator('#sort_3_effets')).toHaveValue(/^Projectile magique, Dégâts \+4/);
+    await sort(3).getByRole('button', { name: /^Ce que dit le corpus/ }).click();
+    await sort(4).locator('input').fill('Enchevêtrement');
+    await expect(sort(4).getByRole('button', { name: /^Remplir la ligne/ })).toHaveCount(2);
+    await sort(4).evaluate(e => e.scrollIntoView({ block: 'end' }));
+    await f.waitForTimeout(500);
+    const haut = (await sort(3).boundingBox())!, bas = (await sort(4).boundingBox())!;
+    await f.screenshot({ path: path.join(SORTIE, 'jeu-warhammer-catalogue.jpg'), type: 'jpeg', quality: 82, animations: 'disabled', caret: 'hide', scale: 'css',
+        clip: { x: haut.x - 12, y: haut.y - 12, width: haut.width + 24, height: bas.y + bas.height - haut.y + 24 } });
 
     await vue(c.campagne, 'players', { joueur: JOUEUR, personnage: c.personnage });
     await fenetre.evaluate(w => w.setContentSize(1440, 900));

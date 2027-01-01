@@ -1,8 +1,8 @@
-// Le pilote Warhammer (4e édition) 2.1.0 — 31/12/2026, skill finir-un-pilote.
+// Le pilote Warhammer (4e édition) 2.2.0 — 01/01/2027, skill finir-un-pilote.
 // Demandes de David : « oui, construis le pilote 2.0.0 et relie la fiche », puis « commence les trois rouges
 // qui restent » (magie, prières, Corruption, combat particulier ; registre § 389).
 // Part de l'export de David (Export Dirvers/Warhammer_driver_gmos_*.gmos-driver), GARDE l'identifiant
-// du pilote et de sa fiche, et écrit Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver, plus la
+// du pilote et de sa fiche, et écrit Export Dirvers/corriges/Warhammer-2.2.0.gmos-driver, plus la
 // correspondance docs/systems/warhammer/fiche/correspondance.json.
 //
 // Source : livre de base français (docs/systems/warhammer/livres.json) et son errata, pages IMPRIMÉES ;
@@ -32,6 +32,9 @@
 //    `silhouette` (zones des créatures, p. 310). La silhouette est un TEXTE, vide pour un humanoïde : l'Atelier
 //    des adversaires tire au sort les menus, un bandit y naîtrait « araignée ».
 //
+// La 2.2.0 ajoute le catalogue des Sorts et des prières (p. 221-257, docs/systems/warhammer/sorts/catalogue.json) :
+// les huit noms de Sorts s'y relient (`referentiel`), et le nom choisi remplit sa ligne (`referentielRemplit`).
+//
 // Les Caractéristiques naissent à 30, « la moyenne humaine » (p. 33) : à zéro, un personnage naîtrait à un
 // Point de Blessure.
 //
@@ -41,7 +44,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import AdmZip from 'adm-zip';
 
-const VERSION = '2.1.0';
+const VERSION = '2.2.0';
 const dossier = 'Export Dirvers';
 const source = process.argv[2]
     ?? path.join(dossier, fs.readdirSync(dossier).filter(f => /^Warhammer_driver.*\.gmos-driver$/.test(f)).sort().at(-1));
@@ -146,7 +149,9 @@ const sections = [
         n('mouvement', 'Mouvement', 'movement.movement'), n('marche', 'Marche', 'movement.walk'), n('course', 'Course', 'movement.run'),
     ] },
     { id: 'sorts_prieres', label: 'Sorts et Prières', fields: [...lignes(SORTS, (i, k) => [
-        t(`sort_${k}`, `Sort ou Prière ${k}`, `spells.${i}.name`), n(`sort_${k}_ni`, `Sort ${k} — NI`, `spells.${i}.cn`),
+        { ...t(`sort_${k}`, `Sort ou Prière ${k}`, `spells.${i}.name`), referentiel: 'sorts/catalogue.json', referentielRemplit: {
+            [`sort_${k}_ni`]: 'NI', [`sort_${k}_portee`]: 'Portée', [`sort_${k}_cible`]: 'Cible', [`sort_${k}_duree`]: 'Durée', [`sort_${k}_effets`]: 'description',
+        } }, n(`sort_${k}_ni`, `Sort ${k} — NI`, `spells.${i}.cn`),
         t(`sort_${k}_portee`, `Sort ${k} — Portée`, `spells.${i}.range`), t(`sort_${k}_cible`, `Sort ${k} — Cible`, `spells.${i}.target`),
         t(`sort_${k}_duree`, `Sort ${k} — Durée`, `spells.${i}.duration`), t(`sort_${k}_effets`, `Sort ${k} — Effets`, `spells.${i}.effects`),
     ]), t('focalisation_sort', 'Focalisation en cours — Sort'), n('focalisation_dr', 'Focalisation en cours — total des DR')] },

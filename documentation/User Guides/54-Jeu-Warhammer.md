@@ -1,7 +1,7 @@
 # 🐀 Jeu — Warhammer (4e édition)
 
-> **Pilote décrit :** « Warhammer », forgé par David, exporté le 2026-12-31, version **2.1.0 du
-> 2026-12-31** (`Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver`, construit par
+> **Pilote décrit :** « Warhammer », forgé par David, exporté le 2026-12-31, version **2.2.0 du
+> 2027-01-01** (`Export Dirvers/corriges/Warhammer-2.2.0.gmos-driver`, construit par
 > `outils/warhammer/finir_warhammer.mjs`). Thème `warhammer`, bannière et fiche HTML livrés par GM-OS
 > Studio le 31/12. Retour à [Les jeux et leurs mécaniques](./53-Les-jeux-et-leurs-mecaniques.md).
 
@@ -12,8 +12,8 @@ compte d'après la zone touchée.
 > Règles relues contre le *Livre de base* français et son errata. Pages citées : **imprimées** (page du
 > PDF = imprimée + 2).
 
-**Réimporter le pilote avec « Remplacer ».** La 2.1.0 ajoute la Corruption, les prières et la magie, et garde toute la fiche de la 2.0.0 : rien
-à ressaisir. Le pilote forgé ne pouvait lancer aucun Test : ses
+**Réimporter le pilote avec « Remplacer ».** La 2.1.0 ajoute la Corruption, les prières et la magie ; la 2.2.0, le catalogue des
+Sorts et des prières. Les deux gardent toute la fiche de la 2.0.0 : rien à ressaisir. Le pilote forgé ne pouvait lancer aucun Test : ses
 Compétences étaient quatre blocs de texte. La version 2.0.0 garde son identifiant, mais **sa fiche
 change**. Sur un personnage créé avec l'ancienne, les Compétences, les armes et les Talents sont à
 ressaisir.
@@ -36,8 +36,25 @@ ressaisir.
   Mentale (p. 33). Mettre **Petit** à 1 pour un halfling, qui ne compte pas sa Force, et dans **Dur à
   cuire** les points que donne ce Talent.
 - **Talents Chanceux et Obstiné** : leur niveau relève le maximum de Chance et de Détermination.
+- **Sorts et Prières** : taper le début du nom et choisir dans la liste, la ligne se remplit seule. Voir ci-dessous.
 
 ![Une ligne libre : « Projectiles (Arc) » se teste sur la Capacité de Tir, sans rien préciser](captures/jeu-warhammer-ligne-libre.jpg)
+
+### Le catalogue des Sorts et des prières
+
+![Attaques en chaîne, choisi dans la liste, a rempli sa ligne ; Enchevêtrement propose ses deux entrées](captures/jeu-warhammer-catalogue.jpg)
+
+Le catalogue compte les 135 Sorts, 19 Bénédictions et 60 Miracles du livre (p. 221-257), errata compris. Il sert sur la fiche d'un PJ
+(**Formulaire**), sur celle d'un PNJ et sur la tablette du joueur. Il demande le pilote 2.2.0.
+
+- **Choisir un nom** écrit le NI, la portée, la cible, la durée et un résumé des effets, avec sa page. Le NI d'une prière reste à 0.
+- **Ta saisie est respectée** : si la ligne porte déjà quelque chose, rien ne change. Touche **« Remplir la ligne »** pour la remplacer.
+- **Enchevêtrement** est à la fois un Sort d'Arcane et un Miracle de Taal : un bouton pour chacun.
+- **Un Sort inventé** reste permis : écris son nom et remplis la ligne.
+- **ⓘ** montre tout ce que dit le catalogue, sur un nom reconnu.
+
+Les effets sont résumés : le livre fait foi. Les portées et les durées gardent sa formule, « (Force Mentale) mètres » ; tu peux écrire
+le nombre à la place. Un personnage qui a déjà ses Sorts garde ses lignes telles quelles.
 
 ## Le Test
 

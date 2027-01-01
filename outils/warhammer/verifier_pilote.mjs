@@ -3,7 +3,7 @@
 // exemples du livre avec les vrais moteurs : le Test, les lignes libres, les Points de Blessure, le coup,
 // les portées. Pages imprimées (PDF = imprimée + 2).
 // Usage : node outils/warhammer/verifier_pilote.mjs [chemin.gmos-driver]
-//   sans argument : Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver
+//   sans argument : Export Dirvers/corriges/Warhammer-2.2.0.gmos-driver
 import '../campagnes-de-recette/charger-typescript.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -22,7 +22,7 @@ const { seuilDeCorruption, inscrireLaMutation, compterLesMutations } = await imp
 const { niveauDuTalent } = await import('../../src/modules/dice/systemes/talentsDeWarhammer.ts');
 const { armesDeLaFiche } = await import('../../src/modules/map/echelle/porteeDeLArme.ts');
 
-const fichier = process.argv[2] ?? 'Export Dirvers/corriges/Warhammer-2.1.0.gmos-driver';
+const fichier = process.argv[2] ?? 'Export Dirvers/corriges/Warhammer-2.2.0.gmos-driver';
 const { gameDriver: pilote, sheetTemplate: fiche } = JSON.parse(new AdmZip(fichier).readAsText('state.json'));
 const constats = controlerLePilote(pilote, fiche);
 console.log(JSON.stringify({ fichier, version: pilote.version, constats }, null, 2));
@@ -85,12 +85,24 @@ assert.deepEqual(compterLesMutations(inscrireLaMutation(hanna[corruption.mutatio
 // Une Compétence testée à l'exposition se prépare : Résistance 35 + 5.
 assert.equal(preparer({ ...hanna, resistance: 5 }, corruption.resistance).seuil, 40);
 
-// La 2.0.0 reste entière : mêmes identifiants, mêmes champs du même type, trois de plus.
+// p. 236-255 : choisir « Carreau » remplit la première ligne de Sort, depuis le catalogue du jeu.
+const { lireLeReferentiel, entreesDuNom } = await import('../../src/modules/session/logic/referentiels.ts');
+const { valeursDeLEntree } = await import('../../src/modules/session/logic/remplirParLeReferentiel.ts');
+const champsDeLaFiche = fiche.sections.flatMap(s => s.fields);
+const lignesDeSorts = champsDeLaFiche.filter(c => c.referentiel);
+assert.deepEqual(lignesDeSorts.map(c => c.id), [1, 2, 3, 4, 5, 6, 7, 8].map(k => `sort_${k}`));
+const catalogue = lireLeReferentiel(JSON.parse(fs.readFileSync(`docs/systems/warhammer/${lignesDeSorts[0].referentiel}`, 'utf8')));
+const [carreau] = entreesDuNom(catalogue, 'carreau');
+const ligne = valeursDeLEntree(lignesDeSorts[0].referentielRemplit, carreau, champsDeLaFiche);
+assert.deepEqual([ligne.sort_1_ni, ligne.sort_1_cible, ligne.sort_1_duree], [carreau.details.NI, carreau.details.Cible, carreau.details['Durée']]);
+assert.match(ligne.sort_1_effets, /Projectile magique/i);
+
+// La 2.0.0 reste entière : mêmes identifiants, mêmes champs du même type, trois de plus ; les noms de Sorts y gagnent leur liste.
 const { gameDriver: avant, sheetTemplate: ficheAvant } = JSON.parse(new AdmZip('Export Dirvers/corriges/Warhammer-2.0.0.gmos-driver').readAsText('state.json'));
 assert.deepEqual([pilote.id, pilote.templateId, fiche.id], [avant.id, avant.templateId, ficheAvant.id]);
 const champsDe = f => new Map(f.sections.flatMap(s => s.fields).map(c => [c.id, c]));
 const [neufs, anciens] = [champsDe(fiche), champsDe(ficheAvant)];
-for (const [id, champ] of anciens) assert.deepEqual(neufs.get(id), champ, `${id} a changé depuis la 2.0.0`);
+for (const [id, champ] of anciens) assert.deepEqual((({ referentiel: _r, referentielRemplit: _l, ...reste }) => reste)(neufs.get(id)), champ, `${id} a changé depuis la 2.0.0`);
 assert.deepEqual([...neufs.keys()].filter(id => !anciens.has(id)).sort(), ['focalisation_dr', 'focalisation_sort', 'silhouette']);
 const { talents: _t, sorts: _s, corruption: _c, prieres: _p, magie: _m, ...jetAvant } = pilote.jet.warhammer;
 assert.deepEqual(jetAvant, avant.jet.warhammer);

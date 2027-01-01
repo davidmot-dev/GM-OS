@@ -19,6 +19,16 @@ describe('une saisie de la tablette', () => {
         expect(envoyer).toHaveBeenCalledWith('pastlives_0_name', 'Aède');
     });
 
+    it('un Sort choisi part entier, son NI en nombre, et chaque brouillon s’efface au retour (Warhammer, 01/01/2027)', () => {
+        const envoyer = vi.fn();
+        const { result, rerender } = renderHook(({ fiche }) => useSaisieDifferee(envoyer, fiche), { initialProps: { fiche: {} as Record<string, unknown> } });
+        act(() => { result.current.saisir('sort_1', 'Carreau'); result.current.saisir('sort_1_ni', 4); result.current.saisir('sort_1_cible', '1'); });
+        act(() => { vi.advanceTimersByTime(700); });
+        expect(envoyer.mock.calls).toEqual([['sort_1', 'Carreau'], ['sort_1_ni', 4], ['sort_1_cible', '1']]);
+        rerender({ fiche: { sort_1: 'Carreau', sort_1_ni: 4, sort_1_cible: '1' } });
+        expect(result.current.brouillons).toEqual({});
+    });
+
     it('part tout de suite à la fermeture', () => {
         const envoyer = vi.fn();
         const { result, unmount } = renderHook(() => useSaisieDifferee(envoyer, {}));

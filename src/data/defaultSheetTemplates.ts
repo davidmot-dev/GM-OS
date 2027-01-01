@@ -59,6 +59,13 @@ export interface SheetField {
      */
     referentielSelon?: { detail: string; champs: string[]; /** « incarnations », pour le dire. */ libelle?: string };
     /**
+     * **Choisir une entrée du référentiel remplit d'autres champs** (01/01/2027, Warhammer, tâche T15 ; David :
+     * « Oui, en dernière étape ») : champ de la fiche → détail de l'entrée, ou `description`. Le nom d'un Sort pose
+     * son NI, sa portée, sa cible, sa durée et ses effets. Une saisie faite à la main n'est jamais écrasée sans un
+     * geste ; un nom inventé reste permis. Lu par `logic/remplirParLeReferentiel.ts`.
+     */
+    referentielRemplit?: Record<string, string>;
+    /**
      * **L'icône de la notion que ce champ porte** (06/12/2026, registre § 322) : un nom
      * du § 9 du contrat des thèmes (`NOMS_D_ICONES`) — `sante-mentale` chez Cthulhu Hack,
      * `humanite` et `promotion` chez Blade Runner. Elle précède le libellé partout où le

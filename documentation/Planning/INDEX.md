@@ -25,7 +25,7 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 - [Warhammer — carte Corruption, prompts Stitch](2026-12-31-warhammer-corruption-prompt-stitch.md) : trois dessins, 31/12/2026.
 - [Warhammer — Empoignade et combat monté, prompts Stitch](2026-12-31-warhammer-empoignade-prompt-stitch.md) : trois dessins, 31/12/2026.
 - [Warhammer — Sort ou prière, prompts Stitch](2026-12-31-warhammer-sort-priere-prompt-stitch.md) : trois dessins, 31/12/2026.
-- [État et reprise — 01/01/2027](2027-01-01-etat-et-reprise.md) : l'Empoignade et le combat monté de Warhammer.
+- [État et reprise — 01/01/2027](2027-01-01-etat-et-reprise.md) : l'Empoignade, le combat monté et le catalogue des Sorts de Warhammer.
 - [État et reprise Codex — campagne Warhammer](2026-12-31-etat-et-reprise-codex-warhammer.md) : livraison, reprise et périmètre du commit demandé par David.
 - [Warhammer — Le Pont des quittances, campagne de recette](2026-12-31-campagne-recette-warhammer.md) : douze séances, ateliers et preuves séparées des essais humains.
 - [État et reprise — 31/12/2026](2026-12-31-etat-et-reprise.md) : thème, bannière, identité et fiche PJ de Warhammer, livrés par GM-OS Studio.
