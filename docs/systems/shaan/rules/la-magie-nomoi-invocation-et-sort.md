@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Invoquer un Trihn » ; « Les Focaliseurs » ; « Le Transfert » ; « La Conjuration » ; « Lancer un Sort » ; « Enchanter un Objet » ; « Les Sorts de Magie »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: a6a4000b
 ---
 
@@ -45,3 +45,5 @@ Pour lancer un Sort, il consume un Trihn du type exigé par le Coût du Sort et 
 
 ## Non couvert
 Les sources ne précisent pas si un objet enchanté vidé de ses utilisations peut être ré-enchanté ensuite, ni les effets chiffrés des paradoxes causés par la coexistence d'un Trihn et d'une Anti-Âme dans un Focaliseur. Elles n'indiquent pas non plus si une perte de conscience dissipe les Trihns stockés comme le sommeil.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) et l'errata ; conforme (p. 161, 223-224).*

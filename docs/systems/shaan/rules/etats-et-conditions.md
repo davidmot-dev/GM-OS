@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Les Confrontations » ; « Le Système de Santé » ; « Les Maladies, les Poisons et les Drogues » ; « Les États préjudiciables » ; « Les États avantageux » ; « Mots-clés »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 08941dce
 ---
 
@@ -29,7 +29,7 @@ Les maladies, poisons et dépendances aux drogues forment les Infections (sectio
 - Inconscient: zéro Action possible, toutes les Défenses à zéro.
 - Avantagé: Bonus de un aux Tests.
 - Protégé: Bonus de un à cinq en Défense.
-- Couvert: Défense de Corps multipliée par deux contre les armes à projectiles (ou Bonus du bouclier doublé).
+- Couvert: Protection du bouclier doublée contre les armes à projectiles et les armes lancées (le résumé des règles dit Défense de Corps multipliée par deux).
 - Invisible: Malus de quatre pour être ciblé.
 - Infections: un Antidote divise la Difficulté par deux (arrondi à l'inférieur); un soigneur apporte un Bonus de Réussite divisée par trois (arrondi au supérieur) par Jour.
 
@@ -44,4 +44,6 @@ Lorsqu'un personnage subit un Agent Pathogène (morsure, piqûre, ingestion, inh
 - **Inconscience et Protections:** L'état Inconscient peut aussi venir d'un coup visant à assommer, tandis qu'un Nécrosien reste actif même avec des Trihns négatifs. Enfin, l'état Protégé ne se cumule pas entre Acquis d'une même catégorie, mais un bouclier peut y ajouter l'état Couvert contre les projectiles.
 
 ## Non couvert
-Les sources ne précisent pas si les Malus de plusieurs états préjudiciables distincts se cumulent intégralement, ni à quel rythme récupèrent les points de Domaine perdus par Virulence après la fin d'une Infection.
+Aucune règle générale ne dit si les Malus d'états distincts se cumulent; l'errata donne un seul exemple de cumul, le Pouvoir Déboussolage, qui étourdit doublement (Malus de deux). Les sources ne précisent pas à quel rythme récupèrent les points de Domaine perdus par Virulence après la fin d'une Infection.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) et l'errata ; corrigé : Couvert, cumul d'Étourdi (p. 218-219, 228, 247, 403).*

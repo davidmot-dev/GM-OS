@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Confrontations » ; « Déplacements » ; « La Fuite » ; « Course poursuite » ; « La Surprise »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 67475fe6
 ---
 
@@ -38,3 +38,5 @@ Lorsque la poursuite naît d'un combat, le protagoniste déclare sa Fuite avant 
 
 ## Non couvert
 Les sources ne précisent pas à partir de quel écart ou de quel nombre de Tests un fuyard a définitivement semé ses poursuivants hors scénarios particuliers, ni comment gérer l'enchaînement de plusieurs modes de déplacement (course, nage, escalade) au cours d'un même Tour de poursuite.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) ; conforme (p. 225-226, 250, 377).*

@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Les Confrontations » ; « Confrontations » ; « Blessures » ; « Régénération » ; « Soins » ; « Soigner grâce à des Spécialisations » ; « Soigner grâce à des Pouvoirs »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 16b96f99
 ---
 
@@ -18,7 +18,7 @@ La santé repose sur trois jauges appelées Trihns qui se dépensent volontairem
 
 - **Corps**: mesure la vitalité physique. Sa valeur maximale (et de départ) égale la somme du Domaine le plus fort et du plus faible parmi Rituels, Survie et Combat; sa borne minimale est moins Corps maximum. Il baisse par blessures, puisage ou zéro des Limbes et remonte par Régénération (dix heures de sommeil ou vingt heures de repos avec le dé rouge moins Malus, zéro ou moins retirant un point), Soins en une heure (Savoir plus Médecine ou Shaan plus Soins du Corps, un Échec retirant un point) ou Pouvoirs (sections « Régénération », « Soins », « Soigner grâce à des Spécialisations », « Soigner grâce à des Pouvoirs »). Seuils: à zéro, perte du dé rouge, plus d'Action liée ni de puisage, toute blessure suivante est mortelle; en négatif, inconscient (évanoui) avec Malus égal à la valeur négative en Régénération; à moins Corps maximum, mort.
 - **Esprit**: mesure la vitalité mentale (entre moins Esprit maximum et la somme extrême de Technique, Savoir et Social). Mêmes mouvements via le dé jaune et les Soins (Social plus Psychologie ou Shaan plus Soins de l'Esprit). Mêmes seuils: en négatif, le personnage perd la boule.
-- **Âme**: mesure la vitalité spirituelle (entre moins Âme maximum et la somme extrême d'Arts, Shaan et Magie). Mêmes mouvements via le dé bleu et les Soins (Arts ou Shaan plus Soins de l'Âme). Mêmes seuils: en négatif, il devient dépressif; rester plus de Âme maximum jours en négatif transforme en Nécrosien (Anti-Âme négative, actif jusqu'à la mort) (section « Soigner grâce à des Pouvoirs »).
+- **Âme**: mesure la vitalité spirituelle (entre moins Âme maximum et la somme extrême d'Arts, Shaan et Magie). Mêmes mouvements via le dé bleu et les Soins (Arts ou Shaan plus Soins de l'Âme). Mêmes seuils: en négatif, il devient dépressif; rester plus de Âme maximum jours en négatif transforme en Nécrosien (Anti-Âme négative, actif jusqu'à la mort) (section « Devenir Nécrosien »).
 
 ## Valeurs
 - Paliers de blessure (du meilleur état au pire): Blessure légère (Score strictement supérieur à Défense: moins deux points de Trihn), Blessure grave (strictement supérieur à Défense multipliée par deux: moins quatre points), Blessure mortelle (strictement supérieur à Défense multipliée par trois: moins six points).
@@ -32,8 +32,10 @@ En Confrontation, dès qu'un attaquant dépasse la Défense adverse, le défense
 ## Cas limites
 - **Aggravation lors des soins et du repos:** Un Échec au Test de Soin ou un zéro (voire un résultat négatif après Malus) au Jet de Régénération fait perdre un point au Trihn, même s'il était encore indemne (sections « Régénération », « Soigner grâce à des Spécialisations »). Un personnage peut se soigner seul sauf s'il est inconscient, mais la Spécialisation Régénération de Trihn ne cible que soi-même (section « Soigner grâce à des Spécialisations »).
 - **Usure des Protections:** Subir une blessure grave ou mortelle endommage l'armure ou l'objet protecteur, réduisant d'un point le Trihn correspondant de la Protection portée (section « Les Protections »).
-- **Séquelles optionnelles:** Pour renforcer la dureté des combats, une blessure critique peut entraîner la perte définitive d'un point de Trihn et diminuer d'autant un Domaine lié, sans faire perdre les Pouvoirs déjà acquis (section « Le Système de santé »).
-- **Nécrosien et Ygwan:** Devenu Nécrosien après une Âme négative prolongée, le personnage reste actif en valeur négative jusqu'à sa mort, sa Défense utilise la valeur absolue de ses Trihns, et soigner son Âme blesse son Anti-Âme (section « Soigner grâce à des Pouvoirs »). Par son Pouvoir racial, les blessures physiques d'un Ygwan ne s'aggravent jamais.
+- **Séquelles optionnelles:** Pour renforcer la dureté des combats, une blessure critique peut entraîner la perte définitive d'un point du Trihn touché et diminuer d'autant un Domaine lié, sans faire perdre les Pouvoirs déjà acquis (section « Le Système de santé »).
+- **Nécrosien et Ygwan:** Devenu Nécrosien après une Âme négative prolongée, le personnage reste actif en valeur négative jusqu'à sa mort, sa Défense utilise la valeur absolue de ses Trihns, et soigner son Âme blesse son Anti-Âme (section « Jouer un Nécrosien »). Par son Pouvoir racial, un Ygwan régénère deux points de Corps de plus par Jour.
 
 ## Non couvert
 Les sources ne précisent pas si un séjour prolongé avec un Corps ou un Esprit négatif provoque une dégénérescence analogue à celle de l'Âme, ni au bout de combien de temps un personnage inconscient se réveille sans soins extérieurs.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) ; corrigé : sections du Nécrosien, Ygwan, séquelles (p. 18, 214-221, 233).*

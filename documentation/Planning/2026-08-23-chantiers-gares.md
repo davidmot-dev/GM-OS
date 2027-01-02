@@ -18460,14 +18460,21 @@ David : « je vais commencer un nouveau pilote », « oui, c'est Shaan Renaissan
 - **Le livre** : `docs/systems/shaan/livres.json`, décalage corrigé de 0 à 3 (page PDF = page imprimée + 3, vérifié sur cinq pages), errata inscrit. Le chapitre des Pouvoirs existe aussi en v2.3.1, au texte propre.
 - **Le corpus** : David a forgé les seize sujets et huit hors catégories le 02/01. Quatre sujets ajoutés à la main dans `inventaire-des-mecaniques.md`, à forger : le Shaani, le fonctionnement des Pouvoirs, le Prestige, l'Expérience.
 - **À savoir avant de coder** : GM-OS ne connaît qu'une santé principale, bornée à 0 sauf pour Argyropée (`santeSousZero.ts`) ; Shaan en a trois, qui passent toutes sous zéro. Le d10 de GM-OS va de 1 à 10 ; celui de Shaan, de 0 à 9.
-- **Vérifié** : les deux PDF répondent ; `node scripts/cerveau/en-tetes-des-notes.mjs`. Aucun code.
-- **Reste** : forger les quatre sujets, contrôler les fiches contre le livre et l'errata (T0), puis T1.
+- **Corpus relu en entier le 02/01** : 24 fiches sur 24 et l'inventaire, contre le livre v2.2.1, l'errata et les Pouvoirs v2.3.1 (**la v2.3.1 l'emporte**). Six conformes, dix-huit corrigées ou complétées. Sur le fond :
+  - **Transes** : le Bonus des Grigris, Totems et Fétiches **s'ajoute** au Test (v2.3.1 p. 132 ; la v2.2.1 disait l'inverse) ; Métamorphose, Golem et Géant repris (p. 134-135).
+  - **Soif** : −4 par Jour (errata). **Combat à deux dés de Corps** : pas de Symbiose si l'on ne lance pas trois dés (v2.3.1 p. 140). *Rempart tenace* et *Sens du combat* ne touchent plus à la Réserve (p. 139).
+  - **Dégâts** : un explosif frappe tous les êtres de sa zone ; Assommer inflige aussi la perte de Corps (errata). Une Protection n'agit plus à zéro, un autre Acquis seulement en négatif (p. 242, 247).
+  - **Jauges, fiche, Cercle** : salaires par rang de Caste (p. 244) ; Spécialisations de création et âges (p. 18-23) ; numérologie inventée par le carnet, retirée (p. 321).
+  - **Équipement** : deux tableaux coupés par la génération, réunis ; Technologie, Bâtiments et calcul d'Encombrement ajoutés.
+  - **Bestiaire** : prix du Lobeux corrigé (4 000, pas 16 000), Lüm hypnotiseur ajouté ; sept protagonistes de Sareneï, cinq du Prince-Roche et trois armées relevés **en image** (le carnet les disait « non lisibles »). Le lecteur du bestiaire en tire 47 créatures sans ligne refusée.
+- **Vérifié** : `node scripts/cerveau/en-tetes-des-notes.mjs` ; 950 tests de la Forge, du bestiaire et de l'équipement. Les fiches forgées dépassaient la borne d'invite du groupe « Dés et composition du jet » (elles auraient bloqué le push) : raccourcies. Aucun code.
+- **Reste** : forger les quatre sujets ajoutés puis les relire ; T1.
 
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
-| 328 | **Shaan : le jet, la Confrontation, les trois Trihns** | § 393 ; spécifié, pas commencé ; cinq décisions de David, vingt-quatre fiches forgées, non relues — 02/01/2027 | T0 : contrôler les fiches contre le livre et l'errata, puis T1 | Le contrôle du corpus |
+| 328 | **Shaan : le jet, la Confrontation, les trois Trihns** | § 393 ; spécifié, pas commencé ; cinq décisions de David, corpus relu 24/24 — 02/01/2027 | T1 : le Test à trois dés (`shaan.ts`) ; David forge les quatre sujets ajoutés | — |
 | 327 | **Sous-site Warhammer** | §392 ; ✅ version 26 publiée à 100 %, quatre pages/guide/tablette, nouvelle bannière et 25e présentation ; 351 ressources et privé conformes, douze vues et lecteurs Edge 1200/390 — 02/01/2027 | Publication terminée ; sources et preuves conservées | Aucun blocage ; Safari/appareil physique et lecture intégrale des médias non essayés |
 | 326 | **Karic Sites JDR : présentations PPTX** | §391 ; plugin privé 0.3.0 enregistré, neuf skills/six scripts, 47 fichiers relus ; chargé et exercé avec les vrais lecteurs Warhammer (§392) — 02/01/2027 | Réutiliser le parcours et vérifier chaque nouveau lecteur selon l'accord applicable | Aucun blocage ; tous les autres hôtes et Safari/appareil physique non certifiés |
 | 325 | **Warhammer : vidéo explicative** | § 390 ; ✅ clos, essayée par David le 01/01/2027 ; MP4 livré, 33 min 13 s, huit chapitres, 40 séquences et 80 cartes ; prise normale, calage, décodage et revue en images conformes — 01/01/2027 | — | Rien |

@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« L'Épreuve » ; « La Coopération » ; « La Confrontation » ; « Les Confrontations » ; « Conséquence de l'Action »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 0e178b52
 ---
 
@@ -36,7 +36,9 @@ Si le personnage subit une interruption — changement d'Action, abandon, blessu
 - **Score nul contre zéro sur le dé d'Action:** Un Score de zéro dû à un dé d'Action supérieur au Domaine ne brise pas la progression et conserve la Réserve intacte pour l'essai suivant; seul un zéro sur le dé d'Action (hors Épreuve de NÉCROSE) ou un Score négatif causé par des Malus vide la Réserve (section « L'Épreuve »).
 - **Refus impossible en Coopération:** Un personnage qui préfère agir seul peut refuser de donner sa Réserve, mais il ne peut pas refuser une Réserve qu'un allié lui cède de plein gré; si l'Action combinée reste insuffisante, le joueur actif conserve la nouvelle Réserve globale, au risque de ruiner l'effort collectif en cas de perte ultérieure (section « Les Confrontations »).
 - **Coopération et échec partiel:** Dans une Épreuve menée à plusieurs, la Réserve commune n'est perdue que si tous les participants échouent simultanément (section « La Coopération »).
-- **Pouvoirs modifiant la Réserve:** Certains Pouvoirs déclenchés par un Test par unité de temps s'appuient sur une Réserve face à la Défense adverse (section « Les Pouvoirs »). À l'inverse, la Tactique *Rempart tenace* empêche les assaillants bloqués d'augmenter leur Réserve ce Tour-ci, *Seul contre tous* interdit d'utiliser la Réserve d'un allié, et *Sens du combat* valide l'attaque dès que la Réserve permet d'égaler la Défense (section « Les Pouvoirs »). Les Sorts qui interdisent la mise en Réserve relèvent du sujet « La Magie et les Sorts ».
+- **Pouvoirs modifiant la Réserve:** Certains Pouvoirs déclenchés par un Test par unité de temps s'appuient sur une Réserve face à la Défense adverse (section « Les Pouvoirs »). À l'inverse, la Tactique *Seul contre tous* interdit d'utiliser la Réserve d'un allié (section « Les Pouvoirs »). *Rempart tenace* et *Sens du combat* ne touchent plus à la Réserve depuis la v2.3.1: le premier annule jusqu'à Score points de Corps perdus par un allié, une fois par Situation; le second donne un Bonus de COMBAT divisé par trois à un Test d'attaque. Assommer est un Test simple, sans mise en Réserve (errata). Les Sorts qui interdisent la mise en Réserve relèvent du sujet « La Magie et les Sorts ».
 
 ## Non couvert
 Les sources ne précisent pas comment gérer une Épreuve interrompue par une pause volontaire du personnage sans abandon définitif, ni comment redistribuer la Réserve commune lorsqu'un participant quitte une Coopération en cours de route sans subir d'échec.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3), l'errata et les Pouvoirs v2.3.1 ; corrigé : Rempart tenace, Sens du combat ; ajouté : Assommer (p. 139, 210-213).*

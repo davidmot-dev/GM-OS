@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« L'Épreuve » ; « L'Expérience » ; « Devenir Nécrosien » ; « Les Acquis » ; « Les Relations »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: e7d43ee8
 ---
 
@@ -27,7 +27,7 @@ Les trois Trihns individuels (Corps, Âme, Esprit) relèvent du sujet « Santé 
 - Points de Prestige: dix points dépensés pour un Bonus de un (regain de dix par séance); gain de un (Apprenti), cinq (Initié), dix (Maître) et un à vingt par haut-fait; coût en Relations de un pour dix Profanes, un par Apprenti, cinq par Initié, dix par Maître.
 - Points d'expérience: un à deux par séance, un à cinq par objectif; coût égal au niveau visé pour un Domaine ou au Bonus visé pour une Spécialisation.
 - Nécrose: bornes de un à quinze; balance avec Shaan dès cinq; basculement en Nécrosien dès onze.
-- Crédos: cent au départ; salaires mensuels de cinq cents à quatre mille selon le rang de Guilde.
+- Crédos: cent au départ; salaires pour trente Jours selon le rang de Caste: Apprenti cinq cents à mille cinq cents, Initié mille à trois mille, Maître deux mille à dix mille (Profane cent à mille au résumé); Entretien d'une Technologie: Classe au carré fois dix par mois.
 - Trihns invoqués: maximum Âme maximale divisée par trois (arrondi au supérieur), dont un seul en transit.
 
 ## À la table
@@ -35,9 +35,11 @@ En partie, le joueur suit ses réserves au fil des scènes. Lors d'une action pr
 
 ## Cas limites
 - **Perte de Réserve et Sorts:** Un zéro des Limbes, un changement d'Action ou une blessure grave ou mortelle remet la Réserve à zéro, hors Épreuve de Nécrose; un Sort ne peut jamais être mis en Réserve (sections « L'Épreuve », « Lancer un Sort »).
-- **Prestige bloqué et défis:** Tant que le personnage échoue dans l'Action ou la Défense où il a misé du Prestige, il ne récupère pas ces points; fuir un défi d'un rival moins prestigieux réduit aussi le Prestige, et approcher un Notable prestigieux oblige à passer par ses Relations (section « L'Expérience »).
+- **Prestige bloqué et défis:** Pour un Test, le Prestige se dépense avant les dés (le résumé des règles dit après le jet). Tant que le personnage échoue dans l'Action ou la Défense où il a misé du Prestige, il ne récupère pas ces points; fuir un défi d'un rival moins prestigieux réduit aussi le Prestige, et approcher un Notable prestigieux oblige à passer par ses Relations (section « L'Expérience »).
 - **Basculement en Nécrosien:** Devenu Nécrosien, le personnage remplace son Âme par une Anti-Âme négative indépendante de ses Domaines, qui s'enfonce avec sa Nécrose (section « Devenir Nécrosien »).
 - **Sommeil et impayés:** Tout Trihn invoqué non utilisé retourne dans le Trihneï au sommeil suivant, et un Acquis dont l'Entretien en Crédos reste impayé devient inutilisable sans être détruit (sections « Les Sorts de Magie », « Les Acquis »).
 
 ## Non couvert
 Les sources ne précisent pas s'il est possible d'avoir des Crédos négatifs par endettement, ni comment se gère l'échec d'un objectif de Prestige étalé sur plusieurs séances.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) ; corrigé : les salaires, l'entretien (p. 22, 230-233, 244-245, 403).*

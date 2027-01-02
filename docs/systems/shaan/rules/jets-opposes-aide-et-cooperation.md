@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« La Coopération » ; « L'Opposition » ; « La Confrontation » ; « La Coopération au sein d'un Shaani » ; « Types d'Actions » ; « Confrontations »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: f9968c62
 ---
 
@@ -44,3 +44,5 @@ En Shaani, les joueurs annoncent avant le lancer leurs Actions simultanées, pui
 
 ## Non couvert
 Les sources ne précisent pas comment trancher une égalité parfaite de Score lors d'une Opposition, ni comment attribuer la Réussite finale entre participants d'une Coopération hors Shaani.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) ; conforme (p. 210-213, 223, 237).*

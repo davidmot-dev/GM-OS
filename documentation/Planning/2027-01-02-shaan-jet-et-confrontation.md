@@ -225,8 +225,8 @@ du panneau actuel. David choisit le dessin avant le code.
 
 ## Tâches
 
-- [ ] T0 · Réponses Q1 à Q5 reportées (fait le 02/01) ; fiches de règles contrôlées contre le livre et l'errata
-      (reste à faire) — préalable
+- [x] T0 · Réponses Q1 à Q5 reportées ; 24 fiches de règles sur 24 contrôlées contre le livre, l'errata et les
+      Pouvoirs v2.3.1 (fait le 02/01, § 393) — préalable. Les quatre sujets ajoutés restent à forger et à relire
 - [ ] T1 · Le Test, puiser, la Symbiose, la NÉCROSE, le Test de Trihn — `shaan.ts` — couvre C1 à C11 · essai :
       `shaan.test.ts` · touche src/ ⛔
 - [ ] T2 · Épreuve, Réserve, Opposition, gravité d'un coup, Régénération, Soin — `shaan.ts` — couvre C12, C13,

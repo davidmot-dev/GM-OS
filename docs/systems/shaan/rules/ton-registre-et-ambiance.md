@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Qu'est-ce que le jeu de rôle? » ; « Le Cadre de jeu » ; « Les Races héossiennes » ; « L'Univers » ; « Les Héossiens » ; « Postface »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 8491bdf4
 ---
 
@@ -40,3 +40,5 @@ En partie, le meneur de jeu plante le décor — peuples, faune, créatures étr
 
 ## Non couvert
 Les sources ne proposent pas d'outils formels de sécurité émotionnelle à la table pour encadrer les registres les plus sombres, ni de conseils détaillés pour gérer la cohabitation de personnages aux tons opposés dans un même scénario.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) ; conforme (p. 10-13, 260-265, 276-277, 294, 333, 413).*

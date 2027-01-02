@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Le Shaani » ; « Composition d'un Shaani » ; « Caractéristiques d'un Shaani » ; « La Coopération » ; « La Coopération au sein d'un Shaani »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: fe1a1a47
 ---
 
@@ -39,3 +39,5 @@ Dès que les joueurs agissent en Shaani, le groupe délaisse provisoirement ses 
 
 ## Non couvert
 Les sources ne décrivent aucune monnaie de table globale partagée par toute la table indépendamment du Shaani (ni réserve de points du meneur de jeu, ni jetons de destin ou d'élan communs), et ne précisent pas comment se répartissent les pertes ou se gère la séparation du Shaani lorsqu'un membre est déjà inconscient ou possède des Trihns individuels inférieurs avant la scission.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) ; conforme (p. 234-238).*

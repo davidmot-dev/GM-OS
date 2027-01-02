@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Les Confrontations » ; « Le Système de santé » ; « Dégâts naturels » ; « Fonctionnement des Pouvoirs » ; « Les Armes » ; « Les Protections » ; « Blessures »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: a964f5d6
 ---
 
@@ -25,13 +25,15 @@ Une attaque, mesurée par le Score du Test de Domaine ou par un Score fixe de la
 - Usure des Protections: moins un point au Trihn de la Protection lors d'une Blessure grave ou mortelle.
 
 ## À la table
-Lors d'une attaque, l'agresseur annonce d'abord sa cible, le plan trihnique visé et l'effet recherché avant de lancer les dés, tandis que le défenseur oppose la Défense du Trihn correspondant augmentée de ses éventuelles Protections (sections « Le Système de santé », « Les Protections »). Si l'attaquant emploie une arme ou un outil, son Bonus s'ajoute au Score du Test de Domaine plutôt qu'à la perte infligée à la cible (sections « Les Armes », « Les Acquis »). Une attaque non létale ou tactique doit être déclarée au début de l'Action pour assommer avec la partie contondante d'une arme, viser une pièce d'équipement précise ou désarmer sans infliger de perte de Trihn (section « Les Confrontations »). Un protagoniste peut aussi consacrer son Action à ériger une Défense active de Corps ou d'Âme afin de remplacer temporairement sa Défense naturelle si son Score la dépasse (section « Les Confrontations »). Certaines agressions nécrotiques comme le harcèlement moral s'exercent sur un rythme horaire tant que la victime reste en interaction, tandis que le décompte des pertes et les soins relèvent du sujet « Santé et blessures » (section « Le Système de santé »).
+Lors d'une attaque, l'agresseur annonce d'abord sa cible, le plan trihnique visé et l'effet recherché avant de lancer les dés, tandis que le défenseur oppose la Défense du Trihn correspondant augmentée de ses éventuelles Protections (sections « Le Système de santé », « Les Protections »). Si l'attaquant emploie une arme ou un outil, son Bonus s'ajoute au Score du Test de Domaine plutôt qu'à la perte infligée à la cible (sections « Les Armes », « Les Acquis »). Une attaque tactique se déclare au début de l'Action: viser une pièce d'équipement, désarmer (Malus de deux, sans perte de Trihn) ou assommer (section « Les Confrontations »). Assommer est un Test de COMBAT avec un Malus de deux, ou de un avec une arme qui a cette Capacité: si le Score dépasse la Défense, la cible perd ses points de Corps et reste inconsciente pendant Réussite Tours (errata). Un protagoniste peut aussi consacrer son Action à ériger une Défense active de Corps ou d'Âme afin de remplacer temporairement sa Défense naturelle si son Score la dépasse (section « Les Confrontations »). Le harcèlement (NÉCROSE plus Harcèlement) s'exerce par un Test par Heure tant que la victime reste en interaction, tandis que le décompte des pertes et les soins relèvent du sujet « Santé et blessures » (section « Le Système de santé »).
 
 ## Cas limites
 - **Cumul des Protections:** Il est interdit d'additionner plusieurs Acquis de la catégorie Protection, mais il reste possible de cumuler les Protections d'Acquis issus de catégories différentes, comme une armure, un artefact et un bouclier doté de la Capacité Couvert face aux projectiles (section « Les Protections »).
-- **Cibles nécrosiennes et entités immatérielles:** Cibler l'Âme d'un Nécrosien affecte son Anti-Âme, et tenter de soigner son Âme lui inflige en réalité des blessures d'Anti-Âme. Une fois parvenu au stade de Spectre, de Songe ou d'Incarnation, un Nécrosien devient invulnérable aux armes ordinaires et ne subit de dégâts que par la magie ou les armes enchantées.
-- **Objets et équipements ciblés:** Tout objet possédant ses propres Trihns, viser une pièce précise permet d'infliger la blessure à l'équipement plutôt qu'au porteur; un objet devient inutilisable en valeur négative et définitivement détruit à l'opposé de sa valeur maximale (sections « Les Acquis », « Les Protections »).
-- **Dégâts particuliers:** La fabrication ratée d'un explosif blesse son concepteur au Corps à hauteur de son Échec, et l'interruption d'une Conjuration d'Anti-Âme inflige une blessure nécrotique au Magicien. Les altérations durables relèvent du sujet « États et conditions ».
+- **Cibles nécrosiennes et entités immatérielles:** Cibler l'Âme d'un Nécrosien affecte son Anti-Âme, et tenter de soigner son Âme lui inflige en réalité des blessures d'Anti-Âme. Devenu Spectre, Songe ou Incarnation, un Nécrosien est invulnérable aux armes ordinaires et ne craint que la magie et les armes enchantées; un Spectre, sans Trihn de Corps, n'est blessé que par les attaques mentales et nécrotiques.
+- **Objets et équipements ciblés:** Tout objet possédant ses propres Trihns, viser une pièce précise permet d'infliger la blessure à l'équipement plutôt qu'au porteur; un objet devient inutilisable en valeur négative (une Protection n'agit plus dès zéro) et définitivement détruit à l'opposé de sa valeur maximale (sections « Les Acquis », « Les Protections »).
+- **Dégâts particuliers:** L'attaque d'un explosif frappe tous les êtres présents dans sa zone d'effet, chacun selon sa Défense. La fabrication ratée d'un explosif blesse son concepteur au Corps à hauteur de son Échec, et l'interruption d'une Conjuration d'Anti-Âme inflige une blessure nécrotique au Magicien. Les altérations durables relèvent du sujet « États et conditions ».
 
 ## Non couvert
-Les sources ne précisent pas comment répartir les dégâts d'un explosif entre plusieurs cibles dans sa zone d'effet ni s'il est possible d'assommer à mains nues sans arme contondante.
+Les sources ne précisent pas s'il est possible d'assommer à mains nues sans la Capacité correspondante.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) et l'errata ; corrigé : explosifs, Assommer, harcèlement, Spectre, Protections (p. 214-216, 229, 242, 247, 283, 350).*

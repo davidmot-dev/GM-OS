@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Le découpage du temps » ; « Le Tour » ; « Une Action » ; « Un Geste » ; « La Situation » ; « Le Jour » ; « La Transition » ; « Les Confrontations » ; « L'Initiative » ; « Résolution d'une Confrontation » ; « Annonce de l'Action » ; « Lancer de dés » ; « Annonce du Score du Test de Domaine » ; « Annonce de la Défense » ; « Conséquence de l'Action » ; « Le Shaani »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 10d94833
 ---
 
@@ -19,7 +19,7 @@ Le temps s'organise en quatre découpages: le Tour, la Situation, le Jour et la 
 En début de Confrontation, chacun lance son Initiative pour toute la Situation: un dé à dix faces plus son niveau de Shaan, sauf Pouvoir substituant un autre Domaine (sections « Les Confrontations », « L'Initiative »). L'ordre va du plus haut score au plus bas; une égalité profite au Shaan le plus élevé, puis devient simultanée (section « L'Initiative »). À son tour, un protagoniste suit cinq étapes: Annonce de l'Action, Lancer de dés, Annonce du Score du Test de Domaine, Annonce de la Défense adverse, puis Conséquence de l'Action, avant le récit de fin de Tour (sections « Résolution d'une Confrontation », « Annonce de l'Action », « Lancer de dés », « Annonce du Score du Test de Domaine », « Annonce de la Défense », « Conséquence de l'Action »). Un Shaani réalise jusqu'à trois Actions simultanées par Tour, et un groupe plusieurs fois plus nombreux agit autant de fois d'affilée (section « Le Shaani »). Les jets, la coopération, les portées et les blessures relèvent des sujets dédiés.
 
 ## Valeurs
-- Découpages temporels: Tour (environ dix secondes), Situation (quelques minutes à deux heures), Jour (trente heures: matinée, journée et nuit de dix heures chacune), Transition (jours, semaines ou mois).
+- Découpages temporels: Tour (environ dix secondes), Situation (quelques minutes à quelques heures), Jour (trente heures: matinée, journée et nuit de dix heures chacune), Transition (jours, semaines ou mois).
 - Tour individuel: une Action et un Geste, ou trois Gestes.
 - Tour d'un Shaani: jusqu'à trois Actions simultanées (Corps, Âme et Esprit ou Nécrose).
 - Geste: Corps divisé par trois mètres ou Esprit divisé par trois mots.
@@ -36,3 +36,5 @@ En début de Situation impliquant une Confrontation, chaque protagoniste déterm
 
 ## Non couvert
 Les sources ne précisent pas s'il est possible de retarder volontairement son tour d'Initiative, de préparer une Action en réaction hors de son tour (hormis les Pouvoirs activables en un Geste), ni comment intégrer un nouveau protagoniste en cours de Confrontation.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) et l'errata ; corrigé : la durée d'une Situation (p. 211-213, 226, 237-238).*

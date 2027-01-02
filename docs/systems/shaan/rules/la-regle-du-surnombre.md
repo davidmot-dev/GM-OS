@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Le surnombre » ; « Le Combat de masse » ; « Le Prince-Roche » ; « Résumé des règles »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: ae0b654e
 ---
 
@@ -35,7 +35,9 @@ Lors d'un Combat de masse opposant des armées, des Peuples ou des communautés,
 - **Aucun avantage défensif:** La supériorité numérique n'octroie aucun Bonus à la Défense du groupe le plus nombreux; un adversaire compétent conserve donc ses chances de toucher, même s'il risque d'être submergé par le volume d'Actions adverses (sections « Le surnombre », « Le Combat de masse »).
 - **Actions partielles et puisage:** Lors de chaque activation octroyée par le Surnombre, le groupe reste libre de n'entreprendre qu'une partie de ses Actions possibles, et peut puiser dans un autre Trihn pour améliorer un dé d'Action (sections « Le surnombre », « Le Combat de masse »).
 - **Groupes nécrosiens:** Un groupe composé de Nécrosiens remplace l'Action d'Âme de ses activations par une Action de NÉCROSE (section « Le surnombre »).
-- **Soutien à une armée et déroute:** Un personnage qui intègre une faction en Combat de masse augmente l'un des Domaines de celle-ci à condition d'y posséder un niveau minimal; par ailleurs, dès qu'un Trihn d'une armée est épuisé ou devient négatif, celle-ci part en déroute (section « Le Prince-Roche »).
+- **Soutien à une armée et déroute:** Un personnage qui intègre une faction en Combat de masse ajoute un au niveau d'un Domaine de celle-ci, s'il y possède lui-même au moins le niveau cinq. Dès qu'un Trihn d'une armée tombe à zéro ou moins, elle part en déroute; une armée nécrosienne n'est vaincue qu'à l'opposé de son Trihn maximum (section « Le Prince-Roche »).
 
 ## Non couvert
 Les sources ne précisent pas comment arrondir le rapport de Surnombre lorsque les effectifs ou Populations ne forment pas un multiple exact. Elles n'indiquent pas non plus si le Surnombre s'applique entre un groupe et un individu isolé, comment le rapport est recalculé en cours de bataille après des pertes, ni si la règle vaut hors Confrontation.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) ; ajouté : niveau de soutien, armée nécrosienne (p. 238-239, 366).*

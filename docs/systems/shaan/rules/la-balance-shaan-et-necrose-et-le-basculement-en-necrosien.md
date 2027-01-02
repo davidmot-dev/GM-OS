@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« L'Expérience » ; « Devenir Nécrosien » ; « Jouer un Nécrosien » ; « Les Tests de Nécrose » ; « Les Nécrosiens »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: d9411006
 ---
 
@@ -36,4 +36,6 @@ Une fois devenu Nécrosien, le joueur remplace ses trois dés de couleur par le 
 - **Tourments et Anti-Âmes:** L'invocation et la conjuration d'Anti-Âmes pour alimenter certains Tourments suivent les mécaniques détaillées dans le sujet « La Magie et les Sorts » (section « Les Tests de Nécrose »).
 
 ## Non couvert
-Les sources ne précisent pas comment un personnage déjà devenu Nécrosien pourrait inverser son état pour retrouver une Âme positive, ni s'il peut encore intégrer un Shaani et participer aux Actions de groupe avec son seul dé noir.
+Le retour d'un Nécrosien vers une Âme positive n'a pas de règle chiffrée: une amorce de scénario le confie à un Maître shaaniste, et la Coïncidence Dénécrose (SHAAN, rang quatre) est une attaque contre l'Anti-Âme, pas une guérison. Les sources ne précisent pas s'il peut encore intégrer un Shaani et participer aux Actions de groupe avec son seul dé noir.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) et les Pouvoirs v2.3.1 ; corrigé : le retour d'un Nécrosien (p. 127, 232-233, 283, 350, 353).*

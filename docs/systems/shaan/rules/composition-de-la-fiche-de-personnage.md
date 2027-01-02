@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Qu'est-ce qu'une feuille de personnage? » ; « Les Pouvoirs » ; « Les Acquis » ; « Les Relations » ; « L'Expérience »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: d522c587
 ---
 
@@ -25,10 +25,10 @@ La feuille de personnage rassemble toutes les données mesurant la façon dont l
 ## Valeurs
 - Trihns: trois essences (Corps, Âme, Esprit) de trois à trente.
 - Domaines: dix Domaines de un à quinze; à la création, cinq par Race, Peuple et Caste (six si deux coïncident, sept si les trois coïncident), puis un à un, deux à deux, trois à trois et les restants à quatre.
-- Spécialisations: dix par Domaine; quatre Bonus libres de plus un à la création, plafonnés par le Domaine à plus un (un à quatre), plus deux (cinq à sept), plus trois (huit à dix), plus quatre (onze à treize) et plus cinq (quatorze à quinze).
+- Spécialisations: dix par Domaine; à la création, deux de Race et deux de Peuple à plus un, celle du Métier (Caste) à plus deux, puis quatre Bonus libres de plus un (deux au plus sur la même); seuls les Bonus de Race, Peuple et Caste peuvent dépasser la limite. Bonus plafonnés par le Domaine à plus un (un à quatre), plus deux (cinq à sept), plus trois (huit à dix), plus quatre (onze à treize) et plus cinq (quatorze à quinze).
 - Rangs de Caste (du moindre au plus élevé): Profane (un à quatre), Apprenti (cinq à sept), Initié (huit à dix), Maître (onze à treize), Légende (quatorze à quinze).
 - Dotation initiale: trois Pouvoirs de rang un (un à cinq, deux à six, trois à sept), trois Motivations, habits traditionnels, cent Crédos, cinq Acquis de Classe un, un point de Prestige par Domaine au niveau cinq ou plus.
-- Âges particuliers: Enfant (Race seule, une Spécialisation à plus un), Adolescent (Race et Peuple, trois Spécialisations à plus un), Ancien (création classique plus cent Points d'expérience).
+- Âges particuliers: Enfant (Race seule, ses Spécialisations et une à plus un au choix), Adolescent (Race et Peuple, leurs Spécialisations et trois à plus un au choix), Ancien (création classique plus cent Points d'expérience, Malus de deux à la Régénération naturelle), Vénérable (plus deux cents Points d'expérience, Malus de quatre à la Régénération naturelle).
 
 ## À la table
 En cours de partie, le joueur garde sa feuille de personnage sous les yeux pour lire ses potentiels et suivre ses variations en direct (section « Qu'est-ce qu'une feuille de personnage? »). Pour les trois Trihns, il inscrit la valeur maximale dans la petite figure géométrique (triangle d'Esprit, rond d'Âme ou carré de Corps) et note les pertes temporaires dans la grande figure attenante, la gestion des seuils relevant du sujet « Santé et blessures » (section « Qu'est-ce qu'une feuille de personnage? »). Il consulte ensuite la liste de ses Domaines, Spécialisations maîtrisées, Acquis et Pouvoirs pour composer ses Actions, tout en s'appuyant sur son Tempérament et ses Motivations pour orienter ses choix et nourrir l'interprétation (sections « Qu'est-ce qu'une feuille de personnage? », « Les Acquis »). Dans la zone dédiée à l'expérience, il note à gauche les points en réserve et à droite ceux déjà investis (section « Qu'est-ce qu'une feuille de personnage? »). Le suivi des Crédos, du Prestige et des Relations relève du sujet « Jauges et ressources individuelles ». Lorsque le groupe agit collectivement, il délaisse provisoirement les fiches individuelles au profit de la feuille de Shaani commune, traitée dans « Monnaie de table » (section « Annexes »).
@@ -41,3 +41,5 @@ En cours de partie, le joueur garde sa feuille de personnage sous les yeux pour 
 
 ## Non couvert
 Les sources ne précisent pas comment retranscrire sur la feuille de base l'emplacement des blessures ou des séquelles particulières, ni à quel endroit noter les Trihns invoqués en transit ou stockés dans un Focaliseur.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) ; corrigé : Spécialisations de création, âges (p. 18-23).*

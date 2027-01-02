@@ -12,6 +12,7 @@ tags: [cerveau, jeu]
 
 - [Spécification du jet et de la Confrontation](../../Planning/2027-01-02-shaan-jet-et-confrontation.md) : critères, décisions de David, tâches, contradictions du livre.
 - Le livre et son errata : `docs/systems/shaan/livres.json`. Les fiches de règles : `docs/systems/shaan/rules/`.
+- Piège des Pouvoirs : le chapitre v2.3.1 est plus récent que le livre v2.2.1 et **l'emporte** (Grigris et Transes, Symbiose à plus de trois dés).
 - Piège du jet : le dé va de 0 à 9, et le Score doit être **strictement supérieur** à la Difficulté.
 - Piège de la santé : trois Trihns à égalité, qui passent sous zéro ; GM-OS ne connaît qu'une santé principale.
 - [Références locales](../../../docs/Reference/_Shaan/) de *Shaan Renaissance* : sommaire et glossaire, fiches de personnage et de Shaani, thème et références.

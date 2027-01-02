@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Découpage de l'espace » ; « Un Geste » ; « Les Confrontations » ; « Fonctionnement des Pouvoirs » ; « Les Armes »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: de53e81b
 ---
 
@@ -37,9 +37,11 @@ Pour agir à distance, les Armes possèdent une Portée définie: Contact pour l
 À la table, le meneur de jeu évalue le plus souvent l'écart entre les protagonistes en nombre d'Actions ou de Jours plutôt qu'en métrage exact, ou en zones sur un plateau quadrillé (section « Découpage de l'espace »). À chaque Tour, le joueur choisit s'il se déplace d'un Geste tout en menant une Action, s'il consacre son Action à courir, sauter ou nager, ou s'il consacre ses Gestes à progresser (sections « Un Geste », « Les Confrontations »). Avant d'annoncer son attaque ou son Pouvoir, il vérifie la Portée autorisée: une Arme de mêlée exige le Contact, une Arme lancée couvre le Contact et l'Interaction, tandis qu'une Arme à projectiles n'agit qu'à Distance et devient inutilisable au Contact (section « Les Armes »). Pour rompre le corps à corps, un combattant tente une Fuite: s'il esquive toutes les ripostes, une course-poursuite s'engage, suivie Tour par Tour par des Tests d'Opposition qui font varier l'avance en Actions ou en Jours (section « Les Confrontations »). Le détail du Tour et des Oppositions relève des sujets « Initiative et déroulement du tour » et « Jets opposés, aide et coopération ».
 
 ## Cas limites
-- **Blessures et réduction de portée:** Les déplacements et les évaluations métriques des Portées utilisent les valeurs actuelles des Trihns: toute blessure ou puisage diminue donc la mobilité et la portée des Pouvoirs, sauf Exploitation spécifique comme Vitesse accrue qui conserve le Corps maximal (sections « Découpage de l'espace », « Les Confrontations »).
+- **Blessures et réduction de portée:** Les déplacements et les évaluations métriques des Portées utilisent les valeurs actuelles des Trihns: toute blessure ou puisage diminue donc la mobilité et la portée des Pouvoirs, sauf Exploit comme Vitesse accrue, qui compte le Corps maximal (sections « Découpage de l'espace », « Les Confrontations »).
 - **Obstacles, couvert et milieu aquatique:** Un obstacle visuel ou un couvert rompt la ligne d'Horizon et limite d'autant la Portée (section « Découpage de l'espace »). Dans l'eau, la progression est réduite selon les règles de nage (section « Les Confrontations »). Les effets de l'état Couvert face aux projectiles relèvent du sujet « États et conditions ».
 - **Capacités d'Armes et Fuite:** Les Armes lancées peuvent servir au Contact comme en Interaction, les Armes humaines s'utilisent à toutes ces échelles jusqu'à Distance, et certaines armes dotées de Retour ou Rafale permettent de récupérer l'arme ou de diviser son Score entre plusieurs cibles (section « Les Armes »). Si un seul adversaire touche un fuyard, le combat reprend à l'Action suivante; ceux qui le ratent doivent dépenser une Action pour se replacer (section « Les Confrontations »).
 
 ## Non couvert
 Les sources ne précisent pas s'il existe une attaque gratuite lorsqu'on quitte le Contact sans réussir une Fuite, ni l'effet du relief ou des déplacements en diagonale sur un plateau quadrillé.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) et les Pouvoirs v2.3.1 ; corrigé : Vitesse accrue (p. 111, 136, 212, 225, 246).*

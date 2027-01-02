@@ -7,7 +7,7 @@ sources: "Shaan_Renaissance-Manuel_d_itinerance-v2.2.1.pdf"
 sections: "« Puiser dans ses Trihns » ; « Remplacer le dé d'Action » ; « Améliorer le dé d'Action » ; « La Maîtrise » ; « Les Tests de Nécrose »"
 genere_par: notebooklm
 gabarit: v3
-relu: false
+relu: true
 empreinte: 7b69e4f4
 ---
 
@@ -43,3 +43,5 @@ Lorsqu'un personnage atteint le rang requis pour la Maîtrise dans un Domaine, l
 
 ## Non couvert
 Les sources ne précisent pas explicitement si un joueur peut volontairement puiser le dernier point d'un Trihn pour l'amener à zéro, si le puisage reste autorisé pour contrer une Symbiose des Limbes (triple zéro), ni comment s'articule le puisage lorsqu'une Action de NÉCROSE remplace l'Action d'Âme au sein d'un Shaani.
+
+*Relu le 2027-01-02 contre le livre (PDF = imprimée + 3) ; conforme (p. 206-209).*
