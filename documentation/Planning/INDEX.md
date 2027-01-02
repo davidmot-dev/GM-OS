@@ -21,6 +21,8 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 
 ## Les dossiers de chantier
 
+- [Shaan — le jet à trois dés, la Confrontation et les trois Trihns](2027-01-02-shaan-jet-et-confrontation.md) : spécification, 02/01/2027.
+
 - [Warhammer — sous-site des Mondes de Karic](2027-01-02-karic-warhammer.md) : publication vérifiée, bannière, quatre pages, guide, tablette complète et lecteur PowerPoint de 23 diapositives.
 
 - [Karic Sites JDR — présentations PPTX dans le plugin](2027-01-02-karic-plugin-presentations-pptx.md) : version privée 0.3.0, nouveau parcours OneDrive, préparateur, contrôles et relecture distante.

@@ -55,6 +55,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 317 · RuneQuest — les blessures qui durent — 05/12/2026
 - § 319 · RuneQuest — possession et exorcisme — 05/12/2026
 - § 361 · Arkeos 2.1.0 — « Affronter » dans Combat-OS, l'Archétype, le Souvenir, « Miser » — 18/12/2026
+- § 393 · Shaan — la Confrontation et sa Réserve, trois Trihns sous zéro, spécifiés — 02/01/2027. Piège : `santeSousZero.ts` ne regarde que la santé principale
 - § 386 · Warhammer — le coup porté, l'Avantage et la fin du Round — 30/12/2026
 - § 388 · Warhammer — campagne de recette, vérifiée dans l'application — 31/12/2026
 - § 389 · Warhammer — le Projectile magique et le Sort de contact passent par `porterUnCoupDeWarhammer`, comme une arme ; la silhouette d'une créature (`silhouetteDe`) donne ses zones. Piège : ses clés restent celles d'un humain, l'armure et le Tableau des Critiques en dépendent — 31/12/2026

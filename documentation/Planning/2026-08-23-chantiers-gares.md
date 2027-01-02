@@ -18452,10 +18452,22 @@ David : « Warhammer », fournit vidéo, podcast, références, iframe OneDrive 
 - **Vérifié** : aperçu HTTPS puis domaine, **351 ressources publiques**, cinq récits/quatre images privés conformes ; douze vues Edge 1200/390, deux médias et deux PPTX par origine passent. Présentation **Initiation_Warhammer_Fantasy.pptx, 23 diapositives**, anonyme, pixels peints, 1 → 2 → 1, commandes, plein écran/sortie et nouvel onglet ; titres réels YouTube/Audiomack, manuels et calculs ciblés du guide vérifiés. Zéro erreur du site, erreurs externes séparées. Reconstruction complète identique de 357 fichiers : 18 nouveaux, 236 anciens identiques, 102 HTML modifiés par le menu uniquement, portail par menu/carte ; corps privés identiques hors navigation. Onze bindings, neuf secrets hérités et cinq préfixes conservés ; quatre modules déployés identiques aux sources. Sauvegarde complète de la version 25 avant intégration. Aucun partage, donnée personnelle, code applicatif, paquet, service réseau ou Git d'écriture touché.
 - **Reprendre** : publication terminée ; [livraison et preuves](../../output/sites/warhammer/README.md). Relire la version active avant toute mutation. Safari réel et appareil physique non essayés ; médias/diapositives non lus intégralement, guide non audité exhaustivement. Les essais du pilote par David restent distincts. Changements de ce lot et du plugin non commités.
 
+### 393 · Shaan — le jet à trois dés, la Confrontation et les trois Trihns, spécifiés — 02/01/2027
+
+David : « je vais commencer un nouveau pilote », « oui, c'est Shaan Renaissance, je commence les fiches », puis « tes conseils partout, codex a fini, inscris Shaan au registre, rajoute les 8 fiches hors catégorie ».
+
+- **Spécifié, pas commencé** : [la spécification](2027-01-02-shaan-jet-et-confrontation.md), 26 critères, neuf tâches après le préalable T0, cinq décisions de David. Premier chantier : le Test à trois dés, puiser, la Symbiose, la NÉCROSE, l'Épreuve et sa Réserve, la Confrontation, les trois Trihns, les États, la Régénération. Second chantier : le Shaani, les Pouvoirs, l'Invocation.
+- **Le livre** : `docs/systems/shaan/livres.json`, décalage corrigé de 0 à 3 (page PDF = page imprimée + 3, vérifié sur cinq pages), errata inscrit. Le chapitre des Pouvoirs existe aussi en v2.3.1, au texte propre.
+- **Le corpus** : David a forgé les seize sujets et huit hors catégories le 02/01. Quatre sujets ajoutés à la main dans `inventaire-des-mecaniques.md`, à forger : le Shaani, le fonctionnement des Pouvoirs, le Prestige, l'Expérience.
+- **À savoir avant de coder** : GM-OS ne connaît qu'une santé principale, bornée à 0 sauf pour Argyropée (`santeSousZero.ts`) ; Shaan en a trois, qui passent toutes sous zéro. Le d10 de GM-OS va de 1 à 10 ; celui de Shaan, de 0 à 9.
+- **Vérifié** : les deux PDF répondent ; `node scripts/cerveau/en-tetes-des-notes.mjs`. Aucun code.
+- **Reste** : forger les quatre sujets, contrôler les fiches contre le livre et l'errata (T0), puis T1.
+
 ## La vue d'un coup d'œil
 
 | # | Chantier | État | Le premier geste | Bloqué par |
 | --- | --- | --- | --- | --- |
+| 328 | **Shaan : le jet, la Confrontation, les trois Trihns** | § 393 ; spécifié, pas commencé ; cinq décisions de David, vingt-quatre fiches forgées, non relues — 02/01/2027 | T0 : contrôler les fiches contre le livre et l'errata, puis T1 | Le contrôle du corpus |
 | 327 | **Sous-site Warhammer** | §392 ; ✅ version 26 publiée à 100 %, quatre pages/guide/tablette, nouvelle bannière et 25e présentation ; 351 ressources et privé conformes, douze vues et lecteurs Edge 1200/390 — 02/01/2027 | Publication terminée ; sources et preuves conservées | Aucun blocage ; Safari/appareil physique et lecture intégrale des médias non essayés |
 | 326 | **Karic Sites JDR : présentations PPTX** | §391 ; plugin privé 0.3.0 enregistré, neuf skills/six scripts, 47 fichiers relus ; chargé et exercé avec les vrais lecteurs Warhammer (§392) — 02/01/2027 | Réutiliser le parcours et vérifier chaque nouveau lecteur selon l'accord applicable | Aucun blocage ; tous les autres hôtes et Safari/appareil physique non certifiés |
 | 325 | **Warhammer : vidéo explicative** | § 390 ; ✅ clos, essayée par David le 01/01/2027 ; MP4 livré, 33 min 13 s, huit chapitres, 40 séquences et 80 cartes ; prise normale, calage, décodage et revue en images conformes — 01/01/2027 | — | Rien |

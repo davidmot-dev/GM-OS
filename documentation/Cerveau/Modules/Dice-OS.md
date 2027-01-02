@@ -49,6 +49,7 @@ Les sections qui en parlent (titre seulement ; l'état est dans la section).
 - § 244 · Rappel d'un jet dû par une jauge — idées reprises de GM Codex, lot 2 — 11/11/2026
 - § 360 · Arkeos Adventures fini — `jet.arkeos`, une mise sans dé — 17/12/2026
 - § 361 · Arkeos 2.1.0 — le Souvenir prend son point d'Intrigue, l'étape « Miser », la mise bornée — 18/12/2026
+- § 393 · Shaan — `jet.shaan` à venir, trois d10 lus de 0 à 9 et le puisage après le jet, spécifiés — 02/01/2027
 - § 386 · Warhammer — `jet.warhammer`, le d100 en Degrés de Réussite — 30/12/2026
 - § 389 · Warhammer — la carte Corruption, le Sombre Pacte sous un Test raté, les blocs de la prière, du Sort et de ses Dégâts — 31/12/2026. Piège : deux `ecrireSurLaFiche` dans le même geste, l'éditeur de fiche perd la première ; réunir les champs
 

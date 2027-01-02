@@ -39,7 +39,7 @@ Une page par jeu : son pilote, son manuel, son guide des joueurs, son corpus, sa
 | [Vampire La Mascarade V5](Vampire.md) | `Vampire-2.3.0` |
 | [Warhammer](Warhammer.md) | `Warhammer-2.1.0` |
 | [Kult](Kult.md) | Références et extractions de Divinité Perdue |
-| [Shaan](Shaan.md) | Références et extractions du Manuel d’itinérance |
+| [Shaan](Shaan.md) | Spécifié le 02/01/2027, pas de pilote ; références et extractions du Manuel d’itinérance |
 
 BRP SRD est un **système de référence**, pas un jeu : il n'a ni page ici ni personnage de démonstration (décision de David du 16/12/2026).
 

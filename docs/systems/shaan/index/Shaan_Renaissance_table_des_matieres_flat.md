@@ -1,0 +1,218 @@
+# Table des matières — Shaan Renaissance — Manuel d’itinérance
+
+- INTRODUCTION — 6
+- Qu’est-ce que le jeu de rôle ? — 6
+- Le Monde de Shaan — 10
+- LA CRÉATION DE PERSONNAGE — 14
+- Les caractéristiques — 16
+- La création pas à pas — 18
+- Exemples de personnages — 24
+- Personnages aléatoires — 25
+- LES RACES — 26
+- Les Boréals — 28
+- Les Darkens — 30
+- Les Delhions — 32
+- Les Felings — 34
+- Les Kelwins — 36
+- Les Mélodiens — 38
+- Les Nomoïs — 40
+- Les Woons — 42
+- Les Ygwans — 44
+- Les Humains — 46
+- LES PEUPLES — 48
+- Les Forêts Blanches — 50
+- Les Glaces — 52
+- Les Grands Arbres — 54
+- Les Hautes Herbes — 56
+- Les Marais — 58
+- Les Montagnes — 60
+- Les Rivages — 62
+- Les Sables — 64
+- Les Terres Brûlées — 66
+- Les Cités — 68
+- LES CASTES — 70
+- Les Artistes — 74
+- Les Combattants — 77
+- Les Élémentalistes — 79
+- Les Érudits — 85
+- Les Magiciens — 87
+- Les Négociants — 89
+- Les Novateurs — 92
+- Les Shaanistes — 94
+- Les Voyageurs — 96
+- Les Ombres — 98
+- LES SPÉCIALISATIONS — 100
+- La Technique — 102
+- Le Savoir — 102
+- Le Social — 103
+- Les Arts — 104
+- Le Shaan — 104
+- La Magie — 105
+- Les Rituels — 105
+- La Survie — 106
+- Le Combat — 106
+- La Nécrose — 107
+- LES POUVOIRS — 108
+- Fonctionnement des Pouvoirs — 110
+- Les Astuces Techniques — 113
+- Les Secrets du Savoir — 116
+- Les Privilèges du Social — 119
+- Les Créations d’Arts — 122
+- Les Symbioses de Shaan — 125
+- Les Sorts de Magie — 128
+- Les Transes de Rituels — 132
+- Les Exploits de Survie — 136
+- Les Tactiques de Combat — 139
+- Les Tourments de Nécrose — 142
+- LES ACQUIS — 146
+- Classification — 148
+- Les Acquis de Novateur — 149
+- Les Acquis d’Érudit — 151
+- Les Acquis de Négociant — 153
+- Les Acquis d’Artiste — 156
+- Les Acquis de Shaaniste — 158
+- Les Acquis de Magicien — 160
+- Les Acquis d’Élémentaliste — 162
+- Les Acquis de Voyageur — 164
+- Les Acquis de Combattant — 168
+- Les Acquis de l’Ombre — 175
+- Les Bâtiments — 183
+- LES MOTIVATIONS — 192
+- Les Motivations pratiques — 194
+- Les Motivations philosophiques — 195
+- Les Motivations d’usage — 195
+- Les Motivations créatives — 196
+- Les Motivations empathiques — 197
+- Les Motivations personnelles — 198
+- Les Motivations mystiques — 198
+- Les Motivations physiologiques — 199
+- Les Motivations conflictuelles — 200
+- Les Motivations néfastes — 201
+- LE SYSTÈME DE JEU — 202
+- La Mécanique de jeu — 204
+- Le Principe de base — 204
+- Puiser dans ses Trihns — 206
+- La Symbiose — 208
+- Les Tests de Nécrose — 208
+- Les Tests de Trihns — 209
+- Les Bonus de Spécialisation — 210
+- Les types d’Action — 210
+- Le découpage du temps — 211
+- Le découpage de l’espace — 212
+- Les Confrontations — 213
+- L’Initiative — 213
+- Les trois Défenses — 213
+- Résolution d’une Confrontation — 213
+- Confrontation entre plus de deux protagonistes — 214
+- Décrire une Confrontation — 215
+- Le Système de Santé — 216
+- Les blessures — 216
+- État des Trihns — 216
+- La Régénération naturelle — 217
+- Les Soins — 217
+- Âme négative — 218
+- Les dégâts naturels — 218
+- Les Actions spéciales — 220
+- Technique — 220
+- Savoir — 220
+- Social — 220
+- Arts — 220
+- Shaan — 221
+- Magie — 223
+- Rituels — 225
+- Survie — 225
+- Combat — 227
+- Nécrose — 228
+- L’Expérience — 230
+- Gagner des PXs — 230
+- Amélioration du personnage — 230
+- Nécrose et Shaan — 232
+- Devenir Nécrosien — 232
+- Jouer un Nécrosien — 233
+- Gains de Pouvoirs — 233
+- Le Prestige des personnages — 233
+- Le Shaani — 234
+- Qu’est-ce qu’un Shaani — 234
+- Les principes d’un Shaani — 234
+- Composition d’un Shaani — 235
+- Caractéristiques d’un Shaani — 235
+- Symbioses de Shaani — 236
+- Actions du Shaani — 237
+- Décisions du Shaani — 237
+- Le surnombre — 238
+- Blessures du Shaani — 238
+- Présence des Shaandars — 238
+- Le Combat de masse — 239
+- Dominations — 239
+- Actions — 239
+- Relations — 239
+- Agressions — 240
+- Domaines — 240
+- Bâtiments — 241
+- Les Acquis — 242
+- Classification — 242
+- Les objets — 242
+- L’argent — 243
+- Les salaires — 244
+- Les Ressources — 244
+- La fabrication d’Acquis — 245
+- Les Armes — 246
+- Les Protections — 247
+- Les Armimales — 247
+- Les Relations — 248
+- Les modules biomorphiques — 248
+- Les véhicules — 250
+- Encombrement de l’équipement — 250
+- Les Événements — 251
+- Résolution d’un Événement — 251
+- Gain d’Acquis — 251
+- Régénération — 251
+- Les Terres Brûlées — 252
+- Les Marais — 252
+- Les Montagnes — 252
+- Les Hautes Herbes — 253
+- Les Grands Arbres — 253
+- Les Glaces — 253
+- Les Forêts Blanches — 254
+- Les Rivages — 254
+- Les Sables — 254
+- Les Cités — 255
+- L’UNIVERS — 256
+- Le Wootaneï — 258
+- Héos — 260
+- La Faune — 266
+- La Flore — 274
+- L’Héossie — 276
+- Les Forces primales — 280
+- Le Shaan — 284
+- Les Éléments — 286
+- LES HÉOSSIENS — 288
+- Le Mythe des Origines — 290
+- L’Histoire — 292
+- La Politique — 296
+- L’Économie — 308
+- Les Arts et Loisirs — 314
+- Héossia — 324
+- LES HUMAINS — 328
+- La Société humaine — 330
+- Le Nouvel Ordre — 334
+- Les Grandes Familles — 338
+- La Technologie — 342
+- LES NÉCROSIENS — 344
+- Les Nécrosiens — 346
+- La Société nécrosienne — 348
+- Les Créatures nécrosiennes — 354
+- LES SCÉNARIOS — 358
+- Le Prince-Roche — 360
+- Sareneï - Épisode 1 - Kalani — 370
+- ANNEXES — 394
+- La création de personnage — 396
+- Feuilles de personnage — 397
+- Feuilles de Shaani — 400
+- Résumé des règles — 402
+- Glossaire — 404
+- Le Langage héossien — 408
+- La société héossienne — 410
+- Crédits et remerciements — 412
+- Postface — 413
+- La Gamme Shaan — 414
