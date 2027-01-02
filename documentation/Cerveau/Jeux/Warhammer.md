@@ -10,6 +10,8 @@ tags: [cerveau, jeu]
 
 ## Les documents du jeu
 
+- [Sous-site Warhammer](../../Planning/2027-01-02-karic-warhammer.md) : bannière originale, quatre pages, guide, Tablette Player complète et présentation OneDrive de 23 diapositives ; livraison, sources et preuves de publication, registre § 392.
+
 - [Vidéo explicative — pilote 2.2.0](../../Planning/2027-01-01-video-explicative-warhammer.md) : MP4 livré de 33 min 13 s, huit chapitres, 40 séquences et 80 cartes sans audio ; décodage et revue en images conformes, lecteur hors ligne. Essayée par David le 01/01/2027.
 - [Le Pont des quittances — campagne de recette](../../Planning/2026-12-31-campagne-recette-warhammer.md) : douze séances et des ateliers hors fiction. Deux lots : celui du 31/12 (67 cas, pilote 2.0.0) et sa révision du 01/01/2027 (112 cas, pilote 2.2.0), 101 joués dans l'application, les onze autres par David. [campagneDeRecetteWarhammer.spec.ts](../../../e2e/campagneDeRecetteWarhammer.spec.ts) joue les deux. Piège : régénérer une archive périme toutes ses preuves.
 - **Le pilote**, dernier corrigé : [Warhammer-2.2.0.gmos-driver](../../../Export%20Dirvers/corriges/Warhammer-2.2.0.gmos-driver) (essayé par David le 01/01/2027) : il ajoute à la 2.0.0 la Corruption, les prières, la magie et le catalogue des Sorts (§ 389). Construit par `outils/warhammer/finir_warhammer.mjs`, contrôlé par `verifier_pilote.mjs`. Garder la [2.0.0](../../../Export%20Dirvers/corriges/Warhammer-2.0.0.gmos-driver) : le lot de recette du 31/12 s'y attache.
@@ -27,6 +29,8 @@ tags: [cerveau, jeu]
 - Tables du combat dans Table-OS : `databases/tables/Warhammer/`. Règles : `src/modules/dice/systemes/warhammer.ts`, `degatsDeWarhammer.ts`, `tablesDeWarhammer.ts`. Le bloc du pilote : `jetDeWarhammer.ts`, modèle dans la spécification. États : `etatsDeWarhammer.ts`. Le coup : `src/modules/combat/porterUnCoupDeWarhammer.ts` (seule porte qui écrit), `logic/coupsDeWarhammer.ts`, `CoupDeWarhammer.tsx`. Les Atouts et Défauts d'arme : `atoutsDeWarhammer.ts`. Piège : certains changent le **Test** (Précise, Pointue, Imprécise, Défensive), donc l'arme se choisit avant le jet et le Test se juge par `jugerLeCamp`, jamais par `jugerLeTest` seul. Les réserves (Chance, Destin…) : `reservesDeWarhammer.ts` et `ReservesWarhammer.tsx`. À l'écran : `WarhammerAuJet.tsx` et `adversairesDeWarhammer.ts` ([maquettes](../../Planning/visuels/warhammer-jet-2026-12-30/README.md)).
 
 ## Dans le registre
+
+- [§ 392 · Sous-site Warhammer — publication — 02/01/2027](../../Planning/2026-08-23-chantiers-gares.md#392--sous-site-warhammer--publication--02012027).
 
 - [§ 390 · Warhammer — vidéo explicative — 01/01/2027](../../Planning/2026-08-23-chantiers-gares.md#390--warhammer--vidéo-explicative--01012027).
 - [§ 389 · Warhammer — magie, prières, Corruption et combat particulier, spécifiés — 31/12/2026](../../Planning/2026-08-23-chantiers-gares.md#389--warhammer--magie-prières-corruption-et-combat-particulier-spécifiés--31122026).

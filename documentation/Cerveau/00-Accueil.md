@@ -21,7 +21,7 @@ cliquables. Ce coffre n'a rien à voir avec le Nexus Wiki, le coffre du jeu que 
 ## 🔧 Le travail en cours
 
 - [Registre des chantiers](../Planning/2026-08-23-chantiers-gares.md) : la seule liste de ce qui reste (section ⭐ et « vue d'un coup d'œil »).
-- [Note du jour](../Planning/2027-01-01-etat-et-reprise.md) : par quoi reprendre. Les plus anciennes sont dans `Planning/Archive/`.
+- [Note du jour — Codex, Karic Sites JDR](../Planning/2027-01-02-etat-et-reprise-codex-karic-pptx.md) : plugin 0.3.0 et sous-site Warhammer publié et vérifié ; [état précédent du 01/01](../Planning/2027-01-01-etat-et-reprise.md). Les plus anciennes sont dans `Planning/Archive/`.
 - [Passation Codex — vidéo Warhammer](../Planning/2027-01-01-etat-et-reprise-codex-video-warhammer.md) : film 2.2.0 livré, 33 min 13 s, lecteur à huit chapitres et contrôles.
 - [Passation Codex — campagne Warhammer](../Planning/2026-12-31-etat-et-reprise-codex-warhammer.md) : complément du 31/12, sources et livraison de la campagne de recette.
 - [Guide des essais](../Planning/2026-12-16-guide-des-essais.md) : la recette automatique et les essais à l'œil.

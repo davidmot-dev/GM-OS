@@ -21,6 +21,11 @@ Les plans, les décisions et l'état du jour. **Daté par nature** : un plan dit
 
 ## Les dossiers de chantier
 
+- [Warhammer — sous-site des Mondes de Karic](2027-01-02-karic-warhammer.md) : publication vérifiée, bannière, quatre pages, guide, tablette complète et lecteur PowerPoint de 23 diapositives.
+
+- [Karic Sites JDR — présentations PPTX dans le plugin](2027-01-02-karic-plugin-presentations-pptx.md) : version privée 0.3.0, nouveau parcours OneDrive, préparateur, contrôles et relecture distante.
+- [État et reprise Codex — Karic Sites JDR et PPTX](2027-01-02-etat-et-reprise-codex-karic-pptx.md).
+
 - [Warhammer — vidéo explicative](2027-01-01-video-explicative-warhammer.md) : film 2.2.0 livré, 33 min 13 s ; lecteur à huit chapitres, textes et contrôles.
 - [État et reprise Codex — vidéo Warhammer](2027-01-01-etat-et-reprise-codex-video-warhammer.md).
 - [Warhammer — magie, prières, Corruption et combat particulier](2026-12-31-warhammer-magie-prieres-corruption.md) : spécification du second chantier, 31/12/2026.
